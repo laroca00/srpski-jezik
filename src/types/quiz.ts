@@ -1,0 +1,159 @@
+import type { VocabularyItem } from './vocabulary';
+
+export type QuizQuestionType =
+  | 'multiple_choice'
+  | 'word_match'
+  | 'pronunciation'
+  | 'fill_blank'
+  | 'script_match'
+  | 'conjugation'
+  /** Zamir + mastar gösterilir, çekimli biçim klavyeyle yazılır ("ja ___" → govorim). */
+  | 'conjugation_typing'
+  | 'gender'
+  /** Sıfat isme uydurulur: "___ jakna" → crvena (üç cins biçimden biri). */
+  | 'adjective'
+  | 'past_tense'
+  | 'accusative'
+  | 'typing'
+  | 'sentence_order'
+  | 'translate_bank'
+  | 'reverse_bank'
+  | 'listen_order'
+  | 'dictation'
+  /** Dinle ve sesli tekrar et — puanlanmaz, kullanıcı söylediğini onaylar (bkz. SpeakExercise). */
+  | 'speak'
+  /** Bir önerme gösterilir ("Kafa = kahve", "mi govorim"), doğru mu yanlış mı seçilir. */
+  | 'true_false'
+  /** Karşılık gösterilir, Sırpçası şıklardan seçilir — multiple_choice'un ters yönü. */
+  | 'translate_choice'
+  /** Alfabe testi: harf gösterilir, öteki alfabedeki karşılığı seçilir (bkz. utils/alphabetQuiz). */
+  | 'letter_to_latin'
+  | 'letter_to_cyrillic'
+  /** Diyalog: önceki replikler gösterilir, öğrencinin sıradaki cevabı Sırpça şıklardan seçilir. */
+  | 'dialogue_reply'
+  /** Hikâye: metin gösterilir, arayüz dilindeki anlama sorusu cevaplanır. */
+  | 'reading_comprehension';
+
+/**
+ * Oturumun aşama etiketleri. Kelime dersi akışı (bkz. quizService.generateLessonFlow)
+ * ilk beşini sırayla kullanır; okuma dersleri `dialogue` / `comprehension` ile başlar.
+ */
+export type LessonStage = 'listening' | 'translation' | 'grammar' | 'speaking' | 'quiz' | 'dialogue' | 'comprehension';
+
+/** Okuma sorularında soru kökünün üstünde gösterilen metin parçası (replik ya da hikâye cümlesi). */
+export interface PassageLine {
+  /** Sırpça, Latin yazımıyla (gösterimde kullanıcının alfabesine çevrilir). */
+  text: string;
+  /** Diyalogda konuşanın etiketi ("Garson", "Sen"); hikâyede yok. */
+  speaker?: string;
+  /** Diyalogda öğrencinin kendi repliği — balon sağa yaslanır. */
+  isYou?: boolean;
+}
+
+export interface QuizQuestion {
+  id: string;
+  type: QuizQuestionType;
+  word: VocabularyItem;
+  /**
+   * word_match için: bloktaki 4 kelimenin TÜMÜNÜN aktif dildeki karşılığı (her 4 soru için aynı dizi).
+   * sentence_order için: cümlenin karıştırılmış kelime kutucukları (correctAnswer bunların doğru sıradaki birleşimi).
+   * typing için: boş — cevap serbest yazılır.
+   * Diğer tipler için: 1 doğru + dikkat dağıtıcılar, karıştırılmış.
+   */
+  options: string[];
+  correctAnswer: string;
+  /**
+   * Soru kökünde gösterilecek boşluklu bağlam metni. fill_blank'te tam bir
+   * Sırpça cümle ("Moje ime je ___"), conjugation'da zamir + boşluk ("ja ___").
+   */
+  contextSentence?: string;
+  /**
+   * true_false için: kelimeye iliştirilen iddia (anlam ya da cinsiyet) — "Kafa = kahve".
+   * Boşluklu sorudan türetilen önermede yok; orada önerme contextSentence'ın kendisi.
+   */
+  claim?: string;
+  /** Cevaptan sonra gösterilen kural açıklaması (cinsiyet, akuzatif) — soru üretildiği anki arayüz dilinde. */
+  explanation?: string;
+  /** Sorudan ÖNCE gösterilen kısa kural kartı — ders akışında dilbilgisi aşamasının ilk sorusunda. */
+  tip?: string;
+  /** Okuma sorularında: diyalogun önceki replikleri ya da hikâyenin tamamı. */
+  passage?: PassageLine[];
+  /** Hikâye sorusunda cevabın geçtiği cümle (passage içindeki sıra) — cevaptan SONRA vurgulanır. */
+  passageHighlight?: number;
+}
+
+/** word_match'in 4'lü blok halinde işlenmesi dışında her grup tek bir soru içerir. */
+export interface QuizQuestionGroup {
+  type: QuizQuestionType;
+  questions: QuizQuestion[];
+  /** Yalnızca ders akışında: ekranda aşama etiketi gösterilir. */
+  stage?: LessonStage;
+}
+
+export interface QuizSession {
+  id: string;
+  categoryId: string;
+  questions: QuizQuestion[];
+  currentQuestionIndex: number;
+  score: number;
+  xpEarned: number;
+  accuracy: number;
+  timeStarted: Date;
+}
+
+export type AnswerOutcome = 'correct' | 'incorrect' | 'skipped';
+
+export interface QuizAnswerRecord {
+  questionId: string;
+  /** Kelime bazlı istatistik (zayıf kelimeler) bu id'ye yazılır. */
+  wordId: string;
+  type: QuizQuestionType;
+  serbian: string;
+  correctAnswer: string;
+  /**
+   * Sorunun boşluklu kökü (conjugation: "ja ___", fill_blank: cümle). İnceleme
+   * ekranında hangi kişinin/bağlamın sorulduğu bu olmadan anlaşılmıyor.
+   */
+  prompt?: string;
+  selectedAnswer?: string;
+  outcome: AnswerOutcome;
+  xpAwarded: number;
+  timeTakenMs: number;
+  /** Yanlıştan sonra sona eklenen tekrar sorusu — doğruluk hesabına girmez. */
+  isRetry?: boolean;
+}
+
+/** quiz_history satırının düz (UI-dostu) karşılığı. */
+export interface QuizHistoryEntry {
+  id: string;
+  quizType: string;
+  categoryId: string;
+  questionsTotal: number;
+  questionsCorrect: number;
+  incorrectCount: number;
+  skippedCount: number;
+  accuracy: number;
+  xpEarned: number;
+  isPerfect: boolean;
+  timeStarted: Date;
+  timeTaken: number;
+}
+
+export interface QuizResultSummary {
+  categoryId: string;
+  totalQuestions: number;
+  correctCount: number;
+  incorrectCount: number;
+  skippedCount: number;
+  /** 0-100 */
+  accuracy: number;
+  xpEarned: number;
+  perfectBonusXp: number;
+  isPerfect: boolean;
+  answers: QuizAnswerRecord[];
+  /** Oturum motorundan (bkz. utils/session.ts); eski özetlerde yok. */
+  mistakes?: number;
+  maxCombo?: number;
+  timeTakenSeconds?: number;
+  outcome?: 'won' | 'out_of_hearts';
+}

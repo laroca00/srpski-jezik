@@ -1,0 +1,164 @@
+import { GENDER_EXCEPTION_IDS, getNounGender } from '@data/nounData';
+import { predictGenderFromEnding } from '@utils/gender';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import type { Gender } from '@/types/grammar';
+
+/**
+ * Bağımsız doğruluk tablosu: 165 A1 isminin GERÇEK cinsiyeti.
+ *
+ * Bu tablo kuraldan türetilmedi, dil bilgisinden yazıldı — testin değeri tam
+ * olarak burada: kural + istisna listesi bu tabloyu birebir üretebiliyor mu?
+ * Kural değişir ya da bir istisna düşerse test kırılır.
+ */
+const TRUTH: Record<string, Gender> = {
+  food_001: 'm', food_002: 'f', food_003: 'f', food_004: 'm', food_005: 'n',
+  food_006: 'm', food_007: 'n', food_008: 'n', food_009: 'f', food_010: 'f',
+  food_011: 'm', food_012: 'm', food_013: 'm', food_014: 'm', food_015: 'm',
+  food_016: 'n', food_017: 'n', food_018: 'n', food_019: 'f', food_020: 'f',
+  food_021: 'f', food_022: 'm', food_023: 'f', food_024: 'f', food_025: 'n',
+
+  objects_001: 'f', objects_002: 'm', objects_003: 'f', objects_004: 'm', objects_005: 'm',
+  objects_006: 'm', objects_007: 'f', objects_008: 'n', objects_009: 'm', objects_010: 'm',
+  objects_011: 'm', objects_012: 'f', objects_013: 'm', objects_014: 'm', objects_015: 'f',
+  objects_016: 'f', objects_017: 'm', objects_018: 'm', objects_019: 'm', objects_020: 'm',
+  objects_021: 'f', objects_022: 'm', objects_023: 'f', objects_024: 'f', objects_025: 'm',
+  objects_026: 'n', objects_027: 'f', objects_028: 'm', objects_029: 'm', objects_030: 'f',
+
+  numbers_001: 'f', numbers_014: 'f', numbers_015: 'm', numbers_016: 'm', numbers_017: 'm',
+  numbers_018: 'f', numbers_019: 'm', numbers_020: 'f', numbers_027: 'n', numbers_028: 'f',
+  numbers_029: 'n', numbers_030: 'm',
+
+  family_001: 'f', family_002: 'f', family_003: 'm', family_004: 'm', family_005: 'm',
+  family_006: 'f', family_007: 'm', family_008: 'f', family_009: 'm', family_010: 'f',
+  family_011: 'n', family_012: 'f', family_013: 'm', family_014: 'm',
+
+  body_001: 'f', body_002: 'f', body_003: 'f', body_004: 'n', body_005: 'n',
+  body_006: 'n', body_007: 'm', body_008: 'f', body_009: 'n', body_010: 'f',
+  body_011: 'f', body_012: 'f', body_013: 'f', body_014: 'f', body_015: 'f', body_016: 'f',
+
+  calendar_001: 'm', calendar_002: 'm', calendar_003: 'f', calendar_004: 'm', calendar_005: 'm',
+  calendar_006: 'f', calendar_007: 'f', calendar_008: 'n', calendar_009: 'n', calendar_010: 'f',
+  calendar_011: 'f', calendar_012: 'n', calendar_013: 'f', calendar_014: 'm', calendar_015: 'm', calendar_016: 'm',
+
+  places_001: 'm', places_002: 'n', places_003: 'f', places_004: 'm', places_005: 'f',
+  places_006: 'm', places_007: 'f', places_008: 'f', places_009: 'm', places_010: 'm',
+  places_011: 'm', places_012: 'm', places_013: 'n', places_014: 'f',
+
+  adjectives_019: 'f',
+
+  // Durum kategorileri: yalnızca gerçek isimler (kalıp, sıfat ve yön zarfı yok).
+  restaurant_001: 'm', restaurant_002: 'm', restaurant_003: 'f', restaurant_004: 'm', restaurant_005: 'f',
+  restaurant_006: 'f', restaurant_007: 'n', restaurant_008: 'n', restaurant_009: 'm', restaurant_010: 'f',
+  restaurant_011: 'm',
+
+  health_001: 'm', health_002: 'f', health_003: 'f', health_004: 'm', health_007: 'f',
+  health_008: 'm', health_010: 'm', health_011: 'm', health_012: 'n',
+
+  shopping_001: 'f', shopping_002: 'f', shopping_003: 'f', shopping_007: 'f', shopping_008: 'f',
+  shopping_009: 'f', shopping_010: 'f', shopping_011: 'f', shopping_012: 'm',
+
+  travel_001: 'm', travel_002: 'm', travel_003: 'f', travel_004: 'm', travel_005: 'f',
+  travel_009: 'f', travel_010: 'f', travel_011: 'm',
+};
+
+/** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
+const NOT_NOUNS = [
+  'numbers_002', 'numbers_003', 'numbers_004', 'numbers_005', 'numbers_006',
+  'numbers_007', 'numbers_008', 'numbers_009', 'numbers_010', 'numbers_011',
+  'numbers_012', 'numbers_013',
+  'numbers_021', 'numbers_022', 'numbers_023', 'numbers_024', 'numbers_025', 'numbers_026',
+  'verbs_001', 'verbs_012', 'greetings_001', 'greetings_014',
+];
+
+const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+function genderOf(wordId: string) {
+  const word = byId.get(wordId);
+  if (!word) throw new Error(`Kelime veride yok: ${wordId}`);
+  return getNounGender(word.id, word.serbian, word.category);
+}
+
+describe('isim cinsiyeti (rod)', () => {
+  describe('sondan okunan saf kural', () => {
+    it.each([
+      ['Hleb', 'm'],
+      ['Voda', 'f'],
+      ['Mleko', 'n'],
+      ['Jagnje', 'n'],
+    ])('%s → %s', (serbian, expected) => {
+      expect(predictGenderFromEnding(serbian)).toBe(expected);
+    });
+  });
+
+  describe('doğruluk tablosu', () => {
+    it('165 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(165);
+    });
+
+    it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
+      const nouns = INITIAL_VOCABULARY.filter((word) => genderOf(word.id) !== undefined).map((word) => word.id);
+      expect(nouns.sort()).toEqual(Object.keys(TRUTH).sort());
+    });
+
+    it.each(Object.entries(TRUTH))('%s doğru cinsiyeti verir', (wordId, expected) => {
+      expect(genderOf(wordId)?.gender).toBe(expected);
+    });
+
+    it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
+      const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(153);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(12);
+    });
+  });
+
+  describe('istisnalar', () => {
+    it('tam olarak 12 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(12);
+    });
+
+    it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {
+      for (const id of GENDER_EXCEPTION_IDS) {
+        expect(genderOf(id)?.noteTr ?? '').not.toBe('');
+      }
+    });
+
+    it('hepsi gerçekten kuraldan farklı sonuç verir', () => {
+      // İstisna listesine kuralla aynı sonucu veren bir kelime sızarsa
+      // (gereksiz istisna) burada yakalanır.
+      for (const id of GENDER_EXCEPTION_IDS) {
+        const word = byId.get(id)!;
+        expect(genderOf(id)?.gender).not.toBe(predictGenderFromEnding(word.serbian));
+      }
+    });
+
+    it('çoğul-only isimler işaretlidir', () => {
+      expect(genderOf('objects_008')?.pluralOnly).toBe(true); // Vrata
+      expect(genderOf('objects_030')?.pluralOnly).toBe(true); // Naočare
+      expect(genderOf('body_006')?.pluralOnly).toBe(true); // Usta
+      expect(genderOf('body_012')?.pluralOnly).toBe(true); // Pantalone
+    });
+
+    it('tekili olan çoğullar çoğul-only sayılmaz', () => {
+      expect(genderOf('body_014')?.pluralOnly).toBeFalsy(); // Cipele (cipela)
+      expect(genderOf('family_004')?.pluralOnly).toBeFalsy(); // Roditelji (roditelj)
+    });
+  });
+
+  describe('isim olmayanlar', () => {
+    it.each(NOT_NOUNS)('%s için cinsiyet dönmez', (wordId) => {
+      expect(genderOf(wordId)).toBeUndefined();
+    });
+  });
+
+  describe('"Sto" ikiliği', () => {
+    // Veride "Sto" iki kez geçer. İstisnalar kelime metniyle anahtarlansaydı
+    // sayı olan "sto" (yüz) masanın cinsiyetini miras alırdı.
+    it('masa olan Sto eril bir isimdir', () => {
+      expect(genderOf('objects_006')?.gender).toBe('m');
+    });
+
+    it('yüz olan Sto isim bile değildir', () => {
+      expect(genderOf('numbers_013')).toBeUndefined();
+    });
+  });
+});

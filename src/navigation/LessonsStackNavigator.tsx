@@ -1,0 +1,61 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { UnitsScreen } from '@screens/UnitsScreen';
+import { LessonDetailScreen } from '@screens/LessonDetailScreen';
+import { LessonQuizScreen } from '@screens/LessonQuizScreen';
+import { LessonResultScreen } from '@screens/LessonResultScreen';
+import { ReviewAnswersScreen } from '@screens/ReviewAnswersScreen';
+import { LessonsScreen } from '@screens/LessonsScreen';
+import { FlashcardScreen } from '@screens/FlashcardScreen';
+import { AlphabetScreen } from '@screens/AlphabetScreen';
+import { ConjugationScreen } from '@screens/ConjugationScreen';
+import { GenderScreen } from '@screens/GenderScreen';
+import { PastTenseScreen } from '@screens/PastTenseScreen';
+import { AccusativeScreen } from '@screens/AccusativeScreen';
+import { AdjectiveScreen } from '@screens/AdjectiveScreen';
+import { DialogueScreen } from '@screens/DialogueScreen';
+import { StoryScreen } from '@screens/StoryScreen';
+import { DictionaryScreen } from '@screens/DictionaryScreen';
+import { WordDetailScreen } from '@screens/WordDetailScreen';
+import { fontFamily, fontSize } from '@design/typography';
+import { useThemeColors } from '@context/ThemeContext';
+import { useT } from '@context/LocaleContext';
+import type { LessonsStackParamList } from './types';
+
+const Stack = createNativeStackNavigator<LessonsStackParamList>();
+
+export function LessonsStackNavigator() {
+  const colors = useThemeColors();
+  const t = useT();
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: { backgroundColor: colors.background.primary },
+        headerShadowVisible: false,
+        headerTintColor: colors.brand.primary,
+        headerTitleStyle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.heading2 },
+      }}
+    >
+      <Stack.Screen name="Units" component={UnitsScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="LessonDetail" component={LessonDetailScreen} options={{ title: t.nav.lesson }} />
+      <Stack.Screen name="LessonQuiz" component={LessonQuizScreen} options={{ headerShown: false }} />
+      <Stack.Screen
+        name="LessonResult"
+        component={LessonResultScreen}
+        options={{ headerShown: false, gestureEnabled: false }}
+      />
+      <Stack.Screen name="ReviewLessonAnswers" component={ReviewAnswersScreen} options={{ title: t.nav.yourAnswers }} />
+      <Stack.Screen name="Browse" component={LessonsScreen} options={{ title: t.nav.browse }} />
+      <Stack.Screen name="Flashcard" component={FlashcardScreen} options={{ title: t.nav.flashcards }} />
+      <Stack.Screen name="Alphabet" component={AlphabetScreen} options={{ title: t.nav.alphabet }} />
+      <Stack.Screen name="Conjugation" component={ConjugationScreen} options={{ title: t.nav.conjugation }} />
+      <Stack.Screen name="Gender" component={GenderScreen} options={{ title: t.nav.gender }} />
+      <Stack.Screen name="PastTense" component={PastTenseScreen} options={{ title: t.nav.pastTense }} />
+      <Stack.Screen name="Accusative" component={AccusativeScreen} options={{ title: t.nav.accusative }} />
+      <Stack.Screen name="Adjective" component={AdjectiveScreen} options={{ title: t.nav.adjective }} />
+      <Stack.Screen name="Dialogue" component={DialogueScreen} options={{ title: t.nav.dialogue }} />
+      <Stack.Screen name="Story" component={StoryScreen} options={{ title: t.nav.story }} />
+      <Stack.Screen name="Dictionary" component={DictionaryScreen} options={{ title: t.nav.dictionary }} />
+      <Stack.Screen name="WordDetail" component={WordDetailScreen} options={{ title: t.nav.word }} />
+    </Stack.Navigator>
+  );
+}

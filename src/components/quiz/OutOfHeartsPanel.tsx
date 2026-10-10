@@ -1,0 +1,97 @@
+import { useEffect } from 'react';
+import { useNow } from '@hooks/useNow';
+import { Pressable, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { fontFamily, fontSize } from '@design/typography';
+import { spacing, minTouchSize } from '@design/spacing';
+import { buttonBase } from '@design/components';
+import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useGamificationContext } from '@context/GamificationContext';
+import { usePremium } from '@context/PremiumContext';
+import { useT } from '@context/LocaleContext';
+import { PRACTICE_HEART_REWARD, formatRefillCountdown } from '@utils/hearts';
+import type { Colors } from '@design/colors';
+
+interface OutOfHeartsPanelProps {
+  /** true: oturum ortasında bitti; false: başlamadan önce 0 can. */
+  duringSession: boolean;
+  onPractice: () => void;
+  onExit: () => void;
+}
+
+/**
+ * Can bitince kilitlenmek yerine yol gösterir: bir sonraki canın geri sayımı
+ * ve "Pratik yap". Pratik can harcamaz ve bitirince can kazandırır — limit
+ * cezalandırmak için değil, tekrar yaptırmak için var.
+ */
+export function OutOfHeartsPanel({ duringSession, onPractice, onExit }: OutOfHeartsPanelProps) {
+  const colors = useThemeColors();
+  const { buttonVariants } = useDesignTokens();
+  const styles = useThemedStyles(createStyles);
+  const { hearts, nextHeartAt, refreshHearts } = useGamificationContext();
+  const { monetizationEnabled, openPaywall } = usePremium();
+  const now = useNow();
+  const t = useT();
+  const copy = t.outOfHearts;
+
+  // Geri sayım dolduysa canı uygula; panel açık kalsa da sayı güncellensin.
+  useEffect(() => {
+    if (nextHeartAt !== null && now >= nextHeartAt) {
+      refreshHearts().catch((error) => console.warn('Can tazelenemedi:', error));
+    }
+  }, [now, nextHeartAt, refreshHearts]);
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      <View style={styles.body}>
+        <Ionicons name="heart-dislike" size={72} color={colors.feedback.error} />
+        <Text style={styles.title}>{duringSession ? copy.titleDuring : copy.titleBefore}</Text>
+        <Text style={styles.subtitle}>{duringSession ? copy.bodyDuring : copy.bodyBefore}</Text>
+        {nextHeartAt !== null && hearts === 0 && (
+          <View style={styles.timer}>
+            <Ionicons name="time-outline" size={16} color={colors.text.secondary} />
+            <Text style={styles.timerText}>{t.hearts.nextIn(formatRefillCountdown(t, nextHeartAt - now))}</Text>
+          </View>
+        )}
+      </View>
+
+      <View style={styles.actions}>
+        <Pressable style={[buttonBase, buttonVariants.filled, styles.button]} onPress={onPractice} accessibilityRole="button">
+          <Text style={styles.buttonText}>{copy.practice(PRACTICE_HEART_REWARD)}</Text>
+        </Pressable>
+        {monetizationEnabled && (
+          <Pressable style={[buttonBase, buttonVariants.outlined, styles.button]} onPress={() => openPaywall('hearts')} accessibilityRole="button">
+            <Text style={styles.outlinedText}>{t.premium.lessonLimit.upgrade}</Text>
+          </Pressable>
+        )}
+        <Pressable style={styles.secondary} onPress={onExit} accessibilityRole="button">
+          <Text style={styles.secondaryText}>{copy.exit}</Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+function createStyles(colors: Colors) {
+  return {
+    container: { flex: 1, backgroundColor: colors.background.primary, padding: spacing.lg },
+    body: { flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const, gap: spacing.md },
+    title: { fontFamily: fontFamily.serifBold, fontSize: fontSize.heading1, color: colors.text.primary, textAlign: 'center' as const },
+    subtitle: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.body,
+      lineHeight: 22,
+      color: colors.text.secondary,
+      textAlign: 'center' as const,
+    },
+    timer: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
+    timerText: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, color: colors.text.secondary },
+    actions: { gap: spacing.sm },
+    button: { alignSelf: 'stretch' as const, alignItems: 'center' as const },
+    buttonText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.onAccent },
+    outlinedText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.brand.primary },
+    secondary: { minHeight: minTouchSize, alignItems: 'center' as const, justifyContent: 'center' as const },
+    secondaryText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.brand.primary },
+  };
+}

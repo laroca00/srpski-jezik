@@ -1,0 +1,374 @@
+import { useState } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import type { LessonsStackScreenProps } from '@navigation/types';
+import { GrammarTestButton } from '@components/GrammarTestButton';
+import { AudioButton } from '@components/flashcard/AudioButton';
+import { ScriptToggle } from '@components/ScriptToggle';
+import { fontFamily, fontSize } from '@design/typography';
+import { spacing, radius, minTouchSize } from '@design/spacing';
+import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import type { Colors } from '@design/colors';
+import { useLocale } from '@context/LocaleContext';
+import { localized } from '@utils/localize';
+import { ALPHABET_GROUPS } from '@data/alphabetData';
+import type { AlphabetGroup, AlphabetLetter } from '@/types/alphabet';
+
+const GROUP_ICON: Record<AlphabetGroup['id'], keyof typeof Ionicons.glyphMap> = {
+  same: 'checkmark-circle-outline',
+  false_friend: 'warning-outline',
+  new: 'sparkles-outline',
+};
+
+export function AlphabetScreen(_props: LessonsStackScreenProps<'Alphabet'>) {
+  const styles = useThemedStyles(createStyles);
+  const tabBarHeight = useBottomTabBarHeight();
+  const [selected, setSelected] = useState<AlphabetLetter | null>(null);
+  const { t } = useLocale();
+  const copy = t.alphabetScreen;
+
+  return (
+    <SafeAreaView style={styles.container} edges={[]}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={styles.subtitle}>{copy.intro}</Text>
+
+        <View style={styles.toggleCard}>
+          <Text style={styles.toggleTitle}>{copy.toggleTitle}</Text>
+          <Text style={styles.toggleHint}>{copy.toggleHint}</Text>
+          <ScriptToggle />
+        </View>
+
+        {ALPHABET_GROUPS.map((group) => (
+          <LetterSection key={group.id} group={group} selected={selected} onSelect={setSelected} />
+        ))}
+
+        <GrammarTestButton route="Alphabet" />
+
+        <View style={{ height: DETAIL_PANEL_HEIGHT + tabBarHeight }} />
+      </ScrollView>
+
+      {selected && <LetterDetail letter={selected} onClose={() => setSelected(null)} />}
+    </SafeAreaView>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+interface LetterSectionProps {
+  group: AlphabetGroup;
+  selected: AlphabetLetter | null;
+  onSelect: (letter: AlphabetLetter) => void;
+}
+
+function LetterSection({ group, selected, onSelect }: LetterSectionProps) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useThemeColors();
+  const isWarning = group.id === 'false_friend';
+  const { language } = useLocale();
+
+  return (
+    <View style={styles.section}>
+      <View style={styles.sectionHeader}>
+        <Ionicons
+          name={GROUP_ICON[group.id]}
+          size={18}
+          color={isWarning ? colors.feedback.error : colors.brand.primary}
+        />
+        <Text style={styles.sectionTitle}>{localized(group, 'title', language)}</Text>
+        <Text style={styles.sectionCount}>{group.letters.length}</Text>
+      </View>
+      <Text style={styles.sectionDescription}>{localized(group, 'description', language)}</Text>
+
+      <View style={styles.grid}>
+        {group.letters.map((letter) => (
+          <LetterTile
+            key={letter.latin}
+            letter={letter}
+            isSelected={selected?.latin === letter.latin}
+            isWarning={isWarning}
+            onPress={() => onSelect(letter)}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+interface LetterTileProps {
+  letter: AlphabetLetter;
+  isSelected: boolean;
+  isWarning: boolean;
+  onPress: () => void;
+}
+
+function LetterTile({ letter, isSelected, isWarning, onPress }: LetterTileProps) {
+  const styles = useThemedStyles(createStyles);
+  const { t, language } = useLocale();
+
+  return (
+    <Pressable
+      style={[styles.tile, isWarning && styles.tileWarning, isSelected && styles.tileSelected]}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isSelected }}
+      accessibilityLabel={t.alphabetScreen.tileA11y(letter.cyrillic, letter.latin, localized(letter, 'sound', language))}
+    >
+      <Text style={[styles.tileCyrillic, isSelected && styles.tileTextSelected]}>
+        {letter.cyrillic}
+        <Text style={styles.tileCyrillicLower}>{letter.cyrillic.toLowerCase()}</Text>
+      </Text>
+      <Text style={[styles.tileLatin, isSelected && styles.tileTextSelected]}>{letter.latin}</Text>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+const DETAIL_PANEL_HEIGHT = 220;
+
+interface LetterDetailProps {
+  letter: AlphabetLetter;
+  onClose: () => void;
+}
+
+function LetterDetail({ letter, onClose }: LetterDetailProps) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useThemeColors();
+  const { shadows } = useDesignTokens();
+  // Ekran bir bottom-tab navigator icindedir; tab bar panelin ustune biner.
+  const tabBarHeight = useBottomTabBarHeight();
+  const { t, language } = useLocale();
+  const note = letter.noteTr && letter.noteEn ? localized({ noteTr: letter.noteTr, noteEn: letter.noteEn }, 'note', language) : undefined;
+
+  return (
+    <Animated.View
+      style={[styles.detail, { bottom: tabBarHeight + spacing.md }, shadows.strong]}
+      entering={FadeInDown.springify().damping(18)}
+      exiting={FadeOutDown.duration(200)}
+      // key: harf değişince panel yeniden mount olsun, ses butonu taze başlasın.
+      key={letter.latin}
+    >
+      <Pressable style={styles.detailClose} onPress={onClose} hitSlop={10} accessibilityLabel={t.alphabetScreen.closeDetail}>
+        <Ionicons name="close" size={20} color={colors.text.secondary} />
+      </Pressable>
+
+      <View style={styles.detailTop}>
+        <View style={styles.detailGlyphs}>
+          <Text style={styles.detailCyrillic}>
+            {letter.cyrillic} {letter.cyrillic.toLowerCase()}
+          </Text>
+          <Text style={styles.detailLatin}>
+            {letter.latin} {letter.latin.toLowerCase()}
+          </Text>
+        </View>
+        <View style={styles.detailSound}>
+          <Text style={styles.detailSoundLabel}>{t.alphabetScreen.sound}</Text>
+          <Text style={styles.detailSoundValue}>{localized(letter, 'sound', language)}</Text>
+        </View>
+      </View>
+
+      {note && (
+        <View style={styles.detailNote}>
+          <Ionicons name="bulb-outline" size={14} color={colors.brand.secondary} />
+          <Text style={styles.detailNoteText}>{note}</Text>
+        </View>
+      )}
+
+      <View style={styles.detailExample}>
+        <AudioButton
+          wordId={`alphabet_${letter.latin}`}
+          text={letter.exampleLatin}
+          size={40}
+        />
+        <View style={styles.detailExampleText}>
+          <Text style={styles.detailExampleWord}>{letter.exampleLatin}</Text>
+          <Text style={styles.detailExampleTr}>{localized(letter, 'example', language)}</Text>
+        </View>
+      </View>
+    </Animated.View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+function createStyles(colors: Colors) {
+  return {
+    container: { flex: 1, backgroundColor: colors.background.primary },
+    scrollContent: { padding: spacing.lg, paddingBottom: spacing.xl },
+    subtitle: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.caption,
+      color: colors.text.secondary,
+      marginTop: spacing.xs,
+      lineHeight: 20,
+    },
+
+    toggleCard: {
+      marginTop: spacing.lg,
+      padding: spacing.md,
+      borderRadius: radius.xl,
+      backgroundColor: colors.background.secondary,
+      gap: spacing.sm,
+    },
+    toggleTitle: {
+      fontFamily: fontFamily.semiBold,
+      fontSize: fontSize.body,
+      color: colors.text.primary,
+    },
+    toggleHint: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.micro,
+      color: colors.text.secondary,
+      lineHeight: 17,
+    },
+
+    section: { marginTop: spacing.xl },
+    sectionHeader: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
+    sectionTitle: {
+      flex: 1,
+      fontFamily: fontFamily.semiBold,
+      fontSize: fontSize.heading2,
+      color: colors.text.primary,
+    },
+    sectionCount: {
+      fontFamily: fontFamily.medium,
+      fontSize: fontSize.micro,
+      color: colors.text.placeholder,
+    },
+    sectionDescription: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.micro,
+      color: colors.text.secondary,
+      marginTop: spacing.xs,
+      lineHeight: 17,
+    },
+
+    grid: {
+      flexDirection: 'row' as const,
+      flexWrap: 'wrap' as const,
+      gap: spacing.sm,
+      marginTop: spacing.md,
+    },
+    tile: {
+      minWidth: minTouchSize + 18,
+      minHeight: minTouchSize + 12,
+      paddingHorizontal: spacing.sm,
+      paddingVertical: spacing.sm,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.border.default,
+      backgroundColor: colors.background.secondary,
+      alignItems: 'center' as const,
+      justifyContent: 'center' as const,
+    },
+    tileWarning: { borderColor: colors.feedback.error },
+    tileSelected: {
+      borderColor: colors.brand.primary,
+      backgroundColor: colors.brand.accentLight,
+    },
+    tileCyrillic: {
+      fontFamily: fontFamily.bold,
+      fontSize: fontSize.heading2,
+      color: colors.text.primary,
+    },
+    tileCyrillicLower: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.caption,
+      color: colors.text.secondary,
+    },
+    tileLatin: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.micro,
+      color: colors.text.secondary,
+      marginTop: 2,
+    },
+    tileTextSelected: { color: colors.text.primary },
+
+
+    detail: {
+      position: 'absolute' as const,
+      left: spacing.md,
+      right: spacing.md,
+      padding: spacing.md,
+      borderRadius: radius.xl,
+      backgroundColor: colors.background.surface,
+      borderWidth: 1,
+      borderColor: colors.border.subtle,
+      gap: spacing.sm,
+    },
+    detailClose: {
+      position: 'absolute' as const,
+      top: spacing.sm,
+      right: spacing.sm,
+      zIndex: 1,
+    },
+    detailTop: {
+      flexDirection: 'row' as const,
+      alignItems: 'center' as const,
+      justifyContent: 'space-between' as const,
+      paddingRight: spacing.lg,
+    },
+    detailGlyphs: { gap: 2 },
+    detailCyrillic: {
+      fontFamily: fontFamily.bold,
+      fontSize: fontSize.display,
+      color: colors.text.primary,
+    },
+    detailLatin: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.caption,
+      color: colors.text.secondary,
+    },
+    detailSound: { alignItems: 'flex-end' as const },
+    detailSoundLabel: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.micro,
+      color: colors.text.placeholder,
+    },
+    detailSoundValue: {
+      fontFamily: fontFamily.semiBold,
+      fontSize: fontSize.heading2,
+      color: colors.brand.primary,
+    },
+
+    detailNote: {
+      flexDirection: 'row' as const,
+      gap: spacing.sm,
+      padding: spacing.sm,
+      borderRadius: radius.md,
+      backgroundColor: colors.background.secondary,
+    },
+    detailNoteText: {
+      flex: 1,
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.micro,
+      color: colors.text.secondary,
+      lineHeight: 17,
+    },
+
+    detailExample: {
+      flexDirection: 'row' as const,
+      alignItems: 'center' as const,
+      gap: spacing.md,
+    },
+    detailExampleText: { flex: 1 },
+    detailExampleWord: {
+      fontFamily: fontFamily.semiBold,
+      fontSize: fontSize.body,
+      color: colors.text.primary,
+    },
+    detailExampleTr: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.micro,
+      color: colors.text.secondary,
+    },
+  };
+}

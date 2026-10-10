@@ -1,0 +1,140 @@
+import type { CompositeScreenProps, NavigatorScreenParams, ParamListBase } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import type { QuizAnswerRecord, QuizResultSummary } from '@/types/quiz';
+import type { FlashcardScreenParams } from '@/types/flashcard';
+
+// ---------------------------------------------------------------------------
+// Home stack
+// ---------------------------------------------------------------------------
+
+export type HomeStackParamList = {
+  Home: undefined;
+  /** İstatistikler & başarımlar — Ana Sayfa'dan açılır. */
+  Stats: undefined;
+  /** Aralıklı tekrar oturumu (vadesi gelmiş kelimeler). */
+  Review: undefined;
+  /** Son 7 günün özeti — aktif günler, XP, zayıf kelimeler. */
+  WeeklySummary: undefined;
+  /** Günlük seri: hafta şeridi, koruma, kilometre taşı. */
+  Streak: undefined;
+  /** İlerleme paneli: CEFR seviyesi, beceri yüzdeleri, tekrar takvimi, karıştırılanlar. */
+  Progress: undefined;
+  /** Sık karıştırılan kelime çiftleri + hata pratiği. */
+  Mistakes: undefined;
+};
+
+// ---------------------------------------------------------------------------
+// Lessons stack — Units (müfredat) -> LessonDetail -> Flashcard/LessonQuiz.
+// Browse (serbest gezinme) ve dilbilgisi ekranları da bu stack'te.
+// ---------------------------------------------------------------------------
+
+export type LessonSessionMode = 'lesson' | 'grammar' | 'review' | 'level' | 'test' | 'reading';
+
+export type LessonsStackParamList = {
+  /** Müfredat kökü: üniteler ve dersler. */
+  Units: undefined;
+  /** Tek bir dersin tanıtımı — kelime listesi + başlat butonu. */
+  LessonDetail: { lessonId: string };
+  /**
+   * Ders oturumu. mode:
+   * - 'grammar': dilbilgisi dersinin sonundaki 12 soruluk konu testi (tamamlanınca ders biter)
+   * - 'lesson': kelime dersinin ilk oturumu, kartlardan sonra çok aşamalı akış (tamamlanınca ders biter)
+   * - 'review': ünite tekrar dersi (tamamlanınca ders biter)
+   * - 'level':  kelime dersinin bir sonraki seviyesi (level = hedef seviye, 2-5)
+   * - 'test':   kilitli üniteyi sınavla atlama (kendi 3 canı var)
+   * - 'reading': diyalog / hikâye dersinin alıştırması (tamamlanınca ders biter)
+   */
+  LessonQuiz: { lessonId: string; mode?: LessonSessionMode; level?: number };
+  LessonResult: { lessonId: string; summary: QuizResultSummary; mode?: LessonSessionMode; level?: number };
+  /** Ders quizinin cevap dökümü. */
+  ReviewLessonAnswers: { answers: QuizAnswerRecord[] };
+  /** Müfredat dışı serbest gezinme: kategoriler, arama, dilbilgisi kısayolları. */
+  Browse: { categoryId?: string } | undefined;
+  Flashcard: FlashcardScreenParams;
+  /** Kiril alfabesi öğrenme ekranı — 30 harf + yazım tercihi. */
+  Alphabet: undefined;
+  /** Fiil çekimi (şimdiki zaman) referans ekranı — 40 fiil. */
+  Conjugation: undefined;
+  /** İsim cinsiyeti (rod) referans ekranı — kural + istisnalar. */
+  Gender: undefined;
+  /** Geçmiş zaman (perfekat) referans ekranı — ortaç + özne uyumu. */
+  PastTense: undefined;
+  /** Akuzatif (nesne hâli) referans ekranı — -a → -u kuralı + değişmeyenler. */
+  Accusative: undefined;
+  /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
+  Adjective: undefined;
+  /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */
+  Dialogue: { dialogueId: string };
+  /** Kısa hikâye: dokunulabilir cümleler, sonunda anlama soruları. */
+  Story: { storyId: string };
+  /** Tüm kelimeler: arama, kategori filtresi, harfe göre liste. */
+  Dictionary: undefined;
+  /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
+  WordDetail: { wordId: string };
+};
+
+// ---------------------------------------------------------------------------
+// Quiz stack — QuizHome (seçenekler/geçmiş) -> Quiz (aktif) -> QuizResult
+// ---------------------------------------------------------------------------
+
+export type QuizStackParamList = {
+  QuizHome: { categoryId?: string } | undefined;
+  Quiz: { categoryId: string };
+  QuizResult: { summary: QuizResultSummary };
+  ReviewAnswers: { answers: QuizAnswerRecord[] };
+  /** 60 saniyelik hızlı eşleştirme turu. */
+  TimedMatch: undefined;
+};
+
+// ---------------------------------------------------------------------------
+// Bottom tabs — 4 tab: Home / Lessons / Quiz / Settings
+// ---------------------------------------------------------------------------
+
+export type MainTabParamList = {
+  HomeTab: NavigatorScreenParams<HomeStackParamList> | undefined;
+  LessonsTab: NavigatorScreenParams<LessonsStackParamList> | undefined;
+  QuizTab: NavigatorScreenParams<QuizStackParamList> | undefined;
+  SettingsTab: undefined;
+};
+
+/**
+ * `useNavigation()` gibi generic-free hook çağrılarının otomatik tip alması için.
+ * Bkz. https://reactnavigation.org/docs/typescript/#specifying-default-types-for-usenavigation-link-ref-etc
+ */
+declare global {
+  namespace ReactNavigation {
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- kalıtım yoluyla tip genişletme, üye eklemek gerekmiyor
+    interface RootParamList extends MainTabParamList {}
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Ekran prop yardımcıları — her ekran hem kendi stack'inin hem de üstündeki
+// tab navigator'ın navigation/route tiplerine composite olarak erişir.
+// ---------------------------------------------------------------------------
+
+export type HomeStackScreenProps<T extends keyof HomeStackParamList> = CompositeScreenProps<
+  NativeStackScreenProps<HomeStackParamList, T>,
+  BottomTabScreenProps<MainTabParamList, 'HomeTab'>
+>;
+
+export type LessonsStackScreenProps<T extends keyof LessonsStackParamList> = CompositeScreenProps<
+  NativeStackScreenProps<LessonsStackParamList, T>,
+  BottomTabScreenProps<MainTabParamList, 'LessonsTab'>
+>;
+
+export type QuizStackScreenProps<T extends keyof QuizStackParamList> = CompositeScreenProps<
+  NativeStackScreenProps<QuizStackParamList, T>,
+  BottomTabScreenProps<MainTabParamList, 'QuizTab'>
+>;
+
+export type SettingsTabScreenProps = BottomTabScreenProps<MainTabParamList, 'SettingsTab'>;
+
+export type MainTabScreenProps<T extends keyof MainTabParamList> = BottomTabScreenProps<MainTabParamList, T>;
+
+/**
+ * navigationRef gibi generic yerlerde ParamList'i somutlaştırmadan kısıtlamak
+ * için genel yardımcı (bkz. RootNavigator.tsx -> navigate helper).
+ */
+export type AppScreenParams<ParamList extends ParamListBase, RouteName extends keyof ParamList> = ParamList[RouteName];

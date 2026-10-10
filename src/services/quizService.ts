@@ -1,0 +1,1319 @@
+import type { VocabularyItem } from '@/types/vocabulary';
+import type {
+  AnswerOutcome,
+  LessonStage,
+  QuizAnswerRecord,
+  QuizHistoryEntry,
+  QuizQuestion,
+  QuizQuestionGroup,
+  QuizQuestionType,
+  QuizResultSummary,
+} from '@/types/quiz';
+import { CONJUGATIONS, PERSONS, hasConjugation } from '@data/conjugationData';
+import { GENDER_EXCEPTION_IDS, getNounGender, isPluralNoun } from '@data/nounData';
+import { ADJECTIVE_EXCEPTION_IDS, adjectiveKind, getAdjectiveForms, isAdjective, type AdjectiveNounKind } from '@data/adjectiveData';
+import { adjectivePhrase } from '@utils/adjective';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import { ALPHABET_GROUPS, ALPHABET_LETTERS } from '@data/alphabetData';
+import { buildLetterQuestionSpec, letterAsWord, type LetterQuestionSpec } from '@utils/alphabetQuiz';
+import type { GrammarRoute } from '@/types/lesson';
+import type { Dialogue, Story } from '@/types/reading';
+import { getDialogueById } from '@data/dialogueData';
+import { getStoryById } from '@data/storyData';
+import { dialogueLineId, readingLineAsWord, storySentenceId } from '@utils/reading';
+import { buildPastTenseTable, getParticiple } from '@utils/pastTense';
+import { ACCUSATIVE_FRAMES, accusativeDistractors, explainAccusative, toAccusative } from '@utils/accusative';
+import { gradeConjugatedForm, gradeTypedAnswer, isAcceptedGrade } from '@utils/answerMatch';
+import { isOrderableSentence, joinTokens, tokenizeSentence } from '@utils/sentenceOrder';
+import type { ScriptPreference } from '@/types/alphabet';
+import type { AppLanguage } from '@/types/profile';
+import { getMessages, type Messages } from '@/i18n';
+import { exampleTranslationOf, localized, meaningOf, pick } from '@utils/localize';
+import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
+import { fromSqlBool, getDatabase, runInTransaction, toDate, toMillis, toSqlBool } from './databaseService';
+import { shuffle } from '@utils/randomizers';
+import { PERFECT_QUIZ_BONUS_XP } from '@utils/xpCalculator';
+import { QUESTIONS_PER_QUIZ, WORD_MATCH_BLOCK_SIZE, QUIZ_HISTORY_MAX_AGE_DAYS } from '@utils/constants';
+
+const QUIZ_TYPE = 'mixed_a1';
+
+// ---------------------------------------------------------------------------
+// Yardımcılar
+// ---------------------------------------------------------------------------
+
+/**
+ * Aynı anlama gelen iki kelime aynı soruda şık olamaz — ikisi de "doğru" olurdu. Anlam aktif dilde karşılaştırılır.
+ * Yazılışı aynı iki kelime de olamaz ("Sto" masa/yüz, "Nedelja" hafta/pazar): Sırpça şıklı soruda aynı şık iki kez görünürdü.
+ */
+function pickDistractors(pool: VocabularyItem[], exclude: VocabularyItem, count: number, language: AppLanguage): VocabularyItem[] {
+  const usedMeanings = new Set([meaningOf(exclude, language)]);
+  const usedSpellings = new Set([exclude.serbian]);
+  const picked: VocabularyItem[] = [];
+  for (const item of shuffle(pool)) {
+    if (picked.length >= count) break;
+    const meaning = meaningOf(item, language);
+    if (item.id === exclude.id || usedMeanings.has(meaning) || usedSpellings.has(item.serbian)) continue;
+    usedMeanings.add(meaning);
+    usedSpellings.add(item.serbian);
+    picked.push(item);
+  }
+  return picked;
+}
+
+/**
+ * "Moje ime je ___" tipi cloze cümlesi üretir. Sadece tek kelimelik ve
+ * exampleSerbianFull içinde AYNEN (çekimsiz) geçen kelimeler için mümkündür —
+ * ör. fiiller genelde çekimli biçimde göründüğü için (imam, idem, učim...)
+ * uygun değildir; bu durumda null döner ve çağıran taraf multiple_choice'a
+ * geri düşer.
+ */
+export function buildClozeSentence(word: VocabularyItem): string | null {
+  if (word.serbian.includes(' ')) return null;
+
+  const tokens = word.exampleSerbianFull.split(/(\s+)/);
+  const target = word.serbian.toLowerCase();
+  const index = tokens.findIndex((token) => token.replace(/[.,!?;:]+$/, '').toLowerCase() === target);
+  if (index === -1) return null;
+
+  const trailingPunct = tokens[index].match(/[.,!?;:]+$/)?.[0] ?? '';
+  tokens[index] = `___${trailingPunct}`;
+  return tokens.join('');
+}
+
+let questionCounter = 0;
+function nextQuestionId(prefix: string): string {
+  questionCounter += 1;
+  return `${prefix}_${Date.now()}_${questionCounter}`;
+}
+
+// ---------------------------------------------------------------------------
+// Soru üretimi
+// ---------------------------------------------------------------------------
+
+function buildMultipleChoiceQuestion(word: VocabularyItem, pool: VocabularyItem[], optionCount: number, language: AppLanguage): QuizQuestion {
+  const distractors = pickDistractors(pool, word, optionCount - 1, language);
+  const options = shuffle([meaningOf(word, language), ...distractors.map((d) => meaningOf(d, language))]);
+  return {
+    id: nextQuestionId('mc'),
+    type: 'multiple_choice',
+    word,
+    options,
+    correctAnswer: meaningOf(word, language),
+  };
+}
+
+/** Karşılık verilir, Sırpçası seçilir: tanımanın ters yönü, yazmadan önceki basamak. */
+function buildTranslateChoiceQuestion(word: VocabularyItem, pool: VocabularyItem[], language: AppLanguage): QuizQuestion {
+  const distractors = pickDistractors(pool, word, 3, language);
+  return {
+    id: nextQuestionId('tc'),
+    type: 'translate_choice',
+    word,
+    options: shuffle([word.serbian, ...distractors.map((d) => d.serbian)]),
+    correctAnswer: word.serbian,
+  };
+}
+
+/**
+ * Şıklı bir soruyu Doğru/Yanlış önermesine çevirir: yarı olasılıkla doğru
+ * cevap, yarı olasılıkla şıklardan bir yanlış gösterilir. Şıklar zaten
+ * "makul ama yanlış" seçildiği için (aynı fiilin başka kişisi, ismin başka
+ * eki) yanlış önerme de tuzak taşır — rastgele bir kelime değil.
+ *
+ * Boşluklu soruda önerme cümlenin kendisidir ("mi govorim"); boşluksuz soruda
+ * kelimeye iliştirilen iddiadır ("Kafa = kahve", "Kafa → eril").
+ */
+function toTrueFalse(source: QuizQuestion, t: Messages): QuizQuestion | null {
+  const wrong = source.options.filter((option) => option !== source.correctAnswer);
+  if (wrong.length === 0) return null;
+  const isTrue = Math.random() < 0.5;
+  const shown = isTrue ? source.correctAnswer : wrong[Math.floor(Math.random() * wrong.length)];
+  const sentence = source.contextSentence?.includes('___') ? source.contextSentence : undefined;
+  const statement = (value: string) => (sentence ? sentence.replace('___', value) : `${source.word.serbian} = ${value}`);
+  const fix = isTrue ? undefined : t.exercise.trueFalseFix(statement(source.correctAnswer));
+  return {
+    id: nextQuestionId('tf'),
+    type: 'true_false',
+    word: source.word,
+    options: [t.exercise.trueLabel, t.exercise.falseLabel],
+    correctAnswer: isTrue ? t.exercise.trueLabel : t.exercise.falseLabel,
+    contextSentence: sentence?.replace('___', shown),
+    claim: sentence ? undefined : shown,
+    explanation: [fix, source.explanation].filter(Boolean).join(' ') || undefined,
+  };
+}
+
+function buildTrueFalseQuestion(word: VocabularyItem, pool: VocabularyItem[], t: Messages): QuizQuestion | null {
+  return toTrueFalse(buildMultipleChoiceQuestion(word, pool, 4, t.language), t);
+}
+
+function buildPronunciationQuestion(word: VocabularyItem, pool: VocabularyItem[], language: AppLanguage): QuizQuestion {
+  const distractors = pickDistractors(pool, word, 2, language);
+  const options = shuffle([meaningOf(word, language), ...distractors.map((d) => meaningOf(d, language))]);
+  return {
+    id: nextQuestionId('pron'),
+    type: 'pronunciation',
+    word,
+    options,
+    correctAnswer: meaningOf(word, language),
+  };
+}
+
+/**
+ * Kiril okuma sorusu. Şıklar Latin yazımındadır ve `correctAnswer` de Latin —
+ * karşılaştırma her zaman tek kaynak (Latin) üzerinden yapılır, Kiril yalnızca
+ * soru kökünde gösterim olarak üretilir.
+ */
+function buildScriptMatchQuestion(word: VocabularyItem, pool: VocabularyItem[], language: AppLanguage): QuizQuestion {
+  const distractors = pickDistractors(pool, word, 3, language);
+  const options = shuffle([word.serbian, ...distractors.map((d) => d.serbian)]);
+  return {
+    id: nextQuestionId('script'),
+    type: 'script_match',
+    word,
+    options,
+    correctAnswer: word.serbian,
+  };
+}
+
+/**
+ * Fiil çekimi sorusu: bir zamir + mastar verilir, doğru çekimli biçim istenir.
+ *
+ * Dikkat dağıtıcılar AYNI fiilin başka kişileridir, başka fiillerden değil —
+ * öğrencinin gerçek zorlandığı yer kişi ekleri (-m/-š/-mo/-te), hangi fiil
+ * olduğu değil. Başka fiilden şık koymak soruyu kolaylaştırır ve hiçbir şey
+ * öğretmez.
+ */
+function buildConjugationQuestion(word: VocabularyItem): QuizQuestion | null {
+  const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
+  if (!entry) {
+    return null;
+  }
+
+  const personLabel = PERSONS[Math.floor(Math.random() * PERSONS.length)];
+  const correctAnswer = entry.forms[personLabel.person];
+
+  // Moći gibi bazı fiillerde iki kişi aynı biçimi paylaşır ("mogu"); aynı
+  // metni iki şık olarak göstermemek için tekilleştiriyoruz.
+  const distinctForms = Array.from(new Set(PERSONS.map((p) => entry.forms[p.person])));
+  const distractors = shuffle(distinctForms.filter((form) => form !== correctAnswer)).slice(0, 3);
+  if (distractors.length < 2) {
+    return null;
+  }
+
+  return {
+    id: nextQuestionId('conj'),
+    type: 'conjugation',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: `${personLabel.pronoun} ___`,
+  };
+}
+
+/** Çekim sorusunun üretim hâli: şık yok, biçim yazılır (puanlama gradeConjugatedForm). */
+function buildConjugationTypingQuestion(word: VocabularyItem): QuizQuestion | null {
+  const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
+  if (!entry) return null;
+  const personLabel = PERSONS[Math.floor(Math.random() * PERSONS.length)];
+  return {
+    id: nextQuestionId('conjtype'),
+    type: 'conjugation_typing',
+    word,
+    options: [],
+    correctAnswer: entry.forms[personLabel.person],
+    contextSentence: `${personLabel.pronoun} ___`,
+  };
+}
+
+/**
+ * İsim cinsiyeti sorusu: kelime gösterilir, üç rod'dan doğrusu istenir.
+ *
+ * Şıklar her zaman üçünün TAMAMI (eril/dişil/nötr) — dikkat dağıtıcı seçmeye
+ * gerek yok, alan zaten üç elemanlı. Doğru cevap kuraldan ya da istisna
+ * listesinden gelir; ikisi de `getNounGender` içinde çözülür.
+ */
+function buildGenderQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  if (!noun) {
+    return null;
+  }
+
+  return {
+    id: nextQuestionId('gender'),
+    type: 'gender',
+    word,
+    options: shuffle([t.grammar.genderLabel.m, t.grammar.genderLabel.f, t.grammar.genderLabel.n]),
+    correctAnswer: t.grammar.genderLabel[noun.gender],
+    // İstisnada NEDEN'i, kuralda kuralın kendisini söyle — açıklamasız doğru
+    // cevap istisna kelimede hiçbir şey öğretmez.
+    explanation:
+      noun.source === 'exception'
+        ? t.language === 'en'
+          ? noun.noteEn
+          : noun.noteTr
+        : t.grammar.genderRuleExplain(word.serbian, t.grammar.genderLabel[noun.gender]),
+  };
+}
+
+/**
+ * Sıfatın eşleşebileceği isimler: tekil, tek kelimelik ve anlamca uyan
+ * (bkz. adjectiveData.AdjectiveNounKind). Çoğul isimler (cipele, vrata)
+ * dışarıda: tekil uyum kuralı onlara uymaz.
+ */
+function adjectiveNounPool(kind: AdjectiveNounKind): VocabularyItem[] {
+  const isClothes = (word: VocabularyItem) => word.category === 'body' && word.tags.includes('clothes');
+  const matches = (word: VocabularyItem): boolean => {
+    switch (kind) {
+      case 'thing':
+        return word.category === 'objects' || word.category === 'places' || isClothes(word);
+      case 'color':
+      case 'weight':
+        return word.category === 'objects' || isClothes(word);
+      case 'person':
+        return word.category === 'family';
+      case 'temperature':
+        return word.category === 'food' && (word.tags.includes('drink') || word.tags.includes('dish'));
+      case 'speed':
+        return word.tags.includes('transport') || word.tags.includes('technology');
+    }
+  };
+  return INITIAL_VOCABULARY.filter(
+    (word) =>
+      matches(word) &&
+      !word.serbian.includes(' ') &&
+      !isPluralNoun(word.id) &&
+      getNounGender(word.id, word.serbian, word.category) !== undefined,
+  );
+}
+
+/**
+ * Sıfat uyumu sorusu: sıfat verilir, isim boşluğun yanında ("___ jakna"),
+ * üç cins biçimden doğrusu istenir. Şıklar her zaman üç biçimin tamamı
+ * (cinsiyet sorusundaki gibi). Açıklama ismin cinsiyetini ve neden o eki
+ * aldığını söyler; istisna isimde (auto, deda) bunu ayrıca belirtir.
+ */
+function buildAdjectiveQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const forms = getAdjectiveForms(word.id, word.serbian);
+  const kind = adjectiveKind(word.id);
+  if (!forms || !kind) return null;
+  const pool = adjectiveNounPool(kind);
+  if (pool.length === 0) return null;
+  const nounWord = pool[Math.floor(Math.random() * pool.length)];
+  const noun = getNounGender(nounWord.id, nounWord.serbian, nounWord.category)!;
+  const nounText = nounWord.serbian.toLowerCase();
+
+  return {
+    id: nextQuestionId('adj'),
+    type: 'adjective',
+    word,
+    options: shuffle([forms.m, forms.f, forms.n]),
+    correctAnswer: forms[noun.gender],
+    contextSentence: `___ ${nounText}`,
+    explanation: t.grammar.adjective.explain(
+      nounText,
+      meaningOf(nounWord, t.language),
+      t.grammar.genderLabel[noun.gender],
+      adjectivePhrase(forms, noun.gender, nounText),
+      noun.source === 'exception',
+    ),
+  };
+}
+
+/**
+ * Geçmiş zaman sorusu: özne + yardımcı fiil verilir, doğru ORTAÇ istenir.
+ *
+ * Yardımcı fiil soru kökünde hazır verilir ("Ona je ___") çünkü öğretilmek
+ * istenen şey o değil — ortacın özneye uymasıdır. Dikkat dağıtıcılar aynı
+ * fiilin başka cinsiyet/sayı biçimleridir: zorluk tam olarak orada.
+ */
+function buildPastTenseQuestion(word: VocabularyItem): QuizQuestion | null {
+  const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
+  if (!entry) {
+    return null;
+  }
+
+  // Dönüşlü fiillerde "se" ortaca yapışık tutuluyor ("video se"); soru köküne
+  // eklenince "ona je videla se" gibi bozuk bir cümle çıkar (doğrusu "ona se
+  // videla"). Klitik sırası A1'in konusu değil — bu fiiller sorulmaz.
+  if (entry.infinitive.includes(' ')) {
+    return null;
+  }
+
+  const participle = getParticiple(entry.wordId, entry.infinitive);
+  if (!participle) {
+    return null;
+  }
+
+  // Yalnızca cinsiyeti zamirden okunan satırlar (on/ona/ono, oni/one/ona).
+  // "ja sam ___" sorusunda radio da radila da doğrudur — konuşanın cinsiyeti
+  // bilinmeden tek doğru cevap yoktur. 3. kişi satırları altı biçimin
+  // tamamını zaten kapsıyor.
+  const table = buildPastTenseTable(participle).filter((item) => item.participles.length === 3);
+  const row = table[Math.floor(Math.random() * table.length)];
+  const choice = row.participles[Math.floor(Math.random() * row.participles.length)];
+
+  // "radila" ve nötr çoğul "radila" gibi çakışan biçimler tek şık olmalı.
+  const distinctForms = Array.from(
+    new Set([participle.mSg, participle.fSg, participle.nSg, participle.mPl, participle.fPl, participle.nPl]),
+  );
+  const distractors = shuffle(distinctForms.filter((form) => form !== choice.form)).slice(0, 3);
+  if (distractors.length < 2) {
+    return null;
+  }
+
+  return {
+    id: nextQuestionId('past'),
+    type: 'past_tense',
+    word,
+    options: shuffle([choice.form, ...distractors]),
+    correctAnswer: choice.form,
+    contextSentence: `${row.pronoun.split('/')[choice.gender === 'f' ? 1 : choice.gender === 'n' ? 2 : 0] ?? row.pronoun} ${row.auxiliary} ___`,
+  };
+}
+
+function buildFillBlankQuestion(word: VocabularyItem, pool: VocabularyItem[], language: AppLanguage): QuizQuestion | null {
+  const sentence = buildClozeSentence(word);
+  if (!sentence) return null;
+
+  const distractors = pickDistractors(
+    pool.filter((item) => !item.serbian.includes(' ')),
+    word,
+    2,
+    language,
+  );
+  if (distractors.length < 2) return null;
+
+  const options = shuffle([word.serbian, ...distractors.map((d) => d.serbian)]);
+  return {
+    id: nextQuestionId('fb'),
+    type: 'fill_blank',
+    word,
+    options,
+    correctAnswer: word.serbian,
+    contextSentence: sentence,
+  };
+}
+
+/**
+ * Akuzatif sorusu: "Imam ___" + isim (yalın hâliyle ipucu olarak) → doğru hâl eki.
+ *
+ * Yalnızca yiyecek ve eşyalar sorulur: zaman isimleri (ponoć, godina...) de
+ * isim ama "Imam ponoć" anlamsız bir cümle. Dikkat dağıtıcılar aynı ismin
+ * başka ekleri (bkz. accusativeDistractors).
+ */
+/**
+ * Akuzatif sorusunun fiili ismin türüne göre seçilir: "Kupujem majicu" doğal,
+ * "Kupujem brata" saçma. Vücut bölümleri, zaman isimleri (ponoć, jesen) ve
+ * soyut kelimeler hiç sorulmaz — "Imam ponoć" gibi anlamsız cümle kurarlar.
+ */
+const ACCUSATIVE_VERBS_BY_KIND = {
+  thing: ['Imam', 'Vidim', 'Tražim', 'Kupujem'],
+  person: ['Imam', 'Vidim', 'Tražim'],
+  place: ['Tražim'],
+} as const;
+
+function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VERBS_BY_KIND | null {
+  if (word.category === 'food' || word.category === 'objects') return 'thing';
+  if (word.category === 'body' && word.tags.includes('clothes')) return 'thing';
+  if (word.category === 'family') return 'person';
+  if (word.category === 'places') return 'place';
+  return null;
+}
+
+function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const kind = accusativeKind(word);
+  if (!kind) return null;
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  if (!noun) return null;
+
+  const correctAnswer = toAccusative(word.serbian, noun).toLowerCase();
+  const distractors = accusativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  if (distractors.length < 2) return null;
+
+  const verbs: readonly string[] = ACCUSATIVE_VERBS_BY_KIND[kind];
+  const frames = ACCUSATIVE_FRAMES.filter((frame) => verbs.includes(frame.verb));
+  const frame = frames[Math.floor(Math.random() * frames.length)];
+  return {
+    id: nextQuestionId('acc'),
+    type: 'accusative',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: `${frame.verb} ___`,
+    explanation: explainAccusative(t, word.serbian, noun),
+  };
+}
+
+/** Karşılığı verilir, Sırpçası klavyeyle yazılır — tanımak değil hatırlamak. */
+const TYPING_MAX_LENGTH = 20;
+
+function buildTypingQuestion(word: VocabularyItem): QuizQuestion | null {
+  if (word.serbian.length > TYPING_MAX_LENGTH) return null;
+  return {
+    id: nextQuestionId('type'),
+    type: 'typing',
+    word,
+    options: [],
+    correctAnswer: word.serbian,
+  };
+}
+
+/** Dinlediğin kelimeyi yaz — yazma sorusunun kulak versiyonu, aynı puanlama. */
+function buildDictationQuestion(word: VocabularyItem): QuizQuestion | null {
+  if (word.serbian.length > TYPING_MAX_LENGTH) return null;
+  return { id: nextQuestionId('dict'), type: 'dictation', word, options: [], correctAnswer: word.serbian };
+}
+
+type TileType = 'sentence_order' | 'translate_bank' | 'reverse_bank' | 'listen_order';
+
+/**
+ * Kelime bankası soruları — hepsi aynı mekanik (kutucukları sıraya diz),
+ * farkı ne gösterildiği ve kutucukların dili:
+ *
+ * - sentence_order: çeviri cümlesi görünür, Sırpça kutucuklar, dikkat dağıtıcı yok
+ * - translate_bank: çeviri cümlesi görünür, Sırpça kutucuklar + 3 fazla kelime
+ * - reverse_bank:   Sırpça cümle görünür, arayüz dilinde kutucuklar + 3 fazla kelime
+ * - listen_order:   yalnızca ses, Sırpça kutucuklar
+ *
+ * Fazla kelimeler başka örnek cümlelerden gelir ve büyük harfle başlayan hiçbir
+ * kelime seçilmez: cümle başı ya da özel isim (Beogradu, Pazar, Türkiye'den)
+ * olsun, büyük harf onu "başka cümleden geldim" diye ele verirdi.
+ */
+const TILE_DISTRACTOR_COUNT = 3;
+
+/** Unicode harf özellik regex'i (\p{Lu}) Babel/Hermes'te sorunlu; küçük harfe çevirince değişen harf büyüktür. */
+function startsUppercase(token: string): boolean {
+  const first = token.charAt(0);
+  return first !== first.toLowerCase();
+}
+
+function tileDistractors(correct: string[], sentences: string[], count: number): string[] {
+  const taken = new Set(correct.map((token) => token.toLowerCase()));
+  const candidates: string[] = [];
+  for (const sentence of shuffle(sentences)) {
+    for (const token of tokenizeSentence(sentence)) {
+      const key = token.toLowerCase();
+      if (taken.has(key) || startsUppercase(token)) continue;
+      taken.add(key);
+      candidates.push(token);
+    }
+    if (candidates.length >= count * 3) break;
+  }
+  return shuffle(candidates).slice(0, count);
+}
+
+function buildTileQuestion(word: VocabularyItem, type: TileType, pool: VocabularyItem[], language: AppLanguage): QuizQuestion | null {
+  const sentenceOf = (item: VocabularyItem) =>
+    type === 'reverse_bank' ? exampleTranslationOf(item, language) : item.exampleSerbianFull;
+  const source = sentenceOf(word);
+  if (!isOrderableSentence(source)) return null;
+  const tokens = tokenizeSentence(source);
+  const correctAnswer = joinTokens(tokens);
+
+  const withDistractors = type === 'translate_bank' || type === 'reverse_bank';
+  const otherSentences = pool
+    .filter((item) => item.id !== word.id)
+    .map(sentenceOf);
+  const extras = withDistractors ? tileDistractors(tokens, otherSentences, TILE_DISTRACTOR_COUNT) : [];
+
+  // Fazla kelime yoksa karıştırma tesadüfen doğru sırayı verebilir; o zaman
+  // soru sorulmamış olur.
+  let options = shuffle([...tokens, ...extras]);
+  for (let attempt = 0; attempt < 5 && joinTokens(options) === correctAnswer; attempt++) {
+    options = shuffle([...tokens, ...extras]);
+  }
+  if (joinTokens(options) === correctAnswer) return null;
+
+  return { id: nextQuestionId(type), type, word, options, correctAnswer };
+}
+
+/**
+ * Dinle ve tekrarla: örnek cümle dinletilir, kullanıcı sesli tekrar eder ve
+ * söylediğini onaylar. PUANLANMAZ — gerçek telaffuz tanıma native modül ister
+ * ve Expo Go'yu kapatırdı. Cevap cümlenin kendisidir; onay onu doldurur.
+ */
+function buildSpeakQuestion(word: VocabularyItem): QuizQuestion | null {
+  if (!isOrderableSentence(word.exampleSerbianFull)) return null;
+  return {
+    id: nextQuestionId('speak'),
+    type: 'speak',
+    word,
+    options: [],
+    correctAnswer: word.exampleSerbianFull,
+  };
+}
+
+function buildWordMatchGroup(blockWords: VocabularyItem[], language: AppLanguage): QuizQuestionGroup {
+  const translations = blockWords.map((w) => meaningOf(w, language));
+  const questions: QuizQuestion[] = blockWords.map((word) => ({
+    id: nextQuestionId('match'),
+    type: 'word_match',
+    word,
+    options: translations,
+    correctAnswer: meaningOf(word, language),
+  }));
+  return { type: 'word_match', questions };
+}
+
+/**
+ * 12 soruluk bir quiz oturumu üretir: 1 word_match bloğu (4 kelime, 4 soru
+ * olarak tek grupta işlenir — sürükle-bırak hepsini aynı anda gösterir) +
+ * 8 tekli soru (multiple_choice / pronunciation / fill_blank karışık).
+ * Kategori en az 12 farklı kelime içermelidir (mevcut 5 kategorinin hepsi
+ * 20-30 kelime ile bu şartı fazlasıyla karşılıyor).
+ */
+export interface QuizGenerationOptions {
+  /**
+   * Şıkların, çeviri kutucuklarının ve açıklamaların dili. Varsayılan Türkçe;
+   * ekranlar `buildQuizOptions` üzerinden profildeki dili geçirir.
+   */
+  language?: AppLanguage;
+  /**
+   * Kiril okuma sorusu eklensin mi. Varsayılan false: alfabe tercihi Latin olan
+   * kullanıcı Kiril'i hiç görmemiştir, ona bu soruyu sormak cezalandırma olur.
+   * QuizScreen tercihi okuyup geçirir.
+   */
+  includeScriptMatch?: boolean;
+  /**
+   * Fiil çekimi sorusu eklensin mi. Yalnızca kelime havuzu çekimi olan fiil
+   * içeriyorsa anlamlı — QuizScreen kategoriye bakıp karar verir.
+   */
+  includeConjugation?: boolean;
+  /** İsim cinsiyeti sorusu eklensin mi (kelime havuzunda isim varsa). */
+  includeGender?: boolean;
+  /** Geçmiş zaman sorusu eklensin mi (kelime havuzunda çekimi olan fiil varsa). */
+  includePastTense?: boolean;
+  /** Akuzatif sorusu eklensin mi (kelime havuzunda yiyecek/eşya ismi varsa). */
+  includeAccusative?: boolean;
+  /** Sıfat uyumu sorusu eklensin mi (kelime havuzunda sıfat varsa). */
+  includeAdjective?: boolean;
+  /** Klavyeyle yazma sorusu. */
+  includeTyping?: boolean;
+  /** Cümle kurma (kelime sıralama) sorusu. */
+  includeSentenceOrder?: boolean;
+  /**
+   * Genel (gramer dışı) soru tipleri — verilirse includeTyping /
+   * includeSentenceOrder yerine bu liste kullanılır. Ders seviyeleri bunu
+   * doldurur (bkz. utils/difficulty.ts).
+   */
+  generalTypes?: QuizQuestionType[];
+  /** 4'lü eşleştirme bloğu olsun mu (varsayılan: evet). Seviye 4-5'te yok. */
+  includeWordMatch?: boolean;
+  /**
+   * Çok aşamalı ders oturumu (dinleme → çeviri → dilbilgisi → konuşma → mini
+   * quiz). Verilirse soru dağılımı ve tip bayrakları yok sayılır, sıra sabittir
+   * (bkz. generateLessonFlow).
+   */
+  lessonFlow?: boolean;
+  /** Dilbilgisi dersinin sonundaki konu testi (bkz. generateGrammarQuiz); verilirse kelime havuzu yok sayılır. */
+  grammarQuiz?: GrammarRoute;
+  /** Quiz sekmesindeki prezent quizi (bkz. generatePresentQuiz); verilirse kelime havuzu yok sayılır. */
+  presentQuiz?: boolean;
+  /** Diyalog dersinin alıştırması (bkz. generateDialogueQuiz); verilirse kelime havuzu yok sayılır. */
+  dialogueId?: string;
+  /** Hikâye dersinin alıştırması (bkz. generateStoryQuiz); verilirse kelime havuzu yok sayılır. */
+  storyId?: string;
+  /** false: dinleme ve konuşma soruları üretilmez ("Şu an dinleyemiyorum"). */
+  audioEnabled?: boolean;
+  /** Ders akışında konuşma adımı (false: ücretsiz planın günlük konuşma hakkı bitti). */
+  speakingEnabled?: boolean;
+  /**
+   * Dikkat dağıtıcıların seçileceği havuz. Varsayılan: sorulan kelimelerin
+   * kendisi. Zayıf kelime quizinde sorulan kelime az olabilir (4-5); şıklar
+   * tüm kelime listesinden seçilmezse 4 şıklı soru kurulamaz.
+   */
+  distractorPool?: VocabularyItem[];
+}
+
+/**
+ * Ekranların (kategori quizi, ders quizi, zayıf kelime quizi) ortak seçenek
+ * üreticisi. Tek yerde olması bilinçli: `includePastTense` bir kez ekran ile
+ * useQuiz arasındaki bir katmanda düşmüş ve geçmiş zaman soruları hiç
+ * üretilmemişti — bayrakları katman katman elle taşımak bu hatayı davet ediyor.
+ */
+export interface QuizOptionSettings {
+  language: AppLanguage;
+  /** 1-5; seviyesiz quizler DEFAULT_QUIZ_LEVEL. */
+  level?: number;
+  /** false: "Şu an dinleyemiyorum" — dinleme soruları üretilmez. */
+  audioEnabled?: boolean;
+  distractorPool?: VocabularyItem[];
+  /** false: ücretsiz planın günlük konuşma hakkı bitti — ders akışına konuşma adımı girmez. */
+  speakingEnabled?: boolean;
+  /** Kelime dersinin ilk oturumu: çok aşamalı akış (bkz. generateLessonFlow). */
+  lessonFlow?: boolean;
+  /** Dilbilgisi dersinin konu testi. */
+  grammarQuiz?: GrammarRoute;
+  /** Quiz sekmesindeki prezent quizi. */
+  presentQuiz?: boolean;
+  /** Diyalog dersinin alıştırması. */
+  dialogueId?: string;
+  /** Hikâye dersinin alıştırması. */
+  storyId?: string;
+}
+
+export function buildQuizOptions(
+  words: VocabularyItem[],
+  scriptPreference: ScriptPreference,
+  {
+    language,
+    level = DEFAULT_QUIZ_LEVEL,
+    audioEnabled = true,
+    speakingEnabled = true,
+    distractorPool,
+    lessonFlow = false,
+    grammarQuiz,
+    presentQuiz,
+    dialogueId,
+    storyId,
+  }: QuizOptionSettings,
+): QuizGenerationOptions {
+  if (grammarQuiz) return { language, grammarQuiz };
+  if (presentQuiz) return { language, presentQuiz };
+  if (dialogueId) return { language, audioEnabled, dialogueId };
+  if (storyId) return { language, audioEnabled, storyId };
+  if (lessonFlow) return { language, lessonFlow, audioEnabled, speakingEnabled, distractorPool };
+  const profile = levelProfile(level, audioEnabled);
+  const grammar = profile.includeGrammar;
+  const hasVerb = words.some((word) => hasConjugation(word.id));
+  return {
+    language,
+    // Kiril okuma tanıma sorusu; üretim seviyelerinde (4-5) yeri yok.
+    includeScriptMatch: scriptPreference !== 'latin' && level <= 3,
+    includeConjugation: grammar && hasVerb,
+    includePastTense: grammar && hasVerb,
+    includeGender: grammar && words.some((word) => getNounGender(word.id, word.serbian, word.category) !== undefined),
+    includeAccusative: grammar && words.some((word) => accusativeKind(word) !== null),
+    includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
+    generalTypes: profile.generalTypes,
+    includeWordMatch: profile.includeWordMatch,
+    distractorPool,
+  };
+}
+
+/**
+ * Soru dağılımı (12 soruluk quizde 8 tekli soru):
+ *
+ * 1. Gramer tipleri (geçmiş zaman, çekim, akuzatif, cinsiyet) önce ve yalnızca
+ *    UYGUN kelimelere atanır. Eskiden tip kelimeye körlemesine atanıyor, fiil
+ *    olmayan kelimeye düşen geçmiş zaman sorusu sessizce çoktan seçmeliye
+ *    dönüyordu — gerçek sıklık kâğıttakinin çok altındaydı.
+ * 2. Her gramer tipi en fazla GRAMMAR_QUOTA_PER_TYPE soru alır ve tur tur
+ *    dağıtılır (önce her tipe 1, sonra 2.). Toplam gramer sorusu tekli
+ *    soruların yarısını geçmez; kelime bilgisi quizin omurgası kalır.
+ * 3. Geçmiş zaman sıranın başında: en yeni ve en az pratik edilen modül, ilk
+ *    turda kotaya takılmasın diye öne alındı. Fiil quizinde sonuç: 2 geçmiş
+ *    zaman + 2 çekim + 4 kelime sorusu.
+ * 4. Kalan kelimeler genel tiplere döngüyle dağılır.
+ */
+const GRAMMAR_QUOTA_PER_TYPE = 2;
+
+type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'accusative' | 'gender';
+
+const GRAMMAR_BUILDERS: Record<GrammarType, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
+  past_tense: buildPastTenseQuestion,
+  conjugation: buildConjugationQuestion,
+  adjective: buildAdjectiveQuestion,
+  accusative: buildAccusativeQuestion,
+  gender: buildGenderQuestion,
+};
+
+/**
+ * Ders akışında hangi dilbilgisi sorulur. Müfredat sırasına bağlı: kural,
+ * kendi dersi ÖNCE geldiyse sorulur. Çekim (u2_l2) fiil derslerinden, cinsiyet
+ * (u4_l1) yiyecek/eşya derslerinden önce. Akuzatif eşya derslerinden SONRA
+ * geldiği, sayılar ünitesi de cinsiyetten önce geldiği için onlarda aşama yok.
+ * 7-10. ünitelerin isimleri (durumlar, aile, vücut, takvim, yerler) bütün
+ * kurallardan sonra geliyor; onlarda da cinsiyet sorulur.
+ */
+const LESSON_GENDER_CATEGORIES = new Set([
+  'food',
+  'objects',
+  'family',
+  'body',
+  'calendar',
+  'places',
+  'restaurant',
+  'health',
+  'shopping',
+  'travel',
+]);
+
+function lessonGrammarType(words: VocabularyItem[]): 'conjugation' | 'adjective' | 'gender' | null {
+  if (words.some((word) => hasConjugation(word.id))) return 'conjugation';
+  // Sıfat dersleri (u9_l4-l6) sıfat uyumu dersinden (u9_adj) sonra gelir.
+  if (words.some((word) => isAdjective(word.id))) return 'adjective';
+  if (words.some((word) => LESSON_GENDER_CATEGORIES.has(word.category))) return 'gender';
+  return null;
+}
+
+const LESSON_GRAMMAR_QUESTIONS = 2;
+const LESSON_LISTENING_QUESTIONS = 2;
+const LESSON_QUIZ_SINGLES = 3;
+
+/**
+ * Kelime dersinin ilk oturumu — kartlarla tanıtımdan hemen sonra, sabit sırayla:
+ * dinleme → çeviri (iki yön) → dilbilgisi (kural kartıyla) → konuşma → mini
+ * quiz (eşleştirme + çoktan seçmeli). Tanıtım ile pratik aynı oturumda:
+ * ders ancak bu oturum bitince tamamlanır. Yanlışlar yine sona eklenir
+ * (oturum motoru), karıştırılmaz — aşama sırası öğretimin kendisi.
+ */
+export function generateLessonFlow(words: VocabularyItem[], options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
+  const language = options.language ?? 'tr';
+  const t = getMessages(language);
+  const audio = options.audioEnabled ?? true;
+  const pool = options.distractorPool ?? words;
+  const groups: QuizQuestionGroup[] = [];
+  if (words.length === 0) return groups;
+
+  const push = (stage: LessonStage, question: QuizQuestion | null) => {
+    if (question) groups.push({ type: question.type, questions: [question], stage });
+  };
+  // Aşamalar mümkün olduğunca farklı kelimeleri sorsun: sıradaki kelime döngüyle.
+  const order = shuffle(words);
+  let cursor = 0;
+  const nextWord = () => order[cursor++ % order.length];
+  /** Tipin uyduğu ilk kelimeyle kurar (ör. cümlesi sıralanabilir olan). */
+  const firstFitting = (build: (word: VocabularyItem) => QuizQuestion | null) => {
+    for (const word of shuffle(words)) {
+      const question = build(word);
+      if (question) return question;
+    }
+    return null;
+  };
+
+  if (audio) {
+    for (let i = 0; i < Math.min(LESSON_LISTENING_QUESTIONS, words.length); i++) {
+      push('listening', buildPronunciationQuestion(nextWord(), pool, language));
+    }
+  }
+
+  push('translation', firstFitting((word) => buildTileQuestion(word, 'translate_bank', pool, language)) ?? buildTypingQuestion(nextWord()));
+  push('translation', firstFitting((word) => buildTileQuestion(word, 'reverse_bank', pool, language)));
+
+  const grammarType = lessonGrammarType(words);
+  if (grammarType) {
+    let asked = 0;
+    for (const word of shuffle(words)) {
+      if (asked >= LESSON_GRAMMAR_QUESTIONS) break;
+      const question = GRAMMAR_BUILDERS[grammarType](word, t);
+      if (!question) continue;
+      if (asked === 0) question.tip = t.lessonFlow.tips[grammarType];
+      push('grammar', question);
+      asked++;
+    }
+  }
+
+  if (audio && options.speakingEnabled !== false) push('speaking', firstFitting(buildSpeakQuestion));
+
+  const quizWords = shuffle(words);
+  if (quizWords.length >= WORD_MATCH_BLOCK_SIZE) {
+    groups.push({ ...buildWordMatchGroup(quizWords.slice(0, WORD_MATCH_BLOCK_SIZE), language), stage: 'quiz' });
+  }
+  // Mini quiz tek tipten oluşmasın: iki yönde tanıma + doğru/yanlış.
+  const quizBuilders = [
+    (word: VocabularyItem) => buildMultipleChoiceQuestion(word, pool, 4, language),
+    (word: VocabularyItem) => buildTranslateChoiceQuestion(word, pool, language),
+    (word: VocabularyItem) => buildTrueFalseQuestion(word, pool, t),
+  ];
+  quizWords.slice(WORD_MATCH_BLOCK_SIZE, WORD_MATCH_BLOCK_SIZE + LESSON_QUIZ_SINGLES).forEach((word, index) => {
+    push('quiz', quizBuilders[index % quizBuilders.length](word));
+  });
+  // 4'ten az kelimeli derste eşleştirme kurulamaz; mini quiz yine boş kalmasın.
+  if (!groups.some((group) => group.stage === 'quiz')) push('quiz', buildMultipleChoiceQuestion(nextWord(), pool, 4, language));
+  return groups;
+}
+
+/** Dilbilgisi dersinin sonundaki konu testinin uzunluğu. */
+export const GRAMMAR_QUIZ_LENGTH = 12;
+/**
+ * Kural testlerinde (alfabe hariç) bu kadar soru Doğru/Yanlış önermesine
+ * çevrilir: aynı kural iki ayrı beceriyle sınanır — doğru biçimi seçmek ve
+ * yanlış biçimi fark etmek ("mi govorim" neden yanlış?).
+ */
+const GRAMMAR_QUIZ_TRUE_FALSE = 4;
+const ALPHABET_LETTER_QUESTIONS_PER_DIRECTION = 4;
+/** Sıfat testinde düzensiz sıfatlardan (topao, težak, beo) en az bu kadar sorulur. */
+const ADJECTIVE_QUIZ_MIN_EXCEPTIONS = 2;
+/** Cinsiyet testinde istisnalardan en az bu kadar sorulur — kuralın yanıldığı yer tam da öğretilen şey. */
+const GENDER_QUIZ_MIN_EXCEPTIONS = 3;
+
+function letterQuestion(spec: LetterQuestionSpec, t: Messages): QuizQuestion {
+  const { letter } = spec;
+  const sound = t.language === 'en' ? letter.soundEn : letter.soundTr;
+  const note = t.language === 'en' ? letter.noteEn : letter.noteTr;
+  return {
+    id: nextQuestionId('letter'),
+    type: spec.direction === 'to_latin' ? 'letter_to_latin' : 'letter_to_cyrillic',
+    word: letterAsWord(letter),
+    options: spec.options,
+    correctAnswer: spec.correctAnswer,
+    contextSentence: spec.prompt,
+    explanation: t.alphabetQuiz.explain(letter.cyrillic, letter.latin, sound, note),
+  };
+}
+
+function alphabetQuiz(t: Messages, language: AppLanguage): QuizQuestion[] {
+  const byGroup = (id: string) => ALPHABET_GROUPS.find((group) => group.id === id)?.letters ?? [];
+  // Kiril → Latin: tuzak ve yeni harfler öncelikli ("zaten bildiğin" harfi sormak bir şey ölçmez).
+  const hard = shuffle([...byGroup('false_friend'), ...byGroup('new')]);
+  const toLatin = hard.slice(0, ALPHABET_LETTER_QUESTIONS_PER_DIRECTION);
+  const toCyrillic = shuffle(ALPHABET_LETTERS.filter((letter) => !toLatin.includes(letter))).slice(
+    0,
+    ALPHABET_LETTER_QUESTIONS_PER_DIRECTION,
+  );
+  const questions = [
+    ...toLatin.map((letter) => letterQuestion(buildLetterQuestionSpec(letter, 'to_latin', ALPHABET_LETTERS), t)),
+    ...toCyrillic.map((letter) => letterQuestion(buildLetterQuestionSpec(letter, 'to_cyrillic', ALPHABET_LETTERS), t)),
+  ];
+  // Kalan sorular kelime okuma: harfleri bir arada okuyabilmek asıl hedef.
+  const readable = shuffle(INITIAL_VOCABULARY.filter((word) => !word.serbian.includes(' ') && word.serbian.length >= 4));
+  for (const word of readable.slice(0, GRAMMAR_QUIZ_LENGTH - questions.length)) {
+    questions.push(buildScriptMatchQuestion(word, INITIAL_VOCABULARY, language));
+  }
+  return questions;
+}
+
+/** Kelimeleri sırayla dener, kurulabilen ilk `count` soruyu döner (her kelime en fazla bir kez). */
+function firstQuestions(words: VocabularyItem[], count: number, build: (word: VocabularyItem) => QuizQuestion | null): QuizQuestion[] {
+  const questions: QuizQuestion[] = [];
+  for (const word of words) {
+    if (questions.length >= count) break;
+    const question = build(word);
+    if (question) questions.push(question);
+  }
+  return questions;
+}
+
+/**
+ * Dilbilgisi dersinin sonundaki GRAMMAR_QUIZ_LENGTH (12) soruluk konu testi: ders ne öğrettiyse onu
+ * sorar. Kelime havuzu dersin kelimeleri değil tüm liste — dilbilgisi dersinin
+ * kendi kelimesi yok, kural her uygun kelimede sınanır.
+ */
+export function generateGrammarQuiz(route: GrammarRoute, options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
+  const language = options.language ?? 'tr';
+  const t = getMessages(language);
+  const pool = shuffle(INITIAL_VOCABULARY);
+  let questions: QuizQuestion[];
+
+  switch (route) {
+    case 'Alphabet':
+      questions = alphabetQuiz(t, language);
+      break;
+    case 'Conjugation':
+      questions = firstQuestions(pool, GRAMMAR_QUIZ_LENGTH, buildConjugationQuestion);
+      break;
+    case 'PastTense':
+      questions = firstQuestions(pool, GRAMMAR_QUIZ_LENGTH, buildPastTenseQuestion);
+      break;
+    case 'Gender': {
+      const exceptions = pool.filter((word) => GENDER_EXCEPTION_IDS.includes(word.id));
+      const rest = pool.filter((word) => !GENDER_EXCEPTION_IDS.includes(word.id));
+      questions = firstQuestions(
+        [...exceptions.slice(0, GENDER_QUIZ_MIN_EXCEPTIONS), ...rest],
+        GRAMMAR_QUIZ_LENGTH,
+        (word) => buildGenderQuestion(word, t),
+      );
+      break;
+    }
+    case 'Adjective': {
+      const exceptions = pool.filter((word) => ADJECTIVE_EXCEPTION_IDS.includes(word.id));
+      const rest = pool.filter((word) => isAdjective(word.id) && !ADJECTIVE_EXCEPTION_IDS.includes(word.id));
+      questions = firstQuestions(
+        [...exceptions.slice(0, ADJECTIVE_QUIZ_MIN_EXCEPTIONS), ...rest],
+        GRAMMAR_QUIZ_LENGTH,
+        (word) => buildAdjectiveQuestion(word, t),
+      );
+      break;
+    }
+    case 'Accusative':
+      questions = firstQuestions(pool, GRAMMAR_QUIZ_LENGTH, (word) => buildAccusativeQuestion(word, t));
+      break;
+  }
+  if (route !== 'Alphabet') {
+    questions = shuffle(questions).map((question, index) =>
+      index < GRAMMAR_QUIZ_TRUE_FALSE ? (toTrueFalse(question, t) ?? question) : question,
+    );
+  }
+  return shuffle(questions).map((question) => ({ type: question.type, questions: [question] }));
+}
+
+/** Prezent quizinde her biçimden kaç soru: şıklı + doğru/yanlış + yazma. */
+export const PRESENT_QUIZ_MIX = { choice: 4, trueFalse: 4, typing: 4 } as const;
+/** Düzensiz fiillerden en az bu kadar — ezberlenmesi gereken asıl yer orası. */
+export const PRESENT_QUIZ_MIN_IRREGULAR = 3;
+
+/**
+ * Quiz sekmesindeki şimdiki zaman quizi: 12 farklı fiil, önce tanıma (şıklı
+ * çekim + doğru/yanlış önermesi, karışık), sonra üretim (biçimi yaz). Yazma
+ * sonda: önce aynı biçimleri görmek, yazarken hatırlamayı kolaylaştırır.
+ */
+export function generatePresentQuiz(options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
+  const t = getMessages(options.language ?? 'tr');
+  const isIrregular = (word: VocabularyItem) =>
+    CONJUGATIONS.find((entry) => entry.wordId === word.id)?.regularity !== 'regular';
+  const verbs = shuffle(INITIAL_VOCABULARY.filter((word) => hasConjugation(word.id)));
+  const irregular = verbs.filter(isIrregular);
+  const picked = shuffle([
+    ...irregular.slice(0, PRESENT_QUIZ_MIN_IRREGULAR),
+    ...verbs.filter((word) => !irregular.slice(0, PRESENT_QUIZ_MIN_IRREGULAR).includes(word)),
+  ].slice(0, PRESENT_QUIZ_MIX.choice + PRESENT_QUIZ_MIX.trueFalse + PRESENT_QUIZ_MIX.typing));
+
+  const recognition: QuizQuestion[] = [];
+  const typing: QuizQuestion[] = [];
+  picked.forEach((word, index) => {
+    if (index < PRESENT_QUIZ_MIX.typing) {
+      const question = buildConjugationTypingQuestion(word);
+      if (question) typing.push(question);
+      return;
+    }
+    const choice = buildConjugationQuestion(word);
+    if (!choice) return;
+    const asTrueFalse = index < PRESENT_QUIZ_MIX.typing + PRESENT_QUIZ_MIX.trueFalse;
+    recognition.push(asTrueFalse ? (toTrueFalse(choice, t) ?? choice) : choice);
+  });
+  return [...shuffle(recognition), ...typing].map((question) => ({ type: question.type, questions: [question] }));
+}
+
+// ---------------------------------------------------------------------------
+// Okuma dersleri (diyalog, hikâye)
+// ---------------------------------------------------------------------------
+
+/** "Sıradaki cevap" sorusunda gösterilen önceki replik sayısı — tek replik bağlamı çoğu zaman yetmiyor. */
+export const DIALOGUE_CONTEXT_LINES = 2;
+
+/**
+ * Okuma metninin cümlelerinden çeviri soruları: iki yönde kelime bankası +
+ * (ses açıksa) dinle-diz, her biri FARKLI bir cümleyle. Fazla kutucuklar aynı
+ * metnin başka cümlelerinden gelir — başka konudan bir kelime kolayca elenirdi.
+ */
+function readingTranslationGroups(lines: VocabularyItem[], language: AppLanguage, audio: boolean): QuizQuestionGroup[] {
+  const groups: QuizQuestionGroup[] = [];
+  const used = new Set<string>();
+  const build = (type: TileType, stage: LessonStage) => {
+    for (const line of shuffle(lines)) {
+      if (used.has(line.id)) continue;
+      const question = buildTileQuestion(line, type, lines, language);
+      if (!question) continue;
+      used.add(line.id);
+      groups.push({ type, questions: [question], stage });
+      return;
+    }
+  };
+  build('translate_bank', 'translation');
+  build('reverse_bank', 'translation');
+  if (audio) build('listen_order', 'listening');
+  return groups;
+}
+
+/**
+ * Diyalog alıştırması: önce `replyDistractors` taşıyan her öğrenci repliği
+ * için diyalog sırasıyla "sıradaki cevabı seç" (sıra korunur — sohbeti baştan
+ * sona bir kez daha yürümek öğretimin kendisi), sonra çeviri soruları.
+ */
+export function generateDialogueQuiz(dialogue: Dialogue, options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
+  const language = options.language ?? 'tr';
+  const t = getMessages(language);
+  const words = dialogue.lines.map((line, index) => readingLineAsWord(dialogueLineId(dialogue.id, index), line));
+  const other = localized(dialogue, 'other', language);
+  const groups: QuizQuestionGroup[] = [];
+
+  dialogue.lines.forEach((line, index) => {
+    if (index === 0 || line.role !== 'you' || !line.replyDistractors?.length) return;
+    const context = dialogue.lines.slice(Math.max(0, index - DIALOGUE_CONTEXT_LINES), index);
+    const question: QuizQuestion = {
+      id: nextQuestionId('reply'),
+      type: 'dialogue_reply',
+      word: words[index],
+      options: shuffle([line.serbian, ...line.replyDistractors]),
+      correctAnswer: line.serbian,
+      // İnceleme ekranı hangi replikten sonra sorulduğunu buradan gösterir.
+      contextSentence: context[context.length - 1].serbian,
+      passage: context.map((previous) => ({
+        text: previous.serbian,
+        speaker: previous.role === 'you' ? t.reading.you : other,
+        isYou: previous.role === 'you',
+      })),
+      explanation: t.feedback.meaning(meaningOf(line, language)),
+    };
+    groups.push({ type: question.type, questions: [question], stage: 'dialogue' });
+  });
+
+  return [...groups, ...readingTranslationGroups(words, language, options.audioEnabled ?? true)];
+}
+
+/**
+ * Hikâye alıştırması: anlama soruları hikâyedeki sırayla (metni baştan sona
+ * izler), sonra çeviri soruları. Anlama sorusunda metnin tamamı gösterilir —
+ * ölçülen şey metni anlamak, ezberlemek değil.
+ */
+export function generateStoryQuiz(story: Story, options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
+  const language = options.language ?? 'tr';
+  const t = getMessages(language);
+  const words = story.sentences.map((sentence, index) => readingLineAsWord(storySentenceId(story.id, index), sentence));
+  const passage = story.sentences.map((sentence) => ({ text: sentence.serbian }));
+
+  const groups: QuizQuestionGroup[] = story.questions.map((item) => {
+    const options = pick(language, item.optionsTr, item.optionsEn);
+    const evidence = story.sentences[item.evidence];
+    const question: QuizQuestion = {
+      id: nextQuestionId('comprehension'),
+      type: 'reading_comprehension',
+      word: words[item.evidence],
+      options: shuffle(options),
+      correctAnswer: options[0],
+      contextSentence: localized(item, 'prompt', language),
+      passage,
+      passageHighlight: item.evidence,
+      explanation: t.reading.evidence(evidence.serbian, meaningOf(evidence, language)),
+    };
+    return { type: question.type, questions: [question], stage: 'comprehension' as const };
+  });
+
+  return [...groups, ...readingTranslationGroups(words, language, options.audioEnabled ?? true)];
+}
+
+export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
+  if (options.grammarQuiz) return generateGrammarQuiz(options.grammarQuiz, options);
+  if (options.presentQuiz) return generatePresentQuiz(options);
+  if (options.dialogueId) {
+    const dialogue = getDialogueById(options.dialogueId);
+    return dialogue ? generateDialogueQuiz(dialogue, options) : [];
+  }
+  if (options.storyId) {
+    const story = getStoryById(options.storyId);
+    return story ? generateStoryQuiz(story, options) : [];
+  }
+  if (options.lessonFlow) return generateLessonFlow(words, options);
+  const drawCount = Math.min(QUESTIONS_PER_QUIZ, words.length);
+  const drawn = shuffle(words).slice(0, drawCount);
+
+  const language = options.language ?? 'tr';
+  const t = getMessages(language);
+  const wantsWordMatch = options.includeWordMatch ?? true;
+  const wordMatchWords = wantsWordMatch ? drawn.slice(0, Math.min(WORD_MATCH_BLOCK_SIZE, drawn.length)) : [];
+  const singleWords = drawn.slice(wordMatchWords.length);
+
+  const groups: QuizQuestionGroup[] = [];
+  if (wordMatchWords.length === WORD_MATCH_BLOCK_SIZE) {
+    groups.push(buildWordMatchGroup(wordMatchWords, language));
+  } else if (wordMatchWords.length > 0) {
+    // Kategori 4'ten az kelime içeriyorsa (pratikte olmaz) word_match atlanır.
+    singleWords.unshift(...wordMatchWords);
+  }
+
+  const pool = options.distractorPool ?? words;
+
+  const grammarTypes: GrammarType[] = [];
+  if (options.includePastTense) grammarTypes.push('past_tense');
+  if (options.includeConjugation) grammarTypes.push('conjugation');
+  if (options.includeAdjective) grammarTypes.push('adjective');
+  if (options.includeAccusative) grammarTypes.push('accusative');
+  if (options.includeGender) grammarTypes.push('gender');
+
+  const grammarCap = Math.floor(singleWords.length / 2);
+  const questionByWord = new Map<string, QuizQuestion>();
+  for (let round = 0; round < GRAMMAR_QUOTA_PER_TYPE; round++) {
+    for (const type of grammarTypes) {
+      if (questionByWord.size >= grammarCap) break;
+      for (const word of singleWords) {
+        if (questionByWord.has(word.id)) continue;
+        const question = GRAMMAR_BUILDERS[type](word, t);
+        if (question) {
+          questionByWord.set(word.id, question);
+          break;
+        }
+      }
+    }
+  }
+
+  const typeCycle: QuizQuestionType[] = options.generalTypes
+    ? [...options.generalTypes]
+    : ['multiple_choice', 'pronunciation', 'fill_blank', 'true_false', 'translate_choice'];
+  if (!options.generalTypes && options.includeTyping) typeCycle.push('typing');
+  if (!options.generalTypes && options.includeSentenceOrder) typeCycle.push('sentence_order');
+  if (options.includeScriptMatch) typeCycle.push('script_match');
+
+  const generalWords = singleWords.filter((word) => !questionByWord.has(word.id));
+  const assignedTypes = shuffle(generalWords.map((_, index) => typeCycle[index % typeCycle.length]));
+
+  generalWords.forEach((word, index) => {
+    const preferredType = assignedTypes[index];
+    let question: QuizQuestion | null = null;
+
+    if (preferredType === 'fill_blank') {
+      question = buildFillBlankQuestion(word, pool, language);
+    } else if (preferredType === 'pronunciation') {
+      question = buildPronunciationQuestion(word, pool, language);
+    } else if (preferredType === 'script_match') {
+      question = buildScriptMatchQuestion(word, pool, language);
+    } else if (preferredType === 'typing') {
+      question = buildTypingQuestion(word);
+    } else if (preferredType === 'dictation') {
+      question = buildDictationQuestion(word);
+    } else if (preferredType === 'true_false') {
+      question = buildTrueFalseQuestion(word, pool, t);
+    } else if (preferredType === 'translate_choice') {
+      question = buildTranslateChoiceQuestion(word, pool, language);
+    } else if (
+      preferredType === 'sentence_order' ||
+      preferredType === 'translate_bank' ||
+      preferredType === 'reverse_bank' ||
+      preferredType === 'listen_order'
+    ) {
+      question = buildTileQuestion(word, preferredType, pool, language);
+    }
+
+    // Tip bu kelimeye uygun değilse (ör. cloze kurulamıyor) ya da tip zaten
+    // multiple_choice ise buraya düşer.
+    questionByWord.set(word.id, question ?? buildMultipleChoiceQuestion(word, pool, 4, language));
+  });
+
+  for (const word of singleWords) {
+    const question = questionByWord.get(word.id);
+    if (question) groups.push({ type: question.type, questions: [question] });
+  }
+
+  // word_match zaten TEK bir grup (4 soru bir arada) olduğu için düz shuffle
+  // bloğu bozmadan sırayı karıştırır — "shuffle question types" gereksinimi.
+  return shuffle(groups);
+}
+
+// ---------------------------------------------------------------------------
+// Sonuç özeti
+// ---------------------------------------------------------------------------
+
+export function summarizeQuiz(categoryId: string, totalQuestions: number, records: QuizAnswerRecord[]): QuizResultSummary {
+  const correctCount = records.filter((r) => r.outcome === 'correct').length;
+  const incorrectCount = records.filter((r) => r.outcome === 'incorrect').length;
+  const skippedCount = records.filter((r) => r.outcome === 'skipped').length;
+  const accuracy = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+  const isPerfect = totalQuestions > 0 && correctCount === totalQuestions;
+  const baseXp = records.reduce((sum, r) => sum + r.xpAwarded, 0);
+  const perfectBonusXp = isPerfect ? PERFECT_QUIZ_BONUS_XP : 0;
+
+  return {
+    categoryId,
+    totalQuestions,
+    correctCount,
+    incorrectCount,
+    skippedCount,
+    accuracy,
+    xpEarned: baseXp + perfectBonusXp,
+    perfectBonusXp,
+    isPerfect,
+    answers: records,
+  };
+}
+
+export function outcomeFromAnswer(question: QuizQuestion, selectedAnswer: string): AnswerOutcome {
+  if (question.type === 'typing' || question.type === 'dictation') {
+    return isAcceptedGrade(gradeTypedAnswer(selectedAnswer, question.correctAnswer)) ? 'correct' : 'incorrect';
+  }
+  if (question.type === 'conjugation_typing') {
+    return isAcceptedGrade(gradeConjugatedForm(selectedAnswer, question.correctAnswer)) ? 'correct' : 'incorrect';
+  }
+  return selectedAnswer === question.correctAnswer ? 'correct' : 'incorrect';
+}
+
+// ---------------------------------------------------------------------------
+// Quiz geçmişi — kalıcı kayıt (quiz_history tablosu)
+// ---------------------------------------------------------------------------
+
+interface QuizHistoryRow {
+  id: string;
+  quiz_type: string;
+  category_id: string;
+  questions_total: number;
+  questions_correct: number;
+  incorrect_count: number;
+  skipped_count: number;
+  accuracy: number;
+  xp_earned: number;
+  is_perfect: number;
+  time_started: number;
+  time_taken: number;
+}
+
+function toQuizHistoryEntry(row: QuizHistoryRow): QuizHistoryEntry {
+  return {
+    id: row.id,
+    quizType: row.quiz_type,
+    categoryId: row.category_id,
+    questionsTotal: row.questions_total,
+    questionsCorrect: row.questions_correct,
+    incorrectCount: row.incorrect_count,
+    skippedCount: row.skipped_count,
+    accuracy: row.accuracy,
+    xpEarned: row.xp_earned,
+    isPerfect: fromSqlBool(row.is_perfect),
+    timeStarted: toDate(row.time_started),
+    timeTaken: row.time_taken,
+  };
+}
+
+/** Quiz bitince kalıcı kayıt düşer — geçmiş/istatistik için. */
+export async function recordQuizHistory(summary: QuizResultSummary, timeTakenSeconds: number): Promise<void> {
+  const db = await getDatabase();
+  await db.runAsync(
+    `INSERT INTO quiz_history
+       (id, quiz_type, category_id, questions_total, questions_correct, incorrect_count,
+        skipped_count, accuracy, xp_earned, is_perfect, time_started, time_taken)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `quiz_${summary.categoryId}_${Date.now()}`,
+    QUIZ_TYPE,
+    summary.categoryId,
+    summary.totalQuestions,
+    summary.correctCount,
+    summary.incorrectCount,
+    summary.skippedCount,
+    summary.accuracy,
+    summary.xpEarned,
+    toSqlBool(summary.isPerfect),
+    toMillis(new Date(Date.now() - timeTakenSeconds * 1000)),
+    timeTakenSeconds,
+  );
+}
+
+export async function getQuizHistoryByCategory(categoryId: string): Promise<QuizHistoryEntry[]> {
+  const db = await getDatabase();
+  const rows = await db.getAllAsync<QuizHistoryRow>(
+    'SELECT * FROM quiz_history WHERE category_id = ? ORDER BY time_started DESC',
+    categoryId,
+  );
+  return rows.map(toQuizHistoryEntry);
+}
+
+export async function getAllQuizHistory(): Promise<QuizHistoryEntry[]> {
+  const db = await getDatabase();
+  const rows = await db.getAllAsync<QuizHistoryRow>('SELECT * FROM quiz_history ORDER BY time_started DESC');
+  return rows.map(toQuizHistoryEntry);
+}
+
+/** Silinen quiz kayıtlarının XP toplamı (settings) — toplam XP silmeyle azalmasın. */
+export const KEY_ARCHIVED_XP = 'gamification.archivedXp';
+
+/**
+ * 90 günden eski quiz geçmişi kayıtlarını siler (bkz. RootNavigator açılış
+ * temizliği). Silinen XP aynı transaction'da arşive eklenir: toplam XP
+ * quiz geçmişinden türetildiği için aksi hâlde seviye zamanla düşerdi.
+ */
+export async function cleanOldQuizHistory(maxAgeDays: number = QUIZ_HISTORY_MAX_AGE_DAYS): Promise<void> {
+  const cutoff = toMillis(new Date(Date.now() - maxAgeDays * 24 * 60 * 60 * 1000));
+  await runInTransaction(async (db) => {
+    const row = await db.getFirstAsync<{ total: number | null }>(
+      'SELECT SUM(xp_earned) AS total FROM quiz_history WHERE time_started < ?',
+      cutoff,
+    );
+    const removedXp = row?.total ?? 0;
+    if (removedXp === 0) return;
+    const archived = await db.getFirstAsync<{ value: string }>('SELECT value FROM settings WHERE key = ?', KEY_ARCHIVED_XP);
+    await db.runAsync(
+      'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+      KEY_ARCHIVED_XP,
+      String(Number(archived?.value ?? '0') + removedXp),
+    );
+    await db.runAsync('DELETE FROM quiz_history WHERE time_started < ?', cutoff);
+  });
+}

@@ -1,0 +1,222 @@
+import { getMessages } from '@/i18n';
+import { accusativeDistractors, explainAccusative, toAccusative } from '@utils/accusative';
+import { getNounGender } from '@data/nounData';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+
+/**
+ * BAĞIMSIZ doğruluk tablosu: yiyecek + eşya kategorilerindeki 55 ismin
+ * akuzatif tekili, kuraldan türetilmeden dil bilgisinden yazıldı. Testin
+ * değeri tam olarak bu — kural + cinsiyet verisi bu tabloyu üretebiliyor mu.
+ */
+const ACCUSATIVE_TRUTH: Record<string, string> = {
+  food_001: 'hleb',
+  food_002: 'vodu',
+  food_003: 'kafu',
+  food_004: 'čaj',
+  food_005: 'mleko',
+  food_006: 'sok',
+  food_007: 'meso',
+  food_008: 'jagnje',
+  food_009: 'piletinu',
+  food_010: 'ribu',
+  food_011: 'krompir',
+  food_012: 'paradajz',
+  food_013: 'luk',
+  food_014: 'pirinač',
+  food_015: 'sir',
+  food_016: 'jaje',
+  food_017: 'voće',
+  food_018: 'povrće',
+  food_019: 'jabuku',
+  food_020: 'bananu',
+  food_021: 'so', // dişil ama -a ile bitmiyor
+  food_022: 'šećer',
+  food_023: 'supu',
+  food_024: 'tortu',
+  food_025: 'vino',
+  objects_001: 'kuću',
+  objects_002: 'stan',
+  objects_003: 'knjigu',
+  objects_004: 'telefon',
+  objects_005: 'auto', // -o ile biten eril, cansız
+  objects_006: 'sto',
+  objects_007: 'stolicu',
+  objects_008: 'vrata', // -a ile bitiyor ama nötr çoğul: *vratu DEĞİL
+  objects_009: 'prozor',
+  objects_010: 'krevet',
+  objects_011: 'ormar',
+  objects_012: 'torbu',
+  objects_013: 'novac',
+  objects_014: 'ključ',
+  objects_015: 'olovku',
+  objects_016: 'svesku',
+  objects_017: 'novčanik',
+  objects_018: 'kompjuter',
+  objects_019: 'televizor',
+  objects_020: 'frižider',
+  objects_021: 'šolju',
+  objects_022: 'tanjir',
+  objects_023: 'kašiku',
+  objects_024: 'viljušku',
+  objects_025: 'nož',
+  objects_026: 'ogledalo',
+  objects_027: 'lampu',
+  objects_028: 'kišobran',
+  objects_029: 'časovnik',
+  objects_030: 'naočare', // dişil çoğul-only
+};
+
+/**
+ * 7-10. ünitelerin 98 ismi için ikinci BAĞIMSIZ tablo. Kelime sayfası her ismin
+ * akuzatifini gösterdiği için hepsi burada — soruda sorulmayanlar (vücut,
+ * takvim) dâhil. Canlı eril (brata, sina), kayan a (oca), -a ile biten eril
+ * (dedu) ve eril çoğul (roditelje) tam olarak kuralın zorlandığı yerler.
+ */
+const NEW_NOUNS_TRUTH: Record<string, string> = {
+  family_001: 'porodicu', family_002: 'majku', family_003: 'oca', family_004: 'roditelje',
+  family_005: 'brata', family_006: 'sestru', family_007: 'sina', family_008: 'ćerku',
+  family_009: 'muža', family_010: 'ženu', family_011: 'dete', family_012: 'baku',
+  family_013: 'dedu', family_014: 'prijatelja',
+
+  body_001: 'glavu', body_002: 'ruku', body_003: 'nogu', body_004: 'oko', body_005: 'uho',
+  body_006: 'usta', body_007: 'nos', body_008: 'kosu', body_009: 'srce', body_010: 'odeću',
+  body_011: 'majicu', body_012: 'pantalone', body_013: 'haljinu', body_014: 'cipele',
+  body_015: 'jaknu', body_016: 'kapu',
+
+  calendar_001: 'ponedeljak', calendar_002: 'utorak', calendar_003: 'sredu', calendar_004: 'četvrtak',
+  calendar_005: 'petak', calendar_006: 'subotu', calendar_007: 'nedelju', calendar_008: 'proleće',
+  calendar_009: 'leto', calendar_010: 'jesen', calendar_011: 'zimu', calendar_012: 'sunce',
+  calendar_013: 'kišu', calendar_014: 'sneg', calendar_015: 'vetar', calendar_016: 'oblak',
+
+  places_001: 'grad', places_002: 'selo', places_003: 'školu', places_004: 'posao',
+  places_005: 'kancelariju', places_006: 'park', places_007: 'banku', places_008: 'poštu',
+  places_009: 'kafić', places_010: 'bioskop', places_011: 'muzej', places_012: 'univerzitet',
+  places_013: 'more', places_014: 'reku',
+
+  adjectives_019: 'boju',
+
+  // Durum kategorileri: canlı eril (konobara, lekara) ve kayan a (vegetarijanca).
+  restaurant_001: 'konobara', restaurant_002: 'jelovnik', restaurant_003: 'rezervaciju',
+  restaurant_004: 'račun', restaurant_005: 'napojnicu', restaurant_006: 'čašu',
+  restaurant_007: 'predjelo', restaurant_008: 'glavno jelo', restaurant_009: 'dezert',
+  restaurant_010: 'preporuku', restaurant_011: 'vegetarijanca',
+
+  health_001: 'lekara', health_002: 'bolnicu', health_003: 'apoteku', health_004: 'lek',
+  health_007: 'temperaturu', health_008: 'pregled', health_010: 'recept', health_011: 'zub',
+  health_012: 'zdravlje',
+
+  shopping_001: 'prodavnicu', shopping_002: 'pijacu', shopping_003: 'cenu', shopping_007: 'kasu',
+  shopping_008: 'karticu', shopping_009: 'gotovinu', shopping_010: 'kesu', shopping_011: 'veličinu',
+  shopping_012: 'popust',
+
+  travel_001: 'autobus', travel_002: 'voz', travel_003: 'stanicu', travel_004: 'aerodrom',
+  travel_005: 'kartu', travel_009: 'ulicu', travel_010: 'mapu', travel_011: 'hotel',
+};
+
+const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');
+
+function ruleAccusative(wordId: string): string {
+  const word = INITIAL_VOCABULARY.find((item) => item.id === wordId)!;
+  const noun = getNounGender(word.id, word.serbian, word.category)!;
+  return toAccusative(word.serbian, noun).toLowerCase();
+}
+
+describe('akuzatif', () => {
+  it('tablo yiyecek ve eşya isimlerinin tamamını kapsar', () => {
+    expect(Object.keys(ACCUSATIVE_TRUTH).sort()).toEqual(NOUNS.map((word) => word.id).sort());
+  });
+
+  it('kural + cinsiyet verisi bağımsız tabloyu birebir üretir', () => {
+    const mismatches = Object.entries(ACCUSATIVE_TRUTH)
+      .filter(([id, expected]) => ruleAccusative(id) !== expected)
+      .map(([id, expected]) => `${id}: beklenen ${expected}, kural ${ruleAccusative(id)}`);
+    expect(mismatches).toEqual([]);
+  });
+
+  it('örnek cümlelerde nesne olarak geçen biçimle uyuşur', () => {
+    // İkinci bağımsız kaynak: vocabularyData'daki örnek cümleler akuzatiften
+    // ayrı yazıldı. "Pijem kafu", "Zatvori vrata", "Nosim naočare"...
+    const inSentences = ['food_003', 'food_009', 'food_019', 'food_024', 'objects_003', 'objects_016', 'objects_027', 'objects_007', 'objects_008', 'objects_030', 'food_001', 'food_004'];
+    const broken = inSentences.filter((id) => {
+      const word = INITIAL_VOCABULARY.find((item) => item.id === id)!;
+      const tokens = word.exampleSerbianFull.toLowerCase().split(/[\s,.!?]+/);
+      return !tokens.includes(ruleAccusative(id));
+    });
+    expect(broken).toEqual([]);
+  });
+
+  it('8-10. ünite isimlerinde kural + veri bağımsız tabloyu birebir üretir', () => {
+    const mismatches = Object.entries(NEW_NOUNS_TRUTH)
+      .filter(([id, expected]) => ruleAccusative(id) !== expected)
+      .map(([id, expected]) => `${id}: beklenen ${expected}, kural ${ruleAccusative(id)}`);
+    expect(mismatches).toEqual([]);
+  });
+
+  it('8-10. ünite isimleri örnek cümlelerdeki nesne biçimiyle uyuşur', () => {
+    // "Imam jednu sestru", "Uzmi jaknu", "U sredu imam pregled"...
+    // Durumlardan: "Imam rezervaciju", "Jednu kartu", "idem na pijacu", "ima visoku temperaturu".
+    const inSentences = ['family_006', 'body_008', 'body_010', 'body_011', 'body_015', 'body_016', 'calendar_001', 'calendar_003', 'calendar_007', 'restaurant_003', 'travel_005', 'shopping_002', 'health_007'];
+    const broken = inSentences.filter((id) => {
+      const word = INITIAL_VOCABULARY.find((item) => item.id === id)!;
+      const tokens = word.exampleSerbianFull.toLowerCase().split(/[\s,.!?]+/);
+      return !tokens.includes(ruleAccusative(id));
+    });
+    expect(broken).toEqual([]);
+  });
+
+  it('-a ile biten eril isim dişil gibi -u alır', () => {
+    expect(toAccusative('deda', { gender: 'm', animate: true })).toBe('dedu');
+    expect(toAccusative('tata', { gender: 'm', animate: true })).toBe('tatu');
+  });
+
+  it('veride yazılı düzensiz biçim kuralın önüne geçer', () => {
+    expect(toAccusative('Otac', { gender: 'm', animate: true, accusative: 'oca' })).toBe('oca');
+  });
+
+  it('düzensiz biçimin açıklaması ezberlenmesi gerektiğini söyler', () => {
+    const text = explainAccusative(getMessages('tr'), 'Otac', { gender: 'm', animate: true, accusative: 'oca' });
+    expect(text).toContain('otac → oca');
+    expect(text).toContain('Düzensiz');
+  });
+
+  it('canlı eril isim -a alır, cansız almaz', () => {
+    expect(toAccusative('brat', { gender: 'm', animate: true })).toBe('brata');
+    expect(toAccusative('prijatelj', { gender: 'm', animate: true })).toBe('prijatelja');
+    expect(toAccusative('hleb', { gender: 'm' })).toBe('hleb');
+  });
+
+  it('büyük harfi korur', () => {
+    expect(toAccusative('Kafa', { gender: 'f' })).toBe('Kafu');
+    expect(toAccusative('KAFA', { gender: 'f' })).toBe('KAFU');
+  });
+
+  describe('dikkat dağıtıcılar', () => {
+    it('doğru cevabı içermez ve tekrar etmez', () => {
+      for (const word of NOUNS) {
+        const correct = ruleAccusative(word.id);
+        const distractors = accusativeDistractors(word.serbian, correct);
+        expect(distractors).not.toContain(correct);
+        expect(new Set(distractors).size).toBe(distractors.length);
+      }
+    });
+
+    it('-a → -u kelimesinde yalın hâl tuzak olarak bulunur', () => {
+      expect(accusativeDistractors('Kafa', 'kafu')).toContain('kafa');
+    });
+
+    it('iki harflik anlamsız biçim üretmez ("so" → su/sa)', () => {
+      expect(accusativeDistractors('So', 'so').every((form) => form.length > 2)).toBe(true);
+    });
+  });
+
+  it('açıklama doğru biçimi ve kuralı söyler', () => {
+    const tr = getMessages('tr');
+    expect(explainAccusative(tr, 'Kafa', { gender: 'f' })).toContain('kafa → kafu');
+    expect(explainAccusative(tr, 'Vrata', { gender: 'n', pluralOnly: true })).toContain('Çoğul-only');
+    expect(explainAccusative(tr, 'So', { gender: 'f' })).toContain('-a ile bitmeyen');
+  });
+
+  it('açıklama İngilizce arayüzde İngilizcedir', () => {
+    expect(explainAccusative(getMessages('en'), 'Kafa', { gender: 'f' })).toBe('Feminine and ends in -a: -a becomes -u (kafa → kafu).');
+  });
+});

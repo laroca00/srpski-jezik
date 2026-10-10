@@ -1,0 +1,310 @@
+import { ScrollView, Text, View } from 'react-native';
+import { QuizOptionButton, type QuizOptionState } from './QuizOptionButton';
+import { SerbianText } from '@components/SerbianText';
+import { AudioButton } from '@components/flashcard/AudioButton';
+import { fontFamily, fontSize } from '@design/typography';
+import { spacing, radius, minTouchSize } from '@design/spacing';
+import { useThemedStyles } from '@context/ThemeContext';
+import { toCyrillic } from '@utils/transliterate';
+import type { Colors } from '@design/colors';
+import type { QuizQuestion } from '@/types/quiz';
+import { useT } from '@context/LocaleContext';
+import { useWordText } from '@hooks/useWordText';
+import { DialogueBubble } from '@components/reading/DialogueBubble';
+import { StoryPassage } from '@components/reading/StoryPassage';
+
+export interface ExerciseInputProps {
+  question: QuizQuestion;
+  answer: string | null;
+  onChange: (answer: string | null) => void;
+  /** Kontrol edildikten sonra true — girdi kilitlenir, doğru/yanlış renkleri görünür. */
+  locked: boolean;
+}
+
+/**
+ * Şıklı sorular: çoktan seçmeli, dinle-seç, boşluk doldurma, Kiril okuma,
+ * çekim, geçmiş zaman, akuzatif, cinsiyet, diyalogda sıradaki cevap, hikâye
+ * anlama sorusu. Hepsi "soru kökü + şıklar";
+ * farkları yalnızca soru kökünde. Seçim hemen cevap SAYILMAZ — Kontrol Et'e
+ * basılana kadar değiştirilebilir (eski akışta ilk dokunuş kesin cevaptı).
+ */
+export function ChoiceExercise({ question, answer, onChange, locked }: ExerciseInputProps) {
+  const styles = useThemedStyles(createStyles);
+  const isCorrect = answer === question.correctAnswer;
+
+  const optionState = (option: string): QuizOptionState => {
+    if (!locked) return option === answer ? 'selected' : 'default';
+    if (option === answer) return isCorrect ? 'selected-correct' : 'selected-incorrect';
+    if (!isCorrect && option === question.correctAnswer) return 'reveal-correct';
+    return 'disabled';
+  };
+
+  return (
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false} bounces={false}>
+      <ChoicePrompt question={question} answer={answer} locked={locked} />
+      <View style={styles.options}>
+        {question.options.map((option) => (
+          <QuizOptionButton key={option} label={option} state={optionState(option)} onPress={() => onChange(option)} />
+        ))}
+      </View>
+    </ScrollView>
+  );
+}
+
+function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; answer: string | null; locked: boolean }) {
+  const styles = useThemedStyles(createStyles);
+  const t = useT();
+  const { meaning, example } = useWordText();
+  const copy = t.exercise;
+  const { word } = question;
+
+  switch (question.type) {
+    case 'pronunciation':
+      // Yazılı kelime GÖSTERİLMEZ: eskiden gösteriliyordu ve soru okuma sorusuna
+      // dönüşüyordu — dinlemeden de cevaplanabiliyordu.
+      return (
+        <View style={styles.prompt}>
+          <Text style={styles.instruction}>{copy.pronunciation}</Text>
+          <AudioButton wordId={word.id} audioUrl={word.audio_url} text={word.serbian} size={80} autoPlay showReplay />
+        </View>
+      );
+    case 'fill_blank': {
+      const [before, after] = (question.contextSentence ?? '').split('___');
+      return (
+        <View style={styles.prompt}>
+          <Text style={styles.instruction}>{copy.fillBlank}</Text>
+          <View style={styles.sentenceCard}>
+            <Text style={styles.sentence}>
+              {before}
+              <Text style={styles.blank}>{answer ?? '____'}</Text>
+              {after}
+            </Text>
+            <Text style={styles.translation}>{example(word)}</Text>
+          </View>
+        </View>
+      );
+    }
+    case 'letter_to_latin':
+    case 'letter_to_cyrillic':
+      // Harf düz metin gösterilir, <SerbianText> DEĞİL: Kiril tercihli kullanıcıda
+      // Latin harf Kiril'e çevrilir ve soru anlamsızlaşırdı.
+      return (
+        <View style={styles.prompt}>
+          <Text style={styles.instruction}>
+            {question.type === 'letter_to_latin' ? t.alphabetQuiz.toLatin : t.alphabetQuiz.toCyrillic}
+          </Text>
+          <Text style={styles.bigWord}>{question.contextSentence}</Text>
+        </View>
+      );
+    case 'script_match':
+      return (
+        <View style={styles.prompt}>
+          <Text style={styles.instruction}>{copy.scriptMatch}</Text>
+          <Text style={styles.bigWord} accessibilityLabel={copy.cyrillicA11y(toCyrillic(word.serbian))}>
+            {toCyrillic(word.serbian)}
+          </Text>
+        </View>
+      );
+    case 'conjugation':
+    case 'past_tense':
+    case 'accusative':
+    case 'adjective':
+      return (
+        <View style={styles.prompt}>
+          <Text style={styles.instruction}>
+            {question.type === 'past_tense'
+              ? copy.pastTense
+              : question.type === 'accusative'
+                ? copy.accusative
+                : question.type === 'adjective'
+                  ? copy.adjective
+                  : copy.conjugation}
+          </Text>
+          <View style={styles.pill}>
+            <SerbianText style={styles.pillWord} inline>
+              {word.serbian}
+            </SerbianText>
+            <Text style={styles.pillTr}>{meaning(word)}</Text>
+          </View>
+          <SerbianText style={styles.bigWord} inline>
+            {(question.contextSentence ?? '').replace('___', answer ?? '___')}
+          </SerbianText>
+        </View>
+      );
+    case 'translate_choice':
+      return (
+        <View style={styles.prompt}>
+          <Text style={styles.instruction}>{copy.translateChoice}</Text>
+          <Text style={styles.bigWord}>{meaning(word)}</Text>
+        </View>
+      );
+    case 'true_false':
+      return <TrueFalsePrompt question={question} />;
+    case 'dialogue_reply':
+      return <DialogueReplyPrompt question={question} answer={answer} />;
+    case 'reading_comprehension':
+      return (
+        <View style={styles.readingPrompt}>
+          <StoryPassage
+            sentences={(question.passage ?? []).map((line) => line.text)}
+            // Kanıt cümlesi ancak cevaptan SONRA vurgulanır; önce vurgulansa cevabı gösterirdi.
+            highlight={locked ? question.passageHighlight : undefined}
+            compact
+          />
+          <Text style={styles.instruction}>{question.contextSentence}</Text>
+        </View>
+      );
+    case 'gender':
+      return (
+        <View style={styles.prompt}>
+          <Text style={styles.instruction}>{copy.gender}</Text>
+          <SerbianText style={styles.bigWord}>{word.serbian}</SerbianText>
+          <Text style={styles.subtle}>{meaning(word)}</Text>
+        </View>
+      );
+    default:
+      return (
+        <View style={styles.prompt}>
+          <Text style={styles.instruction}>{copy.meaning}</Text>
+          <SerbianText style={styles.bigWord}>{word.serbian}</SerbianText>
+        </View>
+      );
+  }
+}
+
+/**
+ * Boşluklu kuraldan türetilen önerme ("mi govorim") fiil/isim ipucuyla
+ * gösterilir; kelimeye iliştirilen iddia ("Kafa = kahve") kelimenin altında.
+ */
+function TrueFalsePrompt({ question }: { question: QuizQuestion }) {
+  const styles = useThemedStyles(createStyles);
+  const t = useT();
+  const { meaning } = useWordText();
+  const { word } = question;
+
+  return (
+    <View style={styles.prompt}>
+      <Text style={styles.instruction}>{t.exercise.trueFalse}</Text>
+      {question.contextSentence ? (
+        <>
+          <View style={styles.pill}>
+            <SerbianText style={styles.pillWord} inline>
+              {word.serbian}
+            </SerbianText>
+            <Text style={styles.pillTr}>{meaning(word)}</Text>
+          </View>
+          <SerbianText style={styles.bigWord}>{question.contextSentence}</SerbianText>
+        </>
+      ) : (
+        <View style={styles.sentenceCard}>
+          <SerbianText style={styles.bigWord}>{word.serbian}</SerbianText>
+          <Text style={styles.claim}>{`= ${question.claim ?? ''}`}</Text>
+        </View>
+      )}
+    </View>
+  );
+}
+
+/**
+ * Diyalogun son replikleri + öğrencinin boş balonu. Seçilen şık boş balona
+ * yazılır: Kontrol Et'ten önce cevabı sohbetin içinde okuyabilsin.
+ */
+function DialogueReplyPrompt({ question, answer }: { question: QuizQuestion; answer: string | null }) {
+  const styles = useThemedStyles(createStyles);
+  const t = useT();
+  return (
+    <View style={styles.readingPrompt}>
+      <Text style={styles.instruction}>{t.exercise.dialogueReply}</Text>
+      <View style={styles.dialogue}>
+        {(question.passage ?? []).map((line, index) => (
+          <DialogueBubble key={index} text={line.text} speaker={line.speaker ?? ''} isYou={line.isYou ?? false} />
+        ))}
+        <View style={styles.replySlotRow}>
+          <View style={[styles.replySlot, answer !== null && styles.replySlotFilled]}>
+            {answer !== null ? (
+              <SerbianText style={styles.replyText}>{answer}</SerbianText>
+            ) : (
+              <Text style={styles.replyPlaceholder}>{t.exercise.yourTurn}</Text>
+            )}
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function createStyles(colors: Colors) {
+  return {
+    container: { flexGrow: 1, justifyContent: 'center' as const, padding: spacing.lg, gap: spacing.xl },
+    readingPrompt: { alignSelf: 'stretch' as const, gap: spacing.md },
+    dialogue: { gap: spacing.sm },
+    replySlotRow: { flexDirection: 'row' as const, justifyContent: 'flex-end' as const },
+    replySlot: {
+      maxWidth: '86%' as const,
+      minHeight: minTouchSize,
+      justifyContent: 'center' as const,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+      borderRadius: radius.xl,
+      borderTopRightRadius: radius.sm,
+      borderWidth: 1.5,
+      borderStyle: 'dashed' as const,
+      borderColor: colors.border.strong,
+    },
+    replySlotFilled: { borderStyle: 'solid' as const, borderColor: colors.brand.primary, backgroundColor: colors.background.feature },
+    replyText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
+    replyPlaceholder: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.placeholder },
+    prompt: { alignItems: 'center' as const, gap: spacing.sm },
+    instruction: {
+      fontFamily: fontFamily.semiBold,
+      fontSize: fontSize.heading2,
+      color: colors.text.primary,
+      textAlign: 'center' as const,
+    },
+    bigWord: {
+      fontFamily: fontFamily.bold,
+      fontSize: 30,
+      color: colors.text.primary,
+      textAlign: 'center' as const,
+    },
+    claim: {
+      fontFamily: fontFamily.semiBold,
+      fontSize: fontSize.heading2,
+      color: colors.brand.primary,
+      textAlign: 'center' as const,
+    },
+    subtle: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary },
+    sentenceCard: {
+      alignSelf: 'stretch' as const,
+      backgroundColor: colors.background.secondary,
+      borderRadius: radius.lg,
+      padding: spacing.lg,
+      gap: spacing.sm,
+    },
+    sentence: {
+      fontFamily: fontFamily.semiBold,
+      fontSize: 22,
+      lineHeight: 30,
+      color: colors.text.primary,
+      textAlign: 'center' as const,
+    },
+    blank: { color: colors.brand.primary, textDecorationLine: 'underline' as const },
+    translation: {
+      fontFamily: fontFamily.regular,
+      fontStyle: 'italic' as const,
+      fontSize: fontSize.caption,
+      color: colors.text.secondary,
+      textAlign: 'center' as const,
+    },
+    pill: {
+      alignItems: 'center' as const,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+      borderRadius: radius.full,
+      backgroundColor: colors.background.secondary,
+    },
+    pillWord: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
+    pillTr: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary },
+    options: { gap: spacing.sm },
+  };
+}
