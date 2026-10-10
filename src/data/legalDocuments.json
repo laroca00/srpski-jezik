@@ -1,0 +1,266 @@
+{
+  "privacy": {
+    "tr": {
+      "title": "Gizlilik Politikası",
+      "sections": [
+        {
+          "heading": "Kısaca",
+          "body": "Srpski Jezik bir hesap istemez, reklam ya da analiz aracı içermez ve öğrenme verilerini hiçbir sunucuya göndermez. Uygulamada ürettiğin her şey yalnızca bu cihazda saklanır."
+        },
+        {
+          "heading": "Veri sorumlusu",
+          "body": "Veri sorumlusu {{controllerName}}. Gizlilikle ilgili her soru ve talep için: {{contactEmail}}."
+        },
+        {
+          "heading": "Cihazda saklanan veriler",
+          "body": "• Öğrenme ilerlemen: kelime durumları, tekrar takvimi, ders tamamlamaları, quiz sonuçları, seri ve XP.\n• Tercihlerin: arayüz dili, alfabe, tema, günlük hedef, hatırlatma saati, ses ayarları.\n• İsteğe bağlı olarak girdiğin ad (yalnızca selamlamada kullanılır).\n• Abonelik durumu (Pro olup olmadığın ve bitiş tarihi).\nBu veriler cihazdaki yerel veritabanında tutulur; geliştirici dâhil kimse erişemez."
+        },
+        {
+          "heading": "Toplamadığımız veriler",
+          "body": "Konum, rehber, fotoğraf, mikrofon kaydı, cihaz kimliği, reklam kimliği ya da kullanım analizi toplanmaz. Konuşma alıştırmaları mikrofonu kullanmaz: cümleyi sesli tekrarlarsın ve kendin onaylarsın."
+        },
+        {
+          "heading": "İzinler",
+          "body": "Bildirim izni yalnızca günlük hatırlatmayı açarsan istenir; hatırlatmalar cihazda zamanlanır, bir sunucudan gönderilmez. Seslendirme cihazının metin okuma motoruyla yapılır."
+        },
+        {
+          "heading": "Ödemeler",
+          "body": "Pro aboneliği Google Play ya da App Store üzerinden satın alınır. Ödeme bilgilerin ilgili mağaza tarafından işlenir; biz kart bilgilerini görmeyiz. Mağaza bize yalnızca aboneliğin geçerli olup olmadığını bildirir."
+        },
+        {
+          "heading": "Hakların",
+          "body": "• Erişim ve taşıma: Ayarlar > Gizlilik ve yasal > \"Verilerimi dışa aktar\" ile tüm verini JSON olarak alabilirsin.\n• Düzeltme: adını ve tercihlerini Ayarlar'dan değiştirebilirsin.\n• Silme: Ayarlar > \"Tüm verileri sıfırla\" verini kalıcı olarak siler; uygulamayı kaldırmak da aynı sonucu verir.\nVeri sunucuda tutulmadığı için bu işlemler anında ve tamamen cihazında gerçekleşir."
+        },
+        {
+          "heading": "Çocuklar",
+          "body": "Uygulama genel kitleye yöneliktir ve bilerek çocuklardan kişisel veri toplamaz; zaten hiçbir kişisel veri cihaz dışına çıkmaz."
+        },
+        {
+          "heading": "Değişiklikler",
+          "body": "Hesap, bulut yedekleme, reklam gibi veri işleyen bir özellik eklenirse bu politika o özellik yayımlanmadan önce güncellenir ve uygulamada bildirilir."
+        }
+      ]
+    },
+    "en": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "heading": "In short",
+          "body": "Srpski Jezik does not ask for an account, contains no ads or analytics tools and never sends your learning data to a server. Everything you create in the app is stored only on this device."
+        },
+        {
+          "heading": "Data controller",
+          "body": "The data controller is {{controllerName}}. For any privacy question or request: {{contactEmail}}."
+        },
+        {
+          "heading": "Data stored on your device",
+          "body": "• Your learning progress: word states, review schedule, completed lessons, quiz results, streak and XP.\n• Your preferences: interface language, alphabet, theme, daily goal, reminder time, audio settings.\n• The name you optionally enter (used only for greetings).\n• Subscription status (whether you have Pro and when it ends).\nThis data lives in a local database on the device; nobody, including the developer, can access it."
+        },
+        {
+          "heading": "Data we do not collect",
+          "body": "We do not collect location, contacts, photos, microphone recordings, device identifiers, advertising IDs or usage analytics. Speaking exercises do not use the microphone: you repeat the sentence aloud and confirm it yourself."
+        },
+        {
+          "heading": "Permissions",
+          "body": "Notification permission is requested only if you turn on the daily reminder; reminders are scheduled on the device, not sent from a server. Audio is produced by the device's text-to-speech engine."
+        },
+        {
+          "heading": "Payments",
+          "body": "Pro is purchased through Google Play or the App Store. Your payment details are processed by that store; we never see card details. The store only tells us whether your subscription is active."
+        },
+        {
+          "heading": "Your rights",
+          "body": "• Access and portability: Settings > Privacy & legal > \"Export my data\" gives you all your data as JSON.\n• Rectification: change your name and preferences in Settings.\n• Erasure: Settings > \"Reset all data\" permanently deletes your data; uninstalling the app does the same.\nBecause no data is held on a server, these actions happen instantly and entirely on your device."
+        },
+        {
+          "heading": "Children",
+          "body": "The app is intended for a general audience and does not knowingly collect personal data from children; in any case no personal data leaves the device."
+        },
+        {
+          "heading": "Changes",
+          "body": "If a feature that processes data (accounts, cloud backup, ads) is added, this policy will be updated before that feature is released and you will be informed in the app."
+        }
+      ]
+    }
+  },
+  "terms": {
+    "tr": {
+      "title": "Kullanım Koşulları",
+      "sections": [
+        {
+          "heading": "Kabul",
+          "body": "Srpski Jezik'i kullanarak bu koşulları kabul etmiş olursun. Uygulamayı {{controllerName}} sunar."
+        },
+        {
+          "heading": "Kullanım hakkı",
+          "body": "Uygulamayı kişisel, ticari olmayan dil öğrenimi için kullanabilirsin. İçeriği (kelime listeleri, alıştırmalar, ses) kopyalamak, yeniden satmak ya da uygulamayı tersine mühendislikle çözmek yasaktır."
+        },
+        {
+          "heading": "İçerik",
+          "body": "İçeriğin doğru olması için özen gösteriyoruz, ancak dil öğretimi içeriğinde hata olabilir. Uygulama resmî bir dil sınavı ya da sertifika yerine geçmez."
+        },
+        {
+          "heading": "Ücretli özellikler",
+          "body": "Temel öğrenme içeriği ücretsizdir. Pro aboneliğinin koşulları ayrı \"Abonelik Koşulları\" metninde yer alır."
+        },
+        {
+          "heading": "Sorumluluğun sınırlandırılması",
+          "body": "Uygulama \"olduğu gibi\" sunulur. Yürürlükteki hukukun izin verdiği ölçüde, uygulamanın kullanımından doğan dolaylı zararlardan sorumlu değiliz. Veriler yalnızca cihazında tutulduğu için cihaz kaybında ilerlemenin kaybolabileceğini unutma."
+        },
+        {
+          "heading": "Değişiklikler ve hukuk",
+          "body": "Koşullar güncellenebilir; önemli değişiklikler uygulamada duyurulur. Bu koşullara {{governingLaw}} hukuku uygulanır. Tüketici olarak sahip olduğun yasal haklar saklıdır. İletişim: {{contactEmail}}."
+        }
+      ]
+    },
+    "en": {
+      "title": "Terms of Service",
+      "sections": [
+        {
+          "heading": "Acceptance",
+          "body": "By using Srpski Jezik you agree to these terms. The app is provided by {{controllerName}}."
+        },
+        {
+          "heading": "Licence",
+          "body": "You may use the app for personal, non-commercial language learning. Copying or reselling the content (word lists, exercises, audio) or reverse-engineering the app is not allowed."
+        },
+        {
+          "heading": "Content",
+          "body": "We take care to keep the content accurate, but language-learning material can contain errors. The app is not a substitute for an official language exam or certificate."
+        },
+        {
+          "heading": "Paid features",
+          "body": "The core learning content is free. The terms of the Pro subscription are set out in the separate \"Subscription Terms\"."
+        },
+        {
+          "heading": "Limitation of liability",
+          "body": "The app is provided \"as is\". To the extent permitted by applicable law, we are not liable for indirect damages arising from its use. Because data is kept only on your device, progress may be lost if the device is lost."
+        },
+        {
+          "heading": "Changes and law",
+          "body": "These terms may be updated; significant changes will be announced in the app. These terms are governed by the laws of {{governingLaw}}. Your statutory rights as a consumer are not affected. Contact: {{contactEmail}}."
+        }
+      ]
+    }
+  },
+  "subscription": {
+    "tr": {
+      "title": "Abonelik Koşulları",
+      "sections": [
+        {
+          "heading": "Planlar",
+          "body": "Srpski Pro aylık ({{monthlyPrice}}) ya da yıllık ({{yearlyPrice}}) olarak sunulur. Güncel ve bölgene göre yerelleştirilmiş fiyat, satın almadan önce mağazada gösterilen fiyattır."
+        },
+        {
+          "heading": "Ücretsiz deneme",
+          "body": "Yeni aboneler {{trialDays}} günlük ücretsiz deneme alabilir; deneme kişi başına bir kez sunulur. Deneme bitmeden en az 24 saat önce iptal etmezsen seçtiğin planın ücreti alınmaya başlar."
+        },
+        {
+          "heading": "Otomatik yenileme ve iptal",
+          "body": "Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre için otomatik yenilenir. İptal için: Google Play > Profil > Ödemeler ve abonelikler > Abonelikler; iPhone'da Ayarlar > Adın > Abonelikler. Uygulamayı kaldırmak aboneliği iptal etmez."
+        },
+        {
+          "heading": "İptalden sonra",
+          "body": "İptal ettiğinde Pro, ödenmiş dönemin sonuna kadar açık kalır; sonra ücretsiz plana dönülür. İlerlemen silinmez."
+        },
+        {
+          "heading": "İadeler",
+          "body": "İadeler mağazanın iade politikasına tabidir (Google Play ya da App Store). Tüketici mevzuatından doğan hakların saklıdır."
+        },
+        {
+          "heading": "Pro kapsamı",
+          "body": "Sınırsız ders (ücretsiz planda günde {{freeLessons}}), sınırsız can ve konuşma alıştırması, seviye 4-5 alıştırmaları, hata incelemesi ve hata pratiği, ayrıntılı istatistikler ve reklamsız kullanım. Temel A1 içeriği ücretsiz planda da açıktır."
+        },
+        {
+          "heading": "Fiyat değişiklikleri",
+          "body": "Fiyat değişirse mağaza seni önceden bilgilendirir; yeni fiyat bir sonraki yenilemeden itibaren geçerli olur."
+        }
+      ]
+    },
+    "en": {
+      "title": "Subscription Terms",
+      "sections": [
+        {
+          "heading": "Plans",
+          "body": "Srpski Pro is offered monthly ({{monthlyPrice}}) or yearly ({{yearlyPrice}}). The current price, localised for your region, is the one shown by the store before you buy."
+        },
+        {
+          "heading": "Free trial",
+          "body": "New subscribers may get a {{trialDays}}-day free trial, offered once per person. If you do not cancel at least 24 hours before the trial ends, the price of your chosen plan will be charged."
+        },
+        {
+          "heading": "Auto-renewal and cancellation",
+          "body": "The subscription renews automatically for the same period unless cancelled at least 24 hours before the period ends. To cancel: Google Play > Profile > Payments & subscriptions > Subscriptions; on iPhone, Settings > your name > Subscriptions. Uninstalling the app does not cancel the subscription."
+        },
+        {
+          "heading": "After cancelling",
+          "body": "When you cancel, Pro stays active until the end of the paid period, then you return to the free plan. Your progress is not deleted."
+        },
+        {
+          "heading": "Refunds",
+          "body": "Refunds are subject to the store's refund policy (Google Play or the App Store). Your statutory consumer rights are not affected."
+        },
+        {
+          "heading": "What Pro includes",
+          "body": "Unlimited lessons (the free plan allows {{freeLessons}} a day), unlimited hearts and speaking practice, level 4-5 exercises, mistake review and mistake practice, detailed statistics and no ads. The core A1 content is available on the free plan too."
+        },
+        {
+          "heading": "Price changes",
+          "body": "If the price changes, the store will notify you in advance; the new price applies from your next renewal."
+        }
+      ]
+    }
+  },
+  "dataNotice": {
+    "tr": {
+      "title": "KVKK / GDPR Aydınlatma Metni",
+      "sections": [
+        {
+          "heading": "Veri sorumlusu",
+          "body": "6698 sayılı Kişisel Verilerin Korunması Kanunu ve AB Genel Veri Koruma Tüzüğü (GDPR) kapsamında veri sorumlusu {{controllerName}}'dır. İletişim: {{contactEmail}}."
+        },
+        {
+          "heading": "İşlenen veriler ve amaç",
+          "body": "İsteğe bağlı olarak girdiğin ad ve uygulama içi öğrenme verilerin yalnızca sana dil öğretme hizmetini sunmak (ilerleme, tekrar takvimi, hatırlatma) amacıyla ve yalnızca cihazında işlenir. Hukuki sebep: hizmetin ifası için gerekli olması (KVKK m.5/2-c; GDPR m.6/1-b)."
+        },
+        {
+          "heading": "Aktarım",
+          "body": "Kişisel verilerin yurt içinde ya da yurt dışında hiçbir üçüncü kişiye aktarılmaz ve bir sunucuya gönderilmez. Abonelik satın alırsan ödeme, ilgili uygulama mağazası tarafından kendi aydınlatma metnine göre işlenir."
+        },
+        {
+          "heading": "Saklama süresi",
+          "body": "Veriler sen silene ya da uygulamayı kaldırana kadar cihazında kalır. 90 günden eski quiz ayrıntıları otomatik silinir (kazandığın toplam XP korunur)."
+        },
+        {
+          "heading": "Hakların",
+          "body": "KVKK m.11 ve GDPR m.15-22 kapsamında verilerine erişme, düzeltme, silme, taşıma ve itiraz haklarına sahipsin. Bu hakların çoğunu Ayarlar'dan anında kullanabilirsin (dışa aktarma, düzenleme, sıfırlama). Diğer talepler için {{contactEmail}} adresine yazabilirsin; Türkiye'de Kişisel Verileri Koruma Kurulu'na, AB'de kendi ülkenin veri koruma otoritesine şikâyette bulunma hakkın saklıdır."
+        }
+      ]
+    },
+    "en": {
+      "title": "GDPR / KVKK Notice",
+      "sections": [
+        {
+          "heading": "Data controller",
+          "body": "Under the EU General Data Protection Regulation (GDPR) and Turkish Law No. 6698 on the Protection of Personal Data (KVKK), the data controller is {{controllerName}}. Contact: {{contactEmail}}."
+        },
+        {
+          "heading": "Data processed and purpose",
+          "body": "The name you optionally enter and your in-app learning data are processed only to provide the language-learning service (progress, review schedule, reminders) and only on your device. Legal basis: performance of the service you requested (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c))."
+        },
+        {
+          "heading": "Transfers",
+          "body": "Your personal data is not transferred to any third party, inside or outside the country, and is not sent to a server. If you buy a subscription, payment is processed by the app store under its own privacy notice."
+        },
+        {
+          "heading": "Retention",
+          "body": "Data stays on your device until you delete it or uninstall the app. Quiz details older than 90 days are deleted automatically (your total XP is kept)."
+        },
+        {
+          "heading": "Your rights",
+          "body": "Under GDPR Art. 15-22 and KVKK Art. 11 you have the right to access, rectify, erase, port and object to the processing of your data. Most of these can be exercised instantly in Settings (export, edit, reset). For other requests write to {{contactEmail}}; you may also lodge a complaint with your national data protection authority (in Türkiye, the Personal Data Protection Authority)."
+        }
+      ]
+    }
+  }
+}

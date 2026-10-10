@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# expo prebuild çıktısı — managed workflow'da commitlenmez, `npx expo prebuild` her seferinde yeniden üretir
+/ios/
+/android/
+
+# Test coverage
+coverage/
+
+# Native
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Ortam değişkenleri / sırlar — GOOGLE_TTS_API_KEY dahil, asla commit edilmez
+.env
+.env.local
+
+# Üretilen ses dosyaları (isteğe bağlı: bundle etmek yerine cloud storage'dan indirilecekse burada tutulmaz)
+assets/audio/*.mp3
+
+# Editör / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Loglar
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Yerel edit�r/ara� notlar�
+CLAUDE.md
+.claude/

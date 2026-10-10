@@ -1,0 +1,48 @@
+import { describeFeedback } from '@utils/exerciseFeedback';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import type { QuizQuestion, QuizQuestionType } from '@/types/quiz';
+import { getMessages } from '@/i18n';
+
+const tr = getMessages('tr');
+const en = getMessages('en');
+
+const WORD = INITIAL_VOCABULARY[0];
+function q(type: QuizQuestionType, correctAnswer: string, extra: Partial<QuizQuestion> = {}): QuizQuestion {
+  return { id: `${type}_1`, type, word: WORD, options: [], correctAnswer, ...extra };
+}
+
+describe('geri bildirim paneli', () => {
+  it('birebir doğru yazımda çözüm tekrar gösterilmez', () => {
+    const feedback = describeFeedback(tr, q('typing', 'Ćao'), 'Ćao');
+    expect(feedback.correct).toBe(true);
+    expect(feedback.solution).toBeUndefined();
+  });
+
+  it('işaretsiz yazım doğru sayılır ama doğru yazım ve not gösterilir', () => {
+    expect(describeFeedback(tr, q('dictation', 'Ćao'), 'cao')).toMatchObject({ correct: true, solution: 'Ćao' });
+  });
+
+  it('yanlış cevapta doğru cevap gösterilir', () => {
+    expect(describeFeedback(tr, q('multiple_choice', 'Merhaba'), 'Selam')).toMatchObject({ correct: false, solution: 'Merhaba' });
+  });
+
+  it('gramer açıklaması doğru cevapta da görünür', () => {
+    const feedback = describeFeedback(tr, q('accusative', 'kafu', { explanation: 'kural' }), 'kafu');
+    expect(feedback).toMatchObject({ correct: true, note: 'kural' });
+  });
+
+  it('Kiril sorusunda iki yazım yan yana gösterilir', () => {
+    expect(describeFeedback(tr, q('script_match', 'Zdravo'), 'Hvala').solution).toBe('Здраво = Zdravo');
+  });
+
+  it('çeviri bankasında yanlışta cümlenin anlamı da verilir', () => {
+    const feedback = describeFeedback(tr, q('translate_bank', 'Zdravo kako si'), 'kako si');
+    expect(feedback.note).toContain(WORD.exampleTurkishFull);
+  });
+
+  it('İngilizce arayüzde cümlenin İngilizce anlamı ve İngilizce başlık verilir', () => {
+    const feedback = describeFeedback(en, q('translate_bank', 'Zdravo kako si'), 'kako si');
+    expect(feedback.title).toBe('Correct answer:');
+    expect(feedback.note).toContain(WORD.exampleEnglishFull);
+  });
+});

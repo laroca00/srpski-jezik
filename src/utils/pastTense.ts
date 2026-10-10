@@ -1,0 +1,148 @@
+import type { Gender } from '@/types/grammar';
+
+/**
+ * Sırpça geçmiş zaman (perfekat) = "biti" yardımcı fiilinin kısa biçimi
+ * + radni glagolski pridev (geçmiş zaman ortacı).
+ *
+ * Ortacın kritik özelliği: ÖZNENİN cinsiyet ve sayısına uyar, kişiye değil.
+ * "Ja sam radio" (erkek) / "Ja sam radila" (kadın) — aynı kişi, farklı biçim.
+ * İsim cinsiyeti modülü bu yüzden bunun önkoşuluydu.
+ *
+ * Ortaç mastardan KURALLA türetilir (40 fiilin 35'i), yalnızca 5 düzensiz fiil
+ * elle yazılır — şimdiki zamanda tersi geçerliydi (düzensizlerin çokluğu
+ * yüzünden hepsi elle yazılmıştı). Ölçüt her seferinde aynı: kural kaç kelimeyi kurtarıyor.
+ */
+
+export interface Participle {
+  /** eril tekil — "radio" */
+  mSg: string;
+  /** dişil tekil — "radila" */
+  fSg: string;
+  /** nötr tekil — "radilo" */
+  nSg: string;
+  /** eril çoğul — "radili" */
+  mPl: string;
+  /** dişil çoğul — "radile" */
+  fPl: string;
+  /** nötr çoğul — "radila" */
+  nPl: string;
+}
+
+/**
+ * Kuralın yanıldığı fiiller. wordId ile anahtarlanır (kelime metniyle değil —
+ * bkz. data/nounData.ts'teki "Sto" ikiliği gerekçesi).
+ *
+ * Dördü `-ći` ile bitiyor ve kural hiç uygulanamıyor; `Jesti` ise daha sinsi:
+ * kural "jeso" gibi MAKUL AMA YANLIŞ bir sonuç üretiyor. Sessiz hata olduğu
+ * için testle sabitlenmesi şart.
+ */
+const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
+  verbs_003: { mSg: 'išao', fSg: 'išla', nSg: 'išlo', mPl: 'išli', fPl: 'išle', nPl: 'išla' }, // Ići
+  verbs_004: { mSg: 'jeo', fSg: 'jela', nSg: 'jelo', mPl: 'jeli', fPl: 'jele', nPl: 'jela' }, // Jesti
+  verbs_021: { mSg: 'došao', fSg: 'došla', nSg: 'došlo', mPl: 'došli', fPl: 'došle', nPl: 'došla' }, // Doći
+  verbs_024: { mSg: 'mogao', fSg: 'mogla', nSg: 'moglo', mPl: 'mogli', fPl: 'mogle', nPl: 'mogla' }, // Moći
+  verbs_028: { mSg: 'rekao', fSg: 'rekla', nSg: 'reklo', mPl: 'rekli', fPl: 'rekle', nPl: 'rekla' }, // Reći
+};
+
+/**
+ * Mastardan ortaç gövdesi: sondaki "-ti" atılır. Eril tekilde gövdeye "o",
+ * diğerlerinde "la/lo/li/le/la" eklenir (tarihsel olarak gövde + "l", eril
+ * tekilde kelime sonundaki l → o dönüşümü).
+ */
+function regularParticiple(infinitive: string): Participle | null {
+  const isReflexive = / se$/.test(infinitive);
+  const base = infinitive.replace(/ se$/, '').toLowerCase();
+  if (!base.endsWith('ti')) {
+    return null;
+  }
+
+  const stem = base.slice(0, -2);
+  const suffix = isReflexive ? ' se' : '';
+  return {
+    mSg: `${stem}o${suffix}`,
+    fSg: `${stem}la${suffix}`,
+    nSg: `${stem}lo${suffix}`,
+    mPl: `${stem}li${suffix}`,
+    fPl: `${stem}le${suffix}`,
+    nPl: `${stem}la${suffix}`,
+  };
+}
+
+/** Bir fiilin ortacı. İstisna listesi HER ZAMAN kuraldan önce kontrol edilir. */
+export function getParticiple(wordId: string, infinitive: string): Participle | null {
+  return PARTICIPLE_EXCEPTIONS[wordId] ?? regularParticiple(infinitive);
+}
+
+export function isParticipleIrregular(wordId: string): boolean {
+  return wordId in PARTICIPLE_EXCEPTIONS;
+}
+
+export const PARTICIPLE_EXCEPTION_IDS = Object.keys(PARTICIPLE_EXCEPTIONS);
+
+// ---------------------------------------------------------------------------
+
+/** Geçmiş zaman tablosunun bir satırı: özne + yardımcı fiil + ortaç. */
+export interface PastTenseRow {
+  /** Sırpça zamir ("ja", "on/ona/ono"). */
+  pronoun: string;
+  turkish: string;
+  english: string;
+  /** "biti" fiilinin klitik biçimi — sam/si/je/smo/ste/su. */
+  auxiliary: string;
+  /**
+   * Ortacın bu satırda alabileceği biçimler. Tekil kişilerde konuşanın
+   * cinsiyetine göre iki (ya da 3. tekilde üç) seçenek vardır.
+   */
+  participles: { gender: Gender; form: string }[];
+}
+
+const AUXILIARIES = ['sam', 'si', 'je', 'smo', 'ste', 'su'] as const;
+
+const ROW_SPECS: { pronoun: string; turkish: string; english: string; genders: Gender[]; plural: boolean }[] = [
+  { pronoun: 'ja', turkish: 'ben', english: 'I', genders: ['m', 'f'], plural: false },
+  { pronoun: 'ti', turkish: 'sen', english: 'you', genders: ['m', 'f'], plural: false },
+  { pronoun: 'on/ona/ono', turkish: 'o', english: 'he/she/it', genders: ['m', 'f', 'n'], plural: false },
+  { pronoun: 'mi', turkish: 'biz', english: 'we', genders: ['m', 'f'], plural: true },
+  { pronoun: 'vi', turkish: 'siz', english: 'you (pl.)', genders: ['m', 'f'], plural: true },
+  { pronoun: 'oni/one/ona', turkish: 'onlar', english: 'they', genders: ['m', 'f', 'n'], plural: true },
+];
+
+function pick(participle: Participle, gender: Gender, plural: boolean): string {
+  if (plural) {
+    return gender === 'm' ? participle.mPl : gender === 'f' ? participle.fPl : participle.nPl;
+  }
+  return gender === 'm' ? participle.mSg : gender === 'f' ? participle.fSg : participle.nSg;
+}
+
+/** Ekranda gösterilecek 6 satırlık geçmiş zaman tablosu. */
+/**
+ * Yardımcı fiil + ortaç, doğru klitik sırasıyla. Dönüşlü fiilde ortaç "igrao
+ * se" diye yapışık tutulur ama cümlede "se" ortacın önüne, yardımcı fiilin
+ * ARKASINA geçer: "ja sam se igrao". 3. tekilde "je" ile "se" yan yana
+ * gelmez, "je" düşer: "on se igrao" (*on je igrao se, *on je se igrao).
+ */
+export function pastTensePhrase(auxiliary: string, participleForm: string): string {
+  if (!/ se$/.test(participleForm)) return `${auxiliary} ${participleForm}`;
+  const bare = participleForm.replace(/ se$/, '');
+  return auxiliary === 'je' ? `se ${bare}` : `${auxiliary} se ${bare}`;
+}
+
+export function buildPastTenseTable(participle: Participle): PastTenseRow[] {
+  return ROW_SPECS.map((spec, index) => ({
+    pronoun: spec.pronoun,
+    turkish: spec.turkish,
+    english: spec.english,
+    auxiliary: AUXILIARIES[index],
+    participles: spec.genders.map((gender) => ({ gender, form: pick(participle, gender, spec.plural) })),
+  }));
+}
+
+/** Tek bir tam biçim: "ona je radila". */
+export function buildPastForm(
+  participle: Participle,
+  personIndex: number,
+  gender: Gender,
+  plural: boolean,
+): string {
+  return `${AUXILIARIES[personIndex]} ${pick(participle, gender, plural)}`;
+}
