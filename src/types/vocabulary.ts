@@ -13,7 +13,10 @@ export type VocabularyCategoryId =
   | 'adjectives'
   | 'body'
   | 'calendar'
-  | 'places';
+  | 'places'
+  | 'produce'
+  | 'weather'
+  | 'jobs';
 
 export type VocabularyLevel = 'A1';
 

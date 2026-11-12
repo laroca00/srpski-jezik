@@ -108,6 +108,7 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
     case 'conjugation':
     case 'past_tense':
     case 'accusative':
+    case 'locative':
     case 'adjective':
       return (
         <View style={styles.prompt}>
@@ -116,6 +117,8 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
               ? copy.pastTense
               : question.type === 'accusative'
                 ? copy.accusative
+                : question.type === 'locative'
+                  ? copy.locative
                 : question.type === 'adjective'
                   ? copy.adjective
                   : copy.conjugation}

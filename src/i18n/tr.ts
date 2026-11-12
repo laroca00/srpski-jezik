@@ -175,6 +175,15 @@ export const tr = {
       masculineInanimate: (nom: string, acc: string) => `Cansız eril isim: akuzatifte değişmez (${nom} → ${acc}).`,
       neuter: (nom: string, acc: string) => `Nötr isim: akuzatifte değişmez (${nom} → ${acc}).`,
     },
+    locative: {
+      pluralOnly: (nom: string, loc: string) => `Çoğul isim: lokativde -ima / -ama alır (${nom} → ${loc}).`,
+      sibilarization: (nom: string, loc: string) => `-a yerine -i gelir ve -i'den önce k → c, g → z, h → s olur (${nom} → ${loc}).`,
+      feminineA: (nom: string, loc: string) => `-a ile biten isim: -a yerine -i gelir (${nom} → ${loc}).`,
+      feminineOther: (nom: string, loc: string) => `Ünsüzle biten dişil isim: sonuna -i eklenir (${nom} → ${loc}).`,
+      masculine: (nom: string, loc: string) => `Eril isim: lokativde -u alır (${nom} → ${loc}).`,
+      neuter: (nom: string, loc: string) => `Nötr isim: sondaki -o / -e yerine -u gelir (${nom} → ${loc}).`,
+      irregular: (nom: string, loc: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${loc}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) ${gender}${exception ? ' — sonuna bakma, istisna' : ''}: ${phrase}.`,
@@ -332,6 +341,7 @@ export const tr = {
     cyrillicA11y: (cyrillic: string) => `Kiril yazımı: ${cyrillic}`,
     pastTense: 'Özneye uyan geçmiş zaman biçimini seç',
     accusative: 'İsmin nesne hâlini (akuzatif) seç',
+    locative: 'İsmin bulunma hâlini (lokativ) seç',
     adjective: 'Sıfatı isme uydur',
     conjugation: 'Doğru çekimi seç',
     gender: 'Bu ismin cinsiyeti hangisi?',
@@ -376,6 +386,7 @@ export const tr = {
     gender: 'İsim Cinsiyeti',
     pastTense: 'Geçmiş Zaman',
     accusative: 'Akuzatif',
+    locative: 'Lokativ',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
     progress: 'İlerleme',
@@ -615,6 +626,7 @@ export const tr = {
       Conjugation: '40 fiil · şimdiki zaman',
       Gender: 'Kural + 12 tuzak kelime',
       Accusative: 'Nesne hâli: -a → -u',
+      Locative: 'Nerede? u školi · na moru',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
     },
@@ -637,6 +649,7 @@ export const tr = {
     formPresent: (form: string, persons: string) => `${form} · ${persons}, şimdiki zaman`,
     formPast: (form: string) => `${form} · geçmiş zaman`,
     formAccusative: (form: string) => `${form} · nesne hâli (akuzatif)`,
+    formLocative: (form: string) => `${form} · bulunma hâli (lokativ)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} biçim`,
   },
 
@@ -646,6 +659,7 @@ export const tr = {
     grammar: 'Dilbilgisi',
     genderRule: 'Son harfinden çözülür.',
     accusative: (form: string) => `Nesne hâli (akuzatif): ${form}`,
+    locative: (preposition: string, form: string) => `Bulunma hâli (lokativ): ${preposition} ${form}`,
     adjectiveForms: (m: string, f: string, n: string) => `Eril ${m} · dişil ${f} · nötr ${n}`,
     present: 'Şimdiki zaman',
     past: (masculine: string, feminine: string) => `Geçmiş zaman: ${masculine} (eril) · ${feminine} (dişil)`,
@@ -793,6 +807,26 @@ export const tr = {
       `Eril isim bir canlıysa -a alır: brat → ${brata} ("Vidim brata", kardeşimi görüyorum). Aile kelimelerinde karşına çıkacak: sin → sina, prijatelj → prijatelja. Dikkat: otac → oca (gövdedeki a düşer), deda → dedu.`,
   },
 
+  locativeScreen: {
+    intro: 'Lokativ "Nerede?" (gde?) sorusunun cevabıdır: u školi (okulda), na moru (denizde). "Hakkında" anlamını da o kurar: o školi (okul hakkında). Tek başına kullanılmaz, her zaman bir edatla gelir: u, na, o, po.',
+    masculineNeuterTitle: 'Eril ve nötr: -u',
+    masculineNeuterDescription: 'Eril isimlerin sonuna -u eklenir. Nötr isimlerde sondaki -o / -e yerine -u gelir.',
+    feminineTitle: '-a ile biten dişil: -i',
+    feminineDescription: '-a yerine -i gelir.',
+    soundTitle: 'Ses değişimi: k → c, g → z',
+    soundDescription: 'Gövde k ya da g ile bitiyorsa -i’den önce ses değişir: banka → banci, knjiga → knjizi. *banki, *knjigi olmaz.',
+    prepositionTitle: '"u" mu, "na" mı?',
+    prepositionDescription: 'Kural yok, edat yerle birlikte ezberlenir. Çoğu yer "u" alır; "na" alanların başlıcaları:',
+    contrastTitle: 'Gde? / Kuda?',
+    contrastDescription: 'Edat aynı kalır, hâl değişir. Bir yerde bulunmak (gde?) lokativ, bir yere gitmek (kuda?) akuzatif ister.',
+    contrastWhere: 'Okuldayım',
+    contrastWhither: 'Okula gidiyorum',
+    irregularTitle: 'Tuzak: düzensiz biçimler',
+    irregularDescription: 'Kuralın çözemediği biçimler, ezberlenir. Baka’da k → c değişimi olmaz.',
+    workTitle: 'Kim nerede çalışır?',
+    workDescription: '"Radi" (çalışır) fiilinden sonra iş yeri lokativle söylenir.',
+  },
+
   conjugationScreen: {
     intro: 'Sırpçada fiil, özneye göre çekilir — zamir çoğu zaman düşer. "Govorim srpski" tek başına "Sırpça konuşuyorum" demektir, çünkü -im eki zaten "ben"i söyler.',
     classLabel: { a: '-am sınıfı', i: '-im sınıfı', e: '-em sınıfı', irregular: 'Düzensiz' } as Record<VerbClass, string>,
@@ -850,6 +884,8 @@ export const tr = {
         'İsmin cinsiyetini son harfi söyler: ünsüz → eril, -a → dişil, -o / -e → nötr. Birkaç istisna dışında hep böyle.',
       adjective:
         'Sıfat ismin cinsiyetine uyar: eril isimde sözlük biçimi, dişilde -a, nötrde -o: nov telefon, nova knjiga, novo jaje.',
+      locative:
+        '"Nerede?" sorusunun cevabı lokativdir: eril ve nötr isim -u alır (u gradu, na moru), -a ile biten isimde -a yerine -i gelir (u školi). -i’den önce k → c, g → z olur: banka → u banci.',
     },
     tipLabel: 'Kural',
     speakInstruction: 'Dinle ve sesli tekrar et',

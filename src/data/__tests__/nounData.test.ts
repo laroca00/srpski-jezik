@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 import type { Gender } from '@/types/grammar';
 
 /**
- * Bağımsız doğruluk tablosu: 165 A1 isminin GERÇEK cinsiyeti.
+ * Bağımsız doğruluk tablosu: 218 A1 isminin GERÇEK cinsiyeti.
  *
  * Bu tablo kuraldan türetilmedi, dil bilgisinden yazıldı — testin değeri tam
  * olarak burada: kural + istisna listesi bu tabloyu birebir üretebiliyor mu?
@@ -59,6 +59,21 @@ const TRUTH: Record<string, Gender> = {
 
   travel_001: 'm', travel_002: 'm', travel_003: 'f', travel_004: 'm', travel_005: 'f',
   travel_009: 'f', travel_010: 'f', travel_011: 'm',
+
+  // 11. ünite: meyve-sebze, hava isimleri, meslekler ve iş yerleri.
+  produce_001: 'f', produce_002: 'f', produce_003: 'f', produce_004: 'f', produce_005: 'f',
+  produce_006: 'f', produce_007: 'f', produce_008: 'f', produce_009: 'n', produce_010: 'f',
+  produce_011: 'f', produce_012: 'f', produce_013: 'm', produce_014: 'f', produce_015: 'm',
+  produce_016: 'f', produce_017: 'f', produce_018: 'm', produce_019: 'm', produce_020: 'f',
+  produce_021: 'm', produce_022: 'm', produce_023: 'f', produce_024: 'm',
+
+  weather_010: 'f', weather_011: 'f', weather_012: 'm', weather_013: 'f', weather_014: 'm',
+
+  jobs_001: 'm', jobs_002: 'm', jobs_003: 'm', jobs_004: 'm', jobs_005: 'm',
+  jobs_006: 'm', jobs_007: 'm', jobs_008: 'm', jobs_009: 'm', jobs_010: 'm',
+  jobs_011: 'm', jobs_012: 'm', jobs_013: 'm', jobs_014: 'm', jobs_015: 'f',
+  jobs_016: 'f', jobs_017: 'f', jobs_018: 'f', jobs_019: 'm', jobs_020: 'n',
+  jobs_021: 'f', jobs_022: 'm', jobs_023: 'f', jobs_024: 'm',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -91,8 +106,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('165 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(165);
+    it('218 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(218);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -106,7 +121,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(153);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(206);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(12);
     });
   });

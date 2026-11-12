@@ -67,7 +67,7 @@ const ACCUSATIVE_TRUTH: Record<string, string> = {
 };
 
 /**
- * 7-10. ünitelerin 98 ismi için ikinci BAĞIMSIZ tablo. Kelime sayfası her ismin
+ * 7-11. ünitelerin 151 ismi için ikinci BAĞIMSIZ tablo. Kelime sayfası her ismin
  * akuzatifini gösterdiği için hepsi burada — soruda sorulmayanlar (vücut,
  * takvim) dâhil. Canlı eril (brata, sina), kayan a (oca), -a ile biten eril
  * (dedu) ve eril çoğul (roditelje) tam olarak kuralın zorlandığı yerler.
@@ -111,6 +111,23 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
 
   travel_001: 'autobus', travel_002: 'voz', travel_003: 'stanicu', travel_004: 'aerodrom',
   travel_005: 'kartu', travel_009: 'ulicu', travel_010: 'mapu', travel_011: 'hotel',
+
+  // 11. ünite: meslekler canlı eril (učitelja), üçünde kayan a (prodavca, glumca, policajca).
+  produce_001: 'krušku', produce_002: 'šljivu', produce_003: 'breskvu', produce_004: 'kajsiju',
+  produce_005: 'trešnju', produce_006: 'višnju', produce_007: 'jagodu', produce_008: 'malinu',
+  produce_009: 'grožđe', produce_010: 'lubenicu', produce_011: 'dinju', produce_012: 'pomorandžu',
+  produce_013: 'limun', produce_014: 'smokvu', produce_015: 'krastavac', produce_016: 'papriku',
+  produce_017: 'šargarepu', produce_018: 'kupus', produce_019: 'spanać', produce_020: 'salatu',
+  produce_021: 'grašak', produce_022: 'pasulj', produce_023: 'pečurku', produce_024: 'kukuruz',
+
+  weather_010: 'maglu', weather_011: 'oluju', weather_012: 'stepen', weather_013: 'prognozu', weather_014: 'led',
+
+  jobs_001: 'učitelja', jobs_002: 'profesora', jobs_003: 'studenta', jobs_004: 'prodavca',
+  jobs_005: 'kuvara', jobs_006: 'pekara', jobs_007: 'apotekara', jobs_008: 'poštara',
+  jobs_009: 'frizera', jobs_010: 'mesara', jobs_011: 'glumca', jobs_012: 'vozača',
+  jobs_013: 'radnika', jobs_014: 'policajca', jobs_015: 'pekaru', jobs_016: 'mesaru',
+  jobs_017: 'knjižaru', jobs_018: 'biblioteku', jobs_019: 'fakultet', jobs_020: 'pozorište',
+  jobs_021: 'fabriku', jobs_022: 'restoran', jobs_023: 'poslastičarnicu', jobs_024: 'salon',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

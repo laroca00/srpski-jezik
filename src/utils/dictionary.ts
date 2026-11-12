@@ -4,6 +4,7 @@ import { CYRILLIC_ALPHABET_ORDER, SCRIPT_PAIRS, toCyrillic, toLatin } from './tr
 import { meaningOf, otherLanguage } from './localize';
 import { getParticiple } from './pastTense';
 import { toAccusative } from './accusative';
+import { toLocative } from './locative';
 import { getConjugation, PERSONS } from '@data/conjugationData';
 import { getNounGender } from '@data/nounData';
 import { getAdjectiveForms } from '@data/adjectiveData';
@@ -80,7 +81,7 @@ function matchRank(query: string, fields: string[]): number | null {
 // Çekimli biçimler: öğrenci metinde gördüğünü arar ("idem", "kafu"), mastarı değil
 // ---------------------------------------------------------------------------
 
-export type InflectedKind = 'present' | 'past' | 'accusative' | 'adjective';
+export type InflectedKind = 'present' | 'past' | 'accusative' | 'locative' | 'adjective';
 
 export interface InflectedForm {
   form: string;
@@ -102,7 +103,7 @@ const formCache = new Map<string, InflectedForm[]>();
 /**
  * Kelimenin çekimli biçimleri — dilbilgisi modüllerinden türetilir, burada
  * yazılmaz: şimdiki zaman `conjugationData`, ortaç `pastTense`, akuzatif
- * `nounData` + `accusative`, sıfatın dişil/nötr biçimi `adjectiveData`. Sözlük biçimiyle aynı olan biçim listelenmez.
+ * `nounData` + `accusative`, lokativ `nounData` + `locative`, sıfatın dişil/nötr biçimi `adjectiveData`. Sözlük biçimiyle aynı olan biçim listelenmez.
  */
 export function inflectedForms(word: VocabularyItem): InflectedForm[] {
   const cached = formCache.get(word.id);
@@ -128,7 +129,10 @@ export function inflectedForms(word: VocabularyItem): InflectedForm[] {
     if (participle) Object.values(participle).forEach((form) => add(form, 'past'));
   }
   const noun = getNounGender(word.id, word.serbian, word.category);
-  if (noun) add(toAccusative(word.serbian, noun), 'accusative');
+  if (noun) {
+    add(toAccusative(word.serbian, noun), 'accusative');
+    add(toLocative(word.serbian, noun), 'locative');
+  }
   const adjective = getAdjectiveForms(word.id, word.serbian);
   if (adjective) {
     for (const gender of ['f', 'n'] as const) {

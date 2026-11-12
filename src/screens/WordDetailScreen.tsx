@@ -21,6 +21,8 @@ import { getConjugation, PERSONS } from '@data/conjugationData';
 import { ALL_LESSONS } from '@data/lessonData';
 import { getParticiple } from '@utils/pastTense';
 import { toAccusative } from '@utils/accusative';
+import { toLocative } from '@utils/locative';
+import { locativePreposition } from '@data/locativeData';
 import { getAdjectiveException, getAdjectiveForms } from '@data/adjectiveData';
 import { categoryNameOf, localized, pick } from '@utils/localize';
 import { getProgress, type ProgressStatus } from '@services/progressService';
@@ -121,6 +123,9 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
                 </View>
                 <Text style={styles.cardBody}>
                   {copy.accusative(toAccusative(word.serbian, noun))}
+                </Text>
+                <Text style={styles.cardBody}>
+                  {copy.locative(locativePreposition(word.id), toLocative(word.serbian, noun).toLowerCase())}
                 </Text>
               </>
             )}

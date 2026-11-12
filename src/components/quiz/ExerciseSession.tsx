@@ -31,6 +31,7 @@ const CHOICE_TYPES = new Set([
   'conjugation',
   'past_tense',
   'accusative',
+  'locative',
   'adjective',
   'gender',
   'true_false',

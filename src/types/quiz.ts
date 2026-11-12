@@ -14,6 +14,8 @@ export type QuizQuestionType =
   | 'adjective'
   | 'past_tense'
   | 'accusative'
+  /** Edat + boşluk ("Ja sam u ___") → ismin lokativi. */
+  | 'locative'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'
