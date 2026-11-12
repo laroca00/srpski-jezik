@@ -71,6 +71,7 @@ const SERBIAN_ANSWER_TYPES = new Set([
   'conjugation_typing',
   'past_tense',
   'accusative',
+  'locative',
   'adjective',
   'sentence_order',
   'translate_bank',

@@ -131,6 +131,18 @@ describe('çekimli biçimle arama', () => {
     expect(ids('brata')[0]).toBe('Brat');
   });
 
+  it('ismin lokativi yalın hâli bulur (ses değişimiyle: banka → banci)', () => {
+    expect(ids('banci')[0]).toBe('Banka');
+    const banka = byWord('Banka');
+    expect(findInflectedMatch(banka, 'banci')).toEqual({ form: 'banci', kind: 'locative' });
+  });
+
+  it('düzensiz lokativ doğru kelimeyi bulur (stolu → masa, sayı olan Sto değil)', () => {
+    const results = searchDictionary(INITIAL_VOCABULARY, 'stolu', 'tr');
+    expect(results[0]?.id).toBe('objects_006');
+    expect(results.map((word) => word.id)).not.toContain('numbers_013');
+  });
+
   it('sözlük biçiminin kendisi çekimli eşleşmenin önündedir', () => {
     // "Da" (evet) birebir sözlük biçimi; "da" aynı zamanda Dati'nin 3. tekili.
     const results = ids('da');
@@ -159,6 +171,6 @@ describe('çekimli biçimle arama', () => {
 
   it('değişmeyen biçimler listelenmez (hleb akuzatifte hleb)', () => {
     const hleb = INITIAL_VOCABULARY.find((word) => word.serbian === 'Hleb')!;
-    expect(inflectedForms(hleb)).toEqual([]);
+    expect(inflectedForms(hleb).filter((entry) => entry.kind === 'accusative')).toEqual([]);
   });
 });

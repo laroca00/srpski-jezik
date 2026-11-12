@@ -23,6 +23,8 @@ import { getStoryById } from '@data/storyData';
 import { dialogueLineId, readingLineAsWord, storySentenceId } from '@utils/reading';
 import { buildPastTenseTable, getParticiple } from '@utils/pastTense';
 import { ACCUSATIVE_FRAMES, accusativeDistractors, explainAccusative, toAccusative } from '@utils/accusative';
+import { explainLocative, locativeDistractors, toLocative } from '@utils/locative';
+import { SITUATION_PLACE_IDS, locativePreposition, workersAt } from '@data/locativeData';
 import { gradeConjugatedForm, gradeTypedAnswer, isAcceptedGrade } from '@utils/answerMatch';
 import { isOrderableSentence, joinTokens, tokenizeSentence } from '@utils/sentenceOrder';
 import type { ScriptPreference } from '@/types/alphabet';
@@ -414,7 +416,8 @@ const ACCUSATIVE_VERBS_BY_KIND = {
 } as const;
 
 function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VERBS_BY_KIND | null {
-  if (word.category === 'food' || word.category === 'objects') return 'thing';
+  if (word.category === 'food' || word.category === 'objects' || word.category === 'produce') return 'thing';
+  if (word.category === 'jobs') return word.tags.includes('person') ? 'person' : 'place';
   if (word.category === 'body' && word.tags.includes('clothes')) return 'thing';
   if (word.category === 'family') return 'person';
   if (word.category === 'places') return 'place';
@@ -442,6 +445,55 @@ function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestio
     correctAnswer,
     contextSentence: `${frame.verb} ___`,
     explanation: explainAccusative(t, word.serbian, noun),
+  };
+}
+
+/**
+ * Lokativ sorusu iki kalıpla sorulur: yer isimleri "Gde?" sorusunun cevabı
+ * olarak edatıyla ("Ja sam u ___", "Pekar radi u ___"), öteki isimler konu
+ * olarak ("Pričamo o ___"). Zaman, vücut ve hava isimleri sorulmaz.
+ */
+function locativeKind(word: VocabularyItem): 'place' | 'topic' | null {
+  if (word.category === 'places' || SITUATION_PLACE_IDS.has(word.id)) return 'place';
+  if (word.category === 'jobs') return word.tags.includes('place') ? 'place' : 'topic';
+  if (word.category === 'food' || word.category === 'objects' || word.category === 'produce' || word.category === 'family') {
+    return 'topic';
+  }
+  if (word.category === 'body' && word.tags.includes('clothes')) return 'topic';
+  return null;
+}
+
+const LOCATIVE_PLACE_FRAMES = ['Ja sam', 'Sada smo', 'Čekam te'] as const;
+const LOCATIVE_TOPIC_FRAMES = ['Pričamo o', 'Mislim o', 'Govorimo o'] as const;
+
+function buildLocativeQuestion(word: VocabularyItem, t: Messages, { topics = true }: { topics?: boolean } = {}): QuizQuestion | null {
+  const kind = locativeKind(word);
+  if (!kind || (kind === 'topic' && !topics)) return null;
+  // İki kelimelik isimde ("Glavno jelo") sıfat da çekilir; şıklar yalnızca ismin ekini değiştirebilir.
+  if (word.serbian.includes(' ')) return null;
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  if (!noun) return null;
+
+  const correctAnswer = toLocative(word.serbian, noun).toLowerCase();
+  const distractors = locativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  if (distractors.length < 2) return null;
+
+  let frame: string;
+  if (kind === 'place') {
+    const workers = INITIAL_VOCABULARY.filter((item) => workersAt(word.id).includes(item.id));
+    const subjects = [...LOCATIVE_PLACE_FRAMES, ...workers.map((worker) => `${worker.serbian} radi`)];
+    frame = `${subjects[Math.floor(Math.random() * subjects.length)]} ${locativePreposition(word.id)}`;
+  } else {
+    frame = LOCATIVE_TOPIC_FRAMES[Math.floor(Math.random() * LOCATIVE_TOPIC_FRAMES.length)];
+  }
+  return {
+    id: nextQuestionId('loc'),
+    type: 'locative',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: `${frame} ___`,
+    explanation: explainLocative(t, word.serbian, noun),
   };
 }
 
@@ -586,6 +638,8 @@ export interface QuizGenerationOptions {
   includePastTense?: boolean;
   /** Akuzatif sorusu eklensin mi (kelime havuzunda yiyecek/eşya ismi varsa). */
   includeAccusative?: boolean;
+  /** Lokativ sorusu eklensin mi (kelime havuzunda yer ismi varsa). */
+  includeLocative?: boolean;
   /** Sıfat uyumu sorusu eklensin mi (kelime havuzunda sıfat varsa). */
   includeAdjective?: boolean;
   /** Klavyeyle yazma sorusu. */
@@ -685,6 +739,7 @@ export function buildQuizOptions(
     includePastTense: grammar && hasVerb,
     includeGender: grammar && words.some((word) => getNounGender(word.id, word.serbian, word.category) !== undefined),
     includeAccusative: grammar && words.some((word) => accusativeKind(word) !== null),
+    includeLocative: grammar && words.some((word) => locativeKind(word) === 'place'),
     includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
     generalTypes: profile.generalTypes,
     includeWordMatch: profile.includeWordMatch,
@@ -709,12 +764,14 @@ export function buildQuizOptions(
  */
 const GRAMMAR_QUOTA_PER_TYPE = 2;
 
-type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'accusative' | 'gender';
+type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'locative' | 'accusative' | 'gender';
 
 const GRAMMAR_BUILDERS: Record<GrammarType, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
   past_tense: buildPastTenseQuestion,
   conjugation: buildConjugationQuestion,
   adjective: buildAdjectiveQuestion,
+  // Karışık quizde yalnızca yer isimleri: "o + lokativ" kalıbı her isme uyduğu için öteki tiplerin yerini kaplardı.
+  locative: (word, t) => buildLocativeQuestion(word, t, { topics: false }),
   accusative: buildAccusativeQuestion,
   gender: buildGenderQuestion,
 };
@@ -738,12 +795,17 @@ const LESSON_GENDER_CATEGORIES = new Set([
   'health',
   'shopping',
   'travel',
+  'produce',
+  'weather',
+  'jobs',
 ]);
 
-function lessonGrammarType(words: VocabularyItem[]): 'conjugation' | 'adjective' | 'gender' | null {
+function lessonGrammarType(words: VocabularyItem[]): 'conjugation' | 'adjective' | 'locative' | 'gender' | null {
   if (words.some((word) => hasConjugation(word.id))) return 'conjugation';
   // Sıfat dersleri (u9_l4-l6) sıfat uyumu dersinden (u9_adj) sonra gelir.
   if (words.some((word) => isAdjective(word.id))) return 'adjective';
+  // İş yeri dersleri (u11_l9-l10) lokativ dersinden (u11_loc) sonra gelir; 10. ünitenin yerleri önce.
+  if (words.some((word) => word.category === 'jobs' && word.tags.includes('place'))) return 'locative';
   if (words.some((word) => LESSON_GENDER_CATEGORIES.has(word.category))) return 'gender';
   return null;
 }
@@ -827,6 +889,8 @@ export function generateLessonFlow(words: VocabularyItem[], options: QuizGenerat
 
 /** Dilbilgisi dersinin sonundaki konu testinin uzunluğu. */
 export const GRAMMAR_QUIZ_LENGTH = 12;
+/** Lokativ konu testinde en az bu kadar soru yer ismiyle ("Gde?") sorulur. */
+export const LOCATIVE_QUIZ_MIN_PLACES = 8;
 /**
  * Kural testlerinde (alfabe hariç) bu kadar soru Doğru/Yanlış önermesine
  * çevrilir: aynı kural iki ayrı beceriyle sınanır — doğru biçimi seçmek ve
@@ -930,6 +994,17 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
     case 'Accusative':
       questions = firstQuestions(pool, GRAMMAR_QUIZ_LENGTH, (word) => buildAccusativeQuestion(word, t));
       break;
+    case 'Locative': {
+      // Yer isimleri öne alınır: "Gde?" lokativin asıl işi, konu kalıbı ("o + lokativ") çeşitlilik için.
+      const places = pool.filter((word) => locativeKind(word) === 'place');
+      const rest = pool.filter((word) => locativeKind(word) !== 'place');
+      questions = firstQuestions(
+        [...places.slice(0, LOCATIVE_QUIZ_MIN_PLACES), ...rest, ...places.slice(LOCATIVE_QUIZ_MIN_PLACES)],
+        GRAMMAR_QUIZ_LENGTH,
+        (word) => buildLocativeQuestion(word, t),
+      );
+      break;
+    }
   }
   if (route !== 'Alphabet') {
     questions = shuffle(questions).map((question, index) =>
@@ -1109,6 +1184,7 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
   if (options.includePastTense) grammarTypes.push('past_tense');
   if (options.includeConjugation) grammarTypes.push('conjugation');
   if (options.includeAdjective) grammarTypes.push('adjective');
+  if (options.includeLocative) grammarTypes.push('locative');
   if (options.includeAccusative) grammarTypes.push('accusative');
   if (options.includeGender) grammarTypes.push('gender');
 

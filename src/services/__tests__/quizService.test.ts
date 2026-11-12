@@ -355,7 +355,7 @@ describe('quiz soru üretimi', () => {
     it('yalnızca somut nesne, kişi ve yerlere sorulur (zaman isimlerine, vücuda değil)', () => {
       const all = collectQuestions(INITIAL_VOCABULARY, { includeAccusative: true }).filter((q) => q.type === 'accusative');
       const allowed = (q: QuizQuestion) =>
-        ['food', 'objects', 'family', 'places'].includes(q.word.category) || q.word.tags.includes('clothes');
+        ['food', 'objects', 'family', 'places', 'produce', 'jobs'].includes(q.word.category) || q.word.tags.includes('clothes');
       expect(all.filter((q) => !allowed(q)).map((q) => q.word.serbian)).toEqual([]);
     });
 
@@ -751,6 +751,9 @@ describe('8-10. ünite kelimeleri', () => {
     };
     expect(verbsOf('family')).toEqual(['Imam', 'Tražim', 'Vidim']);
     expect(verbsOf('places')).toEqual(['Tražim']);
+    expect(verbsOf('produce')).toEqual(['Imam', 'Kupujem', 'Tražim', 'Vidim']);
+    expect(verbsOf('jobs', (word) => word.tags.includes('person'))).toEqual(['Imam', 'Tražim', 'Vidim']);
+    expect(verbsOf('jobs', (word) => word.tags.includes('place'))).toEqual(['Tražim']);
     expect(verbsOf('body', (word) => word.tags.includes('clothes'))).toEqual(['Imam', 'Kupujem', 'Tražim', 'Vidim']);
   });
 
@@ -763,8 +766,8 @@ describe('8-10. ünite kelimeleri', () => {
     expect(questions.some((q) => q.type === 'gender')).toBe(true);
   });
 
-  it('8-10. ünite ders akışında dilbilgisi aşaması var', () => {
-    for (const lessonId of ['u8_l1', 'u8_l5', 'u10_l1', 'u10_l3']) {
+  it('8-11. ünite ders akışında dilbilgisi aşaması var', () => {
+    for (const lessonId of ['u8_l1', 'u8_l5', 'u10_l1', 'u10_l3', 'u11_l1', 'u11_l6', 'u11_l7']) {
       const lesson = UNITS.flatMap((unit) => unit.lessons).find((item) => item.id === lessonId)!;
       const words = INITIAL_VOCABULARY.filter((word) => lesson.wordIds.includes(word.id));
       const stages = generateLessonFlow(words, { language: 'tr' }).filter((group) => group.stage === 'grammar');
