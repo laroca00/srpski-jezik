@@ -1,0 +1,281 @@
+import { explainLocative, hasSibilarization, locativeDistractors, toLocative } from '@utils/locative';
+import { toAccusative } from '@utils/accusative';
+import { getNounGender } from '@data/nounData';
+import { SITUATION_PLACE_IDS, WORKPLACES, locativePreposition, workersAt } from '@data/locativeData';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import { UNITS } from '@data/lessonData';
+import { LOCATIVE_QUIZ_MIN_PLACES, generateGrammarQuiz, generateLessonFlow } from '@services/quizService';
+import { getMessages } from '@/i18n';
+
+/**
+ * Bağımsız doğruluk tablosu: 218 ismin lokativi. Kuraldan türetilmedi, dil
+ * bilgisinden yazıldı. Kuralın zorlandığı yerler: ses değişimi (banci, knjizi,
+ * nozi), kayan a (novcu, petku, vetru), -et genişlemesi (detetu, jajetu),
+ * -l'li gövde (stolu, poslu), değişime girmeyen baki / ćerki ve çoğullar
+ * (vratima, pantalonama, roditeljima).
+ */
+const TRUTH: Record<string, string> = {
+  food_001: 'hlebu', food_002: 'vodi', food_003: 'kafi', food_004: 'čaju', food_005: 'mleku',
+  food_006: 'soku', food_007: 'mesu', food_008: 'jagnjetu', food_009: 'piletini', food_010: 'ribi',
+  food_011: 'krompiru', food_012: 'paradajzu', food_013: 'luku', food_014: 'pirinču', food_015: 'siru',
+  food_016: 'jajetu', food_017: 'voću', food_018: 'povrću', food_019: 'jabuci', food_020: 'banani',
+  food_021: 'soli', food_022: 'šećeru', food_023: 'supi', food_024: 'torti', food_025: 'vinu',
+
+  objects_001: 'kući', objects_002: 'stanu', objects_003: 'knjizi', objects_004: 'telefonu', objects_005: 'autu',
+  objects_006: 'stolu', objects_007: 'stolici', objects_008: 'vratima', objects_009: 'prozoru', objects_010: 'krevetu',
+  objects_011: 'ormaru', objects_012: 'torbi', objects_013: 'novcu', objects_014: 'ključu', objects_015: 'olovci',
+  objects_016: 'svesci', objects_017: 'novčaniku', objects_018: 'kompjuteru', objects_019: 'televizoru', objects_020: 'frižideru',
+  objects_021: 'šolji', objects_022: 'tanjiru', objects_023: 'kašici', objects_024: 'viljušci', objects_025: 'nožu',
+  objects_026: 'ogledalu', objects_027: 'lampi', objects_028: 'kišobranu', objects_029: 'časovniku', objects_030: 'naočarima',
+
+  numbers_001: 'nuli', numbers_014: 'hiljadi', numbers_015: 'satu', numbers_016: 'minutu', numbers_017: 'danu',
+  numbers_018: 'nedelji', numbers_019: 'mesecu', numbers_020: 'godini', numbers_027: 'podnevu', numbers_028: 'ponoći',
+  numbers_029: 'vremenu', numbers_030: 'trenutku',
+
+  family_001: 'porodici', family_002: 'majci', family_003: 'ocu', family_004: 'roditeljima', family_005: 'bratu',
+  family_006: 'sestri', family_007: 'sinu', family_008: 'ćerki', family_009: 'mužu', family_010: 'ženi',
+  family_011: 'detetu', family_012: 'baki', family_013: 'dedi', family_014: 'prijatelju',
+
+  body_001: 'glavi', body_002: 'ruci', body_003: 'nozi', body_004: 'oku', body_005: 'uhu',
+  body_006: 'ustima', body_007: 'nosu', body_008: 'kosi', body_009: 'srcu', body_010: 'odeći',
+  body_011: 'majici', body_012: 'pantalonama', body_013: 'haljini', body_014: 'cipelama', body_015: 'jakni',
+  body_016: 'kapi',
+
+  calendar_001: 'ponedeljku', calendar_002: 'utorku', calendar_003: 'sredi', calendar_004: 'četvrtku', calendar_005: 'petku',
+  calendar_006: 'suboti', calendar_007: 'nedelji', calendar_008: 'proleću', calendar_009: 'letu', calendar_010: 'jeseni',
+  calendar_011: 'zimi', calendar_012: 'suncu', calendar_013: 'kiši', calendar_014: 'snegu', calendar_015: 'vetru',
+  calendar_016: 'oblaku',
+
+  places_001: 'gradu', places_002: 'selu', places_003: 'školi', places_004: 'poslu', places_005: 'kancelariji',
+  places_006: 'parku', places_007: 'banci', places_008: 'pošti', places_009: 'kafiću', places_010: 'bioskopu',
+  places_011: 'muzeju', places_012: 'univerzitetu', places_013: 'moru', places_014: 'reci',
+
+  adjectives_019: 'boji',
+
+  restaurant_001: 'konobaru', restaurant_002: 'jelovniku', restaurant_003: 'rezervaciji', restaurant_004: 'računu',
+  restaurant_005: 'napojnici', restaurant_006: 'čaši', restaurant_007: 'predjelu', restaurant_008: 'glavnom jelu',
+  restaurant_009: 'dezertu', restaurant_010: 'preporuci', restaurant_011: 'vegetarijancu',
+
+  health_001: 'lekaru', health_002: 'bolnici', health_003: 'apoteci', health_004: 'leku', health_007: 'temperaturi',
+  health_008: 'pregledu', health_010: 'receptu', health_011: 'zubu', health_012: 'zdravlju',
+
+  shopping_001: 'prodavnici', shopping_002: 'pijaci', shopping_003: 'ceni', shopping_007: 'kasi', shopping_008: 'kartici',
+  shopping_009: 'gotovini', shopping_010: 'kesi', shopping_011: 'veličini', shopping_012: 'popustu',
+
+  travel_001: 'autobusu', travel_002: 'vozu', travel_003: 'stanici', travel_004: 'aerodromu', travel_005: 'karti',
+  travel_009: 'ulici', travel_010: 'mapi', travel_011: 'hotelu',
+
+  produce_001: 'krušci', produce_002: 'šljivi', produce_003: 'breskvi', produce_004: 'kajsiji', produce_005: 'trešnji',
+  produce_006: 'višnji', produce_007: 'jagodi', produce_008: 'malini', produce_009: 'grožđu', produce_010: 'lubenici',
+  produce_011: 'dinji', produce_012: 'pomorandži', produce_013: 'limunu', produce_014: 'smokvi', produce_015: 'krastavcu',
+  produce_016: 'paprici', produce_017: 'šargarepi', produce_018: 'kupusu', produce_019: 'spanaću', produce_020: 'salati',
+  produce_021: 'grašku', produce_022: 'pasulju', produce_023: 'pečurci', produce_024: 'kukuruzu',
+
+  weather_010: 'magli', weather_011: 'oluji', weather_012: 'stepenu', weather_013: 'prognozi', weather_014: 'ledu',
+
+  jobs_001: 'učitelju', jobs_002: 'profesoru', jobs_003: 'studentu', jobs_004: 'prodavcu', jobs_005: 'kuvaru',
+  jobs_006: 'pekaru', jobs_007: 'apotekaru', jobs_008: 'poštaru', jobs_009: 'frizeru', jobs_010: 'mesaru',
+  jobs_011: 'glumcu', jobs_012: 'vozaču', jobs_013: 'radniku', jobs_014: 'policajcu', jobs_015: 'pekari',
+  jobs_016: 'mesari', jobs_017: 'knjižari', jobs_018: 'biblioteci', jobs_019: 'fakultetu', jobs_020: 'pozorištu',
+  jobs_021: 'fabrici', jobs_022: 'restoranu', jobs_023: 'poslastičarnici', jobs_024: 'salonu',
+};
+
+const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+const NOUNS = INITIAL_VOCABULARY.filter((word) => getNounGender(word.id, word.serbian, word.category) !== undefined);
+
+function nounOf(wordId: string) {
+  const word = byId.get(wordId)!;
+  return { word, noun: getNounGender(word.id, word.serbian, word.category)! };
+}
+
+function ruleLocative(wordId: string): string {
+  const { word, noun } = nounOf(wordId);
+  return toLocative(word.serbian, noun).toLowerCase();
+}
+
+const tr = getMessages('tr');
+
+describe('lokativ', () => {
+  it('tablo isimlerin tamamını kapsar', () => {
+    expect(Object.keys(TRUTH).sort()).toEqual(NOUNS.map((word) => word.id).sort());
+  });
+
+  it('kural + veri bağımsız tabloyu birebir üretir', () => {
+    const mismatches = Object.entries(TRUTH)
+      .filter(([id, expected]) => ruleLocative(id) !== expected)
+      .map(([id, expected]) => `${id}: beklenen ${expected}, kural ${ruleLocative(id)}`);
+    expect(mismatches).toEqual([]);
+  });
+
+  it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
+    const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
+    expect(overridden).toHaveLength(23);
+    const needless = overridden.filter((word) => {
+      const { noun } = nounOf(word.id);
+      return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
+    });
+    expect(needless.map((word) => word.serbian)).toEqual([]);
+  });
+
+  it('örnek cümlelerde edatıyla geçen biçimle uyuşur', () => {
+    // İkinci bağımsız kaynak: "Hleb kupujem u pekari", "Studiram na fakultetu"...
+    const inSentences = ['jobs_015', 'jobs_016', 'jobs_017', 'jobs_018', 'jobs_019', 'jobs_021', 'jobs_022', 'jobs_023', 'places_012'];
+    const broken = inSentences.filter((id) => {
+      const tokens = byId.get(id)!.exampleSerbianFull.toLowerCase().split(/[\s,.!?]+/);
+      const index = tokens.indexOf(ruleLocative(id));
+      return index < 1 || tokens[index - 1] !== locativePreposition(id);
+    });
+    expect(broken).toEqual([]);
+  });
+
+  describe('ses değişimi', () => {
+    it.each([
+      ['Banka', 'banci'],
+      ['Knjiga', 'knjizi'],
+      ['Noga', 'nozi'],
+      ['Apoteka', 'apoteci'],
+    ])('%s → %s', (noun, expected) => {
+      expect(toLocative(noun, { gender: 'f' }).toLowerCase()).toBe(expected);
+      expect(hasSibilarization(noun, { gender: 'f' })).toBe(true);
+    });
+
+    it('değişime girmeyen biçim veriden gelir (baka → baki, *baci değil)', () => {
+      expect(ruleLocative('family_012')).toBe('baki');
+      expect(hasSibilarization('Baka', nounOf('family_012').noun)).toBe(false);
+    });
+
+    it('değişimi unutan biçim şıklarda tuzak olarak bulunur', () => {
+      expect(locativeDistractors('Banka', 'banci')).toContain('banki');
+    });
+  });
+
+  it('veride yazılı düzensiz biçim kuralın önüne geçer', () => {
+    expect(ruleLocative('objects_006')).toBe('stolu');
+    expect(ruleLocative('family_011')).toBe('detetu');
+    expect(explainLocative(tr, 'Sto', nounOf('objects_006').noun)).toContain('ezberlenir');
+  });
+
+  it('-a ile biten eril isim dişil gibi -i alır', () => {
+    expect(toLocative('Deda', { gender: 'm' })).toBe('Dedi');
+  });
+
+  it('-ak ile biten her isimde a düşmez (oblak → oblaku)', () => {
+    expect(ruleLocative('calendar_016')).toBe('oblaku');
+    expect(ruleLocative('calendar_005')).toBe('petku');
+  });
+
+  it('çoğul-only isim -ima / -ama alır', () => {
+    expect(ruleLocative('objects_008')).toBe('vratima');
+    expect(ruleLocative('body_012')).toBe('pantalonama');
+  });
+
+  it('lokativ akuzatiften farklıdır: gde → u školi, kuda → u školu', () => {
+    const { word, noun } = nounOf('places_003');
+    expect(toLocative(word.serbian, noun).toLowerCase()).toBe('školi');
+    expect(toAccusative(word.serbian, noun).toLowerCase()).toBe('školu');
+    expect(locativeDistractors(word.serbian, 'školi')).toContain('školu');
+  });
+
+  describe('dikkat dağıtıcılar', () => {
+    it('doğru cevabı içermez ve tekrar etmez', () => {
+      for (const word of NOUNS) {
+        const correct = ruleLocative(word.id);
+        const distractors = locativeDistractors(word.serbian, correct);
+        expect(distractors).not.toContain(correct);
+        expect(new Set(distractors).size).toBe(distractors.length);
+      }
+    });
+
+    it('yalın hâl tuzak olarak bulunur', () => {
+      expect(locativeDistractors('Grad', 'gradu')).toContain('grad');
+    });
+  });
+
+  it('açıklama doğru biçimi söyler, İngilizce arayüzde İngilizcedir', () => {
+    const { word, noun } = nounOf('places_007');
+    expect(explainLocative(tr, word.serbian, noun)).toContain('banka → banci');
+    expect(explainLocative(getMessages('en'), word.serbian, noun)).toContain('becomes');
+  });
+
+  describe('edat', () => {
+    it.each([
+      ['shopping_002', 'na'],
+      ['jobs_019', 'na'],
+      ['places_013', 'na'],
+      ['travel_003', 'na'],
+      ['jobs_015', 'u'],
+      ['places_003', 'u'],
+      ['health_002', 'u'],
+    ])('%s → %s', (id, expected) => {
+      expect(locativePreposition(id)).toBe(expected);
+    });
+  });
+
+  describe('meslek → iş yeri', () => {
+    it('bütün kimlikler kelime listesinde, iş yeri bir yer ismidir', () => {
+      for (const [jobId, placeId] of Object.entries(WORKPLACES)) {
+        expect(byId.has(jobId)).toBe(true);
+        const place = byId.get(placeId)!;
+        const isPlace = place.category === 'places' || SITUATION_PLACE_IDS.has(placeId) || place.tags.includes('place');
+        expect([placeId, isPlace]).toEqual([placeId, true]);
+      }
+    });
+
+    it('pekar pekarada, lekar bolnicada, kuvar ve konobar restoranda çalışır', () => {
+      expect(WORKPLACES.jobs_006).toBe('jobs_015');
+      expect(WORKPLACES.health_001).toBe('health_002');
+      expect(workersAt('jobs_022').sort()).toEqual(['jobs_005', 'restaurant_001']);
+    });
+  });
+
+  describe('soru üretimi', () => {
+    const questions = Array.from({ length: 40 }, () => generateGrammarQuiz('Locative', { language: 'tr' }))
+      .flat()
+      .flatMap((group) => group.questions)
+      .filter((question) => question.type === 'locative');
+
+    it('doğru cevap tablodaki biçimdir ve şıklarda bir kez geçer', () => {
+      expect(questions.length).toBeGreaterThan(100);
+      for (const question of questions) {
+        expect(question.correctAnswer).toBe(TRUTH[question.word.id]);
+        expect(question.options?.filter((option) => option === question.correctAnswer)).toHaveLength(1);
+        expect(question.explanation ?? '').toContain(question.correctAnswer);
+      }
+    });
+
+    it('yer ismi kendi edatıyla, öteki isimler "o" ile sorulur', () => {
+      for (const question of questions) {
+        const frame = (question.contextSentence ?? '').replace(' ___', '').split(' ');
+        const preposition = frame[frame.length - 1];
+        const isPlace = question.word.category === 'places' || SITUATION_PLACE_IDS.has(question.word.id) || question.word.tags.includes('place');
+        expect([question.word.serbian, preposition]).toEqual([question.word.serbian, isPlace ? locativePreposition(question.word.id) : 'o']);
+      }
+    });
+
+    it('zaman, vücut ve hava isimleri sorulmaz', () => {
+      const asked = new Set(questions.map((question) => question.word.category));
+      expect(['numbers', 'calendar', 'weather'].filter((category) => asked.has(category as never))).toEqual([]);
+      expect(questions.some((question) => question.word.category === 'body' && !question.word.tags.includes('clothes'))).toBe(false);
+    });
+
+    it('iş yeri sorusunda orada çalışan meslek özne olabilir ("Pekar radi u ___")', () => {
+      const bakery = questions.filter((question) => question.word.id === 'jobs_015').map((question) => question.contextSentence);
+      expect(bakery).toContain('Pekar radi u ___');
+    });
+
+    it('konu testinin çoğu yer ismiyle sorulur', () => {
+      const all = generateGrammarQuiz('Locative', { language: 'tr' }).flatMap((group) => group.questions);
+      const places = all.filter((question) => question.word.category === 'places' || SITUATION_PLACE_IDS.has(question.word.id) || question.word.tags.includes('place'));
+      expect(places.length).toBeGreaterThanOrEqual(LOCATIVE_QUIZ_MIN_PLACES);
+    });
+
+    it('iş yeri derslerinin akışında lokativ aşaması var', () => {
+      for (const lessonId of ['u11_l9', 'u11_l10']) {
+        const lesson = UNITS.flatMap((unit) => unit.lessons).find((item) => item.id === lessonId)!;
+        const words = INITIAL_VOCABULARY.filter((word) => lesson.wordIds.includes(word.id));
+        const stages = generateLessonFlow(words, { language: 'tr' }).filter((group) => group.stage === 'grammar');
+        expect(stages.map((group) => group.type)).toEqual(['locative', 'locative']);
+      }
+    });
+  });
+});

@@ -163,6 +163,15 @@ export const en: Messages = {
       masculineInanimate: (nom: string, acc: string) => `Inanimate masculine noun: no change in the accusative (${nom} → ${acc}).`,
       neuter: (nom: string, acc: string) => `Neuter noun: no change in the accusative (${nom} → ${acc}).`,
     },
+    locative: {
+      pluralOnly: (nom: string, loc: string) => `Plural noun: takes -ima / -ama in the locative (${nom} → ${loc}).`,
+      sibilarization: (nom: string, loc: string) => `-a becomes -i, and before -i k → c, g → z, h → s (${nom} → ${loc}).`,
+      feminineA: (nom: string, loc: string) => `Noun ending in -a: -a becomes -i (${nom} → ${loc}).`,
+      feminineOther: (nom: string, loc: string) => `Feminine noun ending in a consonant: add -i (${nom} → ${loc}).`,
+      masculine: (nom: string, loc: string) => `Masculine noun: takes -u in the locative (${nom} → ${loc}).`,
+      neuter: (nom: string, loc: string) => `Neuter noun: the final -o / -e becomes -u (${nom} → ${loc}).`,
+      irregular: (nom: string, loc: string) => `Irregular form, learn it by heart: ${nom} → ${loc}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) is ${gender}${exception ? ' — ignore the ending, it is an exception' : ''}: ${phrase}.`,
@@ -319,6 +328,7 @@ export const en: Messages = {
     cyrillicA11y: (cyrillic: string) => `Cyrillic spelling: ${cyrillic}`,
     pastTense: 'Choose the past tense form that agrees with the subject',
     accusative: 'Choose the object form (accusative) of the noun',
+    locative: 'Choose the location form (locative) of the noun',
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
@@ -363,6 +373,7 @@ export const en: Messages = {
     gender: 'Noun Gender',
     pastTense: 'Past Tense',
     accusative: 'Accusative',
+    locative: 'Locative',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
     progress: 'Progress',
@@ -602,6 +613,7 @@ export const en: Messages = {
       Conjugation: '40 verbs · present tense',
       Gender: 'The rule + 12 trap words',
       Accusative: 'Object case: -a → -u',
+      Locative: 'Where? u školi · na moru',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
     },
@@ -624,6 +636,7 @@ export const en: Messages = {
     formPresent: (form: string, persons: string) => `${form} · ${persons}, present tense`,
     formPast: (form: string) => `${form} · past tense`,
     formAccusative: (form: string) => `${form} · object case (accusative)`,
+    formLocative: (form: string) => `${form} · location case (locative)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} form`,
   },
 
@@ -633,6 +646,7 @@ export const en: Messages = {
     grammar: 'Grammar',
     genderRule: 'Follows from the last letter.',
     accusative: (form: string) => `Object case (accusative): ${form}`,
+    locative: (preposition: string, form: string) => `Location case (locative): ${preposition} ${form}`,
     adjectiveForms: (m: string, f: string, n: string) => `Masculine ${m} · feminine ${f} · neuter ${n}`,
     present: 'Present tense',
     past: (masculine: string, feminine: string) => `Past tense: ${masculine} (masculine) · ${feminine} (feminine)`,
@@ -780,6 +794,26 @@ export const en: Messages = {
       `If a masculine noun is a living being, it takes -a: brat → ${brata} ("Vidim brata", I see my brother). You will meet it in the family words: sin → sina, prijatelj → prijatelja. Watch out: otac → oca (the a in the stem drops), deda → dedu.`,
   },
 
+  locativeScreen: {
+    intro: 'The locative answers "Where?" (gde?): u školi (at school), na moru (at the seaside). It also means "about": o školi (about the school). It never stands alone — it always follows a preposition: u, na, o, po.',
+    masculineNeuterTitle: 'Masculine and neuter: -u',
+    masculineNeuterDescription: 'Masculine nouns add -u. Neuter nouns swap the final -o / -e for -u.',
+    feminineTitle: 'Feminine in -a: -i',
+    feminineDescription: 'The -a is replaced by -i.',
+    soundTitle: 'Sound change: k → c, g → z',
+    soundDescription: 'If the stem ends in k or g, the sound changes before -i: banka → banci, knjiga → knjizi. Not *banki, *knjigi.',
+    prepositionTitle: '"u" or "na"?',
+    prepositionDescription: 'There is no rule; the preposition is learned together with the place. Most places take "u"; the main ones that take "na":',
+    contrastTitle: 'Gde? / Kuda?',
+    contrastDescription: 'The preposition stays, the case changes. Being somewhere (gde?) takes the locative, going somewhere (kuda?) takes the accusative.',
+    contrastWhere: 'I am at school',
+    contrastWhither: 'I am going to school',
+    irregularTitle: 'Trap: irregular forms',
+    irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Baka does not change k → c.',
+    workTitle: 'Who works where?',
+    workDescription: 'After "radi" (works), the workplace goes into the locative.',
+  },
+
   conjugationScreen: {
     intro: 'In Serbian the verb changes with the subject — so the pronoun is usually dropped. "Govorim srpski" alone means "I speak Serbian", because the -im ending already says "I".',
     classLabel: { a: '-am class', i: '-im class', e: '-em class', irregular: 'Irregular' },
@@ -837,6 +871,8 @@ export const en: Messages = {
         'A noun’s last letter tells you its gender: consonant → masculine, -a → feminine, -o / -e → neuter. It holds for all but a few exceptions.',
       adjective:
         'The adjective agrees with the noun’s gender: dictionary form for masculine nouns, -a for feminine, -o for neuter: nov telefon, nova knjiga, novo jaje.',
+      locative:
+        'The answer to "Where?" is the locative: masculine and neuter nouns take -u (u gradu, na moru), nouns in -a swap it for -i (u školi). Before -i, k → c and g → z: banka → u banci.',
     },
     tipLabel: 'Rule',
     speakInstruction: 'Listen and repeat out loud',

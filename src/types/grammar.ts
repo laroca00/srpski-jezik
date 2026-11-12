@@ -57,6 +57,8 @@ export interface NounGender {
   animate?: boolean;
   /** Kuraldan türetilemeyen akuzatif (otac → oca, roditelji → roditelje). */
   accusative?: string;
+  /** Kuraldan türetilemeyen lokativ (sto → stolu, dete → detetu). */
+  locative?: string;
   /** Kuralın yanıldığı kelimelerde neden yanıldığını anlatan öğretim notu. */
   noteTr?: string;
   noteEn?: string;

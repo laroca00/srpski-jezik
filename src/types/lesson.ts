@@ -12,7 +12,7 @@
 export type LessonKind = 'vocabulary' | 'grammar' | 'review' | 'dialogue' | 'story';
 
 /** Dilbilgisi dersinin açacağı referans ekranı (LessonsStackParamList ile aynı isimler). */
-export type GrammarRoute = 'Alphabet' | 'Conjugation' | 'Gender' | 'PastTense' | 'Accusative' | 'Adjective';
+export type GrammarRoute = 'Alphabet' | 'Conjugation' | 'Gender' | 'PastTense' | 'Accusative' | 'Adjective' | 'Locative';
 
 export interface Lesson {
   id: string;

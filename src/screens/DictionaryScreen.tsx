@@ -206,6 +206,7 @@ function describeForm(t: Messages, form: InflectedForm, shown: string): string {
   if (form.kind === 'present') return t.dictionary.formPresent(shown, (form.persons ?? []).join(', '));
   if (form.kind === 'past') return t.dictionary.formPast(shown);
   if (form.kind === 'adjective' && form.gender) return t.dictionary.formAdjective(shown, t.grammar.genderLabel[form.gender]);
+  if (form.kind === 'locative') return t.dictionary.formLocative(shown);
   return t.dictionary.formAccusative(shown);
 }
 

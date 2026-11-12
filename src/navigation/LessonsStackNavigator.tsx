@@ -11,6 +11,7 @@ import { ConjugationScreen } from '@screens/ConjugationScreen';
 import { GenderScreen } from '@screens/GenderScreen';
 import { PastTenseScreen } from '@screens/PastTenseScreen';
 import { AccusativeScreen } from '@screens/AccusativeScreen';
+import { LocativeScreen } from '@screens/LocativeScreen';
 import { AdjectiveScreen } from '@screens/AdjectiveScreen';
 import { DialogueScreen } from '@screens/DialogueScreen';
 import { StoryScreen } from '@screens/StoryScreen';
@@ -51,7 +52,8 @@ export function LessonsStackNavigator() {
       <Stack.Screen name="Gender" component={GenderScreen} options={{ title: t.nav.gender }} />
       <Stack.Screen name="PastTense" component={PastTenseScreen} options={{ title: t.nav.pastTense }} />
       <Stack.Screen name="Accusative" component={AccusativeScreen} options={{ title: t.nav.accusative }} />
-      <Stack.Screen name="Adjective" component={AdjectiveScreen} options={{ title: t.nav.adjective }} />
+      <Stack.Screen name="Locative" component={LocativeScreen} options={{ title: t.nav.locative }} />
+      <Stack.Screen name="Adjective"component={AdjectiveScreen} options={{ title: t.nav.adjective }} />
       <Stack.Screen name="Dialogue" component={DialogueScreen} options={{ title: t.nav.dialogue }} />
       <Stack.Screen name="Story" component={StoryScreen} options={{ title: t.nav.story }} />
       <Stack.Screen name="Dictionary" component={DictionaryScreen} options={{ title: t.nav.dictionary }} />

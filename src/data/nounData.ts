@@ -13,7 +13,16 @@ import type { Gender, NounGender } from '@/types/grammar';
  */
 
 /** Bu kategorilerin tamamı isimdir. */
-const NOUN_CATEGORIES = ['food', 'objects', 'family', 'body', 'calendar', 'places'] as const;
+const NOUN_CATEGORIES = ['food', 'objects', 'family', 'body', 'calendar', 'places', 'produce', 'jobs'] as const;
+
+/** Hava kategorisi çoğunlukla kalıp ve zarf ("Pada kiša", "sunčano"); yalnızca gerçek isimler alınır. */
+const NOUN_IDS_IN_WEATHER = new Set([
+  'weather_010', // Magla
+  'weather_011', // Oluja
+  'weather_012', // Stepen
+  'weather_013', // Prognoza
+  'weather_014', // Led
+]);
 
 /** Sıfat kategorisindeki tek isim. */
 const NOUN_IDS_IN_ADJECTIVES = new Set(['adjectives_019']); // Boja
@@ -143,6 +152,8 @@ const ANIMATE_IDS = new Set([
   'restaurant_001', // Konobar
   'restaurant_011', // Vegetarijanac
   'health_001', // Lekar
+  // Meslekler: jobs_001-014 (učitelj … policajac)
+  ...Array.from({ length: 14 }, (_, index) => `jobs_${String(index + 1).padStart(3, '0')}`),
 ]);
 
 /**
@@ -153,6 +164,41 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   family_003: 'oca',
   family_004: 'roditelje',
   restaurant_011: 'vegetarijanca', // kayan a: vegetarijan-a-c → vegetarijanc-a
+  jobs_004: 'prodavca', // kayan a
+  jobs_011: 'glumca', // kayan a
+  jobs_014: 'policajca', // kayan a
+};
+
+/**
+ * Lokativ kuralının çözemediği biçimler: -ak'taki kayan a (petak → petku; oblak →
+ * oblaku olduğu için kuralla ayrılamaz), -et genişlemesi (dete → detetu), -l'li
+ * gövde (sto → stolu, posao → poslu), ses değişimine girmeyen iki dişil (baka,
+ * ćerka) ve tekili olan çoğullar (cipele, roditelji).
+ */
+const LOCATIVE_OVERRIDES: Record<string, string> = {
+  food_008: 'jagnjetu',
+  food_014: 'pirinču', // kayan a
+  food_016: 'jajetu',
+  food_021: 'soli',
+  objects_006: 'stolu',
+  objects_030: 'naočarima',
+  numbers_027: 'podnevu',
+  numbers_029: 'vremenu',
+  numbers_030: 'trenutku',
+  family_003: 'ocu',
+  family_004: 'roditeljima',
+  family_008: 'ćerki',
+  family_011: 'detetu',
+  family_012: 'baki',
+  body_014: 'cipelama',
+  calendar_001: 'ponedeljku',
+  calendar_002: 'utorku',
+  calendar_004: 'četvrtku',
+  calendar_005: 'petku',
+  calendar_015: 'vetru',
+  places_004: 'poslu',
+  restaurant_008: 'glavnom jelu', // sıfat da çekilir
+  produce_021: 'grašku',
 };
 
 function isNoun(wordId: string, category: string): boolean {
@@ -160,15 +206,17 @@ function isNoun(wordId: string, category: string): boolean {
     (NOUN_CATEGORIES as readonly string[]).includes(category) ||
     NOUN_IDS_IN_NUMBERS.has(wordId) ||
     NOUN_IDS_IN_ADJECTIVES.has(wordId) ||
-    NOUN_IDS_IN_SITUATIONS.has(wordId)
+    NOUN_IDS_IN_SITUATIONS.has(wordId) ||
+    NOUN_IDS_IN_WEATHER.has(wordId)
   );
 }
 
-/** Akuzatif için gereken ek bilgi; yalnızca dolu alanlar eklenir. */
-function declension(wordId: string): Pick<NounGender, 'animate' | 'accusative'> {
+/** Akuzatif ve lokativ için gereken ek bilgi; yalnızca dolu alanlar eklenir. */
+function declension(wordId: string): Pick<NounGender, 'animate' | 'accusative' | 'locative'> {
   return {
     ...(ANIMATE_IDS.has(wordId) ? { animate: true } : {}),
     ...(ACCUSATIVE_OVERRIDES[wordId] ? { accusative: ACCUSATIVE_OVERRIDES[wordId] } : {}),
+    ...(LOCATIVE_OVERRIDES[wordId] ? { locative: LOCATIVE_OVERRIDES[wordId] } : {}),
   };
 }
 

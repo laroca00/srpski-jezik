@@ -62,6 +62,8 @@ export type LessonsStackParamList = {
   PastTense: undefined;
   /** Akuzatif (nesne hâli) referans ekranı — -a → -u kuralı + değişmeyenler. */
   Accusative: undefined;
+  /** Lokativ (bulunma hâli) referans ekranı — -u / -i, k → c değişimi, u / na. */
+  Locative: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
   /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */
