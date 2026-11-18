@@ -173,9 +173,12 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
 
 function createStyles(colors: Colors) {
   return {
+    // Kart ekranın %70'i ama hiçbir zaman boştaki alandan uzun değil: başlık, sekme
+    // şeridi ve yüzen sekme çubuğuyla sabit yükseklik sığmıyor, kart onların altına giriyordu.
     entranceWrapper: {
       width: CARD_WIDTH,
       height: CARD_HEIGHT,
+      maxHeight: '100%' as const,
     },
     card: {
       width: '100%' as const,

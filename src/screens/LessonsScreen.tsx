@@ -62,7 +62,7 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
 
         <SectionHeader
           icon="reader-outline"
-          iconColor={colors.brand.secondary}
+          iconColor={colors.accent.wine}
           title={copy.readingTitle}
           subtitle={copy.readingSubtitle}
           trailingLabel={`${READING_LESSONS.length}`}
@@ -81,7 +81,7 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
                     : t.reading.storyMeta(story?.sentences.length ?? 0, story?.questions.length ?? 0)
                 }
                 icon={dialogue ? 'chatbubbles-outline' : 'reader-outline'}
-                badgeColor={colors.brand.secondary}
+                badgeColor={colors.accent.wine}
                 onPress={() =>
                   dialogue
                     ? navigation.navigate('Dialogue', { dialogueId: dialogue.id })

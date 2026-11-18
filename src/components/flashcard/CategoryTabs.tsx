@@ -88,7 +88,11 @@ export function CategoryTabs({ categories, activeCategoryId, onSelectCategory }:
 
 function createStyles(colors: Colors) {
   return {
+    // Yatay ScrollView dikey kapta varsayılan olarak boştaki bütün yüksekliği kaplar
+    // (radius.full ile dev bir daireye dönüşüyordu); şerit yalnızca içeriği kadar.
     track: {
+      flexGrow: 0,
+      flexShrink: 0,
       backgroundColor: colors.background.secondary,
       borderRadius: radius.full,
       marginHorizontal: spacing.lg,
