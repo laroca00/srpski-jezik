@@ -6,6 +6,7 @@ import type { LessonsStackScreenProps } from '@navigation/types';
 import { SerbianText } from '@components/SerbianText';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
+import { identityTone } from '@design/identity';
 import { buttonBase } from '@design/components';
 import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
@@ -124,7 +125,7 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
     <SafeAreaView style={styles.container} edges={[]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <View style={[styles.unitPill, { backgroundColor: unit.color }]}>
+          <View style={[styles.unitPill, { backgroundColor: identityTone(colors, unit.order - 1) }]}>
             <Text style={styles.unitPillText}>
               {unit.order}. {localized(unit, 'title', language)}
             </Text>

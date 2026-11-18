@@ -1,4 +1,7 @@
 import type { Colors } from './colors';
+import { CATEGORIES } from '@data/categoriesData';
+
+const CATEGORY_ORDER: readonly string[] = CATEGORIES.map((category) => category.id);
 
 /**
  * Ünite ve kategori kimliği: kilim ailesinin dört dolu rengi sırayla döner.
@@ -39,4 +42,13 @@ const GLYPHS = ['Ћ', 'Ж', 'Љ', 'Ш', 'Џ', 'Њ', 'Ђ', 'Ч', 'Ц', 'Ф', 'Д'
 export function identityGlyph(index: number): string {
   const safe = Number.isFinite(index) && index >= 0 ? Math.floor(index) : 0;
   return GLYPHS[safe % GLYPHS.length];
+}
+
+/**
+ * Kategorinin kimlik rengi: kategori listesindeki sırasından. Bilinmeyen
+ * kimlik (pratik, hata quizi gibi sahte kategoriler) marka yeşilini alır.
+ */
+export function categoryTone(colors: Colors, categoryId: string): string {
+  const index = CATEGORY_ORDER.indexOf(categoryId);
+  return index < 0 ? colors.brand.primary : identityTone(colors, index);
 }

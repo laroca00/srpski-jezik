@@ -20,6 +20,7 @@ import {
 import { PRACTICE_HEART_REWARD } from '@utils/hearts';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { buttonBase } from '@design/components';
 import { useDesignTokens, useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
@@ -57,7 +58,7 @@ export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'Qu
   const isPractice = summary.categoryId === PRACTICE_QUIZ_ID;
   const title = specialQuizName(t, summary.categoryId) ?? categoryNameOf(category, language);
   const isPersonal = isPractice || summary.categoryId === MISTAKES_QUIZ_ID;
-  const heroColor = isPersonal ? colors.brand.primary : category.color;
+  const heroColor = isPersonal ? colors.brand.primary : categoryTone(colors, category.id);
   const heroIcon = (isPersonal ? 'fitness-outline' : category.icon) as keyof typeof Ionicons.glyphMap;
 
   const [showConfetti, setShowConfetti] = useState(summary.isPerfect);
@@ -130,7 +131,7 @@ export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'Qu
 
         {flashcardTotal > 0 && (
           <View style={styles.categoryProgressCard}>
-            <CategoryProgressRing ratio={knownCount / flashcardTotal} color={category.color} />
+            <CategoryProgressRing ratio={knownCount / flashcardTotal} color={categoryTone(colors, category.id)} />
             <View style={styles.categoryProgressText}>
               <Text style={styles.categoryProgressTitle}>{copy.categoryProgress}</Text>
               <Text style={styles.categoryProgressSubtitle}>{copy.knownOf(knownCount, flashcardTotal)}</Text>

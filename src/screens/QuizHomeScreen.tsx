@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { QuizStackScreenProps } from '@navigation/types';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
+import { LedgePressable } from '@components/common/LedgePressable';
+import { KilimBand } from '@components/KilimBand';
 import { fontFamily, fontSize } from '@design/typography';
 import { radius, spacing } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { PRACTICE_QUIZ_ID, PRESENT_QUIZ_ID } from '@services/practiceService';
 import { useLocale } from '@context/LocaleContext';
 import { categoryNameOf } from '@utils/localize';
@@ -78,19 +81,24 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
           </Text>
         </View>
 
-        <Pressable
-          style={styles.practiceCard}
+        <LedgePressable
           onPress={() => navigation.navigate('Quiz', { categoryId: PRACTICE_QUIZ_ID })}
+          faceColor={colors.brand.primary}
+          ledgeColor={colors.brand.primaryLedge}
+          borderRadius={radius.xl}
+          depth={6}
+          containerStyle={styles.practiceWrap}
+          style={styles.practiceFace}
           accessibilityRole="button"
           accessibilityLabel={copy.practiceA11y(PRACTICE_HEART_REWARD)}
         >
-          <View style={styles.practiceTextBlock}>
+          <View style={styles.practiceBody}>
             <Text style={styles.practiceLabel}>{copy.practiceLabel(PRACTICE_HEART_REWARD)}</Text>
             <Text style={styles.practiceTitle}>{copy.practiceTitle}</Text>
             <Text style={styles.practiceDescription}>{copy.practiceDescription}</Text>
           </View>
-          <Ionicons name="play-circle" size={36} color={colors.brand.primary} />
-        </Pressable>
+          <KilimBand height={21} tones={[colors.text.onAccent, colors.brand.secondary, colors.accent.clay]} />
+        </LedgePressable>
 
         <ListGroup style={styles.group}>
           <ListRow
@@ -136,7 +144,7 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
                     : '')
                 }
                 icon={category.icon as keyof typeof Ionicons.glyphMap}
-                badgeColor={category.color}
+                badgeColor={categoryTone(colors, category.id)}
                 onPress={() => navigation.navigate('Quiz', { categoryId: category.id })}
               />
             );
@@ -172,29 +180,12 @@ function createStyles(colors: Colors) {
       color: colors.text.secondary,
       marginTop: spacing.xl,
     },
-    practiceCard: {
-      flexDirection: 'row' as const,
-      alignItems: 'center' as const,
-      gap: spacing.md,
-      marginTop: spacing.lg,
-      padding: spacing.md,
-      borderRadius: radius.xl,
-      backgroundColor: colors.background.feature,
-    },
-    practiceTextBlock: { flexShrink: 1, flexGrow: 1, gap: 2 },
-    practiceLabel: {
-      fontFamily: fontFamily.medium,
-      fontSize: 10,
-      letterSpacing: 0.8,
-      color: colors.brand.primary,
-    },
-    practiceTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
-    practiceDescription: {
-      fontFamily: fontFamily.regular,
-      fontSize: fontSize.micro,
-      color: colors.text.secondary,
-      lineHeight: 16,
-    },
+    practiceWrap: { marginTop: spacing.lg },
+    practiceFace: { overflow: 'hidden' as const },
+    practiceBody: { padding: spacing.lg, gap: spacing.xs },
+    practiceLabel: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.onAccent, opacity: 0.85 },
+    practiceTitle: { fontFamily: fontFamily.display, fontSize: fontSize.heading1, lineHeight: 34, color: colors.text.onAccent },
+    practiceDescription: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 21, color: colors.text.onAccent, opacity: 0.9 },
     noteRow: { marginTop: spacing.lg },
     note: {
       fontFamily: fontFamily.regular,

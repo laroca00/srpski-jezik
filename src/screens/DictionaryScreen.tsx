@@ -9,6 +9,7 @@ import { GenderBadge } from '@components/GenderBadge';
 import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale, useT } from '@context/LocaleContext';
 import { useWordText } from '@hooks/useWordText';
@@ -100,7 +101,7 @@ export function DictionaryScreen({ navigation }: LessonsStackScreenProps<'Dictio
             <Chip
               key={category.id}
               label={categoryNameOf(category, language)}
-              color={category.color}
+              color={categoryTone(colors, category.id)}
               active={categoryId === category.id}
               onPress={() => setCategoryId(category.id)}
             />

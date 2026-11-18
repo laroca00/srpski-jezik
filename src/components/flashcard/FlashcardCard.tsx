@@ -17,6 +17,7 @@ import Animated, {
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { springConfig, timingConfig } from '@design/animations';
 import { CARD_HEIGHT, CARD_WIDTH, useFlashcardGestures } from '@hooks/useFlashcardGestures';
 import { AudioButton } from './AudioButton';
@@ -107,7 +108,7 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
     <Animated.View style={[styles.entranceWrapper, entranceStyle]}>
       <GestureDetector gesture={gesture}>
         <Animated.View style={[styles.card, shadows.medium, cardAnimatedStyle]}>
-          <View style={[styles.accentBar, { backgroundColor: category.color }]} />
+          <View style={[styles.accentBar, { backgroundColor: categoryTone(colors, category.id) }]} />
           <Animated.View style={[styles.stamp, styles.knowStamp, knowOverlayStyle]}>
             <Text style={styles.stampText}>{t.flashcard.know}</Text>
           </Animated.View>
@@ -117,7 +118,7 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
 
           <Pressable style={StyleSheet.absoluteFill} onPress={toggleFlip}>
             <Animated.View style={[styles.face, frontFaceStyle]}>
-              <View style={[styles.badge, { backgroundColor: category.color }]}>
+              <View style={[styles.badge, { backgroundColor: categoryTone(colors, category.id) }]}>
                 <Text style={styles.badgeText}>{categoryNameOf(category, language)}</Text>
               </View>
               {gender && (

@@ -13,6 +13,7 @@ import { useLessons } from '@hooks/useLessons';
 import { useProgress } from '@hooks/useProgress';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { buttonBase } from '@design/components';
 import { useDesignTokens, useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
@@ -141,7 +142,7 @@ export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'
         ) : isComplete ? (
           <CompletionPanel
             title={deckTitle}
-            accentColor={category.color}
+            accentColor={categoryTone(colors, category.id)}
             isLessonMode={isLessonMode}
             knownCount={knownCount}
             learningCount={learningCount}

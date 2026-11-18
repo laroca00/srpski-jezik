@@ -6,6 +6,7 @@ import type { LessonsStackScreenProps } from '@navigation/types';
 import { ListGroup, ListRow, SectionHeader } from '@components/common/ListGroup';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import { CATEGORIES } from '@data/categoriesData';
@@ -128,7 +129,7 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
               title={categoryNameOf(category, language)}
               meta={t.units.words(category.wordCount)}
               icon={category.icon as keyof typeof Ionicons.glyphMap}
-              badgeColor={category.color}
+              badgeColor={categoryTone(colors, category.id)}
               onPress={() =>
                 navigation.navigate('Flashcard', { categoryId: category.id, categoryName: categoryNameOf(category, language) })
               }

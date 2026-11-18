@@ -11,6 +11,7 @@ import { ListGroup, ListRow } from '@components/common/ListGroup';
 import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { useWordText } from '@hooks/useWordText';
@@ -89,7 +90,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.xl }]} showsVerticalScrollIndicator={false}>
         <View style={styles.pills}>
           {category && (
-            <View style={[styles.categoryPill, { backgroundColor: category.color }]}>
+            <View style={[styles.categoryPill, { backgroundColor: categoryTone(colors, category.id) }]}>
               <Text style={styles.categoryText}>{categoryNameOf(category, language)}</Text>
             </View>
           )}
