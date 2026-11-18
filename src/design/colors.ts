@@ -155,6 +155,20 @@ function buildColors(palette: Palette, isDark: boolean) {
       slateBlue: palette.slateBlue,
       wine: palette.wine,
     },
+    /**
+     * Liquid Glass yaklaşımı — YALNIZCA içeriğin üstünde yüzen işlevsel katman
+     * (sekme çubuğu, sheet) için; içerik kartlarında kullanılmaz (HIG
+     * materials.md). iOS'ta BlurView'ın üstüne `fill` biner; Android'de bulanıklık
+     * pahalı ve platformun dilinde yok, orada `fillOpaque`'a yakın `fillAndroid`.
+     * `highlight` camın üst kenarındaki ince ışık çizgisi.
+     */
+    glass: {
+      fill: isDark ? 'rgba(26, 29, 51, 0.55)' : 'rgba(255, 255, 255, 0.62)',
+      fillAndroid: isDark ? 'rgba(26, 29, 51, 0.97)' : 'rgba(255, 255, 255, 0.97)',
+      fillOpaque: palette.surface,
+      border: isDark ? 'rgba(241, 242, 246, 0.10)' : 'rgba(20, 23, 43, 0.08)',
+      highlight: isDark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(255, 255, 255, 0.85)',
+    },
   } as const;
 }
 

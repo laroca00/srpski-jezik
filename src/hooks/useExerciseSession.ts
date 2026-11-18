@@ -14,6 +14,7 @@ import { recordLearningSignals } from '@services/learningSignalsService';
 import { disableAudioExercises } from '@services/audioPreferenceService';
 import { calculateAnswerXp } from '@utils/xpCalculator';
 import { describeFeedback, type ExerciseFeedback } from '@utils/exerciseFeedback';
+import { answerFeedback } from '@services/haptics';
 import { AUDIO_TYPES } from '@utils/difficulty';
 import {
   advanceSession,
@@ -149,7 +150,10 @@ export function useExerciseSession({ categoryId, words, options, heartsMode, loc
     const correct = outcomeFromAnswer(question, answer) === 'correct';
     const next = answerCurrent(state, correct);
     const record = makeRecord(question, correct, answer, next.combo, item.isRetry);
-    setFeedback(describeFeedback(t, question, answer));
+    const described = describeFeedback(t, question, answer);
+    // Panelle aynı anda: yazım toleransıyla "doğru" sayılan cevap da başarı titreşimi alır.
+    answerFeedback(described.correct);
+    setFeedback(described);
     setState(next);
     setRecords((current) => [...current, record]);
     if (!correct && heartsMode === 'global') {

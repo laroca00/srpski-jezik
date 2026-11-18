@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import Animated, { Easing, cubicBezier, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -8,20 +9,26 @@ import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
-import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useTheme, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import type { MainTabParamList } from '@navigation/types';
 import { useT } from '@context/LocaleContext';
+import { tapFeedback } from '@services/haptics';
 
 type IoniconName = keyof typeof Ionicons.glyphMap;
 
+/** Kapsülün yüksekliği ve alttaki boşluk (güvenli alanın üstünde). */
+const CAPSULE_HEIGHT = 64;
+const CAPSULE_GAP = spacing.sm;
+const CAPSULE_SIDE = spacing.md;
+
 /**
- * Çubuğun içerik yüksekliği (güvenli alan hariç). BottomTabNavigator bunu
- * `tabBarStyle.height` olarak bildirir; yoksa useBottomTabBarHeight özel
- * çubukta React Navigation'ın varsayılan yüksekliğini döndürüyor ve ekranların
- * alt boşluğu çubuğun birkaç piksel altında kalıyordu (ders detayındaki buton).
+ * Çubuğun kapladığı yükseklik (güvenli alan hariç): kapsül + altındaki boşluk.
+ * BottomTabNavigator bunu `tabBarStyle.height` olarak bildirir; ekranlar alt
+ * boşluğu useBottomTabBarHeight ile buradan alır. Kapsül yüzdüğü için içerik
+ * altından akar, son satır yine de kapsülün üstünde durur.
  */
-export const TAB_BAR_HEIGHT = 68;
+export const TAB_BAR_HEIGHT = CAPSULE_HEIGHT + CAPSULE_GAP;
 
 const TAB_ICONS: Record<keyof MainTabParamList, { active: IoniconName; inactive: IoniconName }> = {
   HomeTab: { active: 'home', inactive: 'home-outline' },
@@ -47,20 +54,36 @@ const DIAMOND_CELL = 2.5;
  */
 const SLIDE = { duration: 220, easing: Easing.bezier(0.77, 0, 0.175, 1) };
 
+/** iOS'ta "Saydamlığı azalt" açıksa cam yerine opak yüzey. Android'de sinyal yok. */
+function useReduceTransparency(): boolean {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    if (Platform.OS !== 'ios') return;
+    AccessibilityInfo.isReduceTransparencyEnabled().then(setReduced).catch(() => undefined);
+    const sub = AccessibilityInfo.addEventListener('reduceTransparencyChanged', setReduced);
+    return () => sub.remove();
+  }, []);
+  return reduced;
+}
+
 /**
- * BottomTabNavigator'ın `tabBar` prop'una geçirilen tam-kontrollü özel tab bar.
+ * Yüzen sekme çubuğu (Liquid Glass yaklaşımı, HIG tab-bars.md › iOS: "A tab
+ * bar floats above content … on a Liquid Glass background"). Cam yalnızca
+ * burada ve sheet'lerde; içerik kartlarında yok. iOS'ta gerçek bulanıklık,
+ * Android'de neredeyse opak yüzey (bulanıklık orada pahalı ve platforma yabancı).
  *
- * Aktif sekme arka planı boyanmış bir kutuyla değil, çubuğun üst kenarına
- * oturan tek bir göstergeyle belli olur: kısa marka yeşili çizgi + ortasında
- * küçük kilim baklavası. Sekme değişince gösterge yeni sekmeye kayar (yalnızca
- * transform, UI thread'de); "hareketi azalt" açıksa anında yerine geçer.
+ * Aktif sekme: kapsülün üst kenarına oturan kısa marka yeşili çizgi + küçük
+ * kilim baklavası; sekme değişince yeni sekmeye kayar (yalnızca transform,
+ * UI thread'de). "Hareketi azalt" açıksa anında yerine geçer.
  */
 export function TabBar({ state, navigation }: BottomTabBarProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
+  const isDark = useTheme().scheme === 'dark';
   const insets = useSafeAreaInsets();
   const t = useT();
   const reduceMotion = useReducedMotion();
+  const reduceTransparency = useReduceTransparency();
   const [barWidth, setBarWidth] = useState(0);
   const indicatorX = useSharedValue(0);
 
@@ -79,9 +102,17 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
   if (nestedRoute && FULLSCREEN_ROUTES.has(nestedRoute)) return null;
 
   const onLayout = (event: LayoutChangeEvent) => setBarWidth(event.nativeEvent.layout.width);
+  const useBlur = Platform.OS === 'ios' && !reduceTransparency;
+  const fill = reduceTransparency ? colors.glass.fillOpaque : Platform.OS === 'ios' ? colors.glass.fill : colors.glass.fillAndroid;
 
   return (
-    <View style={[styles.container, { paddingBottom: insets.bottom || spacing.sm, height: TAB_BAR_HEIGHT + insets.bottom }]} onLayout={onLayout}>
+    <View style={[styles.capsule, { bottom: insets.bottom + CAPSULE_GAP }]} onLayout={onLayout}>
+      <View style={styles.glass} pointerEvents="none">
+        {useBlur && <BlurView intensity={60} tint={isDark ? 'systemChromeMaterialDark' : 'systemChromeMaterialLight'} style={styles.fill} />}
+        <View style={[styles.fill, { backgroundColor: fill }]} />
+        <View style={styles.highlight} />
+      </View>
+
       {barWidth > 0 && (
         <Animated.View style={[styles.indicator, indicatorStyle]} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <View style={[styles.indicatorBar, { backgroundColor: colors.brand.primary }]} />
@@ -97,6 +128,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
         const onPress = () => {
           const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
           if (!isFocused && !event.defaultPrevented) {
+            tapFeedback();
             navigation.navigate(route.name);
           }
         };
@@ -128,7 +160,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
 
 /**
  * Göstergenin ortasındaki 5x5 basamaklı baklava (KilimBand ile aynı geometri,
- * küçük ölçekte). Çizginin üstüne biner, çubuğun kenarından yarısı taşar.
+ * küçük ölçekte). Çizginin üstüne biner, kapsülün kenarından yarısı taşar.
  */
 function IndicatorDiamond({ outer, inner }: { outer: string; inner: string }) {
   const n = 5;
@@ -155,21 +187,31 @@ function IndicatorDiamond({ outer, inner }: { outer: string; inner: string }) {
 
 function createStyles(colors: Colors) {
   return {
-    container: {
-      flexDirection: 'row' as const,
+    capsule: {
       position: 'absolute' as const,
+      left: CAPSULE_SIDE,
+      right: CAPSULE_SIDE,
+      height: CAPSULE_HEIGHT,
+      flexDirection: 'row' as const,
+    },
+    glass: {
+      position: 'absolute' as const,
+      top: 0,
       left: 0,
       right: 0,
       bottom: 0,
-      paddingTop: 8,
-      backgroundColor: colors.background.surface,
-      borderTopWidth: 1,
-      borderTopColor: colors.border.default,
+      borderRadius: radius.full,
+      overflow: 'hidden' as const,
+      borderWidth: 1,
+      borderColor: colors.glass.border,
     },
-    // Üst kenarlığın tam üstüne oturur (kenarlık 1px, çizgi onu örter).
-    indicator: { position: 'absolute' as const, top: -1 - INDICATOR_HEIGHT / 2, left: 0, width: INDICATOR_WIDTH, height: INDICATOR_HEIGHT },
+    fill: { position: 'absolute' as const, top: 0, left: 0, right: 0, bottom: 0 },
+    // Camın üst kenarındaki ince ışık: malzemeye kalınlık verir.
+    highlight: { position: 'absolute' as const, top: 0, left: spacing.xl, right: spacing.xl, height: 1, backgroundColor: colors.glass.highlight },
+    // Kapsülün üst kenarına oturur, baklava kenardan yarı taşar.
+    indicator: { position: 'absolute' as const, top: -INDICATOR_HEIGHT / 2, left: 0, width: INDICATOR_WIDTH, height: INDICATOR_HEIGHT },
     indicatorBar: { width: INDICATOR_WIDTH, height: INDICATOR_HEIGHT, borderRadius: radius.full },
-    tab: { flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 4, minHeight: 48 },
+    tab: { flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 2, minHeight: 48 },
     // Basınca ikon hafifçe çöker (120 ms, CSS transition): basılan yerin tepkisi.
     iconWrap: {
       transform: [{ scale: 1 }],

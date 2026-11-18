@@ -3,6 +3,7 @@ import { Pressable, View, type PressableProps, type StyleProp, type ViewStyle } 
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { ledgeDepth, radius as radiusTokens } from '@design/spacing';
 import { useThemeColors } from '@context/ThemeContext';
+import { pressFeedback } from '@services/haptics';
 
 const PRESS_SPRING = { stiffness: 520, damping: 30, mass: 0.6 };
 
@@ -55,7 +56,11 @@ export function LedgePressable({
         <Pressable
           disabled={disabled}
           onPressIn={(event) => {
-            if (!disabled) pressed.value = withSpring(1, PRESS_SPRING);
+            if (!disabled) {
+              pressed.value = withSpring(1, PRESS_SPRING);
+              // Yüz eşiğe çöktüğü an: görselle aynı kare.
+              pressFeedback();
+            }
             onPressIn?.(event);
           }}
           onPressOut={(event) => {
