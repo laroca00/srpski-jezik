@@ -12,6 +12,14 @@ import { useT } from '@context/LocaleContext';
 
 type IoniconName = keyof typeof Ionicons.glyphMap;
 
+/**
+ * Çubuğun içerik yüksekliği (güvenli alan hariç). BottomTabNavigator bunu
+ * `tabBarStyle.height` olarak bildirir; yoksa useBottomTabBarHeight özel
+ * çubukta React Navigation'ın varsayılan yüksekliğini döndürüyor ve ekranların
+ * alt boşluğu çubuğun birkaç piksel altında kalıyordu (ders detayındaki buton).
+ */
+export const TAB_BAR_HEIGHT = 68;
+
 const TAB_ICONS: Record<keyof MainTabParamList, { active: IoniconName; inactive: IoniconName }> = {
   HomeTab: { active: 'home', inactive: 'home-outline' },
   LessonsTab: { active: 'book', inactive: 'book-outline' },
@@ -40,7 +48,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
   if (nestedRoute && FULLSCREEN_ROUTES.has(nestedRoute)) return null;
 
   return (
-    <View style={[styles.container, { paddingBottom: insets.bottom || spacing.sm, height: 68 + insets.bottom }]}>
+    <View style={[styles.container, { paddingBottom: insets.bottom || spacing.sm, height: TAB_BAR_HEIGHT + insets.bottom }]}>
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;
         const routeName = route.name as keyof MainTabParamList;
