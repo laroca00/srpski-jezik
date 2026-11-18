@@ -1,106 +1,121 @@
+<p align="center">
+  <img src="docs/store/graphics/feature-graphic-1024x500.png" alt="Srpski Jezik" width="720" />
+</p>
+
 # Srpski Jezik
 
-An A1 Serbian course for Turkish and English speakers starting from zero. Built with React Native + Expo and fully offline: content ships with the app, progress lives on the device in SQLite, and there is no server.
+Srpski Jezik teaches A1 Serbian to Turkish and English speakers who are starting from zero. It is an Expo / React Native app that runs entirely offline: lessons, grammar and audio fallback ship inside the app, progress is stored on the phone, and there is no account or server.
 
-## Features
+<p align="center">
+  <img src="docs/store/screenshots/01-home.png" alt="Home" width="200" />
+  <img src="docs/store/screenshots/02-lessons.png" alt="Lessons" width="200" />
+  <img src="docs/store/screenshots/07-exercise.png" alt="Exercise" width="200" />
+  <img src="docs/store/screenshots/06-grammar.png" alt="Grammar" width="200" />
+</p>
 
-- **Curriculum:** 11 units, 75 lessons, 362 words in 18 categories. Lock state is never stored; it is derived from lesson order.
-- **Grammar modules:** Cyrillic alphabet, present tense, noun gender, accusative, locative, past tense (perfekat), adjective agreement. Each one has a rule screen and ends with a 12-question topic test.
-- **Practice sessions:** 17 question types (multiple choice, typing, dictation, sentence building, word bank, listen-and-order, dialogue, reading comprehension…). A wrong answer goes to the back of the queue, and the session ends once every question has been answered correctly.
-- **Spaced repetition:** 1 · 2 · 4 · 7 · 14 · 30 day boxes, shorter intervals for words you struggle with, and a personal practice mode.
-- **Reading:** situational dialogues and short stories; tap a sentence for audio and a translation.
-- **Dictionary:** search by inflected form ("idem" → ići, "kafu" → kafa), insensitive to diacritics and alphabet.
-- **Latin / Cyrillic:** content is stored in Latin only; Cyrillic is derived with lossless transliteration.
-- **Turkish / English interface**, light and dark themes, streaks with freezes, a daily goal and local reminder notifications.
+## What's in the course
 
-## Stack
+The curriculum has 11 units and 75 lessons covering 362 words in 18 categories, from greetings and numbers to the doctor's office, the market and jobs. A lesson opens with flashcards, then runs a practice session: listening, translation in both directions, a grammar step, a spoken repetition step and a short quiz. It counts as finished only when the session is done.
 
-| Area | Choice |
+Seven grammar modules each have a rule screen and a 12-question test:
+
+| Module | Example |
 |---|---|
-| Framework | Expo SDK 57 (React Native 0.86, React 19, New Architecture) |
-| Language | TypeScript, strict |
-| Navigation | React Navigation v7 (Bottom Tabs + Native Stack) |
-| Storage | `expo-sqlite` (schema version via `PRAGMA user_version`) |
-| Animation | Reanimated 4 + `react-native-worklets`, Gesture Handler |
-| Audio | `expo-audio` (recordings) + `expo-speech` (TTS fallback) |
-| Tests | Jest (`jest-expo`) |
+| Cyrillic alphabet | В is *v*, not *b* |
+| Present tense | govorim, govoriš, govori… |
+| Noun gender | sto (m), kafa (f), pivo (n), and the exceptions |
+| Accusative | Pijem **kafu**. Vidim **brata**. |
+| Locative | Živim u **Beogradu**. Radim na **fakultetu**. |
+| Past tense | On je **radio**, ona je **radila**. |
+| Adjective agreement | nov telefon, nova knjiga, novo jaje |
 
-There is deliberately no global state library. Everything persistent is in SQLite and screens read it through hooks (`useProgress`, `useSettings`…). A second copy of the same data would only be a source of sync bugs.
+Practice sessions draw from 17 question types, including typing, dictation, sentence building, word banks, dialogue replies and reading comprehension. A wrong answer goes back into the queue, and the session ends once everything has been answered correctly. Words come back on a spaced schedule (1, 2, 4, 7, 14 and 30 days), sooner if you keep getting them wrong.
 
-## Getting started
+Also included:
 
-Requirements: Node 20+ (developed on 24), npm.
+- Short stories and situational dialogues. Tap any sentence to hear it and see the translation.
+- A dictionary that understands inflected forms: searching "idem" finds *ići*, "kafu" finds *kafa*. Diacritics and alphabet don't matter, so "cao" finds *ćao*.
+- Latin, Cyrillic or both. Content is stored in Latin and converted to Cyrillic on the fly.
+- Turkish or English interface, light and dark themes, streaks with freezes, a daily goal and local reminders.
+
+## Running it
+
+You need Node 20 or newer (the project is developed on 24).
 
 ```bash
 npm install
 npx expo start
 ```
 
-Scan the QR code with **Expo Go** on your phone (same Wi-Fi). Every native module in the project ships with Expo Go, so no development build is needed.
+Scan the QR code with Expo Go on a phone on the same Wi-Fi. All native modules in the project are available in Expo Go, so you don't need a development build, an Apple Developer account or a Mac to try it on an iPhone.
 
-### Android builds
-
-Requires JDK 21 and the Android SDK.
+To build for Android you also need JDK 21 and the Android SDK:
 
 ```bash
-npx expo prebuild --platform android   # after changing app.json
-npx expo run:android                    # emulator / device
+npx expo prebuild --platform android   # whenever app.json changes
+npx expo run:android                    # emulator or connected device
 
 cd android
 ./gradlew assembleRelease               # APK
-./gradlew bundleRelease                 # AAB for Play
+./gradlew bundleRelease                 # AAB for Google Play
 ```
 
-Release signing is added by `plugins/withReleaseSigning.js`; the key lives outside the repo (`~/.srpski-signing/upload.jks`, passwords in `~/.gradle/gradle.properties` as `SRPSKI_UPLOAD_*`). Without the key the build falls back to debug signing.
+`android/` is generated by prebuild and is not edited by hand; native changes go into config plugins under `plugins/`. Release builds are signed by `plugins/withReleaseSigning.js` with a key kept outside the repo (`~/.srpski-signing/upload.jks`, passwords as `SRPSKI_UPLOAD_*` in `~/.gradle/gradle.properties`). Without the key, the build falls back to debug signing.
 
-`android/` is prebuild output and is never edited by hand; native changes are written as config plugins.
+The latest APK is attached to each [release](https://github.com/laroca00/srpski-jezik/releases).
 
-### Scripts
+## How it's built
+
+| | |
+|---|---|
+| Framework | Expo SDK 57, React Native 0.86, React 19, New Architecture |
+| Language | TypeScript (strict) |
+| Navigation | React Navigation 7: bottom tabs with a native stack per tab |
+| Storage | `expo-sqlite`, schema versioned with `PRAGMA user_version` |
+| Animation | Reanimated 4, `react-native-worklets`, Gesture Handler |
+| Audio | `expo-audio` for recordings, `expo-speech` as the TTS fallback |
+| Tests | Jest with `jest-expo` |
+
+The database holds only what the learner produces: word progress, quiz history, lesson completion, streaks, settings. Words, lessons and grammar data are read from the bundle on every launch, so adding a word is a change to `src/data/vocabularyData.json` and nothing else. There is no Redux or Zustand; screens read SQLite through hooks such as `useProgress` and `useSettings`, which keeps one copy of the data.
+
+Grammar is derived by rule where a rule covers most words and written out where it doesn't. Gender comes from the noun's ending (206 of 218 nouns follow the rule, 12 are listed exceptions). The present tense is written out by hand, because 8 of the first 25 verbs are irregular.
+
+```
+src/
+  screens/      one file per route
+  components/   shared UI, quiz question types, reading views
+  services/     SQLite access and domain logic (progress, quiz, audio, notifications)
+  hooks/        the React side of the services
+  utils/        pure rules: transliteration, gender, cases, spaced repetition, the session engine
+  data/         read-only content: words, curriculum, grammar tables, stories
+  i18n/         Turkish and English strings
+scripts/        audio generation, legal text export, brand assets
+plugins/        Expo config plugins
+docs/           store listing, legal texts, developer notes (docs/dev, in Turkish)
+```
+
+## Tests
 
 ```bash
-npm test             # unit tests
+npm test             # 790 unit tests
 npm run type-check   # tsc --noEmit
 npm run lint         # expo lint
 ```
 
-## Project layout
-
-```
-src/
-  components/   common · layout · flashcard · quiz · reading · home
-  screens/      one file per route
-  navigation/   RootNavigator, tab and stack definitions
-  services/     SQLite access and domain services (progress, quiz, audio, notifications…)
-  hooks/        the React side of the services
-  context/      theme, settings, audio, gamification, locale
-  data/         read-only content (words, curriculum, grammar, reading texts)
-  utils/        pure rules (transliteration, gender, cases, spaced repetition, session engine…)
-  i18n/         tr / en dictionaries
-scripts/        audio generation, legal text export, brand assets
-plugins/        Expo config plugins
-docs/           store and legal documents, developer notes (docs/dev, in Turkish)
-```
-
-Content is separate from code: adding a word only takes an entry in `src/data/vocabularyData.json`. Content is never copied into the database; it is read from the bundle on every launch.
-
-## Tests
-
-Tests cover pure logic: grammar data, rule derivations and question generation. The gender, case, conjugation and adjective tests run against truth tables written independently of the rules, so a broken rule or a dropped exception fails a test.
-
-Unit tests never open the database: `test/mocks/expo-sqlite.js` throws if a test reaches for it by accident.
+The tests cover grammar data, rule derivations and question generation. The gender, case, conjugation and adjective tests compare the rules against tables written by hand from the grammar itself, so a broken rule or a dropped exception fails the suite. Unit tests never touch the database: the `expo-sqlite` mock throws if one tries.
 
 ## Pronunciation audio
 
-By default audio comes from the device's TTS engine (`sr-RS`). To use recorded MP3s:
+Out of the box, audio comes from the phone's text-to-speech engine (`sr-RS`). To use recorded MP3s instead, generate them with Google Cloud TTS and point the vocabulary at wherever you host them:
 
 ```bash
-cp .env.example .env                      # GOOGLE_TTS_API_KEY
+cp .env.example .env                      # add GOOGLE_TTS_API_KEY
 node scripts/generate-audio.js
 node scripts/apply-audio-urls.js --base-url https://<bucket>/audio
 ```
 
-Downloaded files are cached on the device; files older than 30 days are removed at launch.
+The app downloads each file the first time it plays and caches it on the device. Cached files older than 30 days are removed at launch.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits and pull requests.
+Branch naming, commit format and the pull request checklist are in [CONTRIBUTING.md](CONTRIBUTING.md).
