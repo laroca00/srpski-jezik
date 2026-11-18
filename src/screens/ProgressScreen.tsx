@@ -10,6 +10,7 @@ import { buildSkillRows } from '@components/progress/skillRows';
 import { useProgressDashboard } from '@hooks/useProgressDashboard';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
+import { ledgeOf } from '@design/identity';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useT } from '@context/LocaleContext';
 import { usePremium } from '@context/PremiumContext';
@@ -74,7 +75,7 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
               <Text style={styles.levelCode}>{CURRENT_LEVEL}</Text>
               <Text style={styles.levelMeta}>{levelDone ? copy.levelDone : copy.mastery(mastery)}</Text>
             </View>
-            <Ionicons name="arrow-forward" size={20} color={colors.text.placeholder} />
+            <Ionicons name="arrow-forward" size={20} color={colors.text.onAccent} />
             <View style={[styles.levelBlock, styles.levelNext]}>
               <Text style={styles.levelCaption}>{copy.nextLevel}</Text>
               <Text style={[styles.levelCode, styles.levelCodeNext]}>{NEXT_LEVEL}</Text>
@@ -178,17 +179,18 @@ function createStyles(colors: Colors) {
   return {
     center: { alignItems: 'center' as const, justifyContent: 'center' as const },
     content: { gap: spacing.md, paddingTop: spacing.sm },
-    levelCard: { backgroundColor: colors.background.feature, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.md },
-    eyebrow: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, color: colors.brand.primary },
+    // Ekranın tek dolu bloğu: A1 hâkimiyeti.
+    levelCard: { backgroundColor: colors.brand.primary, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.md },
+    eyebrow: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.onAccent, opacity: 0.85 },
     levelRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
     levelBlock: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
     levelNext: { alignItems: 'flex-end' as const, opacity: 0.6 },
-    levelCaption: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.secondary },
-    levelCode: { fontFamily: fontFamily.serifBold, fontSize: 44, lineHeight: 52, color: colors.text.primary },
-    levelCodeNext: { color: colors.text.secondary },
-    levelMeta: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary },
-    levelTrack: { height: 8, borderRadius: radius.full, backgroundColor: colors.background.surface, overflow: 'hidden' as const },
-    levelFill: { height: 8, borderRadius: radius.full, backgroundColor: colors.brand.primary },
+    levelCaption: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.onAccent, opacity: 0.85 },
+    levelCode: { fontFamily: fontFamily.display, fontSize: 44, lineHeight: 52, color: colors.text.onAccent },
+    levelCodeNext: { color: colors.text.onAccent },
+    levelMeta: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.onAccent },
+    levelTrack: { height: 8, borderRadius: radius.full, backgroundColor: ledgeOf(colors.brand.primary), overflow: 'hidden' as const },
+    levelFill: { height: 8, borderRadius: radius.full, backgroundColor: colors.text.onAccent },
 
     feedbackList: { gap: spacing.sm },
     feedbackRow: { flexDirection: 'row' as const, alignItems: 'flex-start' as const, gap: spacing.sm, paddingHorizontal: spacing.xs },

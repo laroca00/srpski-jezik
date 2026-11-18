@@ -14,6 +14,7 @@ import { specialQuizName } from '@services/practiceService';
 import { formatPercentage, formatRelativeDate } from '@utils/formatters';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
+import { ledgeOf } from '@design/identity';
 import { useDesignTokens, useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import type { AchievementProgress } from '@/types/achievement';
@@ -178,30 +179,32 @@ function createStyles(colors: Colors) {
     container: { flex: 1, backgroundColor: colors.background.primary },
     content: { padding: spacing.lg, paddingBottom: spacing['2xl'], gap: spacing.md },
 
+    // Ekranın tek dolu bloğu: seviye ve XP.
     levelPanel: {
-      backgroundColor: colors.background.feature,
+      backgroundColor: colors.brand.primary,
       borderRadius: radius.xl,
       padding: spacing.xl,
     },
     levelEyebrow: {
       fontFamily: fontFamily.semiBold,
-      fontSize: fontSize.micro,
-      color: colors.text.secondary,
+      fontSize: fontSize.caption,
+      color: colors.text.onAccent,
+      opacity: 0.85,
     },
-    levelXp: { color: colors.text.primary, marginTop: spacing.xs },
+    levelXp: { color: colors.text.onAccent, marginTop: spacing.xs },
     levelTrack: {
       height: 6,
       borderRadius: radius.sm,
-      backgroundColor: colors.border.default,
-      
+      backgroundColor: ledgeOf(colors.brand.primary),
       marginTop: spacing.md,
       overflow: 'hidden' as const,
     },
-    levelFill: { height: '100%' as const, borderRadius: radius.sm, backgroundColor: colors.brand.primary },
+    levelFill: { height: '100%' as const, borderRadius: radius.sm, backgroundColor: colors.text.onAccent },
     levelHint: {
       fontFamily: fontFamily.regular,
       fontSize: fontSize.caption,
-      color: colors.text.secondary,
+      color: colors.text.onAccent,
+      opacity: 0.85,
       marginTop: spacing.sm,
     },
 

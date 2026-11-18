@@ -21,13 +21,14 @@ import { PRACTICE_HEART_REWARD } from '@utils/hearts';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
 import { categoryTone } from '@design/identity';
-import { buttonBase } from '@design/components';
-import { useDesignTokens, useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import { useLocale, useT } from '@context/LocaleContext';
 import { categoryNameOf } from '@utils/localize';
 import { usePremium } from '@context/PremiumContext';
 import { AdSlot } from '@components/premium/AdSlot';
+import { Button } from '@components/common/Button';
+import { KilimBand } from '@components/KilimBand';
 
 const RING_SIZE = 168;
 const RING_STROKE = 14;
@@ -43,7 +44,6 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'QuizResult'>) {
   const colors = useThemeColors();
-  const { buttonVariants } = useDesignTokens();
   const textStyles = useTextStyles();
   const styles = useThemedStyles(createStyles);
   const { summary } = route.params;
@@ -102,12 +102,13 @@ export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'Qu
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <View style={styles.heroBand}>
-          <View style={[styles.heroIcon, { backgroundColor: heroColor }]}>
-            <Ionicons name={heroIcon} size={20} color={colors.text.onAccent} />
+        <View style={[styles.heroBand, { backgroundColor: heroColor }]}>
+          <View style={styles.heroBody}>
+            <Ionicons name={heroIcon} size={28} color={colors.text.onAccent} />
+            <Text style={[textStyles.heading1, styles.heroTitle]}>{title}</Text>
+            <Text style={styles.heroSubtitle}>{isPractice ? copy.practiceDone(PRACTICE_HEART_REWARD) : copy.quizResult}</Text>
           </View>
-          <Text style={[textStyles.heading1, styles.heroTitle]}>{title}</Text>
-          <Text style={styles.heroSubtitle}>{isPractice ? copy.practiceDone(PRACTICE_HEART_REWARD) : copy.quizResult}</Text>
+          <KilimBand height={28} tones={[colors.text.onAccent, colors.brand.secondary, colors.background.primary]} />
         </View>
 
         <AccuracyRing accuracy={summary.accuracy} color={accuracyColor} />
@@ -147,9 +148,7 @@ export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'Qu
         <AdSlot />
 
         <View style={styles.actions}>
-          <Pressable style={[buttonBase, buttonVariants.filled, styles.primaryAction]} onPress={handleNewQuiz}>
-            <Text style={styles.primaryActionText}>{copy.newQuiz}</Text>
-          </Pressable>
+          <Button label={copy.newQuiz} onPress={handleNewQuiz} />
           <Pressable style={styles.secondaryAction} onPress={handleBackHome}>
             <Text style={styles.secondaryActionText}>{copy.backHome}</Text>
           </Pressable>
@@ -271,28 +270,17 @@ function createStyles(colors: Colors) {
     scrollContent: { alignItems: 'center' as const, padding: spacing.lg, paddingBottom: spacing.xl },
     heroBand: {
       alignSelf: 'stretch' as const,
-      alignItems: 'center' as const,
-      backgroundColor: colors.background.feature,
       borderRadius: radius.xl,
-      padding: spacing.lg,
+      overflow: 'hidden' as const,
       marginBottom: spacing.lg,
     },
-    heroIcon: {
-      width: 44,
-      height: 44,
-      borderRadius: radius.md,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
-    },
-    heroTitle: {
-      color: colors.text.primary,
-      marginTop: spacing.sm,
-    },
+    heroBody: { alignItems: 'center' as const, padding: spacing.lg, gap: spacing.xs },
+    heroTitle: { color: colors.text.onAccent, textAlign: 'center' as const },
     heroSubtitle: {
       fontFamily: fontFamily.regular,
       fontSize: fontSize.caption,
-      color: colors.text.secondary,
-      marginTop: 2,
+      color: colors.text.onAccent,
+      opacity: 0.85,
     },
     ringWrapper: { width: RING_SIZE, height: RING_SIZE, alignItems: 'center' as const, justifyContent: 'center' as const },
     ringCenter: { position: 'absolute' as const, alignItems: 'center' as const },
@@ -342,8 +330,6 @@ function createStyles(colors: Colors) {
     },
     reviewToggleText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.brand.primary },
     actions: { alignSelf: 'stretch' as const, marginTop: spacing.xl, gap: spacing.sm },
-    primaryAction: { alignItems: 'center' as const, justifyContent: 'center' as const },
-    primaryActionText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.onAccent },
     secondaryAction: { alignItems: 'center' as const, justifyContent: 'center' as const, paddingVertical: spacing.md },
     secondaryActionText: { fontFamily: fontFamily.medium, fontSize: fontSize.body, color: colors.text.secondary },
   };
