@@ -186,6 +186,16 @@ export const en: Messages = {
       neuter: (nom: string, gen: string) => `Neuter noun: the final -o / -e becomes -a (${nom} → ${gen}).`,
       irregular: (nom: string, gen: string) => `Irregular form, learn it by heart: ${nom} → ${gen}.`,
     },
+    instrumental: {
+      pluralOnly: (nom: string, ins: string) => `Plural noun: takes -ima / -ama in the instrumental (${nom} → ${ins}).`,
+      feminineA: (nom: string, ins: string) => `Noun ending in -a: -a becomes -om (${nom} → ${ins}).`,
+      feminineOther: (nom: string, ins: string) => `Feminine noun ending in a consonant: add -i (${nom} → ${ins}).`,
+      masculine: (nom: string, ins: string) => `Masculine noun: takes -om in the instrumental (${nom} → ${ins}).`,
+      masculineSoft: (nom: string, ins: string) => `Masculine noun ending in a soft consonant (č, ć, š, ž, đ, j, c): -em instead of -om (${nom} → ${ins}).`,
+      fleetingA: (nom: string, ins: string) => `Masculine noun in -ac: the a in the stem drops, and c is soft, so -em follows (${nom} → ${ins}).`,
+      neuter: (nom: string, ins: string) => `The final -o becomes -om, the final -e becomes -em (${nom} → ${ins}).`,
+      irregular: (nom: string, ins: string) => `Irregular form, learn it by heart: ${nom} → ${ins}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) is ${gender}${exception ? ' — ignore the ending, it is an exception' : ''}: ${phrase}.`,
@@ -344,6 +354,7 @@ export const en: Messages = {
     accusative: 'Choose the object form (accusative) of the noun',
     locative: 'Choose the location form (locative) of the noun',
     genitive: 'Choose the genitive form of the noun',
+    instrumental: 'Choose the instrumental form of the noun',
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
@@ -390,6 +401,7 @@ export const en: Messages = {
     accusative: 'Accusative',
     locative: 'Locative',
     genitive: 'Genitive',
+    instrumental: 'Instrumental',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
     progress: 'Progress',
@@ -631,6 +643,7 @@ export const en: Messages = {
       Accusative: 'Object case: -a → -u',
       Locative: 'Where? u školi · na moru',
       Genitive: 'Absence and origin: nema hleba',
+      Instrumental: 'With whom, with what: sa bratom',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
     },
@@ -655,6 +668,7 @@ export const en: Messages = {
     formAccusative: (form: string) => `${form} · object case (accusative)`,
     formLocative: (form: string) => `${form} · location case (locative)`,
     formGenitive: (form: string) => `${form} · genitive (absence, origin)`,
+    formInstrumental: (form: string) => `${form} · instrumental (with)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} form`,
   },
 
@@ -666,6 +680,7 @@ export const en: Messages = {
     accusative: (form: string) => `Object case (accusative): ${form}`,
     locative: (preposition: string, form: string) => `Location case (locative): ${preposition} ${form}`,
     genitive: (form: string) => `Genitive: nema ${form} (there is no …)`,
+    instrumental: (form: string) => `Instrumental: sa ${form} (with …)`,
     adjectiveForms: (m: string, f: string, n: string) => `Masculine ${m} · feminine ${f} · neuter ${n}`,
     present: 'Present tense',
     past: (masculine: string, feminine: string) => `Past tense: ${masculine} (masculine) · ${feminine} (feminine)`,
@@ -858,6 +873,29 @@ export const en: Messages = {
     irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Most were irregular in the locative too.',
   },
 
+  instrumentalScreen: {
+    intro: 'The instrumental does the work of English "with" and "by": sa bratom (with my brother), idem autobusom (I go by bus), pišem olovkom (I write with a pencil), kafa sa mlekom (coffee with milk). It also gives positions: za stolom (at the table), pred školom (in front of the school).',
+    usesTitle: 'When is it instrumental?',
+    usesDescription: 'The five most common A1 patterns. Transport and tools take no preposition: autobusom, olovkom.',
+    uses: {
+      person: 'With whom? sa + person',
+      transport: 'How do you travel? no preposition',
+      tool: 'With what? a tool, no preposition',
+      pairing: 'Served with? sa + food',
+      position: 'Where? za, pod, pred',
+    },
+    masculineTitle: 'Masculine and neuter: -om',
+    masculineDescription: 'Masculine nouns add -om. Neuter nouns swap the final -o for -om.',
+    softTitle: 'After a soft consonant: -em',
+    softDescription: 'If the last letter is č, ć, š, ž, đ, j (lj, nj) or c, it is -em, not -om: muž → mužem, prijatelj → prijateljem. Neuter nouns in -e take -em too: more → morem.',
+    feminineTitle: 'Feminine in -a: -om',
+    feminineDescription: 'The -a is replaced by -om. The locative’s sound change does not happen here: majka → majkom.',
+    feminineOtherTitle: 'Feminine in a consonant: -i',
+    feminineOtherDescription: 'Add -i. Trap: so → solju.',
+    irregularTitle: 'Trap: irregular forms',
+    irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Most were irregular in the other cases too.',
+  },
+
   conjugationScreen: {
     intro: 'In Serbian the verb changes with the subject — so the pronoun is usually dropped. "Govorim srpski" alone means "I speak Serbian", because the -im ending already says "I".',
     classLabel: { a: '-am class', i: '-im class', e: '-em class', irregular: 'Irregular' },
@@ -919,6 +957,8 @@ export const en: Messages = {
         'The answer to "Where?" is the locative: masculine and neuter nouns take -u (u gradu, na moru), nouns in -a swap it for -i (u školi). Before -i, k → c and g → z: banka → u banci.',
       genitive:
         'Absence and origin take the genitive: masculine nouns add -a (nema hleba, iz grada), nouns in -a swap it for -e (iz škole). Unlike the locative, there is no sound change: banka → banke.',
+      instrumental:
+        '"With" is the instrumental: masculine nouns add -om (sa bratom, autobusom), -em after a soft consonant (sa mužem), and nouns in -a swap it for -om (sa sestrom).',
     },
     tipLabel: 'Rule',
     speakInstruction: 'Listen and repeat out loud',

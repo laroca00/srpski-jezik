@@ -18,6 +18,8 @@ export type QuizQuestionType =
   | 'locative'
   /** Kalıp + boşluk ("Nema ___", "Dolazim iz ___") → ismin genitifi. */
   | 'genitive'
+  /** Kalıp + boşluk ("Idem sa ___", "Pišem ___") → ismin instrumentali. */
+  | 'instrumental'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

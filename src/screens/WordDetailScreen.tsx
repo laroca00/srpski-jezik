@@ -24,6 +24,7 @@ import { getParticiple } from '@utils/pastTense';
 import { toAccusative } from '@utils/accusative';
 import { toLocative } from '@utils/locative';
 import { toGenitive } from '@utils/genitive';
+import { toInstrumental } from '@utils/instrumental';
 import { locativePreposition } from '@data/locativeData';
 import { getAdjectiveException, getAdjectiveForms } from '@data/adjectiveData';
 import { categoryNameOf, localized, pick } from '@utils/localize';
@@ -131,6 +132,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
                   {copy.locative(locativePreposition(word.id), toLocative(word.serbian, noun).toLowerCase())}
                 </Text>
                 <Text style={styles.cardBody}>{copy.genitive(toGenitive(word.serbian, noun).toLowerCase())}</Text>
+                <Text style={styles.cardBody}>{copy.instrumental(toInstrumental(word.serbian, noun).toLowerCase())}</Text>
               </>
             )}
             {adjective && (

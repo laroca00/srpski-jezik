@@ -105,3 +105,14 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - `genitive` quiz tipi dört kalıpla sorulur (`quizService.genitiveKind`): yiyecek/eşya/kıyafet "Nema ___" (içecekte "Čaša / Šolja ___", `DRINK_MEASURES`), yerler "Dolazim iz/sa ___", kişiler "Idem kod ___", hafta günleri "Radim do ___". Vücut, hava, zaman isimleri sorulmaz. **Karışık quizde "Nema ___" yok:** her yiyecek/eşya ismine uyduğu için akuzatif ve cinsiyetin kotasını yiyordu (yiyecek quizinin "2 akuzatif + 2 cinsiyet" testi kırıldı). Genitiv kotada en sonda. Konu testi (12 soru) her kalıptan en az 2 soru sorar.
 - Şıklarda asıl tuzaklar: *školi (lokativ), *gradu (lokativ), *bance (ses değişimini taşımak), yalın hâl.
 - Kelime sayfası "nema X" kalıbıyla gösterir; sözlük "škole" → Škola bulur. `GenitiveScreen` ortak `components/grammar/CaseParts` parçalarını kullanır (instrumental de kullanacak).
+
+## İnstrumental ("ile")
+
+"Idem sa bratom", "Idem autobusom", "Pišem olovkom", "Kafa sa mlekom", "Sedimo za stolom". `utils/instrumental.ts` saf kuralı, cinsiyet `nounData`'dan; müfredatta 13. ünite `u13_ins` (Kiminle, Neyle?), ekran `InstrumentalScreen` (genitivle aynı `CaseParts`). Yalnızca tekil.
+
+- **Kural kazandı: 218 ismin 197'si.** Eril sert ünsüz → +om; eril yumuşak ünsüz (č ć š ž đ j c; lj/nj/dž son harfle yakalanır) → +em; -ac'ta kayan a düşer → -cem (novac → novcem); nötr -o → -om, nötr -e → -em (more → morem); -a ile biten dişil ve deda → -om (ses değişimi yok); ünsüzle biten dişil → +i; çoğul-only → -ima / -ama.
+- **21 biçim veride** (`nounData.INSTRUMENTAL_OVERRIDES`): kayan a (petkom, ocem, pirinčem, vetrom, graškom), -et/-en (detetom, jajetom, vremenom, podnevom), stolom, poslom, **so → solju**, naočarima, cipelama, roditeljima, glavnim jelom.
+- **Çift biçim:** yumuşak gövdenin önceki hecesinde e varsa standart -om'a da izin verir (mesecem/mesecom, muzejem/muzejom). Kural ve tablo -em yazar; bu kelimeler hiçbir kalıpta sorulmaz. prijatelj/učitelj'de -em tek yaygın biçim, onlar sorulur.
+- **Plan düzeltmesi:** ispred / iza / pored genitif alır, instrumental değil. İnstrumentalin konum edatları pred / za / pod / nad.
+- `instrumental` quiz tipi beş kalıpla (`quizService.instrumentalKind`): kişi "Idem sa / Pričam sa ___" (aile, meslek kişileri, konobar, lekar), ulaşım "Idem / Putujem ___" (edatsız), araç (`TOOL_FRAMES`: Pišem olovkom, Plaćam karticom), eşlik eden yiyecek (`PAIRING_FRAMES`: Kafa sa mlekom), konum (`POSITION_FRAMES`: Sedimo za stolom, Čekam te pred školom). Kişi dışındakiler `data/instrumentalData.ts`'te kelime kelime seçili: "Pišem kašikom" gibi saçma cümle kurulmasın. **Karışık quizde yalnızca kişi ve ulaşım**, kotada genitivden sonra. Konu testi her kalıptan en az 2.
+- Şıklarda asıl tuzak -om / -em karışıklığı (*mužom, *gradem), lokativ -u, genitif -a/-e, yalın hâl.

@@ -43,7 +43,7 @@ describe('alfabe harf soruları', () => {
 });
 
 describe('dilbilgisi konu testi', () => {
-  const ROUTES: GrammarRoute[] = ['Alphabet', 'Conjugation', 'Gender', 'PastTense', 'Accusative', 'Adjective', 'Locative', 'Genitive'];
+  const ROUTES: GrammarRoute[] = ['Alphabet', 'Conjugation', 'Gender', 'PastTense', 'Accusative', 'Adjective', 'Locative', 'Genitive', 'Instrumental'];
   const EXPECTED_TYPES: Record<GrammarRoute, string[]> = {
     Alphabet: ['letter_to_latin', 'letter_to_cyrillic', 'script_match'],
     Conjugation: ['conjugation', 'true_false'],
@@ -53,9 +53,10 @@ describe('dilbilgisi konu testi', () => {
     Adjective: ['adjective', 'true_false'],
     Locative: ['locative', 'true_false'],
     Genitive: ['genitive', 'true_false'],
+    Instrumental: ['instrumental', 'true_false'],
   };
 
-  it.each(['Conjugation', 'Gender', 'PastTense', 'Accusative', 'Adjective', 'Locative', 'Genitive'] as GrammarRoute[])(
+  it.each(['Conjugation', 'Gender', 'PastTense', 'Accusative', 'Adjective', 'Locative', 'Genitive', 'Instrumental'] as GrammarRoute[])(
     '%s: şıklı sorunun yanında doğru/yanlış önermeleri de var',
     (route) => {
       const questions = generateGrammarQuiz(route, { language: 'tr' }).flatMap((group) => group.questions);

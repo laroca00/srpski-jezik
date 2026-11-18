@@ -67,6 +67,7 @@ export type LessonsStackParamList = {
   /** Lokativ (bulunma hâli) referans ekranı — -u / -i, k → c değişimi, u / na. */
   Locative: undefined;
   Genitive: undefined;
+  Instrumental: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
   /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */

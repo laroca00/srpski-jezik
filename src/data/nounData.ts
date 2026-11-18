@@ -230,6 +230,36 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   produce_021: 'graška', // kayan a
 };
 
+/**
+ * İnstrumental kuralının çözemediği biçimler: kayan a (petak → petkom, otac →
+ * ocem, pirinač → pirinčem), -et / -en genişlemesi (dete → detetom, vreme →
+ * vremenom), -l'li gövde (sto → stolom, posao → poslom), so → solju ve tekili
+ * olan / düzensiz çoğullar. Öteki hâllerden türetilmez, ayrı yazılır.
+ */
+const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
+  food_008: 'jagnjetom',
+  food_014: 'pirinčem', // kayan a
+  food_016: 'jajetom',
+  food_021: 'solju',
+  objects_006: 'stolom',
+  objects_030: 'naočarima',
+  numbers_027: 'podnevom',
+  numbers_029: 'vremenom',
+  numbers_030: 'trenutkom', // kayan a
+  family_003: 'ocem', // kayan a
+  family_004: 'roditeljima', // eril çoğul
+  family_011: 'detetom',
+  body_014: 'cipelama', // dişil çoğul
+  calendar_001: 'ponedeljkom',
+  calendar_002: 'utorkom',
+  calendar_004: 'četvrtkom',
+  calendar_005: 'petkom',
+  calendar_015: 'vetrom', // kayan a
+  places_004: 'poslom',
+  restaurant_008: 'glavnim jelom', // sıfat da çekilir
+  produce_021: 'graškom', // kayan a
+};
+
 function isNoun(wordId: string, category: string): boolean {
   return (
     (NOUN_CATEGORIES as readonly string[]).includes(category) ||
@@ -240,13 +270,14 @@ function isNoun(wordId: string, category: string): boolean {
   );
 }
 
-/** Akuzatif, lokativ ve genitiv için gereken ek bilgi; yalnızca dolu alanlar eklenir. */
-function declension(wordId: string): Pick<NounGender, 'animate' | 'accusative' | 'locative' | 'genitive'> {
+/** Akuzatif, lokativ, genitiv ve instrumental için gereken ek bilgi; yalnızca dolu alanlar eklenir. */
+function declension(wordId: string): Pick<NounGender, 'animate' | 'accusative' | 'locative' | 'genitive' | 'instrumental'> {
   return {
     ...(ANIMATE_IDS.has(wordId) ? { animate: true } : {}),
     ...(ACCUSATIVE_OVERRIDES[wordId] ? { accusative: ACCUSATIVE_OVERRIDES[wordId] } : {}),
     ...(LOCATIVE_OVERRIDES[wordId] ? { locative: LOCATIVE_OVERRIDES[wordId] } : {}),
     ...(GENITIVE_OVERRIDES[wordId] ? { genitive: GENITIVE_OVERRIDES[wordId] } : {}),
+    ...(INSTRUMENTAL_OVERRIDES[wordId] ? { instrumental: INSTRUMENTAL_OVERRIDES[wordId] } : {}),
   };
 }
 

@@ -819,6 +819,36 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    id: 'u13',
+    titleTr: 'Kiminle, Neyle?',
+    titleEn: 'With Whom, With What?',
+    subtitleTr: 'Arkadaşla, otobüsle, kalemle, sütlü kahve',
+    subtitleEn: 'With a friend, by bus, with a pencil, coffee with milk',
+    icon: 'people-outline',
+    color: '#3B5B7A',
+    lessons: [
+      {
+        id: 'u13_ins',
+        titleTr: 'İnstrumental: Sa bratom',
+        titleEn: 'Instrumental: Sa bratom',
+        descriptionTr: '"Sa bratom", "idem autobusom", "pišem olovkom" — "ile" isimde nasıl görünür?',
+        descriptionEn: '"Sa bratom", "idem autobusom", "pišem olovkom" — how does a noun say "with"?',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Instrumental',
+      },
+      {
+        id: 'u13_l1',
+        titleTr: 'Ünite 13 Tekrarı',
+        titleEn: 'Unit 13 Review',
+        descriptionTr: 'Aile, meslekler, ulaşım ve eşyalar instrumentalle karışık sorularda.',
+        descriptionEn: 'Family, jobs, transport and objects, mixed together with the instrumental.',
+        kind: 'review',
+        wordIds: [...range('family', 1, 14), ...range('jobs', 1, 14), ...range('travel', 1, 2), ...range('objects', 1, 30)],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

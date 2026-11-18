@@ -26,6 +26,8 @@ import { ACCUSATIVE_FRAMES, accusativeDistractors, explainAccusative, toAccusati
 import { explainLocative, locativeDistractors, toLocative } from '@utils/locative';
 import { explainGenitive, genitiveDistractors, toGenitive } from '@utils/genitive';
 import { DRINK_MEASURES, WEEKDAY_IDS, originPreposition } from '@data/genitiveData';
+import { explainInstrumental, instrumentalDistractors, toInstrumental } from '@utils/instrumental';
+import { PAIRING_FRAMES, POSITION_FRAMES, TOOL_FRAMES, TRANSPORT_IDS } from '@data/instrumentalData';
 import { SITUATION_PLACE_IDS, locativePreposition, workersAt } from '@data/locativeData';
 import { gradeConjugatedForm, gradeTypedAnswer, isAcceptedGrade } from '@utils/answerMatch';
 import { isOrderableSentence, joinTokens, tokenizeSentence } from '@utils/sentenceOrder';
@@ -578,6 +580,69 @@ function buildGenitiveQuestion(word: VocabularyItem, t: Messages): QuizQuestion 
   };
 }
 
+/**
+ * İnstrumental sorusu beş kalıpla sorulur: kişi ("Idem sa ___"), ulaşım ("Idem
+ * ___"), araç ("Pišem ___"), eşlik eden yiyecek ("Kafa sa ___") ve konum
+ * ("Sedimo za ___"). Kişi dışındakiler kelime kelime seçildi (instrumentalData):
+ * "Pišem kašikom" gibi saçma cümle kurulmasın.
+ */
+export type InstrumentalKind = 'person' | 'transport' | 'tool' | 'pairing' | 'position';
+
+export function instrumentalKind(word: VocabularyItem): InstrumentalKind | null {
+  if (TRANSPORT_IDS.has(word.id)) return 'transport';
+  if (TOOL_FRAMES[word.id]) return 'tool';
+  if (PAIRING_FRAMES[word.id]) return 'pairing';
+  if (POSITION_FRAMES[word.id]) return 'position';
+  if (word.category === 'family' || word.id === 'restaurant_001' || word.id === 'health_001') return 'person';
+  if (word.category === 'jobs' && word.tags.includes('person')) return 'person';
+  return null;
+}
+
+/** Sorunun kalıbı: boşluktan önceki kısım (genitiveFrames ile aynı nedenle dışa açık). */
+export function instrumentalFrames(word: VocabularyItem, kind: InstrumentalKind): string[] {
+  switch (kind) {
+    case 'person':
+      return ['Idem sa', 'Pričam sa'];
+    case 'transport':
+      return ['Idem', 'Putujem'];
+    case 'tool':
+      return [TOOL_FRAMES[word.id]];
+    case 'pairing':
+      return [PAIRING_FRAMES[word.id]];
+    case 'position':
+      return [POSITION_FRAMES[word.id]];
+  }
+}
+
+/** Karışık quizde sorulan instrumental kalıpları: kişi ve ulaşım. Öteki üçü yiyecek/eşya quizinde akuzatif ve cinsiyetin yerini kaplardı. */
+function isMixedInstrumentalKind(kind: InstrumentalKind | null): boolean {
+  return kind === 'person' || kind === 'transport';
+}
+
+function buildInstrumentalQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const kind = instrumentalKind(word);
+  if (!kind) return null;
+  if (word.serbian.includes(' ')) return null;
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  if (!noun) return null;
+
+  const correctAnswer = toInstrumental(word.serbian, noun).toLowerCase();
+  const distractors = instrumentalDistractors(word.serbian, correctAnswer).slice(0, 3);
+  if (distractors.length < 2) return null;
+
+  const frames = instrumentalFrames(word, kind);
+  const frame = frames[Math.floor(Math.random() * frames.length)];
+  return {
+    id: nextQuestionId('ins'),
+    type: 'instrumental',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: `${frame} ___`,
+    explanation: explainInstrumental(t, word.serbian, noun),
+  };
+}
+
 /** Karşılığı verilir, Sırpçası klavyeyle yazılır — tanımak değil hatırlamak. */
 const TYPING_MAX_LENGTH = 20;
 
@@ -723,6 +788,8 @@ export interface QuizGenerationOptions {
   includeLocative?: boolean;
   /** Genitiv sorusu eklensin mi (kelime havuzunda yokluk/köken kalıbına uyan isim varsa). */
   includeGenitive?: boolean;
+  /** İnstrumental sorusu eklensin mi (kelime havuzunda kişi ya da taşıt ismi varsa). */
+  includeInstrumental?: boolean;
   /** Sıfat uyumu sorusu eklensin mi (kelime havuzunda sıfat varsa). */
   includeAdjective?: boolean;
   /** Klavyeyle yazma sorusu. */
@@ -824,6 +891,7 @@ export function buildQuizOptions(
     includeAccusative: grammar && words.some((word) => accusativeKind(word) !== null),
     includeLocative: grammar && words.some((word) => locativeKind(word) === 'place'),
     includeGenitive: grammar && words.some((word) => isMixedGenitiveKind(genitiveKind(word))),
+    includeInstrumental: grammar && words.some((word) => isMixedInstrumentalKind(instrumentalKind(word))),
     includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
     generalTypes: profile.generalTypes,
     includeWordMatch: profile.includeWordMatch,
@@ -848,7 +916,7 @@ export function buildQuizOptions(
  */
 const GRAMMAR_QUOTA_PER_TYPE = 2;
 
-type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'locative' | 'genitive' | 'accusative' | 'gender';
+type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'locative' | 'genitive' | 'instrumental' | 'accusative' | 'gender';
 
 const GRAMMAR_BUILDERS: Record<GrammarType, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
   past_tense: buildPastTenseQuestion,
@@ -858,6 +926,7 @@ const GRAMMAR_BUILDERS: Record<GrammarType, (word: VocabularyItem, t: Messages) 
   locative: (word, t) => buildLocativeQuestion(word, t, { topics: false }),
   // Karışık quizde "Nema ___" yok: her yiyecek/eşya ismine uyduğu için akuzatif ve cinsiyetin yerini kaplardı.
   genitive: (word, t) => (isMixedGenitiveKind(genitiveKind(word)) ? buildGenitiveQuestion(word, t) : null),
+  instrumental: (word, t) => (isMixedInstrumentalKind(instrumentalKind(word)) ? buildInstrumentalQuestion(word, t) : null),
   accusative: buildAccusativeQuestion,
   gender: buildGenderQuestion,
 };
@@ -977,6 +1046,8 @@ export function generateLessonFlow(words: VocabularyItem[], options: QuizGenerat
 export const GRAMMAR_QUIZ_LENGTH = 12;
 /** Genitiv konu testinde her kalıptan (yokluk, köken, kişi, gün) en az bu kadar soru. */
 export const GENITIVE_QUIZ_MIN_PER_KIND = 2;
+/** İnstrumental konu testinde her kalıptan en az bu kadar soru (ulaşımda yalnızca üç kelime var). */
+export const INSTRUMENTAL_QUIZ_MIN_PER_KIND = 2;
 /** Lokativ konu testinde en az bu kadar soru yer ismiyle ("Gde?") sorulur. */
 export const LOCATIVE_QUIZ_MIN_PLACES = 8;
 /**
@@ -1099,6 +1170,19 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       const build = (word: VocabularyItem) => buildGenitiveQuestion(word, t);
       const first = kinds.flatMap((kind) =>
         firstQuestions(pool.filter((word) => genitiveKind(word) === kind), GENITIVE_QUIZ_MIN_PER_KIND, build),
+      );
+      const asked = new Set(first.map((question) => question.word.id));
+      questions = [
+        ...first,
+        ...firstQuestions(pool.filter((word) => !asked.has(word.id)), GRAMMAR_QUIZ_LENGTH - first.length, build),
+      ];
+      break;
+    }
+    case 'Instrumental': {
+      const kinds: InstrumentalKind[] = ['person', 'transport', 'tool', 'pairing', 'position'];
+      const build = (word: VocabularyItem) => buildInstrumentalQuestion(word, t);
+      const first = kinds.flatMap((kind) =>
+        firstQuestions(pool.filter((word) => instrumentalKind(word) === kind), INSTRUMENTAL_QUIZ_MIN_PER_KIND, build),
       );
       const asked = new Set(first.map((question) => question.word.id));
       questions = [
@@ -1291,6 +1375,7 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
   if (options.includeGender) grammarTypes.push('gender');
   // En sonda: en yeni modül, mevcut tiplerin kotasını ilk turda yemesin.
   if (options.includeGenitive) grammarTypes.push('genitive');
+  if (options.includeInstrumental) grammarTypes.push('instrumental');
 
   const grammarCap = Math.floor(singleWords.length / 2);
   const questionByWord = new Map<string, QuizQuestion>();

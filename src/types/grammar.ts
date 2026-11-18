@@ -61,6 +61,8 @@ export interface NounGender {
   locative?: string;
   /** Kuraldan türetilemeyen genitiv (sto → stola, dete → deteta). */
   genitive?: string;
+  /** Kuraldan türetilemeyen instrumental (sto → stolom, so → solju). */
+  instrumental?: string;
   /** Kuralın yanıldığı kelimelerde neden yanıldığını anlatan öğretim notu. */
   noteTr?: string;
   noteEn?: string;

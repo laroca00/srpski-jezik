@@ -134,10 +134,12 @@ function createStyles(colors: Colors) {
       borderBottomColor: colors.border.default,
       marginBottom: -1,
     },
-    wordBlock: { flexGrow: 1, flexShrink: 1 },
+    // Sol sütun en az %38: iki yazım birlikte gösterilince uzun biçim onu harf harf ezmesin.
+    wordBlock: { flexGrow: 1, flexShrink: 1, minWidth: '38%' as const },
     primary: { fontFamily: fontFamily.medium, fontSize: fontSize.body, color: colors.text.primary },
     secondary: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary },
     form: {
+      flexShrink: 1,
       minWidth: 72,
       textAlign: 'right' as const,
       fontFamily: fontFamily.semiBold,
