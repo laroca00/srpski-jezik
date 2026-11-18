@@ -2,50 +2,52 @@ import type { TextStyle } from 'react-native';
 import type { Colors } from './colors';
 
 /**
- * Font aileleri @expo-google-fonts/inter ve @expo-google-fonts/playfair-display
- * paket isimlendirme konvansiyonunu takip eder. Kullanmadan önce App kökünde
- * useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold,
- * PlayfairDisplay_700Bold }) ile yüklenmelidir.
+ * Tek aile: Sofia Sans (Balkanlarda, Kiril için çizilmiş; š č ć ž đ ve
+ * ћ ђ љ њ џ glifleri tam). Başlıklar aynı ailenin DAR kesimiyle (Condensed)
+ * afiş gibi dizilir: uzun Türkçe başlıklar telefon genişliğine sığar, büyük
+ * Kiril harfler grafik öğe olarak kullanılabilir. App.tsx'te useFonts ile yüklenir.
+ *
+ * `serifBold` anahtarı eski adıyla duruyor (onlarca dosya kullanıyor); artık
+ * serif değil, dar ekstra kalın kesimdir. Yeni kodda `display` kullan.
  */
 export const fontFamily = {
-  regular: 'Inter_400Regular',
-  medium: 'Inter_500Medium',
-  semiBold: 'Inter_600SemiBold',
-  bold: 'Inter_700Bold',
-  serifBold: 'PlayfairDisplay_700Bold',
+  regular: 'SofiaSans_400Regular',
+  medium: 'SofiaSans_500Medium',
+  semiBold: 'SofiaSans_600SemiBold',
+  bold: 'SofiaSans_700Bold',
+  display: 'SofiaSansCondensed_800ExtraBold',
+  displayMedium: 'SofiaSansCondensed_600SemiBold',
+  serifBold: 'SofiaSansCondensed_800ExtraBold',
 } as const;
 
 export const fontSize = {
-  display: 34,
-  heading1: 25,
-  heading2: 18,
-  body: 16,
-  caption: 14,
-  micro: 12,
-  serifAccent: 30,
-} as const;
-
-export const lineHeight = {
-  display: 38, // yoğun, "editoryal başlık" satır yüksekliği — havadar 1.25 oranı yerine ~1.1
+  display: 42,
   heading1: 30,
-  heading2: 25,
-  body: 25, // gövde metni biraz daha ferah (1.55 oranı) — okunabilirlik için
-  caption: 20,
-  micro: 16,
+  heading2: 19,
+  body: 17,
+  caption: 15,
+  micro: 13,
   serifAccent: 34,
 } as const;
 
-/**
- * Mikro-tipografi: büyük başlıklarda sıkı (negatif) tracking "keskin" bir
- * hiyerarşi verir; küçük etiketlerde hafif açık tracking okunabilirliği korur.
- */
+export const lineHeight = {
+  display: 44,
+  heading1: 34,
+  heading2: 25,
+  body: 25,
+  caption: 21,
+  micro: 17,
+  serifAccent: 38,
+} as const;
+
+/** Dar kesim zaten sıkı; negatif tracking yalnızca en büyük boyda. */
 export const letterSpacing = {
-  display: -0.8,
-  heading1: -0.4,
-  heading2: -0.1,
+  display: -0.4,
+  heading1: -0.2,
+  heading2: 0,
   body: 0,
-  caption: 0.1,
-  micro: 0.4,
+  caption: 0,
+  micro: 0.1,
   serifAccent: -0.2,
 } as const;
 
@@ -57,10 +59,8 @@ export type TextStyleName = 'display' | 'heading1' | 'heading2' | 'body' | 'capt
  * zaman override edilebilir:
  *   <Text style={[textStyles.body, { color: colors.feedback.error }]} />
  *
- * `display`/`heading1` her ekranın "gazete manşeti" anı — bilinçli olarak serif
- * (Playfair) kullanır. `heading2` ve altı (liste öğesi başlıkları, UI chrome)
- * her zaman Inter sans kalır. Bu ayrım tek başına, uygulamayı tek-fontlu
- * jenerik bir "SaaS grotesk" görünümünden ayırıyor.
+ * `display`/`heading1` dar ekstra kalın kesimle (afiş başlığı), `heading2` ve
+ * altı normal genişlikte dizilir.
  */
 export function createTextStyles(colors: Colors): Record<TextStyleName, TextStyle> {
   return {

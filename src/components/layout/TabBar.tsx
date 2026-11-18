@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { fontFamily, fontSize } from '@design/typography';
-import { spacing } from '@design/spacing';
+import { spacing, radius } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import type { MainTabParamList } from '@navigation/types';
@@ -15,7 +15,7 @@ type IoniconName = keyof typeof Ionicons.glyphMap;
 const TAB_ICONS: Record<keyof MainTabParamList, { active: IoniconName; inactive: IoniconName }> = {
   HomeTab: { active: 'home', inactive: 'home-outline' },
   LessonsTab: { active: 'book', inactive: 'book-outline' },
-  QuizTab: { active: 'help-circle', inactive: 'help-circle-outline' },
+  QuizTab: { active: 'flash', inactive: 'flash-outline' },
   SettingsTab: { active: 'settings', inactive: 'settings-outline' },
 };
 
@@ -40,7 +40,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
   if (nestedRoute && FULLSCREEN_ROUTES.has(nestedRoute)) return null;
 
   return (
-    <View style={[styles.container, { paddingBottom: insets.bottom || spacing.sm, height: 64 + insets.bottom }]}>
+    <View style={[styles.container, { paddingBottom: insets.bottom || spacing.sm, height: 68 + insets.bottom }]}>
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;
         const routeName = route.name as keyof MainTabParamList;
@@ -61,7 +61,9 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
             accessibilityRole="button"
             accessibilityState={isFocused ? { selected: true } : {}}
           >
-            <Ionicons name={isFocused ? icon.active : icon.inactive} size={24} color={isFocused ? colors.brand.primary : colors.text.secondary} />
+            <View style={[styles.iconPill, isFocused && styles.iconPillActive]}>
+              <Ionicons name={isFocused ? icon.active : icon.inactive} size={22} color={isFocused ? colors.brand.primary : colors.text.secondary} />
+            </View>
             <Text style={[styles.label, isFocused && styles.labelActive]}>{t.nav.tabs[routeName]}</Text>
           </Pressable>
         );
@@ -78,13 +80,22 @@ function createStyles(colors: Colors) {
       left: 0,
       right: 0,
       bottom: 0,
-      paddingTop: 6,
+      paddingTop: 8,
       backgroundColor: colors.background.surface,
       borderTopWidth: 1,
-      borderTopColor: colors.border.subtle,
+      borderTopColor: colors.border.default,
     },
     tab: { flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 2 },
+    // Aktif sekme renkle değil ŞEKİLLE de belli olur: ikonun arkasında dolu hap.
+    iconPill: {
+      width: 56,
+      height: 30,
+      borderRadius: radius.full,
+      alignItems: 'center' as const,
+      justifyContent: 'center' as const,
+    },
+    iconPillActive: { backgroundColor: colors.brand.accentLight },
     label: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.secondary },
-    labelActive: { color: colors.brand.primary },
+    labelActive: { fontFamily: fontFamily.bold, color: colors.brand.primary },
   };
 }

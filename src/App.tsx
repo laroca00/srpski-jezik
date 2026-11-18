@@ -3,12 +3,15 @@ import { View, StyleSheet } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import {
   useFonts,
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter';
-import { PlayfairDisplay_700Bold } from '@expo-google-fonts/playfair-display';
+  SofiaSans_400Regular,
+  SofiaSans_500Medium,
+  SofiaSans_600SemiBold,
+  SofiaSans_700Bold,
+} from '@expo-google-fonts/sofia-sans';
+import {
+  SofiaSansCondensed_600SemiBold,
+  SofiaSansCondensed_800ExtraBold,
+} from '@expo-google-fonts/sofia-sans-condensed';
 import { RootNavigator } from '@navigation/RootNavigator';
 
 // Native (statik) splash, fontlar yüklenene kadar ekranda kalır — App.tsx
@@ -22,11 +25,12 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
  */
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Inter_700Bold,
-    PlayfairDisplay_700Bold,
+    SofiaSans_400Regular,
+    SofiaSans_500Medium,
+    SofiaSans_600SemiBold,
+    SofiaSans_700Bold,
+    SofiaSansCondensed_600SemiBold,
+    SofiaSansCondensed_800ExtraBold,
   });
 
   const onLayoutRootView = useCallback(async () => {

@@ -48,7 +48,7 @@ export function SectionHeader({
     <View style={styles.headerBlock}>
       <View style={styles.headerRow}>
         <View style={[styles.headerIcon, { backgroundColor: iconColor }]}>
-          <Ionicons name={icon} size={18} color={colors.text.onAccent} />
+          <Ionicons name={icon} size={20} color={colors.text.onAccent} />
         </View>
         <View style={styles.headerTextBlock}>
           <Text style={styles.headerTitle}>{title}</Text>
@@ -150,11 +150,10 @@ export function ListRow({
         <View
           style={[
             styles.marker,
-            markerFill ? { backgroundColor: markerFill, borderColor: markerFill } : null,
-            disabled && !markerFill ? { borderColor: colors.border.default } : null,
+            markerFill ? { backgroundColor: markerFill } : null,
           ]}
         >
-          <Ionicons name={icon} size={14} color={markerIconColor} />
+          <Ionicons name={icon} size={18} color={markerIconColor} />
         </View>
       ) : null}
 
@@ -167,7 +166,7 @@ export function ListRow({
         ) : null}
       </View>
 
-      {trailing ?? (chevronVisible ? <Ionicons name="chevron-forward" size={16} color={colors.text.placeholder} /> : null)}
+      {trailing ?? (chevronVisible ? <Ionicons name="chevron-forward" size={18} color={colors.text.placeholder} /> : null)}
     </Pressable>
   );
 }
@@ -176,63 +175,64 @@ export function ListRow({
 
 function createStyles(colors: Colors) {
   return {
-    headerBlock: { gap: spacing.sm },
-    headerRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
+    headerBlock: { gap: spacing.sm + 2 },
+    headerRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm + 4 },
     headerIcon: {
-      width: 34,
-      height: 34,
-      borderRadius: radius.lg,
+      width: 40,
+      height: 40,
+      borderRadius: radius.md,
       alignItems: 'center' as const,
       justifyContent: 'center' as const,
     },
     headerTextBlock: { flexShrink: 1, flexGrow: 1 },
-    headerTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.heading2, color: colors.text.primary },
+    headerTitle: { fontFamily: fontFamily.bold, fontSize: fontSize.heading2, lineHeight: 24, color: colors.text.primary },
     headerSubtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary },
-    headerTrailing: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.placeholder },
+    headerTrailing: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, color: colors.text.secondary },
 
     progressTrack: {
-      height: 4,
+      height: 6,
       borderRadius: radius.full,
       backgroundColor: colors.background.secondary,
       overflow: 'hidden' as const,
     },
-    progressFill: { height: 4, borderRadius: radius.full },
+    progressFill: { height: 6, borderRadius: radius.full },
 
     group: {
-      borderRadius: radius.xl,
-      backgroundColor: colors.background.secondary,
+      borderRadius: radius.lg,
+      backgroundColor: colors.background.surface,
+      borderWidth: 1,
+      borderColor: colors.border.default,
       overflow: 'hidden' as const,
     },
-    // Ayırıcı, işaretin genişliği kadar içeriden başlar — satırlar tek bir
+    // Ayırıcı, işaretin genişliği kadar içeriden başlar: satırlar tek bir
     // metin sütunu gibi okunsun diye.
-    divider: { height: 1, backgroundColor: colors.border.subtle, marginLeft: spacing.md + 34 },
+    divider: { height: 1, backgroundColor: colors.border.default, marginLeft: spacing.md + 36 + spacing.sm + 4 },
 
     row: {
-      minHeight: minTouchSize,
+      minHeight: 60,
       flexDirection: 'row' as const,
       alignItems: 'center' as const,
-      gap: spacing.sm,
+      gap: spacing.sm + 4,
       paddingHorizontal: spacing.md,
-      paddingVertical: spacing.sm,
+      paddingVertical: spacing.sm + 2,
     },
     marker: {
-      width: 26,
-      height: 26,
-      borderRadius: radius.full,
-      borderWidth: 1,
-      borderColor: colors.border.strong,
+      width: 36,
+      height: 36,
+      borderRadius: radius.md,
+      backgroundColor: colors.background.secondary,
       alignItems: 'center' as const,
       justifyContent: 'center' as const,
     },
     badge: {
-      width: 34,
-      height: 34,
-      borderRadius: radius.lg,
+      width: 36,
+      height: 36,
+      borderRadius: radius.md,
       alignItems: 'center' as const,
       justifyContent: 'center' as const,
     },
     rowTextBlock: { flexShrink: 1, flexGrow: 1 },
-    rowTitle: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, color: colors.text.primary },
+    rowTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, lineHeight: 22, color: colors.text.primary },
     rowTitleDisabled: { color: colors.text.placeholder },
     rowMeta: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary },
   };

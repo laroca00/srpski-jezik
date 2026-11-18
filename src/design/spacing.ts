@@ -16,18 +16,19 @@ export const spacing = {
 export type SpacingToken = keyof typeof spacing;
 
 /**
- * Border radius skalası. Bilinçli olarak dar tutuldu — büyük yarıçaplar
- * (20px+) "oyuncu/uygulama mağazası" hissi verir; burada amaç daha keskin,
- * editoryal bir görünüm. Component bazlı varsayılanlar (Button: md, Card: lg,
- * Badge: full, Input: sm) design/components.ts içinde tanımlanır.
+ * Köşe yarıçapları. Kilim geometrik bir dil: köşeler yumuşak ama "hap" değil.
+ * Basılabilen yüzeyler (buton, şık) md, kartlar lg, öne çıkan kart xl.
  */
 export const radius = {
-  sm: 4,
-  md: 8,
-  lg: 10,
-  xl: 14,
+  sm: 6,
+  md: 12,
+  lg: 16,
+  xl: 22,
   full: 9999,
 } as const;
+
+/** Basılabilen yüzeylerin alt eşiği (ledge): basınca yüz bu kadar aşağı iner. */
+export const ledgeDepth = 4;
 
 export type RadiusToken = keyof typeof radius;
 
