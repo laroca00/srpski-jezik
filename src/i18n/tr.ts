@@ -189,6 +189,15 @@ export const tr = {
       neuter: (nom: string, loc: string) => `Nötr isim: sondaki -o / -e yerine -u gelir (${nom} → ${loc}).`,
       irregular: (nom: string, loc: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${loc}.`,
     },
+    genitive: {
+      pluralOnly: (nom: string, gen: string) => `Çoğul isim: genitifte dişil -e yerine -a gelir, nötr -a aynı kalır (${nom} → ${gen}).`,
+      feminineA: (nom: string, gen: string) => `-a ile biten isim: -a yerine -e gelir; ses değişimi olmaz (${nom} → ${gen}).`,
+      feminineOther: (nom: string, gen: string) => `Ünsüzle biten dişil isim: sonuna -i eklenir (${nom} → ${gen}).`,
+      masculine: (nom: string, gen: string) => `Eril isim: genitifte -a alır (${nom} → ${gen}).`,
+      fleetingA: (nom: string, gen: string) => `-ac ile biten eril isim: gövdedeki a düşer, sonra -a gelir (${nom} → ${gen}).`,
+      neuter: (nom: string, gen: string) => `Nötr isim: sondaki -o / -e yerine -a gelir (${nom} → ${gen}).`,
+      irregular: (nom: string, gen: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${gen}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) ${gender}${exception ? ' — sonuna bakma, istisna' : ''}: ${phrase}.`,
@@ -347,6 +356,7 @@ export const tr = {
     pastTense: 'Özneye uyan geçmiş zaman biçimini seç',
     accusative: 'İsmin nesne hâlini (akuzatif) seç',
     locative: 'İsmin bulunma hâlini (lokativ) seç',
+    genitive: 'İsmin genitif hâlini seç',
     adjective: 'Sıfatı isme uydur',
     conjugation: 'Doğru çekimi seç',
     gender: 'Bu ismin cinsiyeti hangisi?',
@@ -392,6 +402,7 @@ export const tr = {
     pastTense: 'Geçmiş Zaman',
     accusative: 'Akuzatif',
     locative: 'Lokativ',
+    genitive: 'Genitiv',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
     progress: 'İlerleme',
@@ -632,6 +643,7 @@ export const tr = {
       Gender: 'Kural + 12 tuzak kelime',
       Accusative: 'Nesne hâli: -a → -u',
       Locative: 'Nerede? u školi · na moru',
+      Genitive: 'Yokluk ve köken: nema hleba',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
     },
@@ -655,6 +667,7 @@ export const tr = {
     formPast: (form: string) => `${form} · geçmiş zaman`,
     formAccusative: (form: string) => `${form} · nesne hâli (akuzatif)`,
     formLocative: (form: string) => `${form} · bulunma hâli (lokativ)`,
+    formGenitive: (form: string) => `${form} · genitiv (yokluk, köken)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} biçim`,
   },
 
@@ -665,6 +678,7 @@ export const tr = {
     genderRule: 'Son harfinden çözülür.',
     accusative: (form: string) => `Nesne hâli (akuzatif): ${form}`,
     locative: (preposition: string, form: string) => `Bulunma hâli (lokativ): ${preposition} ${form}`,
+    genitive: (form: string) => `Genitiv: nema ${form} (… yok)`,
     adjectiveForms: (m: string, f: string, n: string) => `Eril ${m} · dişil ${f} · nötr ${n}`,
     present: 'Şimdiki zaman',
     past: (masculine: string, feminine: string) => `Geçmiş zaman: ${masculine} (eril) · ${feminine} (dişil)`,
@@ -832,6 +846,31 @@ export const tr = {
     workDescription: '"Radi" (çalışır) fiilinden sonra iş yeri lokativle söylenir.',
   },
 
+  genitiveScreen: {
+    intro: 'Genitiv bir şeyin yokluğunu, nereden geldiğini, kimin yanında olunduğunu ve miktarı söyler: nema hleba (ekmek yok), iz Beograda (Belgrad’dan), kod lekara (doktorda), čaša vode (bir bardak su).',
+    masculineNeuterTitle: 'Eril ve nötr: -a',
+    masculineNeuterDescription: 'Eril isimlerin sonuna -a eklenir. Nötr isimlerde sondaki -o / -e yerine -a gelir.',
+    feminineTitle: '-a ile biten dişil: -e',
+    feminineDescription: '-a yerine -e gelir.',
+    feminineOtherTitle: 'Ünsüzle biten dişil: -i',
+    feminineOtherDescription: 'Sonuna -i eklenir. So (tuz) de bu sınıfta: nema soli.',
+    usesTitle: 'Ne zaman genitiv?',
+    usesDescription: 'A1’de en sık beş kalıp. Bu kelimelerden sonraki isim hep genitifte.',
+    uses: {
+      absence: 'Yokluk: nema + isim',
+      origin: 'Nereden? iz / sa',
+      person: 'Kimin yanında? kod',
+      time: 'Ne zamana kadar? od … do',
+      amount: 'Miktar: čaša, šolja, malo',
+    },
+    contrastTitle: 'u → iz, na → sa',
+    contrastDescription: '"u" alan yerden "iz" ile, "na" alan yerden "sa" ile gelinir. Edat değişir, isim genitife geçer.',
+    soundTitle: 'Tuzak: ses değişimi yok',
+    soundDescription: 'Lokativde banka → banci oluyordu. Genitifte gövde aynı kalır: banka → banke, knjiga → knjige.',
+    irregularTitle: 'Tuzak: düzensiz biçimler',
+    irregularDescription: 'Kuralın çözemediği biçimler, ezberlenir. Çoğu lokativde de düzensizdi.',
+  },
+
   conjugationScreen: {
     intro: 'Sırpçada fiil, özneye göre çekilir — zamir çoğu zaman düşer. "Govorim srpski" tek başına "Sırpça konuşuyorum" demektir, çünkü -im eki zaten "ben"i söyler.',
     classLabel: { a: '-am sınıfı', i: '-im sınıfı', e: '-em sınıfı', irregular: 'Düzensiz' } as Record<VerbClass, string>,
@@ -891,6 +930,8 @@ export const tr = {
         'Sıfat ismin cinsiyetine uyar: eril isimde sözlük biçimi, dişilde -a, nötrde -o: nov telefon, nova knjiga, novo jaje.',
       locative:
         '"Nerede?" sorusunun cevabı lokativdir: eril ve nötr isim -u alır (u gradu, na moru), -a ile biten isimde -a yerine -i gelir (u školi). -i’den önce k → c, g → z olur: banka → u banci.',
+      genitive:
+        'Yokluk ve köken genitifle söylenir: eril isim -a alır (nema hleba, iz grada), -a ile biten isimde -a yerine -e gelir (iz škole). Lokativin aksine ses değişimi yoktur: banka → banke.',
     },
     tipLabel: 'Kural',
     speakInstruction: 'Dinle ve sesli tekrar et',

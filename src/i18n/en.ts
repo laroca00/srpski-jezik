@@ -177,6 +177,15 @@ export const en: Messages = {
       neuter: (nom: string, loc: string) => `Neuter noun: the final -o / -e becomes -u (${nom} → ${loc}).`,
       irregular: (nom: string, loc: string) => `Irregular form, learn it by heart: ${nom} → ${loc}.`,
     },
+    genitive: {
+      pluralOnly: (nom: string, gen: string) => `Plural noun: in the genitive, feminine -e becomes -a and neuter -a stays (${nom} → ${gen}).`,
+      feminineA: (nom: string, gen: string) => `Noun ending in -a: -a becomes -e, with no sound change (${nom} → ${gen}).`,
+      feminineOther: (nom: string, gen: string) => `Feminine noun ending in a consonant: add -i (${nom} → ${gen}).`,
+      masculine: (nom: string, gen: string) => `Masculine noun: takes -a in the genitive (${nom} → ${gen}).`,
+      fleetingA: (nom: string, gen: string) => `Masculine noun in -ac: the a in the stem drops, then -a is added (${nom} → ${gen}).`,
+      neuter: (nom: string, gen: string) => `Neuter noun: the final -o / -e becomes -a (${nom} → ${gen}).`,
+      irregular: (nom: string, gen: string) => `Irregular form, learn it by heart: ${nom} → ${gen}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) is ${gender}${exception ? ' — ignore the ending, it is an exception' : ''}: ${phrase}.`,
@@ -334,6 +343,7 @@ export const en: Messages = {
     pastTense: 'Choose the past tense form that agrees with the subject',
     accusative: 'Choose the object form (accusative) of the noun',
     locative: 'Choose the location form (locative) of the noun',
+    genitive: 'Choose the genitive form of the noun',
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
@@ -379,6 +389,7 @@ export const en: Messages = {
     pastTense: 'Past Tense',
     accusative: 'Accusative',
     locative: 'Locative',
+    genitive: 'Genitive',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
     progress: 'Progress',
@@ -619,6 +630,7 @@ export const en: Messages = {
       Gender: 'The rule + 12 trap words',
       Accusative: 'Object case: -a → -u',
       Locative: 'Where? u školi · na moru',
+      Genitive: 'Absence and origin: nema hleba',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
     },
@@ -642,6 +654,7 @@ export const en: Messages = {
     formPast: (form: string) => `${form} · past tense`,
     formAccusative: (form: string) => `${form} · object case (accusative)`,
     formLocative: (form: string) => `${form} · location case (locative)`,
+    formGenitive: (form: string) => `${form} · genitive (absence, origin)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} form`,
   },
 
@@ -652,6 +665,7 @@ export const en: Messages = {
     genderRule: 'Follows from the last letter.',
     accusative: (form: string) => `Object case (accusative): ${form}`,
     locative: (preposition: string, form: string) => `Location case (locative): ${preposition} ${form}`,
+    genitive: (form: string) => `Genitive: nema ${form} (there is no …)`,
     adjectiveForms: (m: string, f: string, n: string) => `Masculine ${m} · feminine ${f} · neuter ${n}`,
     present: 'Present tense',
     past: (masculine: string, feminine: string) => `Past tense: ${masculine} (masculine) · ${feminine} (feminine)`,
@@ -819,6 +833,31 @@ export const en: Messages = {
     workDescription: 'After "radi" (works), the workplace goes into the locative.',
   },
 
+  genitiveScreen: {
+    intro: 'The genitive says that something is missing, where something comes from, whose place you are at and how much there is: nema hleba (there is no bread), iz Beograda (from Belgrade), kod lekara (at the doctor’s), čaša vode (a glass of water).',
+    masculineNeuterTitle: 'Masculine and neuter: -a',
+    masculineNeuterDescription: 'Masculine nouns add -a. Neuter nouns swap the final -o / -e for -a.',
+    feminineTitle: 'Feminine in -a: -e',
+    feminineDescription: 'The -a is replaced by -e.',
+    feminineOtherTitle: 'Feminine in a consonant: -i',
+    feminineOtherDescription: 'Add -i. So (salt) belongs here too: nema soli.',
+    usesTitle: 'When is it genitive?',
+    usesDescription: 'The five most common A1 patterns. The noun after these words is always genitive.',
+    uses: {
+      absence: 'Absence: nema + noun',
+      origin: 'From where? iz / sa',
+      person: 'At whose place? kod',
+      time: 'Until when? od … do',
+      amount: 'Amounts: čaša, šolja, malo',
+    },
+    contrastTitle: 'u → iz, na → sa',
+    contrastDescription: 'You come out of a "u" place with "iz" and off a "na" place with "sa". The preposition changes and the noun goes into the genitive.',
+    soundTitle: 'Trap: no sound change',
+    soundDescription: 'In the locative, banka became banci. In the genitive the stem stays: banka → banke, knjiga → knjige.',
+    irregularTitle: 'Trap: irregular forms',
+    irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Most were irregular in the locative too.',
+  },
+
   conjugationScreen: {
     intro: 'In Serbian the verb changes with the subject — so the pronoun is usually dropped. "Govorim srpski" alone means "I speak Serbian", because the -im ending already says "I".',
     classLabel: { a: '-am class', i: '-im class', e: '-em class', irregular: 'Irregular' },
@@ -878,6 +917,8 @@ export const en: Messages = {
         'The adjective agrees with the noun’s gender: dictionary form for masculine nouns, -a for feminine, -o for neuter: nov telefon, nova knjiga, novo jaje.',
       locative:
         'The answer to "Where?" is the locative: masculine and neuter nouns take -u (u gradu, na moru), nouns in -a swap it for -i (u školi). Before -i, k → c and g → z: banka → u banci.',
+      genitive:
+        'Absence and origin take the genitive: masculine nouns add -a (nema hleba, iz grada), nouns in -a swap it for -e (iz škole). Unlike the locative, there is no sound change: banka → banke.',
     },
     tipLabel: 'Rule',
     speakInstruction: 'Listen and repeat out loud',

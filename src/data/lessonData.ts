@@ -789,6 +789,36 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    id: 'u12',
+    titleTr: 'Yokluk ve Köken',
+    titleEn: 'Absence and Origin',
+    subtitleTr: 'Ne yok, nereden geliyorsun, kimdesin',
+    subtitleEn: 'What is missing, where you come from, whose place you are at',
+    icon: 'exit-outline',
+    color: '#5B4636',
+    lessons: [
+      {
+        id: 'u12_gen',
+        titleTr: 'Genitiv: Nema hleba',
+        titleEn: 'Genitive: Nema hleba',
+        descriptionTr: '"Nema hleba", "iz škole", "kod lekara" — yokluk ve köken isimde nasıl görünür?',
+        descriptionEn: '"Nema hleba", "iz škole", "kod lekara" — how does a noun show absence and origin?',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Genitive',
+      },
+      {
+        id: 'u12_l1',
+        titleTr: 'Ünite 12 Tekrarı',
+        titleEn: 'Unit 12 Review',
+        descriptionTr: 'Yiyecek, yerler, aile ve günler genitifle karışık sorularda.',
+        descriptionEn: 'Food, places, family and weekdays, mixed together with the genitive.',
+        kind: 'review',
+        wordIds: [...range('food', 1, 25), ...range('places', 1, 14), ...range('family', 1, 14), ...range('calendar', 1, 7)],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

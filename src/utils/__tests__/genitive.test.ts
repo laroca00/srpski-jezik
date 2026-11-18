@@ -1,0 +1,257 @@
+import { explainGenitive, genitiveDistractors, toGenitive } from '@utils/genitive';
+import { toLocative } from '@utils/locative';
+import { getNounGender } from '@data/nounData';
+import { DRINK_MEASURES, WEEKDAY_IDS, originPreposition } from '@data/genitiveData';
+import { NA_PLACE_IDS } from '@data/locativeData';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import { findInflectedMatch } from '@utils/dictionary';
+import {
+  GENITIVE_QUIZ_MIN_PER_KIND,
+  buildQuizOptions,
+  generateGrammarQuiz,
+  generateQuizGroups,
+  genitiveFrames,
+  genitiveKind,
+} from '@services/quizService';
+import { getMessages } from '@/i18n';
+
+/**
+ * Bağımsız doğruluk tablosu: 218 ismin genitif tekili. Kuraldan ya da lokatif
+ * tablosundan türetilmedi, dil bilgisinden yazıldı. Kuralın zorlandığı yerler:
+ * kayan a (novca, petka, vetra, oca), -et / -en genişlemesi (deteta, jajeta,
+ * vremena, podneva), -l'li gövde (stola, posla), so → soli, ses değişiminin
+ * OLMAMASI (banke, knjige, noge) ve çoğullar (vrata, naočara, cipela, roditelja).
+ */
+const TRUTH: Record<string, string> = {
+  food_001: 'hleba', food_002: 'vode', food_003: 'kafe', food_004: 'čaja', food_005: 'mleka',
+  food_006: 'soka', food_007: 'mesa', food_008: 'jagnjeta', food_009: 'piletine', food_010: 'ribe',
+  food_011: 'krompira', food_012: 'paradajza', food_013: 'luka', food_014: 'pirinča', food_015: 'sira',
+  food_016: 'jajeta', food_017: 'voća', food_018: 'povrća', food_019: 'jabuke', food_020: 'banane',
+  food_021: 'soli', food_022: 'šećera', food_023: 'supe', food_024: 'torte', food_025: 'vina',
+
+  objects_001: 'kuće', objects_002: 'stana', objects_003: 'knjige', objects_004: 'telefona', objects_005: 'auta',
+  objects_006: 'stola', objects_007: 'stolice', objects_008: 'vrata', objects_009: 'prozora', objects_010: 'kreveta',
+  objects_011: 'ormara', objects_012: 'torbe', objects_013: 'novca', objects_014: 'ključa', objects_015: 'olovke',
+  objects_016: 'sveske', objects_017: 'novčanika', objects_018: 'kompjutera', objects_019: 'televizora', objects_020: 'frižidera',
+  objects_021: 'šolje', objects_022: 'tanjira', objects_023: 'kašike', objects_024: 'viljuške', objects_025: 'noža',
+  objects_026: 'ogledala', objects_027: 'lampe', objects_028: 'kišobrana', objects_029: 'časovnika', objects_030: 'naočara',
+
+  numbers_001: 'nule', numbers_014: 'hiljade', numbers_015: 'sata', numbers_016: 'minuta', numbers_017: 'dana',
+  numbers_018: 'nedelje', numbers_019: 'meseca', numbers_020: 'godine', numbers_027: 'podneva', numbers_028: 'ponoći',
+  numbers_029: 'vremena', numbers_030: 'trenutka',
+
+  family_001: 'porodice', family_002: 'majke', family_003: 'oca', family_004: 'roditelja', family_005: 'brata',
+  family_006: 'sestre', family_007: 'sina', family_008: 'ćerke', family_009: 'muža', family_010: 'žene',
+  family_011: 'deteta', family_012: 'bake', family_013: 'dede', family_014: 'prijatelja',
+
+  body_001: 'glave', body_002: 'ruke', body_003: 'noge', body_004: 'oka', body_005: 'uha',
+  body_006: 'usta', body_007: 'nosa', body_008: 'kose', body_009: 'srca', body_010: 'odeće',
+  body_011: 'majice', body_012: 'pantalona', body_013: 'haljine', body_014: 'cipela', body_015: 'jakne',
+  body_016: 'kape',
+
+  calendar_001: 'ponedeljka', calendar_002: 'utorka', calendar_003: 'srede', calendar_004: 'četvrtka', calendar_005: 'petka',
+  calendar_006: 'subote', calendar_007: 'nedelje', calendar_008: 'proleća', calendar_009: 'leta', calendar_010: 'jeseni',
+  calendar_011: 'zime', calendar_012: 'sunca', calendar_013: 'kiše', calendar_014: 'snega', calendar_015: 'vetra',
+  calendar_016: 'oblaka',
+
+  places_001: 'grada', places_002: 'sela', places_003: 'škole', places_004: 'posla', places_005: 'kancelarije',
+  places_006: 'parka', places_007: 'banke', places_008: 'pošte', places_009: 'kafića', places_010: 'bioskopa',
+  places_011: 'muzeja', places_012: 'univerziteta', places_013: 'mora', places_014: 'reke',
+
+  adjectives_019: 'boje',
+
+  restaurant_001: 'konobara', restaurant_002: 'jelovnika', restaurant_003: 'rezervacije', restaurant_004: 'računa',
+  restaurant_005: 'napojnice', restaurant_006: 'čaše', restaurant_007: 'predjela', restaurant_008: 'glavnog jela',
+  restaurant_009: 'dezerta', restaurant_010: 'preporuke', restaurant_011: 'vegetarijanca',
+
+  health_001: 'lekara', health_002: 'bolnice', health_003: 'apoteke', health_004: 'leka', health_007: 'temperature',
+  health_008: 'pregleda', health_010: 'recepta', health_011: 'zuba', health_012: 'zdravlja',
+
+  shopping_001: 'prodavnice', shopping_002: 'pijace', shopping_003: 'cene', shopping_007: 'kase', shopping_008: 'kartice',
+  shopping_009: 'gotovine', shopping_010: 'kese', shopping_011: 'veličine', shopping_012: 'popusta',
+
+  travel_001: 'autobusa', travel_002: 'voza', travel_003: 'stanice', travel_004: 'aerodroma', travel_005: 'karte',
+  travel_009: 'ulice', travel_010: 'mape', travel_011: 'hotela',
+
+  produce_001: 'kruške', produce_002: 'šljive', produce_003: 'breskve', produce_004: 'kajsije', produce_005: 'trešnje',
+  produce_006: 'višnje', produce_007: 'jagode', produce_008: 'maline', produce_009: 'grožđa', produce_010: 'lubenice',
+  produce_011: 'dinje', produce_012: 'pomorandže', produce_013: 'limuna', produce_014: 'smokve', produce_015: 'krastavca',
+  produce_016: 'paprike', produce_017: 'šargarepe', produce_018: 'kupusa', produce_019: 'spanaća', produce_020: 'salate',
+  produce_021: 'graška', produce_022: 'pasulja', produce_023: 'pečurke', produce_024: 'kukuruza',
+
+  weather_010: 'magle', weather_011: 'oluje', weather_012: 'stepena', weather_013: 'prognoze', weather_014: 'leda',
+
+  jobs_001: 'učitelja', jobs_002: 'profesora', jobs_003: 'studenta', jobs_004: 'prodavca', jobs_005: 'kuvara',
+  jobs_006: 'pekara', jobs_007: 'apotekara', jobs_008: 'poštara', jobs_009: 'frizera', jobs_010: 'mesara',
+  jobs_011: 'glumca', jobs_012: 'vozača', jobs_013: 'radnika', jobs_014: 'policajca', jobs_015: 'pekare',
+  jobs_016: 'mesare', jobs_017: 'knjižare', jobs_018: 'biblioteke', jobs_019: 'fakulteta', jobs_020: 'pozorišta',
+  jobs_021: 'fabrike', jobs_022: 'restorana', jobs_023: 'poslastičarnice', jobs_024: 'salona',
+};
+
+const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  return noun ? [{ word, noun }] : [];
+});
+
+function byId(id: string) {
+  const entry = NOUNS.find((item) => item.word.id === id);
+  if (!entry) throw new Error(`isim yok: ${id}`);
+  return entry;
+}
+
+function genitiveOf(id: string): string {
+  const { word, noun } = byId(id);
+  return toGenitive(word.serbian, noun).toLowerCase();
+}
+
+describe('genitiv', () => {
+  it('tablo isimlerin tamamını kapsar', () => {
+    expect(Object.keys(TRUTH).sort()).toEqual(NOUNS.map((item) => item.word.id).sort());
+  });
+
+  it('kural + veri bağımsız tabloyu birebir üretir', () => {
+    const wrong = NOUNS.filter(({ word }) => genitiveOf(word.id) !== TRUTH[word.id]).map(
+      ({ word }) => `${word.serbian}: ${genitiveOf(word.id)} ≠ ${TRUTH[word.id]}`,
+    );
+    expect(wrong).toEqual([]);
+  });
+
+  it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
+    const overridden = NOUNS.filter(({ noun }) => noun.genitive !== undefined);
+    expect(overridden.length).toBeLessThan(NOUNS.length / 8);
+    for (const { word, noun } of overridden) {
+      const ruleOnly = toGenitive(word.serbian, { gender: noun.gender, pluralOnly: noun.pluralOnly }).toLowerCase();
+      expect(`${word.serbian}: ${ruleOnly}`).not.toBe(`${word.serbian}: ${noun.genitive}`);
+    }
+  });
+
+  it('-a ile biten isimde ses değişimi olmaz: banka → banke (lokativde banci)', () => {
+    expect(genitiveOf('places_007')).toBe('banke');
+    expect(genitiveOf('objects_003')).toBe('knjige');
+    expect(genitiveOf('body_003')).toBe('noge');
+    expect(toLocative('Banka', byId('places_007').noun).toLowerCase()).toBe('banci');
+  });
+
+  it('-a ile biten eril isim dişil gibi -e alır (deda → dede)', () => {
+    expect(genitiveOf('family_013')).toBe('dede');
+  });
+
+  it('-ac ile biten eril isimde kayan a düşer, -ak ile bitenlerde düşmesi veriden gelir', () => {
+    expect(genitiveOf('objects_013')).toBe('novca');
+    expect(genitiveOf('produce_015')).toBe('krastavca');
+    expect(genitiveOf('calendar_005')).toBe('petka');
+    expect(genitiveOf('calendar_016')).toBe('oblaka');
+  });
+
+  it('çoğul-only isim: nötr aynı kalır, dişil -a alır', () => {
+    expect(genitiveOf('objects_008')).toBe('vrata');
+    expect(genitiveOf('body_006')).toBe('usta');
+    expect(genitiveOf('objects_030')).toBe('naočara');
+    expect(genitiveOf('body_012')).toBe('pantalona');
+  });
+
+  describe('dikkat dağıtıcılar', () => {
+    it('doğru cevabı içermez ve tekrar etmez', () => {
+      for (const { word } of NOUNS) {
+        const correct = TRUTH[word.id];
+        const distractors = genitiveDistractors(word.serbian, correct);
+        expect(distractors).not.toContain(correct);
+        expect(new Set(distractors).size).toBe(distractors.length);
+      }
+    });
+
+    it('lokativle karıştırma (*školi) ve ses değişimini taşıma (*bance) şıklarda bulunur', () => {
+      expect(genitiveDistractors('Škola', 'škole')).toContain('školi');
+      expect(genitiveDistractors('Banka', 'banke')).toContain('bance');
+      expect(genitiveDistractors('Grad', 'grada')).toEqual(expect.arrayContaining(['gradu', 'grad']));
+    });
+  });
+
+  it('açıklama doğru biçimi söyler, İngilizce arayüzde İngilizcedir', () => {
+    const { noun } = byId('places_003');
+    expect(explainGenitive(getMessages('tr'), 'Škola', noun)).toContain('škole');
+    const en = explainGenitive(getMessages('en'), 'Škola', noun);
+    expect(en).toContain('škole');
+    expect(en).toMatch(/becomes -e/);
+    expect(explainGenitive(getMessages('tr'), 'Sto', byId('objects_006').noun)).toMatch(/Düzensiz/);
+  });
+
+  describe('edat: u → iz, na → sa', () => {
+    it('lokativde "na" alan yerden "sa" ile gelinir', () => {
+      for (const id of NA_PLACE_IDS) expect(originPreposition(id)).toBe('sa');
+    });
+
+    it('öteki yerler "iz" alır (iz škole, iz banke)', () => {
+      expect(originPreposition('places_003')).toBe('iz');
+      expect(originPreposition('places_007')).toBe('iz');
+      expect(originPreposition('places_004')).toBe('sa');
+    });
+  });
+
+  it('sözlük genitif biçimiyle ismi bulur ("škole" → Škola)', () => {
+    const skola = byId('places_003').word;
+    expect(findInflectedMatch(skola, 'škole')?.kind).toBe('genitive');
+  });
+
+  describe('soru üretimi', () => {
+    const t = getMessages('tr');
+    const questions = () =>
+      generateGrammarQuiz('Genitive', { language: 'tr' })
+        .flatMap((group) => group.questions)
+        .filter((question) => question.type === 'genitive');
+
+    it('doğru cevap tablodaki biçimdir ve şıklarda bir kez geçer', () => {
+      for (let run = 0; run < 20; run++) {
+        for (const question of questions()) {
+          expect(question.correctAnswer).toBe(TRUTH[question.word.id]);
+          expect(question.options.filter((option) => option === question.correctAnswer)).toHaveLength(1);
+          expect(question.explanation).toBeTruthy();
+        }
+      }
+      expect(t.exercise.genitive).toBeTruthy();
+    });
+
+    it('kalıp ismin türüne uyar: yokluk, köken, kişi, gün', () => {
+      const word = (id: string) => byId(id).word;
+      expect(genitiveFrames(word('food_001'), 'thing')).toEqual(['Nema', 'Nema više']);
+      expect(genitiveFrames(word('food_003'), 'thing')).toContain('Šolja');
+      expect(genitiveFrames(word('places_003'), 'place')).toEqual(['Dolazim iz', 'Vraćam se iz']);
+      expect(genitiveFrames(word('places_004'), 'place')).toEqual(['Dolazim sa', 'Vraćam se sa']);
+      expect(genitiveKind(word('health_001'))).toBe('person');
+      expect(genitiveKind(word('calendar_005'))).toBe('day');
+      expect(Object.keys(DRINK_MEASURES).every((id) => genitiveKind(word(id)) === 'thing')).toBe(true);
+    });
+
+    it('vücut, hava ve zaman isimleri sorulmaz', () => {
+      for (const { word } of NOUNS) {
+        const kind = genitiveKind(word);
+        if (word.category === 'body' && !word.tags.includes('clothes')) expect(kind).toBeNull();
+        if (word.category === 'weather' || word.category === 'numbers') expect(kind).toBeNull();
+        if (word.category === 'calendar' && !WEEKDAY_IDS.has(word.id)) expect(kind).toBeNull();
+      }
+    });
+
+    it('konu testi dört kalıbın her birinden en az GENITIVE_QUIZ_MIN_PER_KIND soru içerir', () => {
+      for (let run = 0; run < 20; run++) {
+        const all = generateGrammarQuiz('Genitive', { language: 'tr' }).flatMap((group) => group.questions);
+        expect(all).toHaveLength(12);
+        for (const kind of ['thing', 'place', 'person', 'day'] as const) {
+          expect(all.filter((question) => genitiveKind(question.word) === kind).length).toBeGreaterThanOrEqual(GENITIVE_QUIZ_MIN_PER_KIND);
+        }
+      }
+    });
+
+    it('karışık quizde "Nema ___" sorulmaz; yer quizinde genitiv sorusu çıkar', () => {
+      const food = INITIAL_VOCABULARY.filter((word) => word.category === 'food');
+      const places = INITIAL_VOCABULARY.filter((word) => word.category === 'places');
+      let placeGenitives = 0;
+      for (let run = 0; run < 40; run++) {
+        const foodQuiz = generateQuizGroups(food, buildQuizOptions(food, 'latin', { language: 'tr' }));
+        expect(foodQuiz.flatMap((group) => group.questions).some((question) => question.type === 'genitive')).toBe(false);
+        const placeQuiz = generateQuizGroups(places, buildQuizOptions(places, 'latin', { language: 'tr' }));
+        placeGenitives += placeQuiz.flatMap((group) => group.questions).filter((question) => question.type === 'genitive').length;
+      }
+      expect(placeGenitives).toBeGreaterThan(0);
+    });
+  });
+});

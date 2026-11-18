@@ -201,6 +201,35 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   produce_021: 'grašku',
 };
 
+/**
+ * Genitiv kuralının çözemediği biçimler. Çoğu lokativdekiyle aynı gövde
+ * sorunudur (kayan a, -et/-en genişlemesi, -l'li gövde), ama ayrı yazılır:
+ * doğruluk tablosu bir hâlden ötekine türetilmez. Baka/ćerka burada YOK —
+ * genitifte ses değişimi olmadığı için kural doğru (bake, ćerke).
+ */
+const GENITIVE_OVERRIDES: Record<string, string> = {
+  food_008: 'jagnjeta',
+  food_014: 'pirinča', // kayan a
+  food_016: 'jajeta',
+  food_021: 'soli',
+  objects_006: 'stola',
+  numbers_027: 'podneva',
+  numbers_029: 'vremena',
+  numbers_030: 'trenutka', // kayan a
+  family_003: 'oca', // kayan a
+  family_004: 'roditelja', // eril çoğul genitif
+  family_011: 'deteta',
+  body_014: 'cipela', // dişil çoğul genitif
+  calendar_001: 'ponedeljka',
+  calendar_002: 'utorka',
+  calendar_004: 'četvrtka',
+  calendar_005: 'petka',
+  calendar_015: 'vetra', // kayan a
+  places_004: 'posla',
+  restaurant_008: 'glavnog jela', // sıfat da çekilir
+  produce_021: 'graška', // kayan a
+};
+
 function isNoun(wordId: string, category: string): boolean {
   return (
     (NOUN_CATEGORIES as readonly string[]).includes(category) ||
@@ -211,12 +240,13 @@ function isNoun(wordId: string, category: string): boolean {
   );
 }
 
-/** Akuzatif ve lokativ için gereken ek bilgi; yalnızca dolu alanlar eklenir. */
-function declension(wordId: string): Pick<NounGender, 'animate' | 'accusative' | 'locative'> {
+/** Akuzatif, lokativ ve genitiv için gereken ek bilgi; yalnızca dolu alanlar eklenir. */
+function declension(wordId: string): Pick<NounGender, 'animate' | 'accusative' | 'locative' | 'genitive'> {
   return {
     ...(ANIMATE_IDS.has(wordId) ? { animate: true } : {}),
     ...(ACCUSATIVE_OVERRIDES[wordId] ? { accusative: ACCUSATIVE_OVERRIDES[wordId] } : {}),
     ...(LOCATIVE_OVERRIDES[wordId] ? { locative: LOCATIVE_OVERRIDES[wordId] } : {}),
+    ...(GENITIVE_OVERRIDES[wordId] ? { genitive: GENITIVE_OVERRIDES[wordId] } : {}),
   };
 }
 

@@ -23,6 +23,7 @@ import { ALL_LESSONS } from '@data/lessonData';
 import { getParticiple } from '@utils/pastTense';
 import { toAccusative } from '@utils/accusative';
 import { toLocative } from '@utils/locative';
+import { toGenitive } from '@utils/genitive';
 import { locativePreposition } from '@data/locativeData';
 import { getAdjectiveException, getAdjectiveForms } from '@data/adjectiveData';
 import { categoryNameOf, localized, pick } from '@utils/localize';
@@ -129,6 +130,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
                 <Text style={styles.cardBody}>
                   {copy.locative(locativePreposition(word.id), toLocative(word.serbian, noun).toLowerCase())}
                 </Text>
+                <Text style={styles.cardBody}>{copy.genitive(toGenitive(word.serbian, noun).toLowerCase())}</Text>
               </>
             )}
             {adjective && (
