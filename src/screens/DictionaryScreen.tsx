@@ -16,7 +16,7 @@ import { useWordText } from '@hooks/useWordText';
 import { useVocabulary } from '@hooks/useVocabulary';
 import { useProgress, type ProgressStatus } from '@hooks/useProgress';
 import { useScriptPreference } from '@hooks/useScriptPreference';
-import { CATEGORIES, getCategoryById } from '@data/categoriesData';
+import { CATEGORIES } from '@data/categoriesData';
 import { getNounGender } from '@data/nounData';
 import {
   findInflectedMatch,
@@ -172,7 +172,6 @@ function DictionaryRow({ word, status, form, onPress }: DictionaryRowProps) {
   const { combinedMeaning } = useWordText();
   const { render } = useScriptPreference();
   const noun = getNounGender(word.id, word.serbian, word.category);
-  const category = getCategoryById(word.category);
   const statusColor = status === 'known' ? colors.feedback.success : status === 'learning' ? colors.brand.secondary : colors.border.default;
   const formHint = form ? describeForm(t, form, render(form.form).primary) : null;
 
@@ -198,7 +197,6 @@ function DictionaryRow({ word, status, form, onPress }: DictionaryRowProps) {
         ) : null}
       </View>
       {noun ? <GenderBadge gender={noun.gender} pluralOnly={noun.pluralOnly} /> : null}
-      <View style={[styles.categoryBar, { backgroundColor: category?.color ?? colors.border.default }]} />
     </Pressable>
   );
 }
@@ -294,7 +292,6 @@ function createStyles(colors: Colors) {
     rowWord: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
     rowMeaning: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary, marginTop: 2 },
     rowForm: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.brand.primary, marginTop: 2 },
-    categoryBar: { width: 3, alignSelf: 'stretch' as const, borderRadius: 2 },
 
     empty: { alignItems: 'center' as const, paddingTop: spacing['2xl'], paddingHorizontal: spacing.xl },
     emptyIcon: {

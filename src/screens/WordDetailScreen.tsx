@@ -90,7 +90,8 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.xl }]} showsVerticalScrollIndicator={false}>
         <View style={styles.pills}>
           {category && (
-            <View style={[styles.categoryPill, { backgroundColor: categoryTone(colors, category.id) }]}>
+            <View style={styles.categoryPill}>
+              <View style={[styles.statusDot, { backgroundColor: categoryTone(colors, category.id) }]} />
               <Text style={styles.categoryText}>{categoryNameOf(category, language)}</Text>
             </View>
           )}
@@ -215,8 +216,17 @@ function createStyles(colors: Colors) {
     muted: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary },
 
     pills: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm, flexWrap: 'wrap' as const },
-    categoryPill: { paddingHorizontal: spacing.sm + 2, paddingVertical: spacing.xs, borderRadius: radius.full },
-    categoryText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.text.onAccent },
+    // Nötr zemin + kimlik noktası: dolu kategori rengi, aynı sayfadaki cinsiyet rozetinin rengiyle çakışıyordu.
+    categoryPill: {
+      flexDirection: 'row' as const,
+      alignItems: 'center' as const,
+      gap: spacing.xs,
+      paddingHorizontal: spacing.sm + 2,
+      paddingVertical: spacing.xs,
+      borderRadius: radius.full,
+      backgroundColor: colors.background.secondary,
+    },
+    categoryText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.text.secondary },
     statusPill: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
     statusDot: { width: 8, height: 8, borderRadius: 4 },
     statusText: { fontFamily: fontFamily.medium, fontSize: fontSize.micro },
