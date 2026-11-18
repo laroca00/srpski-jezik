@@ -79,6 +79,8 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
   const category = getCategoryById(word.category);
   const noun = getNounGender(word.id, word.serbian, word.category);
+  // Özel isimler (Srbija, Beograd) büyük harfini korur: "u Srbiji", *u srbiji değil.
+  const caseForm = (form: string) => (word.tags.includes('proper') ? form : form.toLowerCase());
   const conjugation = getConjugation(word.id);
   const participle = conjugation ? getParticiple(word.id, word.serbian) : null;
   const adjective = getAdjectiveForms(word.id, word.serbian);
@@ -126,13 +128,13 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
                   </Text>
                 </View>
                 <Text style={styles.cardBody}>
-                  {copy.accusative(toAccusative(word.serbian, noun))}
+                  {copy.accusative(caseForm(toAccusative(word.serbian, noun)))}
                 </Text>
                 <Text style={styles.cardBody}>
-                  {copy.locative(locativePreposition(word.id), toLocative(word.serbian, noun).toLowerCase())}
+                  {copy.locative(locativePreposition(word.id), caseForm(toLocative(word.serbian, noun)))}
                 </Text>
-                <Text style={styles.cardBody}>{copy.genitive(toGenitive(word.serbian, noun).toLowerCase())}</Text>
-                <Text style={styles.cardBody}>{copy.instrumental(toInstrumental(word.serbian, noun).toLowerCase())}</Text>
+                <Text style={styles.cardBody}>{copy.genitive(caseForm(toGenitive(word.serbian, noun)))}</Text>
+                <Text style={styles.cardBody}>{copy.instrumental(caseForm(toInstrumental(word.serbian, noun)))}</Text>
               </>
             )}
             {adjective && (

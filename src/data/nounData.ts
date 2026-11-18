@@ -13,7 +13,22 @@ import type { Gender, NounGender } from '@/types/grammar';
  */
 
 /** Bu kategorilerin tamamı isimdir. */
-const NOUN_CATEGORIES = ['food', 'objects', 'family', 'body', 'calendar', 'places', 'produce', 'jobs'] as const;
+const NOUN_CATEGORIES = [
+  'food',
+  'objects',
+  'family',
+  'body',
+  'calendar',
+  'places',
+  'produce',
+  'jobs',
+  'home',
+  'animals',
+  'nature',
+  'countries',
+  'freetime',
+  'city',
+] as const;
 
 /** Hava kategorisi çoğunlukla kalıp ve zarf ("Pada kiša", "sunčano"); yalnızca gerçek isimler alınır. */
 const NOUN_IDS_IN_WEATHER = new Set([
@@ -133,6 +148,11 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL — ponoć ve ljubav ile aynı sınıf: ova jesen (bu sonbahar).',
     noteEn: 'Ends in a consonant but is FEMININE — the same class as ponoć and ljubav: ova jesen (this autumn).',
   },
+  home_019: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: erkek komşu. Kadın komşu komšinica. Deda gibi -a isimler gibi çekilir: komšiju, komšiji.',
+    noteEn: 'Ends in -a but is MASCULINE: a male neighbour (a woman is komšinica). Like deda, it declines like -a nouns: komšiju, komšiji.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -154,6 +174,12 @@ const ANIMATE_IDS = new Set([
   'health_001', // Lekar
   // Meslekler: jobs_001-014 (učitelj … policajac)
   ...Array.from({ length: 14 }, (_, index) => `jobs_${String(index + 1).padStart(3, '0')}`),
+  'home_019', // Komšija
+  // Eril hayvanlar: Vidim psa, konja, miša.
+  ...['001', '004', '010', '011', '013', '015', '017', '018', '019'].map((n) => `animals_${n}`),
+  'countries_018', // Srbin
+  'countries_019', // Turčin
+  'countries_020', // Stranac
 ]);
 
 /**
@@ -167,6 +193,8 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   jobs_004: 'prodavca', // kayan a
   jobs_011: 'glumca', // kayan a
   jobs_014: 'policajca', // kayan a
+  animals_001: 'psa', // kayan a: pas → psa
+  countries_020: 'stranca', // kayan a
 };
 
 /**
@@ -199,6 +227,22 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   places_004: 'poslu',
   restaurant_008: 'glavnom jelu', // sıfat da çekilir
   produce_021: 'grašku',
+  home_010: 'ćebetu',
+  animals_001: 'psu', // kayan a
+  animals_002: 'mački', // ses değişimi yok (*mačci)
+  animals_008: 'kokoški', // ses değişimi yok
+  animals_009: 'patki', // ses değişimi yok
+  nature_001: 'drvetu',
+  nature_011: 'pesku', // kayan a
+  countries_002: 'Turskoj', // sıfat gibi çekilen ülke adları: -oj
+  countries_003: 'Engleskoj',
+  countries_004: 'Nemačkoj',
+  countries_005: 'Francuskoj',
+  countries_007: 'Grčkoj',
+  countries_010: 'Hrvatskoj',
+  freetime_017: 'hobiju',
+  city_002: 'taksiju',
+  city_010: 'centru', // kayan a
 };
 
 /**
@@ -228,6 +272,13 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   places_004: 'posla',
   restaurant_008: 'glavnog jela', // sıfat da çekilir
   produce_021: 'graška', // kayan a
+  home_010: 'ćebeta',
+  animals_001: 'psa', // kayan a
+  nature_001: 'drveta',
+  nature_011: 'peska', // kayan a
+  freetime_017: 'hobija',
+  city_002: 'taksija',
+  city_010: 'centra', // kayan a
 };
 
 /**
@@ -258,6 +309,14 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   places_004: 'poslom',
   restaurant_008: 'glavnim jelom', // sıfat da çekilir
   produce_021: 'graškom', // kayan a
+  home_010: 'ćebetom',
+  animals_001: 'psom', // kayan a
+  nature_001: 'drvetom',
+  nature_011: 'peskom', // kayan a
+  freetime_017: 'hobijem',
+  city_002: 'taksijem',
+  city_010: 'centrom', // kayan a
+  city_018: 'putem', // put → putem (*putom)
 };
 
 function isNoun(wordId: string, category: string): boolean {

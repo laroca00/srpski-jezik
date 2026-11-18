@@ -8,7 +8,7 @@ import { LOCATIVE_QUIZ_MIN_PLACES, generateGrammarQuiz, generateLessonFlow, loca
 import { getMessages } from '@/i18n';
 
 /**
- * Bağımsız doğruluk tablosu: 218 ismin lokativi. Kuraldan türetilmedi, dil
+ * Bağımsız doğruluk tablosu: 338 ismin lokativi. Kuraldan türetilmedi, dil
  * bilgisinden yazıldı. Kuralın zorlandığı yerler: ses değişimi (banci, knjizi,
  * nozi), kayan a (novcu, petku, vetru), -et genişlemesi (detetu, jajetu),
  * -l'li gövde (stolu, poslu), değişime girmeyen baki / ćerki ve çoğullar
@@ -78,6 +78,36 @@ const TRUTH: Record<string, string> = {
   jobs_011: 'glumcu', jobs_012: 'vozaču', jobs_013: 'radniku', jobs_014: 'policajcu', jobs_015: 'pekari',
   jobs_016: 'mesari', jobs_017: 'knjižari', jobs_018: 'biblioteci', jobs_019: 'fakultetu', jobs_020: 'pozorištu',
   jobs_021: 'fabrici', jobs_022: 'restoranu', jobs_023: 'poslastičarnici', jobs_024: 'salonu',
+
+  home_001: 'sobi', home_002: 'kuhinji', home_003: 'kupatilu', home_004: 'terasi', home_005: 'dvorištu',
+  home_006: 'vrtu', home_007: 'zidu', home_008: 'krovu', home_009: 'liftu', home_010: 'ćebetu',
+  home_011: 'jastuku', home_012: 'peškiru', home_013: 'sapunu', home_014: 'tepihu', home_015: 'zavesi',
+  home_016: 'kauču', home_017: 'polici', home_018: 'šporetu', home_019: 'komšiji', home_020: 'adresi',
+
+  animals_001: 'psu', animals_002: 'mački', animals_003: 'ptici', animals_004: 'konju', animals_005: 'kravi',
+  animals_006: 'svinji', animals_007: 'ovci', animals_008: 'kokoški', animals_009: 'patki', animals_010: 'medvedu',
+  animals_011: 'vuku', animals_012: 'lisici', animals_013: 'mišu', animals_014: 'pčeli', animals_015: 'leptiru',
+  animals_016: 'kornjači', animals_017: 'slonu', animals_018: 'lavu', animals_019: 'majmunu', animals_020: 'životinji',
+
+  nature_001: 'drvetu', nature_002: 'cvetu', nature_003: 'šumi', nature_004: 'planini', nature_005: 'jezeru',
+  nature_006: 'nebu', nature_007: 'zvezdi', nature_008: 'travi', nature_009: 'listu', nature_010: 'kamenu',
+  nature_011: 'pesku', nature_012: 'ostrvu', nature_013: 'plaži', nature_014: 'obali', nature_015: 'brdu',
+  nature_016: 'polju', nature_017: 'vazduhu', nature_018: 'zemlji', nature_019: 'vatri', nature_020: 'cveću',
+
+  countries_001: 'srbiji', countries_002: 'turskoj', countries_003: 'engleskoj', countries_004: 'nemačkoj', countries_005: 'francuskoj',
+  countries_006: 'italiji', countries_007: 'grčkoj', countries_008: 'rusiji', countries_009: 'americi', countries_010: 'hrvatskoj',
+  countries_011: 'evropi', countries_012: 'beogradu', countries_013: 'istanbulu', countries_014: 'državi', countries_015: 'granici',
+  countries_016: 'pasošu', countries_017: 'jeziku', countries_018: 'srbinu', countries_019: 'turčinu', countries_020: 'strancu',
+
+  freetime_001: 'fudbalu', freetime_002: 'košarci', freetime_003: 'muzici', freetime_004: 'filmu', freetime_005: 'pesmi',
+  freetime_006: 'gitari', freetime_007: 'igri', freetime_008: 'utakmici', freetime_009: 'odmoru', freetime_010: 'izletu',
+  freetime_011: 'sportu', freetime_012: 'šetnji', freetime_013: 'slici', freetime_014: 'fotografiji', freetime_015: 'koncertu',
+  freetime_016: 'plesu', freetime_017: 'hobiju', freetime_018: 'rođendanu', freetime_019: 'poklonu', freetime_020: 'žurci',
+
+  city_001: 'tramvaju', city_002: 'taksiju', city_003: 'biciklu', city_004: 'avionu', city_005: 'brodu',
+  city_006: 'mostu', city_007: 'trgu', city_008: 'zgradi', city_009: 'crkvi', city_010: 'centru',
+  city_011: 'semaforu', city_012: 'raskrsnici', city_013: 'parkingu', city_014: 'saobraćaju', city_015: 'trotoaru',
+  city_016: 'ulazu', city_017: 'izlazu', city_018: 'putu', city_019: 'gužvi', city_020: 'sedištu',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -109,7 +139,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(23);
+    expect(overridden).toHaveLength(39);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

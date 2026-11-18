@@ -16,7 +16,13 @@ export type VocabularyCategoryId =
   | 'places'
   | 'produce'
   | 'weather'
-  | 'jobs';
+  | 'jobs'
+  | 'home'
+  | 'animals'
+  | 'nature'
+  | 'countries'
+  | 'freetime'
+  | 'city';
 
 export type VocabularyLevel = 'A1';
 

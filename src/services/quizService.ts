@@ -953,6 +953,12 @@ const LESSON_GENDER_CATEGORIES = new Set([
   'produce',
   'weather',
   'jobs',
+  'home',
+  'animals',
+  'nature',
+  'countries',
+  'freetime',
+  'city',
 ]);
 
 function lessonGrammarType(words: VocabularyItem[]): 'conjugation' | 'adjective' | 'locative' | 'gender' | null {
