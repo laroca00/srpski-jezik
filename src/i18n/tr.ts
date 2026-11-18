@@ -91,7 +91,7 @@ export const tr = {
       bothTitle: 'İkisi birden',
       bothDescription: 'Okurken Kiril’i de öğrenmek istiyorum',
     },
-    footnote: (words: number, categories: number) => `A1 seviyesi · ${words} kelime · ${categories} kategori`,
+    footnote: (words: number, categories: number) => `A1 seviyesi: ${categories} kategoride ${words} kelime`,
   },
 
   home: {

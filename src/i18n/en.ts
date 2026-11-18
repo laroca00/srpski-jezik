@@ -79,7 +79,7 @@ export const en: Messages = {
       bothTitle: 'Both',
       bothDescription: 'I want to pick up Cyrillic while reading',
     },
-    footnote: (words: number, categories: number) => `A1 level · ${words} words · ${categories} categories`,
+    footnote: (words: number, categories: number) => `A1 level: ${words} words in ${categories} categories`,
   },
 
   home: {
