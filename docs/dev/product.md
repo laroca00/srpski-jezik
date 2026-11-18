@@ -1,0 +1,78 @@
+# Ürün: profil, seri, Pro, bildirim, yasal
+
+> Proje notlarından taşındı (18 Kasım 2026). Sayılar yazıldıkları tarihe aittir.
+
+## Profil ve Arayüz Dili (Türkçe / İngilizce)
+
+Hedef kitle Türkçe, İngilizce ya da ikisini birden bilen öğrenciler. **Hesap sistemi henüz yok** (bkz. yol haritası: Supabase ile Google / e-posta girişi + ilerleme senkronu 2. aşamada); şimdilik tek yerel "misafir" profil var.
+
+- **Profil** settings tablosunda: `profile.name` (isteğe bağlı hitap), `profile.language` (`tr` | `en`), `profile.bilingual` (`'true'`/`'false'`). `services/profileService.ts` okur/yazar. Kayıtta dil yoksa **Türkçe** (bu anahtar eklenmeden kurulmuş her kopya Türkçeydi); cihaz dili yalnızca onboarding'in ilk varsayılanı.
+- **"Ana dil" iki ayarla ifade edilir:** `language` arayüzü ve birincil çeviriyi seçer, `bilingual` ikinci dili kartlarda/listelerde de gösterir. Quiz şıkları ve cevap karşılaştırması **her zaman tek dille** (`language`) yapılır — iki dilli şık cevabı ele verir.
+- **`LocaleContext`** (`useLocale` / `useT`) RootNavigator'da en dışta, `SettingsProvider`'dan ÖNCE durur: splash, açılış hatası ve onboarding de çevrilmiş olmalı. Açılışta cihaz diliyle başlar, veritabanı açılınca kayıtlı profil `preview` ile yüklenir.
+- **Sözlükler:** `src/i18n/tr.ts` kaynak, `en.ts` `Messages` tipine uymak zorunda (eksik anahtar tsc hatası). Kütüphane yok. Sayı içeren metinler fonksiyondur (İngilizce tekil/çoğul). Türkçeye özgü ekler de burada: "Seviye 2'ye" `levelWithDative` ile yalnızca tr.ts'te. `i18n/__tests__` iki sözlüğün anahtar ağacını çalışma zamanında karşılaştırır (`Record<number,string>` alanlarını tip yakalamaz).
+- **React dışı metin** (bildirim, açıklama üreten kurallar) sözlüğü parametre alır: `explainAccusative(t, …)`, `describeFeedback(t, …)`, `planReminders({ t, … })`, `formatPercentage(t, …)`. `notificationService` dili `getProfile()`'dan okur; dil değişince hatırlatmalar yeniden kurulur (zamanlanmış bildirimin metni kurulduğu anın dilinde).
+- **İçerik verisi kardeş alanlarla:** `turkish`/`english`, `exampleTurkishFull`/`exampleEnglishFull`, `titleTr`/`titleEn`, `noteTr`/`noteEn`, `name_tr`/`name_en`. Okuma `utils/localize.ts` ile (`meaningOf`, `localized(item, 'title', language)`, `categoryNameOf`); gösterimde iki dilli birleşik metin için `useWordText()`. Yeni içerik eklerken İngilizce alan da zorunlu; isteğe bağlı not alanlarının eşliğini `data/__tests__/englishContent.test.ts` sabitler.
+- **Alfabe okunuşları çeviri değildir:** `soundEn`/`noteEn` İngilizce konuşana göre ayrıca yazıldı ("ts, as in cats"); Türkçe ipucu ("Türkçedeki c DEĞİL") İngilizce konuşana anlamsız.
+- Soru üretimi dile duyarlı: `buildQuizOptions(words, script, { language, … })`. Aynı anlama gelen iki kelime şık olamaz kuralı ve Hızlı Eşleştirme tahtası anlamı **aktif dilde** karşılaştırır.
+- **Onboarding** (5 adım): Dil → Hoş geldin → İsim → Günlük hedef → Alfabe. Dil ve isim önizlenir, hepsi son adımda birlikte yazılır. Eski "Tamamen çevrimdışı / Hesap yok" adımı çıkarıldı: hesap gelince yanlış olacaktı.
+- Rota parametresine çevrilmiş metin konmaz (dil değişince bayat kalır): Quiz rotasındaki `categoryName` bu yüzden kaldırıldı, Flashcard başlığı `lessonId`'den okunur.
+- Konsol logları ve kod yorumları Türkçe kalır (geliştiriciye yönelik).
+
+## Seri Koruma ve Haftalık Özet
+
+Seri kuralı saf olarak `utils/streak.ts`'te, `gamificationService` yalnızca okur/uygular/yazar:
+
+- **Seri uygulamayı açmakla DEĞİL, o gün XP kazandıran bir oturumu bitirmekle uzar** (29 Eylül, 7. tur). Eskiden açılışta ilerliyordu: açıp kapatan kullanıcı çalışmadan seriyi koruyordu. İki adım: açılışta `settleDailyStreak` yalnızca bugünden ÖNCE kaçırılan günleri kapatır (koruma ya da seri 0); oturum bitince `GamificationContext.completeActivity` → `recordDailyActivity` bugünü ekler. Çağıranlar: `useExerciseSession` (yalnızca `won`, can biterse sayılmaz) ve Hızlı Eşleştirme (en az 1 çift). Flashcard kaydırmak seriyi uzatmaz.
+- Dün çalışılıp bugün henüz çalışılmadıysa seri **risk altında**dır, kırılmış değil (gün bitmedi).
+- Kaçırılan gün sayısı kadar koruma varsa korumalar o günleri **donmuş** olarak kapatır ve seri devam eder. Donmuş gün seriyi uzatmaz, yalnızca kırılmasını önler. `lastActiveDate` "seriyi taşıyan son gün" demektir (korumayla kapatılan dün dâhil), böylece aynı gün iki açılış korumayı iki kez harcamaz.
+- Koruma yetmezse seri 0'a düşer ve korumalar **yakılmaz** (kısmi harcama hiçbir şey kurtarmaz).
+- Arayüz: Ana Sayfa'da `StreakCard` (sayı + durum + Pzt→Paz şeridi), `StreakScreen` (Home stack, `Streak`: koruma slotları, en uzun seri, bugünkü XP, kilometre taşı 3/7/14/30/50/100/180/365), günün ilk oturumundan sonra tam ekran `CelebrationOverlay` (bugünün tiki yaylanarak basılır; seviye atlayınca da aynı overlay). Seri rengi `brand.secondary` (pirinç) — yeşil "doğru" anlamında, karıştırılmaz.
+- **Seviye eğrisi artan:** 1→2 200 XP, sonra her seviye +100 (`xpToAdvance`). Eski doğrusal 500'lük sistem kalktı.
+- **Toplam XP artık zamanla düşmüyor:** `cleanOldQuizHistory` 90 günden eski kayıtları silerken XP'lerini aynı transaction'da `gamification.archivedXp`'ye ekler; `getTotalXp` = arşiv + geçmiş. Eskiden silinen XP kayboluyor, seviye geriye gidiyordu.
+- Serinin her 7. gününde 1 koruma kazanılır, en fazla 2. Seri ekranında slot olarak ve Ana Sayfa seri kartında gösterilir (0 iken gizli).
+- **Tarih YEREL saate göre.** Eski kod `toISOString()` (UTC) kullanıyordu; Türkiye'de 00:00-03:00 arası açılışlar önceki güne yazılıyordu.
+
+Haftalık özet (`WeeklySummaryScreen`, Ana Sayfa'dan) takvim haftası değil **bugün dâhil son 7 gün**: pazartesi açan kullanıcı boş özet görmesin. Aktif/donmuş gün şeridi, XP (geçen haftaya göre), quiz sayısı, ağırlıklı doğruluk, çalışılan/yeni kelime, tamamlanan ders ve en zayıf 3 kelime.
+
+## Ücretsiz / Pro (monetizasyon)
+
+29 Eylül'de eklendi. **Şu an KAPALI:** `src/config/features.ts` → `MONETIZATION_ENABLED = false`. Kapalıyken uygulama tamamen ücretsizdir: `hasFullAccess` herkes için true (sınır yok, seviye 4-5 / hata incelemesi / ayrıntılı istatistik / hata pratiği açık), paywall hiçbir yoldan açılmaz (`openPaywall` no-op), abonelik bölümü, abonelik koşulları belgesi, `AdSlot` ve can panelindeki Pro düğmesi görünmez. Canlar oyun kuralı olarak kalır (`isPremium`'a bakar, `hasFullAccess`'e değil). Gerekçe: fiyat gösterip ödeme almayan satış ekranı Play'in ödeme politikasına aykırı. Açma planı: `docs/store/payments-plan.md` (RevenueCat + Play Faturalandırma). **Özellik kilidi yazarken `hasFullAccess`, can için `isPremium` kullan.**
+
+Kurallar saf olarak `utils/premium.ts`'te, durum `context/PremiumContext.tsx`'te (`usePremium()`), satın alma `services/purchaseService.ts`'te, günlük sayaçlar `services/usageService.ts`'te.
+
+| | Ücretsiz | Pro |
+|---|---|---|
+| Ders oturumu (LessonQuiz: ders/seviye/tekrar/konu testi/ünite sınavı) | günde 5 (`FREE_DAILY_LESSONS`) | sınırsız |
+| Can | 5, 4 saatte dolar | yok (`heartsMode: 'none'`, ∞ gösterilir) |
+| Konuşma adımı | günde 5; bitince ders akışına girmez (`speakingEnabled`) | sınırsız |
+| Seviye 4-5 | kilitli (`levelRequiresPremium`) | açık |
+| Cevap/hata incelemesi (sonuç ekranı) | kilitli | açık |
+| İstatistik | kelime sayıları + başarımlar | + quiz sayısı, doğruluk, son quizler, haftalık özet |
+| Reklam | sonuç ekranlarında `AdSlot` | yok |
+
+**Bilinçli olarak ÜCRETSİZ kalanlar:** pratik (can kazandıran tekrar — limit cezalandırmak için değil), bütün A1 içeriği, çevrimdışı çalışma, kategori quizleri, dilbilgisi kural ekranları. Çevrimdışı çalışma tüm uygulamanın temeli; onu Pro'ya taşımak özellik kaldırmak olurdu. "Yapay zekâ ile sohbet" paywall'da **Yakında** olarak listelenir, yapılmadı (sunucu + LLM anahtarı ister).
+
+- **Sınır kapıları yalnızca oturum BAŞINDA değerlendirilir** (can kapısıyla aynı ilke): bitişte sayaç artar, kapı ortada kapanıp oturumu silmemeli. Paywall'dan Pro alınırsa açık kapı ekranı kendiliğinden açılır.
+- **Paywall bir rota değil**, `PremiumProvider`'ın kökte çizdiği `Modal`: üç ayrı stack'ten aynı şekilde açılır (`openPaywall(reason)`), kapanınca kullanıcı yerinde kalır. `PaywallModal` context'i okumaz, satın alma fonksiyonları prop gelir — okusaydı require cycle oluşuyordu.
+- **Ücretsiz deneme:** 7 gün (`TRIAL_DAYS`), kişi başına bir kez (`premium.trialUsed`, sıfırlamada korunur). Paywall butonu "7 gün ücretsiz başla", hemen üstünde "7 gün ücretsiz, sonra 4,99 € / ay…" — deneme sonrası ücret butona yakın görünmeli (mağaza kuralı). Test modunda deneme bitince hak düşer; mağazada ücretli plana döner.
+- **Gerçek mağaza YOK — test modu:** `IS_TEST_STORE = true`; "Pro'ya geç" hakkı anında settings'e yazar, ödeme almaz ve paywall bunu açıkça yazar. Gerçek satın alma (RevenueCat / `expo-iap`) ve ağ reklamı (`react-native-google-mobile-ads`) native modül ister → **Expo Go'yu kapatır**. Bağlanınca yalnızca `purchaseService`'in içi ve `AdSlot`'un içi değişir. Fiyatlar EUR yer tutucu (`PLAN_PRICES_EUR`: 4,99 €/ay, 29,99 €/yıl; biçim dile göre `formatEuro`); gerçek, bölgeye göre yerelleştirilmiş fiyat mağazadan okunmalı. **Gerçek ödeme ve reklam kullanıcı kararıyla EN SONA bırakıldı.**
+- **"Verileri Sıfırla" `premium.*` anahtarlarını silmez** (`clearAllData`): abonelik öğrenme verisi değil, satın alınmış hak.
+- Render sırasında saat okunmaz (React Compiler kuralı): `PremiumContext` `checkedAt`'i okuma/yazma/paywall açılışında tazeler; `GamificationContext` bugünün anahtarını `refresh`'te.
+
+## Günlük Hatırlatma (bildirim)
+
+`expo-notifications`, yalnızca **yerel** zamanlanmış bildirim (sunucu/push yok). Ayarlar'da açılır, 5 saat seçeneği var (09-22).
+
+- Tek bir tekrarlayan bildirim DEĞİL: bugünün mesajı kişiye özel ("Bugün 5 kelime kaldı", "6 günlük serin bozulmasın") ve hedef bittiyse hiç çalmamalı; tekrarlayan bildirimin içeriği sabittir. Bunun yerine önümüzdeki 7 gün için tek seferlik bildirimler kurulur (`utils/reminder.ts` planlar) ve plan açılışta, her ilerleme değişiminde (`ReminderSync`, dataVersion) ve ayar değişiminde baştan kurulur. İleriki günlerin mesajı seriyi söylemez; o gün geldiğinde seri değişmiş olabilir.
+- `rescheduleReminders` çağrıları **sıraya alınır**: flashcard'da her kaydırma bir tazeleme tetikliyor, iç içe iki "sil + kur" aynı hatırlatmayı iki kez kurardı.
+- İzin, kullanıcı anahtarı açtığı an istenir; reddedilirse telefon ayarlarına yönlendirilir. Android 13+'ta izin penceresi ancak bir bildirim kanalı varken çıkıyor, `initNotifications` kanalı izinden önce kurar.
+- "Verileri Sıfırla" ayarları sildiği için hatırlatma kapanır; zamanlanmış bildirimler de o anda iptal edilir.
+- Native modül: app.json'a eklenti girdi, **prebuild gerekti**.
+
+## Yasal ve Play Store
+
+- **Metinler tek kaynakta:** `src/data/legalDocuments.json` (gizlilik, kullanım koşulları, abonelik koşulları, KVKK/GDPR aydınlatma; TR+EN). Uygulama `data/legal.ts` ile gösterir (`LegalDocumentModal`: Ayarlar > Gizlilik ve yasal, paywall altındaki bağlantılar); `node scripts/export-legal.js` aynı JSON'dan `docs/legal/*.html` üretir (Play Console gizlilik URL'si için yayımlanacak). Yer tutucular (`{{contactEmail}}`, fiyat, deneme süresi) koddan doldurulur — fiyat ya da deneme değişince metin kendiliğinden uyar, test bunu sabitler.
+- **`src/config/legal.ts` yayından önce doldurulmalı** (veri sorumlusu adı, iletişim e-postası, gizlilik URL'si). Boşken uygulamada köşeli parantezli yer tutucu görünür — bilinçli.
+- Metinler uygulamanın **bugünkü** davranışını anlatır: sunucu yok, analiz/reklam yok, mikrofon yok. Reklam / gerçek ödeme / hesap eklenince metinler ve `docs/store/play-console-checklist.md` (Data safety cevapları, izinler, hesap silme, abonelik teklifleri) güncellenmeli. Metinler taslak; yayından önce hukukçuya okutulmalı.
+- Erişim/taşıma hakkı: Ayarlar > "Verilerimi dışa aktar" (`exportAllData`, tüm tablolar JSON, Share). Silme: mevcut "Tüm verileri sıfırla". Hesap olmadığı için Play'in hesap silme şartı henüz uygulanmaz; Supabase gelince uygulama içi + web silme yolu şart.
+- **İzinler:** `app.json` → `android.blockedPermissions` ile Expo'nun varsayılan `RECORD_AUDIO`, `READ/WRITE_EXTERNAL_STORAGE`, `SYSTEM_ALERT_WINDOW` izinleri kaldırıldı. `microphonePermission: false` tek başına RECORD_AUDIO'yu düşürmüyordu; gizlilik metniyle çelişirdi.
