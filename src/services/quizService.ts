@@ -466,6 +466,16 @@ function locativeKind(word: VocabularyItem): 'place' | 'topic' | null {
 const LOCATIVE_PLACE_FRAMES = ['Ja sam', 'Sada smo', 'Čekam te'] as const;
 const LOCATIVE_TOPIC_FRAMES = ['Pričamo o', 'Mislim o', 'Govorimo o'] as const;
 
+/**
+ * Yer isminin önündeki özneler: sabit kalıplar + orada çalışan meslekler
+ * ("Pekar radi u pekari"). Ayrı ve dışa açık, çünkü seçim rastgele; test
+ * meslek öznesinin varlığını üretimden örnekleyerek değil buradan doğrular.
+ */
+export function locativePlaceSubjects(wordId: string): string[] {
+  const workers = INITIAL_VOCABULARY.filter((item) => workersAt(wordId).includes(item.id));
+  return [...LOCATIVE_PLACE_FRAMES, ...workers.map((worker) => `${worker.serbian} radi`)];
+}
+
 function buildLocativeQuestion(word: VocabularyItem, t: Messages, { topics = true }: { topics?: boolean } = {}): QuizQuestion | null {
   const kind = locativeKind(word);
   if (!kind || (kind === 'topic' && !topics)) return null;
@@ -480,8 +490,7 @@ function buildLocativeQuestion(word: VocabularyItem, t: Messages, { topics = tru
 
   let frame: string;
   if (kind === 'place') {
-    const workers = INITIAL_VOCABULARY.filter((item) => workersAt(word.id).includes(item.id));
-    const subjects = [...LOCATIVE_PLACE_FRAMES, ...workers.map((worker) => `${worker.serbian} radi`)];
+    const subjects = locativePlaceSubjects(word.id);
     frame = `${subjects[Math.floor(Math.random() * subjects.length)]} ${locativePreposition(word.id)}`;
   } else {
     frame = LOCATIVE_TOPIC_FRAMES[Math.floor(Math.random() * LOCATIVE_TOPIC_FRAMES.length)];

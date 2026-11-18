@@ -4,7 +4,7 @@ import { getNounGender } from '@data/nounData';
 import { SITUATION_PLACE_IDS, WORKPLACES, locativePreposition, workersAt } from '@data/locativeData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { UNITS } from '@data/lessonData';
-import { LOCATIVE_QUIZ_MIN_PLACES, generateGrammarQuiz, generateLessonFlow } from '@services/quizService';
+import { LOCATIVE_QUIZ_MIN_PLACES, generateGrammarQuiz, generateLessonFlow, locativePlaceSubjects } from '@services/quizService';
 import { getMessages } from '@/i18n';
 
 /**
@@ -259,8 +259,11 @@ describe('lokativ', () => {
     });
 
     it('iş yeri sorusunda orada çalışan meslek özne olabilir ("Pekar radi u ___")', () => {
+      // Üretimden örneklemek kararsızdı (40 quizde fırın bu çerçeveyle gelmeyebiliyordu, ~%20).
+      expect(locativePlaceSubjects('jobs_015')).toContain('Pekar radi');
       const bakery = questions.filter((question) => question.word.id === 'jobs_015').map((question) => question.contextSentence);
-      expect(bakery).toContain('Pekar radi u ___');
+      const allowed = locativePlaceSubjects('jobs_015').map((subject) => `${subject} u ___`);
+      for (const sentence of bakery) expect(allowed).toContain(sentence);
     });
 
     it('konu testinin çoğu yer ismiyle sorulur', () => {
