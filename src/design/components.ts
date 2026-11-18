@@ -1,4 +1,4 @@
-import { Platform, type ViewStyle } from 'react-native';
+import type { ViewStyle } from 'react-native';
 import type { Colors } from './colors';
 import { radius, spacing, minTouchSize, ledgeDepth } from './spacing';
 
@@ -79,28 +79,11 @@ export const spinnerLayout = {
 // Renge bağlı token'lar — aktif temaya göre üretilir
 // ---------------------------------------------------------------------------
 
-function createShadow(colors: Colors, offsetY: number, opacity: number, blurRadius: number, elevation: number): ViewStyle {
-  return Platform.select<ViewStyle>({
-    ios: {
-      shadowColor: colors.text.primary,
-      shadowOffset: { width: 0, height: offsetY },
-      shadowOpacity: opacity,
-      shadowRadius: blurRadius,
-    },
-    android: { elevation },
-    default: {},
-  }) as ViewStyle;
-}
-
 export function createDesignTokens(colors: Colors) {
-  // Bilinçli olarak çok hafif — "yumuşak, yüzen pastel kart" hissi yerine ince,
-  // neredeyse fark edilmeyen bir kalkış; yüzey ayrımı çoğunlukla hairline
-  // kenarlıkla (border.subtle) yapılır, shadow sadece destekleyici.
-  const shadows = {
-    soft: createShadow(colors, 1, 0.03, 4, 1),
-    medium: createShadow(colors, 2, 0.05, 10, 2),
-    strong: createShadow(colors, 6, 0.08, 20, 6),
-  } as const;
+  // Ćilim'de gölge yok: yüzey ayrımı kenarlıkla, basılabilirlik eşikle
+  // (LedgePressable) anlatılır. Token'lar eski çağrı yerleri kırılmasın diye
+  // boş stil olarak duruyor; yeni kodda kullanılmaz.
+  const shadows: Record<'soft' | 'medium' | 'strong', ViewStyle> = { soft: {}, medium: {}, strong: {} };
 
   /**
    * Gerçek blur (backdrop-filter karşılığı) için `expo-blur`'un <BlurView

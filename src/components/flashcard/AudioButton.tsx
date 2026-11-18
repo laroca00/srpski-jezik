@@ -102,7 +102,7 @@ function createStyles(colors: Colors) {
       justifyContent: 'center' as const,
       backgroundColor: colors.background.surface,
       borderWidth: 1,
-      borderColor: colors.border.subtle,
+      borderColor: colors.border.default,
     },
     replayButton: {
       width: 28,

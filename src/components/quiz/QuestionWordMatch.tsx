@@ -162,7 +162,8 @@ function DraggableWord({ label, top, isMatched, question, dropZones, onCorrectMa
   const animatedStyle = useAnimatedStyle(() => ({
     top,
     zIndex: isDragging.value ? 10 : 1,
-    elevation: isDragging.value ? 10 : 1,
+    // Android'de sürüklenen kutucuğun öbürlerinin üstünde kalması için; dururken gölge yok.
+    elevation: isDragging.value ? 10 : 0,
     transform: [{ translateX: translateX.value }, { translateY: translateY.value }, { scale: scale.value }],
   }));
 

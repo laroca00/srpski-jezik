@@ -183,7 +183,7 @@ function createStyles(colors: Colors) {
       borderRadius: radius.xl,
       backgroundColor: colors.background.surface,
       borderWidth: 1,
-      borderColor: colors.border.subtle,
+      borderColor: colors.border.default,
       overflow: 'hidden' as const,
     },
     accentBar: {
