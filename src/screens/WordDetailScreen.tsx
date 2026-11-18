@@ -241,7 +241,7 @@ function createStyles(colors: Colors) {
 
     exampleTop: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const },
     exampleSerbian: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, lineHeight: 22, color: colors.text.primary },
-    exampleMeaning: { fontFamily: fontFamily.regular, fontStyle: 'italic' as const, fontSize: fontSize.caption, color: colors.text.secondary },
+    exampleMeaning: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary },
 
     cardsButton: {
       flexDirection: 'row' as const,

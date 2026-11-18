@@ -162,7 +162,6 @@ function createStyles(colors: Colors) {
     fullToggleText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary },
     fullTranslation: {
       fontFamily: fontFamily.regular,
-      fontStyle: 'italic' as const,
       fontSize: fontSize.body,
       lineHeight: 24,
       color: colors.text.secondary,

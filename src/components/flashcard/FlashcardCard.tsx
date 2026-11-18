@@ -284,7 +284,6 @@ function createStyles(colors: Colors) {
     },
     exampleText: {
       fontFamily: fontFamily.regular,
-      fontStyle: 'italic' as const,
       fontSize: fontSize.caption,
       color: colors.text.secondary,
       textAlign: 'center' as const,

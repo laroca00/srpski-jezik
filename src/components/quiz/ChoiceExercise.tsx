@@ -260,13 +260,14 @@ function createStyles(colors: Colors) {
     prompt: { alignItems: 'center' as const, gap: spacing.sm },
     instruction: {
       fontFamily: fontFamily.semiBold,
-      fontSize: fontSize.heading2,
-      color: colors.text.primary,
+      fontSize: fontSize.body,
+      color: colors.text.secondary,
       textAlign: 'center' as const,
     },
     bigWord: {
-      fontFamily: fontFamily.bold,
-      fontSize: 30,
+      fontFamily: fontFamily.display,
+      fontSize: fontSize.display,
+      lineHeight: 48,
       color: colors.text.primary,
       textAlign: 'center' as const,
     },
@@ -294,7 +295,6 @@ function createStyles(colors: Colors) {
     blank: { color: colors.brand.primary, textDecorationLine: 'underline' as const },
     translation: {
       fontFamily: fontFamily.regular,
-      fontStyle: 'italic' as const,
       fontSize: fontSize.caption,
       color: colors.text.secondary,
       textAlign: 'center' as const,
