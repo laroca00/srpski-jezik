@@ -108,7 +108,6 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
     <Animated.View style={[styles.entranceWrapper, entranceStyle]}>
       <GestureDetector gesture={gesture}>
         <Animated.View style={[styles.card, shadows.medium, cardAnimatedStyle]}>
-          <View style={[styles.accentBar, { backgroundColor: categoryTone(colors, category.id) }]} />
           <Animated.View style={[styles.stamp, styles.knowStamp, knowOverlayStyle]}>
             <Text style={styles.stampText}>{t.flashcard.know}</Text>
           </Animated.View>
@@ -118,7 +117,8 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
 
           <Pressable style={StyleSheet.absoluteFill} onPress={toggleFlip}>
             <Animated.View style={[styles.face, frontFaceStyle]}>
-              <View style={[styles.badge, { backgroundColor: categoryTone(colors, category.id) }]}>
+              <View style={styles.badge}>
+                <View style={[styles.badgeDot, { backgroundColor: categoryTone(colors, category.id) }]} />
                 <Text style={styles.badgeText}>{categoryNameOf(category, language)}</Text>
               </View>
               {gender && (
@@ -186,14 +186,6 @@ function createStyles(colors: Colors) {
       borderColor: colors.border.default,
       overflow: 'hidden' as const,
     },
-    accentBar: {
-      position: 'absolute' as const,
-      top: 0,
-      left: 0,
-      right: 0,
-      height: 3,
-      zIndex: 1,
-    },
     face: {
       ...StyleSheet.absoluteFill,
       backfaceVisibility: 'hidden' as const,
@@ -210,11 +202,17 @@ function createStyles(colors: Colors) {
       paddingHorizontal: spacing.sm + 2,
       borderRadius: radius.full,
       zIndex: 1,
+      // Nötr zemin + kimlik noktası: dolu kategori rengi, kartın cinsiyet rozetiyle çakışıyordu.
+      flexDirection: 'row' as const,
+      alignItems: 'center' as const,
+      gap: spacing.xs,
+      backgroundColor: colors.background.secondary,
     },
+    badgeDot: { width: 8, height: 8, borderRadius: radius.full },
     badgeText: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      color: colors.text.onAccent,
+      color: colors.text.secondary,
     },
     audioSlot: {
       position: 'absolute' as const,
@@ -229,9 +227,9 @@ function createStyles(colors: Colors) {
       gap: spacing.xs,
     },
     serbianWord: {
-      fontFamily: fontFamily.serifBold,
+      fontFamily: fontFamily.display,
       fontSize: fontSize.display,
-      letterSpacing: -0.5,
+      letterSpacing: -0.4,
       color: colors.text.primary,
       textAlign: 'center' as const,
     },

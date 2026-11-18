@@ -1,28 +1,35 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
 import { lightColors } from '@design/colors';
-import { createTextStyles, fontFamily, fontSize } from '@design/typography';
+import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
 import { useT } from '@context/LocaleContext';
 
 /**
- * Bilinçli olarak `useThemeColors()` KULLANMIYOR — native splash (bkz.
- * app.json'daki expo-splash-screen `backgroundColor`) build zamanında sabit,
- * tema takip etmiyor. JS splash'in koyu/açık moda göre renk değiştirmesi,
- * native->JS geçişinde göz kırpma (flash) yaratır; bu yüzden burası her
- * zaman aynı (koyu) görünümde sabit tutuluyor.
+ * Yerel splash'in (app.json → expo-splash-screen: marka yeşili zemin, ortada
+ * 200 px genişliğinde işaret) birebir devamı: aynı zemin, aynı görsel, aynı
+ * konum. Böylece yerelden JS'e geçişte sıçrama olmaz. Bilinçli olarak tema
+ * takip etmez; yerel splash build zamanında sabit.
+ *
+ * Zemin rengi app.json'daki `backgroundColor` (#0F7355) ile aynı olmalı —
+ * o dosya JSON olduğu için buradan okunamıyor, değişirse ikisi birlikte değişir.
  */
 const colors = lightColors;
-const textStyles = createTextStyles(colors);
+const MARK_WIDTH = 200;
 
 export function SplashScreen() {
   const t = useT();
   return (
     <View style={styles.container}>
-      <Text style={[textStyles.serifAccent, styles.title]}>Srpski</Text>
-      <Text style={[textStyles.body, styles.subtitle]}>{t.startup.splashSubtitle}</Text>
+      <Image
+        source={require('../assets/images/splash-icon.png')}
+        style={styles.mark}
+        resizeMode="contain"
+        accessibilityIgnoresInvertColors
+        accessibilityLabel="Srpski Jezik"
+      />
 
       <View style={styles.progress}>
-        <ActivityIndicator color={colors.text.inverse} />
+        <ActivityIndicator color={colors.text.onAccent} />
         <Text style={styles.progressText}>{t.startup.preparing}</Text>
       </View>
     </View>
@@ -30,9 +37,8 @@ export function SplashScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background.inverse },
-  title: { color: colors.text.inverse },
-  subtitle: { color: colors.text.inverse, marginTop: 8, opacity: 0.85 },
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.brand.primary },
+  mark: { width: MARK_WIDTH, height: MARK_WIDTH },
   progress: {
     position: 'absolute',
     bottom: spacing['2xl'],
@@ -42,7 +48,7 @@ const styles = StyleSheet.create({
   progressText: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.caption,
-    color: colors.text.inverse,
+    color: colors.text.onAccent,
     opacity: 0.85,
   },
 });
