@@ -74,7 +74,6 @@ function createStyles(colors: Colors) {
     text: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, lineHeight: 22, color: colors.text.primary },
     translation: {
       fontFamily: fontFamily.regular,
-      fontStyle: 'italic' as const,
       fontSize: fontSize.caption,
       lineHeight: 19,
       color: colors.text.secondary,

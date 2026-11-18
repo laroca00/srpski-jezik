@@ -9,7 +9,9 @@
  *   src/assets/images/{icon,android-icon-*,splash-icon,favicon}.png
  *   docs/store/graphics/{play-icon-512,feature-graphic-1024x500}.png
  *
- * Renkler design/colors.ts ile aynı (emerald600, bone, brass); o dosya TS
+ * Görsel dil "Ćilim" (docs/dev/design.md): düz marka yeşili zemin, Sofia Sans
+ * Condensed "Ћ" ve altında Pirot kilimlerinin basamaklı baklavası. Degrade yok.
+ * Renkler design/colors.ts ile aynı (emerald600, bone, brass, clay); o dosya TS
  * olduğu için buradan import edilemiyor, değişirse burası da güncellenmeli.
  */
 const fs = require('fs');
@@ -28,69 +30,97 @@ if (!edge) {
   process.exit(1);
 }
 
-const EMERALD = '#1C4B3A';
-const EMERALD_DEEP = '#0E3A2C';
-const BONE = '#F7F3EA';
-const BRASS = '#A88B4F';
+const EMERALD = '#0F7355';
+const BONE = '#F3F4F7';
+const BRASS = '#B97A0E';
+const CLAY = '#C2452D';
 
-const fontUrl = (weight) =>
-  'file:///' +
-  path
-    .join(root, `node_modules/@expo-google-fonts/playfair-display/${weight}/PlayfairDisplay_${weight}.ttf`)
-    .replace(/\\/g, '/');
-const interUrl = (weight) =>
-  'file:///' +
-  path.join(root, `node_modules/@expo-google-fonts/inter/${weight}/Inter_${weight}.ttf`).replace(/\\/g, '/');
+const font = (pkg, file) =>
+  'file:///' + path.join(root, `node_modules/@expo-google-fonts/${pkg}/${file}`).replace(/\\/g, '/');
 
 /**
- * Marka işareti: "Ћ" (yalnızca Sırpçada olan Kiril harf) + altında pirinç
- * çizgi — Ana Sayfa başlığının altındaki vurgu çizgisinin karşılığı.
- * `scale` işaretin tuvale oranı; adaptive ikonda güvenli alan (%66 çap) için küçük.
+ * Bir basamaklı baklava: 7x7 hücre, merkeze uzaklığa göre halka renkleri
+ * (dış → göbek). Uygulamadaki KilimBand ile aynı geometri.
  */
-function mark({ size, scale, glyph = BONE, rule = BRASS }) {
+function diamond(x, y, cell, tones) {
+  const n = 7;
+  const c = (n - 1) / 2;
+  let rects = '';
+  for (let row = 0; row < n; row++) {
+    for (let col = 0; col < n; col++) {
+      const d = Math.abs(col - c) + Math.abs(row - c);
+      if (d > c) continue;
+      const tone = tones[(c - d) % tones.length];
+      rects += `<rect x="${x + col * cell}" y="${y + row * cell}" width="${cell + 0.5}" height="${cell + 0.5}" fill="${tone}"/>`;
+    }
+  }
+  return rects;
+}
+
+/**
+ * Marka işareti: "Ћ" (yalnızca Sırpçada olan Kiril harf) + altında üç kilim
+ * baklavası. `scale` işaretin tuvale oranı; adaptive ikonda güvenli alan
+ * (%66 çap) için küçük. `mono` verilirse her şey o tek renktir (tematik ikon).
+ */
+function mark({ size, scale, glyph = BONE, mono }) {
   const g = size * scale;
+  const cell = g / 26;
+  const dw = cell * 7;
+  const gap = cell * 1.5;
+  const rowW = dw * 3 + gap * 2;
+  const tones = mono ? [mono] : [BRASS, CLAY, BONE, BRASS];
+  const middle = mono ? [mono] : [CLAY, BRASS, BONE, CLAY];
+  const svg = `<svg width="${rowW}" height="${dw}" viewBox="0 0 ${rowW} ${dw}" xmlns="http://www.w3.org/2000/svg">
+      ${diamond(0, 0, cell, tones)}${diamond(dw + gap, 0, cell, middle)}${diamond(2 * (dw + gap), 0, cell, tones)}</svg>`;
   return `
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-      <div style="font-family:Playfair;font-weight:700;font-size:${g}px;line-height:${g * 0.78}px;color:${glyph};
-                  transform:translateY(${-g * 0.02}px)">Ћ</div>
-      <div style="width:${g * 0.34}px;height:${g * 0.055}px;border-radius:${g}px;background:${rule};margin-top:${g * 0.12}px"></div>
+      <div style="font-family:Display;font-weight:800;font-size:${g}px;line-height:${g * 0.74}px;color:${mono || glyph}">Ћ</div>
+      <div style="margin-top:${g * 0.1}px;line-height:0">${svg}</div>
     </div>`;
 }
 
-const background = (size) => `
-  <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 22%, ${EMERALD} 0%, ${EMERALD} 45%, ${EMERALD_DEEP} 100%);"></div>`;
+const background = () => `<div style="position:absolute;inset:0;background:${EMERALD}"></div>`;
 
 function page(width, height, body) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-    @font-face{font-family:Playfair;font-weight:700;src:url('${fontUrl('700Bold')}')}
-    @font-face{font-family:Inter;font-weight:500;src:url('${interUrl('500Medium')}')}
-    @font-face{font-family:Inter;font-weight:600;src:url('${interUrl('600SemiBold')}')}
+    @font-face{font-family:Display;font-weight:800;src:url('${font('sofia-sans-condensed', '800ExtraBold/SofiaSansCondensed_800ExtraBold.ttf')}')}
+    @font-face{font-family:Body;font-weight:600;src:url('${font('sofia-sans', '600SemiBold/SofiaSans_600SemiBold.ttf')}')}
+    @font-face{font-family:Cyr;font-weight:600;src:url('${font('inter', '600SemiBold/Inter_600SemiBold.ttf')}')}
     html,body{margin:0;padding:0;background:transparent;width:${width}px;height:${height}px;overflow:hidden}
     .c{position:relative;width:${width}px;height:${height}px;overflow:hidden}
   </style></head><body><div class="c">${body}</div></body></html>`;
 }
 
+// Kilim bandı: tuval genişliğinde yan yana baklavalar (tanıtım görselinin alt kenarı).
+function band(width, height) {
+  const cell = height / 7;
+  const step = cell * 7;
+  let rects = '';
+  for (let x = 0; x < width; x += step) rects += diamond(x, 0, cell, [BRASS, CLAY, BONE, BRASS]);
+  return `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+}
+
 const featureGraphic = page(
   1024,
   500,
-  `${background(1024)}
-   <div style="position:absolute;left:96px;top:0;bottom:0;width:240px">${mark({ size: 240, scale: 0.9 })}</div>
-   <div style="position:absolute;left:384px;top:0;bottom:0;right:64px;display:flex;flex-direction:column;justify-content:center">
-     <div style="font-family:Playfair;font-weight:700;font-size:84px;line-height:1.05;color:${BONE}">Srpski Jezik</div>
-     <div style="width:72px;height:6px;border-radius:3px;background:${BRASS};margin:28px 0 26px"></div>
-     <div style="font-family:Inter;font-weight:500;font-size:34px;color:${BONE};opacity:.86;letter-spacing:.5px">Latinica · Ћирилица · A1</div>
-   </div>`,
+  `${background()}
+   <div style="position:absolute;left:80px;top:0;bottom:56px;width:260px">${mark({ size: 260, scale: 0.92 })}</div>
+   <div style="position:absolute;left:380px;top:0;bottom:56px;right:56px;display:flex;flex-direction:column;justify-content:center">
+     <div style="font-family:Display;font-weight:800;font-size:104px;line-height:1;color:${BONE}">Srpski Jezik</div>
+     <div style="font-family:Body;font-weight:600;font-size:34px;color:${BONE};opacity:.9;margin-top:20px">Latinica i <span style="font-family:Cyr">ћирилица</span>, A1</div>
+   </div>
+   <div style="position:absolute;left:0;right:0;bottom:0;height:56px;line-height:0">${band(1024, 56)}</div>`,
 );
 
 const jobs = [
   // Tam ikon (iOS, eski Android, Expo Go): kare, köşeler platformca yuvarlanır.
-  { out: 'src/assets/images/icon.png', w: 1024, h: 1024, html: page(1024, 1024, background() + mark({ size: 1024, scale: 0.56 })) },
+  { out: 'src/assets/images/icon.png', w: 1024, h: 1024, html: page(1024, 1024, background() + mark({ size: 1024, scale: 0.52 })) },
   // Adaptive ikon: ön plan şeffaf, işaret güvenli alanın içinde kalmalı.
   { out: 'src/assets/images/android-icon-foreground.png', w: 1024, h: 1024, transparent: true, html: page(1024, 1024, mark({ size: 1024, scale: 0.4 })) },
   { out: 'src/assets/images/android-icon-background.png', w: 1024, h: 1024, html: page(1024, 1024, background()) },
   // Tematik ikon + bildirim ikonu: tek renk, şeffaf zemin (sistem boyar).
-  { out: 'src/assets/images/android-icon-monochrome.png', w: 1024, h: 1024, transparent: true, html: page(1024, 1024, mark({ size: 1024, scale: 0.4, glyph: '#FFFFFF', rule: '#FFFFFF' })) },
-  // Splash zemini app.json'da #1B1A17 (ink); işaret onun üstünde.
+  { out: 'src/assets/images/android-icon-monochrome.png', w: 1024, h: 1024, transparent: true, html: page(1024, 1024, mark({ size: 1024, scale: 0.4, mono: '#FFFFFF' })) },
+  // Splash zemini app.json'da marka yeşili (#0F7355); işaret onun üstünde.
   { out: 'src/assets/images/splash-icon.png', w: 1024, h: 1024, transparent: true, html: page(1024, 1024, mark({ size: 1024, scale: 0.7 })) },
   { out: 'src/assets/images/favicon.png', w: 48, h: 48, html: page(48, 48, background() + mark({ size: 48, scale: 0.6 })) },
   // Play Console: yüksek çözünürlüklü ikon (512, 32-bit, şeffaflık yok) ve tanıtım görseli.

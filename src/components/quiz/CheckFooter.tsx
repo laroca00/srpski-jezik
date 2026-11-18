@@ -4,9 +4,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { SerbianText } from '@components/SerbianText';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
-import { buttonBase } from '@design/components';
+import { ledgeOf } from '@design/identity';
+import { Button } from '@components/common/Button';
+import { LedgePressable } from '@components/common/LedgePressable';
 import { springConfig } from '@design/animations';
-import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import type { ExerciseFeedback } from '@utils/exerciseFeedback';
 import { useT } from '@context/LocaleContext';
@@ -36,7 +38,6 @@ const panelEnter = SlideInDown.springify()
  */
 export function CheckFooter({ canCheck, feedback, solutionIsSerbian, onCheck, onContinue, onDisableAudio }: CheckFooterProps) {
   const colors = useThemeColors();
-  const { buttonVariants } = useDesignTokens();
   const styles = useThemedStyles(createStyles);
   const t = useT();
 
@@ -49,15 +50,7 @@ export function CheckFooter({ canCheck, feedback, solutionIsSerbian, onCheck, on
             <Text style={styles.audioOffText}>{t.exercise.cantListen}</Text>
           </Pressable>
         )}
-        <Pressable
-          style={[buttonBase, buttonVariants.filled, styles.button, !canCheck && styles.buttonDisabled]}
-          onPress={onCheck}
-          disabled={!canCheck}
-          accessibilityRole="button"
-          accessibilityState={{ disabled: !canCheck }}
-        >
-          <Text style={styles.buttonText}>{t.exercise.check}</Text>
-        </Pressable>
+        <Button label={t.exercise.check} onPress={onCheck} disabled={!canCheck} accessibilityState={{ disabled: !canCheck }} />
       </View>
     );
   }
@@ -84,13 +77,16 @@ export function CheckFooter({ canCheck, feedback, solutionIsSerbian, onCheck, on
         ))}
       {feedback.note && <Text style={styles.note}>{feedback.note}</Text>}
 
-      <Pressable
-        style={[buttonBase, styles.button, { backgroundColor: tone }]}
+      <LedgePressable
         onPress={onContinue}
+        faceColor={tone}
+        ledgeColor={ledgeOf(tone)}
+        containerStyle={styles.continueWrap}
+        style={styles.continueFace}
         accessibilityRole="button"
       >
         <Text style={styles.buttonText}>{t.exercise.continue}</Text>
-      </Pressable>
+      </LedgePressable>
     </Animated.View>
   );
 }
@@ -118,9 +114,9 @@ function createStyles(colors: Colors) {
     title: { fontFamily: fontFamily.bold, fontSize: fontSize.heading2 },
     solution: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body },
     note: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 20, color: colors.text.secondary },
-    button: { alignSelf: 'stretch' as const, alignItems: 'center' as const, minHeight: minTouchSize, marginTop: spacing.xs },
-    buttonDisabled: { opacity: 0.4 },
-    buttonText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.onAccent },
+    continueWrap: { marginTop: spacing.xs },
+    continueFace: { minHeight: 48, alignItems: 'center' as const, justifyContent: 'center' as const, paddingHorizontal: spacing.lg },
+    buttonText: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.text.onAccent },
     audioOff: {
       flexDirection: 'row' as const,
       alignItems: 'center' as const,

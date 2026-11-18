@@ -1,6 +1,6 @@
-import { Platform, type ViewStyle } from 'react-native';
+import type { ViewStyle } from 'react-native';
 import type { Colors } from './colors';
-import { radius, spacing, minTouchSize } from './spacing';
+import { radius, spacing, minTouchSize, ledgeDepth } from './spacing';
 
 /**
  * Bu dosya component *implementasyonu* değil, stil bazlarıdır. Gerçek
@@ -31,9 +31,9 @@ export const buttonBase: ViewStyle = {
 };
 
 export const buttonSizes: Record<ButtonSize, ViewStyle> = {
-  sm: { minHeight: 36, paddingHorizontal: spacing.md },
-  md: { minHeight: minTouchSize, paddingHorizontal: spacing.lg },
-  lg: { minHeight: 52, paddingHorizontal: spacing.xl },
+  sm: { minHeight: 38, paddingHorizontal: spacing.md },
+  md: { minHeight: 48, paddingHorizontal: spacing.lg },
+  lg: { minHeight: 54, paddingHorizontal: spacing.xl },
 };
 
 export const buttonDisabled: ViewStyle = {
@@ -54,9 +54,9 @@ export const badgeBase: ViewStyle = {
   alignSelf: 'flex-start',
   flexDirection: 'row',
   alignItems: 'center',
-  borderRadius: radius.full,
-  paddingVertical: spacing.xs + 2, // 6px
-  paddingHorizontal: spacing.md - 4, // 12px
+  borderRadius: radius.sm,
+  paddingVertical: spacing.xs,
+  paddingHorizontal: spacing.sm + 2,
 };
 
 // ---------------------------------------------------------------------------
@@ -79,28 +79,11 @@ export const spinnerLayout = {
 // Renge bağlı token'lar — aktif temaya göre üretilir
 // ---------------------------------------------------------------------------
 
-function createShadow(colors: Colors, offsetY: number, opacity: number, blurRadius: number, elevation: number): ViewStyle {
-  return Platform.select<ViewStyle>({
-    ios: {
-      shadowColor: colors.text.primary,
-      shadowOffset: { width: 0, height: offsetY },
-      shadowOpacity: opacity,
-      shadowRadius: blurRadius,
-    },
-    android: { elevation },
-    default: {},
-  }) as ViewStyle;
-}
-
 export function createDesignTokens(colors: Colors) {
-  // Bilinçli olarak çok hafif — "yumuşak, yüzen pastel kart" hissi yerine ince,
-  // neredeyse fark edilmeyen bir kalkış; yüzey ayrımı çoğunlukla hairline
-  // kenarlıkla (border.subtle) yapılır, shadow sadece destekleyici.
-  const shadows = {
-    soft: createShadow(colors, 1, 0.03, 4, 1),
-    medium: createShadow(colors, 2, 0.05, 10, 2),
-    strong: createShadow(colors, 6, 0.08, 20, 6),
-  } as const;
+  // Ćilim'de gölge yok: yüzey ayrımı kenarlıkla, basılabilirlik eşikle
+  // (LedgePressable) anlatılır. Token'lar eski çağrı yerleri kırılmasın diye
+  // boş stil olarak duruyor; yeni kodda kullanılmaz.
+  const shadows: Record<'soft' | 'medium' | 'strong', ViewStyle> = { soft: {}, medium: {}, strong: {} };
 
   /**
    * Gerçek blur (backdrop-filter karşılığı) için `expo-blur`'un <BlurView
@@ -114,33 +97,36 @@ export function createDesignTokens(colors: Colors) {
   };
 
   const buttonVariants: Record<ButtonVariant, ViewStyle> = {
-    filled: {
-      backgroundColor: colors.brand.primary,
-      ...shadows.soft,
-    },
+    filled: { backgroundColor: colors.brand.primary },
     outlined: {
-      backgroundColor: 'transparent',
+      backgroundColor: colors.background.surface,
       borderWidth: 1.5,
-      borderColor: colors.brand.primary,
+      borderColor: colors.border.strong,
     },
-    ghost: {
-      backgroundColor: 'transparent',
-    },
+    ghost: { backgroundColor: 'transparent' },
+  };
+
+  /** Button'un eşikli yüzeyi (bkz. LedgePressable): yüz, eşik, kenarlık, derinlik. */
+  const buttonFace: Record<ButtonVariant, { face: string; ledge: string; border?: string; depth: number }> = {
+    filled: { face: colors.brand.primary, ledge: colors.brand.primaryLedge, depth: ledgeDepth },
+    outlined: { face: colors.background.surface, ledge: colors.border.ledge, border: colors.border.strong, depth: ledgeDepth },
+    ghost: { face: 'transparent', ledge: 'transparent', depth: 0 },
   };
 
   const buttonTextColor: Record<ButtonVariant, string> = {
     filled: colors.text.onAccent,
-    outlined: colors.brand.primary,
+    outlined: colors.text.primary,
     ghost: colors.brand.primary,
   };
 
+  // Bilgi kartı DÜZ durur: gölge yok, eşik yok. Eşik yalnızca basılabilen
+  // yüzeylerde (LedgePressable) kullanılır.
   const cardBase: ViewStyle = {
     borderRadius: radius.lg,
     padding: spacing.lg,
     backgroundColor: colors.background.surface,
     borderWidth: 1,
-    borderColor: colors.border.subtle,
-    ...shadows.soft,
+    borderColor: colors.border.default,
   };
 
   const cardGlass: ViewStyle = {
@@ -152,22 +138,21 @@ export function createDesignTokens(colors: Colors) {
   const badgeTextColor = colors.text.onAccent;
 
   const inputBase: ViewStyle = {
-    borderRadius: radius.sm,
-    borderBottomWidth: 1.5,
-    borderBottomColor: colors.border.default,
-    backgroundColor: colors.background.secondary,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: colors.border.strong,
+    backgroundColor: colors.background.surface,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm + 2,
-    minHeight: minTouchSize,
+    minHeight: 48,
   };
 
   const inputFocused: ViewStyle = {
-    borderBottomColor: colors.border.focus,
-    borderBottomWidth: 2,
+    borderColor: colors.border.focus,
   };
 
   const inputError: ViewStyle = {
-    borderBottomColor: colors.feedback.error,
+    borderColor: colors.feedback.error,
   };
 
   const inputPlaceholderColor = colors.text.placeholder;
@@ -179,6 +164,7 @@ export function createDesignTokens(colors: Colors) {
     shadows,
     glass,
     buttonVariants,
+    buttonFace,
     buttonTextColor,
     cardBase,
     cardGlass,

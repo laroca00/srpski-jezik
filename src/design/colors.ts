@@ -5,69 +5,65 @@
  * üzerinden aktif temanın `colors.*` nesnesini tüketir — STATIK `import { colors }`
  * YOK, çünkü o zaman tema değişince stiller güncellenmez.
  *
- * Tasarım yönü: kömür grisi + kırık beyaz (bone) zemin üzerine TEK bir vurgu
- * rengi (derin zümrüt). Kategori/durum ayrımları için ikincil tonlar bile
- * pastel/neon değil, aynı "sofistike, az doygun" aileden — jenerik SaaS
- * paleti (slate-900 + indigo-600) veya oyuncu/pastel bir görünüm yerine
- * editoryal, bilinçli seçilmiş bir renk şeması hedefleniyor. Degrade (gradient)
- * YOK — her yüzey düz renk + gerektiğinde ince (hairline) kenarlık ile ayrışır.
+ * Tasarım yönü ("Ćilim", Kasım 2026): serin nötr kâğıt + çivit laciverdi
+ * metin, üzerine Pirot kilimlerinden alınmış DOYGUN düz renk blokları (yeşil,
+ * kırmızı, çivit, mürdüm, aşı sarısı). Krem zemin + serif başlık dönemi bitti.
+ * Degrade (gradient) YOK: renk düz blok ve kilim motifi olarak kullanılır.
  */
 
 export const lightPalette = {
-  // Kömür — soğuk lacivert/slate değil, sıcak nötr bir siyaha yakın ton.
-  ink: '#1B1A17', // birincil metin, başlıklar
-  charcoal: '#3A362F', // ikincil koyu yüzey (basılı buton, koyu chip)
-  stone600: '#5C574C', // ikincil metin
-  stone400: '#948C7C', // placeholder / üçüncül metin
-  stone300: '#C9C0AD', // güçlü kenarlık
-  stone200: '#E4DDCC', // varsayılan kenarlık
-  stone100: '#EFE9DC', // ikincil yüzey (sekmeler, chip zemin)
+  // Kilim laciverdi: metin saf siyah değil, dokumadaki koyu çivit.
+  ink: '#14172B', // birincil metin, başlıklar
+  charcoal: '#262A45', // ikincil koyu yüzey
+  stone600: '#565A70', // ikincil metin
+  stone400: '#8E92A3', // placeholder / üçüncül metin
+  stone300: '#C3C6D2', // güçlü kenarlık, nötr "eşik" (ledge)
+  stone200: '#DDDFE7', // varsayılan kenarlık
+  stone100: '#E9EAF0', // ikincil yüzey (gruplu liste, chip zemini)
 
-  bone: '#F7F3EA', // birincil zemin — "kırık beyaz"
-  surface: '#FFFFFF', // kartlar/yükseltilmiş yüzeyler — bone zeminden ayrışsın diye saf beyaz
+  bone: '#F3F4F7', // birincil zemin: serin, nötr kâğıt (krem DEĞİL)
+  surface: '#FFFFFF',
   white: '#FFFFFF',
 
-  // Tek marka vurgusu — derin, doygunluğu kısılmış zümrüt (parlak/neon yeşil değil).
-  emerald700: '#0E3A2C', // pressed/hover
-  emerald600: '#1C4B3A', // birincil marka rengi
-  emerald400: '#3F8F6D', // koyu (inverse) zeminde okunması için daha açık ton
-  emerald100: '#DEE6DD', // çok yumuşak vurgu zemini (odak halkası, başarı chip'i)
+  // Marka yeşili: "doğru / ilerleme". Kilimdeki yeşil, canlı ama neon değil.
+  emerald700: '#0A5740', // basılı hâl + dolu butonun eşiği
+  emerald600: '#0F7355', // birincil marka rengi
+  emerald400: '#3DB58B', // ters (inverse) zeminde okunur ton
+  emerald100: '#DCEFE7', // yumuşak vurgu zemini
 
-  // Kategori/ikincil vurgular — aynı "sofistike, matlaştırılmış" aileden, birbirinden
-  // ayırt edilebilir ama asla pastel ya da neon değil. Her ikisinde de aynı: kendi
-  // içinde yeterince koyu/doygun bir blok olarak kullanılıyorlar (üzerinde beyaz ikon).
-  clay: '#9C5A3C', // toprak/terrakota
-  slateBlue: '#47586B', // mat çelik mavisi
-  wine: '#7A3B42', // koyu bordo
-  brass: '#8A6D3A', // pirinç/eski altın — ikincil marka vurgusu (seri/streak vb.)
+  // Kilim ailesi: ünite/kategori renkleri. Doygun, düz bloklar.
+  clay: '#C2452D', // kilim kırmızısı
+  slateBlue: '#2F4A8A', // çivit mavisi
+  wine: '#7B2D52', // mürdüm
+  brass: '#B97A0E', // aşı sarısı: seri, ödül
 
-  rust: '#8C3A2E', // hata — canlı kırmızı değil, mat tuğla tonu
+  rust: '#C0352B', // hata
 } as const;
 
 export const darkPalette = {
-  ink: '#121110', // birincil zemin (saf siyah değil, sıcak neredeyse-siyah)
-  charcoal: '#1D1B17', // basılı buton / koyu chip
-  stone600: '#A39C8A', // ikincil metin (koyu zemin üzerinde)
-  stone400: '#6F6858', // placeholder
-  stone300: '#3D392F', // güçlü kenarlık
-  stone200: '#2A2721', // varsayılan kenarlık
-  stone100: '#1C1A15', // ikincil yüzey
+  ink: '#0E1020', // birincil zemin: gece laciverdi
+  charcoal: '#1B1E33',
+  stone600: '#A4A8BC', // ikincil metin
+  stone400: '#6B6F85', // placeholder
+  stone300: '#3A3E57', // güçlü kenarlık, nötr eşik
+  stone200: '#282B42', // varsayılan kenarlık
+  stone100: '#15172A', // ikincil yüzey
 
-  bone: '#F3EFE6', // birincil metin (açık temada zemindi, burada metin)
-  surface: '#1B1916', // kartlar — zemin ink'ten bir tık açık, ayrışsın diye
+  bone: '#F1F2F6', // birincil metin
+  surface: '#1A1D33', // kartlar
   white: '#FFFFFF',
 
-  emerald700: '#0E3A2C',
-  emerald600: '#4CA07C', // birincil marka — koyu zeminde okunsun diye açık tema/emerald400'den de açık
-  emerald400: '#1C4B3A', // açık temadaki "on-inverse" rolünün tersi (bkz. brand.accentOnInverse)
-  emerald100: 'rgba(76, 160, 124, 0.18)',
+  emerald700: '#2A8A67', // dolu butonun eşiği (yüzden koyu)
+  emerald600: '#3FB98D', // birincil marka
+  emerald400: '#0F7355',
+  emerald100: 'rgba(63, 185, 141, 0.16)',
 
-  clay: '#B06B45',
-  slateBlue: '#5E7086',
-  wine: '#914E58',
-  brass: '#A88B4F',
+  clay: '#DD6A4B',
+  slateBlue: '#6C89D6',
+  wine: '#B4608C',
+  brass: '#D9A23A',
 
-  rust: '#C1584A',
+  rust: '#E06A5C',
 } as const;
 
 export type Palette = Record<keyof typeof lightPalette, string>;
@@ -110,14 +106,16 @@ function buildColors(palette: Palette, isDark: boolean) {
        * (temayla dönmeyen) açık tondur. `text.inverse` ile KARIŞTIRMA: o
        * `background.inverse` yüzeyi için, bu ise düz renkli bloklar için.
        */
-      onAccent: palette.white,
+      onAccent: isDark ? darkNeutral : palette.white,
       link: palette.emerald600,
     },
     brand: {
       primary: palette.emerald600,
       primaryPressed: palette.emerald700,
+      /** Dolu butonun alt eşiği (ledge): yüzün bir ton koyusu. */
+      primaryLedge: palette.emerald700,
       secondary: palette.brass,
-      secondaryPressed: '#6C5427',
+      secondaryPressed: isDark ? '#A87A22' : '#8F5D08',
       accentLight: palette.emerald100,
       /**
        * `background.inverse` yüzeyinde (ör. Ana Sayfa hero paneli) kullanılan
@@ -130,18 +128,23 @@ function buildColors(palette: Palette, isDark: boolean) {
       success: palette.emerald600,
       successPressed: palette.emerald700,
       error: palette.rust,
-      errorPressed: isDark ? '#8F3F34' : '#6B2C22',
+      errorPressed: isDark ? '#B24C40' : '#962119',
+      /** Geri bildirim panellerinin yumuşak zemini. */
+      successSoft: palette.emerald100,
+      errorSoft: isDark ? 'rgba(224, 106, 92, 0.16)' : '#F8E1DE',
     },
     border: {
-      subtle: isDark ? 'rgba(243, 239, 230, 0.08)' : 'rgba(27, 26, 23, 0.08)',
+      subtle: isDark ? 'rgba(241, 242, 246, 0.08)' : 'rgba(20, 23, 43, 0.08)',
       default: palette.stone200,
       strong: palette.stone300,
-      glass: isDark ? 'rgba(27, 25, 22, 0.6)' : 'rgba(255, 255, 255, 0.6)',
+      /** Basılabilen nötr yüzeylerin (şık, kutucuk, kart) alt eşiği. */
+      ledge: palette.stone300,
+      glass: isDark ? 'rgba(26, 29, 51, 0.6)' : 'rgba(255, 255, 255, 0.6)',
       focus: palette.emerald600,
     },
     overlay: {
-      glass: isDark ? 'rgba(18, 17, 16, 0.55)' : 'rgba(247, 243, 234, 0.55)',
-      scrim: isDark ? 'rgba(0, 0, 0, 0.55)' : 'rgba(27, 26, 23, 0.45)',
+      glass: isDark ? 'rgba(14, 16, 32, 0.55)' : 'rgba(243, 244, 247, 0.55)',
+      scrim: isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(20, 23, 43, 0.5)',
     },
     /** `brand.secondary` (brass) ve `brand.primary` (emerald) dışında kalan,
      * decoratif çeşitlilik gereken tek yerlerde (ör. confetti) kullanılan
@@ -151,6 +154,20 @@ function buildColors(palette: Palette, isDark: boolean) {
       clay: palette.clay,
       slateBlue: palette.slateBlue,
       wine: palette.wine,
+    },
+    /**
+     * Liquid Glass yaklaşımı — YALNIZCA içeriğin üstünde yüzen işlevsel katman
+     * (sekme çubuğu, sheet) için; içerik kartlarında kullanılmaz (HIG
+     * materials.md). iOS'ta BlurView'ın üstüne `fill` biner; Android'de bulanıklık
+     * pahalı ve platformun dilinde yok, orada `fillOpaque`'a yakın `fillAndroid`.
+     * `highlight` camın üst kenarındaki ince ışık çizgisi.
+     */
+    glass: {
+      fill: isDark ? 'rgba(26, 29, 51, 0.55)' : 'rgba(255, 255, 255, 0.62)',
+      fillAndroid: isDark ? 'rgba(26, 29, 51, 0.97)' : 'rgba(255, 255, 255, 0.97)',
+      fillOpaque: palette.surface,
+      border: isDark ? 'rgba(241, 242, 246, 0.10)' : 'rgba(20, 23, 43, 0.08)',
+      highlight: isDark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(255, 255, 255, 0.85)',
     },
   } as const;
 }

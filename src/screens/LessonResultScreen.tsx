@@ -1,11 +1,13 @@
 import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Button } from '@components/common/Button';
+import { KilimBand } from '@components/KilimBand';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { AnimatedIcon } from '@components/common/AnimatedIcon';
 import type { LessonSessionMode, LessonsStackScreenProps } from '@navigation/types';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
-import { buttonBase } from '@design/components';
-import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import { getLessonById, getUnitById } from '@data/lessonData';
 import { MAX_LESSON_LEVEL } from '@utils/difficulty';
@@ -34,7 +36,6 @@ export function LessonResultScreen({ route, navigation }: LessonsStackScreenProp
   const { lessonId, summary, mode = 'review', level } = route.params;
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
-  const { buttonVariants } = useDesignTokens();
   const { t, language } = useLocale();
   const copy = t.lessonResult;
   const { hasFullAccess, openPaywall } = usePremium();
@@ -47,14 +48,16 @@ export function LessonResultScreen({ route, navigation }: LessonsStackScreenProp
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={[styles.hero, { backgroundColor: passed ? colors.background.feature : colors.background.secondary }]}>
-          <Ionicons
+        <View style={[styles.hero, { backgroundColor: passed ? colors.brand.primary : colors.background.secondary }]}>
+          <View style={styles.heroBody}>
+          <AnimatedIcon
             name={passed ? (mode === 'level' ? 'trophy' : 'checkmark-circle') : 'refresh-circle'}
             size={44}
-            color={passed ? colors.brand.primary : colors.text.secondary}
+            color={passed ? colors.text.onAccent : colors.text.secondary}
+            motion={passed ? (mode === 'level' ? 'rise' : 'pop') : 'wiggle'}
           />
-          <Text style={styles.heroTitle}>{heroTitle(t, mode, passed, level)}</Text>
-          <Text style={styles.heroSubtitle}>
+          <Text style={[styles.heroTitle, passed && styles.onAccent]}>{heroTitle(t, mode, passed, level)}</Text>
+          <Text style={[styles.heroSubtitle, passed && styles.onAccentSoft]}>
             {mode === 'test'
               ? unit
                 ? localized(unit, 'title', language)
@@ -68,6 +71,8 @@ export function LessonResultScreen({ route, navigation }: LessonsStackScreenProp
               <LevelDots level={level} />
             </View>
           )}
+          </View>
+          {passed && <KilimBand height={28} tones={[colors.text.onAccent, colors.brand.secondary, colors.accent.clay]} />}
         </View>
 
         <View style={styles.statRow}>
@@ -94,24 +99,17 @@ export function LessonResultScreen({ route, navigation }: LessonsStackScreenProp
         )}
 
         {canLevelUp ? (
-          <Pressable
-            style={[buttonBase, buttonVariants.filled, styles.primaryButton]}
+          <Button
+            label={t.levels.goTo(level + 1)}
             onPress={() =>
               levelRequiresPremium(level + 1) && !hasFullAccess
                 ? openPaywall('advanced')
                 : navigation.replace('LessonQuiz', { lessonId, mode: 'level', level: level + 1 })
             }
-          >
-            <Text style={styles.primaryText}>{t.levels.goTo(level + 1)}</Text>
-          </Pressable>
+          />
         ) : (
           !passed && (
-            <Pressable
-              style={[buttonBase, buttonVariants.filled, styles.primaryButton]}
-              onPress={() => navigation.replace('LessonQuiz', { lessonId, mode, level })}
-            >
-              <Text style={styles.primaryText}>{copy.tryAgain}</Text>
-            </Pressable>
+            <Button label={copy.tryAgain} onPress={() => navigation.replace('LessonQuiz', { lessonId, mode, level })} />
           )
         )}
 
@@ -150,8 +148,11 @@ function createStyles(colors: Colors) {
     container: { flex: 1, backgroundColor: colors.background.primary },
     content: { padding: spacing.lg, gap: spacing.lg },
 
-    hero: { alignItems: 'center' as const, padding: spacing.xl, borderRadius: radius.xl, gap: spacing.sm },
-    heroTitle: { fontFamily: fontFamily.serifBold, fontSize: fontSize.heading1, textAlign: 'center' as const, color: colors.text.primary },
+    hero: { borderRadius: radius.xl, overflow: 'hidden' as const },
+    heroBody: { alignItems: 'center' as const, padding: spacing.xl, gap: spacing.sm },
+    onAccent: { color: colors.text.onAccent },
+    onAccentSoft: { color: colors.text.onAccent, opacity: 0.85 },
+    heroTitle: { fontFamily: fontFamily.display, fontSize: fontSize.heading1, textAlign: 'center' as const, color: colors.text.primary },
     heroSubtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary },
     dotsSpacing: { marginTop: spacing.xs },
 
@@ -182,8 +183,6 @@ function createStyles(colors: Colors) {
     noteCard: { padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.background.secondary },
     noteText: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary, lineHeight: 18 },
 
-    primaryButton: { alignItems: 'center' as const },
-    primaryText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.onAccent },
     secondaryButton: { alignItems: 'center' as const, paddingVertical: spacing.sm },
     secondaryText: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, color: colors.text.secondary },
 

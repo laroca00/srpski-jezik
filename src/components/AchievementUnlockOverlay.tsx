@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
+import { AnimatedIcon } from '@components/common/AnimatedIcon';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
 import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -46,10 +47,10 @@ export function AchievementUnlockOverlay() {
         <Animated.View key={pendingUnlock.id} entering={FadeInUp.springify().damping(18)} exiting={FadeOutUp.duration(240)}>
           <Pressable style={[styles.card, shadows.strong]} onPress={dismissUnlock} accessibilityRole="button">
             <View style={styles.iconWrapper}>
-              <Ionicons name={pendingUnlock.icon as keyof typeof Ionicons.glyphMap} size={22} color={colors.text.onAccent} />
+              <AnimatedIcon name={pendingUnlock.icon as keyof typeof Ionicons.glyphMap} size={22} color={colors.text.onAccent} motion="pop" delay={150} />
             </View>
             <View style={styles.textBlock}>
-              <UpperText style={styles.eyebrow}>{t.achievementUnlocked}</UpperText>
+              <Label style={styles.eyebrow}>{t.achievementUnlocked}</Label>
               <Text style={styles.title}>{localized(pendingUnlock, 'title', language)}</Text>
               <Text style={styles.description}>{localized(pendingUnlock, 'description', language)}</Text>
             </View>
@@ -91,7 +92,6 @@ function createStyles(colors: Colors) {
     eyebrow: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      letterSpacing: 1.1,
       color: colors.text.secondary,
     },
     title: {

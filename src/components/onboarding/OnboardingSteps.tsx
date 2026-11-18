@@ -1,4 +1,5 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { Input } from '@components/common/Input';
 import { useLocale } from '@context/LocaleContext';
 import { useTextStyles, useThemedStyles } from '@context/ThemeContext';
@@ -145,7 +146,7 @@ export function ScriptStep({ value, onChange }: { value: ScriptPreference; onCha
           />
         ))}
       </View>
-      <Text style={[textStyles.micro, styles.hint]}>{copy.hint}</Text>
+      <ScriptText style={[textStyles.micro, styles.hint]}>{copy.hint}</ScriptText>
     </View>
   );
 }

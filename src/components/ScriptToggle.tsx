@@ -1,4 +1,5 @@
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
 import { useThemedStyles } from '@context/ThemeContext';
@@ -31,10 +32,10 @@ export function ScriptToggle() {
             accessibilityState={{ selected: isActive }}
             accessibilityLabel={t.script.optionA11y(label)}
           >
-            <Text style={[styles.label, isActive && styles.labelActive]}>{label}</Text>
-            <Text style={[styles.sample, isActive && styles.sampleActive]} numberOfLines={1}>
+            <ScriptText style={[styles.label, isActive && styles.labelActive]}>{label}</ScriptText>
+            <ScriptText style={[styles.sample, isActive && styles.sampleActive]} numberOfLines={1}>
               {option.sample}
-            </Text>
+            </ScriptText>
           </Pressable>
         );
       })}

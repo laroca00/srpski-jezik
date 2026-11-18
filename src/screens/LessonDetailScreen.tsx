@@ -6,8 +6,9 @@ import type { LessonsStackScreenProps } from '@navigation/types';
 import { SerbianText } from '@components/SerbianText';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
-import { buttonBase } from '@design/components';
-import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { identityGlyph, identityTone } from '@design/identity';
+import { Button } from '@components/common/Button';
+import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import { getLessonById, getUnitById } from '@data/lessonData';
 import { useLessons } from '@hooks/useLessons';
@@ -28,7 +29,6 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
   const { lessonId } = route.params;
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
-  const { buttonVariants } = useDesignTokens();
   const tabBarHeight = useBottomTabBarHeight();
 
   const lesson = getLessonById(lessonId);
@@ -40,6 +40,7 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
   const { t, language } = useLocale();
   const { combinedMeaning } = useWordText();
   const copy = t.lessonDetail;
+  const tone = identityTone(colors, (unit?.order ?? 1) - 1);
 
   if (!lesson || !unit) {
     return (
@@ -123,27 +124,28 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
   return (
     <SafeAreaView style={styles.container} edges={[]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <View style={[styles.unitPill, { backgroundColor: unit.color }]}>
-            <Text style={styles.unitPillText}>
-              {unit.order}. {localized(unit, 'title', language)}
+        <View style={[styles.hero, { backgroundColor: tone }]}>
+          <Text style={styles.heroGlyph} accessibilityElementsHidden importantForAccessibility="no">
+            {identityGlyph(unit.order - 1)}
+          </Text>
+          <View style={styles.heroTop}>
+            <Text style={styles.heroUnit} numberOfLines={1}>
+              {t.home.unitLine(unit.order, localized(unit, 'title', language))}
             </Text>
+            <View style={styles.heartsPill} accessibilityLabel={isPremium ? t.premium.unlimited : t.hearts.count(hearts)}>
+              <Ionicons name="heart" size={14} color={colors.text.onAccent} />
+              <Text style={styles.heartsText}>{isPremium ? '∞' : hearts}</Text>
+            </View>
           </View>
+          <Text style={styles.title}>{localized(lesson, 'title', language)}</Text>
+          <Text style={styles.description}>{localized(lesson, 'description', language)}</Text>
           {isCompleted && (
             <View style={styles.completedPill}>
-              <Ionicons name="checkmark-circle" size={14} color={colors.feedback.success} />
+              <Ionicons name="checkmark-circle" size={16} color={colors.text.onAccent} />
               <Text style={styles.completedText}>{copy.completed}</Text>
             </View>
           )}
-          <View style={styles.headerSpacer} />
-          <View style={styles.heartsPill} accessibilityLabel={isPremium ? t.premium.unlimited : t.hearts.count(hearts)}>
-            <Ionicons name="heart" size={14} color={colors.feedback.error} />
-            <Text style={styles.heartsText}>{isPremium ? '∞' : hearts}</Text>
-          </View>
         </View>
-
-        <Text style={styles.title}>{localized(lesson, 'title', language)}</Text>
-        <Text style={styles.description}>{localized(lesson, 'description', language)}</Text>
 
         {lesson.kind === 'review' && (
           <View style={styles.noteCard}>
@@ -182,9 +184,12 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
 
         {lesson.kind !== 'grammar' && (
           <View style={styles.wordSection}>
-            <Text style={styles.sectionTitle}>
-              {lesson.kind === 'review' ? copy.reviewWords : isReading ? copy.textWords : copy.lessonWords} · {lesson.wordIds.length}
-            </Text>
+            <View style={styles.sectionRow}>
+              <Text style={styles.sectionTitle}>
+                {lesson.kind === 'review' ? copy.reviewWords : isReading ? copy.textWords : copy.lessonWords}
+              </Text>
+              <Text style={styles.sectionCount}>{lesson.wordIds.length}</Text>
+            </View>
 
             {isLoading ? (
               <ActivityIndicator color={colors.brand.primary} style={styles.loader} />
@@ -209,17 +214,7 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: tabBarHeight + spacing.md }]}>
-        <Pressable style={[buttonBase, buttonVariants.filled, styles.startButton]} onPress={start}>
-          {levelLocked && (
-            <View style={styles.proTag}>
-              <Ionicons name="diamond" size={11} color={colors.text.onAccent} />
-              <Text style={styles.proTagText}>{t.premium.badge}</Text>
-            </View>
-          )}
-          <Text style={styles.startText}>
-            {startLabel()}
-          </Text>
-        </Pressable>
+        <Button label={startLabel()} icon={levelLocked ? 'diamond' : undefined} onPress={start} />
         {isVocabulary && isCompleted && (
           <Pressable style={styles.secondaryButton} onPress={() => openFlashcards()} accessibilityRole="button">
             <Text style={styles.secondaryText}>{copy.reviewCards}</Text>
@@ -237,14 +232,23 @@ function createStyles(colors: Colors) {
     missing: { fontFamily: fontFamily.regular, fontSize: fontSize.body, color: colors.text.secondary },
     content: { padding: spacing.lg },
 
-    header: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm, flexWrap: 'wrap' as const },
-    unitPill: { paddingHorizontal: spacing.sm + 2, paddingVertical: spacing.xs, borderRadius: radius.full },
-    unitPillText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.text.onAccent },
-    completedPill: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 4 },
-    completedText: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.feedback.success },
-    headerSpacer: { flexGrow: 1 },
+    hero: { borderRadius: radius.xl, padding: spacing.lg, gap: spacing.xs, overflow: 'hidden' as const },
+    heroGlyph: {
+      position: 'absolute' as const,
+      right: -spacing.md,
+      bottom: -spacing.xl - spacing.md,
+      fontFamily: fontFamily.display,
+      fontSize: 200,
+      lineHeight: 220,
+      color: colors.text.onAccent,
+      opacity: 0.14,
+    },
+    heroTop: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
+    heroUnit: { flexShrink: 1, flexGrow: 1, fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.onAccent, opacity: 0.85 },
+    completedPill: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs, marginTop: spacing.sm },
+    completedText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.onAccent },
     heartsPill: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 4 },
-    heartsText: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, color: colors.feedback.error },
+    heartsText: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, color: colors.text.onAccent },
     levelCard: {
       marginTop: spacing.lg,
       padding: spacing.md,
@@ -258,17 +262,20 @@ function createStyles(colors: Colors) {
     secondaryText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.brand.primary },
 
     title: {
-      fontFamily: fontFamily.serifBold,
+      fontFamily: fontFamily.display,
       fontSize: fontSize.heading1,
-      color: colors.text.primary,
-      marginTop: spacing.md,
+      lineHeight: 34,
+      color: colors.text.onAccent,
+      marginTop: spacing.sm,
+      maxWidth: '85%' as const,
     },
     description: {
       fontFamily: fontFamily.regular,
       fontSize: fontSize.caption,
-      color: colors.text.secondary,
-      marginTop: spacing.xs,
-      lineHeight: 20,
+      lineHeight: 21,
+      color: colors.text.onAccent,
+      opacity: 0.9,
+      maxWidth: '85%' as const,
     },
 
     noteCard: {
@@ -279,10 +286,12 @@ function createStyles(colors: Colors) {
       borderRadius: radius.lg,
       backgroundColor: colors.background.secondary,
     },
-    noteText: { flex: 1, fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary, lineHeight: 17 },
+    noteText: { flexShrink: 1, flexGrow: 1, fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary, lineHeight: 17 },
 
     wordSection: { marginTop: spacing.xl },
+    sectionRow: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'baseline' as const },
     sectionTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary },
+    sectionCount: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary, fontVariant: ['tabular-nums' as const] },
     loader: { marginTop: spacing.lg },
     wordList: {
       marginTop: spacing.sm,
@@ -311,25 +320,8 @@ function createStyles(colors: Colors) {
       paddingTop: spacing.md,
       backgroundColor: colors.background.primary,
       borderTopWidth: 1,
-      borderTopColor: colors.border.subtle,
+      borderTopColor: colors.border.default,
+      gap: spacing.xs,
     },
-    startButton: {
-      alignSelf: 'stretch' as const,
-      flexDirection: 'row' as const,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
-      gap: spacing.sm,
-    },
-    proTag: {
-      flexDirection: 'row' as const,
-      alignItems: 'center' as const,
-      gap: 3,
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 2,
-      borderRadius: radius.full,
-      backgroundColor: colors.brand.secondary,
-    },
-    proTagText: { fontFamily: fontFamily.bold, fontSize: 11, letterSpacing: 1, color: colors.text.onAccent },
-    startText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.onAccent },
   };
 }

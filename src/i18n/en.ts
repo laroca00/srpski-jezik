@@ -79,7 +79,7 @@ export const en: Messages = {
       bothTitle: 'Both',
       bothDescription: 'I want to pick up Cyrillic while reading',
     },
-    footnote: (words: number, categories: number) => `A1 level · ${words} words · ${categories} categories`,
+    footnote: (words: number, categories: number) => `A1 level: ${words} words in ${categories} categories`,
   },
 
   home: {
@@ -94,8 +94,11 @@ export const en: Messages = {
     weeklyReady: 'Your weekly summary is ready',
     weekly: 'Weekly summary',
     stats: 'Statistics',
-    goToLessons: 'Go to Lessons',
-    solveQuiz: 'Take a Quiz',
+    unitLine: (order: number, title: string) => `Unit ${order}: ${title}`,
+    startLesson: 'Start lesson',
+    continueLesson: 'Continue',
+    allDone: 'Every lesson is done',
+    allDoneBody: 'Keep the words fresh with review and practice. New units will show up here.',
   },
 
   settings: {
@@ -122,11 +125,13 @@ export const en: Messages = {
     },
     goal: {
       section: 'Goal',
+      perDay: (count: number) => `${count} words a day`,
       title: 'Daily word goal',
       description: 'The daily progress ring on the Home screen fills up towards this goal',
     },
     reminder: {
       section: 'Reminder',
+      off: 'Off',
       title: 'Daily reminder',
       description: 'If your goal isn’t done, reminds you at the chosen time with the words left; stays quiet on days you finish',
       permissionTitle: 'Notifications are off',
@@ -204,18 +209,18 @@ export const en: Messages = {
 
   quizHome: {
     title: 'Quiz',
-    subtitle: 'Pick a category to start a 12-question quiz',
+    subtitle: 'Pick a category for a 12-question quiz. Each mistake costs a heart.',
     practiceA11y: (reward: number) => `Personal Practice, earns ${reward} ${reward === 1 ? 'heart' : 'hearts'} when finished`,
-    practiceLabel: (reward: number) => `PERSONAL PRACTICE · +${reward} ${reward === 1 ? 'HEART' : 'HEARTS'}`,
+    practiceLabel: (reward: number) => `Personal practice, +${reward} ${reward === 1 ? 'heart' : 'hearts'}`,
     practiceTitle: 'Refresh what you’re starting to forget',
     practiceDescription: 'Built from the words fading most from memory and the ones you got wrong. Costs no hearts.',
-    timedMatchMeta: '60 seconds · as many pairs as you can · costs no hearts',
-    grammarLabel: 'Grammar · each mistake costs 1 heart',
-    presentMeta: '12 verbs · pick the form, true/false, type it yourself',
-    categoriesLabel: 'Categories · each mistake costs 1 heart',
+    timedMatchMeta: 'As many pairs as you can in 60 seconds. Costs no hearts.',
+    grammarLabel: 'Grammar',
+    presentMeta: '12 verbs: pick the form, true or false, type it yourself',
+    categoriesLabel: 'Categories',
     wordCount: (count: number) => `${count} ${count === 1 ? 'word' : 'words'}`,
-    lastResult: (percent: string, when: string) => ` · Last: ${percent} (${when})`,
-    curriculumNote: 'Looking for a structured course? Use the units in the Lessons tab — your progress is saved there.',
+    lastResult: (percent: string, when: string) => `\nLast result ${percent}, ${when}`,
+    curriculumNote: 'Looking for a structured course? Use the units in the Lessons tab, where your progress is saved.',
   },
 
   levels: {
@@ -386,8 +391,8 @@ export const en: Messages = {
 
   streak: {
     title: 'Streak',
-    banner: (days: number) => `${days} DAY STREAK`,
-    dayStreakLabel: 'DAY STREAK',
+    banner: (days: number) => `${days}-day streak`,
+    dayStreakLabel: 'day streak',
     days: (days: number) => `${days} ${days === 1 ? 'day' : 'days'}`,
     weekdaysShort: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     doneToday: "Today's streak is done",
@@ -500,7 +505,7 @@ export const en: Messages = {
   },
 
   progress: {
-    eyebrow: 'YOUR PROGRESS',
+    eyebrow: 'Your progress',
     currentLevel: 'Current level',
     nextLevel: 'Next level',
     comingSoon: 'Content coming soon',
@@ -557,8 +562,8 @@ export const en: Messages = {
   },
 
   flashcard: {
-    know: 'I KNOW IT',
-    learning: 'STILL LEARNING',
+    know: 'I know it',
+    learning: 'Still learning',
     tapToReveal: 'Tap to see the translation',
     presentTense: 'Present tense',
   },
@@ -583,13 +588,13 @@ export const en: Messages = {
     title: 'Lessons',
     completed: (done: number, total: number) => `${done} / ${total} lessons completed`,
     nextLessonA11y: (title: string) => `Next lesson: ${title}`,
-    nextLesson: 'NEXT LESSON',
+    nextLesson: 'Next lesson',
     browseTitle: 'Free study',
     browseSubtitle: 'Categories, reading and grammar',
     dictionaryTitle: 'Dictionary',
-    dictionarySubtitle: (count: number) => `${count} words · search in Serbian, English or Turkish`,
-    dialogueMeta: (lines: number) => `Dialogue · ${lines} ${lines === 1 ? 'line' : 'lines'}`,
-    storyMeta: (sentences: number) => `Story · ${sentences} ${sentences === 1 ? 'sentence' : 'sentences'}`,
+    dictionarySubtitle: (count: number) => `Search ${count} words in Serbian, English or Turkish`,
+    dialogueMeta: (lines: number) => `${lines}-line dialogue`,
+    storyMeta: (sentences: number) => `${sentences}-sentence story`,
     skipTestA11y: (unit: string) => `Skip the ${unit} unit with a test`,
     skipTest: 'I know this, skip with a test',
     grammar: 'Grammar',
@@ -671,7 +676,7 @@ export const en: Messages = {
       `Now it’s your turn: choose the next reply in ${count} places, then translate a few lines. The lesson is complete when the practice is done.`,
     storyHint: 'Tap a sentence to hear it and see its translation.',
     storyMeta: (sentences: number, questions: number) =>
-      `${sentences} ${sentences === 1 ? 'sentence' : 'sentences'} · ${questions} ${questions === 1 ? 'question' : 'questions'}`,
+      `${sentences} ${sentences === 1 ? 'sentence' : 'sentences'} and ${questions} ${questions === 1 ? 'question' : 'questions'}`,
     fullTranslation: 'Full translation',
     toPractice: 'Go to practice',
     answerQuestions: (count: number) => `Answer the questions (${count})`,
@@ -724,7 +729,7 @@ export const en: Messages = {
     wordsStudied: 'Words studied',
     newWords: (count: number) => `${count} new`,
     lessonsCompleted: 'Lessons completed',
-    eyebrow: 'LAST 7 DAYS',
+    eyebrow: 'Last 7 days',
     activeDays: (count: number) => `${count} active ${count === 1 ? 'day' : 'days'}`,
     frozenDays: (count: number) => ` · ${count} ${count === 1 ? 'day' : 'days'} saved by a streak freeze`,
     weakTitle: 'Words you struggled with most',
@@ -893,7 +898,7 @@ export const en: Messages = {
 
   grammarTest: {
     title: 'Test yourself',
-    subtitle: (count: number) => `A short ${count}-question test — the lesson is complete when you finish it`,
+    subtitle: (count: number) => `${count} questions. The lesson is complete when you finish.`,
   },
 
   languageNames: { tr: 'Türkçe', en: 'English' },

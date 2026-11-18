@@ -91,7 +91,7 @@ export const tr = {
       bothTitle: 'İkisi birden',
       bothDescription: 'Okurken Kiril’i de öğrenmek istiyorum',
     },
-    footnote: (words: number, categories: number) => `A1 seviyesi · ${words} kelime · ${categories} kategori`,
+    footnote: (words: number, categories: number) => `A1 seviyesi: ${categories} kategoride ${words} kelime`,
   },
 
   home: {
@@ -106,8 +106,11 @@ export const tr = {
     weeklyReady: 'Haftalık özetin hazır',
     weekly: 'Haftalık özet',
     stats: 'İstatistikler',
-    goToLessons: 'Derslere Git',
-    solveQuiz: 'Quiz Çöz',
+    unitLine: (order: number, title: string) => `${order}. ünite: ${title}`,
+    startLesson: 'Derse başla',
+    continueLesson: 'Devam et',
+    allDone: 'Bütün dersler bitti',
+    allDoneBody: 'Tekrar ve pratikle kelimeleri taze tut. Yeni üniteler gelince burada görünecek.',
   },
 
   settings: {
@@ -134,11 +137,13 @@ export const tr = {
     },
     goal: {
       section: 'Hedef',
+      perDay: (count: number) => `Günde ${count} kelime`,
       title: 'Günlük kelime hedefi',
       description: 'Ana Sayfa’daki günlük ilerleme halkası bu hedefe göre dolar',
     },
     reminder: {
       section: 'Hatırlatma',
+      off: 'Kapalı',
       title: 'Günlük hatırlatma',
       description: 'Hedefin bitmediyse seçtiğin saatte kalan kelime sayısıyla hatırlatır; hedefi tamamladığın gün sessiz kalır',
       permissionTitle: 'Bildirim izni kapalı',
@@ -216,18 +221,18 @@ export const tr = {
 
   quizHome: {
     title: 'Quiz',
-    subtitle: 'Bir kategori seç, 12 soruluk quiz başlasın',
+    subtitle: 'Bir kategori seç, 12 soruluk quiz başlasın. Her yanlış 1 can.',
     practiceA11y: (reward: number) => `Kişisel Pratik, bitirince ${reward} can`,
-    practiceLabel: (reward: number) => `KİŞİSEL PRATİK · +${reward} CAN`,
+    practiceLabel: (reward: number) => `Kişisel pratik, +${reward} can`,
     practiceTitle: 'Unutmaya başladıklarını tazele',
     practiceDescription: 'Hafızası en çok zayıflamış ve yanlış yaptığın kelimelerden kurulur. Can harcamaz.',
-    timedMatchMeta: '60 saniye · olabildiğince çok çift · can harcamaz',
-    grammarLabel: 'Dilbilgisi · her yanlış 1 can',
-    presentMeta: '12 fiil · çekim seç, doğru/yanlış, kendin yaz',
-    categoriesLabel: 'Kategoriler · her yanlış 1 can',
+    timedMatchMeta: '60 saniyede olabildiğince çok çift. Can harcamaz.',
+    grammarLabel: 'Dilbilgisi',
+    presentMeta: '12 fiil: biçimi seç, doğru mu yanlış mı, kendin yaz',
+    categoriesLabel: 'Kategoriler',
     wordCount: (count: number) => `${count} kelime`,
-    lastResult: (percent: string, when: string) => ` · Son: ${percent} (${when})`,
-    curriculumNote: 'Sıralı bir müfredat arıyorsan Dersler sekmesindeki üniteleri kullan — orada ilerlemen kaydedilir.',
+    lastResult: (percent: string, when: string) => `\nSon sonuç ${percent}, ${when}`,
+    curriculumNote: 'Sıralı bir kurs arıyorsan Dersler sekmesindeki üniteleri kullan. İlerlemen orada kaydedilir.',
   },
 
   levels: {
@@ -399,8 +404,8 @@ export const tr = {
 
   streak: {
     title: 'Seri',
-    banner: (days: number) => `${days} GÜNLÜK SERİ`,
-    dayStreakLabel: 'GÜNLÜK SERİ',
+    banner: (days: number) => `${days} günlük seri`,
+    dayStreakLabel: 'günlük seri',
     days: (days: number) => `${days} gün`,
     weekdaysShort: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
     doneToday: 'Bugünün serisi tamam',
@@ -513,7 +518,7 @@ export const tr = {
   },
 
   progress: {
-    eyebrow: 'İLERLEMEN',
+    eyebrow: 'İlerlemen',
     currentLevel: 'Şu anki seviye',
     nextLevel: 'Sonraki seviye',
     comingSoon: 'İçerik yakında',
@@ -570,8 +575,8 @@ export const tr = {
   },
 
   flashcard: {
-    know: 'BİLİYORUM',
-    learning: 'ÖĞRENİYORUM',
+    know: 'Biliyorum',
+    learning: 'Öğreniyorum',
     tapToReveal: 'Çeviriyi görmek için dokun',
     presentTense: 'Şimdiki zaman',
   },
@@ -596,13 +601,13 @@ export const tr = {
     title: 'Dersler',
     completed: (done: number, total: number) => `${done} / ${total} ders tamamlandı`,
     nextLessonA11y: (title: string) => `Sıradaki ders: ${title}`,
-    nextLesson: 'SIRADAKİ DERS',
+    nextLesson: 'Sıradaki ders',
     browseTitle: 'Serbest çalışma',
     browseSubtitle: 'Kategoriler, okuma parçaları ve dilbilgisi',
     dictionaryTitle: 'Sözlük',
-    dictionarySubtitle: (count: number) => `${count} kelime · Sırpça, Türkçe ya da İngilizce ara`,
-    dialogueMeta: (lines: number) => `Diyalog · ${lines} replik`,
-    storyMeta: (sentences: number) => `Hikâye · ${sentences} cümle`,
+    dictionarySubtitle: (count: number) => `${count} kelimede Sırpça, Türkçe ya da İngilizce ara`,
+    dialogueMeta: (lines: number) => `${lines} replikli diyalog`,
+    storyMeta: (sentences: number) => `${sentences} cümlelik hikâye`,
     skipTestA11y: (unit: string) => `${unit} ünitesini sınavla atla`,
     skipTest: 'Biliyorum, sınavla atla',
     grammar: 'Dilbilgisi',
@@ -683,7 +688,7 @@ export const tr = {
     dialogueDoneBody: (count: number) =>
       `Şimdi sıra sende: ${count} replikte sıradaki cevabı seç, sonra birkaç cümleyi çevir. Ders alıştırma bitince tamamlanır.`,
     storyHint: 'Bir cümleye dokun: dinle ve çevirisini gör.',
-    storyMeta: (sentences: number, questions: number) => `${sentences} cümle · ${questions} soru`,
+    storyMeta: (sentences: number, questions: number) => `${sentences} cümle ve ${questions} soru`,
     fullTranslation: 'Tüm çeviri',
     toPractice: 'Alıştırmaya geç',
     answerQuestions: (count: number) => `Soruları cevapla (${count})`,
@@ -736,7 +741,7 @@ export const tr = {
     wordsStudied: 'Çalışılan kelime',
     newWords: (count: number) => `${count} yeni`,
     lessonsCompleted: 'Tamamlanan ders',
-    eyebrow: 'SON 7 GÜN',
+    eyebrow: 'Son 7 gün',
     activeDays: (count: number) => `${count} aktif gün`,
     frozenDays: (count: number) => ` · ${count} gün seri korumayla kurtarıldı`,
     weakTitle: 'En çok zorlandığın kelimeler',
@@ -906,7 +911,7 @@ export const tr = {
 
   grammarTest: {
     title: 'Konuyu test et',
-    subtitle: (count: number) => `${count} soruluk kısa test — ders bu test bitince tamamlanır`,
+    subtitle: (count: number) => `${count} soru. Ders test bitince tamamlanır.`,
   },
 
   /** Dil seçicide her dil kendi adıyla yazılır: dili bilmeyen de kendi dilini bulabilsin. */

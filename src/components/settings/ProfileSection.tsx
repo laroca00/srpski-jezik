@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Switch, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { Ionicons } from '@expo/vector-icons';
 import { Input } from '@components/common/Input';
 import { useLocale } from '@context/LocaleContext';
@@ -44,7 +44,7 @@ export function ProfileSection() {
 
   return (
     <View style={styles.section}>
-      <UpperText style={styles.sectionTitle}>{copy.section}</UpperText>
+      <Label style={styles.sectionTitle}>{copy.section}</Label>
 
       <View style={[cardBase, styles.card]}>
         <View style={styles.guestRow}>

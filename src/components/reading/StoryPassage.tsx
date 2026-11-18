@@ -1,4 +1,5 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -17,7 +18,7 @@ interface StoryPassageProps {
 }
 
 /**
- * Hikâye metni TEK paragraf olarak akar, cümleler iç içe <Text> — her cümle
+ * Hikâye metni TEK paragraf olarak akar, cümleler iç içe <ScriptText> — her cümle
  * ayrı satırda olsaydı metin bir liste gibi okunurdu. <SerbianText> burada
  * kullanılamaz (iç içe metinde View döndürebilir); alfabe tercihi doğrudan
  * `render` ile uygulanır, 'both' tercihinde paragrafta yalnızca birincil yazım
@@ -30,24 +31,24 @@ export function StoryPassage({ sentences, selected = null, highlight, onPressSen
 
   return (
     <View style={[styles.card, compact && styles.cardCompact]}>
-      <Text style={[styles.paragraph, compact && styles.paragraphCompact]}>
+      <ScriptText style={[styles.paragraph, compact && styles.paragraphCompact]}>
         {sentences.map((sentence, index) => {
           const isMarked = index === selected || index === highlight;
           return (
-            <Text key={index}>
-              <Text
+            <ScriptText key={index}>
+              <ScriptText
                 onPress={onPressSentence ? () => onPressSentence(index) : undefined}
                 suppressHighlighting
                 style={isMarked ? { backgroundColor: index === highlight ? `${colors.feedback.success}29` : colors.background.feature } : undefined}
                 accessibilityRole={onPressSentence ? 'button' : undefined}
               >
                 {render(sentence).primary}
-              </Text>
+              </ScriptText>
               {index < sentences.length - 1 ? ' ' : ''}
-            </Text>
+            </ScriptText>
           );
         })}
-      </Text>
+      </ScriptText>
     </View>
   );
 }

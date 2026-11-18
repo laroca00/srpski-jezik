@@ -53,7 +53,7 @@ function createStyles(colors: Colors) {
     header: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
     title: { flexShrink: 1, flexGrow: 1, fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
     badge: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, backgroundColor: colors.brand.secondary },
-    badgeText: { fontFamily: fontFamily.bold, fontSize: 10, letterSpacing: 1, color: colors.text.onAccent },
+    badgeText: { fontFamily: fontFamily.bold, fontSize: 10, color: colors.text.onAccent },
     body: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 19, color: colors.text.secondary },
     button: { alignSelf: 'stretch' as const, alignItems: 'center' as const },
     buttonText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.brand.primary },

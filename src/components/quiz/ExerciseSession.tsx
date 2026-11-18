@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
+import { Label } from '@components/common/Label';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
@@ -150,13 +151,13 @@ function SessionHeader({
       {combo >= 3 && (
         <View style={styles.combo} accessibilityLabel={t.exercise.combo(combo)}>
           <Ionicons name="flame" size={14} color={colors.brand.secondary} />
-          <Text style={styles.comboText}>{combo}</Text>
+          <ScriptText style={styles.comboText}>{combo}</ScriptText>
         </View>
       )}
 
       <View style={styles.hearts} accessibilityLabel={hearts === null ? t.exercise.unlimitedHearts : t.hearts.count(hearts)}>
         <Ionicons name="heart" size={20} color={colors.feedback.error} />
-        <Text style={styles.heartsText}>{hearts === null ? '∞' : hearts}</Text>
+        <ScriptText style={styles.heartsText}>{hearts === null ? '∞' : hearts}</ScriptText>
       </View>
     </View>
   );
@@ -169,14 +170,14 @@ function StageBanner({ stage, tip }: { stage: LessonStage; tip?: string }) {
   const t = useT();
   return (
     <View style={styles.stageBanner}>
-      <UpperText style={styles.stageLabel}>{t.lessonFlow.stages[stage]}</UpperText>
+      <Label style={styles.stageLabel}>{t.lessonFlow.stages[stage]}</Label>
       {tip && (
         <View style={styles.tipCard}>
           <Ionicons name="bulb-outline" size={16} color={colors.brand.secondary} />
-          <Text style={styles.tipText}>
-            <Text style={styles.tipLabel}>{`${t.lessonFlow.tipLabel}: `}</Text>
+          <ScriptText style={styles.tipText}>
+            <ScriptText style={styles.tipLabel}>{`${t.lessonFlow.tipLabel}: `}</ScriptText>
             {tip}
-          </Text>
+          </ScriptText>
         </View>
       )}
     </View>
@@ -190,7 +191,6 @@ function createStyles(colors: Colors) {
     stageLabel: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      letterSpacing: 1.2,
       color: colors.brand.primary,
     },
     tipCard: {

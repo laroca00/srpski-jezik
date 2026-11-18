@@ -4,7 +4,7 @@ import { getConjugation } from '@data/conjugationData';
 import { getNounGender } from '@data/nounData';
 import { GenderBadge } from '@components/GenderBadge';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
@@ -17,6 +17,7 @@ import Animated, {
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { springConfig, timingConfig } from '@design/animations';
 import { CARD_HEIGHT, CARD_WIDTH, useFlashcardGestures } from '@hooks/useFlashcardGestures';
 import { AudioButton } from './AudioButton';
@@ -107,7 +108,6 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
     <Animated.View style={[styles.entranceWrapper, entranceStyle]}>
       <GestureDetector gesture={gesture}>
         <Animated.View style={[styles.card, shadows.medium, cardAnimatedStyle]}>
-          <View style={[styles.accentBar, { backgroundColor: category.color }]} />
           <Animated.View style={[styles.stamp, styles.knowStamp, knowOverlayStyle]}>
             <Text style={styles.stampText}>{t.flashcard.know}</Text>
           </Animated.View>
@@ -117,7 +117,8 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
 
           <Pressable style={StyleSheet.absoluteFill} onPress={toggleFlip}>
             <Animated.View style={[styles.face, frontFaceStyle]}>
-              <View style={[styles.badge, { backgroundColor: category.color }]}>
+              <View style={styles.badge}>
+                <View style={[styles.badgeDot, { backgroundColor: categoryTone(colors, category.id) }]} />
                 <Text style={styles.badgeText}>{categoryNameOf(category, language)}</Text>
               </View>
               {gender && (
@@ -155,7 +156,7 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
                 </View>
                 {conjugation && (
                   <View style={styles.conjugationHint}>
-                    <UpperText style={styles.conjugationLabel}>{t.flashcard.presentTense}</UpperText>
+                    <Label style={styles.conjugationLabel}>{t.flashcard.presentTense}</Label>
                     <SerbianText style={styles.conjugationForms} inline>
                       {`ja ${conjugation.forms.ja} · ti ${conjugation.forms.ti} · on ${conjugation.forms.on}`}
                     </SerbianText>
@@ -172,9 +173,12 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
 
 function createStyles(colors: Colors) {
   return {
+    // Kart ekranın %70'i ama hiçbir zaman boştaki alandan uzun değil: başlık, sekme
+    // şeridi ve yüzen sekme çubuğuyla sabit yükseklik sığmıyor, kart onların altına giriyordu.
     entranceWrapper: {
       width: CARD_WIDTH,
       height: CARD_HEIGHT,
+      maxHeight: '100%' as const,
     },
     card: {
       width: '100%' as const,
@@ -182,16 +186,8 @@ function createStyles(colors: Colors) {
       borderRadius: radius.xl,
       backgroundColor: colors.background.surface,
       borderWidth: 1,
-      borderColor: colors.border.subtle,
+      borderColor: colors.border.default,
       overflow: 'hidden' as const,
-    },
-    accentBar: {
-      position: 'absolute' as const,
-      top: 0,
-      left: 0,
-      right: 0,
-      height: 3,
-      zIndex: 1,
     },
     face: {
       ...StyleSheet.absoluteFill,
@@ -209,11 +205,17 @@ function createStyles(colors: Colors) {
       paddingHorizontal: spacing.sm + 2,
       borderRadius: radius.full,
       zIndex: 1,
+      // Nötr zemin + kimlik noktası: dolu kategori rengi, kartın cinsiyet rozetiyle çakışıyordu.
+      flexDirection: 'row' as const,
+      alignItems: 'center' as const,
+      gap: spacing.xs,
+      backgroundColor: colors.background.secondary,
     },
+    badgeDot: { width: 8, height: 8, borderRadius: radius.full },
     badgeText: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      color: colors.text.onAccent,
+      color: colors.text.secondary,
     },
     audioSlot: {
       position: 'absolute' as const,
@@ -228,9 +230,9 @@ function createStyles(colors: Colors) {
       gap: spacing.xs,
     },
     serbianWord: {
-      fontFamily: fontFamily.serifBold,
+      fontFamily: fontFamily.display,
       fontSize: fontSize.display,
-      letterSpacing: -0.5,
+      letterSpacing: -0.4,
       color: colors.text.primary,
       textAlign: 'center' as const,
     },
@@ -283,7 +285,6 @@ function createStyles(colors: Colors) {
     },
     exampleText: {
       fontFamily: fontFamily.regular,
-      fontStyle: 'italic' as const,
       fontSize: fontSize.caption,
       color: colors.text.secondary,
       textAlign: 'center' as const,

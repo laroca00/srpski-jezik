@@ -6,6 +6,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@components/common/Button';
 import { GoalStep, LanguageStep, NameStep, ScriptStep, WelcomeStep } from '@components/onboarding/OnboardingSteps';
 import { spacing, minTouchSize } from '@design/spacing';
+import { identityGlyph } from '@design/identity';
+import { fontFamily } from '@design/typography';
 import { timingConfig } from '@design/animations';
 import { useLocale } from '@context/LocaleContext';
 import { useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -54,6 +56,10 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      {/* Marka anı: adım başına köşeden taşan soluk dev Kiril harf (Ćilim; onboarding'e özel). */}
+      <Text style={styles.glyph} accessibilityElementsHidden importantForAccessibility="no">
+        {identityGlyph(stepIndex)}
+      </Text>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={styles.topRow}>
           {stepIndex > 0 && (
@@ -119,6 +125,16 @@ function createStyles(colors: Colors) {
       flex: 1,
       backgroundColor: colors.background.primary,
       paddingHorizontal: spacing.xl,
+    },
+    glyph: {
+      position: 'absolute' as const,
+      top: -spacing['2xl'] - spacing.xl,
+      right: -spacing.xl,
+      fontFamily: fontFamily.display,
+      fontSize: 360,
+      lineHeight: 380,
+      color: colors.text.primary,
+      opacity: 0.05,
     },
     topRow: { height: minTouchSize, justifyContent: 'center' as const, alignItems: 'flex-start' as const },
     backButton: {

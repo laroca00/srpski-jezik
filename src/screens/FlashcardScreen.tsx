@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { FlashcardCard } from '@components/flashcard/FlashcardCard';
@@ -13,6 +14,7 @@ import { useLessons } from '@hooks/useLessons';
 import { useProgress } from '@hooks/useProgress';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { buttonBase } from '@design/components';
 import { useDesignTokens, useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
@@ -24,6 +26,7 @@ import { categoryNameOf, localized } from '@utils/localize';
 export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'Flashcard'>) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
+  const tabBarHeight = useBottomTabBarHeight();
   const { lessonId, wordIds: lessonWordIds, flow = false } = route.params;
   const isLessonMode = lessonId !== undefined;
   const [activeCategoryId, setActiveCategoryId] = useState(route.params.categoryId);
@@ -128,7 +131,7 @@ export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'
   const learningCount = Object.values(progressMap).filter((status) => status === 'learning').length;
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView style={[styles.container, { paddingBottom: tabBarHeight }]} edges={[]}>
       <ProgressBar current={processedCount} total={totalWords} />
       {/* Ders modunda kategori değiştirmek dersin kapsamını bozar — sekmeler gizlenir. */}
       {!isLessonMode && (
@@ -141,7 +144,7 @@ export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'
         ) : isComplete ? (
           <CompletionPanel
             title={deckTitle}
-            accentColor={category.color}
+            accentColor={categoryTone(colors, category.id)}
             isLessonMode={isLessonMode}
             knownCount={knownCount}
             learningCount={learningCount}
@@ -240,7 +243,7 @@ function CompletionPanel({ title, accentColor, isLessonMode, knownCount, learnin
 function createStyles(colors: Colors) {
   return {
     container: { flex: 1, backgroundColor: colors.background.primary },
-    deckArea: { flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const },
+    deckArea: { flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const, marginTop: spacing.md, marginBottom: spacing.sm },
     emptyState: {
       alignItems: 'center' as const,
       paddingHorizontal: spacing.xl,

@@ -1,21 +1,23 @@
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, SectionList, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, SectionList, TextInput, View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale, useT } from '@context/LocaleContext';
 import { useWordText } from '@hooks/useWordText';
 import { useVocabulary } from '@hooks/useVocabulary';
 import { useProgress, type ProgressStatus } from '@hooks/useProgress';
 import { useScriptPreference } from '@hooks/useScriptPreference';
-import { CATEGORIES, getCategoryById } from '@data/categoriesData';
+import { CATEGORIES } from '@data/categoriesData';
 import { getNounGender } from '@data/nounData';
 import {
   findInflectedMatch,
@@ -100,14 +102,14 @@ export function DictionaryScreen({ navigation }: LessonsStackScreenProps<'Dictio
             <Chip
               key={category.id}
               label={categoryNameOf(category, language)}
-              color={category.color}
+              color={categoryTone(colors, category.id)}
               active={categoryId === category.id}
               onPress={() => setCategoryId(category.id)}
             />
           ))}
         </ScrollView>
 
-        <UpperText style={styles.count}>{trimmed ? copy.results(results.length) : copy.count(filtered.length)}</UpperText>
+        <Label style={styles.count}>{trimmed ? copy.results(results.length) : copy.count(filtered.length)}</Label>
       </View>
 
       {trimmed ? (
@@ -128,7 +130,7 @@ export function DictionaryScreen({ navigation }: LessonsStackScreenProps<'Dictio
           sections={sections}
           keyExtractor={(word) => word.id}
           renderItem={renderRow}
-          renderSectionHeader={({ section }) => <Text style={styles.sectionLetter}>{section.letter}</Text>}
+          renderSectionHeader={({ section }) => <ScriptText style={styles.sectionLetter}>{section.letter}</ScriptText>}
           stickySectionHeadersEnabled
           contentContainerStyle={[styles.list, listPadding]}
           keyboardShouldPersistTaps="handled"
@@ -151,7 +153,7 @@ function Chip({ label, color, active, onPress }: { label: string; color?: string
       accessibilityLabel={t.dictionary.filterA11y(label)}
     >
       {color ? <View style={[styles.chipDot, { backgroundColor: color }]} /> : null}
-      <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
+      <ScriptText style={[styles.chipText, active && styles.chipTextActive]}>{label}</ScriptText>
     </Pressable>
   );
 }
@@ -171,7 +173,6 @@ function DictionaryRow({ word, status, form, onPress }: DictionaryRowProps) {
   const { combinedMeaning } = useWordText();
   const { render } = useScriptPreference();
   const noun = getNounGender(word.id, word.serbian, word.category);
-  const category = getCategoryById(word.category);
   const statusColor = status === 'known' ? colors.feedback.success : status === 'learning' ? colors.brand.secondary : colors.border.default;
   const formHint = form ? describeForm(t, form, render(form.form).primary) : null;
 
@@ -187,17 +188,16 @@ function DictionaryRow({ word, status, form, onPress }: DictionaryRowProps) {
         <SerbianText style={styles.rowWord} inline numberOfLines={1}>
           {word.serbian}
         </SerbianText>
-        <Text style={styles.rowMeaning} numberOfLines={1}>
+        <ScriptText style={styles.rowMeaning} numberOfLines={1}>
           {combinedMeaning(word)}
-        </Text>
+        </ScriptText>
         {formHint ? (
-          <Text style={styles.rowForm} numberOfLines={1}>
+          <ScriptText style={styles.rowForm} numberOfLines={1}>
             {formHint}
-          </Text>
+          </ScriptText>
         ) : null}
       </View>
       {noun ? <GenderBadge gender={noun.gender} pluralOnly={noun.pluralOnly} /> : null}
-      <View style={[styles.categoryBar, { backgroundColor: category?.color ?? colors.border.default }]} />
     </Pressable>
   );
 }
@@ -219,8 +219,8 @@ function NoResults({ query }: { query: string }) {
       <View style={styles.emptyIcon}>
         <Ionicons name="search-outline" size={26} color={colors.text.secondary} />
       </View>
-      <Text style={styles.emptyTitle}>{t.dictionary.noResults}</Text>
-      <Text style={styles.emptyBody}>{t.dictionary.noResultsBody(query)}</Text>
+      <ScriptText style={styles.emptyTitle}>{t.dictionary.noResults}</ScriptText>
+      <ScriptText style={styles.emptyBody}>{t.dictionary.noResultsBody(query)}</ScriptText>
     </View>
   );
 }
@@ -293,7 +293,6 @@ function createStyles(colors: Colors) {
     rowWord: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
     rowMeaning: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary, marginTop: 2 },
     rowForm: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.brand.primary, marginTop: 2 },
-    categoryBar: { width: 3, alignSelf: 'stretch' as const, borderRadius: 2 },
 
     empty: { alignItems: 'center' as const, paddingTop: spacing['2xl'], paddingHorizontal: spacing.xl },
     emptyIcon: {

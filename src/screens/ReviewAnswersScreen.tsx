@@ -1,4 +1,5 @@
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { SerbianText } from '@components/SerbianText';
 import { toCyrillic } from '@utils/transliterate';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -24,10 +25,10 @@ export function ReviewAnswersScreen({ route }: ReviewAnswersScreenProps) {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <Text style={textStyles.heading1}>{t.reviewAnswers.title}</Text>
-      <Text style={styles.subtitle}>
+      <ScriptText style={textStyles.heading1}>{t.reviewAnswers.title}</ScriptText>
+      <ScriptText style={styles.subtitle}>
         {t.reviewAnswers.summary(answers.filter((a) => a.outcome === 'correct').length, answers.length)}
-      </Text>
+      </ScriptText>
 
       <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
         {answers.map((answer) => (
@@ -48,23 +49,23 @@ export function ReviewAnswersScreen({ route }: ReviewAnswersScreenProps) {
             <View style={styles.textBlock}>
               {answer.type === 'script_match' ? (
                 // Soru kökü Kiril'di; Latin yazımını göstermek satırı anlamsızlaştırır.
-                <Text style={styles.serbian}>{toCyrillic(answer.serbian)}</Text>
+                <ScriptText style={styles.serbian}>{toCyrillic(answer.serbian)}</ScriptText>
               ) : (
                 <SerbianText style={styles.serbian}>{answer.serbian}</SerbianText>
               )}
-              {answer.prompt && <Text style={styles.prompt}>{answer.prompt}</Text>}
+              {answer.prompt && <ScriptText style={styles.prompt}>{answer.prompt}</ScriptText>}
               {answer.outcome === 'incorrect' && answer.selectedAnswer ? (
-                <Text style={styles.detail}>
+                <ScriptText style={styles.detail}>
                   {t.reviewAnswers.yourAnswer}
-                  <Text style={styles.wrong}>{answer.selectedAnswer}</Text>
+                  <ScriptText style={styles.wrong}>{answer.selectedAnswer}</ScriptText>
                   {t.reviewAnswers.correctAnswer}
-                  <Text style={styles.correct}>{answer.correctAnswer}</Text>
-                </Text>
+                  <ScriptText style={styles.correct}>{answer.correctAnswer}</ScriptText>
+                </ScriptText>
               ) : (
-                <Text style={styles.detail}>{answer.correctAnswer}</Text>
+                <ScriptText style={styles.detail}>{answer.correctAnswer}</ScriptText>
               )}
             </View>
-            {answer.xpAwarded > 0 && <Text style={styles.xp}>+{answer.xpAwarded} XP</Text>}
+            {answer.xpAwarded > 0 && <ScriptText style={styles.xp}>+{answer.xpAwarded} XP</ScriptText>}
           </View>
         ))}
       </ScrollView>

@@ -8,9 +8,10 @@ import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
 import { AudioButton } from '@components/flashcard/AudioButton';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
+import { categoryTone } from '@design/identity';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { useWordText } from '@hooks/useWordText';
@@ -89,7 +90,8 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.xl }]} showsVerticalScrollIndicator={false}>
         <View style={styles.pills}>
           {category && (
-            <View style={[styles.categoryPill, { backgroundColor: category.color }]}>
+            <View style={styles.categoryPill}>
+              <View style={[styles.statusDot, { backgroundColor: categoryTone(colors, category.id) }]} />
               <Text style={styles.categoryText}>{categoryNameOf(category, language)}</Text>
             </View>
           )}
@@ -112,7 +114,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         {(noun || conjugation || adjective) && (
           <View style={styles.card}>
-            <UpperText style={styles.cardLabel}>{copy.grammar}</UpperText>
+            <Label style={styles.cardLabel}>{copy.grammar}</Label>
             {noun && (
               <>
                 <View style={styles.genderRow}>
@@ -158,7 +160,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         <View style={styles.card}>
           <View style={styles.exampleTop}>
-            <UpperText style={styles.cardLabel}>{copy.example}</UpperText>
+            <Label style={styles.cardLabel}>{copy.example}</Label>
             <AudioButton wordId={`${word.id}_sentence`} text={word.exampleSerbianFull} size={36} />
           </View>
           <SerbianText style={styles.exampleSerbian}>{word.exampleSerbianFull}</SerbianText>
@@ -167,7 +169,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
         </View>
 
         <View style={styles.card}>
-          <UpperText style={styles.cardLabel}>{copy.progress}</UpperText>
+          <Label style={styles.cardLabel}>{copy.progress}</Label>
           <Text style={styles.cardBody}>
             {stat && stat.correctCount + stat.incorrectCount > 0
               ? copy.quizStats(stat.correctCount, stat.incorrectCount)
@@ -177,7 +179,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         {lessons.length > 0 && (
           <>
-            <UpperText style={[styles.cardLabel, styles.groupLabel]}>{copy.lessons}</UpperText>
+            <Label style={[styles.cardLabel, styles.groupLabel]}>{copy.lessons}</Label>
             <ListGroup>
               {lessons.map((lesson) => (
                 <ListRow
@@ -214,8 +216,17 @@ function createStyles(colors: Colors) {
     muted: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary },
 
     pills: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm, flexWrap: 'wrap' as const },
-    categoryPill: { paddingHorizontal: spacing.sm + 2, paddingVertical: spacing.xs, borderRadius: radius.full },
-    categoryText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.text.onAccent },
+    // Nötr zemin + kimlik noktası: dolu kategori rengi, aynı sayfadaki cinsiyet rozetinin rengiyle çakışıyordu.
+    categoryPill: {
+      flexDirection: 'row' as const,
+      alignItems: 'center' as const,
+      gap: spacing.xs,
+      paddingHorizontal: spacing.sm + 2,
+      paddingVertical: spacing.xs,
+      borderRadius: radius.full,
+      backgroundColor: colors.background.secondary,
+    },
+    categoryText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.text.secondary },
     statusPill: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
     statusDot: { width: 8, height: 8, borderRadius: 4 },
     statusText: { fontFamily: fontFamily.medium, fontSize: fontSize.micro },
@@ -240,7 +251,7 @@ function createStyles(colors: Colors) {
 
     exampleTop: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const },
     exampleSerbian: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, lineHeight: 22, color: colors.text.primary },
-    exampleMeaning: { fontFamily: fontFamily.regular, fontStyle: 'italic' as const, fontSize: fontSize.caption, color: colors.text.secondary },
+    exampleMeaning: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary },
 
     cardsButton: {
       flexDirection: 'row' as const,

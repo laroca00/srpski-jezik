@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
@@ -23,7 +23,7 @@ export function SubscriptionSection() {
 
   return (
     <View style={styles.section}>
-      <UpperText style={styles.sectionTitle}>{copy.settings.section}</UpperText>
+      <Label style={styles.sectionTitle}>{copy.settings.section}</Label>
       <View style={styles.card}>
         <View style={styles.row}>
           <View style={[styles.icon, !isPremium && styles.iconFree]}>

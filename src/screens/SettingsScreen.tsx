@@ -1,242 +1,114 @@
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { useCallback, useState } from 'react';
+import { ScrollView, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { useT } from '@context/LocaleContext';
-import { ProfileSection } from '@components/settings/ProfileSection';
-import { SubscriptionSection } from '@components/settings/SubscriptionSection';
-import { LegalSection } from '@components/settings/LegalSection';
-import { SegmentOption } from '@components/settings/SegmentOption';
-import type { SettingsTabScreenProps } from '@navigation/types';
-import { fontFamily, fontSize } from '@design/typography';
-import { spacing } from '@design/spacing';
-import { PLAYBACK_RATES, useAudioSettings } from '@context/AudioContext';
-import { ScriptToggle } from '@components/ScriptToggle';
+import { ScriptText } from '@components/common/ScriptText';
+import { ListGroup, ListRow } from '@components/common/ListGroup';
+import { useLocale } from '@context/LocaleContext';
+import { useTextStyles, useTheme, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useAudioSettings } from '@context/AudioContext';
 import { useDailyGoal } from '@hooks/useDailyGoal';
-import { DAILY_GOAL_OPTIONS } from '@services/goalService';
-import { useDesignTokens, useTextStyles, useTheme, useThemeColors, useThemedStyles, type ThemeMode } from '@context/ThemeContext';
+import { getReminderSettings, type ReminderSettings } from '@services/notificationService';
+import { formatReminderTime } from '@utils/reminder';
+import { spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
-import { clearAllData } from '@services/databaseService';
-import { clearAudioCache } from '@services/audioService';
-import {
-  getReminderSettings,
-  requestReminderPermission,
-  rescheduleReminders,
-  saveReminderSettings,
-  type ReminderSettings,
-} from '@services/notificationService';
-import { DEFAULT_REMINDER_TIME, REMINDER_TIME_OPTIONS, formatReminderTime } from '@utils/reminder';
+import type { SettingsStackScreenProps } from '@navigation/types';
 
-const THEME_MODES: ThemeMode[] = ['light', 'dark', 'system'];
-
-export function SettingsScreen(_props: SettingsTabScreenProps) {
-  const colors = useThemeColors();
-  const { cardBase } = useDesignTokens();
-  const textStyles = useTextStyles();
+/**
+ * Ayarlar kökü: iOS Ayarlar düzeni. Tek uzun ekran yerine gruplu satırlar,
+ * her biri kendi sayfasını açar ve sağında şu anki değeri gösterir — kullanıcı
+ * hangi sayfaya gireceğini açmadan bilir (HIG settings.md: az sayıda,
+ * kolay bulunan ayar).
+ */
+export function SettingsScreen({ navigation }: SettingsStackScreenProps<'SettingsHome'>) {
   const styles = useThemedStyles(createStyles);
-  const { mode, setMode } = useTheme();
-  const { goal, setGoal } = useDailyGoal();
-  const { autoPlayEnabled, setAutoPlayEnabled, playbackRate, setPlaybackRate } = useAudioSettings();
-  const t = useT();
-  const [isResetting, setIsResetting] = useState(false);
+  const textStyles = useTextStyles();
+  const colors = useThemeColors();
   const tabBarHeight = useBottomTabBarHeight();
-  const [reminder, setReminder] = useState<ReminderSettings>({ enabled: false, ...DEFAULT_REMINDER_TIME });
+  const { t, profile } = useLocale();
+  const { mode } = useTheme();
+  const { goal } = useDailyGoal();
+  const { playbackRate } = useAudioSettings();
+  const [reminder, setReminder] = useState<ReminderSettings | null>(null);
+  const copy = t.settings;
 
-  useEffect(() => {
-    getReminderSettings()
-      .then(setReminder)
-      .catch((error) => console.warn('Hatırlatma ayarı okunamadı:', error));
-  }, []);
+  // Hatırlatma context'te değil; alt sayfadan dönünce satırın değeri tazelensin.
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      getReminderSettings()
+        .then((value) => {
+          if (!cancelled) setReminder(value);
+        })
+        .catch((error) => console.warn('Hatırlatma ayarı okunamadı:', error));
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
 
-  const updateReminder = (next: ReminderSettings) => {
-    setReminder(next);
-    saveReminderSettings(next).catch((error) => console.warn('Hatırlatma kaydedilemedi:', error));
-  };
-
-  const handleReminderToggle = async (enabled: boolean) => {
-    if (!enabled) {
-      updateReminder({ ...reminder, enabled: false });
-      return;
-    }
-    // İzin, kullanıcı anahtarı açtığı AN istenir — açılışta sormak, neden
-    // sorulduğunu bilmeyen kullanıcıya "hayır" dedirtir ve sistem bir daha sormaz.
-    const granted = await requestReminderPermission();
-    if (!granted) {
-      Alert.alert(t.settings.reminder.permissionTitle, t.settings.reminder.permissionBody, [
-        { text: t.common.cancel, style: 'cancel' },
-        { text: t.settings.reminder.openSettings, onPress: () => Linking.openSettings() },
-      ]);
-      return;
-    }
-    updateReminder({ ...reminder, enabled: true });
-  };
-
-  const handleResetData = () => {
-    Alert.alert(
-      t.settings.data.reset,
-      t.settings.data.confirmBody,
-      [
-        { text: t.common.cancel, style: 'cancel' },
-        {
-          text: t.settings.data.confirm,
-          style: 'destructive',
-          onPress: async () => {
-            setIsResetting(true);
-            try {
-              await clearAllData();
-              await clearAudioCache();
-              // Ayarlar silindi (hatırlatma kapalı sayılır); zamanlanmış bildirimler de gitmeli.
-              await rescheduleReminders();
-              setReminder({ enabled: false, ...DEFAULT_REMINDER_TIME });
-              Alert.alert(t.common.done, t.settings.data.resetDone);
-            } catch (error) {
-              console.error('Veri sıfırlama hatası:', error);
-              Alert.alert(t.common.error, t.settings.data.resetFailed);
-            } finally {
-              setIsResetting(false);
-            }
-          },
-        },
-      ],
-    );
-  };
+  const languageName = profile.language === 'tr' ? 'Türkçe' : 'English';
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView
-        contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}
-        showsVerticalScrollIndicator={false}
-      >
-        <Text style={textStyles.heading1}>{t.settings.title}</Text>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]} showsVerticalScrollIndicator={false}>
+        <ScriptText style={[textStyles.heading1, styles.title]}>{copy.title}</ScriptText>
 
-        <ProfileSection />
+        <ListGroup>
+          <ListRow
+            icon="person-outline"
+            badgeColor={colors.brand.primary}
+            title={copy.profile.section}
+            meta={profile.name ? `${profile.name}, ${languageName}` : languageName}
+            onPress={() => navigation.navigate('SettingsProfile')}
+          />
+          <ListRow
+            icon="contrast-outline"
+            badgeColor={colors.accent.slateBlue}
+            title={copy.appearance.section}
+            meta={copy.appearance[mode]}
+            onPress={() => navigation.navigate('SettingsAppearance')}
+          />
+        </ListGroup>
 
-        <SubscriptionSection />
+        <View style={styles.gap} />
 
-        <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.appearance.section}</UpperText>
-          <View style={[cardBase, styles.row, styles.rateCard]}>
-            <Text style={styles.rowTitle}>{t.settings.appearance.theme}</Text>
-            <View style={styles.rateOptions}>
-              {THEME_MODES.map((option) => (
-                <SegmentOption
-                  key={option}
-                  label={t.settings.appearance[option]}
-                  isActive={mode === option}
-                  onPress={() => setMode(option)}
-                />
-              ))}
-            </View>
-          </View>
+        <ListGroup>
+          <ListRow
+            icon="flag-outline"
+            badgeColor={colors.accent.clay}
+            title={copy.goal.section}
+            meta={copy.goal.perDay(goal)}
+            onPress={() => navigation.navigate('SettingsGoal')}
+          />
+          <ListRow
+            icon="notifications-outline"
+            badgeColor={colors.accent.wine}
+            title={copy.reminder.section}
+            meta={reminder ? (reminder.enabled ? formatReminderTime(reminder.hour, reminder.minute) : copy.reminder.off) : undefined}
+            onPress={() => navigation.navigate('SettingsReminder')}
+          />
+          <ListRow
+            icon="volume-medium-outline"
+            badgeColor={colors.accent.slateBlue}
+            title={copy.audio.section}
+            meta={`${playbackRate}x`}
+            onPress={() => navigation.navigate('SettingsAudio')}
+          />
+        </ListGroup>
 
-          <View style={[cardBase, styles.scriptCard]}>
-            <View style={styles.rowTextBlock}>
-              <Text style={styles.rowTitle}>{t.settings.appearance.script}</Text>
-              <Text style={styles.rowSubtitle}>{t.settings.appearance.scriptDescription}</Text>
-            </View>
-            <ScriptToggle />
-          </View>
-        </View>
+        <View style={styles.gap} />
 
-        <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.goal.section}</UpperText>
-          <View style={[cardBase, styles.row, styles.rateCard]}>
-            <View style={styles.rowTextBlock}>
-              <Text style={styles.rowTitle}>{t.settings.goal.title}</Text>
-              <Text style={styles.rowSubtitle}>{t.settings.goal.description}</Text>
-            </View>
-            <View style={styles.rateOptions}>
-              {DAILY_GOAL_OPTIONS.map((option) => (
-                <SegmentOption
-                  key={option}
-                  label={String(option)}
-                  isActive={goal === option}
-                  onPress={() => {
-                    setGoal(option).catch((error) => console.warn('Günlük hedef kaydedilemedi:', error));
-                  }}
-                />
-              ))}
-            </View>
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.reminder.section}</UpperText>
-          <View style={[cardBase, styles.reminderCard]}>
-            <View style={styles.row}>
-              <View style={styles.rowTextBlock}>
-                <Text style={styles.rowTitle}>{t.settings.reminder.title}</Text>
-                <Text style={styles.rowSubtitle}>{t.settings.reminder.description}</Text>
-              </View>
-              <Switch
-                value={reminder.enabled}
-                onValueChange={(value) => {
-                  handleReminderToggle(value).catch((error) => console.warn('Hatırlatma açılamadı:', error));
-                }}
-                trackColor={{ false: colors.border.default, true: colors.brand.primary }}
-                thumbColor={colors.background.surface}
-                accessibilityLabel={t.settings.reminder.title}
-              />
-            </View>
-            {reminder.enabled && (
-              <View style={styles.rateOptions}>
-                {REMINDER_TIME_OPTIONS.map((option) => (
-                  <SegmentOption
-                    key={formatReminderTime(option.hour, option.minute)}
-                    label={formatReminderTime(option.hour, option.minute)}
-                    isActive={reminder.hour === option.hour && reminder.minute === option.minute}
-                    onPress={() => updateReminder({ enabled: true, hour: option.hour, minute: option.minute })}
-                  />
-                ))}
-              </View>
-            )}
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.audio.section}</UpperText>
-
-          <View style={[cardBase, styles.row]}>
-            <View style={styles.rowTextBlock}>
-              <Text style={styles.rowTitle}>{t.settings.audio.autoPlay}</Text>
-              <Text style={styles.rowSubtitle}>{t.settings.audio.autoPlayDescription}</Text>
-            </View>
-            <Switch
-              value={autoPlayEnabled}
-              onValueChange={setAutoPlayEnabled}
-              trackColor={{ false: colors.border.default, true: colors.brand.primary }}
-              thumbColor={colors.background.surface}
-            />
-          </View>
-
-          <View style={[cardBase, styles.row, styles.rateCard]}>
-            <Text style={styles.rowTitle}>{t.settings.audio.rate}</Text>
-            <View style={styles.rateOptions}>
-              {PLAYBACK_RATES.map((rate) => (
-                <SegmentOption key={rate} label={`${rate}x`} isActive={rate === playbackRate} onPress={() => setPlaybackRate(rate)} />
-              ))}
-            </View>
-          </View>
-        </View>
-
-        <LegalSection />
-
-        <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.data.section}</UpperText>
-          <Pressable style={[cardBase, styles.row]} onPress={handleResetData} disabled={isResetting}>
-            <View style={styles.rowTextBlock}>
-              <Text style={[styles.rowTitle, styles.dangerText]}>{t.settings.data.reset}</Text>
-              <Text style={styles.rowSubtitle}>{t.settings.data.resetDescription}</Text>
-            </View>
-            {isResetting ? (
-              <ActivityIndicator color={colors.feedback.error} />
-            ) : (
-              <Ionicons name="trash-outline" size={20} color={colors.feedback.error} />
-            )}
-          </Pressable>
-        </View>
+        <ListGroup>
+          <ListRow
+            icon="shield-checkmark-outline"
+            badgeColor={colors.text.secondary}
+            title={t.legal.section}
+            meta={copy.data.section}
+            onPress={() => navigation.navigate('SettingsPrivacy')}
+          />
+        </ListGroup>
       </ScrollView>
     </SafeAreaView>
   );
@@ -244,26 +116,9 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
 
 function createStyles(colors: Colors) {
   return {
-    scriptCard: { gap: spacing.sm },
     container: { flex: 1, backgroundColor: colors.background.primary },
     content: { padding: spacing.lg },
-    reminderCard: { gap: spacing.md },
-    section: { marginTop: spacing.xl, gap: spacing.md },
-    sectionTitle: {
-      fontFamily: fontFamily.semiBold,
-      fontSize: fontSize.caption,
-      color: colors.text.secondary,
-      letterSpacing: 0.4,
-    },
-    row: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const },
-    // flex:1 KULLANILMAZ: flexBasis 0 demek ve bu blok dikey (column) kartların
-    // içinde de kullanılıyor — orada yüksekliği sıfırlayıp başlığı görünmez
-    // yapıyordu (Hedef ve Sırpça yazım kartlarının başlıkları bu yüzden kayıptı).
-    rowTextBlock: { flexShrink: 1, paddingRight: spacing.md },
-    rowTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
-    rowSubtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary, marginTop: 2 },
-    rateCard: { flexDirection: 'column' as const, alignItems: 'stretch' as const, gap: spacing.sm },
-    rateOptions: { flexDirection: 'row' as const, gap: spacing.sm },
-    dangerText: { color: colors.feedback.error },
+    title: { marginBottom: spacing.lg },
+    gap: { height: spacing.lg },
   };
 }

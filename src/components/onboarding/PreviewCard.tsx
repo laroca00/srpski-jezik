@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
 import { useThemedStyles } from '@context/ThemeContext';
@@ -23,7 +23,7 @@ export function PreviewCard({ badge, word, caption, meaning }: PreviewCardProps)
 
   return (
     <View style={styles.card}>
-      {badge && <UpperText style={styles.badge}>{badge}</UpperText>}
+      {badge && <Label style={styles.badge}>{badge}</Label>}
       <Text style={styles.word}>{word}</Text>
       {caption && <Text style={styles.caption}>{caption}</Text>}
       {meaning && (
@@ -48,7 +48,6 @@ function createStyles(colors: Colors) {
     badge: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      letterSpacing: 1,
       color: colors.text.inverse,
       opacity: 0.55,
       marginBottom: spacing.sm,

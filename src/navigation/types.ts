@@ -34,6 +34,8 @@ export type LessonSessionMode = 'lesson' | 'grammar' | 'review' | 'level' | 'tes
 export type LessonsStackParamList = {
   /** Müfredat kökü: üniteler ve dersler. */
   Units: undefined;
+  /** Tek ünitenin sayfası: başlık + dersler. */
+  Unit: { unitId: string };
   /** Tek bir dersin tanıtımı — kelime listesi + başlat butonu. */
   LessonDetail: { lessonId: string };
   /**
@@ -93,11 +95,21 @@ export type QuizStackParamList = {
 // Bottom tabs — 4 tab: Home / Lessons / Quiz / Settings
 // ---------------------------------------------------------------------------
 
+export type SettingsStackParamList = {
+  SettingsHome: undefined;
+  SettingsProfile: undefined;
+  SettingsAppearance: undefined;
+  SettingsGoal: undefined;
+  SettingsReminder: undefined;
+  SettingsAudio: undefined;
+  SettingsPrivacy: undefined;
+};
+
 export type MainTabParamList = {
   HomeTab: NavigatorScreenParams<HomeStackParamList> | undefined;
   LessonsTab: NavigatorScreenParams<LessonsStackParamList> | undefined;
   QuizTab: NavigatorScreenParams<QuizStackParamList> | undefined;
-  SettingsTab: undefined;
+  SettingsTab: NavigatorScreenParams<SettingsStackParamList> | undefined;
 };
 
 /**
@@ -131,7 +143,10 @@ export type QuizStackScreenProps<T extends keyof QuizStackParamList> = Composite
   BottomTabScreenProps<MainTabParamList, 'QuizTab'>
 >;
 
-export type SettingsTabScreenProps = BottomTabScreenProps<MainTabParamList, 'SettingsTab'>;
+export type SettingsStackScreenProps<T extends keyof SettingsStackParamList> = CompositeScreenProps<
+  NativeStackScreenProps<SettingsStackParamList, T>,
+  BottomTabScreenProps<MainTabParamList, 'SettingsTab'>
+>;
 
 export type MainTabScreenProps<T extends keyof MainTabParamList> = BottomTabScreenProps<MainTabParamList, T>;
 

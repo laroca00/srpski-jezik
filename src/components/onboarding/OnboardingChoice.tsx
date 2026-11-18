@@ -1,4 +1,5 @@
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { LedgePressable } from '@components/common/LedgePressable';
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
@@ -14,7 +15,10 @@ interface OnboardingChoiceProps {
   kind?: 'radio' | 'checkbox';
 }
 
-/** Onboarding adımlarındaki seçim satırı — tüm adımlar aynı görsel dili kullansın diye tek yerde. */
+/**
+ * Onboarding adımlarındaki seçim satırı — tüm adımlar aynı görsel dili kullansın diye tek yerde.
+ * Basılabilir olduğu için eşikli; seçim kenarlık + eşik rengiyle, yüz opak kalır.
+ */
 export function OnboardingChoice({ title, description, isActive, onPress, kind = 'radio' }: OnboardingChoiceProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
@@ -29,8 +33,12 @@ export function OnboardingChoice({ title, description, isActive, onPress, kind =
         : 'square-outline';
 
   return (
-    <Pressable
-      style={[styles.choice, isActive && styles.choiceActive]}
+    <LedgePressable
+      faceColor={colors.background.surface}
+      borderColor={isActive ? colors.brand.primary : colors.border.default}
+      ledgeColor={isActive ? colors.brand.primary : colors.border.ledge}
+      borderRadius={radius.lg}
+      style={styles.choice}
       onPress={onPress}
       accessibilityRole={kind}
       accessibilityState={kind === 'radio' ? { selected: isActive } : { checked: isActive }}
@@ -41,7 +49,7 @@ export function OnboardingChoice({ title, description, isActive, onPress, kind =
         {description && <Text style={styles.description}>{description}</Text>}
       </View>
       <Ionicons name={icon} size={22} color={isActive ? colors.brand.primary : colors.border.strong} />
-    </Pressable>
+    </LedgePressable>
   );
 }
 
@@ -54,14 +62,6 @@ function createStyles(colors: Colors) {
       minHeight: minTouchSize,
       paddingVertical: spacing.sm,
       paddingHorizontal: spacing.md,
-      borderRadius: radius.lg,
-      borderWidth: 1,
-      borderColor: colors.border.default,
-      backgroundColor: colors.background.secondary,
-    },
-    choiceActive: {
-      borderColor: colors.brand.primary,
-      backgroundColor: colors.brand.accentLight,
     },
     textBlock: { flexShrink: 1, flexGrow: 1 },
     title: {
