@@ -121,3 +121,13 @@ Kelime, en az bir kez yanlış cevaplandıysa ya da atlandıysa zayıftır; **ar
 
 - İlerleme panelinde ilk 3 çift, `MistakesScreen`'de ilk 10. **Çiftler herkese görünür, "Hatalarını çalış" Pro** (`MISTAKES_QUIZ_ID`): çiftlerin iki tarafı + zayıf kelimeler, can harcamaz, can ödülü yok (can ödülü yalnızca Kişisel Pratik'te).
 - Sinyaller (beceri, karıştırma, konuşma) oturum sonunda tek transaction'da `recordLearningSignals` ile yazılır; can bitse de yazılır.
+
+## 482 Kelimelik Liste (14-16. üniteler)
+
+18 Kasım 2026'da liste 362 → **482** kelimeye çıktı: 6 yeni kategori, her biri 20 isim — `home` (ev, eşyalar, komšija), `animals`, `nature`, `countries` (ülkeler, şehirler, milliyetler, jezik, pasoš), `freetime` (spor, müzik, etkinlikler), `city` (taşıtlar, şehir yerleri, yol). Müfredatta **14. Ev ve Doğa, 15. Hayvanlar ve Boş Zaman, 16. Dünya ve Şehir** (her ünite 6 kelime dersi + tekrar; toplam 100 ders). Sona eklendikleri için mevcut ilerleme kilitlenmez.
+
+- **Hepsi isim:** dört hâl modülünün (akuzatif, lokativ, genitiv, instrumental) ve cinsiyetin bağımsız tablolarına girdiler; 338 ismin tamamı tablolarda. Yeni kategoriler `NOUN_CATEGORIES`'te, ders akışında cinsiyet aşaması alırlar.
+- **Tek yeni cinsiyet istisnası:** komšija (-a ama eril, deda gibi). Canlı eril isimler (`ANIMATE_IDS`): eril hayvanlar (psa, konja, miša), Srbin, Turčin, stranac, komšija.
+- **Yeni hâl istisnaları:** pas'ta kayan a (psa, psu, psom), centar → centra, pesak → peska, -et genişlemesi (drvo → drveta, ćebe → ćebeta), -i ile biten alıntılar (taksi → taksiju / taksija / taksijem, hobi aynı), put → putem, ses değişimine girmeyen mački / kokoški / patki, **sıfat gibi çekilen ülke adları** (u Turskoj, u Engleskoj, u Nemačkoj: lokativ -oj; genitif ve instrumental kurala uyar: Turske, Turskom).
+- **"na" alan yeni yerler** `NA_PLACE_IDS`'e eklendi (na terasi, na planini, na plaži, na trgu, na koncertu, na granici…); kelime sayfası ve genitivin "sa"sı bunu kullanır.
+- **Özel isimler** `proper` etiketi taşır: kelime sayfası hâl biçimlerini küçültmez ("u Srbiji"). Hâl quizleri yeni kategorileri henüz sormaz (cinsiyet sorar); istisna: beş yeni taşıt instrumentalin ulaşım kalıbına girdi (idem biciklom, putujem avionom).

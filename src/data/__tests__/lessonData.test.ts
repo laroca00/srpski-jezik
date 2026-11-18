@@ -6,9 +6,9 @@ import { STORIES } from '@data/storyData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('13 ünite ve 79 ders içerir', () => {
-    expect(UNITS).toHaveLength(13);
-    expect(ALL_LESSONS).toHaveLength(79);
+  it('16 ünite ve 100 ders içerir', () => {
+    expect(UNITS).toHaveLength(16);
+    expect(ALL_LESSONS).toHaveLength(100);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -47,8 +47,8 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('A1 listesi 362 kelime', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(362);
+    it('A1 listesi 482 kelime', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(482);
     });
   });
 
@@ -105,7 +105,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {
