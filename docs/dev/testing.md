@@ -36,6 +36,7 @@
 | `data/__tests__/readingData.test.ts` | Diyalog/hikâye bütünlüğü: iki dilde çeviri, Kiril gidiş-dönüş, sorulan replikte şıkların tekliği, kanıt cümlesi aralıkta, çeviri sorusuna yetecek dizilebilir cümle |
 | `services/__tests__/readingQuiz.test.ts` | Okuma alıştırması: replikler diyalog sırasıyla ve doğru bağlamla, anlama şıkları iki dilde, çeviri soruları farklı cümlelerle, seste kapalıyken dinleme yok, okuma kimlikleri kelime listesinde yok |
 | `utils/__tests__/adjective.test.ts` | 23 sıfatın **bağımsız üç cins tablosu** (kayan a, -e nötr, topla/teška/bela), sorunun ismin GERÇEK cinsiyetine uyması (deda, auto), anlamlı isim eşleşmesi, çoğul isim yok |
+| `utils/__tests__/genitive.test.ts` | 218 ismin **bağımsız genitif tablosu** (ses değişimi yok: banke; kayan a: petka, oca; deteta, stola, soli, çoğullar), gereksiz override yok, iz/sa = lokativin u/na, dört soru kalıbı, konu testinde her kalıptan en az 2, karışık quizde "Nema" yok. Mutasyonla sınandı: ses değişimi eklemek, kayan a’yı kaldırmak, ünsüz dişili -e yapmak, bir override silmek, deda kuralını bozmak testi kırıyor |
 | `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri |
 
 **Doğruluk tabloları kuraldan türetilmez, dil bilgisinden yazılır.** Testin değeri tam olarak bu: kural + istisna listesi bağımsız bir tabloyu üretebiliyor mu? Kural değişir ya da bir istisna düşerse test kırılır.

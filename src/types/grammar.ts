@@ -59,6 +59,8 @@ export interface NounGender {
   accusative?: string;
   /** Kuraldan türetilemeyen lokativ (sto → stolu, dete → detetu). */
   locative?: string;
+  /** Kuraldan türetilemeyen genitiv (sto → stola, dete → deteta). */
+  genitive?: string;
   /** Kuralın yanıldığı kelimelerde neden yanıldığını anlatan öğretim notu. */
   noteTr?: string;
   noteEn?: string;

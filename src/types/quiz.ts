@@ -16,6 +16,8 @@ export type QuizQuestionType =
   | 'accusative'
   /** Edat + boşluk ("Ja sam u ___") → ismin lokativi. */
   | 'locative'
+  /** Kalıp + boşluk ("Nema ___", "Dolazim iz ___") → ismin genitifi. */
+  | 'genitive'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'
