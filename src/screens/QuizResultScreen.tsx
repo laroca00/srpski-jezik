@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import Animated, { useAnimatedProps, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
+import { AnimatedIcon } from '@components/common/AnimatedIcon';
 import type { QuizStackScreenProps } from '@navigation/types';
 import { AnimatedCounter } from '@components/AnimatedCounter';
 import { ConfettiBurst } from '@components/ConfettiBurst';
@@ -104,7 +105,7 @@ export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'Qu
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={[styles.heroBand, { backgroundColor: heroColor }]}>
           <View style={styles.heroBody}>
-            <Ionicons name={heroIcon} size={28} color={colors.text.onAccent} />
+            <AnimatedIcon name={heroIcon} size={28} color={colors.text.onAccent} motion="pop" />
             <Text style={[textStyles.heading1, styles.heroTitle]}>{title}</Text>
             <Text style={styles.heroSubtitle}>{isPractice ? copy.practiceDone(PRACTICE_HEART_REWARD) : copy.quizResult}</Text>
           </View>

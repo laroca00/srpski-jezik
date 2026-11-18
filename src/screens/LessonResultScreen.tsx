@@ -3,6 +3,7 @@ import { Button } from '@components/common/Button';
 import { KilimBand } from '@components/KilimBand';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { AnimatedIcon } from '@components/common/AnimatedIcon';
 import type { LessonSessionMode, LessonsStackScreenProps } from '@navigation/types';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
@@ -49,10 +50,11 @@ export function LessonResultScreen({ route, navigation }: LessonsStackScreenProp
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={[styles.hero, { backgroundColor: passed ? colors.brand.primary : colors.background.secondary }]}>
           <View style={styles.heroBody}>
-          <Ionicons
+          <AnimatedIcon
             name={passed ? (mode === 'level' ? 'trophy' : 'checkmark-circle') : 'refresh-circle'}
             size={44}
             color={passed ? colors.text.onAccent : colors.text.secondary}
+            motion={passed ? (mode === 'level' ? 'rise' : 'pop') : 'wiggle'}
           />
           <Text style={[styles.heroTitle, passed && styles.onAccent]}>{heroTitle(t, mode, passed, level)}</Text>
           <Text style={[styles.heroSubtitle, passed && styles.onAccentSoft]}>

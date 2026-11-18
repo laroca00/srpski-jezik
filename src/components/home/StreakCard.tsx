@@ -1,5 +1,6 @@
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { AnimatedIcon } from '@components/common/AnimatedIcon';
 import { StreakWeek } from '@components/streak/StreakWeek';
 import { useStreakWeek } from '@hooks/useStreakWeek';
 import { fontFamily, fontSize } from '@design/typography';
@@ -32,7 +33,7 @@ export function StreakCard({ onPress }: { onPress: () => void }) {
     <Pressable style={styles.card} onPress={onPress} accessibilityRole="button" accessibilityLabel={`${copy.banner(streak)}. ${status.title}`}>
       <View style={styles.top}>
         <View style={[styles.flame, !streakDoneToday && styles.flameIdle]}>
-          <Ionicons name="flame" size={26} color={streakDoneToday ? colors.text.onAccent : colors.brand.secondary} />
+          <AnimatedIcon name="flame" size={26} color={streakDoneToday ? colors.text.onAccent : colors.brand.secondary} motion="flicker" playKey={streakDoneToday} />
         </View>
         <View style={styles.textBlock}>
           <Text style={styles.count}>{copy.banner(streak)}</Text>

@@ -3,6 +3,7 @@ import { Label } from '@components/common/Label';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeOut, ZoomIn } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
+import { AnimatedIcon } from '@components/common/AnimatedIcon';
 import { StreakWeek } from '@components/streak/StreakWeek';
 import { useStreakWeek } from '@hooks/useStreakWeek';
 import { fontFamily, fontSize } from '@design/typography';
@@ -54,7 +55,7 @@ function CelebrationBody({ celebration, onContinue }: { celebration: Celebration
           entering={ZoomIn.springify().damping(10)}
           style={[styles.badge, { backgroundColor: isStreak ? colors.brand.secondary : colors.brand.primary }]}
         >
-          <Ionicons name={isStreak ? 'flame' : 'star'} size={64} color={colors.text.onAccent} />
+          <AnimatedIcon name={isStreak ? 'flame' : 'star'} size={64} color={colors.text.onAccent} motion={isStreak ? 'flicker' : 'rise'} delay={120} />
         </Animated.View>
 
         {celebration.kind === 'streak' ? (

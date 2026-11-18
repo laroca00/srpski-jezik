@@ -3,6 +3,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
+import { AnimatedIcon } from '@components/common/AnimatedIcon';
 import type { HomeStackScreenProps } from '@navigation/types';
 import { ScreenContainer } from '@components/layout/ScreenContainer';
 import { Button } from '@components/common/Button';
@@ -49,7 +50,7 @@ export function StreakScreen({ navigation }: HomeStackScreenProps<'Streak'>) {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}>
         <View style={styles.hero}>
           <Animated.View style={[styles.flameCircle, !streakDoneToday && styles.flameCircleIdle, flameStyle]}>
-            <Ionicons name="flame" size={56} color={streakDoneToday ? colors.text.onAccent : colors.brand.secondary} />
+            <AnimatedIcon name="flame" size={56} color={streakDoneToday ? colors.text.onAccent : colors.brand.secondary} motion="flicker" playKey={streakDoneToday} />
           </Animated.View>
           <Text style={styles.bigNumber} accessibilityRole="header">
             {streak}
