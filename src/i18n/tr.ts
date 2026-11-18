@@ -137,11 +137,13 @@ export const tr = {
     },
     goal: {
       section: 'Hedef',
+      perDay: (count: number) => `Günde ${count} kelime`,
       title: 'Günlük kelime hedefi',
       description: 'Ana Sayfa’daki günlük ilerleme halkası bu hedefe göre dolar',
     },
     reminder: {
       section: 'Hatırlatma',
+      off: 'Kapalı',
       title: 'Günlük hatırlatma',
       description: 'Hedefin bitmediyse seçtiğin saatte kalan kelime sayısıyla hatırlatır; hedefi tamamladığın gün sessiz kalır',
       permissionTitle: 'Bildirim izni kapalı',

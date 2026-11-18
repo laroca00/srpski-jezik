@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeStackNavigator } from './HomeStackNavigator';
 import { LessonsStackNavigator } from './LessonsStackNavigator';
 import { QuizStackNavigator } from './QuizStackNavigator';
-import { SettingsScreen } from '@screens/SettingsScreen';
+import { SettingsStackNavigator } from './SettingsStackNavigator';
 import { TAB_BAR_HEIGHT, TabBar } from '@components/layout/TabBar';
 import type { MainTabParamList } from './types';
 
@@ -20,7 +20,7 @@ export function BottomTabNavigator() {
       <Tab.Screen name="HomeTab" component={HomeStackNavigator} />
       <Tab.Screen name="LessonsTab" component={LessonsStackNavigator} />
       <Tab.Screen name="QuizTab" component={QuizStackNavigator} />
-      <Tab.Screen name="SettingsTab" component={SettingsScreen} />
+      <Tab.Screen name="SettingsTab" component={SettingsStackNavigator} />
     </Tab.Navigator>
   );
 }

@@ -125,11 +125,13 @@ export const en: Messages = {
     },
     goal: {
       section: 'Goal',
+      perDay: (count: number) => `${count} words a day`,
       title: 'Daily word goal',
       description: 'The daily progress ring on the Home screen fills up towards this goal',
     },
     reminder: {
       section: 'Reminder',
+      off: 'Off',
       title: 'Daily reminder',
       description: 'If your goal isn’t done, reminds you at the chosen time with the words left; stays quiet on days you finish',
       permissionTitle: 'Notifications are off',

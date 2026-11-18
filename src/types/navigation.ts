@@ -12,7 +12,8 @@ export type {
   HomeStackScreenProps,
   LessonsStackScreenProps,
   QuizStackScreenProps,
-  SettingsTabScreenProps,
+  SettingsStackParamList,
+  SettingsStackScreenProps,
   MainTabScreenProps,
   AppScreenParams,
 } from '@navigation/types';
