@@ -34,6 +34,8 @@ export type LessonSessionMode = 'lesson' | 'grammar' | 'review' | 'level' | 'tes
 export type LessonsStackParamList = {
   /** Müfredat kökü: üniteler ve dersler. */
   Units: undefined;
+  /** Tek ünitenin sayfası: başlık + dersler. */
+  Unit: { unitId: string };
   /** Tek bir dersin tanıtımı — kelime listesi + başlat butonu. */
   LessonDetail: { lessonId: string };
   /**

@@ -1,5 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { UnitsScreen } from '@screens/UnitsScreen';
+import { UnitScreen } from '@screens/UnitScreen';
 import { LessonDetailScreen } from '@screens/LessonDetailScreen';
 import { LessonQuizScreen } from '@screens/LessonQuizScreen';
 import { LessonResultScreen } from '@screens/LessonResultScreen';
@@ -37,6 +38,7 @@ export function LessonsStackNavigator() {
       }}
     >
       <Stack.Screen name="Units" component={UnitsScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="Unit" component={UnitScreen} />
       <Stack.Screen name="LessonDetail" component={LessonDetailScreen} options={{ title: t.nav.lesson }} />
       <Stack.Screen name="LessonQuiz" component={LessonQuizScreen} options={{ headerShown: false }} />
       <Stack.Screen
