@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the app behaves wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Lessons → Unit 3
+        2. Start the review lesson
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and build
+      placeholder: Pixel_7 emulator, Expo Go / release APK v1.0.0
+  - type: dropdown
+    id: language
+    attributes:
+      label: Interface language and script
+      multiple: true
+      options: [Turkish, English, Latin, Cyrillic, Both scripts]
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs

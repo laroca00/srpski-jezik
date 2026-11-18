@@ -1,0 +1,20 @@
+name: Feature or content
+description: A new feature, grammar topic, lesson or word list
+labels: [feature]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What the learner can't do today
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What it should look like. For grammar, include example forms and known exceptions.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Out of scope
+      description: What this deliberately does not cover.

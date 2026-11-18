@@ -1,0 +1,47 @@
+# Testler
+
+> Proje notlarından taşındı (18 Kasım 2026). Sayılar yazıldıkları tarihe aittir.
+
+## Testler
+
+`npm test` — 30 dosya, 700 test. Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
+
+| Dosya | Neyi sabitler |
+|---|---|
+| `utils/__tests__/transliterate.test.ts` | 130 kelime + örnek cümlede gidiş-dönüş kayıpsızlığı, digraflar, istisnalar |
+| `data/__tests__/nounData.test.ts` | 165 ismin **bağımsız doğruluk tablosu** (153 kural + 12 istisna), isim sayılan her kelimenin tabloda olması, "Sto" ikiliği |
+| `data/__tests__/conjugationData.test.ts` | 150 biçim, düzensizler, örnek cümlelerle çapraz doğrulama |
+| `data/__tests__/lessonData.test.ts` | Müfredat kapsamı: 130 kelimenin tamamı bir derste geçiyor mu |
+| `services/__tests__/lessonService.test.ts` | Kilit türetme kuralı |
+| `services/__tests__/quizService.test.ts` | `generateQuizGroups` değişmezleri (zamir↔cevap uyumu dâhil) |
+| `utils/__tests__/pastTense.test.ts` | 25 fiilin ortacı, "jeso" tuzağı, özne uyumu tablosu |
+| `utils/__tests__/accusative.test.ts` | 55 + 61 ismin **bağımsız akuzatif tabloları** (brata, oca, dedu, roditelje) + örnek cümlelerle çapraz doğrulama ("Zatvori vrata", *vratu değil) |
+| `utils/__tests__/answerMatch.test.ts` | Yazma puanlaması: işaret eksikliği, đ→dj/d, Kiril girdi, kısa kelimede tolerans yok |
+| `utils/__tests__/streak.test.ts` | Seri + koruma harcama/kazanma, açılışın seriyi uzatmaması, hafta şeridi, yerel tarih (UTC hatası), ay/yıl sınırı |
+| `utils/__tests__/xpCalculator.test.ts` | Artan seviye eşikleri |
+| `utils/__tests__/premium.test.ts` | Pro hakkının süresi, 7 günlük deneme, günlük sayaç sıfırlama, ders/konuşma sınırları, seviye 4-5 kilidi, euro biçimi |
+| `utils/__tests__/skills.test.ts` | Az kanıtta düşük puan, yakın geçmişin ağırlığı, tip→beceri eşlemesi, seviye ortalaması, geri bildirim önceliği |
+| `utils/__tests__/confusions.test.ts` | Karıştırılan kelime tespiti (iki dilde, dilbilgisi hariç), yönsüz çift sıralaması |
+| `data/__tests__/legal.test.ts` | Yasal metinlerin TR/EN eşliği, doldurulmamış yer tutucu yok, deneme/fiyatın koddakiyle aynı olması |
+| `utils/__tests__/weakWords.test.ts` | Zayıflık ve "2 doğruyla mezuniyet" kuralı, sıralama |
+| `utils/__tests__/reminder.test.ts` | Hatırlatma planı (hedef bittiyse bugün sessiz) + cümle parçalayıcı |
+| `utils/__tests__/session.test.ts` | Oturum motoru: yanlış sona eklenir, ilerleme yalnız doğruda dolar, can biter, ses düşürme |
+| `utils/__tests__/hearts.test.ts` | Can dolumu, çapa, pratik ödülü, saat geri alma |
+| `utils/__tests__/memory.test.ts` | 1-2-4-7-14-30 merdiveni, yanlışta iki kutu geri, zorluk çarpanı, tekrar takvimi, hafıza gücü, pratik sıralaması, seviye profilleri |
+| `utils/__tests__/exerciseFeedback.test.ts` | Geri bildirim paneli metni |
+| `utils/__tests__/alphabetQuiz.test.ts` | Harf soruları (tuzak harf şıklarda) + 5 dilbilgisi konu testinin 12 soru/doğru tip değişmezleri |
+| `utils/__tests__/timedMatch.test.ts` | Hızlı tur tahtası (tekrar yok, aynı anlam iki kez yok — iki dilde) |
+| `i18n/__tests__/i18n.test.ts` | TR/EN sözlük anahtar eşliği, boş metin yok, tekil/çoğul |
+| `data/__tests__/englishContent.test.ts` | İngilizce içerik eşliği: örnek cümleler, ders/kategori adları, not alanları |
+| `data/__tests__/readingData.test.ts` | Diyalog/hikâye bütünlüğü: iki dilde çeviri, Kiril gidiş-dönüş, sorulan replikte şıkların tekliği, kanıt cümlesi aralıkta, çeviri sorusuna yetecek dizilebilir cümle |
+| `services/__tests__/readingQuiz.test.ts` | Okuma alıştırması: replikler diyalog sırasıyla ve doğru bağlamla, anlama şıkları iki dilde, çeviri soruları farklı cümlelerle, seste kapalıyken dinleme yok, okuma kimlikleri kelime listesinde yok |
+| `utils/__tests__/adjective.test.ts` | 23 sıfatın **bağımsız üç cins tablosu** (kayan a, -e nötr, topla/teška/bela), sorunun ismin GERÇEK cinsiyetine uyması (deda, auto), anlamlı isim eşleşmesi, çoğul isim yok |
+| `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri |
+
+**Doğruluk tabloları kuraldan türetilmez, dil bilgisinden yazılır.** Testin değeri tam olarak bu: kural + istisna listesi bağımsız bir tabloyu üretebiliyor mu? Kural değişir ya da bir istisna düşerse test kırılır.
+
+**Veritabanına dokunulmaz.** `test/mocks/expo-sqlite.js` yalnızca import zincirinin Node altında çökmemesini sağlar. Sahte, açma denemesinde sessizce boş nesne dönmek yerine **gürültülü şekilde hata verir** — bir test farkında olmadan veritabanına uzanırsa bunun görünmesi isteniyor. Veritabanı davranışı test edilecekse bu sahte YETMEZ; entegrasyon testi ve gerçek cihaz gerekir.
+
+**Jest alias'ları `jest.config.js`'te tekrarlanır.** Metro `tsconfig.json` path'lerini native destekler, Jest desteklemez — biri değişirse diğeri de değişmeli.
+
+Yeni testler (29 Eylül) de mutasyonla doğrulandı: akuzatifte -a→-u'yu cinsiyete bakmadan uygulamak ("vratu"), koruma harcamayı silmek, gramer kotasını 1'e indirmek ve kısa kelimede yazım toleransı açmak dördü de ilgili testleri kırdı. (Akuzatifteki çoğul-only dalını silmek hiçbir testi kırmadı: bugünkü veride o dal eşdeğer, "vrata" nötr olduğu için zaten değişmiyor. Savunma amaçlı duruyor.) İlk turdaki doğrulama: çekim sorusunda zamir/cevap uyumunu bozmak, digraf sıralamasını kaldırmak ve bir cinsiyet istisnasını silmek — üçü de ilgili testleri kırdı.

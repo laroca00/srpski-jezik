@@ -1,97 +1,97 @@
 # Srpski Jezik
 
-Sıfırdan başlayan Türkçe ve İngilizce konuşanlar için A1 seviyesi Sırpça öğrenme uygulaması. React Native + Expo, tamamen çevrimdışı çalışır: içerik uygulamayla birlikte gelir, ilerleme cihazda SQLite'ta tutulur, sunucu yoktur.
+An A1 Serbian course for Turkish and English speakers starting from zero. Built with React Native + Expo and fully offline: content ships with the app, progress lives on the device in SQLite, and there is no server.
 
-## Özellikler
+## Features
 
-- **Müfredat:** 10 ünite, 63 ders, 300 kelime (15 kategori). Kilit durumu saklanmaz, ders sırasından türetilir.
-- **Dilbilgisi modülleri:** Kiril alfabesi, şimdiki zaman çekimi, isim cinsiyeti, akuzatif, geçmiş zaman (perfekat), sıfat uyumu. Her biri kural ekranı ve 12 soruluk konu testiyle biter.
-- **Alıştırma oturumu:** 17 soru tipi (çoktan seçmeli, yazma, dikte, cümle kurma, kelime bankası, dinle-diz, diyalog, okuma anlama…). Yanlış soru kuyruğun sonuna eklenir, oturum her soru doğru bilinince biter.
-- **Aralıklı tekrar:** 1 · 2 · 4 · 7 · 14 · 30 günlük kutular, zorlanılan kelimeler için kısalan aralık, kişisel pratik.
-- **Okuma:** durum diyalogları ve kısa hikâyeler, cümleye dokununca ses + çeviri.
-- **Sözlük:** çekimli biçimle arama ("idem" → ići, "kafu" → kafa), işaret/alfabe duyarsız.
-- **Latin / Kiril:** içerik yalnızca Latin tutulur, Kiril gösterim kayıpsız transliterasyonla türetilir.
-- **Türkçe / İngilizce arayüz**, açık/koyu tema, seri + koruma, günlük hedef ve yerel hatırlatma bildirimleri.
+- **Curriculum:** 11 units, 75 lessons, 362 words in 18 categories. Lock state is never stored; it is derived from lesson order.
+- **Grammar modules:** Cyrillic alphabet, present tense, noun gender, accusative, locative, past tense (perfekat), adjective agreement. Each one has a rule screen and ends with a 12-question topic test.
+- **Practice sessions:** 17 question types (multiple choice, typing, dictation, sentence building, word bank, listen-and-order, dialogue, reading comprehension…). A wrong answer goes to the back of the queue, and the session ends once every question has been answered correctly.
+- **Spaced repetition:** 1 · 2 · 4 · 7 · 14 · 30 day boxes, shorter intervals for words you struggle with, and a personal practice mode.
+- **Reading:** situational dialogues and short stories; tap a sentence for audio and a translation.
+- **Dictionary:** search by inflected form ("idem" → ići, "kafu" → kafa), insensitive to diacritics and alphabet.
+- **Latin / Cyrillic:** content is stored in Latin only; Cyrillic is derived with lossless transliteration.
+- **Turkish / English interface**, light and dark themes, streaks with freezes, a daily goal and local reminder notifications.
 
-## Teknoloji
+## Stack
 
-| Alan | Seçim |
+| Area | Choice |
 |---|---|
 | Framework | Expo SDK 57 (React Native 0.86, React 19, New Architecture) |
-| Dil | TypeScript, strict |
-| Navigasyon | React Navigation v7 (Bottom Tabs + Native Stack) |
-| Depolama | `expo-sqlite` (şema sürümü `PRAGMA user_version` ile) |
-| Animasyon | Reanimated 4 + `react-native-worklets`, Gesture Handler |
-| Ses | `expo-audio` (kayıt) + `expo-speech` (TTS yedeği) |
-| Test | Jest (`jest-expo`) |
+| Language | TypeScript, strict |
+| Navigation | React Navigation v7 (Bottom Tabs + Native Stack) |
+| Storage | `expo-sqlite` (schema version via `PRAGMA user_version`) |
+| Animation | Reanimated 4 + `react-native-worklets`, Gesture Handler |
+| Audio | `expo-audio` (recordings) + `expo-speech` (TTS fallback) |
+| Tests | Jest (`jest-expo`) |
 
-Global state kütüphanesi bilinçli olarak yok: kalıcı her şey SQLite'ta, ekranlar hook'larla (`useProgress`, `useSettings`…) okur. Aynı verinin ikinci bir kopyası senkronizasyon hatası kaynağı olurdu.
+There is deliberately no global state library. Everything persistent is in SQLite and screens read it through hooks (`useProgress`, `useSettings`…). A second copy of the same data would only be a source of sync bugs.
 
-## Kurulum
+## Getting started
 
-Gereksinimler: Node 20+ (24 ile geliştiriliyor), npm.
+Requirements: Node 20+ (developed on 24), npm.
 
 ```bash
 npm install
 npx expo start
 ```
 
-Telefondaki **Expo Go** ile QR kodu okutmak yeterli (aynı Wi-Fi). Projedeki bütün native modüller Expo Go'da hazır geldiği için development build gerekmez.
+Scan the QR code with **Expo Go** on your phone (same Wi-Fi). Every native module in the project ships with Expo Go, so no development build is needed.
 
-### Android derlemesi
+### Android builds
 
-JDK 21 ve Android SDK gerekir.
+Requires JDK 21 and the Android SDK.
 
 ```bash
-npx expo prebuild --platform android   # app.json değiştiyse
-npx expo run:android                    # emülatör / cihaz
+npx expo prebuild --platform android   # after changing app.json
+npx expo run:android                    # emulator / device
 
 cd android
 ./gradlew assembleRelease               # APK
-./gradlew bundleRelease                 # Play için AAB
+./gradlew bundleRelease                 # AAB for Play
 ```
 
-Release imzası `plugins/withReleaseSigning.js` ile eklenir; anahtar depo dışında durur (`~/.srpski-signing/upload.jks`, şifreler `~/.gradle/gradle.properties` içinde `SRPSKI_UPLOAD_*`). Anahtar yoksa derleme debug imzasına düşer.
+Release signing is added by `plugins/withReleaseSigning.js`; the key lives outside the repo (`~/.srpski-signing/upload.jks`, passwords in `~/.gradle/gradle.properties` as `SRPSKI_UPLOAD_*`). Without the key the build falls back to debug signing.
 
-`android/` prebuild çıktısıdır, elle düzenlenmez; native değişiklik config plugin olarak yazılır.
+`android/` is prebuild output and is never edited by hand; native changes are written as config plugins.
 
-### Komutlar
+### Scripts
 
 ```bash
-npm test             # birim testleri
+npm test             # unit tests
 npm run type-check   # tsc --noEmit
 npm run lint         # expo lint
 ```
 
-## Proje yapısı
+## Project layout
 
 ```
 src/
   components/   common · layout · flashcard · quiz · reading · home
-  screens/      route başına tek dosya
-  navigation/   RootNavigator, sekme ve stack tanımları
-  services/     SQLite erişimi ve domain servisleri (ilerleme, quiz, ses, bildirim…)
-  hooks/        servislerin React tarafı
-  context/      tema, ayarlar, ses, gamification, dil
-  data/         salt okunur içerik (kelimeler, müfredat, dilbilgisi, okuma metinleri)
-  utils/        saf kurallar (transliterasyon, cinsiyet, akuzatif, aralıklı tekrar, oturum motoru…)
-  i18n/         tr / en sözlükleri
-scripts/        ses üretimi, yasal metin dışa aktarma, marka görselleri
-plugins/        Expo config plugin'leri
-docs/           mağaza ve yasal belgeler
+  screens/      one file per route
+  navigation/   RootNavigator, tab and stack definitions
+  services/     SQLite access and domain services (progress, quiz, audio, notifications…)
+  hooks/        the React side of the services
+  context/      theme, settings, audio, gamification, locale
+  data/         read-only content (words, curriculum, grammar, reading texts)
+  utils/        pure rules (transliteration, gender, cases, spaced repetition, session engine…)
+  i18n/         tr / en dictionaries
+scripts/        audio generation, legal text export, brand assets
+plugins/        Expo config plugins
+docs/           store and legal documents, developer notes (docs/dev, in Turkish)
 ```
 
-İçerik koddan ayrıdır: yeni kelime eklemek için `src/data/vocabularyData.json` yeterli. İçerik veritabanına kopyalanmaz, her açılışta bundle'dan okunur.
+Content is separate from code: adding a word only takes an entry in `src/data/vocabularyData.json`. Content is never copied into the database; it is read from the bundle on every launch.
 
-## Testler
+## Tests
 
-Testler saf mantığa odaklanır: dilbilgisi verisi, kural türetmeleri ve soru üretimi. Cinsiyet, akuzatif, çekim ve sıfat testleri kuraldan türetilmeyen bağımsız doğruluk tablolarına karşı çalışır; kural ya da istisna listesi bozulursa test kırılır.
+Tests cover pure logic: grammar data, rule derivations and question generation. The gender, case, conjugation and adjective tests run against truth tables written independently of the rules, so a broken rule or a dropped exception fails a test.
 
-Veritabanı birim testlerde açılmaz: `test/mocks/expo-sqlite.js` bir test farkında olmadan veritabanına uzanırsa hata verir.
+Unit tests never open the database: `test/mocks/expo-sqlite.js` throws if a test reaches for it by accident.
 
-## Telaffuz sesleri
+## Pronunciation audio
 
-Ses varsayılan olarak cihazın TTS motorundan (`sr-RS`) gelir. Kayıtlı MP3 kullanmak için:
+By default audio comes from the device's TTS engine (`sr-RS`). To use recorded MP3s:
 
 ```bash
 cp .env.example .env                      # GOOGLE_TTS_API_KEY
@@ -99,4 +99,8 @@ node scripts/generate-audio.js
 node scripts/apply-audio-urls.js --base-url https://<bucket>/audio
 ```
 
-İndirilen dosyalar cihazda önbelleğe alınır, 30 günden eskileri açılışta temizlenir.
+Downloaded files are cached on the device; files older than 30 days are removed at launch.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits and pull requests.

@@ -1,0 +1,95 @@
+# Dilbilgisi modülleri
+
+> Proje notlarından taşındı (18 Kasım 2026). Sayılar yazıldıkları tarihe aittir.
+
+## Kiril Desteği (iki alfabe)
+
+Sırpça dijgrafik bir dildir: Latin (abeceda) ve Kiril (azbuka) yazımlarının ikisi de resmîdir ve **birebir, kayıpsız** eşleşir.
+
+**Tek kaynak kuralı:** Kelime verisi yalnızca **Latin** yazımı tutar. `vocabularyData.json`'a Kiril alanı EKLENMEZ — Kiril gösterimi `utils/transliterate.ts` ile anında türetilir. Böylece yeni kelime eklemek Kiril tarafında iş çıkarmaz ve iki alanın birbirinden kayması imkânsızdır.
+
+- `utils/transliterate.ts` — 30 harflik çift tablosu (tek doğruluk kaynağı) + `toCyrillic`/`toLatin`. Digraf'lar (Dž/Lj/Nj → Џ/Љ/Њ) tek harftir ve çeviri kuralları **uzunluğa göre azalan** sırada uygulanır, yoksa "nj" yanlışlıkla "нј" olur. Tamamı büyük yazım (DŽEM → ЏЕМ) ayrıca eşlenir; alfabe dışı karakterler (boşluk, "?", rakam) korunur.
+- `DIGRAPH_EXCEPTIONS` — "nadživeti" (над-живети), "injekcija" (ин-јекција) gibi dž/lj/nj'nin digraf OLMADIĞI kelimeler. Kural tabanlı çözülemez, kelime kelime bilinir. Mevcut 130 kelimede böyle bir kelime yok; liste büyürse buraya eklenmeli.
+- `data/alphabetData.ts` — öğretim içeriği (Türkçe okunuş ipucu, tuzak notu, örnek kelime). Kiril karşılıklarını tekrar yazmaz, çift tablosundan çeker. Harfler Türkçe konuşana göre 3 gruba ayrılır: **same** (7 harf, bedava), **false_friend** (8 harf — В=v, С=s, Р=r, Н=n, У=u, Х=h, И=i, З=z; hataların çoğu buradan), **new** (15 harf).
+- `ScriptPreference` = `latin` | `cyrillic` | `both`, settings tablosunda `script.preference` anahtarıyla. Varsayılan **latin**: A1 öğrencisi uygulamayı ilk açtığında okuyamadığı bir alfabeyle karşılaşmamalı. Tercih onboarding'in son adımında **mutlaka sorulur** (atlanacak zorunlu soru olmadığı için "Atla" butonu yok). Onboarding `SettingsProvider`'ın dışında render edildiği için seçim yerel state'te tutulur ve `onboardingService.completeOnboarding` ile, provider mount edilmeden önce yazılır; aksi hâlde provider ilk okumada varsayılanı görürdü.
+- `useScriptPreference()` ayrı bir provider açmaz, **SettingsContext üzerine** kuruludur — tercih değişince Sırpça metin gösteren tüm ekranların yeniden render olması gerekiyor, context bunu zaten sağlıyor.
+- `<SerbianText>` — Sırpça metin gösteren ortak bileşen. **Sadece gösterim katmanıdır:** cevap karşılaştırma, arama ve eşleştirme her zaman Latin kaynak değeriyle yapılır, aksi halde Kiril moduna geçen kullanıcının doğru cevapları yanlış sayılır.
+- `script_match` quiz tipi — soru kökü Kiril, şıklar Latin. Kullanıcının tercihinden **bağımsız olarak** sabittir (Kiril modunda şıkları da Kiril göstermek soruyu anlamsızlaştırır) ve yalnızca tercih `latin` DEĞİLKEN üretilir; Latin kullanıcıya hiç görmediği bir alfabeyi sormak cezalandırma olur. `QuizScreen` tercih yüklenene kadar bekler, çünkü `useQuiz` soruları ilk render'da bir kere üretir.
+
+## Fiil Çekimi (şimdiki zaman)
+
+25 A1 fiilinin altı kişilik prezent çekimi — 150 biçim, `data/conjugationData.ts`.
+
+**Neden Kiril'deki gibi kuraldan türetilmiyor:** 25 fiilin 8'i düzensiz ya da gövde değiştiriyor (`Biti→sam`, `Ići→idem`, `Moći→mogu`, `Jesti→jedem`, `Piti→pijem`, `Doći→dođem`, `Pisati→pišem`, `Kupovati→kupujem`). 17 fiil için kural yazıp 8 istisnayı elle girmek, 150 biçimi doğrudan yazmaktan ne daha kısa ne daha güvenli olurdu. Türetme Kiril'de 130 kelimeyi kurtardığı için değerliydi; bu ölçekte sadece hata yüzeyi açıyor. **Kural mı yazılacak elle mi girilecek, ölçeğe bakılarak karar verilir.**
+
+- Veri veritabanına YAZILMAZ, bundle'dan `wordId` ile okunur (`getConjugation`). Bu tercih Realm döneminde bir seed tuzağından doğdu (seed koleksiyon boş değilse erken dönüyordu, yani JSON'a eklenen yeni alan mevcut kurulumlara hiç ulaşmıyordu); SQLite'a geçişte aynı kural **tüm** bundled içeriğe uygulandı (bkz. Veri Kalıcılığı) ve tuzak kökten kalktı.
+- `ConjugationScreen` fiilleri **sınıfa göre** gruplar (-am / -im / -em / düzensiz), düzensiz ve gövde değiştirenleri ayrıca rozetler. Sınıf öğretim kalıbını, rozet "neyi ezberlemem gerek" sorusunu yanıtlar.
+- `script_match` gibi `conjugation` de yeni bir quiz tipidir. **Dikkat dağıtıcılar aynı fiilin başka kişileridir**, başka fiillerden değil — öğrencinin zorlandığı yer kişi ekleri (-m/-š/-mo/-te), hangi fiil olduğu değil.
+- Yalnızca kelime havuzunda çekimi olan fiil varsa üretilir (`includeConjugation`); çekimi olmayan kelimeye denk gelirse builder null döner ve `multiple_choice` yedeğine düşülür.
+- Flashcard'ın arka yüzü fiilse çekim özeti gösterir (ja/ti/on) — ayrı ekrana gitmeden temas anında öğretir.
+
+**Frekans:** eski "frekans notu" (çekim 12 soruda en fazla 1 kez) artık geçerli değil. 29 Eylül'de soru dağılımı yeniden yazıldı, bkz. Soru Dağılımı.
+
+## İsim Cinsiyeti (rod)
+
+Sırpçada isim cinsiyeti büyük ölçüde son harften okunur: ünsüz → eril, -a → dişil, -o/-e → nötr.
+
+**Türetme yeniden kazandı:** 165 ismin **153'ü kuralla** doğru çözülüyor, yalnızca **12'si** istisna olarak yazılı (ilk 67 isimde 61/6; 8-10. ünitelerin 61 isminde 55/6; durum kategorilerinin 37 isminde 37/0). Fiil çekiminde tersi geçerliydi (8/25 düzensiz olduğu için elle yazıldı) — ölçüt her seferinde aynı: *kural kaç kelimeyi kurtarıyor.*
+
+- `utils/gender.ts` saf kuralı, `data/nounData.ts` hangi kelimelerin isim olduğunu ve istisnaları tutar.
+- **İstisnalar wordId ile anahtarlanır, kelime metniyle DEĞİL:** veride "Sto" iki kez geçiyor — `objects_006` masa (eril isim), `numbers_013` yüz (sayı, isim bile değil). Metne göre anahtarlansaydı sayıya masanın cinsiyeti uygulanırdı.
+- Kelime verisinde sözcük türü alanı yok. İsimler `food` + `objects` kategorilerinin tamamı ve `numbers` içinden elle seçilmiş 12 gerçek isimdir; sayılar (jedan, dva) ve zarflar (danas, sutra) dışarıda — onlara cinsiyet sormak yanlış olurdu.
+- 6 istisna: `So` (-o ama dişil), `Auto`/`Sto` (-o ama eril), `Vrata` (-a ama nötr çoğul), `Naočare` (-e ama dişil çoğul), `Ponoć` (ünsüz ama dişil). İkisi **pluralia tantum** — tekili yok, ayrıca işaretlenir.
+- Renkler tek yerde: `GenderBadge.genderColor`. Marka yeşili (brand) kasıtlı kullanılmadı — o renk "doğru/ilerleme" anlamı taşıyor, cinsiyet ayrımına karışmamalı.
+- `gender` quiz tipinde şıklar her zaman üç rod'un tamamı; dikkat dağıtıcı seçmeye gerek yok. Yanlış cevapta kural mı istisna mı olduğu açıklanır — istisna kelimede açıklamasız doğru cevap hiçbir şey öğretmez.
+
+## Akuzatif (nesne hâli)
+
+"Pijem kafu": geçişli fiilin nesnesi. `utils/accusative.ts` saf kuralı, cinsiyet `nounData`'dan gelir (tekrar yazılmaz).
+
+**Kural ezici farkla kazandı:** A1 tekilde biçim değiştiren TEK grup -a ile biten dişil isimler (kafa → kafu). Cansız eril, nötr, -a ile bitmeyen dişil (so, ponoć) ve çoğul-only isimler (vrata, naočare) değişmez. Yiyecek + eşyadaki 55 ismin hiçbiri istisna listesi gerektirmedi. **Aile kelimeleriyle (8. ünite) canlı eril isimler geldi:** canlılık `nounData.ANIMATE_IDS`'te (brat → brata, sin → sina, prijatelj → prijatelja); -a ile biten eril isim dişil gibi -u alır (deda → dedu, kural); kuralın çözemediği iki biçim veride yazılı (`ACCUSATIVE_OVERRIDES`: otac → oca kayan a, roditelji → roditelje eril çoğul). **Kelime sayfası her ismin akuzatifini gösterir** — bu yüzden canlılık bilgisi olmadan aile isimleri eklenseydi sayfada "Otac → otac" yazacaktı; `toAccusative`'e her zaman `getNounGender`'ın tam sonucu verilir.
+
+- **Asıl tuzak "vrata":** -a ile bitiyor ama nötr çoğul, *vratu olmaz. Test bunu hem bağımsız tabloyla hem örnek cümleyle ("Zatvori vrata") sabitler, dikkat dağıtıcılarda da -u biçimi bulunur.
+- `accusative` quiz tipi ismin türüne göre fiille sorulur (`quizService.accusativeKind`): yiyecek/eşya/kıyafet → Imam/Vidim/Tražim/Kupujem; aile → Imam/Vidim/Tražim ("Kupujem brata" saçma); yerler → yalnızca Tražim. **Zaman isimleri ve vücut bölümleri sorulmaz:** "Imam ponoć", "Kupujem glavu" anlamsız.
+- Dikkat dağıtıcılar aynı ismin başka ekleridir (-u/yalın/-a/-e/-i). 2 harflik gövdeler (so → su, sa) gerçek ama alakasız kelimeler ürettiği için elenir; bu yüzden "So" quizde sorulmaz, yalnızca ekranda anlatılır.
+- Cevaptan sonra `explanationTr` kuralı gösterir; değişmeyen isimde açıklamasız doğru cevap bir şey öğretmez (cinsiyet modülündeki ilkeyle aynı).
+- `QuestionConjugation` bileşenini paylaşır (üçüncü kullanıcısı): yapı aynı, yönerge parametreli.
+
+## Lokativ (bulunma hâli)
+
+"Živim u Beogradu", "Pekar radi u pekari": Gde? sorusunun cevabı ve "o + isim". `utils/locative.ts` saf kuralı, cinsiyet `nounData`'dan; müfredatta `u11_loc`, ekran `LocativeScreen`.
+
+- **Kural kazandı: 218 ismin 195'i.** Eril/nötr → -u; -a ile biten dişil (ve deda) → -i, gövde k/g/h ise ses değişir (banka → banci, knjiga → knjizi); ünsüzle biten dişil → -i; çoğul-only → -ima / -ama; -ac'ta kayan a düşer (novac → novcu).
+- **23 biçim veride** (`nounData.LOCATIVE_OVERRIDES`): -ak'taki kayan a (petak → petku ama oblak → oblaku, kuralla ayrılamaz), dete → detetu, sto → stolu, posao → poslu, değişime girmeyen baka → baki, ćerka → ćerki. Test gereksiz override'ı yakalar.
+- **u / na kuralla çözülmez:** `data/locativeData.ts` → `NA_PLACE_IDS` (na pijaci, na fakultetu, na stanici…); listede olmayan her yer "u". Aynı dosyada `WORKPLACES` (meslek → iş yeri).
+- `locative` quiz tipi `QuestionConjugation` desenini paylaşır. Yer isimleri edatıyla ("Ja sam u ___", iş yerinde "Pekar radi u ___"), öteki isimler "Pričamo o ___" ile sorulur; zaman, vücut, hava isimleri sorulmaz. **Karışık quizde yalnızca yer isimleri** lokativ alır ("o" kalıbı her isme uyduğu için öteki tipleri boğardı); konu testi (12 soru, en az 8'i yer) ikisini de sorar. Şıklarda asıl tuzaklar: *banki (ses değişimi yok), školu (akuzatif), yalın hâl.
+- İki kelimelik isim ("Glavno jelo") sorulmaz: sıfat da çekilir.
+- Kelime sayfası lokativi edatıyla gösterir; sözlük "banci" → Banka, "stolu" → Sto bulur.
+
+## Sıfat Uyumu
+
+"nov telefon / nova knjiga / novo jaje": sıfat ismin cinsiyetine uyar. Kural `utils/adjective.ts`'te, hangi kelimenin sıfat olduğu, isim eşleşme türü ve istisnalar `data/adjectiveData.ts`'te. Müfredatta 9. ünitede `u9_adj` (sıfat derslerinden önce); kural ekranı `AdjectiveScreen`, konu testi 12 soru (en az 2 düzensiz sıfat).
+
+- **Kural yine kazandı: 23 sıfatın 20'si.** Eril = sözlük biçimi, dişil -a, nötr -o. Kuralın içinde iki ses olayı: **kayan a** (iki heceli -an/-ar/-ak: dobar → dobra, srećan → srećna; tek heceli star/lak düşmez) ve **palatalden sonra nötr -e** (loš → loše). Veride yazılı 3 istisna: topao → topla, težak → teška (ž, k'den önce š olur), beo → bela.
+- **Soru ismin GERÇEK cinsiyetini kullanır** (`getNounGender`), sonunu değil: "umoran deda", "nov auto", "lepa jesen" — test, -a ile biten her ismi dişil sayan mutasyonu yakalar.
+- **Sıfat anlamlı isimle eşleşir** (`AdjectiveNounKind`): duygu → aile, sıcaklık → içecek/yemek, hız → taşıt/alet, renk/ağırlık → eşya/kıyafet, genel → eşya/kıyafet/yer. "Srećan sto" çıkmaz. Çoğul isimler (`isPluralNoun`: cipele, roditelji + çoğul-only'ler) hiç eşleşmez — tekil uyum onlara uymaz.
+- Ders akışında sıfat dersleri (u9_l4-l6) dilbilgisi aşaması olarak sıfat sorusu alır. Durumlardaki sıfat/zarflar (bolestan, skupo, ukusno) modüle alınmadı: 7. ünite sıfat dersinden önce.
+- Sözlükte "crvena" → Crven (dişil biçim); kelime sayfasında üç biçim + istisna notu.
+
+## Geçmiş Zaman (perfekat)
+
+Geçmiş zaman = **biti**'nin klitik biçimi (sam/si/je/smo/ste/su) + **radni pridev** (ortaç).
+
+**Ortaç özneye uyar, kişiye değil.** "Ja sam radio" (erkek) / "Ja sam radila" (kadın) — aynı kişi, farklı biçim. İsim cinsiyeti modülü bu yüzden bunun önkoşuluydu; yol haritasında "cinsiyetin açtığı kapı" diye işaretlenen şey buydu.
+
+**Kural yine kazandı.** 25 fiilin **21'i** mastardan türetiliyor (sondaki `-ti` atılır, `o/la/lo/li/le/la` eklenir), yalnızca **4'ü** elle yazılı. Şimdiki zamanda tersi geçerliydi (8/25 düzensiz olduğu için hepsi elle yazılmıştı) — ölçüt her seferinde aynı: *kural kaç kelimeyi kurtarıyor.*
+
+İstisnalar: `Ići→išao`, `Doći→došao`, `Moći→mogao` (üçü de `-ći` ile biter, kural hiç uygulanamaz) ve `Jesti→jeo`.
+
+**`Jesti` neden ayrıca tehlikeli:** kural ona uygulanabiliyor ama **"jeso" gibi makul ama yanlış** bir sonuç üretiyor. Diğer üçü gürültülü şekilde başarısız olur (kural uygulanamaz), bu sessizce yanlış öğretir. Bu yüzden `getParticiple` istisna listesini HER ZAMAN kuraldan önce kontrol eder ve test bunu ayrıca sabitler.
+
+Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekiminden okunur, tek doğruluk kaynağı orası (test bunu da doğruluyor).
+
+**Quiz sorusu yalnızca 3. kişiyle sorulur** (on/ona/ono, oni/one/ona). "ja sam ___" / "vi ste ___" sorularında konuşanın cinsiyeti bilinmediği için radio da radila da doğrudur, tek doğru cevap yoktur. Soru tipi aylarca hiç üretilmediği için (bkz. Şu Anki Durum) bu belirsizlik 29 Eylül'de cihazda ilk açılışta görüldü. 3. kişi satırları altı biçimin tamamını kapsıyor. **Dönüşlü fiiller (Videti se, Igrati se...) sorulmaz:** ortaç "video se" diye yapışık tutuluyor ve soru kökünde "ona je videla se" gibi bozuk bir cümle çıkıyor (doğrusu "ona se videla" — klitik sırası). **Klitik sırası** (2 Ekim'de düzeltildi): tablo eskiden dönüşlü fiillerin altı kişisinde de "sam igrao se" gösteriyordu. `pastTensePhrase` yardımcı fiili "se"nin önüne alır (**ja sam se igrao**) ve 3. tekilde "je"yi düşürür (**on se igrao**); test bağımsız tabloyla sabitler. Quiz hâlâ dönüşlü fiil sormuyor (soru kökü "ona je ___" kalıbında).
+
+`past_tense` quiz tipi `QuestionConjugation` bileşenini paylaşır: iki sorunun yapısı birebir aynı (özne + boşluk, yanında mastar, aynı fiilin farklı biçimleri), tek fark yönerge — ayrı bileşen yazmak yerine yönerge parametreleştirildi.
