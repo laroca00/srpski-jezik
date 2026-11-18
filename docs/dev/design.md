@@ -61,3 +61,7 @@ Aktif tema `context/ThemeContext.tsx` üzerinden dağıtılır: bileşenler `use
 5. **Karanlık/aydınlık tema baştan düşünülmeli.** Tüm renkler token olarak tanımlanır, hardcoded hex yok.
 6. **Erişilebilirlik ihmal edilmez.** Kontrast oranları, dokunma alanı boyutları (min 44x44), VoiceOver/TalkBack uyumu.
 7. **Her ekran telefon genişliğinde test edilir.** Yatay taşma yok, güvenli alan (safe area) her zaman hesaba katılır.
+
+## Kiril metin fontu (18 Kasım 2026)
+
+Sofia Sans küçük Kiril harfleri **Bulgar biçimiyle** çiziyor: "Здраво" ekranda "3gpaßo" gibi görünüyordu (д → g, в → ß). Sırpça öğrenen biri standart biçimi görmeli. Kiril içerebilen her metin `Text` yerine `ScriptText` (`components/common/ScriptText.tsx`) ile yazılır: içerikte Kiril varsa aynı ağırlıktaki Inter'e geçer (`design/typography.ts` → `cyrillicFamily`). `SerbianText` bunu zaten kullanır. Büyük harfler iki fontta da standart, bu yüzden köşeden taşan dev harf (Ћ, Ж) Sofia Sans Condensed'de kalabilir.

@@ -115,3 +115,25 @@ export function createTextStyles(colors: Colors): Record<TextStyleName, TextStyl
     },
   };
 }
+
+/**
+ * Sofia Sans küçük Kiril harfleri BULGAR biçimiyle çiziyor (д → "g",
+ * в → "ß", т → "m" gibi). Sırpça öğrenen biri standart biçimi görmeli:
+ * Kiril içeren metin aynı ağırlıkta Inter'e geçer (standart biçimler, aynı
+ * x-yüksekliği ailesi). Büyük harfler iki fontta da standart; dev harf
+ * grafikleri (Ћ, Ж) bu yüzden Sofia Sans Condensed'de kalabilir.
+ */
+const CYRILLIC_FAMILY: Record<string, string> = {
+  [fontFamily.regular]: 'Inter_400Regular',
+  [fontFamily.medium]: 'Inter_500Medium',
+  [fontFamily.semiBold]: 'Inter_600SemiBold',
+  [fontFamily.bold]: 'Inter_700Bold',
+  [fontFamily.display]: 'Inter_800ExtraBold',
+  [fontFamily.displayMedium]: 'Inter_600SemiBold',
+};
+
+export const CYRILLIC_PATTERN = /[Ѐ-ӿ]/;
+
+export function cyrillicFamily(family: string | undefined): string {
+  return (family !== undefined && CYRILLIC_FAMILY[family]) || 'Inter_400Regular';
+}

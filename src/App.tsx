@@ -12,6 +12,8 @@ import {
   SofiaSansCondensed_600SemiBold,
   SofiaSansCondensed_800ExtraBold,
 } from '@expo-google-fonts/sofia-sans-condensed';
+// Kiril metin için (Sofia Sans küçük Kiril'i Bulgar biçimiyle çiziyor; bkz. design/typography.ts).
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold } from '@expo-google-fonts/inter';
 import { RootNavigator } from '@navigation/RootNavigator';
 
 // Native (statik) splash, fontlar yüklenene kadar ekranda kalır — App.tsx
@@ -31,6 +33,11 @@ export default function App() {
     SofiaSans_700Bold,
     SofiaSansCondensed_600SemiBold,
     SofiaSansCondensed_800ExtraBold,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+    Inter_800ExtraBold,
   });
 
   const onLayoutRootView = useCallback(async () => {

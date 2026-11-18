@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
@@ -36,11 +37,11 @@ export function AlphabetScreen(_props: LessonsStackScreenProps<'Alphabet'>) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.subtitle}>{copy.intro}</Text>
+        <ScriptText style={styles.subtitle}>{copy.intro}</ScriptText>
 
         <View style={styles.toggleCard}>
-          <Text style={styles.toggleTitle}>{copy.toggleTitle}</Text>
-          <Text style={styles.toggleHint}>{copy.toggleHint}</Text>
+          <ScriptText style={styles.toggleTitle}>{copy.toggleTitle}</ScriptText>
+          <ScriptText style={styles.toggleHint}>{copy.toggleHint}</ScriptText>
           <ScriptToggle />
         </View>
 
@@ -80,10 +81,10 @@ function LetterSection({ group, selected, onSelect }: LetterSectionProps) {
           size={18}
           color={isWarning ? colors.feedback.error : colors.brand.primary}
         />
-        <Text style={styles.sectionTitle}>{localized(group, 'title', language)}</Text>
-        <Text style={styles.sectionCount}>{group.letters.length}</Text>
+        <ScriptText style={styles.sectionTitle}>{localized(group, 'title', language)}</ScriptText>
+        <ScriptText style={styles.sectionCount}>{group.letters.length}</ScriptText>
       </View>
-      <Text style={styles.sectionDescription}>{localized(group, 'description', language)}</Text>
+      <ScriptText style={styles.sectionDescription}>{localized(group, 'description', language)}</ScriptText>
 
       <View style={styles.grid}>
         {group.letters.map((letter) => (
@@ -121,11 +122,11 @@ function LetterTile({ letter, isSelected, isWarning, onPress }: LetterTileProps)
       accessibilityState={{ selected: isSelected }}
       accessibilityLabel={t.alphabetScreen.tileA11y(letter.cyrillic, letter.latin, localized(letter, 'sound', language))}
     >
-      <Text style={[styles.tileCyrillic, isSelected && styles.tileTextSelected]}>
+      <ScriptText style={[styles.tileCyrillic, isSelected && styles.tileTextSelected]}>
         {letter.cyrillic}
-        <Text style={styles.tileCyrillicLower}>{letter.cyrillic.toLowerCase()}</Text>
-      </Text>
-      <Text style={[styles.tileLatin, isSelected && styles.tileTextSelected]}>{letter.latin}</Text>
+        <ScriptText style={styles.tileCyrillicLower}>{letter.cyrillic.toLowerCase()}</ScriptText>
+      </ScriptText>
+      <ScriptText style={[styles.tileLatin, isSelected && styles.tileTextSelected]}>{letter.latin}</ScriptText>
     </Pressable>
   );
 }
@@ -162,23 +163,23 @@ function LetterDetail({ letter, onClose }: LetterDetailProps) {
 
       <View style={styles.detailTop}>
         <View style={styles.detailGlyphs}>
-          <Text style={styles.detailCyrillic}>
+          <ScriptText style={styles.detailCyrillic}>
             {letter.cyrillic} {letter.cyrillic.toLowerCase()}
-          </Text>
-          <Text style={styles.detailLatin}>
+          </ScriptText>
+          <ScriptText style={styles.detailLatin}>
             {letter.latin} {letter.latin.toLowerCase()}
-          </Text>
+          </ScriptText>
         </View>
         <View style={styles.detailSound}>
-          <Text style={styles.detailSoundLabel}>{t.alphabetScreen.sound}</Text>
-          <Text style={styles.detailSoundValue}>{localized(letter, 'sound', language)}</Text>
+          <ScriptText style={styles.detailSoundLabel}>{t.alphabetScreen.sound}</ScriptText>
+          <ScriptText style={styles.detailSoundValue}>{localized(letter, 'sound', language)}</ScriptText>
         </View>
       </View>
 
       {note && (
         <View style={styles.detailNote}>
           <Ionicons name="bulb-outline" size={14} color={colors.brand.secondary} />
-          <Text style={styles.detailNoteText}>{note}</Text>
+          <ScriptText style={styles.detailNoteText}>{note}</ScriptText>
         </View>
       )}
 
@@ -189,8 +190,8 @@ function LetterDetail({ letter, onClose }: LetterDetailProps) {
           size={40}
         />
         <View style={styles.detailExampleText}>
-          <Text style={styles.detailExampleWord}>{letter.exampleLatin}</Text>
-          <Text style={styles.detailExampleTr}>{localized(letter, 'example', language)}</Text>
+          <ScriptText style={styles.detailExampleWord}>{letter.exampleLatin}</ScriptText>
+          <ScriptText style={styles.detailExampleTr}>{localized(letter, 'example', language)}</ScriptText>
         </View>
       </View>
     </Animated.View>

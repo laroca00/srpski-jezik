@@ -1,4 +1,5 @@
-import { Text, View, type StyleProp, type TextStyle } from 'react-native';
+import { View, type StyleProp, type TextStyle } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { fontFamily } from '@design/typography';
 import { useScriptPreference } from '@hooks/useScriptPreference';
 import { useThemeColors } from '@context/ThemeContext';
@@ -34,9 +35,9 @@ export function SerbianText({ children, style, secondaryStyle, inline = false, n
 
   if (!secondary) {
     return (
-      <Text style={style} numberOfLines={numberOfLines}>
+      <ScriptText style={style} numberOfLines={numberOfLines}>
         {primary}
-      </Text>
+      </ScriptText>
     );
   }
 
@@ -47,21 +48,21 @@ export function SerbianText({ children, style, secondaryStyle, inline = false, n
 
   if (inline) {
     return (
-      <Text style={style} numberOfLines={numberOfLines}>
+      <ScriptText style={style} numberOfLines={numberOfLines}>
         {primary}
-        <Text style={secondaryStyle ?? fallbackSecondary}> / {secondary}</Text>
-      </Text>
+        <ScriptText style={secondaryStyle ?? fallbackSecondary}> / {secondary}</ScriptText>
+      </ScriptText>
     );
   }
 
   return (
     <View>
-      <Text style={style} numberOfLines={numberOfLines}>
+      <ScriptText style={style} numberOfLines={numberOfLines}>
         {primary}
-      </Text>
-      <Text style={[style, fallbackSecondary, secondaryStyle]} numberOfLines={numberOfLines}>
+      </ScriptText>
+      <ScriptText style={[style, fallbackSecondary, secondaryStyle]} numberOfLines={numberOfLines}>
         {secondary}
-      </Text>
+      </ScriptText>
     </View>
   );
 }

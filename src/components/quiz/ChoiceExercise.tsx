@@ -1,4 +1,5 @@
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { QuizOptionButton, type QuizOptionState } from './QuizOptionButton';
 import { SerbianText } from '@components/SerbianText';
 import { AudioButton } from '@components/flashcard/AudioButton';
@@ -64,7 +65,7 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
       // dönüşüyordu — dinlemeden de cevaplanabiliyordu.
       return (
         <View style={styles.prompt}>
-          <Text style={styles.instruction}>{copy.pronunciation}</Text>
+          <ScriptText style={styles.instruction}>{copy.pronunciation}</ScriptText>
           <AudioButton wordId={word.id} audioUrl={word.audio_url} text={word.serbian} size={80} autoPlay showReplay />
         </View>
       );
@@ -72,14 +73,14 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
       const [before, after] = (question.contextSentence ?? '').split('___');
       return (
         <View style={styles.prompt}>
-          <Text style={styles.instruction}>{copy.fillBlank}</Text>
+          <ScriptText style={styles.instruction}>{copy.fillBlank}</ScriptText>
           <View style={styles.sentenceCard}>
-            <Text style={styles.sentence}>
+            <ScriptText style={styles.sentence}>
               {before}
-              <Text style={styles.blank}>{answer ?? '____'}</Text>
+              <ScriptText style={styles.blank}>{answer ?? '____'}</ScriptText>
               {after}
-            </Text>
-            <Text style={styles.translation}>{example(word)}</Text>
+            </ScriptText>
+            <ScriptText style={styles.translation}>{example(word)}</ScriptText>
           </View>
         </View>
       );
@@ -90,19 +91,19 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
       // Latin harf Kiril'e çevrilir ve soru anlamsızlaşırdı.
       return (
         <View style={styles.prompt}>
-          <Text style={styles.instruction}>
+          <ScriptText style={styles.instruction}>
             {question.type === 'letter_to_latin' ? t.alphabetQuiz.toLatin : t.alphabetQuiz.toCyrillic}
-          </Text>
-          <Text style={styles.bigWord}>{question.contextSentence}</Text>
+          </ScriptText>
+          <ScriptText style={styles.bigWord}>{question.contextSentence}</ScriptText>
         </View>
       );
     case 'script_match':
       return (
         <View style={styles.prompt}>
-          <Text style={styles.instruction}>{copy.scriptMatch}</Text>
-          <Text style={styles.bigWord} accessibilityLabel={copy.cyrillicA11y(toCyrillic(word.serbian))}>
+          <ScriptText style={styles.instruction}>{copy.scriptMatch}</ScriptText>
+          <ScriptText style={styles.bigWord} accessibilityLabel={copy.cyrillicA11y(toCyrillic(word.serbian))}>
             {toCyrillic(word.serbian)}
-          </Text>
+          </ScriptText>
         </View>
       );
     case 'conjugation':
@@ -112,7 +113,7 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
     case 'adjective':
       return (
         <View style={styles.prompt}>
-          <Text style={styles.instruction}>
+          <ScriptText style={styles.instruction}>
             {question.type === 'past_tense'
               ? copy.pastTense
               : question.type === 'accusative'
@@ -122,12 +123,12 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
                 : question.type === 'adjective'
                   ? copy.adjective
                   : copy.conjugation}
-          </Text>
+          </ScriptText>
           <View style={styles.pill}>
             <SerbianText style={styles.pillWord} inline>
               {word.serbian}
             </SerbianText>
-            <Text style={styles.pillTr}>{meaning(word)}</Text>
+            <ScriptText style={styles.pillTr}>{meaning(word)}</ScriptText>
           </View>
           <SerbianText style={styles.bigWord} inline>
             {(question.contextSentence ?? '').replace('___', answer ?? '___')}
@@ -137,8 +138,8 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
     case 'translate_choice':
       return (
         <View style={styles.prompt}>
-          <Text style={styles.instruction}>{copy.translateChoice}</Text>
-          <Text style={styles.bigWord}>{meaning(word)}</Text>
+          <ScriptText style={styles.instruction}>{copy.translateChoice}</ScriptText>
+          <ScriptText style={styles.bigWord}>{meaning(word)}</ScriptText>
         </View>
       );
     case 'true_false':
@@ -154,21 +155,21 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
             highlight={locked ? question.passageHighlight : undefined}
             compact
           />
-          <Text style={styles.instruction}>{question.contextSentence}</Text>
+          <ScriptText style={styles.instruction}>{question.contextSentence}</ScriptText>
         </View>
       );
     case 'gender':
       return (
         <View style={styles.prompt}>
-          <Text style={styles.instruction}>{copy.gender}</Text>
+          <ScriptText style={styles.instruction}>{copy.gender}</ScriptText>
           <SerbianText style={styles.bigWord}>{word.serbian}</SerbianText>
-          <Text style={styles.subtle}>{meaning(word)}</Text>
+          <ScriptText style={styles.subtle}>{meaning(word)}</ScriptText>
         </View>
       );
     default:
       return (
         <View style={styles.prompt}>
-          <Text style={styles.instruction}>{copy.meaning}</Text>
+          <ScriptText style={styles.instruction}>{copy.meaning}</ScriptText>
           <SerbianText style={styles.bigWord}>{word.serbian}</SerbianText>
         </View>
       );
@@ -187,21 +188,21 @@ function TrueFalsePrompt({ question }: { question: QuizQuestion }) {
 
   return (
     <View style={styles.prompt}>
-      <Text style={styles.instruction}>{t.exercise.trueFalse}</Text>
+      <ScriptText style={styles.instruction}>{t.exercise.trueFalse}</ScriptText>
       {question.contextSentence ? (
         <>
           <View style={styles.pill}>
             <SerbianText style={styles.pillWord} inline>
               {word.serbian}
             </SerbianText>
-            <Text style={styles.pillTr}>{meaning(word)}</Text>
+            <ScriptText style={styles.pillTr}>{meaning(word)}</ScriptText>
           </View>
           <SerbianText style={styles.bigWord}>{question.contextSentence}</SerbianText>
         </>
       ) : (
         <View style={styles.sentenceCard}>
           <SerbianText style={styles.bigWord}>{word.serbian}</SerbianText>
-          <Text style={styles.claim}>{`= ${question.claim ?? ''}`}</Text>
+          <ScriptText style={styles.claim}>{`= ${question.claim ?? ''}`}</ScriptText>
         </View>
       )}
     </View>
@@ -217,7 +218,7 @@ function DialogueReplyPrompt({ question, answer }: { question: QuizQuestion; ans
   const t = useT();
   return (
     <View style={styles.readingPrompt}>
-      <Text style={styles.instruction}>{t.exercise.dialogueReply}</Text>
+      <ScriptText style={styles.instruction}>{t.exercise.dialogueReply}</ScriptText>
       <View style={styles.dialogue}>
         {(question.passage ?? []).map((line, index) => (
           <DialogueBubble key={index} text={line.text} speaker={line.speaker ?? ''} isYou={line.isYou ?? false} />
@@ -227,7 +228,7 @@ function DialogueReplyPrompt({ question, answer }: { question: QuizQuestion; ans
             {answer !== null ? (
               <SerbianText style={styles.replyText}>{answer}</SerbianText>
             ) : (
-              <Text style={styles.replyPlaceholder}>{t.exercise.yourTurn}</Text>
+              <ScriptText style={styles.replyPlaceholder}>{t.exercise.yourTurn}</ScriptText>
             )}
           </View>
         </View>

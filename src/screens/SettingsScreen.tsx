@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, Switch, View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { Label } from '@components/common/Label';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -109,7 +110,7 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
         contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={textStyles.heading1}>{t.settings.title}</Text>
+        <ScriptText style={textStyles.heading1}>{t.settings.title}</ScriptText>
 
         <ProfileSection />
 
@@ -118,7 +119,7 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
         <View style={styles.section}>
           <Label style={styles.sectionTitle}>{t.settings.appearance.section}</Label>
           <View style={[cardBase, styles.row, styles.rateCard]}>
-            <Text style={styles.rowTitle}>{t.settings.appearance.theme}</Text>
+            <ScriptText style={styles.rowTitle}>{t.settings.appearance.theme}</ScriptText>
             <View style={styles.rateOptions}>
               {THEME_MODES.map((option) => (
                 <SegmentOption
@@ -133,8 +134,8 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
 
           <View style={[cardBase, styles.scriptCard]}>
             <View style={styles.rowTextBlock}>
-              <Text style={styles.rowTitle}>{t.settings.appearance.script}</Text>
-              <Text style={styles.rowSubtitle}>{t.settings.appearance.scriptDescription}</Text>
+              <ScriptText style={styles.rowTitle}>{t.settings.appearance.script}</ScriptText>
+              <ScriptText style={styles.rowSubtitle}>{t.settings.appearance.scriptDescription}</ScriptText>
             </View>
             <ScriptToggle />
           </View>
@@ -144,8 +145,8 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
           <Label style={styles.sectionTitle}>{t.settings.goal.section}</Label>
           <View style={[cardBase, styles.row, styles.rateCard]}>
             <View style={styles.rowTextBlock}>
-              <Text style={styles.rowTitle}>{t.settings.goal.title}</Text>
-              <Text style={styles.rowSubtitle}>{t.settings.goal.description}</Text>
+              <ScriptText style={styles.rowTitle}>{t.settings.goal.title}</ScriptText>
+              <ScriptText style={styles.rowSubtitle}>{t.settings.goal.description}</ScriptText>
             </View>
             <View style={styles.rateOptions}>
               {DAILY_GOAL_OPTIONS.map((option) => (
@@ -167,8 +168,8 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
           <View style={[cardBase, styles.reminderCard]}>
             <View style={styles.row}>
               <View style={styles.rowTextBlock}>
-                <Text style={styles.rowTitle}>{t.settings.reminder.title}</Text>
-                <Text style={styles.rowSubtitle}>{t.settings.reminder.description}</Text>
+                <ScriptText style={styles.rowTitle}>{t.settings.reminder.title}</ScriptText>
+                <ScriptText style={styles.rowSubtitle}>{t.settings.reminder.description}</ScriptText>
               </View>
               <Switch
                 value={reminder.enabled}
@@ -200,8 +201,8 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
 
           <View style={[cardBase, styles.row]}>
             <View style={styles.rowTextBlock}>
-              <Text style={styles.rowTitle}>{t.settings.audio.autoPlay}</Text>
-              <Text style={styles.rowSubtitle}>{t.settings.audio.autoPlayDescription}</Text>
+              <ScriptText style={styles.rowTitle}>{t.settings.audio.autoPlay}</ScriptText>
+              <ScriptText style={styles.rowSubtitle}>{t.settings.audio.autoPlayDescription}</ScriptText>
             </View>
             <Switch
               value={autoPlayEnabled}
@@ -212,7 +213,7 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
           </View>
 
           <View style={[cardBase, styles.row, styles.rateCard]}>
-            <Text style={styles.rowTitle}>{t.settings.audio.rate}</Text>
+            <ScriptText style={styles.rowTitle}>{t.settings.audio.rate}</ScriptText>
             <View style={styles.rateOptions}>
               {PLAYBACK_RATES.map((rate) => (
                 <SegmentOption key={rate} label={`${rate}x`} isActive={rate === playbackRate} onPress={() => setPlaybackRate(rate)} />
@@ -227,8 +228,8 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
           <Label style={styles.sectionTitle}>{t.settings.data.section}</Label>
           <Pressable style={[cardBase, styles.row]} onPress={handleResetData} disabled={isResetting}>
             <View style={styles.rowTextBlock}>
-              <Text style={[styles.rowTitle, styles.dangerText]}>{t.settings.data.reset}</Text>
-              <Text style={styles.rowSubtitle}>{t.settings.data.resetDescription}</Text>
+              <ScriptText style={[styles.rowTitle, styles.dangerText]}>{t.settings.data.reset}</ScriptText>
+              <ScriptText style={styles.rowSubtitle}>{t.settings.data.resetDescription}</ScriptText>
             </View>
             {isResetting ? (
               <ActivityIndicator color={colors.feedback.error} />

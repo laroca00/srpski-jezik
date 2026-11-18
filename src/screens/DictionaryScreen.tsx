@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, SectionList, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, SectionList, TextInput, View } from 'react-native';
+import { ScriptText } from '@components/common/ScriptText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -129,7 +130,7 @@ export function DictionaryScreen({ navigation }: LessonsStackScreenProps<'Dictio
           sections={sections}
           keyExtractor={(word) => word.id}
           renderItem={renderRow}
-          renderSectionHeader={({ section }) => <Text style={styles.sectionLetter}>{section.letter}</Text>}
+          renderSectionHeader={({ section }) => <ScriptText style={styles.sectionLetter}>{section.letter}</ScriptText>}
           stickySectionHeadersEnabled
           contentContainerStyle={[styles.list, listPadding]}
           keyboardShouldPersistTaps="handled"
@@ -152,7 +153,7 @@ function Chip({ label, color, active, onPress }: { label: string; color?: string
       accessibilityLabel={t.dictionary.filterA11y(label)}
     >
       {color ? <View style={[styles.chipDot, { backgroundColor: color }]} /> : null}
-      <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
+      <ScriptText style={[styles.chipText, active && styles.chipTextActive]}>{label}</ScriptText>
     </Pressable>
   );
 }
@@ -187,13 +188,13 @@ function DictionaryRow({ word, status, form, onPress }: DictionaryRowProps) {
         <SerbianText style={styles.rowWord} inline numberOfLines={1}>
           {word.serbian}
         </SerbianText>
-        <Text style={styles.rowMeaning} numberOfLines={1}>
+        <ScriptText style={styles.rowMeaning} numberOfLines={1}>
           {combinedMeaning(word)}
-        </Text>
+        </ScriptText>
         {formHint ? (
-          <Text style={styles.rowForm} numberOfLines={1}>
+          <ScriptText style={styles.rowForm} numberOfLines={1}>
             {formHint}
-          </Text>
+          </ScriptText>
         ) : null}
       </View>
       {noun ? <GenderBadge gender={noun.gender} pluralOnly={noun.pluralOnly} /> : null}
@@ -218,8 +219,8 @@ function NoResults({ query }: { query: string }) {
       <View style={styles.emptyIcon}>
         <Ionicons name="search-outline" size={26} color={colors.text.secondary} />
       </View>
-      <Text style={styles.emptyTitle}>{t.dictionary.noResults}</Text>
-      <Text style={styles.emptyBody}>{t.dictionary.noResultsBody(query)}</Text>
+      <ScriptText style={styles.emptyTitle}>{t.dictionary.noResults}</ScriptText>
+      <ScriptText style={styles.emptyBody}>{t.dictionary.noResultsBody(query)}</ScriptText>
     </View>
   );
 }
