@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -116,7 +116,7 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
         <SubscriptionSection />
 
         <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.appearance.section}</UpperText>
+          <Label style={styles.sectionTitle}>{t.settings.appearance.section}</Label>
           <View style={[cardBase, styles.row, styles.rateCard]}>
             <Text style={styles.rowTitle}>{t.settings.appearance.theme}</Text>
             <View style={styles.rateOptions}>
@@ -141,7 +141,7 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
         </View>
 
         <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.goal.section}</UpperText>
+          <Label style={styles.sectionTitle}>{t.settings.goal.section}</Label>
           <View style={[cardBase, styles.row, styles.rateCard]}>
             <View style={styles.rowTextBlock}>
               <Text style={styles.rowTitle}>{t.settings.goal.title}</Text>
@@ -163,7 +163,7 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
         </View>
 
         <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.reminder.section}</UpperText>
+          <Label style={styles.sectionTitle}>{t.settings.reminder.section}</Label>
           <View style={[cardBase, styles.reminderCard]}>
             <View style={styles.row}>
               <View style={styles.rowTextBlock}>
@@ -196,7 +196,7 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
         </View>
 
         <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.audio.section}</UpperText>
+          <Label style={styles.sectionTitle}>{t.settings.audio.section}</Label>
 
           <View style={[cardBase, styles.row]}>
             <View style={styles.rowTextBlock}>
@@ -224,7 +224,7 @@ export function SettingsScreen(_props: SettingsTabScreenProps) {
         <LegalSection />
 
         <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>{t.settings.data.section}</UpperText>
+          <Label style={styles.sectionTitle}>{t.settings.data.section}</Label>
           <Pressable style={[cardBase, styles.row]} onPress={handleResetData} disabled={isResetting}>
             <View style={styles.rowTextBlock}>
               <Text style={[styles.rowTitle, styles.dangerText]}>{t.settings.data.reset}</Text>

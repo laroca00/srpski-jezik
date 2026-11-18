@@ -6,7 +6,7 @@ import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -107,7 +107,7 @@ export function DictionaryScreen({ navigation }: LessonsStackScreenProps<'Dictio
           ))}
         </ScrollView>
 
-        <UpperText style={styles.count}>{trimmed ? copy.results(results.length) : copy.count(filtered.length)}</UpperText>
+        <Label style={styles.count}>{trimmed ? copy.results(results.length) : copy.count(filtered.length)}</Label>
       </View>
 
       {trimmed ? (

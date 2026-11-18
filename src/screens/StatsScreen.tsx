@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import type { HomeStackScreenProps } from '@navigation/types';
@@ -56,7 +56,7 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.levelPanel}>
-          <UpperText style={styles.levelEyebrow}>{copy.level(level?.level ?? 1)}</UpperText>
+          <Label style={styles.levelEyebrow}>{copy.level(level?.level ?? 1)}</Label>
           <Text style={[textStyles.display, styles.levelXp]}>{totalXp} XP</Text>
           <View style={styles.levelTrack}>
             <View style={[styles.levelFill, { width: `${Math.round((level?.progressRatio ?? 0) * 100)}%` }]} />
@@ -71,7 +71,7 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
           <StreakTile icon="trophy-outline" value={longestStreak} label={copy.longestStreak} />
         </View>
 
-        <UpperText style={styles.sectionTitle}>{copy.study}</UpperText>
+        <Label style={styles.sectionTitle}>{copy.study}</Label>
         <View style={styles.statsGrid}>
           <StatTile value={stats.wordsKnown} label={copy.wordsKnown} />
           <StatTile value={stats.wordsLearning} label={copy.wordsLearning} />
@@ -85,7 +85,7 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
         </View>
         {!hasFullAccess && <LockedFeature title={t.premium.lockedStats.title} body={t.premium.lockedStats.body} reason="stats" />}
 
-        <UpperText style={styles.sectionTitle}>{copy.achievements(unlockedCount, achievements.length)}</UpperText>
+        <Label style={styles.sectionTitle}>{copy.achievements(unlockedCount, achievements.length)}</Label>
         <View style={styles.achievementList}>
           {achievements.map((entry) => (
             <AchievementRow key={entry.achievement.id} entry={entry} />
@@ -94,7 +94,7 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
 
         {hasFullAccess && history.length > 0 && (
           <>
-            <UpperText style={styles.sectionTitle}>{copy.recentQuizzes}</UpperText>
+            <Label style={styles.sectionTitle}>{copy.recentQuizzes}</Label>
             <View style={styles.historyList}>
               {history.slice(0, RECENT_QUIZ_LIMIT).map((entry) => {
                 const category = getCategoryById(entry.categoryId);
@@ -186,7 +186,6 @@ function createStyles(colors: Colors) {
     levelEyebrow: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      letterSpacing: 1.2,
       color: colors.text.secondary,
     },
     levelXp: { color: colors.text.primary, marginTop: spacing.xs },

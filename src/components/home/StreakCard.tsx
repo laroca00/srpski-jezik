@@ -57,7 +57,7 @@ function createStyles(colors: Colors) {
       backgroundColor: colors.background.surface,
       borderRadius: radius.xl,
       borderWidth: 1,
-      borderColor: colors.border.subtle,
+      borderColor: colors.border.default,
       padding: spacing.md,
       gap: spacing.md,
     },
@@ -72,7 +72,7 @@ function createStyles(colors: Colors) {
     },
     flameIdle: { backgroundColor: colors.background.secondary },
     textBlock: { flexShrink: 1, flexGrow: 1 },
-    count: { fontFamily: fontFamily.bold, fontSize: fontSize.body, letterSpacing: 0.6, color: colors.text.primary },
+    count: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
     status: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary, marginTop: 2 },
     statusRisk: { fontFamily: fontFamily.semiBold, color: colors.brand.secondary },
     freezePill: {

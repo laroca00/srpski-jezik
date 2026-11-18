@@ -179,7 +179,6 @@ function createStyles(colors: Colors) {
     heroEyebrow: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      letterSpacing: 1.2,
       color: colors.brand.primary,
     },
     heroTitle: { color: colors.text.primary, marginTop: spacing.xs },

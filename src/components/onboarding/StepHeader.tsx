@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
 import { useTextStyles, useThemedStyles } from '@context/ThemeContext';
@@ -12,7 +12,7 @@ export function StepHeader({ eyebrow, title, body }: { eyebrow: string; title: s
 
   return (
     <View style={styles.container}>
-      <UpperText style={styles.eyebrow}>{eyebrow}</UpperText>
+      <Label style={styles.eyebrow}>{eyebrow}</Label>
       <Text style={textStyles.display} accessibilityRole="header">
         {title}
       </Text>
@@ -27,7 +27,6 @@ function createStyles(colors: Colors) {
     eyebrow: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      letterSpacing: 1.2,
       color: colors.brand.primary,
     },
     body: {

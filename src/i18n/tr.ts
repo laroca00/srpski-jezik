@@ -106,8 +106,11 @@ export const tr = {
     weeklyReady: 'Haftalık özetin hazır',
     weekly: 'Haftalık özet',
     stats: 'İstatistikler',
-    goToLessons: 'Derslere Git',
-    solveQuiz: 'Quiz Çöz',
+    unitLine: (order: number, title: string) => `${order}. ünite: ${title}`,
+    startLesson: 'Derse başla',
+    continueLesson: 'Devam et',
+    allDone: 'Bütün dersler bitti',
+    allDoneBody: 'Tekrar ve pratikle kelimeleri taze tut. Yeni üniteler gelince burada görünecek.',
   },
 
   settings: {
@@ -218,7 +221,7 @@ export const tr = {
     title: 'Quiz',
     subtitle: 'Bir kategori seç, 12 soruluk quiz başlasın',
     practiceA11y: (reward: number) => `Kişisel Pratik, bitirince ${reward} can`,
-    practiceLabel: (reward: number) => `KİŞİSEL PRATİK · +${reward} CAN`,
+    practiceLabel: (reward: number) => `Kişisel pratik, +${reward} can`,
     practiceTitle: 'Unutmaya başladıklarını tazele',
     practiceDescription: 'Hafızası en çok zayıflamış ve yanlış yaptığın kelimelerden kurulur. Can harcamaz.',
     timedMatchMeta: '60 saniye · olabildiğince çok çift · can harcamaz',
@@ -399,8 +402,8 @@ export const tr = {
 
   streak: {
     title: 'Seri',
-    banner: (days: number) => `${days} GÜNLÜK SERİ`,
-    dayStreakLabel: 'GÜNLÜK SERİ',
+    banner: (days: number) => `${days} günlük seri`,
+    dayStreakLabel: 'günlük seri',
     days: (days: number) => `${days} gün`,
     weekdaysShort: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
     doneToday: 'Bugünün serisi tamam',
@@ -513,7 +516,7 @@ export const tr = {
   },
 
   progress: {
-    eyebrow: 'İLERLEMEN',
+    eyebrow: 'İlerlemen',
     currentLevel: 'Şu anki seviye',
     nextLevel: 'Sonraki seviye',
     comingSoon: 'İçerik yakında',
@@ -570,8 +573,8 @@ export const tr = {
   },
 
   flashcard: {
-    know: 'BİLİYORUM',
-    learning: 'ÖĞRENİYORUM',
+    know: 'Biliyorum',
+    learning: 'Öğreniyorum',
     tapToReveal: 'Çeviriyi görmek için dokun',
     presentTense: 'Şimdiki zaman',
   },
@@ -596,7 +599,7 @@ export const tr = {
     title: 'Dersler',
     completed: (done: number, total: number) => `${done} / ${total} ders tamamlandı`,
     nextLessonA11y: (title: string) => `Sıradaki ders: ${title}`,
-    nextLesson: 'SIRADAKİ DERS',
+    nextLesson: 'Sıradaki ders',
     browseTitle: 'Serbest çalışma',
     browseSubtitle: 'Kategoriler, okuma parçaları ve dilbilgisi',
     dictionaryTitle: 'Sözlük',
@@ -736,7 +739,7 @@ export const tr = {
     wordsStudied: 'Çalışılan kelime',
     newWords: (count: number) => `${count} yeni`,
     lessonsCompleted: 'Tamamlanan ders',
-    eyebrow: 'SON 7 GÜN',
+    eyebrow: 'Son 7 gün',
     activeDays: (count: number) => `${count} aktif gün`,
     frozenDays: (count: number) => ` · ${count} gün seri korumayla kurtarıldı`,
     weakTitle: 'En çok zorlandığın kelimeler',

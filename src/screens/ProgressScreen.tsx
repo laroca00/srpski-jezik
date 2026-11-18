@@ -179,7 +179,7 @@ function createStyles(colors: Colors) {
     center: { alignItems: 'center' as const, justifyContent: 'center' as const },
     content: { gap: spacing.md, paddingTop: spacing.sm },
     levelCard: { backgroundColor: colors.background.feature, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.md },
-    eyebrow: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, letterSpacing: 1.6, color: colors.brand.primary },
+    eyebrow: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, color: colors.brand.primary },
     levelRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
     levelBlock: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
     levelNext: { alignItems: 'flex-end' as const, opacity: 0.6 },
@@ -228,7 +228,7 @@ function createStyles(colors: Colors) {
     },
     practiceText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.brand.primary },
     proPill: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, backgroundColor: colors.brand.secondary },
-    proPillText: { fontFamily: fontFamily.bold, fontSize: 10, letterSpacing: 1, color: colors.text.onAccent },
+    proPillText: { fontFamily: fontFamily.bold, fontSize: 10, color: colors.text.onAccent },
     statsLink: {
       minHeight: minTouchSize,
       flexDirection: 'row' as const,

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Alert, Pressable, Share, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { Ionicons } from '@expo/vector-icons';
 import { LegalDocumentModal } from '@components/legal/LegalDocumentModal';
 import { fontFamily, fontSize } from '@design/typography';
@@ -39,7 +39,7 @@ export function LegalSection() {
 
   return (
     <View style={styles.section}>
-      <UpperText style={styles.sectionTitle}>{copy.section}</UpperText>
+      <Label style={styles.sectionTitle}>{copy.section}</Label>
       <View style={styles.group}>
         {VISIBLE_DOCUMENTS.map((id, index) => (
           <Pressable

@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeOut, ZoomIn } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
@@ -79,7 +79,7 @@ function CelebrationBody({ celebration, onContinue }: { celebration: Celebration
           </>
         ) : (
           <>
-            <UpperText style={[styles.eyebrow, styles.levelEyebrow]}>{copy.levelEyebrow}</UpperText>
+            <Label style={[styles.eyebrow, styles.levelEyebrow]}>{copy.levelEyebrow}</Label>
             <Animated.Text entering={ZoomIn.delay(150).springify().damping(12)} style={styles.title} accessibilityRole="header">
               {copy.levelTitle(celebration.level)}
             </Animated.Text>
@@ -117,7 +117,7 @@ function createStyles(colors: Colors) {
       justifyContent: 'center' as const,
     },
     bigNumber: { fontFamily: fontFamily.serifBold, fontSize: 80, lineHeight: 90, color: colors.text.primary, marginTop: spacing.lg },
-    eyebrow: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, letterSpacing: 2, color: colors.brand.secondary },
+    eyebrow: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, color: colors.brand.secondary },
     levelEyebrow: { color: colors.brand.primary, marginTop: spacing.lg },
     title: {
       fontFamily: fontFamily.serifBold,

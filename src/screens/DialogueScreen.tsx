@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { DialogueBubble } from '@components/reading/DialogueBubble';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
 import { buttonBase } from '@design/components';
@@ -96,7 +96,7 @@ export function DialogueScreen({ route, navigation }: LessonsStackScreenProps<'D
         <View style={styles.sceneCard}>
           <Ionicons name={dialogue.icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.brand.secondary} />
           <View style={styles.sceneText}>
-            <UpperText style={styles.sceneLabel}>{copy.scene}</UpperText>
+            <Label style={styles.sceneLabel}>{copy.scene}</Label>
             <Text style={styles.sceneBody}>{localized(dialogue, 'scene', language)}</Text>
           </View>
         </View>

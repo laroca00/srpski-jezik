@@ -4,7 +4,7 @@ import { getConjugation } from '@data/conjugationData';
 import { getNounGender } from '@data/nounData';
 import { GenderBadge } from '@components/GenderBadge';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
@@ -155,7 +155,7 @@ export function FlashcardCard({ word, category, onSwipeRight, onSwipeLeft, onSwi
                 </View>
                 {conjugation && (
                   <View style={styles.conjugationHint}>
-                    <UpperText style={styles.conjugationLabel}>{t.flashcard.presentTense}</UpperText>
+                    <Label style={styles.conjugationLabel}>{t.flashcard.presentTense}</Label>
                     <SerbianText style={styles.conjugationForms} inline>
                       {`ja ${conjugation.forms.ja} · ti ${conjugation.forms.ti} · on ${conjugation.forms.on}`}
                     </SerbianText>

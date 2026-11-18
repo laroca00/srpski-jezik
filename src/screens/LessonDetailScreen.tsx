@@ -329,7 +329,7 @@ function createStyles(colors: Colors) {
       borderRadius: radius.full,
       backgroundColor: colors.brand.secondary,
     },
-    proTagText: { fontFamily: fontFamily.bold, fontSize: 11, letterSpacing: 1, color: colors.text.onAccent },
+    proTagText: { fontFamily: fontFamily.bold, fontSize: 11, color: colors.text.onAccent },
     startText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.onAccent },
   };
 }

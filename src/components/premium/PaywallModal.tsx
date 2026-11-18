@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
@@ -115,9 +115,9 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore }: Paywall
 
           <View style={styles.table}>
             <View style={[styles.tableRow, styles.tableHead]}>
-              <UpperText style={[styles.cellLabel, styles.headText]} />
-              <UpperText style={[styles.cell, styles.headText]}>{copy.compareFree}</UpperText>
-              <UpperText style={[styles.cell, styles.headText, styles.proText]}>{copy.comparePro}</UpperText>
+              <Label style={[styles.cellLabel, styles.headText]} />
+              <Label style={[styles.cell, styles.headText]}>{copy.compareFree}</Label>
+              <Label style={[styles.cell, styles.headText, styles.proText]}>{copy.comparePro}</Label>
             </View>
             {copy.features.map((feature, index) => (
               <View key={feature.label} style={[styles.tableRow, index > 0 && styles.tableDivider]}>
@@ -218,7 +218,7 @@ function createStyles(colors: Colors) {
       borderRadius: radius.full,
       backgroundColor: colors.brand.secondary,
     },
-    badgeText: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, letterSpacing: 1.5, color: colors.text.onAccent },
+    badgeText: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, color: colors.text.onAccent },
     title: { fontFamily: fontFamily.serifBold, fontSize: fontSize.heading1, color: colors.text.primary },
     subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.body, lineHeight: 22, color: colors.text.secondary },
 

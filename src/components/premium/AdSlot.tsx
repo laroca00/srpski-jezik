@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
@@ -25,7 +25,7 @@ export function AdSlot() {
 
   return (
     <Pressable style={styles.card} onPress={() => openPaywall('ads')} accessibilityRole="button" accessibilityLabel={`${copy.label}: ${copy.title}`}>
-      <UpperText style={styles.label}>{copy.label}</UpperText>
+      <Label style={styles.label}>{copy.label}</Label>
       <View style={styles.row}>
         <View style={styles.icon}>
           <Ionicons name="diamond" size={18} color={colors.text.onAccent} />

@@ -141,7 +141,7 @@ function createStyles(colors: Colors) {
     },
     flameCircleIdle: { backgroundColor: colors.background.secondary },
     bigNumber: { fontFamily: fontFamily.serifBold, fontSize: 64, lineHeight: 72, color: colors.text.primary, marginTop: spacing.md },
-    banner: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, letterSpacing: 2, color: colors.brand.secondary },
+    banner: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, color: colors.brand.secondary },
     statusTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary, marginTop: spacing.md },
     statusRisk: { color: colors.brand.secondary },
     statusBody: {

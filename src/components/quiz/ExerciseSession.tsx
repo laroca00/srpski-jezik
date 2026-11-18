@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
@@ -169,7 +169,7 @@ function StageBanner({ stage, tip }: { stage: LessonStage; tip?: string }) {
   const t = useT();
   return (
     <View style={styles.stageBanner}>
-      <UpperText style={styles.stageLabel}>{t.lessonFlow.stages[stage]}</UpperText>
+      <Label style={styles.stageLabel}>{t.lessonFlow.stages[stage]}</Label>
       {tip && (
         <View style={styles.tipCard}>
           <Ionicons name="bulb-outline" size={16} color={colors.brand.secondary} />
@@ -190,7 +190,6 @@ function createStyles(colors: Colors) {
     stageLabel: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      letterSpacing: 1.2,
       color: colors.brand.primary,
     },
     tipCard: {

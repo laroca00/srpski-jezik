@@ -8,7 +8,7 @@ import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
 import { AudioButton } from '@components/flashcard/AudioButton';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -112,7 +112,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         {(noun || conjugation || adjective) && (
           <View style={styles.card}>
-            <UpperText style={styles.cardLabel}>{copy.grammar}</UpperText>
+            <Label style={styles.cardLabel}>{copy.grammar}</Label>
             {noun && (
               <>
                 <View style={styles.genderRow}>
@@ -158,7 +158,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         <View style={styles.card}>
           <View style={styles.exampleTop}>
-            <UpperText style={styles.cardLabel}>{copy.example}</UpperText>
+            <Label style={styles.cardLabel}>{copy.example}</Label>
             <AudioButton wordId={`${word.id}_sentence`} text={word.exampleSerbianFull} size={36} />
           </View>
           <SerbianText style={styles.exampleSerbian}>{word.exampleSerbianFull}</SerbianText>
@@ -167,7 +167,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
         </View>
 
         <View style={styles.card}>
-          <UpperText style={styles.cardLabel}>{copy.progress}</UpperText>
+          <Label style={styles.cardLabel}>{copy.progress}</Label>
           <Text style={styles.cardBody}>
             {stat && stat.correctCount + stat.incorrectCount > 0
               ? copy.quizStats(stat.correctCount, stat.incorrectCount)
@@ -177,7 +177,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         {lessons.length > 0 && (
           <>
-            <UpperText style={[styles.cardLabel, styles.groupLabel]}>{copy.lessons}</UpperText>
+            <Label style={[styles.cardLabel, styles.groupLabel]}>{copy.lessons}</Label>
             <ListGroup>
               {lessons.map((lesson) => (
                 <ListRow

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { UpperText } from '@components/common/UpperText';
+import { Label } from '@components/common/Label';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
@@ -49,7 +49,7 @@ export function AchievementUnlockOverlay() {
               <Ionicons name={pendingUnlock.icon as keyof typeof Ionicons.glyphMap} size={22} color={colors.text.onAccent} />
             </View>
             <View style={styles.textBlock}>
-              <UpperText style={styles.eyebrow}>{t.achievementUnlocked}</UpperText>
+              <Label style={styles.eyebrow}>{t.achievementUnlocked}</Label>
               <Text style={styles.title}>{localized(pendingUnlock, 'title', language)}</Text>
               <Text style={styles.description}>{localized(pendingUnlock, 'description', language)}</Text>
             </View>
@@ -91,7 +91,6 @@ function createStyles(colors: Colors) {
     eyebrow: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.micro,
-      letterSpacing: 1.1,
       color: colors.text.secondary,
     },
     title: {

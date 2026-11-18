@@ -4,8 +4,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { ListGroup, ListRow, SectionHeader } from '@components/common/ListGroup';
+import { ContinueCard } from '@components/home/ContinueCard';
+import { identityTone } from '@design/identity';
 import { fontFamily, fontSize } from '@design/typography';
-import { spacing, radius } from '@design/spacing';
+import { spacing } from '@design/spacing';
 import { useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import { useLessons } from '@hooks/useLessons';
@@ -32,8 +34,9 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
   const colors = useThemeColors();
   const tabBarHeight = useBottomTabBarHeight();
   const { units, nextLesson, completedCount, totalCount, isLoading } = useLessons();
-  const { t, language } = useLocale();
+  const { t } = useLocale();
   const copy = t.units;
+  const nextUnit = nextLesson ? units.find((state) => state.lessons.includes(nextLesson)) : undefined;
 
   if (isLoading) {
     return (
@@ -49,23 +52,30 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
         <Text style={textStyles.heading1}>{copy.title}</Text>
         <Text style={styles.subtitle}>{copy.completed(completedCount, totalCount)}</Text>
 
-        {nextLesson && (
-          <Pressable
-            style={styles.continueCard}
-            onPress={() => navigation.navigate('LessonDetail', { lessonId: nextLesson.lesson.id })}
-            accessibilityRole="button"
-            accessibilityLabel={copy.nextLessonA11y(localized(nextLesson.lesson, 'title', language))}
-          >
-            <View style={styles.continueTextBlock}>
-              <Text style={styles.continueLabel}>{copy.nextLesson}</Text>
-              <Text style={styles.continueTitle}>{localized(nextLesson.lesson, 'title', language)}</Text>
-              <Text style={styles.continueDescription} numberOfLines={2}>
-                {localized(nextLesson.lesson, 'description', language)}
-              </Text>
-            </View>
-            <Ionicons name="play-circle" size={36} color={colors.brand.primary} />
-          </Pressable>
+        {nextLesson && nextUnit && (
+          <View style={styles.continueWrap}>
+            <ContinueCard
+              unitState={nextUnit}
+              lessonState={nextLesson}
+              onPress={() => navigation.navigate('LessonDetail', { lessonId: nextLesson.lesson.id })}
+            />
+          </View>
         )}
+
+        <ListGroup style={styles.tools}>
+          <ListRow
+            icon="book-outline"
+            title={copy.dictionaryTitle}
+            meta={copy.dictionarySubtitle(INITIAL_VOCABULARY.length)}
+            onPress={() => navigation.navigate('Dictionary')}
+          />
+          <ListRow
+            icon="search-outline"
+            title={copy.browseTitle}
+            meta={copy.browseSubtitle}
+            onPress={() => navigation.navigate('Browse')}
+          />
+        </ListGroup>
 
         {units.map((unitState) => (
           <UnitBlock
@@ -75,28 +85,6 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
             onSkipTest={(lessonId) => navigation.navigate('LessonQuiz', { lessonId, mode: 'test' })}
           />
         ))}
-
-        <Pressable style={styles.browseCard} onPress={() => navigation.navigate('Dictionary')} accessibilityRole="button">
-          <Ionicons name="book-outline" size={18} color={colors.text.secondary} />
-          <View style={styles.browseTextBlock}>
-            <Text style={styles.browseTitle}>{copy.dictionaryTitle}</Text>
-            <Text style={styles.browseSubtitle}>{copy.dictionarySubtitle(INITIAL_VOCABULARY.length)}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.text.secondary} />
-        </Pressable>
-
-        <Pressable
-          style={[styles.browseCard, styles.browseCardSpaced]}
-          onPress={() => navigation.navigate('Browse')}
-          accessibilityRole="button"
-        >
-          <Ionicons name="search-outline" size={18} color={colors.text.secondary} />
-          <View style={styles.browseTextBlock}>
-            <Text style={styles.browseTitle}>{copy.browseTitle}</Text>
-            <Text style={styles.browseSubtitle}>{copy.browseSubtitle}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.text.secondary} />
-        </Pressable>
 
         <View style={{ height: tabBarHeight + spacing.lg }} />
       </ScrollView>
@@ -118,6 +106,7 @@ function UnitBlock({
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const { unit, lessons, completedCount, totalCount, ratio, isLocked } = unitState;
+  const tone = identityTone(colors, unit.order - 1);
   const { t, language } = useLocale();
   const unitTitle = localized(unit, 'title', language);
   // Her ünite bir tekrar dersiyle biter (müfredat testi bunu sabitler); sınav o dersin kelimeleriyle yapılır.
@@ -127,12 +116,12 @@ function UnitBlock({
     <View style={styles.unit}>
       <SectionHeader
         icon={(isLocked ? 'lock-closed' : unit.icon) as keyof typeof Ionicons.glyphMap}
-        iconColor={isLocked ? colors.border.default : unit.color}
+        iconColor={isLocked ? colors.border.strong : tone}
         title={`${unit.order}. ${unitTitle}`}
         subtitle={localized(unit, 'subtitle', language)}
         trailingLabel={`${completedCount}/${totalCount}`}
         progress={ratio}
-        progressColor={unit.color}
+        progressColor={tone}
       />
 
       {isLocked && reviewLesson?.kind === 'review' && (
@@ -152,7 +141,7 @@ function UnitBlock({
           <LessonRow
             key={lessonState.lesson.id}
             lessonState={lessonState}
-            unitColor={unit.color}
+            unitColor={tone}
             onPress={() => onOpenLesson(lessonState.lesson.id)}
           />
         ))}
@@ -225,47 +214,10 @@ function createStyles(colors: Colors) {
       marginTop: spacing.xs,
     },
 
-    // Tek "ters renkli" yüzey burası: ekranda bir tane öne çıkan çağrı olsun
-    // diye. Diğer her şey background.secondary üzerinde gruplanmış liste.
-    continueCard: {
-      flexDirection: 'row' as const,
-      alignItems: 'center' as const,
-      gap: spacing.md,
-      marginTop: spacing.lg,
-      padding: spacing.md,
-      borderRadius: radius.xl,
-      backgroundColor: colors.background.feature,
-    },
-    continueTextBlock: { flexShrink: 1, flexGrow: 1, gap: 2 },
-    continueLabel: {
-      fontFamily: fontFamily.medium,
-      fontSize: 10,
-      letterSpacing: 0.8,
-      color: colors.brand.primary,
-    },
-    continueTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
-    continueDescription: {
-      fontFamily: fontFamily.regular,
-      fontSize: fontSize.micro,
-      color: colors.text.secondary,
-    },
+    continueWrap: { marginTop: spacing.lg },
+    tools: { marginTop: spacing.md },
 
     unit: { marginTop: spacing.xl },
     lessonGroup: { marginTop: spacing.sm },
-
-    browseCard: {
-      flexDirection: 'row' as const,
-      alignItems: 'center' as const,
-      gap: spacing.sm,
-      marginTop: spacing.xl,
-      padding: spacing.md,
-      borderRadius: radius.xl,
-      borderWidth: 1,
-      borderColor: colors.border.default,
-    },
-    browseCardSpaced: { marginTop: spacing.sm },
-    browseTextBlock: { flexShrink: 1, flexGrow: 1 },
-    browseTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
-    browseSubtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary },
   };
 }
