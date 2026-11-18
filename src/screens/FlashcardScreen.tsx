@@ -31,7 +31,8 @@ export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'
   const isLessonMode = lessonId !== undefined;
   const [activeCategoryId, setActiveCategoryId] = useState(route.params.categoryId);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [showConfetti, setShowConfetti] = useState(false);
+  // Konfetinin gösterilip bittiği deste; gösterim durumu bundan türetilir.
+  const [confettiDoneFor, setConfettiDoneFor] = useState<string | null>(null);
 
   const category: VocabularyCategory = getCategoryById(activeCategoryId) ?? CATEGORIES[0];
   const { language } = useLocale();
@@ -50,12 +51,6 @@ export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'
   const { markCompleted } = useLessons();
 
   const isLoading = wordsLoading || progressLoading;
-
-  // Kategori değişince ekran içi konum sıfırlanır (bu, kalıcı bir "known/learning"
-  // durumu değil, sadece "şu an hangi kelimeyi görüyorsun" oturum ilerlemesi).
-  useEffect(() => {
-    setCurrentIndex(0);
-  }, [activeCategoryId]);
 
   // Henüz 'known'/'learning' olarak işaretlenmemiş kelimeler — swipe-down (skip)
   // bu listeden çıkarmaz, sadece currentIndex'i ilerletir; kelime destede kalır.
@@ -94,12 +89,16 @@ export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'
   }, [remainingWords.length]);
 
   const handleSelectCategory = useCallback((categoryId: string) => {
+    // Kategori değişince ekran içi konum sıfırlanır (kalıcı "known/learning"
+    // durumu değil, yalnızca "şu an hangi kelime" oturum ilerlemesi).
     setActiveCategoryId(categoryId);
+    setCurrentIndex(0);
   }, []);
 
   const handleRestart = useCallback(async () => {
     await resetProgress();
     setCurrentIndex(0);
+    setConfettiDoneFor(null);
   }, [resetProgress]);
 
   // Ders modunda deste bitince ders tamamlanmış sayılır. Kelime dersinde
@@ -111,16 +110,16 @@ export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'
   }, [isLessonMode, lessonId, isComplete, markCompleted, flow]);
 
   // Kategori %100 "biliyorum" ile bitirildiyse kısa bir konfeti patlaması göster.
-  useEffect(() => {
-    if (!isComplete) return;
-    const statuses = Object.values(progressMap);
-    const allKnown = statuses.length > 0 && statuses.every((status) => status === 'known');
-    if (!allKnown) return;
+  const deckKey = lessonId ?? activeCategoryId;
+  const statuses = Object.values(progressMap);
+  const allKnown = statuses.length > 0 && statuses.every((status) => status === 'known');
+  const showConfetti = isComplete && allKnown && confettiDoneFor !== deckKey;
 
-    setShowConfetti(true);
-    const timer = setTimeout(() => setShowConfetti(false), 2200);
+  useEffect(() => {
+    if (!showConfetti) return;
+    const timer = setTimeout(() => setConfettiDoneFor(deckKey), 2200);
     return () => clearTimeout(timer);
-  }, [isComplete, progressMap]);
+  }, [showConfetti, deckKey]);
 
   // Ders modunda route'taki categoryId bir ÜNİTE kimliği; gerçek kategori
   // kelimenin kendisinden okunur, yoksa her kart yanlış rozet gösterirdi.

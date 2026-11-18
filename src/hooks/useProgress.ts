@@ -4,6 +4,8 @@ import { useGamificationContext } from '@context/GamificationContext';
 
 export type { ProgressStatus };
 
+const EMPTY_MAP: Record<string, ProgressStatus> = {};
+
 interface UseProgressResult {
   /** wordId -> durum. Veritabanında hiç kaydı olmayan kelimeler 'new' olarak görünür. */
   progressMap: Record<string, ProgressStatus>;
@@ -20,16 +22,17 @@ interface UseProgressResult {
  */
 export function useProgress(wordIds: string[]): UseProgressResult {
   const { checkAchievements } = useGamificationContext();
-  const [progressMap, setProgressMap] = useState<Record<string, ProgressStatus>>({});
-  const [isLoading, setIsLoading] = useState(true);
+  // Yüklenen harita hangi wordIds için olduğunu da taşır; yükleniyor durumu
+  // ondan türetilir. Effect içinde senkron setState yapılmaz (React Compiler).
+  const [loaded, setLoaded] = useState<{ ids: string[]; map: Record<string, ProgressStatus> } | null>(null);
+  const isLoading = loaded?.ids !== wordIds;
+  const progressMap = loaded && !isLoading ? loaded.map : EMPTY_MAP;
 
   useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
     getProgressMapForWords(wordIds).then((map) => {
       if (cancelled) return;
-      setProgressMap(map);
-      setIsLoading(false);
+      setLoaded({ ids: wordIds, map });
     });
     return () => {
       cancelled = true;
@@ -39,7 +42,7 @@ export function useProgress(wordIds: string[]): UseProgressResult {
   const markWord = useCallback(
     async (wordId: string, status: ProgressStatus) => {
       await updateProgress(wordId, status);
-      setProgressMap((prev) => ({ ...prev, [wordId]: status }));
+      setLoaded((prev) => (prev ? { ...prev, map: { ...prev.map, [wordId]: status } } : prev));
       // "50 kelime" / "kategori ustası" başarımları tam bu anda açılabilir —
       // kullanıcı eşiği geçtiği anda kutlamayı görsün diye her işaretlemede
       // kontrol ediliyor (yerel veritabanı okuması, UI akışını bloklamıyor).
@@ -50,7 +53,7 @@ export function useProgress(wordIds: string[]): UseProgressResult {
 
   const resetProgress = useCallback(async () => {
     await resetProgressForWords(wordIds);
-    setProgressMap(Object.fromEntries(wordIds.map((id) => [id, 'new' as ProgressStatus])));
+    setLoaded({ ids: wordIds, map: Object.fromEntries(wordIds.map((id) => [id, 'new' as ProgressStatus])) });
   }, [wordIds]);
 
   return { progressMap, isLoading, markWord, resetProgress };

@@ -40,10 +40,10 @@ Mention what was verified (tests, tsc, device) and what was not.
    ```bash
    npm run type-check
    npm test
-   npx eslint <changed files>
+   npm run lint
    ```
 3. Open the PR with `gh pr create`. The title follows the commit format above; the template asks for the rest.
-4. CI runs type-check, tests and lint. Type-check and tests must pass.
+4. CI runs type-check, tests and lint. All three must pass.
 5. Merge with **squash**. The PR title becomes the commit on `main`, and the branch is deleted automatically.
 
 UI changes need before/after screenshots in the PR (light and dark if colours changed).
