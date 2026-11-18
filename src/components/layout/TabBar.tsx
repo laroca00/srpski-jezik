@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Platform, Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
+import { Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { BlurView } from 'expo-blur';
+import { GlassSurface } from '@components/common/GlassSurface';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import Animated, { Easing, cubicBezier, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -9,7 +9,7 @@ import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
-import { useTheme, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import type { MainTabParamList } from '@navigation/types';
 import { useT } from '@context/LocaleContext';
@@ -54,18 +54,6 @@ const DIAMOND_CELL = 2.5;
  */
 const SLIDE = { duration: 220, easing: Easing.bezier(0.77, 0, 0.175, 1) };
 
-/** iOS'ta "Saydamlığı azalt" açıksa cam yerine opak yüzey. Android'de sinyal yok. */
-function useReduceTransparency(): boolean {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    if (Platform.OS !== 'ios') return;
-    AccessibilityInfo.isReduceTransparencyEnabled().then(setReduced).catch(() => undefined);
-    const sub = AccessibilityInfo.addEventListener('reduceTransparencyChanged', setReduced);
-    return () => sub.remove();
-  }, []);
-  return reduced;
-}
-
 /**
  * Yüzen sekme çubuğu (Liquid Glass yaklaşımı, HIG tab-bars.md › iOS: "A tab
  * bar floats above content … on a Liquid Glass background"). Cam yalnızca
@@ -79,11 +67,9 @@ function useReduceTransparency(): boolean {
 export function TabBar({ state, navigation }: BottomTabBarProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
-  const isDark = useTheme().scheme === 'dark';
   const insets = useSafeAreaInsets();
   const t = useT();
   const reduceMotion = useReducedMotion();
-  const reduceTransparency = useReduceTransparency();
   const [barWidth, setBarWidth] = useState(0);
   const indicatorX = useSharedValue(0);
 
@@ -102,14 +88,11 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
   if (nestedRoute && FULLSCREEN_ROUTES.has(nestedRoute)) return null;
 
   const onLayout = (event: LayoutChangeEvent) => setBarWidth(event.nativeEvent.layout.width);
-  const useBlur = Platform.OS === 'ios' && !reduceTransparency;
-  const fill = reduceTransparency ? colors.glass.fillOpaque : Platform.OS === 'ios' ? colors.glass.fill : colors.glass.fillAndroid;
 
   return (
     <View style={[styles.capsule, { bottom: insets.bottom + CAPSULE_GAP }]} onLayout={onLayout}>
       <View style={styles.glass} pointerEvents="none">
-        {useBlur && <BlurView intensity={60} tint={isDark ? 'systemChromeMaterialDark' : 'systemChromeMaterialLight'} style={styles.fill} />}
-        <View style={[styles.fill, { backgroundColor: fill }]} />
+        <GlassSurface />
         <View style={styles.highlight} />
       </View>
 
@@ -205,7 +188,6 @@ function createStyles(colors: Colors) {
       borderWidth: 1,
       borderColor: colors.glass.border,
     },
-    fill: { position: 'absolute' as const, top: 0, left: 0, right: 0, bottom: 0 },
     // Camın üst kenarındaki ince ışık: malzemeye kalınlık verir.
     highlight: { position: 'absolute' as const, top: 0, left: spacing.xl, right: spacing.xl, height: 1, backgroundColor: colors.glass.highlight },
     // Kapsülün üst kenarına oturur, baklava kenardan yarı taşar.

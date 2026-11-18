@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Alert, Pressable, Share, Text, View } from 'react-native';
-import { Label } from '@components/common/Label';
 import { Ionicons } from '@expo/vector-icons';
 import { LegalDocumentModal } from '@components/legal/LegalDocumentModal';
 import { fontFamily, fontSize } from '@design/typography';
@@ -39,7 +38,6 @@ export function LegalSection() {
 
   return (
     <View style={styles.section}>
-      <Label style={styles.sectionTitle}>{copy.section}</Label>
       <View style={styles.group}>
         {VISIBLE_DOCUMENTS.map((id, index) => (
           <Pressable
@@ -81,12 +79,6 @@ export function LegalSection() {
 function createStyles(colors: Colors) {
   return {
     section: { marginTop: spacing.xl, gap: spacing.md },
-    sectionTitle: {
-      fontFamily: fontFamily.semiBold,
-      fontSize: fontSize.caption,
-      color: colors.text.secondary,
-      letterSpacing: 0.4,
-    },
     group: { backgroundColor: colors.background.secondary, borderRadius: radius.xl, paddingHorizontal: spacing.md },
     row: { minHeight: minTouchSize + 8, flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md, paddingVertical: spacing.sm },
     divider: { borderTopWidth: 1, borderTopColor: colors.border.subtle },
