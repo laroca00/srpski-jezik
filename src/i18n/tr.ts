@@ -909,7 +909,7 @@ export const tr = {
 
   grammarTest: {
     title: 'Konuyu test et',
-    subtitle: (count: number) => `${count} soruluk kısa test — ders bu test bitince tamamlanır`,
+    subtitle: (count: number) => `${count} soru. Ders test bitince tamamlanır.`,
   },
 
   /** Dil seçicide her dil kendi adıyla yazılır: dili bilmeyen de kendi dilini bulabilsin. */

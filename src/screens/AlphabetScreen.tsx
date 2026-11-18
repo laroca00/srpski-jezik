@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { ScriptText } from '@components/common/ScriptText';
+import { LedgePressable } from '@components/common/LedgePressable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
@@ -21,7 +22,7 @@ import type { AlphabetGroup, AlphabetLetter } from '@/types/alphabet';
 const GROUP_ICON: Record<AlphabetGroup['id'], keyof typeof Ionicons.glyphMap> = {
   same: 'checkmark-circle-outline',
   false_friend: 'warning-outline',
-  new: 'sparkles-outline',
+  new: 'school-outline',
 };
 
 export function AlphabetScreen(_props: LessonsStackScreenProps<'Alphabet'>) {
@@ -112,11 +113,17 @@ interface LetterTileProps {
 
 function LetterTile({ letter, isSelected, isWarning, onPress }: LetterTileProps) {
   const styles = useThemedStyles(createStyles);
+  const colors = useThemeColors();
   const { t, language } = useLocale();
 
   return (
-    <Pressable
-      style={[styles.tile, isWarning && styles.tileWarning, isSelected && styles.tileSelected]}
+    <LedgePressable
+      faceColor={isSelected ? colors.background.feature : colors.background.surface}
+      ledgeColor={isSelected ? colors.brand.primary : isWarning ? colors.feedback.error : colors.border.ledge}
+      borderColor={isSelected ? colors.brand.primary : isWarning ? colors.feedback.error : colors.border.default}
+      borderRadius={radius.lg}
+      depth={4}
+      style={styles.tile}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected: isSelected }}
@@ -127,7 +134,7 @@ function LetterTile({ letter, isSelected, isWarning, onPress }: LetterTileProps)
         <ScriptText style={styles.tileCyrillicLower}>{letter.cyrillic.toLowerCase()}</ScriptText>
       </ScriptText>
       <ScriptText style={[styles.tileLatin, isSelected && styles.tileTextSelected]}>{letter.latin}</ScriptText>
-    </Pressable>
+    </LedgePressable>
   );
 }
 
@@ -263,17 +270,8 @@ function createStyles(colors: Colors) {
       minHeight: minTouchSize + 12,
       paddingHorizontal: spacing.sm,
       paddingVertical: spacing.sm,
-      borderRadius: radius.lg,
-      borderWidth: 1,
-      borderColor: colors.border.default,
-      backgroundColor: colors.background.secondary,
       alignItems: 'center' as const,
       justifyContent: 'center' as const,
-    },
-    tileWarning: { borderColor: colors.feedback.error },
-    tileSelected: {
-      borderColor: colors.brand.primary,
-      backgroundColor: colors.brand.accentLight,
     },
     tileCyrillic: {
       fontFamily: fontFamily.bold,

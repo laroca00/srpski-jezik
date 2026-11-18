@@ -89,7 +89,7 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
         <View style={styles.feedbackList}>
           {dashboard.feedback.map((feedback) => (
             <View key={feedback.kind} style={styles.feedbackRow}>
-              <Ionicons name="sparkles" size={16} color={colors.brand.secondary} />
+              <Ionicons name="ribbon-outline" size={16} color={colors.brand.secondary} />
               <Text style={styles.feedbackText}>{feedbackText(t, feedback)}</Text>
             </View>
           ))}

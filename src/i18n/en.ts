@@ -896,7 +896,7 @@ export const en: Messages = {
 
   grammarTest: {
     title: 'Test yourself',
-    subtitle: (count: number) => `A short ${count}-question test — the lesson is complete when you finish it`,
+    subtitle: (count: number) => `${count} questions. The lesson is complete when you finish.`,
   },
 
   languageNames: { tr: 'Türkçe', en: 'English' },

@@ -124,7 +124,7 @@ export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'Qu
         </View>
         {summary.isPerfect && (
           <View style={styles.perfectBadge}>
-            <Ionicons name="sparkles" size={16} color={colors.brand.secondary} />
+            <Ionicons name="ribbon-outline" size={16} color={colors.brand.secondary} />
             <Text style={styles.perfectText}>{copy.perfect(summary.perfectBonusXp)}</Text>
           </View>
         )}
