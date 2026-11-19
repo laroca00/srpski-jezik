@@ -7,20 +7,23 @@ interface UseQuizHistoryResult {
   isLoading: boolean;
 }
 
+const EMPTY_HISTORY: QuizHistoryEntry[] = [];
+
 /** categoryId verilmezse tüm kategorilerin quiz geçmişini (en yeni önce) döner. */
 export function useQuizHistory(categoryId?: string): UseQuizHistoryResult {
-  const [history, setHistory] = useState<QuizHistoryEntry[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  // Yükleniyor durumu, son yüklenen listenin anahtarından türetilir.
+  const key = categoryId ?? '*';
+  const [loaded, setLoaded] = useState<{ key: string; entries: QuizHistoryEntry[] } | null>(null);
+  const isLoading = loaded?.key !== key;
+  const history = loaded && !isLoading ? loaded.entries : EMPTY_HISTORY;
 
   useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
 
     const fetchHistory = categoryId ? getQuizHistoryByCategory(categoryId) : getAllQuizHistory();
     fetchHistory.then((entries) => {
       if (cancelled) return;
-      setHistory(entries);
-      setIsLoading(false);
+      setLoaded({ key: categoryId ?? '*', entries });
     });
 
     return () => {

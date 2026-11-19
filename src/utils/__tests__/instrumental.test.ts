@@ -1,0 +1,266 @@
+import { explainInstrumental, instrumentalDistractors, toInstrumental } from '@utils/instrumental';
+import { getNounGender } from '@data/nounData';
+import { PAIRING_FRAMES, POSITION_FRAMES, TOOL_FRAMES, TRANSPORT_IDS } from '@data/instrumentalData';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import { findInflectedMatch } from '@utils/dictionary';
+import {
+  INSTRUMENTAL_QUIZ_MIN_PER_KIND,
+  buildQuizOptions,
+  generateGrammarQuiz,
+  generateQuizGroups,
+  instrumentalFrames,
+  instrumentalKind,
+} from '@services/quizService';
+import { getMessages } from '@/i18n';
+
+/**
+ * Bağımsız doğruluk tablosu: 338 ismin instrumental tekili. Kuraldan ya da
+ * öteki hâllerin tablolarından türetilmedi, dil bilgisinden yazıldı. Kuralın
+ * zorlandığı yerler: yumuşak ünsüzden sonra -em (mužem, čajem, ključem,
+ * kafićem, prijateljem), kayan a (novcem, petkom, ocem, pirinčem), -et / -en
+ * genişlemesi (detetom, vremenom), stolom, poslom, solju ve çoğullar.
+ * Önceki hecede e olan yumuşak gövdelerde (mesec, muzej) standart -em ve -om'a
+ * ikisine de izin verir; tablo -em'i yazar.
+ */
+const TRUTH: Record<string, string> = {
+  food_001: 'hlebom', food_002: 'vodom', food_003: 'kafom', food_004: 'čajem', food_005: 'mlekom',
+  food_006: 'sokom', food_007: 'mesom', food_008: 'jagnjetom', food_009: 'piletinom', food_010: 'ribom',
+  food_011: 'krompirom', food_012: 'paradajzom', food_013: 'lukom', food_014: 'pirinčem', food_015: 'sirom',
+  food_016: 'jajetom', food_017: 'voćem', food_018: 'povrćem', food_019: 'jabukom', food_020: 'bananom',
+  food_021: 'solju', food_022: 'šećerom', food_023: 'supom', food_024: 'tortom', food_025: 'vinom',
+
+  objects_001: 'kućom', objects_002: 'stanom', objects_003: 'knjigom', objects_004: 'telefonom', objects_005: 'autom',
+  objects_006: 'stolom', objects_007: 'stolicom', objects_008: 'vratima', objects_009: 'prozorom', objects_010: 'krevetom',
+  objects_011: 'ormarom', objects_012: 'torbom', objects_013: 'novcem', objects_014: 'ključem', objects_015: 'olovkom',
+  objects_016: 'sveskom', objects_017: 'novčanikom', objects_018: 'kompjuterom', objects_019: 'televizorom', objects_020: 'frižiderom',
+  objects_021: 'šoljom', objects_022: 'tanjirom', objects_023: 'kašikom', objects_024: 'viljuškom', objects_025: 'nožem',
+  objects_026: 'ogledalom', objects_027: 'lampom', objects_028: 'kišobranom', objects_029: 'časovnikom', objects_030: 'naočarima',
+
+  numbers_001: 'nulom', numbers_014: 'hiljadom', numbers_015: 'satom', numbers_016: 'minutom', numbers_017: 'danom',
+  numbers_018: 'nedeljom', numbers_019: 'mesecem', numbers_020: 'godinom', numbers_027: 'podnevom', numbers_028: 'ponoći',
+  numbers_029: 'vremenom', numbers_030: 'trenutkom',
+
+  family_001: 'porodicom', family_002: 'majkom', family_003: 'ocem', family_004: 'roditeljima', family_005: 'bratom',
+  family_006: 'sestrom', family_007: 'sinom', family_008: 'ćerkom', family_009: 'mužem', family_010: 'ženom',
+  family_011: 'detetom', family_012: 'bakom', family_013: 'dedom', family_014: 'prijateljem',
+
+  body_001: 'glavom', body_002: 'rukom', body_003: 'nogom', body_004: 'okom', body_005: 'uhom',
+  body_006: 'ustima', body_007: 'nosom', body_008: 'kosom', body_009: 'srcem', body_010: 'odećom',
+  body_011: 'majicom', body_012: 'pantalonama', body_013: 'haljinom', body_014: 'cipelama', body_015: 'jaknom',
+  body_016: 'kapom',
+
+  calendar_001: 'ponedeljkom', calendar_002: 'utorkom', calendar_003: 'sredom', calendar_004: 'četvrtkom', calendar_005: 'petkom',
+  calendar_006: 'subotom', calendar_007: 'nedeljom', calendar_008: 'prolećem', calendar_009: 'letom', calendar_010: 'jeseni',
+  calendar_011: 'zimom', calendar_012: 'suncem', calendar_013: 'kišom', calendar_014: 'snegom', calendar_015: 'vetrom',
+  calendar_016: 'oblakom',
+
+  places_001: 'gradom', places_002: 'selom', places_003: 'školom', places_004: 'poslom', places_005: 'kancelarijom',
+  places_006: 'parkom', places_007: 'bankom', places_008: 'poštom', places_009: 'kafićem', places_010: 'bioskopom',
+  places_011: 'muzejem', places_012: 'univerzitetom', places_013: 'morem', places_014: 'rekom',
+
+  adjectives_019: 'bojom',
+
+  restaurant_001: 'konobarom', restaurant_002: 'jelovnikom', restaurant_003: 'rezervacijom', restaurant_004: 'računom',
+  restaurant_005: 'napojnicom', restaurant_006: 'čašom', restaurant_007: 'predjelom', restaurant_008: 'glavnim jelom',
+  restaurant_009: 'dezertom', restaurant_010: 'preporukom', restaurant_011: 'vegetarijancem',
+
+  health_001: 'lekarom', health_002: 'bolnicom', health_003: 'apotekom', health_004: 'lekom', health_007: 'temperaturom',
+  health_008: 'pregledom', health_010: 'receptom', health_011: 'zubom', health_012: 'zdravljem',
+
+  shopping_001: 'prodavnicom', shopping_002: 'pijacom', shopping_003: 'cenom', shopping_007: 'kasom', shopping_008: 'karticom',
+  shopping_009: 'gotovinom', shopping_010: 'kesom', shopping_011: 'veličinom', shopping_012: 'popustom',
+
+  travel_001: 'autobusom', travel_002: 'vozom', travel_003: 'stanicom', travel_004: 'aerodromom', travel_005: 'kartom',
+  travel_009: 'ulicom', travel_010: 'mapom', travel_011: 'hotelom',
+
+  produce_001: 'kruškom', produce_002: 'šljivom', produce_003: 'breskvom', produce_004: 'kajsijom', produce_005: 'trešnjom',
+  produce_006: 'višnjom', produce_007: 'jagodom', produce_008: 'malinom', produce_009: 'grožđem', produce_010: 'lubenicom',
+  produce_011: 'dinjom', produce_012: 'pomorandžom', produce_013: 'limunom', produce_014: 'smokvom', produce_015: 'krastavcem',
+  produce_016: 'paprikom', produce_017: 'šargarepom', produce_018: 'kupusom', produce_019: 'spanaćem', produce_020: 'salatom',
+  produce_021: 'graškom', produce_022: 'pasuljem', produce_023: 'pečurkom', produce_024: 'kukuruzom',
+
+  weather_010: 'maglom', weather_011: 'olujom', weather_012: 'stepenom', weather_013: 'prognozom', weather_014: 'ledom',
+
+  jobs_001: 'učiteljem', jobs_002: 'profesorom', jobs_003: 'studentom', jobs_004: 'prodavcem', jobs_005: 'kuvarom',
+  jobs_006: 'pekarom', jobs_007: 'apotekarom', jobs_008: 'poštarom', jobs_009: 'frizerom', jobs_010: 'mesarom',
+  jobs_011: 'glumcem', jobs_012: 'vozačem', jobs_013: 'radnikom', jobs_014: 'policajcem', jobs_015: 'pekarom',
+  jobs_016: 'mesarom', jobs_017: 'knjižarom', jobs_018: 'bibliotekom', jobs_019: 'fakultetom', jobs_020: 'pozorištem',
+  jobs_021: 'fabrikom', jobs_022: 'restoranom', jobs_023: 'poslastičarnicom', jobs_024: 'salonom',
+
+  home_001: 'sobom', home_002: 'kuhinjom', home_003: 'kupatilom', home_004: 'terasom', home_005: 'dvorištem',
+  home_006: 'vrtom', home_007: 'zidom', home_008: 'krovom', home_009: 'liftom', home_010: 'ćebetom',
+  home_011: 'jastukom', home_012: 'peškirom', home_013: 'sapunom', home_014: 'tepihom', home_015: 'zavesom',
+  home_016: 'kaučem', home_017: 'policom', home_018: 'šporetom', home_019: 'komšijom', home_020: 'adresom',
+
+  animals_001: 'psom', animals_002: 'mačkom', animals_003: 'pticom', animals_004: 'konjem', animals_005: 'kravom',
+  animals_006: 'svinjom', animals_007: 'ovcom', animals_008: 'kokoškom', animals_009: 'patkom', animals_010: 'medvedom',
+  animals_011: 'vukom', animals_012: 'lisicom', animals_013: 'mišem', animals_014: 'pčelom', animals_015: 'leptirom',
+  animals_016: 'kornjačom', animals_017: 'slonom', animals_018: 'lavom', animals_019: 'majmunom', animals_020: 'životinjom',
+
+  nature_001: 'drvetom', nature_002: 'cvetom', nature_003: 'šumom', nature_004: 'planinom', nature_005: 'jezerom',
+  nature_006: 'nebom', nature_007: 'zvezdom', nature_008: 'travom', nature_009: 'listom', nature_010: 'kamenom',
+  nature_011: 'peskom', nature_012: 'ostrvom', nature_013: 'plažom', nature_014: 'obalom', nature_015: 'brdom',
+  nature_016: 'poljem', nature_017: 'vazduhom', nature_018: 'zemljom', nature_019: 'vatrom', nature_020: 'cvećem',
+
+  countries_001: 'srbijom', countries_002: 'turskom', countries_003: 'engleskom', countries_004: 'nemačkom', countries_005: 'francuskom',
+  countries_006: 'italijom', countries_007: 'grčkom', countries_008: 'rusijom', countries_009: 'amerikom', countries_010: 'hrvatskom',
+  countries_011: 'evropom', countries_012: 'beogradom', countries_013: 'istanbulom', countries_014: 'državom', countries_015: 'granicom',
+  countries_016: 'pasošem', countries_017: 'jezikom', countries_018: 'srbinom', countries_019: 'turčinom', countries_020: 'strancem',
+
+  freetime_001: 'fudbalom', freetime_002: 'košarkom', freetime_003: 'muzikom', freetime_004: 'filmom', freetime_005: 'pesmom',
+  freetime_006: 'gitarom', freetime_007: 'igrom', freetime_008: 'utakmicom', freetime_009: 'odmorom', freetime_010: 'izletom',
+  freetime_011: 'sportom', freetime_012: 'šetnjom', freetime_013: 'slikom', freetime_014: 'fotografijom', freetime_015: 'koncertom',
+  freetime_016: 'plesom', freetime_017: 'hobijem', freetime_018: 'rođendanom', freetime_019: 'poklonom', freetime_020: 'žurkom',
+
+  city_001: 'tramvajem', city_002: 'taksijem', city_003: 'biciklom', city_004: 'avionom', city_005: 'brodom',
+  city_006: 'mostom', city_007: 'trgom', city_008: 'zgradom', city_009: 'crkvom', city_010: 'centrom',
+  city_011: 'semaforom', city_012: 'raskrsnicom', city_013: 'parkingom', city_014: 'saobraćajem', city_015: 'trotoarom',
+  city_016: 'ulazom', city_017: 'izlazom', city_018: 'putem', city_019: 'gužvom', city_020: 'sedištem',
+};
+
+const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  return noun ? [{ word, noun }] : [];
+});
+
+function byId(id: string) {
+  const entry = NOUNS.find((item) => item.word.id === id);
+  if (!entry) throw new Error(`isim yok: ${id}`);
+  return entry;
+}
+
+function instrumentalOf(id: string): string {
+  const { word, noun } = byId(id);
+  return toInstrumental(word.serbian, noun).toLowerCase();
+}
+
+describe('instrumental', () => {
+  it('tablo isimlerin tamamını kapsar', () => {
+    expect(Object.keys(TRUTH).sort()).toEqual(NOUNS.map((item) => item.word.id).sort());
+  });
+
+  it('kural + veri bağımsız tabloyu birebir üretir', () => {
+    const wrong = NOUNS.filter(({ word }) => instrumentalOf(word.id) !== TRUTH[word.id]).map(
+      ({ word }) => `${word.serbian}: ${instrumentalOf(word.id)} ≠ ${TRUTH[word.id]}`,
+    );
+    expect(wrong).toEqual([]);
+  });
+
+  it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
+    const overridden = NOUNS.filter(({ noun }) => noun.instrumental !== undefined);
+    expect(overridden.length).toBeLessThan(NOUNS.length / 8);
+    for (const { word, noun } of overridden) {
+      const ruleOnly = toInstrumental(word.serbian, { gender: noun.gender, pluralOnly: noun.pluralOnly }).toLowerCase();
+      expect(`${word.serbian}: ${ruleOnly}`).not.toBe(`${word.serbian}: ${noun.instrumental}`);
+    }
+  });
+
+  it('yumuşak ünsüzden sonra -em, sert ünsüzden sonra -om', () => {
+    expect(instrumentalOf('family_009')).toBe('mužem');
+    expect(instrumentalOf('food_004')).toBe('čajem');
+    expect(instrumentalOf('family_014')).toBe('prijateljem');
+    expect(instrumentalOf('places_009')).toBe('kafićem');
+    expect(instrumentalOf('family_005')).toBe('bratom');
+    expect(instrumentalOf('food_022')).toBe('šećerom');
+  });
+
+  it('nötr -o → -om, nötr -e → -em', () => {
+    expect(instrumentalOf('places_002')).toBe('selom');
+    expect(instrumentalOf('places_013')).toBe('morem');
+    expect(instrumentalOf('body_009')).toBe('srcem');
+  });
+
+  it('-a ile biten isim -om alır, ses değişimi olmaz (majka → majkom, deda → dedom)', () => {
+    expect(instrumentalOf('family_002')).toBe('majkom');
+    expect(instrumentalOf('places_007')).toBe('bankom');
+    expect(instrumentalOf('family_013')).toBe('dedom');
+  });
+
+  it('-ac ile biten eril isimde kayan a düşer ve -em gelir', () => {
+    expect(instrumentalOf('objects_013')).toBe('novcem');
+    expect(instrumentalOf('jobs_011')).toBe('glumcem');
+  });
+
+  describe('dikkat dağıtıcılar', () => {
+    it('doğru cevabı içermez ve tekrar etmez', () => {
+      for (const { word } of NOUNS) {
+        const correct = TRUTH[word.id];
+        const distractors = instrumentalDistractors(word.serbian, correct);
+        expect(distractors).not.toContain(correct);
+        expect(new Set(distractors).size).toBe(distractors.length);
+      }
+    });
+
+    it('-om / -em karışıklığı şıklarda bulunur (*mužom, *gradem)', () => {
+      expect(instrumentalDistractors('Muž', 'mužem')).toContain('mužom');
+      expect(instrumentalDistractors('Grad', 'gradom')).toContain('gradem');
+    });
+  });
+
+  it('açıklama doğru biçimi söyler, İngilizce arayüzde İngilizcedir', () => {
+    const muz = byId('family_009');
+    expect(explainInstrumental(getMessages('tr'), 'Muž', muz.noun)).toContain('mužem');
+    expect(explainInstrumental(getMessages('en'), 'Muž', muz.noun)).toMatch(/soft consonant/);
+    expect(explainInstrumental(getMessages('tr'), 'So', byId('food_021').noun)).toMatch(/Düzensiz/);
+  });
+
+  it('sözlük instrumental biçimiyle ismi bulur ("bratom" → Brat)', () => {
+    expect(findInflectedMatch(byId('family_005').word, 'bratom')?.kind).toBe('instrumental');
+  });
+
+  describe('soru üretimi', () => {
+    it('kalıp listelerindeki her kimlik kelime listesinde ve bir isim', () => {
+      const ids = [...TRANSPORT_IDS, ...Object.keys(TOOL_FRAMES), ...Object.keys(PAIRING_FRAMES), ...Object.keys(POSITION_FRAMES)];
+      for (const id of ids) expect(byId(id)).toBeDefined();
+    });
+
+    it('doğru cevap tablodaki biçimdir ve şıklarda bir kez geçer', () => {
+      for (let run = 0; run < 20; run++) {
+        const questions = generateGrammarQuiz('Instrumental', { language: 'tr' })
+          .flatMap((group) => group.questions)
+          .filter((question) => question.type === 'instrumental');
+        for (const question of questions) {
+          expect(question.correctAnswer).toBe(TRUTH[question.word.id]);
+          expect(question.options.filter((option) => option === question.correctAnswer)).toHaveLength(1);
+        }
+      }
+    });
+
+    it('kalıp ismin türüne uyar', () => {
+      const word = (id: string) => byId(id).word;
+      expect(instrumentalKind(word('family_005'))).toBe('person');
+      expect(instrumentalFrames(word('family_005'), 'person')).toEqual(['Idem sa', 'Pričam sa']);
+      expect(instrumentalFrames(word('travel_001'), 'transport')).toEqual(['Idem', 'Putujem']);
+      expect(instrumentalFrames(word('objects_015'), 'tool')).toEqual(['Pišem']);
+      expect(instrumentalFrames(word('food_005'), 'pairing')).toEqual(['Kafa sa']);
+      expect(instrumentalFrames(word('objects_006'), 'position')).toEqual(['Sedimo za']);
+      expect(instrumentalKind(word('body_001'))).toBeNull();
+      expect(instrumentalKind(word('places_001'))).toBeNull();
+    });
+
+    it('konu testi beş kalıbın her birinden en az INSTRUMENTAL_QUIZ_MIN_PER_KIND soru içerir', () => {
+      for (let run = 0; run < 20; run++) {
+        const all = generateGrammarQuiz('Instrumental', { language: 'tr' }).flatMap((group) => group.questions);
+        expect(all).toHaveLength(12);
+        for (const kind of ['person', 'transport', 'tool', 'pairing', 'position'] as const) {
+          expect(all.filter((question) => instrumentalKind(question.word) === kind).length).toBeGreaterThanOrEqual(INSTRUMENTAL_QUIZ_MIN_PER_KIND);
+        }
+      }
+    });
+
+    it('karışık quizde yalnızca kişi ve ulaşım sorulur', () => {
+      const objects = INITIAL_VOCABULARY.filter((word) => word.category === 'objects' || word.category === 'food');
+      const family = INITIAL_VOCABULARY.filter((word) => word.category === 'family');
+      let familyInstrumentals = 0;
+      for (let run = 0; run < 40; run++) {
+        const groups = generateQuizGroups(objects, buildQuizOptions(objects, 'latin', { language: 'tr' }));
+        for (const question of groups.flatMap((group) => group.questions)) {
+          if (question.type === 'instrumental') expect(['person', 'transport']).toContain(instrumentalKind(question.word));
+        }
+        const familyQuiz = generateQuizGroups(family, buildQuizOptions(family, 'latin', { language: 'tr' }));
+        familyInstrumentals += familyQuiz.flatMap((group) => group.questions).filter((question) => question.type === 'instrumental').length;
+      }
+      expect(familyInstrumentals).toBeGreaterThan(0);
+    });
+  });
+});

@@ -13,7 +13,22 @@ import type { Gender, NounGender } from '@/types/grammar';
  */
 
 /** Bu kategorilerin tamamı isimdir. */
-const NOUN_CATEGORIES = ['food', 'objects', 'family', 'body', 'calendar', 'places', 'produce', 'jobs'] as const;
+const NOUN_CATEGORIES = [
+  'food',
+  'objects',
+  'family',
+  'body',
+  'calendar',
+  'places',
+  'produce',
+  'jobs',
+  'home',
+  'animals',
+  'nature',
+  'countries',
+  'freetime',
+  'city',
+] as const;
 
 /** Hava kategorisi çoğunlukla kalıp ve zarf ("Pada kiša", "sunčano"); yalnızca gerçek isimler alınır. */
 const NOUN_IDS_IN_WEATHER = new Set([
@@ -133,6 +148,11 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL — ponoć ve ljubav ile aynı sınıf: ova jesen (bu sonbahar).',
     noteEn: 'Ends in a consonant but is FEMININE — the same class as ponoć and ljubav: ova jesen (this autumn).',
   },
+  home_019: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: erkek komşu. Kadın komşu komšinica. Deda gibi -a isimler gibi çekilir: komšiju, komšiji.',
+    noteEn: 'Ends in -a but is MASCULINE: a male neighbour (a woman is komšinica). Like deda, it declines like -a nouns: komšiju, komšiji.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -154,6 +174,12 @@ const ANIMATE_IDS = new Set([
   'health_001', // Lekar
   // Meslekler: jobs_001-014 (učitelj … policajac)
   ...Array.from({ length: 14 }, (_, index) => `jobs_${String(index + 1).padStart(3, '0')}`),
+  'home_019', // Komšija
+  // Eril hayvanlar: Vidim psa, konja, miša.
+  ...['001', '004', '010', '011', '013', '015', '017', '018', '019'].map((n) => `animals_${n}`),
+  'countries_018', // Srbin
+  'countries_019', // Turčin
+  'countries_020', // Stranac
 ]);
 
 /**
@@ -167,6 +193,8 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   jobs_004: 'prodavca', // kayan a
   jobs_011: 'glumca', // kayan a
   jobs_014: 'policajca', // kayan a
+  animals_001: 'psa', // kayan a: pas → psa
+  countries_020: 'stranca', // kayan a
 };
 
 /**
@@ -199,6 +227,96 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   places_004: 'poslu',
   restaurant_008: 'glavnom jelu', // sıfat da çekilir
   produce_021: 'grašku',
+  home_010: 'ćebetu',
+  animals_001: 'psu', // kayan a
+  animals_002: 'mački', // ses değişimi yok (*mačci)
+  animals_008: 'kokoški', // ses değişimi yok
+  animals_009: 'patki', // ses değişimi yok
+  nature_001: 'drvetu',
+  nature_011: 'pesku', // kayan a
+  countries_002: 'Turskoj', // sıfat gibi çekilen ülke adları: -oj
+  countries_003: 'Engleskoj',
+  countries_004: 'Nemačkoj',
+  countries_005: 'Francuskoj',
+  countries_007: 'Grčkoj',
+  countries_010: 'Hrvatskoj',
+  freetime_017: 'hobiju',
+  city_002: 'taksiju',
+  city_010: 'centru', // kayan a
+};
+
+/**
+ * Genitiv kuralının çözemediği biçimler. Çoğu lokativdekiyle aynı gövde
+ * sorunudur (kayan a, -et/-en genişlemesi, -l'li gövde), ama ayrı yazılır:
+ * doğruluk tablosu bir hâlden ötekine türetilmez. Baka/ćerka burada YOK —
+ * genitifte ses değişimi olmadığı için kural doğru (bake, ćerke).
+ */
+const GENITIVE_OVERRIDES: Record<string, string> = {
+  food_008: 'jagnjeta',
+  food_014: 'pirinča', // kayan a
+  food_016: 'jajeta',
+  food_021: 'soli',
+  objects_006: 'stola',
+  numbers_027: 'podneva',
+  numbers_029: 'vremena',
+  numbers_030: 'trenutka', // kayan a
+  family_003: 'oca', // kayan a
+  family_004: 'roditelja', // eril çoğul genitif
+  family_011: 'deteta',
+  body_014: 'cipela', // dişil çoğul genitif
+  calendar_001: 'ponedeljka',
+  calendar_002: 'utorka',
+  calendar_004: 'četvrtka',
+  calendar_005: 'petka',
+  calendar_015: 'vetra', // kayan a
+  places_004: 'posla',
+  restaurant_008: 'glavnog jela', // sıfat da çekilir
+  produce_021: 'graška', // kayan a
+  home_010: 'ćebeta',
+  animals_001: 'psa', // kayan a
+  nature_001: 'drveta',
+  nature_011: 'peska', // kayan a
+  freetime_017: 'hobija',
+  city_002: 'taksija',
+  city_010: 'centra', // kayan a
+};
+
+/**
+ * İnstrumental kuralının çözemediği biçimler: kayan a (petak → petkom, otac →
+ * ocem, pirinač → pirinčem), -et / -en genişlemesi (dete → detetom, vreme →
+ * vremenom), -l'li gövde (sto → stolom, posao → poslom), so → solju ve tekili
+ * olan / düzensiz çoğullar. Öteki hâllerden türetilmez, ayrı yazılır.
+ */
+const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
+  food_008: 'jagnjetom',
+  food_014: 'pirinčem', // kayan a
+  food_016: 'jajetom',
+  food_021: 'solju',
+  objects_006: 'stolom',
+  objects_030: 'naočarima',
+  numbers_027: 'podnevom',
+  numbers_029: 'vremenom',
+  numbers_030: 'trenutkom', // kayan a
+  family_003: 'ocem', // kayan a
+  family_004: 'roditeljima', // eril çoğul
+  family_011: 'detetom',
+  body_014: 'cipelama', // dişil çoğul
+  calendar_001: 'ponedeljkom',
+  calendar_002: 'utorkom',
+  calendar_004: 'četvrtkom',
+  calendar_005: 'petkom',
+  calendar_015: 'vetrom', // kayan a
+  places_004: 'poslom',
+  restaurant_008: 'glavnim jelom', // sıfat da çekilir
+  produce_021: 'graškom', // kayan a
+  home_010: 'ćebetom',
+  animals_001: 'psom', // kayan a
+  nature_001: 'drvetom',
+  nature_011: 'peskom', // kayan a
+  freetime_017: 'hobijem',
+  city_002: 'taksijem',
+  city_010: 'centrom', // kayan a
+  city_018: 'putem', // put → putem (*putom)
 };
 
 function isNoun(wordId: string, category: string): boolean {
@@ -211,12 +329,14 @@ function isNoun(wordId: string, category: string): boolean {
   );
 }
 
-/** Akuzatif ve lokativ için gereken ek bilgi; yalnızca dolu alanlar eklenir. */
-function declension(wordId: string): Pick<NounGender, 'animate' | 'accusative' | 'locative'> {
+/** Akuzatif, lokativ, genitiv ve instrumental için gereken ek bilgi; yalnızca dolu alanlar eklenir. */
+function declension(wordId: string): Pick<NounGender, 'animate' | 'accusative' | 'locative' | 'genitive' | 'instrumental'> {
   return {
     ...(ANIMATE_IDS.has(wordId) ? { animate: true } : {}),
     ...(ACCUSATIVE_OVERRIDES[wordId] ? { accusative: ACCUSATIVE_OVERRIDES[wordId] } : {}),
     ...(LOCATIVE_OVERRIDES[wordId] ? { locative: LOCATIVE_OVERRIDES[wordId] } : {}),
+    ...(GENITIVE_OVERRIDES[wordId] ? { genitive: GENITIVE_OVERRIDES[wordId] } : {}),
+    ...(INSTRUMENTAL_OVERRIDES[wordId] ? { instrumental: INSTRUMENTAL_OVERRIDES[wordId] } : {}),
   };
 }
 
