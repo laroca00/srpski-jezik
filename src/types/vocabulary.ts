@@ -22,7 +22,10 @@ export type VocabularyCategoryId =
   | 'nature'
   | 'countries'
   | 'freetime'
-  | 'city';
+  | 'city'
+  | 'counting'
+  | 'timewords'
+  | 'connectors';
 
 export type VocabularyLevel = 'A1';
 

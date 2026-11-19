@@ -6,9 +6,9 @@ import { STORIES } from '@data/storyData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('17 ünite ve 102 ders içerir', () => {
-    expect(UNITS).toHaveLength(17);
-    expect(ALL_LESSONS).toHaveLength(102);
+  it('19 ünite ve 118 ders içerir', () => {
+    expect(UNITS).toHaveLength(19);
+    expect(ALL_LESSONS).toHaveLength(118);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -47,8 +47,25 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('A1 listesi 482 kelime', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(482);
+    it('A1 listesi 582 kelime', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(582);
+    });
+
+    it('aynı kelime iki kez eklenmez (yazılış + anlam); eşsesliler ayrı anlamla ayrı kimlik alır', () => {
+      const seen = new Map<string, string>();
+      const duplicates: string[] = [];
+      for (const word of INITIAL_VOCABULARY) {
+        const key = `${word.serbian.toLowerCase()}|${word.english.toLowerCase()}`;
+        const previous = seen.get(key);
+        if (previous) duplicates.push(`${previous} = ${word.id}`);
+        seen.set(key, word.id);
+      }
+      expect(duplicates).toEqual([]);
+    });
+
+    it('kelime kimlikleri benzersiz ve kategorisinin önekini taşır', () => {
+      expect(VALID_WORD_IDS.size).toBe(INITIAL_VOCABULARY.length);
+      for (const word of INITIAL_VOCABULARY) expect(word.id.startsWith(`${word.category}_`)).toBe(true);
     });
   });
 
@@ -105,7 +122,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
+      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

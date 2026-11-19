@@ -132,3 +132,13 @@ Kelime, en az bir kez yanlış cevaplandıysa ya da atlandıysa zayıftır; **ar
 - **Yeni hâl istisnaları:** pas'ta kayan a (psa, psu, psom), centar → centra, pesak → peska, -et genişlemesi (drvo → drveta, ćebe → ćebeta), -i ile biten alıntılar (taksi → taksiju / taksija / taksijem, hobi aynı), put → putem, ses değişimine girmeyen mački / kokoški / patki, **sıfat gibi çekilen ülke adları** (u Turskoj, u Engleskoj, u Nemačkoj: lokativ -oj; genitif ve instrumental kurala uyar: Turske, Turskom).
 - **"na" alan yeni yerler** `NA_PLACE_IDS`'e eklendi (na terasi, na planini, na plaži, na trgu, na koncertu, na granici…); kelime sayfası ve genitivin "sa"sı bunu kullanır.
 - **Özel isimler** `proper` etiketi taşır: kelime sayfası hâl biçimlerini küçültmez ("u Srbiji"). Hâl quizleri yeni kategorileri henüz sormaz (cinsiyet sorar); istisna: beş yeni taşıt instrumentalin ulaşım kalıbına girdi (idem biciklom, putujem avionom).
+
+## 982'ye Doğru: 500 Kelimelik Genişleme (20 Kasım 2026, sürüyor)
+
+Hedef 482 → ~980 kelime, 100'erlik beş parti; her parti kendi kategorileri ve üniteleriyle (18+) ayrı commit. İlerleme `docs/dev/backlog.md`'de.
+
+- **Parti 1 (100): dilbilgisi tablosuna girmeyen kelimeler.** `counting` (11-19, onlar, yüzler, milion, sıra sayıları prvi…deseti, miktar: pola, nekoliko, svaki, više, manje, dosta, samo, oko), `timewords` (prekjuče, jutros, uskoro, odmah, već, ponekad, obično, na vreme…), `connectors` (u, na, iz, od, do, sa, bez, za, kod, o, pre, posle, između, ispred, iza, pored, ispod, iznad, preko, kroz, prema; jer, ako, pa, nego, dok, zato, takođe, čak, ipak). Müfredatta **18. Sayılar ve Miktar** (6 ders + tekrar), **19. Ne Zaman, Nerede, Neden?** (8 ders + tekrar).
+- **Sıra sayıları sıfat modülüne alınmadı:** sözlük biçimi belirli -i'li (prvi, drugi); `adjectiveData` kuralı (eril = sözlük biçimi, dişil +a) bunlardan *prvia üretirdi. Kelime sayfası onlar için üç cins göstermez; ileride ayrı bir "belirli sıfat" kuralıyla eklenebilir.
+- **Eşsesli:** "Oko" hem göz (`body_004`, isim) hem "civarında" (`counting_040`, zarf). Kimlik ayrı, isim modülü kimlikle çalıştığı için zarfa cinsiyet sorulmaz. Yeni test: aynı yazılış + aynı anlam iki kez eklenemez, kimlik kategorinin önekini taşır.
+- Edatların Türkçe karşılığı ekle verilir ("-den", "-e kadar"); hangi hâli aldıkları kelime kartında değil, hâl modüllerinde öğretilir.
+- Telaffuz (IPA) üretim betiğiyle kurallı çevrildi, vurgu ilk hecede (A1 sadeleştirmesi, mevcut kayıtlarla aynı ilke).
