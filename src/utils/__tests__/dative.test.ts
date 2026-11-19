@@ -1,0 +1,262 @@
+import { dativeDistractors, explainDative, toDative } from '@utils/dative';
+import { toAccusative } from '@utils/accusative';
+import { getNounGender } from '@data/nounData';
+import { EXTRA_PERSON_IDS, PERSON_FRAMES, TOWARD_PLACE_IDS } from '@data/dativeData';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import { findInflectedMatch } from '@utils/dictionary';
+import {
+  DATIVE_QUIZ_MIN_PER_KIND,
+  buildQuizOptions,
+  dativeFrames,
+  dativeKind,
+  generateGrammarQuiz,
+  generateQuizGroups,
+} from '@services/quizService';
+import { getMessages } from '@/i18n';
+
+/**
+ * Bağımsız doğruluk tablosu: 337 ismin datif tekili. Kuraldan ya da lokativ
+ * tablosundan kopyalanmadı, datif olarak dil bilgisinden yazıldı ("kome?
+ * čemu?"). Kural lokativinkini paylaşıyor; bu tablo o paylaşımın doğru
+ * olduğunu da sınıyor. Kuralın zorlandığı yerler: ses değişimi (majci,
+ * knjizi, ruci, nozi), değişmeyen baki / ćerki / mački, kayan a (ocu,
+ * prodavcu, psu, petku), -et genişlemesi (detetu), -l'li gövde (stolu,
+ * poslu), -a'lı eril isimler (dedi, komšiji) ve çoğullar (roditeljima).
+ *
+ * İki biçimli olanlarda (kruška → krušci / kruški, pečurka → pečurci /
+ * pečurki) tablo lokativ modülünün seçtiği biçimi yazar; bu kelimeler datif
+ * kalıplarında sorulmaz.
+ */
+const TRUTH: Record<string, string> = {
+  numbers_001: 'nuli', numbers_014: 'hiljadi', numbers_015: 'satu', numbers_016: 'minutu', numbers_017: 'danu',
+  numbers_018: 'nedelji', numbers_019: 'mesecu', numbers_020: 'godini', numbers_027: 'podnevu', numbers_028: 'ponoći',
+  numbers_029: 'vremenu', numbers_030: 'trenutku',
+
+  food_001: 'hlebu', food_002: 'vodi', food_003: 'kafi', food_004: 'čaju', food_005: 'mleku',
+  food_006: 'soku', food_007: 'mesu', food_008: 'jagnjetu', food_009: 'piletini', food_010: 'ribi',
+  food_011: 'krompiru', food_012: 'paradajzu', food_013: 'luku', food_014: 'pirinču', food_015: 'siru',
+  food_016: 'jajetu', food_017: 'voću', food_018: 'povrću', food_019: 'jabuci', food_020: 'banani',
+  food_021: 'soli', food_022: 'šećeru', food_023: 'supi', food_024: 'torti', food_025: 'vinu',
+
+  objects_001: 'kući', objects_002: 'stanu', objects_003: 'knjizi', objects_004: 'telefonu', objects_005: 'autu',
+  objects_006: 'stolu', objects_007: 'stolici', objects_008: 'vratima', objects_009: 'prozoru', objects_010: 'krevetu',
+  objects_011: 'ormaru', objects_012: 'torbi', objects_013: 'novcu', objects_014: 'ključu', objects_015: 'olovci',
+  objects_016: 'svesci', objects_017: 'novčaniku', objects_018: 'kompjuteru', objects_019: 'televizoru', objects_020: 'frižideru',
+  objects_021: 'šolji', objects_022: 'tanjiru', objects_023: 'kašici', objects_024: 'viljušci', objects_025: 'nožu',
+  objects_026: 'ogledalu', objects_027: 'lampi', objects_028: 'kišobranu', objects_029: 'časovniku', objects_030: 'naočarima',
+
+  restaurant_001: 'konobaru', restaurant_002: 'jelovniku', restaurant_003: 'rezervaciji', restaurant_004: 'računu',
+  restaurant_005: 'napojnici', restaurant_006: 'čaši', restaurant_007: 'predjelu', restaurant_008: 'glavnom jelu',
+  restaurant_009: 'dezertu', restaurant_010: 'preporuci', restaurant_011: 'vegetarijancu',
+
+  health_001: 'lekaru', health_002: 'bolnici', health_003: 'apoteci', health_004: 'leku', health_007: 'temperaturi',
+  health_008: 'pregledu', health_010: 'receptu', health_011: 'zubu', health_012: 'zdravlju',
+
+  shopping_001: 'prodavnici', shopping_002: 'pijaci', shopping_003: 'ceni', shopping_007: 'kasi', shopping_008: 'kartici',
+  shopping_009: 'gotovini', shopping_010: 'kesi', shopping_011: 'veličini', shopping_012: 'popustu',
+
+  travel_001: 'autobusu', travel_002: 'vozu', travel_003: 'stanici', travel_004: 'aerodromu', travel_005: 'karti',
+  travel_009: 'ulici', travel_010: 'mapi', travel_011: 'hotelu',
+
+  family_001: 'porodici', family_002: 'majci', family_003: 'ocu', family_004: 'roditeljima', family_005: 'bratu',
+  family_006: 'sestri', family_007: 'sinu', family_008: 'ćerki', family_009: 'mužu', family_010: 'ženi',
+  family_011: 'detetu', family_012: 'baki', family_013: 'dedi', family_014: 'prijatelju',
+
+  adjectives_019: 'boji',
+
+  body_001: 'glavi', body_002: 'ruci', body_003: 'nozi', body_004: 'oku', body_005: 'uhu',
+  body_006: 'ustima', body_007: 'nosu', body_008: 'kosi', body_009: 'srcu', body_010: 'odeći',
+  body_011: 'majici', body_012: 'pantalonama', body_013: 'haljini', body_014: 'cipelama', body_015: 'jakni',
+  body_016: 'kapi',
+
+  calendar_001: 'ponedeljku', calendar_002: 'utorku', calendar_003: 'sredi', calendar_004: 'četvrtku', calendar_005: 'petku',
+  calendar_006: 'suboti', calendar_007: 'nedelji', calendar_008: 'proleću', calendar_009: 'letu', calendar_010: 'jeseni',
+  calendar_011: 'zimi', calendar_012: 'suncu', calendar_013: 'kiši', calendar_014: 'snegu', calendar_015: 'vetru',
+  calendar_016: 'oblaku',
+
+  places_001: 'gradu', places_002: 'selu', places_003: 'školi', places_004: 'poslu', places_005: 'kancelariji',
+  places_006: 'parku', places_007: 'banci', places_008: 'pošti', places_009: 'kafiću', places_010: 'bioskopu',
+  places_011: 'muzeju', places_012: 'univerzitetu', places_013: 'moru', places_014: 'reci',
+
+  produce_001: 'krušci', produce_002: 'šljivi', produce_003: 'breskvi', produce_004: 'kajsiji', produce_005: 'trešnji',
+  produce_006: 'višnji', produce_007: 'jagodi', produce_008: 'malini', produce_009: 'grožđu', produce_010: 'lubenici',
+  produce_011: 'dinji', produce_012: 'pomorandži', produce_013: 'limunu', produce_014: 'smokvi', produce_015: 'krastavcu',
+  produce_016: 'paprici', produce_017: 'šargarepi', produce_018: 'kupusu', produce_019: 'spanaću', produce_020: 'salati',
+  produce_021: 'grašku', produce_022: 'pasulju', produce_023: 'pečurci', produce_024: 'kukuruzu',
+
+  weather_010: 'magli', weather_011: 'oluji', weather_012: 'stepenu', weather_013: 'prognozi', weather_014: 'ledu',
+
+  jobs_001: 'učitelju', jobs_002: 'profesoru', jobs_003: 'studentu', jobs_004: 'prodavcu', jobs_005: 'kuvaru',
+  jobs_006: 'pekaru', jobs_007: 'apotekaru', jobs_008: 'poštaru', jobs_009: 'frizeru', jobs_010: 'mesaru',
+  jobs_011: 'glumcu', jobs_012: 'vozaču', jobs_013: 'radniku', jobs_014: 'policajcu', jobs_015: 'pekari',
+  jobs_016: 'mesari', jobs_017: 'knjižari', jobs_018: 'biblioteci', jobs_019: 'fakultetu', jobs_020: 'pozorištu',
+  jobs_021: 'fabrici', jobs_022: 'restoranu', jobs_023: 'poslastičarnici', jobs_024: 'salonu',
+
+  home_001: 'sobi', home_002: 'kuhinji', home_003: 'kupatilu', home_004: 'terasi', home_005: 'dvorištu',
+  home_006: 'vrtu', home_007: 'zidu', home_008: 'krovu', home_009: 'liftu', home_010: 'ćebetu',
+  home_011: 'jastuku', home_012: 'peškiru', home_013: 'sapunu', home_014: 'tepihu', home_015: 'zavesi',
+  home_016: 'kauču', home_017: 'polici', home_018: 'šporetu', home_019: 'komšiji', home_020: 'adresi',
+
+  animals_001: 'psu', animals_002: 'mački', animals_003: 'ptici', animals_004: 'konju', animals_005: 'kravi',
+  animals_006: 'svinji', animals_007: 'ovci', animals_008: 'kokoški', animals_009: 'patki', animals_010: 'medvedu',
+  animals_011: 'vuku', animals_012: 'lisici', animals_013: 'mišu', animals_014: 'pčeli', animals_015: 'leptiru',
+  animals_016: 'kornjači', animals_017: 'slonu', animals_018: 'lavu', animals_019: 'majmunu', animals_020: 'životinji',
+
+  nature_001: 'drvetu', nature_002: 'cvetu', nature_003: 'šumi', nature_004: 'planini', nature_005: 'jezeru',
+  nature_006: 'nebu', nature_007: 'zvezdi', nature_008: 'travi', nature_009: 'listu', nature_010: 'kamenu',
+  nature_011: 'pesku', nature_012: 'ostrvu', nature_013: 'plaži', nature_014: 'obali', nature_015: 'brdu',
+  nature_016: 'polju', nature_017: 'vazduhu', nature_018: 'zemlji', nature_019: 'vatri', nature_020: 'cveću',
+
+  countries_001: 'srbiji', countries_002: 'turskoj', countries_003: 'engleskoj', countries_004: 'nemačkoj', countries_005: 'francuskoj',
+  countries_006: 'italiji', countries_007: 'grčkoj', countries_008: 'rusiji', countries_009: 'americi', countries_010: 'hrvatskoj',
+  countries_011: 'evropi', countries_012: 'beogradu', countries_013: 'istanbulu', countries_014: 'državi', countries_015: 'granici',
+  countries_016: 'pasošu', countries_017: 'jeziku', countries_018: 'srbinu', countries_019: 'turčinu', countries_020: 'strancu',
+
+  freetime_001: 'fudbalu', freetime_002: 'košarci', freetime_003: 'muzici', freetime_004: 'filmu', freetime_005: 'pesmi',
+  freetime_006: 'gitari', freetime_007: 'igri', freetime_008: 'utakmici', freetime_009: 'odmoru', freetime_010: 'izletu',
+  freetime_011: 'sportu', freetime_012: 'šetnji', freetime_013: 'slici', freetime_014: 'fotografiji', freetime_015: 'koncertu',
+  freetime_016: 'plesu', freetime_017: 'hobiju', freetime_018: 'rođendanu', freetime_019: 'poklonu', freetime_020: 'žurci',
+
+  city_001: 'tramvaju', city_002: 'taksiju', city_003: 'biciklu', city_004: 'avionu', city_005: 'brodu',
+  city_006: 'mostu', city_007: 'trgu', city_008: 'zgradi', city_009: 'crkvi', city_010: 'centru',
+  city_011: 'semaforu', city_012: 'raskrsnici', city_013: 'parkingu', city_014: 'saobraćaju', city_015: 'trotoaru',
+  city_016: 'ulazu', city_017: 'izlazu', city_018: 'putu', city_019: 'gužvi', city_020: 'sedištu',
+};
+
+const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  return noun ? [{ word, noun }] : [];
+});
+
+function byId(id: string) {
+  const entry = NOUNS.find((item) => item.word.id === id);
+  if (!entry) throw new Error(`isim yok: ${id}`);
+  return entry;
+}
+
+function dativeOf(id: string): string {
+  const { word, noun } = byId(id);
+  return toDative(word.serbian, noun).toLowerCase();
+}
+
+describe('datif', () => {
+  it('tablo isimlerin tamamını kapsar', () => {
+    expect(Object.keys(TRUTH).sort()).toEqual(NOUNS.map((item) => item.word.id).sort());
+  });
+
+  it('kural + veri bağımsız tabloyu birebir üretir', () => {
+    const wrong = NOUNS.filter(({ word }) => dativeOf(word.id) !== TRUTH[word.id]).map(
+      ({ word }) => `${word.serbian}: ${dativeOf(word.id)} ≠ ${TRUTH[word.id]}`,
+    );
+    expect(wrong).toEqual([]);
+  });
+
+  it('ses değişimi: majka → majci, knjiga → knjizi; baka / ćerka değişmez', () => {
+    expect(dativeOf('family_002')).toBe('majci');
+    expect(dativeOf('objects_003')).toBe('knjizi');
+    expect(dativeOf('body_002')).toBe('ruci');
+    expect(dativeOf('family_012')).toBe('baki');
+    expect(dativeOf('family_008')).toBe('ćerki');
+  });
+
+  it('-a ile biten eril isimler -i alır (deda → dedi, komšija → komšiji)', () => {
+    expect(dativeOf('family_013')).toBe('dedi');
+    expect(dativeOf('home_019')).toBe('komšiji');
+  });
+
+  it('canlı eril isimde akuzatif -a, datif -u: vidim brata ama dajem bratu', () => {
+    const brat = byId('family_005');
+    expect(toAccusative(brat.word.serbian, brat.noun).toLowerCase()).toBe('brata');
+    expect(dativeOf('family_005')).toBe('bratu');
+    expect(dativeOf('family_003')).toBe('ocu');
+    expect(dativeOf('jobs_004')).toBe('prodavcu');
+  });
+
+  describe('dikkat dağıtıcılar', () => {
+    it('doğru cevabı içermez ve tekrar etmez', () => {
+      for (const { word } of NOUNS) {
+        const correct = TRUTH[word.id];
+        const distractors = dativeDistractors(word.serbian, correct);
+        expect(distractors).not.toContain(correct);
+        expect(new Set(distractors).size).toBe(distractors.length);
+      }
+    });
+
+    it('akuzatif ve ses değişimsiz biçim şıklarda bulunur (*majku, *majki)', () => {
+      expect(dativeDistractors('Majka', 'majci')).toEqual(expect.arrayContaining(['majku', 'majki', 'majke']));
+      expect(dativeDistractors('Brat', 'bratu')).toEqual(expect.arrayContaining(['brata', 'brat', 'bratom']));
+    });
+  });
+
+  it('açıklama doğru biçimi söyler, İngilizce arayüzde İngilizcedir', () => {
+    const majka = byId('family_002');
+    expect(explainDative(getMessages('tr'), 'Majka', majka.noun)).toContain('majci');
+    expect(explainDative(getMessages('en'), 'Majka', majka.noun)).toMatch(/k → c/);
+    expect(explainDative(getMessages('tr'), 'Otac', byId('family_003').noun)).toMatch(/Düzensiz/);
+    expect(explainDative(getMessages('en'), 'Brat', byId('family_005').noun)).toMatch(/-u/);
+  });
+
+  it('sözlük datif biçimiyle ismi bulur ("majci" → Majka), lokativle aynı satırda', () => {
+    expect(findInflectedMatch(byId('family_002').word, 'majci')?.kind).toBe('locative');
+    expect(findInflectedMatch(byId('family_003').word, 'ocu')).toBeDefined();
+  });
+
+  describe('soru üretimi', () => {
+    it('kalıp listelerindeki her kimlik kelime listesinde ve bir isim', () => {
+      for (const id of [...TOWARD_PLACE_IDS, ...EXTRA_PERSON_IDS]) expect(byId(id)).toBeDefined();
+    });
+
+    it('doğru cevap tablodaki biçimdir ve şıklarda bir kez geçer', () => {
+      for (let run = 0; run < 20; run++) {
+        const questions = generateGrammarQuiz('Dative', { language: 'tr' })
+          .flatMap((group) => group.questions)
+          .filter((question) => question.type === 'dative');
+        for (const question of questions) {
+          expect(question.correctAnswer).toBe(TRUTH[question.word.id]);
+          expect(question.options.filter((option) => option === question.correctAnswer)).toHaveLength(1);
+        }
+      }
+    });
+
+    it('kalıp ismin türüne uyar', () => {
+      const word = (id: string) => byId(id).word;
+      expect(dativeKind(word('family_005'))).toBe('person');
+      expect(dativeKind(word('jobs_001'))).toBe('person');
+      expect(dativeKind(word('restaurant_001'))).toBe('person');
+      expect(dativeKind(word('places_003'))).toBe('toward');
+      expect(dativeFrames('person')).toEqual([...PERSON_FRAMES]);
+      expect(dativeFrames('toward')).toEqual(['Idem prema']);
+      // İş yeri, aile topluluğu, eşya sorulmaz.
+      expect(dativeKind(word('jobs_015'))).toBeNull();
+      expect(dativeKind(word('family_001'))).toBeNull();
+      expect(dativeKind(word('places_004'))).toBeNull();
+      expect(dativeKind(word('objects_003'))).toBeNull();
+    });
+
+    it('konu testi iki kalıbın her birinden en az DATIVE_QUIZ_MIN_PER_KIND soru içerir', () => {
+      for (let run = 0; run < 20; run++) {
+        const all = generateGrammarQuiz('Dative', { language: 'tr' }).flatMap((group) => group.questions);
+        expect(all).toHaveLength(12);
+        for (const kind of ['person', 'toward'] as const) {
+          expect(all.filter((question) => dativeKind(question.word) === kind).length).toBeGreaterThanOrEqual(DATIVE_QUIZ_MIN_PER_KIND);
+        }
+      }
+    });
+
+    it('karışık quizde yalnızca kişi sorulur, aile quizinde datif çıkar', () => {
+      const places = INITIAL_VOCABULARY.filter((word) => word.category === 'places');
+      const family = INITIAL_VOCABULARY.filter((word) => word.category === 'family');
+      let familyDatives = 0;
+      for (let run = 0; run < 40; run++) {
+        const placeQuiz = generateQuizGroups(places, buildQuizOptions(places, 'latin', { language: 'tr' }));
+        expect(placeQuiz.flatMap((group) => group.questions).filter((question) => question.type === 'dative')).toEqual([]);
+        const familyQuiz = generateQuizGroups(family, buildQuizOptions(family, 'latin', { language: 'tr' }));
+        for (const question of familyQuiz.flatMap((group) => group.questions)) {
+          if (question.type === 'dative') expect(dativeKind(question.word)).toBe('person');
+        }
+        familyDatives += familyQuiz.flatMap((group) => group.questions).filter((question) => question.type === 'dative').length;
+      }
+      expect(familyDatives).toBeGreaterThan(0);
+    });
+  });
+});

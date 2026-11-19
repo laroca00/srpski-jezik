@@ -15,6 +15,7 @@ import { AccusativeScreen } from '@screens/AccusativeScreen';
 import { LocativeScreen } from '@screens/LocativeScreen';
 import { GenitiveScreen } from '@screens/GenitiveScreen';
 import { InstrumentalScreen } from '@screens/InstrumentalScreen';
+import { DativeScreen } from '@screens/DativeScreen';
 import { AdjectiveScreen } from '@screens/AdjectiveScreen';
 import { DialogueScreen } from '@screens/DialogueScreen';
 import { StoryScreen } from '@screens/StoryScreen';
@@ -59,6 +60,7 @@ export function LessonsStackNavigator() {
       <Stack.Screen name="Locative" component={LocativeScreen} options={{ title: t.nav.locative }} />
       <Stack.Screen name="Genitive" component={GenitiveScreen} options={{ title: t.nav.genitive }} />
       <Stack.Screen name="Instrumental" component={InstrumentalScreen} options={{ title: t.nav.instrumental }} />
+      <Stack.Screen name="Dative" component={DativeScreen} options={{ title: t.nav.dative }} />
       <Stack.Screen name="Adjective"component={AdjectiveScreen} options={{ title: t.nav.adjective }} />
       <Stack.Screen name="Dialogue" component={DialogueScreen} options={{ title: t.nav.dialogue }} />
       <Stack.Screen name="Story" component={StoryScreen} options={{ title: t.nav.story }} />

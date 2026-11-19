@@ -208,6 +208,14 @@ export const tr = {
       neuter: (nom: string, ins: string) => `Sondaki -o yerine -om, -e yerine -em gelir (${nom} → ${ins}).`,
       irregular: (nom: string, ins: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${ins}.`,
     },
+    dative: {
+      plural: (nom: string, dat: string) => `Çoğul isim: datifte -ima / -ama alır (${nom} → ${dat}).`,
+      sibilarization: (nom: string, dat: string) => `-a yerine -i gelir ve -i’den önce k → c, g → z, h → s olur (${nom} → ${dat}).`,
+      feminineA: (nom: string, dat: string) => `-a ile biten isim: -a yerine -i gelir (${nom} → ${dat}).`,
+      feminineOther: (nom: string, dat: string) => `Ünsüzle biten dişil isim: sonuna -i eklenir (${nom} → ${dat}).`,
+      masculine: (nom: string, dat: string) => `Eril ve nötr isim datifte -u alır (${nom} → ${dat}).`,
+      irregular: (nom: string, dat: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${dat}. Lokativde de aynı.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) ${gender}${exception ? ' — sonuna bakma, istisna' : ''}: ${phrase}.`,
@@ -368,6 +376,7 @@ export const tr = {
     locative: 'İsmin bulunma hâlini (lokativ) seç',
     genitive: 'İsmin genitif hâlini seç',
     instrumental: 'İsmin instrumental hâlini seç',
+    dative: 'İsmin datif hâlini seç',
     adjective: 'Sıfatı isme uydur',
     conjugation: 'Doğru çekimi seç',
     gender: 'Bu ismin cinsiyeti hangisi?',
@@ -415,6 +424,7 @@ export const tr = {
     locative: 'Lokativ',
     genitive: 'Genitiv',
     instrumental: 'İnstrumental',
+    dative: 'Datif',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
     progress: 'İlerleme',
@@ -657,6 +667,7 @@ export const tr = {
       Locative: 'Nerede? u školi · na moru',
       Genitive: 'Yokluk ve köken: nema hleba',
       Instrumental: 'Kiminle, neyle: sa bratom',
+      Dative: 'Kime? dajem bratu',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
     },
@@ -679,9 +690,10 @@ export const tr = {
     formPresent: (form: string, persons: string) => `${form} · ${persons}, şimdiki zaman`,
     formPast: (form: string) => `${form} · geçmiş zaman`,
     formAccusative: (form: string) => `${form} · nesne hâli (akuzatif)`,
-    formLocative: (form: string) => `${form} · bulunma hâli (lokativ)`,
+    formLocative: (form: string) => `${form} · bulunma hâli (lokativ) ya da datif (kime?)`,
     formGenitive: (form: string) => `${form} · genitiv (yokluk, köken)`,
     formInstrumental: (form: string) => `${form} · instrumental (ile)`,
+    formDative: (form: string) => `${form} · datif (kime?)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} biçim`,
   },
 
@@ -694,6 +706,7 @@ export const tr = {
     locative: (preposition: string, form: string) => `Bulunma hâli (lokativ): ${preposition} ${form}`,
     genitive: (form: string) => `Genitiv: nema ${form} (… yok)`,
     instrumental: (form: string) => `İnstrumental: sa ${form} (… ile)`,
+    dative: (form: string) => `Datif: prema ${form} (… -e doğru, … -e)`,
     adjectiveForms: (m: string, f: string, n: string) => `Eril ${m} · dişil ${f} · nötr ${n}`,
     present: 'Şimdiki zaman',
     past: (masculine: string, feminine: string) => `Geçmiş zaman: ${masculine} (eril) · ${feminine} (dişil)`,
@@ -909,6 +922,28 @@ export const tr = {
     irregularDescription: 'Kuralın çözemediği biçimler, ezberlenir. Çoğu öteki hâllerde de düzensizdi.',
   },
 
+  dativeScreen: {
+    intro: 'Datif Türkçedeki "-e" (yönelme) ekinin kişiye yönelen işini görür: dajem poklon bratu (kardeşime hediye veriyorum), pomažem majci (anneme yardım ediyorum), pišem pismo prijatelju (arkadaşıma mektup yazıyorum). "Prema" ile yön de bildirir: idem prema školi (okula doğru gidiyorum).',
+    usesTitle: 'Ne zaman datif?',
+    usesDescription: 'A1’de en sık iki kalıp. "Kime?" sorusunun cevabı datiftir; "kimi?" (akuzatif) ile karıştırma: vidim brata ama dajem bratu.',
+    uses: {
+      give: 'Kime veriyorsun? dati + kişi',
+      help: 'Kime yardım? pomagati + kişi',
+      write: 'Kime yazıyorsun? pisati + kişi',
+      toward: 'Nereye doğru? prema + yer',
+    },
+    sameAsLocativeTitle: 'Lokativle aynı ekler',
+    sameAsLocativeDescription: 'Tekilde datif ile lokativ aynı biçimdedir: bratu (kardeşime) / o bratu (kardeşim hakkında). Lokativi bildiysen datifin biçimini de biliyorsun; farkı soru ve edat yapar.',
+    masculineTitle: 'Eril ve nötr: -u',
+    masculineDescription: 'Eril isimlerin sonuna -u eklenir. Nötr isimlerde -o / -e yerine -u gelir: selo → selu, more → moru.',
+    feminineTitle: '-a ile biten isim: -i',
+    feminineDescription: '-a yerine -i gelir. Deda ve komšija da erildir ama -a ile bittiği için böyle çekilir: dedi, komšiji.',
+    sibilarizationTitle: 'Ses değişimi: k → c, g → z',
+    sibilarizationDescription: '-i’den önce k → c, g → z, h → s olur: majka → majci, knjiga → knjizi. Baka ve ćerka değişmez: baki, ćerki.',
+    irregularTitle: 'Tuzak: düzensiz biçimler',
+    irregularDescription: 'Kuralın çözemediği biçimler, ezberlenir. Lokativdekilerle birebir aynı.',
+  },
+
   conjugationScreen: {
     intro: 'Sırpçada fiil, özneye göre çekilir — zamir çoğu zaman düşer. "Govorim srpski" tek başına "Sırpça konuşuyorum" demektir, çünkü -im eki zaten "ben"i söyler.',
     classLabel: { a: '-am sınıfı', i: '-im sınıfı', e: '-em sınıfı', irregular: 'Düzensiz' } as Record<VerbClass, string>,
@@ -972,6 +1007,8 @@ export const tr = {
         'Yokluk ve köken genitifle söylenir: eril isim -a alır (nema hleba, iz grada), -a ile biten isimde -a yerine -e gelir (iz škole). Lokativin aksine ses değişimi yoktur: banka → banke.',
       instrumental:
         '"İle" instrumentalle söylenir: eril isim -om alır (sa bratom, autobusom), yumuşak ünsüzden sonra -em (sa mužem), -a ile biten isimde -a yerine -om gelir (sa sestrom).',
+      dative:
+        '"Kime?" sorusunun cevabı datiftir: eril isim -u alır (dajem bratu), -a ile biten isimde -a yerine -i gelir (pomažem sestri). Biçimler lokativle aynı: majka → majci.',
     },
     tipLabel: 'Kural',
     speakInstruction: 'Dinle ve sesli tekrar et',

@@ -196,6 +196,14 @@ export const en: Messages = {
       neuter: (nom: string, ins: string) => `The final -o becomes -om, the final -e becomes -em (${nom} → ${ins}).`,
       irregular: (nom: string, ins: string) => `Irregular form, learn it by heart: ${nom} → ${ins}.`,
     },
+    dative: {
+      plural: (nom: string, dat: string) => `Plural noun: takes -ima / -ama in the dative (${nom} → ${dat}).`,
+      sibilarization: (nom: string, dat: string) => `-a becomes -i, and before -i k → c, g → z, h → s (${nom} → ${dat}).`,
+      feminineA: (nom: string, dat: string) => `Noun ending in -a: -a becomes -i (${nom} → ${dat}).`,
+      feminineOther: (nom: string, dat: string) => `Feminine noun ending in a consonant: add -i (${nom} → ${dat}).`,
+      masculine: (nom: string, dat: string) => `Masculine and neuter nouns take -u in the dative (${nom} → ${dat}).`,
+      irregular: (nom: string, dat: string) => `Irregular form, learn it by heart: ${nom} → ${dat}. The locative is the same.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) is ${gender}${exception ? ' — ignore the ending, it is an exception' : ''}: ${phrase}.`,
@@ -355,6 +363,7 @@ export const en: Messages = {
     locative: 'Choose the location form (locative) of the noun',
     genitive: 'Choose the genitive form of the noun',
     instrumental: 'Choose the instrumental form of the noun',
+    dative: 'Choose the dative form of the noun',
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
@@ -402,6 +411,7 @@ export const en: Messages = {
     locative: 'Locative',
     genitive: 'Genitive',
     instrumental: 'Instrumental',
+    dative: 'Dative',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
     progress: 'Progress',
@@ -644,6 +654,7 @@ export const en: Messages = {
       Locative: 'Where? u školi · na moru',
       Genitive: 'Absence and origin: nema hleba',
       Instrumental: 'With whom, with what: sa bratom',
+      Dative: 'To whom? dajem bratu',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
     },
@@ -666,9 +677,10 @@ export const en: Messages = {
     formPresent: (form: string, persons: string) => `${form} · ${persons}, present tense`,
     formPast: (form: string) => `${form} · past tense`,
     formAccusative: (form: string) => `${form} · object case (accusative)`,
-    formLocative: (form: string) => `${form} · location case (locative)`,
+    formLocative: (form: string) => `${form} · location case (locative) or dative (to whom?)`,
     formGenitive: (form: string) => `${form} · genitive (absence, origin)`,
     formInstrumental: (form: string) => `${form} · instrumental (with)`,
+    formDative: (form: string) => `${form} · dative (to whom?)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} form`,
   },
 
@@ -681,6 +693,7 @@ export const en: Messages = {
     locative: (preposition: string, form: string) => `Location case (locative): ${preposition} ${form}`,
     genitive: (form: string) => `Genitive: nema ${form} (there is no …)`,
     instrumental: (form: string) => `Instrumental: sa ${form} (with …)`,
+    dative: (form: string) => `Dative: prema ${form} (towards …, to …)`,
     adjectiveForms: (m: string, f: string, n: string) => `Masculine ${m} · feminine ${f} · neuter ${n}`,
     present: 'Present tense',
     past: (masculine: string, feminine: string) => `Past tense: ${masculine} (masculine) · ${feminine} (feminine)`,
@@ -896,6 +909,28 @@ export const en: Messages = {
     irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Most were irregular in the other cases too.',
   },
 
+  dativeScreen: {
+    intro: 'The dative does the work of English "to" for a person: dajem poklon bratu (I give my brother a present), pomažem majci (I help my mother), pišem pismo prijatelju (I write a letter to a friend). With "prema" it gives a direction: idem prema školi (I walk towards the school).',
+    usesTitle: 'When is it dative?',
+    usesDescription: 'The two most common A1 patterns. The answer to "Kome?" (to whom?) is the dative; don’t mix it up with "koga?" (whom?, accusative): vidim brata but dajem bratu.',
+    uses: {
+      give: 'Giving to whom? dati + person',
+      help: 'Helping whom? pomagati + person',
+      write: 'Writing to whom? pisati + person',
+      toward: 'Towards where? prema + place',
+    },
+    sameAsLocativeTitle: 'The same endings as the locative',
+    sameAsLocativeDescription: 'In the singular the dative and the locative look the same: bratu (to my brother) / o bratu (about my brother). If you know the locative you already know the dative’s forms; the question and the preposition tell them apart.',
+    masculineTitle: 'Masculine and neuter: -u',
+    masculineDescription: 'Masculine nouns add -u. Neuter nouns swap the final -o / -e for -u: selo → selu, more → moru.',
+    feminineTitle: 'Nouns in -a: -i',
+    feminineDescription: 'The -a is replaced by -i. Deda and komšija are masculine, but they end in -a, so they decline this way: dedi, komšiji.',
+    sibilarizationTitle: 'Sound change: k → c, g → z',
+    sibilarizationDescription: 'Before -i, k → c, g → z, h → s: majka → majci, knjiga → knjizi. Baka and ćerka don’t change: baki, ćerki.',
+    irregularTitle: 'Trap: irregular forms',
+    irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Exactly the same as in the locative.',
+  },
+
   conjugationScreen: {
     intro: 'In Serbian the verb changes with the subject — so the pronoun is usually dropped. "Govorim srpski" alone means "I speak Serbian", because the -im ending already says "I".',
     classLabel: { a: '-am class', i: '-im class', e: '-em class', irregular: 'Irregular' },
@@ -959,6 +994,8 @@ export const en: Messages = {
         'Absence and origin take the genitive: masculine nouns add -a (nema hleba, iz grada), nouns in -a swap it for -e (iz škole). Unlike the locative, there is no sound change: banka → banke.',
       instrumental:
         '"With" is the instrumental: masculine nouns add -om (sa bratom, autobusom), -em after a soft consonant (sa mužem), and nouns in -a swap it for -om (sa sestrom).',
+      dative:
+        'The answer to "Kome?" (to whom?) is the dative: masculine nouns add -u (dajem bratu), nouns in -a swap it for -i (pomažem sestri). The forms are the same as the locative: majka → majci.',
     },
     tipLabel: 'Rule',
     speakInstruction: 'Listen and repeat out loud',

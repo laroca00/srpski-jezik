@@ -116,3 +116,15 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - **Plan düzeltmesi:** ispred / iza / pored genitif alır, instrumental değil. İnstrumentalin konum edatları pred / za / pod / nad.
 - `instrumental` quiz tipi beş kalıpla (`quizService.instrumentalKind`): kişi "Idem sa / Pričam sa ___" (aile, meslek kişileri, konobar, lekar), ulaşım "Idem / Putujem ___" (edatsız), araç (`TOOL_FRAMES`: Pišem olovkom, Plaćam karticom), eşlik eden yiyecek (`PAIRING_FRAMES`: Kafa sa mlekom), konum (`POSITION_FRAMES`: Sedimo za stolom, Čekam te pred školom). Kişi dışındakiler `data/instrumentalData.ts`'te kelime kelime seçili: "Pišem kašikom" gibi saçma cümle kurulmasın. **Karışık quizde yalnızca kişi ve ulaşım**, kotada genitivden sonra. Konu testi her kalıptan en az 2.
 - Şıklarda asıl tuzak -om / -em karışıklığı (*mužom, *gradem), lokativ -u, genitif -a/-e, yalın hâl.
+
+## Datif ("kime?")
+
+"Dajem poklon bratu", "Pomažem majci", "Pišem pismo prijatelju", "Idem prema školi". `utils/dative.ts`, kullanım bilgisi `data/dativeData.ts`; müfredatta 17. ünite `u17_dat` (Kime?), ekran `DativeScreen` (öteki hâllerle aynı `CaseParts`). Yalnızca tekil; zamir datifi (mi, ti, mu, joj — "sviđa mi se") bu modülde yok.
+
+- **Ayrı kural yazılmadı: tekilde datif = lokativ** (Sırpça dilbilgileri ikisini "DL" diye tek sütunda verir: bratu / o bratu, majci / o majci, ocu, detetu, baki). `toDative` lokativin kuralını ve lokativin 39 istisnasını (`nounData.LOCATIVE_OVERRIDES`) kullanır. Ayrı bir `DATIVE_OVERRIDES` aynı listenin kopyası olurdu ve zamanla kayardı. "Kural kaç kelimeyi kurtarıyor" sorusunun cevabı burada "hepsini, çünkü zaten yazılı". Doğruluk yine **bağımsız tabloyla** sınanır (337 isim, datif olarak yazıldı); lokativ tablosu bozulursa ya da iki hâl ayrışırsa test kırılır.
+- İki biçimli kelimelerde (kruška → krušci / kruški, pečurka → pečurci / pečurki) tablo lokativin seçtiği biçimi yazar; bunlar datif kalıplarında sorulmaz. İleride lokativde değişirse ikisi birlikte değişir.
+- `dative` quiz tipi iki kalıpla (`quizService.dativeKind`): kişi "Dajem poklon / Pomažem / Pišem pismo ___" (aile — Porodica hariç —, meslek kişileri, konobar, lekar, komšija) ve yön "Idem prema ___" (`TOWARD_PLACE_IDS`, elle seçili: "prema poslu" gibi tuhaf cümle çıkmasın). **Karışık quizde yalnızca kişi.** Konu testi her kalıptan en az 5.
+- **Karışık quizde en yeni üç hâl (genitiv, instrumental, datif) artık karışık sırada kotaya girer.** Aile quizinde dördü de uyar ama kota (8 tekli sorunun yarısı = 4) yetmez; sabit sırada sonuncu olan datif hiç sorulmuyordu (test yakaladı).
+- Şıklarda asıl tuzaklar: akuzatif (*majku, *brata: "kimi?" ile "kime?" karışır), ses değişimini unutmak (*majki), genitif (*majke), instrumental, yalın hâl. Lokativ şık olamaz, biçimi aynı.
+- Kelime sayfası "prema X" kalıbıyla gösterir. Sözlükte datif ayrı satır olmaz (biçim lokativle aynı); lokativ satırının açıklaması "lokativ ya da datif" der.
+- Mutasyonla sınandı: lokativ istisnalarını datife geçirmemek, -a'lı eril isme -u vermek (*dedu), ses değişimini kaldırmak ve baki override'ını silmek testi kırıyor.

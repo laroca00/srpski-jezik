@@ -20,6 +20,8 @@ export type QuizQuestionType =
   | 'genitive'
   /** Kalıp + boşluk ("Idem sa ___", "Pišem ___") → ismin instrumentali. */
   | 'instrumental'
+  /** Kalıp + boşluk ("Pomažem ___", "Idem prema ___") → ismin datifi. */
+  | 'dative'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

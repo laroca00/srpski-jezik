@@ -4,7 +4,7 @@
 
 ## Testler
 
-`npm test` — 30 dosya, 700 test. Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
+`npm test` — 34 dosya, 964 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
 
 | Dosya | Neyi sabitler |
 |---|---|
@@ -38,6 +38,7 @@
 | `utils/__tests__/adjective.test.ts` | 23 sıfatın **bağımsız üç cins tablosu** (kayan a, -e nötr, topla/teška/bela), sorunun ismin GERÇEK cinsiyetine uyması (deda, auto), anlamlı isim eşleşmesi, çoğul isim yok |
 | `utils/__tests__/genitive.test.ts` | 218 ismin **bağımsız genitif tablosu** (ses değişimi yok: banke; kayan a: petka, oca; deteta, stola, soli, çoğullar), gereksiz override yok, iz/sa = lokativin u/na, dört soru kalıbı, konu testinde her kalıptan en az 2, karışık quizde "Nema" yok. Mutasyonla sınandı: ses değişimi eklemek, kayan a’yı kaldırmak, ünsüz dişili -e yapmak, bir override silmek, deda kuralını bozmak testi kırıyor |
 | `utils/__tests__/instrumental.test.ts` | 218 ismin **bağımsız instrumental tablosu** (-om/-em: mužem, čajem, bratom; kayan a: novcem, petkom, ocem; solju, detetom, stolom), gereksiz override yok, beş soru kalıbı, kalıp listelerindeki her kimlik bir isim, konu testinde her kalıptan en az 2, karışık quizde yalnızca kişi/ulaşım. Mutasyonla sınandı: j/c’yi sert saymak, -em’i kaldırmak, nötr -e’yi -om yapmak, solju’yu silmek, kayan a’yı kaldırmak testi kırıyor |
+| `utils/__tests__/dative.test.ts` | 337 ismin **bağımsız datif tablosu** (majci, knjizi, baki, ćerki, dedi, komšiji, ocu, prodavcu, detetu, roditeljima), datif = lokativ paylaşımı, akuzatif/datif ayrımı (brata / bratu), iki soru kalıbı, konu testinde her kalıptan en az 5, karışık quizde yalnızca kişi ve aile quizinde datifin gerçekten çıkması. Mutasyonla sınandı: istisnaları geçirmemek, *dedu, ses değişimini kaldırmak, baki'yi silmek testi kırıyor |
 | `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri |
 
 **Doğruluk tabloları kuraldan türetilmez, dil bilgisinden yazılır.** Testin değeri tam olarak bu: kural + istisna listesi bağımsız bir tabloyu üretebiliyor mu? Kural değişir ya da bir istisna düşerse test kırılır.

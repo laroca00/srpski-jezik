@@ -6,9 +6,9 @@ import { STORIES } from '@data/storyData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('16 ünite ve 100 ders içerir', () => {
-    expect(UNITS).toHaveLength(16);
-    expect(ALL_LESSONS).toHaveLength(100);
+  it('17 ünite ve 102 ders içerir', () => {
+    expect(UNITS).toHaveLength(17);
+    expect(ALL_LESSONS).toHaveLength(102);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -55,16 +55,16 @@ describe('müfredat', () => {
   describe('ders türleri', () => {
     it('dilbilgisi dersleri bir referans ekranına bağlıdır ve kelime taşımaz', () => {
       const grammar = ALL_LESSONS.filter((lesson) => lesson.kind === 'grammar');
-      expect(grammar).toHaveLength(9);
+      expect(grammar).toHaveLength(10);
       for (const lesson of grammar) {
         expect(lesson.grammarRoute).toBeDefined();
         expect(lesson.wordIds).toEqual([]);
       }
     });
 
-    it('dokuz dilbilgisi modülünün her biri müfredatta bir kez geçer', () => {
+    it('on dilbilgisi modülünün her biri müfredatta bir kez geçer', () => {
       const routes = ALL_LESSONS.filter((l) => l.kind === 'grammar').map((l) => l.grammarRoute).sort();
-      expect(routes).toEqual(['Accusative', 'Adjective', 'Alphabet', 'Conjugation', 'Gender', 'Genitive', 'Instrumental', 'Locative', 'PastTense']);
+      expect(routes).toEqual(['Accusative', 'Adjective', 'Alphabet', 'Conjugation', 'Dative', 'Gender', 'Genitive', 'Instrumental', 'Locative', 'PastTense']);
     });
 
     it('kelime ve tekrar dersleri boş değildir', () => {
@@ -105,7 +105,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

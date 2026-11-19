@@ -25,6 +25,7 @@ import { toAccusative } from '@utils/accusative';
 import { toLocative } from '@utils/locative';
 import { toGenitive } from '@utils/genitive';
 import { toInstrumental } from '@utils/instrumental';
+import { toDative } from '@utils/dative';
 import { locativePreposition } from '@data/locativeData';
 import { getAdjectiveException, getAdjectiveForms } from '@data/adjectiveData';
 import { categoryNameOf, localized, pick } from '@utils/localize';
@@ -135,6 +136,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
                 </Text>
                 <Text style={styles.cardBody}>{copy.genitive(caseForm(toGenitive(word.serbian, noun)))}</Text>
                 <Text style={styles.cardBody}>{copy.instrumental(caseForm(toInstrumental(word.serbian, noun)))}</Text>
+                <Text style={styles.cardBody}>{copy.dative(caseForm(toDative(word.serbian, noun)))}</Text>
               </>
             )}
             {adjective && (

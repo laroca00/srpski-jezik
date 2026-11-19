@@ -28,6 +28,8 @@ import { explainGenitive, genitiveDistractors, toGenitive } from '@utils/genitiv
 import { DRINK_MEASURES, WEEKDAY_IDS, originPreposition } from '@data/genitiveData';
 import { explainInstrumental, instrumentalDistractors, toInstrumental } from '@utils/instrumental';
 import { PAIRING_FRAMES, POSITION_FRAMES, TOOL_FRAMES, TRANSPORT_IDS } from '@data/instrumentalData';
+import { dativeDistractors, explainDative, toDative } from '@utils/dative';
+import { EXTRA_PERSON_IDS, PERSON_FRAMES, TOWARD_PLACE_IDS } from '@data/dativeData';
 import { SITUATION_PLACE_IDS, locativePreposition, workersAt } from '@data/locativeData';
 import { gradeConjugatedForm, gradeTypedAnswer, isAcceptedGrade } from '@utils/answerMatch';
 import { isOrderableSentence, joinTokens, tokenizeSentence } from '@utils/sentenceOrder';
@@ -643,6 +645,50 @@ function buildInstrumentalQuestion(word: VocabularyItem, t: Messages): QuizQuest
   };
 }
 
+/**
+ * Datif sorusu iki kalıpla sorulur: kişi ("Dajem poklon ___", "Pomažem ___",
+ * "Pišem pismo ___") ve yön ("Idem prema ___"). Yerler dativeData'da kelime
+ * kelime seçili.
+ */
+export type DativeKind = 'person' | 'toward';
+
+export function dativeKind(word: VocabularyItem): DativeKind | null {
+  if (TOWARD_PLACE_IDS.has(word.id)) return 'toward';
+  if (EXTRA_PERSON_IDS.has(word.id)) return 'person';
+  if (word.category === 'family' && word.id !== 'family_001') return 'person';
+  if (word.category === 'jobs' && word.tags.includes('person')) return 'person';
+  return null;
+}
+
+/** Sorunun kalıbı: boşluktan önceki kısım. */
+export function dativeFrames(kind: DativeKind): string[] {
+  return kind === 'person' ? [...PERSON_FRAMES] : ['Idem prema'];
+}
+
+function buildDativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const kind = dativeKind(word);
+  if (!kind) return null;
+  if (word.serbian.includes(' ')) return null;
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  if (!noun) return null;
+
+  const correctAnswer = toDative(word.serbian, noun).toLowerCase();
+  const distractors = dativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  if (distractors.length < 2) return null;
+
+  const frames = dativeFrames(kind);
+  const frame = frames[Math.floor(Math.random() * frames.length)];
+  return {
+    id: nextQuestionId('dat'),
+    type: 'dative',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: `${frame} ___`,
+    explanation: explainDative(t, word.serbian, noun),
+  };
+}
+
 /** Karşılığı verilir, Sırpçası klavyeyle yazılır — tanımak değil hatırlamak. */
 const TYPING_MAX_LENGTH = 20;
 
@@ -790,6 +836,8 @@ export interface QuizGenerationOptions {
   includeGenitive?: boolean;
   /** İnstrumental sorusu eklensin mi (kelime havuzunda kişi ya da taşıt ismi varsa). */
   includeInstrumental?: boolean;
+  /** Datif sorusu eklensin mi (kelime havuzunda kişi ismi varsa). */
+  includeDative?: boolean;
   /** Sıfat uyumu sorusu eklensin mi (kelime havuzunda sıfat varsa). */
   includeAdjective?: boolean;
   /** Klavyeyle yazma sorusu. */
@@ -892,6 +940,7 @@ export function buildQuizOptions(
     includeLocative: grammar && words.some((word) => locativeKind(word) === 'place'),
     includeGenitive: grammar && words.some((word) => isMixedGenitiveKind(genitiveKind(word))),
     includeInstrumental: grammar && words.some((word) => isMixedInstrumentalKind(instrumentalKind(word))),
+    includeDative: grammar && words.some((word) => dativeKind(word) === 'person'),
     includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
     generalTypes: profile.generalTypes,
     includeWordMatch: profile.includeWordMatch,
@@ -916,7 +965,7 @@ export function buildQuizOptions(
  */
 const GRAMMAR_QUOTA_PER_TYPE = 2;
 
-type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'locative' | 'genitive' | 'instrumental' | 'accusative' | 'gender';
+type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'locative' | 'genitive' | 'instrumental' | 'dative' | 'accusative' | 'gender';
 
 const GRAMMAR_BUILDERS: Record<GrammarType, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
   past_tense: buildPastTenseQuestion,
@@ -927,6 +976,8 @@ const GRAMMAR_BUILDERS: Record<GrammarType, (word: VocabularyItem, t: Messages) 
   // Karışık quizde "Nema ___" yok: her yiyecek/eşya ismine uyduğu için akuzatif ve cinsiyetin yerini kaplardı.
   genitive: (word, t) => (isMixedGenitiveKind(genitiveKind(word)) ? buildGenitiveQuestion(word, t) : null),
   instrumental: (word, t) => (isMixedInstrumentalKind(instrumentalKind(word)) ? buildInstrumentalQuestion(word, t) : null),
+  // Karışık quizde yalnızca kişi: "Idem prema ___" yer quizinde lokativin yerini kaplardı.
+  dative: (word, t) => (dativeKind(word) === 'person' ? buildDativeQuestion(word, t) : null),
   accusative: buildAccusativeQuestion,
   gender: buildGenderQuestion,
 };
@@ -1054,6 +1105,8 @@ export const GRAMMAR_QUIZ_LENGTH = 12;
 export const GENITIVE_QUIZ_MIN_PER_KIND = 2;
 /** İnstrumental konu testinde her kalıptan en az bu kadar soru (ulaşımda yalnızca üç kelime var). */
 export const INSTRUMENTAL_QUIZ_MIN_PER_KIND = 2;
+/** Datif konu testinde iki kalıbın (kişi, yön) her birinden en az bu kadar soru. */
+export const DATIVE_QUIZ_MIN_PER_KIND = 5;
 /** Lokativ konu testinde en az bu kadar soru yer ismiyle ("Gde?") sorulur. */
 export const LOCATIVE_QUIZ_MIN_PLACES = 8;
 /**
@@ -1189,6 +1242,19 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       const build = (word: VocabularyItem) => buildInstrumentalQuestion(word, t);
       const first = kinds.flatMap((kind) =>
         firstQuestions(pool.filter((word) => instrumentalKind(word) === kind), INSTRUMENTAL_QUIZ_MIN_PER_KIND, build),
+      );
+      const asked = new Set(first.map((question) => question.word.id));
+      questions = [
+        ...first,
+        ...firstQuestions(pool.filter((word) => !asked.has(word.id)), GRAMMAR_QUIZ_LENGTH - first.length, build),
+      ];
+      break;
+    }
+    case 'Dative': {
+      // Kişi ve yön yarı yarıya: yalnızca "Pomažem ___" sormak "prema"yı hiç göstermezdi.
+      const build = (word: VocabularyItem) => buildDativeQuestion(word, t);
+      const first = (['person', 'toward'] as DativeKind[]).flatMap((kind) =>
+        firstQuestions(pool.filter((word) => dativeKind(word) === kind), DATIVE_QUIZ_MIN_PER_KIND, build),
       );
       const asked = new Set(first.map((question) => question.word.id));
       questions = [
@@ -1379,9 +1445,15 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
   if (options.includeLocative) grammarTypes.push('locative');
   if (options.includeAccusative) grammarTypes.push('accusative');
   if (options.includeGender) grammarTypes.push('gender');
-  // En sonda: en yeni modül, mevcut tiplerin kotasını ilk turda yemesin.
-  if (options.includeGenitive) grammarTypes.push('genitive');
-  if (options.includeInstrumental) grammarTypes.push('instrumental');
+  // En sonda: en yeni modüller, mevcut tiplerin kotasını ilk turda yemesin.
+  // Kendi aralarında karışık sırada: aile quizinde dört hâlin hepsi uyar ama
+  // kota (8 tekli sorunun yarısı) dördüne yetmez; sabit sırada sonuncusu
+  // (datif) hiç sorulmuyordu.
+  const newestCases: GrammarType[] = [];
+  if (options.includeGenitive) newestCases.push('genitive');
+  if (options.includeInstrumental) newestCases.push('instrumental');
+  if (options.includeDative) newestCases.push('dative');
+  grammarTypes.push(...shuffle(newestCases));
 
   const grammarCap = Math.floor(singleWords.length / 2);
   const questionByWord = new Map<string, QuizQuestion>();

@@ -1071,6 +1071,36 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    id: 'u17',
+    titleTr: 'Kime?',
+    titleEn: 'To Whom?',
+    subtitleTr: 'Kardeşime hediye, anneme yardım, okula doğru',
+    subtitleEn: 'A present for my brother, helping my mother, towards the school',
+    icon: 'gift-outline',
+    color: '#7A3B4A',
+    lessons: [
+      {
+        id: 'u17_dat',
+        titleTr: 'Datif: Dajem bratu',
+        titleEn: 'Dative: Dajem bratu',
+        descriptionTr: '"Dajem poklon bratu", "pomažem majci", "idem prema školi" — "kime?" sorusunun cevabı.',
+        descriptionEn: '"Dajem poklon bratu", "pomažem majci", "idem prema školi" — the answer to "to whom?".',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Dative',
+      },
+      {
+        id: 'u17_l1',
+        titleTr: 'Ünite 17 Tekrarı',
+        titleEn: 'Unit 17 Review',
+        descriptionTr: 'Aile, meslekler ve yerler datifle karışık sorularda.',
+        descriptionEn: 'Family, jobs and places, mixed together with the dative.',
+        kind: 'review',
+        wordIds: [...range('family', 1, 14), ...range('jobs', 1, 14), ...range('places', 1, 14), 'home_019'],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

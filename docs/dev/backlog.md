@@ -1,0 +1,16 @@
+# Gece işi kuyruğu (backlog)
+
+> `content/night-2026-11-20` dalının paylaşılan durumu. Her tur ilk `- [x]` olmayan maddeyi alır; `- [~]` yarım kalmış demektir, not kalan işi söyler.
+
+- [x] Dativ hâli (tekil) — teslim: `utils/dative.ts` (tekilde datif = lokativ, lokativin kuralı ve istisnaları paylaşılır), `data/dativeData.ts`, `dative` soru tipi (kişi + "Idem prema"), `DativeScreen`, ünite 17 (`u17_dat`, `u17_l1`), i18n tr+en, 337 isimlik bağımsız tablo + mutasyon kontrolü, grammar.md bölümü.
+- [ ] Uygulama yeniliği — İstatistik halka grafiği (issue #6): İstatistik ekranında bilinen / öğreniliyor / yeni kelime dağılımı; yuvarlak köşeli, dilimler arası boşluklu halka, react-native-svg, tema token'ları, dilim etiketleri, erişilebilirlik özeti, Ćilim kuralları; dilim ve yay geometrisi utils/'de saf ve testli. PR gövdesinde `Closes #6`.
+- [ ] Sözlüğü 500 yeni kelimeyle genişlet (482 → ~980): 100'erlik 5 parti, her parti kendi kategorileri ve dersleriyle (ünite 18+) ayrı commit; ilerleme 'N/500'. Tekrar yok, TR+EN, yalnız Latin, sabit id; isim/fiil/sıfat verisine ve bağımsız doğruluk testlerine eklenir.
+- [ ] Sözlükte yeni hâllerle çekimli arama: `inflectedForms` genitiv, instrumental ve datif biçimlerini de üretsin ("knjige" → Knjiga, "ocem" → Otac). Testler + learning.md "Sözlük".
+- [ ] Örnek cümleler: örnek cümlesi olmayan kelimelere (14-16. ünitelerdeki 120 isim ve 3. maddenin yeni kelimeleri) TR+EN çevirili, A1, yalnız öğretilmiş dilbilgisiyle cümle.
+- [ ] Okuma metinleri: 12. üniteden itibaren yeni üniteler için diyalog/hikâye + reading_comprehension soruları (evidence alanıyla, TR+EN).
+- [ ] Vokativ (hitap hâli): küçük modül — kural, istisnalar, soru tipi, selamlaşma/aile dersleriyle bağlantı.
+- [ ] Gelecek zaman (futur I, "ću/ćeš…" + mastar ve "radiću" kaynaşık biçimi): kural, çekim testi, soru tipi, ünite.
+
+## Tur notları
+
+- **Tur 1 (20 Kasım, ~03:00):** Dal `origin/main`'den açıldı (PR #12 dosyaları var). Madde 1 bitti. Testler 948 → 964. Karışık quizde en yeni üç hâlin sırası karıştırıldı (datif aile quizinde hiç çıkmıyordu). Not: `CLAUDE.md` depoda yok (`.gitignore`'da), "Güncel durum" sayaç satırı güncellenemedi; sayılar burada: 482 kelime, 24 kategori (değişmedi), 17 ünite, 102 ders, 34 test dosyası, 964 test. Sahibin bakması gereken: kruška/pečurka/košarka lokativ-datifi tabloda krušci/pečurci/košarci (iki biçim de geçer, kruški/pečurki günlük dilde daha yaygın). Cihazda çalıştırılmadı.
