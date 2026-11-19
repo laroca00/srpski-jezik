@@ -4,7 +4,7 @@
 
 ## Testler
 
-`npm test` — 35 dosya, 976 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
+`npm test` — 35 dosya, 978 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
 
 | Dosya | Neyi sabitler |
 |---|---|
