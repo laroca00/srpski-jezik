@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Pressable, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamily, fontSize } from '@design/typography';
-import { spacing, radius, minTouchSize } from '@design/spacing';
+import { spacing, radius } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 

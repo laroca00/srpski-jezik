@@ -23,6 +23,8 @@ import { ALL_LESSONS } from '@data/lessonData';
 import { getParticiple } from '@utils/pastTense';
 import { toAccusative } from '@utils/accusative';
 import { toLocative } from '@utils/locative';
+import { toGenitive } from '@utils/genitive';
+import { toInstrumental } from '@utils/instrumental';
 import { locativePreposition } from '@data/locativeData';
 import { getAdjectiveException, getAdjectiveForms } from '@data/adjectiveData';
 import { categoryNameOf, localized, pick } from '@utils/localize';
@@ -77,6 +79,8 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
   const category = getCategoryById(word.category);
   const noun = getNounGender(word.id, word.serbian, word.category);
+  // Özel isimler (Srbija, Beograd) büyük harfini korur: "u Srbiji", *u srbiji değil.
+  const caseForm = (form: string) => (word.tags.includes('proper') ? form : form.toLowerCase());
   const conjugation = getConjugation(word.id);
   const participle = conjugation ? getParticiple(word.id, word.serbian) : null;
   const adjective = getAdjectiveForms(word.id, word.serbian);
@@ -124,11 +128,13 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
                   </Text>
                 </View>
                 <Text style={styles.cardBody}>
-                  {copy.accusative(toAccusative(word.serbian, noun))}
+                  {copy.accusative(caseForm(toAccusative(word.serbian, noun)))}
                 </Text>
                 <Text style={styles.cardBody}>
-                  {copy.locative(locativePreposition(word.id), toLocative(word.serbian, noun).toLowerCase())}
+                  {copy.locative(locativePreposition(word.id), caseForm(toLocative(word.serbian, noun)))}
                 </Text>
+                <Text style={styles.cardBody}>{copy.genitive(caseForm(toGenitive(word.serbian, noun)))}</Text>
+                <Text style={styles.cardBody}>{copy.instrumental(caseForm(toInstrumental(word.serbian, noun)))}</Text>
               </>
             )}
             {adjective && (

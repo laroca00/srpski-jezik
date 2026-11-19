@@ -156,20 +156,26 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // refresh durumları yalnızca await sonrasında yazar; derleyici async
+    // fonksiyonun içini izleyemediği için senkron setState sanıyor.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh().catch((error) => console.warn('[GamificationContext] İlk yükleme başarısız:', error));
   }, [refresh]);
 
   const streakDoneToday = streakState.lastActiveDate === todayKey;
+
+  // .current alanı derleyiciye ref gibi göründüğü için memo dışında açılır.
+  const { current: streak, longest: longestStreak, freezes: streakFreezes } = streakState;
 
   const value = useMemo<GamificationContextValue>(
     () => ({
       totalXp,
       todayXp,
       level,
-      streak: streakState.current,
-      longestStreak: streakState.longest,
+      streak,
+      longestStreak,
       streakDoneToday,
-      streakFreezes: streakState.freezes,
+      streakFreezes,
       hearts,
       nextHeartAt,
       spendHeart,
@@ -189,7 +195,9 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
       totalXp,
       todayXp,
       level,
-      streakState,
+      streak,
+      longestStreak,
+      streakFreezes,
       streakDoneToday,
       hearts,
       nextHeartAt,

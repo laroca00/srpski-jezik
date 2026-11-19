@@ -18,6 +18,15 @@ export const NA_PLACE_IDS = new Set([
   'places_013', // More
   'places_014', // Reka
   'jobs_019', // Fakultet
+  // Ev: yüzeyler ve açık alan (na terasi, na zidu, na kauču, na adresi).
+  ...['004', '007', '008', '014', '016', '017', '018', '020'].map((n) => `home_${n}`),
+  // Doğa: açık alanlar ve yüzeyler (na planini, na plaži, na drvetu); šuma, pesak, cveće "u".
+  ...['001', '002', '004', '005', '006', '007', '008', '009', '010', '012', '013', '014', '015', '016', '017', '018', '019'].map((n) => `nature_${n}`),
+  'countries_015', // Granica
+  // Etkinlikler "na" alır: na utakmici, na koncertu, na žurci.
+  ...['008', '009', '010', '012', '015', '018', '020'].map((n) => `freetime_${n}`),
+  // Şehir: na trgu, na mostu, na raskrsnici; binilen taşıt (na biciklu, na brodu).
+  ...['003', '005', '006', '007', '011', '012', '013', '015', '016', '017', '018', '020'].map((n) => `city_${n}`),
 ]);
 
 export type LocativePreposition = 'u' | 'na';

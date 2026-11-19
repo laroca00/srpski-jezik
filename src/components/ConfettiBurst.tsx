@@ -56,25 +56,45 @@ function ConfettiPiece({ config }: { config: ConfettiPieceConfig }) {
   );
 }
 
+/**
+ * Basit tohumlu sözde rastgele üretici (mulberry32). Render saf kalsın diye
+ * Math.random yerine: aynı tohum aynı patlamayı verir, React Compiler da
+ * yeniden render'da parçaların yer değiştirmeyeceğinden emin olur.
+ */
+function seededRandom(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const CONFETTI_SEED = 0x5e4b1a;
+
 /** Kategori %100 "biliyorum" ile tamamlandığında kısa süreliğine gösterilen konfeti patlaması. */
 export function ConfettiBurst() {
   const colors = useThemeColors();
   const confettiColors = useMemo(() => getConfettiColors(colors), [colors]);
 
   const pieces = useMemo<ConfettiPieceConfig[]>(
-    () =>
-      Array.from({ length: PIECE_COUNT }, (_, index) => {
-        const startX = Math.random() * SCREEN_WIDTH;
+    () => {
+      const random = seededRandom(CONFETTI_SEED);
+      return Array.from({ length: PIECE_COUNT }, (_, index) => {
+        const startX = random() * SCREEN_WIDTH;
         return {
           startX,
-          driftX: (Math.random() - 0.5) * 140,
-          size: 6 + Math.random() * 6,
+          driftX: (random() - 0.5) * 140,
+          size: 6 + random() * 6,
           color: confettiColors[index % confettiColors.length],
-          duration: 1300 + Math.random() * 900,
-          delay: Math.random() * 250,
-          spin: 360 * (Math.random() > 0.5 ? 1 : -1),
+          duration: 1300 + random() * 900,
+          delay: random() * 250,
+          spin: 360 * (random() > 0.5 ? 1 : -1),
         };
-      }),
+      });
+    },
     [confettiColors],
   );
 

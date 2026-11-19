@@ -33,6 +33,8 @@ const CHOICE_TYPES = new Set([
   'past_tense',
   'accusative',
   'locative',
+  'genitive',
+  'instrumental',
   'adjective',
   'gender',
   'true_false',

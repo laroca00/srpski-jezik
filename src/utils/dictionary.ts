@@ -5,6 +5,8 @@ import { meaningOf, otherLanguage } from './localize';
 import { getParticiple } from './pastTense';
 import { toAccusative } from './accusative';
 import { toLocative } from './locative';
+import { toGenitive } from './genitive';
+import { toInstrumental } from './instrumental';
 import { getConjugation, PERSONS } from '@data/conjugationData';
 import { getNounGender } from '@data/nounData';
 import { getAdjectiveForms } from '@data/adjectiveData';
@@ -81,7 +83,7 @@ function matchRank(query: string, fields: string[]): number | null {
 // Çekimli biçimler: öğrenci metinde gördüğünü arar ("idem", "kafu"), mastarı değil
 // ---------------------------------------------------------------------------
 
-export type InflectedKind = 'present' | 'past' | 'accusative' | 'locative' | 'adjective';
+export type InflectedKind = 'present' | 'past' | 'accusative' | 'locative' | 'genitive' | 'instrumental' | 'adjective';
 
 export interface InflectedForm {
   form: string;
@@ -103,7 +105,7 @@ const formCache = new Map<string, InflectedForm[]>();
 /**
  * Kelimenin çekimli biçimleri — dilbilgisi modüllerinden türetilir, burada
  * yazılmaz: şimdiki zaman `conjugationData`, ortaç `pastTense`, akuzatif
- * `nounData` + `accusative`, lokativ `nounData` + `locative`, sıfatın dişil/nötr biçimi `adjectiveData`. Sözlük biçimiyle aynı olan biçim listelenmez.
+ * `nounData` + `accusative`, lokativ `nounData` + `locative`, genitiv `nounData` + `genitive`, instrumental `nounData` + `instrumental`, sıfatın dişil/nötr biçimi `adjectiveData`. Sözlük biçimiyle aynı olan biçim listelenmez.
  */
 export function inflectedForms(word: VocabularyItem): InflectedForm[] {
   const cached = formCache.get(word.id);
@@ -132,6 +134,8 @@ export function inflectedForms(word: VocabularyItem): InflectedForm[] {
   if (noun) {
     add(toAccusative(word.serbian, noun), 'accusative');
     add(toLocative(word.serbian, noun), 'locative');
+    add(toGenitive(word.serbian, noun), 'genitive');
+    add(toInstrumental(word.serbian, noun), 'instrumental');
   }
   const adjective = getAdjectiveForms(word.id, word.serbian);
   if (adjective) {

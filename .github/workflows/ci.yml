@@ -24,8 +24,5 @@ jobs:
         run: npm run type-check
       - name: Tests
         run: npm test -- --ci
-      # 17 known React Compiler errors predate CI; lint reports but does not
-      # block until they are cleaned up. Remove continue-on-error after that.
       - name: Lint
         run: npm run lint
-        continue-on-error: true
