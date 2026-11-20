@@ -1,13 +1,12 @@
 /**
  * Ücretsiz/Pro modeli açık mı. KAPALI iken uygulama tamamen ücretsizdir:
  * günlük sınır yok, Pro'ya ait her özellik açık, paywall / abonelik bölümü /
- * reklam alanı hiç görünmez. Canlar oyunun kuralı olarak kalır (Pro'dan
- * önce de vardı); yalnızca "Pro ile sınırsız can" teklifi kaybolur.
+ * reklam alanı hiç görünmez. Canlar oyunun kuralı olarak kalır.
  *
- * Gerçek ödeme (Google Play Faturalandırma) bağlanana kadar KAPALI kalmalı:
- * fiyat gösterip ödeme almayan bir satış ekranı Play'in ödeme politikasına
- * aykırıdır ve kullanıcıyı yanıltır. Açma koşulları: purchaseService gerçek
- * mağazaya bağlı (IS_TEST_STORE = false) ve abonelik ürünleri Play Console'da
- * tanımlı (bkz. docs/store/play-console-checklist.md).
+ * 20 Kasım 2026'da AÇILDI: hocalar ve test edenler Ücretsiz ile Pro'yu
+ * karşılaştırabilsin diye. Mağaza bağlı değilken (IS_TEST_STORE) paywall fiyat
+ * ve satın alma göstermez, yalnızca aktivasyon kodu alanı gösterir: ödeme
+ * almayan bir satış ekranı Play'in ödeme politikasına aykırı olurdu, kod alanı
+ * değil. Pro yalnızca imzalı kodla açılır (utils/license.ts).
  */
-export const MONETIZATION_ENABLED = false;
+export const MONETIZATION_ENABLED = true;

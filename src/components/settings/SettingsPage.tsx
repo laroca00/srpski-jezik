@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView } from 'react-native';
+import { KeyboardAvoidingView, ScrollView } from 'react-native';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
@@ -10,19 +10,27 @@ import type { Colors } from '@design/colors';
  * Ayarlar alt sayfalarının ortak iskeleti: kaydırılabilir içerik, kenar boşluğu
  * ve yüzen sekme çubuğunun altında kalmayan alt boşluk. Başlık stack
  * başlığından gelir; sayfa kendi başlığını tekrar yazmaz.
+ *
+ * Klavye: Android'de kenardan kenara düzende pencere klavyeyle küçülmüyor;
+ * KeyboardAvoidingView olmadan Profil'deki ad ve aktivasyon kodu alanları
+ * klavyenin altında kalıyordu. Klavye açıkken düğmeye dokunmak ilk dokunuşta
+ * çalışsın diye keyboardShouldPersistTaps.
  */
 export function SettingsPage({ children }: { children: ReactNode }) {
   const styles = useThemedStyles(createSettingsStyles);
   const colors = useThemeColors();
   const tabBarHeight = useBottomTabBarHeight();
   return (
-    <ScrollView
-      style={{ backgroundColor: colors.background.primary }}
-      contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}
-      showsVerticalScrollIndicator={false}
-    >
-      {children}
-    </ScrollView>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background.primary }} behavior="padding">
+      <ScrollView
+        contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
+        {children}
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
