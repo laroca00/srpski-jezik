@@ -5,7 +5,7 @@
       "sections": [
         {
           "heading": "Kısaca",
-          "body": "Srpski Jezik bir hesap istemez, analiz aracı içermez ve öğrenme verilerini hiçbir sunucuya göndermez. Uygulamada ürettiğin her şey yalnızca bu cihazda saklanır. Tek istisna, yalnızca sen istediğinde gösterilen ödüllü reklamdır (aşağıda \"Reklamlar\")."
+          "body": "Fića bir hesap istemez, analiz aracı içermez ve öğrenme verilerini hiçbir sunucuya göndermez. Uygulamada ürettiğin her şey yalnızca bu cihazda saklanır. Tek istisna, yalnızca sen istediğinde gösterilen ödüllü reklamdır (aşağıda \"Reklamlar\")."
         },
         {
           "heading": "Veri sorumlusu",
@@ -50,7 +50,7 @@
       "sections": [
         {
           "heading": "In short",
-          "body": "Srpski Jezik does not ask for an account, contains no analytics tools and never sends your learning data to a server. Everything you create in the app is stored only on this device. The only exception is a rewarded ad shown when you ask for one (see \"Ads\" below)."
+          "body": "Fića does not ask for an account, contains no analytics tools and never sends your learning data to a server. Everything you create in the app is stored only on this device. The only exception is a rewarded ad shown when you ask for one (see \"Ads\" below)."
         },
         {
           "heading": "Data controller",
@@ -97,7 +97,7 @@
       "sections": [
         {
           "heading": "Kabul",
-          "body": "Srpski Jezik'i kullanarak bu koşulları kabul etmiş olursun. Uygulamayı {{controllerName}} sunar."
+          "body": "Fića'yı kullanarak bu koşulları kabul etmiş olursun. Uygulamayı {{controllerName}} sunar."
         },
         {
           "heading": "Kullanım hakkı",
@@ -126,7 +126,7 @@
       "sections": [
         {
           "heading": "Acceptance",
-          "body": "By using Srpski Jezik you agree to these terms. The app is provided by {{controllerName}}."
+          "body": "By using Fića you agree to these terms. The app is provided by {{controllerName}}."
         },
         {
           "heading": "Licence",
@@ -157,7 +157,7 @@
       "sections": [
         {
           "heading": "Planlar",
-          "body": "Srpski Pro aylık ({{monthlyPrice}}) ya da yıllık ({{yearlyPrice}}) olarak sunulur. Güncel ve bölgene göre yerelleştirilmiş fiyat, satın almadan önce mağazada gösterilen fiyattır."
+          "body": "Fića Pro aylık ({{monthlyPrice}}) ya da yıllık ({{yearlyPrice}}) olarak sunulur. Güncel ve bölgene göre yerelleştirilmiş fiyat, satın almadan önce mağazada gösterilen fiyattır."
         },
         {
           "heading": "Ücretsiz deneme",
@@ -190,7 +190,7 @@
       "sections": [
         {
           "heading": "Plans",
-          "body": "Srpski Pro is offered monthly ({{monthlyPrice}}) or yearly ({{yearlyPrice}}). The current price, localised for your region, is the one shown by the store before you buy."
+          "body": "Fića Pro is offered monthly ({{monthlyPrice}}) or yearly ({{yearlyPrice}}). The current price, localised for your region, is the one shown by the store before you buy."
         },
         {
           "heading": "Free trial",

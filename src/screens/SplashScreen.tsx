@@ -25,7 +25,7 @@ export function SplashScreen() {
         style={styles.mark}
         resizeMode="contain"
         accessibilityIgnoresInvertColors
-        accessibilityLabel="Srpski Jezik"
+        accessibilityLabel="Fića"
       />
 
       <View style={styles.progress}>

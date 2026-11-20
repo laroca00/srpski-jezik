@@ -64,7 +64,7 @@ Kurallar saf olarak `utils/premium.ts`'te, durum `context/PremiumContext.tsx`'te
 Sunucusuz, imzalı kod: `utils/license.ts` (saf doğrulama, testli), `services/licenseService.ts` (saklama), `PremiumContext` (Pro hesabı + link), `components/premium/LicenseCodeForm.tsx` (Ayarlar > Profil > Abonelik altında ve test mağazasında paywall'da).
 
 - **Biçim:** `v1.<yük>.<imza>`, base64url. Yük UTF-8 JSON `{ n: ad, e: "YYYY-AA-GG" son gün (dahil), i: kimlik }`, Ed25519 imzalı (`tweetnacl`, saf JS; Expo Go'da çalışır). Uygulamada yalnızca **açık anahtar** var (`config/license.ts`): kod doğrulanır ama üretilemez.
-- **Kod üretmek:** `node scripts/pro-codes.mjs "Ayşe Hoca" 2027-01-31` → kod + link (`srpskijezik://pro?k=…`). Özel anahtar repoda değil: `~/.srpski-signing/pro-license.seed` (ilk kez `--init`). **Kaybolursa** yeni anahtar üretilir, `config/license.ts` güncellenir ve eski kodlar yeni sürümde geçersiz olur — anahtarı yedekle.
+- **Kod üretmek:** `node scripts/pro-codes.mjs "Ayşe Hoca" 2027-01-31` → kod + link (`fica://pro?k=…`). Özel anahtar repoda değil: `~/.srpski-signing/pro-license.seed` (ilk kez `--init`). **Kaybolursa** yeni anahtar üretilir, `config/license.ts` güncellenir ve eski kodlar yeni sürümde geçersiz olur — anahtarı yedekle.
 - **Etkinleştirme:** linke dokunmak (uygulama açılır, onay uyarısı) ya da kodu Ayarlar'a yapıştırmak. Geçersiz kod çalışan eski kodun üstüne yazılmaz.
 - **Pro hesabı:** `isPremium = MONETIZATION_ENABLED && (satın alınmış hak || geçerli kod)`. Son gün yerel tarih dizesiyle karşılaştırılır (o gün dahil); açık kalan uygulamada gece yarısı geçerse `checkedAt` tazelenince düşer.
 - **Sınırlar:** kod iptal edilemez (süresi dolar), aynı kod birden çok cihazda çalışır. İkisi de sunucu ister (Supabase aşaması). Kod `premium.licenseToken`'da: "Verileri Sıfırla" silmez.
@@ -97,3 +97,12 @@ Can bitince `OutOfHeartsPanel`'de, yalnızca ücretsiz planda (`monetizationEnab
 - Metinler uygulamanın **bugünkü** davranışını anlatır: sunucu yok, analiz/reklam yok, mikrofon yok. Reklam / gerçek ödeme / hesap eklenince metinler ve `docs/store/play-console-checklist.md` (Data safety cevapları, izinler, hesap silme, abonelik teklifleri) güncellenmeli. Metinler taslak; yayından önce hukukçuya okutulmalı.
 - Erişim/taşıma hakkı: Ayarlar > "Verilerimi dışa aktar" (`exportAllData`, tüm tablolar JSON, Share). Silme: mevcut "Tüm verileri sıfırla". Hesap olmadığı için Play'in hesap silme şartı henüz uygulanmaz; Supabase gelince uygulama içi + web silme yolu şart.
 - **İzinler:** `app.json` → `android.blockedPermissions` ile Expo'nun varsayılan `RECORD_AUDIO`, `READ/WRITE_EXTERNAL_STORAGE`, `SYSTEM_ALERT_WINDOW` izinleri kaldırıldı. `microphonePermission: false` tek başına RECORD_AUDIO'yu düşürmüyordu; gizlilik metniyle çelişirdi.
+
+## İsim: Fića (20 Kasım 2026)
+
+Uygulamanın adı **Srpski Jezik → Fića** (Yugoslavya'nın simgesi küçük Zastava 750'nin Sırpça takma adı; Boşnakça/Hırvatça "Fićo"). Mağaza başlığı "Fića: Sırpça Öğren" / "Fića: Learn Serbian". Pro'nun adı "Fića Pro".
+
+- **Kimlikler:** paket `com.laroca.fica` (Android + iOS), şema `fica://` (aktivasyon linki `fica://pro?k=…`), Expo slug `fica`. Paket kimliği Play'e ilk yüklemeden sonra **değiştirilemez**; bu değişiklik ilk yüklemeden önce yapıldı. `srpskijezik://` ile üretilmiş eski test kodlarının linki artık açılmaz (kodun kendisi Ayarlar'a yapıştırılarak hâlâ çalışır).
+- **Neden:** Yugoslavya'yı çağrıştıran, Türkçe/İngilizcede kolay söylenen, kısa ve maskota uygun bir ad. Elenenler: Pionir (Sırp çikolata markası), Yugo/Jugo (araba markası), Bratstvo (siyasi slogan).
+- **Açık risk:** "Fića" Zastava'nın (iflas 2017, ardılı FCA Serbia) arabasının takma adı; resmî ürün adı Zastava 750. Yayından önce Sırbistan ve EUIPO marka sicilinde "Fića" araması yapılmalı.
+- Repo adı (`srpski-jezik`) ve iç kod adları değişmedi.

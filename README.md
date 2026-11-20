@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/store/graphics/feature-graphic-1024x500.png" alt="Srpski Jezik" width="720" />
+  <img src="docs/store/graphics/feature-graphic-1024x500.png" alt="Fića" width="720" />
 </p>
 
-# Srpski Jezik
+# Fića
 
-Srpski Jezik teaches A1 Serbian to Turkish and English speakers who are starting from zero. It is an Expo / React Native app that runs entirely offline: lessons, grammar and audio fallback ship inside the app, progress is stored on the phone, and there is no account or server.
+Fića teaches A1 Serbian to Turkish and English speakers who are starting from zero. It is an Expo / React Native app that runs entirely offline: lessons, grammar and audio fallback ship inside the app, progress is stored on the phone, and there is no account or server.
 
 <p align="center">
   <img src="docs/store/screenshots/01-home.png" alt="Home" width="200" />

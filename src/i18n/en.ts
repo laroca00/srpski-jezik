@@ -503,7 +503,7 @@ export const en: Messages = {
   },
 
   premium: {
-    brand: 'Srpski Pro',
+    brand: 'Fića Pro',
     badge: 'PRO',
     title: 'Unlimited Serbian',
     reasons: {

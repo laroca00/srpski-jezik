@@ -63,7 +63,7 @@ describe('Pro aktivasyon kodu', () => {
 
   it('linkten ya da yapıştırılan metinden kod ayıklanır', () => {
     const token = makeToken(valid);
-    expect(extractLicenseToken(`srpskijezik://pro?k=${token}`)).toBe(token);
+    expect(extractLicenseToken(`fica://pro?k=${token}`)).toBe(token);
     expect(extractLicenseToken(`  ${token}\n`)).toBe(token);
     expect(extractLicenseToken('merhaba')).toBeNull();
   });

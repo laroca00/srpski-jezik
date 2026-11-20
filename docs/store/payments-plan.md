@@ -23,7 +23,7 @@ Play'de dijital içerik satmanın tek izinli yolu **Google Play Faturalandırma*
 5. Google Cloud'da hizmet hesabı oluşturup Play Console'a bağla (RevenueCat'in makbuz doğrulaması için).
 
 ### 2. RevenueCat
-1. Proje → Android uygulaması (`com.srpskijezik.app`) → hizmet hesabı JSON'u yükle.
+1. Proje → Android uygulaması (`com.laroca.fica`) → hizmet hesabı JSON'u yükle.
 2. Yetki (entitlement): `pro`. Ürünler: `srpski_pro:monthly`, `srpski_pro:yearly` → ikisi de `pro`'ya bağlı.
 3. Offering `default`: `$rc_monthly` ve `$rc_annual` paketleri.
 4. Android genel API anahtarını al (gizli değil, uygulamaya gömülür).
@@ -38,7 +38,7 @@ Play'de dijital içerik satmanın tek izinli yolu **Google Play Faturalandırma*
   - `restorePurchases` → `Purchases.restorePurchases()`
   - `addCustomerInfoUpdateListener` → iptal/yenileme uygulama açıkken de yansısın
   - `endTestSubscription` ve settings'teki `premium.*` anahtarları kalkar; hak artık mağazadan okunur (önbellek olarak tutulabilir, çevrimdışı açılış için)
-- Ayarlar'a "Aboneliği yönet" → Play abonelik sayfasına bağlantı (`https://play.google.com/store/account/subscriptions?sku=srpski_pro&package=com.srpskijezik.app`).
+- Ayarlar'a "Aboneliği yönet" → Play abonelik sayfasına bağlantı (`https://play.google.com/store/account/subscriptions?sku=srpski_pro&package=com.laroca.fica`).
 - `IS_TEST_STORE = false`, `MONETIZATION_ENABLED = true`.
 - Hesap sistemi (Supabase) gelince: `Purchases.logIn(supabaseUserId)` — abonelik cihazdan hesaba taşınır.
 

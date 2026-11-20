@@ -78,7 +78,7 @@ for (const [id, doc] of Object.entries(documents)) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(doc.en.title)} · Srpski Jezik</title>
+<title>${escapeHtml(doc.en.title)} · Fića</title>
 <style>
   body { font-family: -apple-system, system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.6; color: #1B1A17; background: #F7F3EA; }
   h1 { font-size: 28px; margin-bottom: 4px; } h2 { font-size: 18px; margin-top: 28px; }

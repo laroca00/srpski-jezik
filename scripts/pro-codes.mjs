@@ -62,4 +62,4 @@ const token = `v1.${payload.toString('base64url')}.${Buffer.from(signature).toSt
 
 console.log(`Kime: ${name}\nSon gün: ${lastDay}\nKimlik: ${id}\n`);
 console.log(`Kod (Ayarlar → Pro aktivasyonu alanına yapıştırılır):\n${token}\n`);
-console.log(`Link (telefonda dokununca uygulama açılır ve Pro etkinleşir):\nsrpskijezik://pro?k=${token}`);
+console.log(`Link (telefonda dokununca uygulama açılır ve Pro etkinleşir):\nfica://pro?k=${token}`);
