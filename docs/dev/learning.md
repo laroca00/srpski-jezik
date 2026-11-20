@@ -133,7 +133,7 @@ Kelime, en az bir kez yanlış cevaplandıysa ya da atlandıysa zayıftır; **ar
 - **"na" alan yeni yerler** `NA_PLACE_IDS`'e eklendi (na terasi, na planini, na plaži, na trgu, na koncertu, na granici…); kelime sayfası ve genitivin "sa"sı bunu kullanır.
 - **Özel isimler** `proper` etiketi taşır: kelime sayfası hâl biçimlerini küçültmez ("u Srbiji"). Hâl quizleri yeni kategorileri henüz sormaz (cinsiyet sorar); istisna: beş yeni taşıt instrumentalin ulaşım kalıbına girdi (idem biciklom, putujem avionom).
 
-## 982'ye Doğru: 500 Kelimelik Genişleme (20 Kasım 2026, sürüyor)
+## 980'e Doğru: 500 Kelimelik Genişleme (20 Kasım 2026, sürüyor)
 
 Hedef 482 → ~980 kelime, 100'erlik beş parti; her parti kendi kategorileri ve üniteleriyle (18+) ayrı commit. İlerleme `docs/dev/backlog.md`'de.
 
@@ -142,3 +142,8 @@ Hedef 482 → ~980 kelime, 100'erlik beş parti; her parti kendi kategorileri ve
 - **Eşsesli:** "Oko" hem göz (`body_004`, isim) hem "civarında" (`counting_040`, zarf). Kimlik ayrı, isim modülü kimlikle çalıştığı için zarfa cinsiyet sorulmaz. Yeni test: aynı yazılış + aynı anlam iki kez eklenemez, kimlik kategorinin önekini taşır.
 - Edatların Türkçe karşılığı ekle verilir ("-den", "-e kadar"); hangi hâli aldıkları kelime kartında değil, hâl modüllerinde öğretilir.
 - Telaffuz (IPA) üretim betiğiyle kurallı çevrildi, vurgu ilk hecede (A1 sadeleştirmesi, mevcut kayıtlarla aynı ilke).
+- **Parti 2 (100): fiil ve sıfat.** `actions` (50 fiil: trčati, prati, pomagati, naći, ući, izaći, otići, poslati, sećati se, doručkovati…) → `conjugationData` (altı kişi elle) + geçmiş zaman ortacı (kural; -ći ile biten dördü istisna). `qualities` (50 sıfat: visok, uzak, debeo, prazan, tužan, sladak, kiseo, svež, drugačiji, taman, svetao…) → `adjectiveData`. Müfredatta **20. Günlük Eylemler** (7 ders + tekrar), **21. Nasıl Bir?** (6 ders + tekrar); dersler çekim ve sıfat sorusunu kendiliğinden alır (`lessonGrammarType`).
+- **Fiil artık iki kategoride** (`verbs`, `actions`). Fiil olup olmadığı kategoriden değil `hasConjugation`'dan okunur; `conjugationData.test.ts` iki kategoriyi birden süzer, aksi hâlde yeni fiiller tablo dışında kalırdı. Quiz sekmesindeki "şimdiki zaman" quizi (`generatePresentQuiz`) zaten `hasConjugation` kullandığı için 90 fiilin hepsinden sorar.
+- **Örnek cümle kuralı fiillerde:** her örnek, çekim tablosundaki bir şimdiki zaman biçimini içerir (çapraz doğrulama testi). Bitmişlik bildiren fiiller (naći, ući, poslati…) bu yüzden "moram da / hoću da / ne mogu da + şimdiki zaman" kalıbıyla örneklendi.
+- **Sıfat eşleşmesine üç yeni tür:** `size` (eşya + kıyafet: debela knjiga), `taste` (meyve-sebze + içecek/yemek: kiseo limun), `sound` (taşıt + alet: tih auto). "Slobodan" kişiyle değil eşyayla eşleşir (slobodna stolica). Renk dışı yeni sıfatlar `person` ile aile isimlerine bağlanır.
+- **Alınmayanlar:** braon, roze (çekimsiz; kural *braona üretirdi), lenj (nötr biçimi lenjo/lenje tartışmalı), skup/jeftin/vruć (mevcut skupo/jeftino/vruće ile aynı anlam).

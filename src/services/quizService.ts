@@ -277,13 +277,20 @@ function adjectiveNounPool(kind: AdjectiveNounKind): VocabularyItem[] {
         return word.category === 'objects' || word.category === 'places' || isClothes(word);
       case 'color':
       case 'weight':
+      case 'size':
         return word.category === 'objects' || isClothes(word);
       case 'person':
         return word.category === 'family';
       case 'temperature':
         return word.category === 'food' && (word.tags.includes('drink') || word.tags.includes('dish'));
       case 'speed':
+      case 'sound':
         return word.tags.includes('transport') || word.tags.includes('technology');
+      case 'taste':
+        return (
+          word.category === 'produce' ||
+          (word.category === 'food' && (word.tags.includes('drink') || word.tags.includes('dish')))
+        );
     }
   };
   return INITIAL_VOCABULARY.filter(

@@ -6,7 +6,7 @@ import { buildQuizOptions, generateGrammarQuiz, generateQuizGroups } from '@serv
 import type { QuizQuestion } from '@/types/quiz';
 
 /**
- * BAĞIMSIZ doğruluk tablosu: 23 sıfatın eril / dişil / nötr tekili. Kuraldan
+ * BAĞIMSIZ doğruluk tablosu: 73 sıfatın eril / dişil / nötr tekili. Kuraldan
  * türetilmedi, dil bilgisinden yazıldı — kural + istisna listesi bunu
  * üretebiliyor mu? Kayan a (dobra), -e nötr (loše), ž → š (teška) ve -ao/-eo
  * (topla, bela) tam olarak kuralın zorlandığı yerler.
@@ -35,6 +35,56 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   adjectives_022: ['zelen', 'zelena', 'zeleno'],
   adjectives_023: ['beo', 'bela', 'belo'],
   adjectives_024: ['crn', 'crna', 'crno'],
+  qualities_001: ['visok', 'visoka', 'visoko'],
+  qualities_002: ['nizak', 'niska', 'nisko'],
+  qualities_003: ['dug', 'duga', 'dugo'],
+  qualities_004: ['kratak', 'kratka', 'kratko'],
+  qualities_005: ['širok', 'široka', 'široko'],
+  qualities_006: ['uzak', 'uska', 'usko'],
+  qualities_007: ['debeo', 'debela', 'debelo'],
+  qualities_008: ['tanak', 'tanka', 'tanko'],
+  qualities_009: ['mršav', 'mršava', 'mršavo'],
+  qualities_010: ['jak', 'jaka', 'jako'],
+  qualities_011: ['slab', 'slaba', 'slabo'],
+  qualities_012: ['bogat', 'bogata', 'bogato'],
+  qualities_013: ['siromašan', 'siromašna', 'siromašno'],
+  qualities_014: ['čist', 'čista', 'čisto'],
+  qualities_015: ['prljav', 'prljava', 'prljavo'],
+  qualities_016: ['pun', 'puna', 'puno'],
+  qualities_017: ['prazan', 'prazna', 'prazno'],
+  qualities_018: ['otvoren', 'otvorena', 'otvoreno'],
+  qualities_019: ['zatvoren', 'zatvorena', 'zatvoreno'],
+  qualities_020: ['važan', 'važna', 'važno'],
+  qualities_021: ['zanimljiv', 'zanimljiva', 'zanimljivo'],
+  qualities_022: ['dosadan', 'dosadna', 'dosadno'],
+  qualities_023: ['tužan', 'tužna', 'tužno'],
+  qualities_024: ['ljut', 'ljuta', 'ljuto'],
+  qualities_025: ['miran', 'mirna', 'mirno'],
+  qualities_026: ['zauzet', 'zauzeta', 'zauzeto'],
+  qualities_027: ['slobodan', 'slobodna', 'slobodno'],
+  qualities_028: ['zdrav', 'zdrava', 'zdravo'],
+  qualities_029: ['ljubazan', 'ljubazna', 'ljubazno'],
+  qualities_030: ['pametan', 'pametna', 'pametno'],
+  qualities_031: ['vredan', 'vredna', 'vredno'],
+  qualities_032: ['hrabar', 'hrabra', 'hrabro'],
+  qualities_033: ['glasan', 'glasna', 'glasno'],
+  qualities_034: ['tih', 'tiha', 'tiho'],
+  qualities_035: ['mek', 'meka', 'meko'],
+  qualities_036: ['tvrd', 'tvrda', 'tvrdo'],
+  qualities_037: ['sladak', 'slatka', 'slatko'],
+  qualities_038: ['kiseo', 'kisela', 'kiselo'],
+  qualities_039: ['gorak', 'gorka', 'gorko'],
+  qualities_040: ['slan', 'slana', 'slano'],
+  qualities_041: ['svež', 'sveža', 'sveže'],
+  qualities_042: ['isti', 'ista', 'isto'],
+  qualities_043: ['drugačiji', 'drugačija', 'drugačije'],
+  qualities_044: ['moderan', 'moderna', 'moderno'],
+  qualities_045: ['poznat', 'poznata', 'poznato'],
+  qualities_046: ['žut', 'žuta', 'žuto'],
+  qualities_047: ['siv', 'siva', 'sivo'],
+  qualities_048: ['taman', 'tamna', 'tamno'],
+  qualities_049: ['svetao', 'svetla', 'svetlo'],
+  qualities_050: ['mokar', 'mokra', 'mokro'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -50,8 +100,18 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('23 sıfatın 20\'si kuraldan, 3\'ü istisnadan', () => {
-      expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual(['adjectives_009', 'adjectives_012', 'adjectives_023']);
+    it('73 sıfatın 64\'ü kuraldan, 9\'u istisnadan', () => {
+      expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
+        'adjectives_009', // topao
+        'adjectives_012', // težak
+        'adjectives_023', // beo
+        'qualities_002', // nizak → niska
+        'qualities_006', // uzak → uska
+        'qualities_007', // debeo
+        'qualities_037', // sladak → slatka
+        'qualities_038', // kiseo
+        'qualities_049', // svetao
+      ]);
       // İstisnasız kural bu üçünde gerçekten yanılıyor (gereksiz istisna yok).
       for (const id of ADJECTIVE_EXCEPTION_IDS) {
         const word = byId.get(id)!;
@@ -123,6 +183,22 @@ describe('sıfat uyumu', () => {
       for (const q of questions.filter((item) => item.word.id === 'adjectives_013')) {
         expect(['autobus', 'voz', 'auto', 'telefon', 'kompjuter', 'televizor', 'frižider', 'tramvaj', 'taksi', 'bicikl', 'avion', 'brod']).toContain(nounOf(q));
       }
+    });
+
+    it('tat sıfatı yiyecekle, ses sıfatı taşıt/aletle, boyut sıfatı eşya/kıyafetle eşleşir', () => {
+      const nounOf = (q: QuizQuestion) => (q.contextSentence ?? '').replace('___ ', '');
+      // Eşsesliler var ("sto": masa / yüz), o yüzden aynı yazılışlı kelimelerden biri uymalı.
+      const candidates = (q: QuizQuestion) => INITIAL_VOCABULARY.filter((word) => word.serbian.toLowerCase() === nounOf(q));
+      const inCategory = (q: QuizQuestion, categories: string[]) => candidates(q).some((word) => categories.includes(word.category));
+      const tasted = questions.filter((q) => ['qualities_037', 'qualities_038', 'qualities_039', 'qualities_040', 'qualities_041'].includes(q.word.id));
+      const sounded = questions.filter((q) => ['qualities_033', 'qualities_034'].includes(q.word.id));
+      const sized = questions.filter((q) => ['qualities_001', 'qualities_006', 'qualities_007'].includes(q.word.id));
+      expect(tasted.length + sounded.length + sized.length).toBeGreaterThan(0);
+      for (const q of tasted) expect(inCategory(q, ['food', 'produce'])).toBe(true);
+      for (const q of sounded) {
+        expect(candidates(q).some((word) => word.tags.includes('transport') || word.tags.includes('technology'))).toBe(true);
+      }
+      for (const q of sized) expect(inCategory(q, ['objects', 'body'])).toBe(true);
     });
 
     it('çoğul isimle soru kurulmaz (cipele, vrata, roditelji)', () => {

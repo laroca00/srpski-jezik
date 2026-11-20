@@ -18,7 +18,7 @@ Sırpça dijgrafik bir dildir: Latin (abeceda) ve Kiril (azbuka) yazımlarının
 
 ## Fiil Çekimi (şimdiki zaman)
 
-25 A1 fiilinin altı kişilik prezent çekimi — 150 biçim, `data/conjugationData.ts`.
+25 A1 fiilinin altı kişilik prezent çekimi — 150 biçim, `data/conjugationData.ts` (20 Kasım 2026: 90 fiil, 540 biçim; 50'si `actions` kategorisinde, 20'si düzensiz ya da gövde değiştiren: pomagati → pomažem, prodavati → prodajem, zvati → zovem, poslati → pošaljem…). Ölçek büyüdü ama karar değişmedi: 90 fiilin 26'sı kurala uymadığı için çekim yine elle yazılır.
 
 **Neden Kiril'deki gibi kuraldan türetilmiyor:** 25 fiilin 8'i düzensiz ya da gövde değiştiriyor (`Biti→sam`, `Ići→idem`, `Moći→mogu`, `Jesti→jedem`, `Piti→pijem`, `Doći→dođem`, `Pisati→pišem`, `Kupovati→kupujem`). 17 fiil için kural yazıp 8 istisnayı elle girmek, 150 biçimi doğrudan yazmaktan ne daha kısa ne daha güvenli olurdu. Türetme Kiril'de 130 kelimeyi kurtardığı için değerliydi; bu ölçekte sadece hata yüzeyi açıyor. **Kural mı yazılacak elle mi girilecek, ölçeğe bakılarak karar verilir.**
 
@@ -70,7 +70,7 @@ Sırpçada isim cinsiyeti büyük ölçüde son harften okunur: ünsüz → eril
 
 "nov telefon / nova knjiga / novo jaje": sıfat ismin cinsiyetine uyar. Kural `utils/adjective.ts`'te, hangi kelimenin sıfat olduğu, isim eşleşme türü ve istisnalar `data/adjectiveData.ts`'te. Müfredatta 9. ünitede `u9_adj` (sıfat derslerinden önce); kural ekranı `AdjectiveScreen`, konu testi 12 soru (en az 2 düzensiz sıfat).
 
-- **Kural yine kazandı: 23 sıfatın 20'si.** Eril = sözlük biçimi, dişil -a, nötr -o. Kuralın içinde iki ses olayı: **kayan a** (iki heceli -an/-ar/-ak: dobar → dobra, srećan → srećna; tek heceli star/lak düşmez) ve **palatalden sonra nötr -e** (loš → loše). Veride yazılı 3 istisna: topao → topla, težak → teška (ž, k'den önce š olur), beo → bela.
+- **Kural yine kazandı: 23 sıfatın 20'si** (20 Kasım'da 73'ün 64'ü — `qualities` kategorisi; yeni istisnalar aynı iki ses olayı: -eo/-ao → -l- (debeo, kiseo, svetao) ve kayan a düşünce benzeşme (nizak → niska, uzak → uska, sladak → slatka)). Eril = sözlük biçimi, dişil -a, nötr -o. Kuralın içinde iki ses olayı: **kayan a** (iki heceli -an/-ar/-ak: dobar → dobra, srećan → srećna; tek heceli star/lak düşmez) ve **palatalden sonra nötr -e** (loš → loše). Veride yazılı 3 istisna: topao → topla, težak → teška (ž, k'den önce š olur), beo → bela.
 - **Soru ismin GERÇEK cinsiyetini kullanır** (`getNounGender`), sonunu değil: "umoran deda", "nov auto", "lepa jesen" — test, -a ile biten her ismi dişil sayan mutasyonu yakalar.
 - **Sıfat anlamlı isimle eşleşir** (`AdjectiveNounKind`): duygu → aile, sıcaklık → içecek/yemek, hız → taşıt/alet, renk/ağırlık → eşya/kıyafet, genel → eşya/kıyafet/yer. "Srećan sto" çıkmaz. Çoğul isimler (`isPluralNoun`: cipele, roditelji + çoğul-only'ler) hiç eşleşmez — tekil uyum onlara uymaz.
 - Ders akışında sıfat dersleri (u9_l4-l6) dilbilgisi aşaması olarak sıfat sorusu alır. Durumlardaki sıfat/zarflar (bolestan, skupo, ukusno) modüle alınmadı: 7. ünite sıfat dersinden önce.
@@ -84,7 +84,7 @@ Geçmiş zaman = **biti**'nin klitik biçimi (sam/si/je/smo/ste/su) + **radni pr
 
 **Kural yine kazandı.** 25 fiilin **21'i** mastardan türetiliyor (sondaki `-ti` atılır, `o/la/lo/li/le/la` eklenir), yalnızca **4'ü** elle yazılı. Şimdiki zamanda tersi geçerliydi (8/25 düzensiz olduğu için hepsi elle yazılmıştı) — ölçüt her seferinde aynı: *kural kaç kelimeyi kurtarıyor.*
 
-İstisnalar: `Ići→išao`, `Doći→došao`, `Moći→mogao` (üçü de `-ći` ile biter, kural hiç uygulanamaz) ve `Jesti→jeo`.
+İstisnalar: `Ići→išao`, `Doći→došao`, `Moći→mogao` (üçü de `-ći` ile biter, kural hiç uygulanamaz) ve `Jesti→jeo`. **20 Kasım:** 50 yeni fiille (`actions`) 90 fiilin 81'i kuraldan; yeni istisnaların dördü de -ći (`Naći→našao`, `Ući→ušao`, `Izaći→izašao`, `Otići→otišao`). prati → prao, zvati → zvao, početi → počeo, poslati → poslao şimdiki zamanda düzensiz ama ortaçta kurala uyar — şimdiki zamanla geçmiş zamanın düzensizliği ayrı şeyler.
 
 **`Jesti` neden ayrıca tehlikeli:** kural ona uygulanabiliyor ama **"jeso" gibi makul ama yanlış** bir sonuç üretiyor. Diğer üçü gürültülü şekilde başarısız olur (kural uygulanamaz), bu sessizce yanlış öğretir. Bu yüzden `getParticiple` istisna listesini HER ZAMAN kuraldan önce kontrol eder ve test bunu ayrıca sabitler.
 

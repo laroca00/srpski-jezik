@@ -25,7 +25,9 @@ export type VocabularyCategoryId =
   | 'city'
   | 'counting'
   | 'timewords'
-  | 'connectors';
+  | 'connectors'
+  | 'actions'
+  | 'qualities';
 
 export type VocabularyLevel = 'A1';
 

@@ -8,7 +8,7 @@ import type { Gender } from '@/types/grammar';
  * "Ja sam radio" (erkek) / "Ja sam radila" (kadın) — aynı kişi, farklı biçim.
  * İsim cinsiyeti modülü bu yüzden bunun önkoşuluydu.
  *
- * Ortaç mastardan KURALLA türetilir (40 fiilin 35'i), yalnızca 5 düzensiz fiil
+ * Ortaç mastardan KURALLA türetilir (90 fiilin 81'i), yalnızca 9 düzensiz fiil
  * elle yazılır — şimdiki zamanda tersi geçerliydi (düzensizlerin çokluğu
  * yüzünden hepsi elle yazılmıştı). Ölçüt her seferinde aynı: kural kaç kelimeyi kurtarıyor.
  */
@@ -32,7 +32,7 @@ export interface Participle {
  * Kuralın yanıldığı fiiller. wordId ile anahtarlanır (kelime metniyle değil —
  * bkz. data/nounData.ts'teki "Sto" ikiliği gerekçesi).
  *
- * Dördü `-ći` ile bitiyor ve kural hiç uygulanamıyor; `Jesti` ise daha sinsi:
+ * Sekizi `-ći` ile bitiyor (ići, doći, moći, reći, naći, ući, izaći, otići) ve kural hiç uygulanamıyor; `Jesti` ise daha sinsi:
  * kural "jeso" gibi MAKUL AMA YANLIŞ bir sonuç üretiyor. Sessiz hata olduğu
  * için testle sabitlenmesi şart.
  */
@@ -42,6 +42,10 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   verbs_021: { mSg: 'došao', fSg: 'došla', nSg: 'došlo', mPl: 'došli', fPl: 'došle', nPl: 'došla' }, // Doći
   verbs_024: { mSg: 'mogao', fSg: 'mogla', nSg: 'moglo', mPl: 'mogli', fPl: 'mogle', nPl: 'mogla' }, // Moći
   verbs_028: { mSg: 'rekao', fSg: 'rekla', nSg: 'reklo', mPl: 'rekli', fPl: 'rekle', nPl: 'rekla' }, // Reći
+  actions_016: { mSg: 'našao', fSg: 'našla', nSg: 'našlo', mPl: 'našli', fPl: 'našle', nPl: 'našla' }, // Naći
+  actions_031: { mSg: 'ušao', fSg: 'ušla', nSg: 'ušlo', mPl: 'ušli', fPl: 'ušle', nPl: 'ušla' }, // Ući
+  actions_032: { mSg: 'izašao', fSg: 'izašla', nSg: 'izašlo', mPl: 'izašli', fPl: 'izašle', nPl: 'izašla' }, // Izaći
+  actions_033: { mSg: 'otišao', fSg: 'otišla', nSg: 'otišlo', mPl: 'otišli', fPl: 'otišle', nPl: 'otišla' }, // Otići
 };
 
 /**

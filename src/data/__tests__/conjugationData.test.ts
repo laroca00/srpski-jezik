@@ -1,7 +1,9 @@
 import { CONJUGATIONS, PERSONS, getConjugation, getIrregularVerbs, hasConjugation } from '@data/conjugationData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 
-const VERBS = INITIAL_VOCABULARY.filter((word) => word.category === 'verbs');
+// Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
+const VERB_CATEGORIES = new Set(['verbs', 'actions']);
+const VERBS = INITIAL_VOCABULARY.filter((word) => VERB_CATEGORIES.has(word.category));
 
 describe('fiil çekimi (şimdiki zaman)', () => {
   it('veri setindeki her fiilin çekimi vardır', () => {
@@ -45,6 +47,26 @@ describe('fiil çekimi (şimdiki zaman)', () => {
       ['verbs_030', 'uzmem', 'uzmu'], // Uzeti — gövdeye -m- girer
       ['verbs_034', 'putujem', 'putuju'], // Putovati — -ovati → -uj-
       ['verbs_038', 'stojim', 'stoje'], // Stajati
+      ['actions_001', 'trčim', 'trče'], // Trčati — -ati ama -im sınıfı
+      ['actions_006', 'ustajem', 'ustaju'], // Ustajati
+      ['actions_009', 'perem', 'peru'], // Prati — gövde per-
+      ['actions_011', 'pomažem', 'pomažu'], // Pomagati — g → ž
+      ['actions_013', 'prodajem', 'prodaju'], // Prodavati — -ava- → -aje-
+      ['actions_016', 'nađem', 'nađu'], // Naći
+      ['actions_018', 'zovem', 'zovu'], // Zvati
+      ['actions_021', 'počnem', 'počnu'], // Početi
+      ['actions_024', 'plešem', 'plešu'], // Plesati — s → š
+      ['actions_029', 'ostanem', 'ostanu'], // Ostati
+      ['actions_031', 'uđem', 'uđu'], // Ući
+      ['actions_032', 'izađem', 'izađu'], // Izaći
+      ['actions_033', 'odem', 'odu'], // Otići
+      ['actions_034', 'pošaljem', 'pošalju'], // Poslati
+      ['actions_035', 'dobijem', 'dobiju'], // Dobiti
+      ['actions_037', 'pokažem', 'pokažu'], // Pokazati — z → ž
+      ['actions_041', 'smejem se', 'smeju se'], // Smejati se
+      ['actions_042', 'plačem', 'plaču'], // Plakati — k → č
+      ['actions_044', 'verujem', 'veruju'], // Verovati — -ova- → -uj-
+      ['actions_048', 'doručkujem', 'doručkuju'], // Doručkovati
     ])('%s: ja=%s, oni=%s', (wordId, ja, oni) => {
       const entry = getConjugation(wordId);
       expect(entry?.forms.ja).toBe(ja);
@@ -69,6 +91,15 @@ describe('fiil çekimi (şimdiki zaman)', () => {
       const igratiSe = getConjugation('verbs_020');
       for (const { person } of PERSONS) {
         expect(igratiSe?.forms[person]).toMatch(/ se$/);
+      }
+    });
+
+    it('mastarı "se" ile biten her fiilin altı biçiminde de "se" var, ötekilerde yok', () => {
+      for (const entry of CONJUGATIONS) {
+        const reflexive = entry.infinitive.endsWith(' se');
+        for (const { person } of PERSONS) {
+          expect(/ se$/.test(entry.forms[person])).toBe(reflexive);
+        }
       }
     });
   });

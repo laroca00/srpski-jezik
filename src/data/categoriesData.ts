@@ -306,6 +306,28 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'u, na, iz, sa, bez, jer, ako, dok',
     description_en: 'u, na, iz, sa, bez, jer, ako, dok',
   },
+  {
+    id: 'actions',
+    name_sr: 'Radnje',
+    name_tr: 'Günlük Eylemler',
+    name_en: 'Everyday Actions',
+    icon: 'walk-outline',
+    color: '#7A4A3A',
+    wordCount: 50,
+    description_tr: 'Koşmak, yıkamak, yardım etmek, göndermek, hatırlamak',
+    description_en: 'To run, to wash, to help, to send, to remember',
+  },
+  {
+    id: 'qualities',
+    name_sr: 'Osobine',
+    name_tr: 'Nitelikler',
+    name_en: 'Describing Words',
+    icon: 'contrast-outline',
+    color: '#4A6B7A',
+    wordCount: 50,
+    description_tr: 'Uzun, dar, dolu, ilginç, tatlı, sarı',
+    description_en: 'Tall, narrow, full, interesting, sweet, yellow',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>
