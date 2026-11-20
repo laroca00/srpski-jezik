@@ -31,7 +31,9 @@ export type VocabularyCategoryId =
   | 'schoolwork'
   | 'wellbeing'
   | 'kitchen'
-  | 'clothing';
+  | 'clothing'
+  | 'technology'
+  | 'journeys';
 
 export type VocabularyLevel = 'A1';
 

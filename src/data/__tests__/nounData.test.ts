@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 import type { Gender } from '@/types/grammar';
 
 /**
- * Bağımsız doğruluk tablosu: 538 A1 isminin GERÇEK cinsiyeti.
+ * Bağımsız doğruluk tablosu: 638 A1 isminin GERÇEK cinsiyeti.
  *
  * Bu tablo kuraldan türetilmedi, dil bilgisinden yazıldı — testin değeri tam
  * olarak burada: kural + istisna listesi bu tabloyu birebir üretebiliyor mu?
@@ -150,6 +150,29 @@ const TRUTH: Record<string, Gender> = {
   clothing_036: 'm', clothing_037: 'm', clothing_038: 'f', clothing_039: 'f', clothing_040: 'f',
   clothing_041: 'f', clothing_042: 'f', clothing_043: 'm', clothing_044: 'm', clothing_045: 'f',
   clothing_046: 'm', clothing_047: 'f', clothing_048: 'f', clothing_049: 'f', clothing_050: 'm',
+
+  // 3. madde, 5. parti: teknoloji/ev ve yolculuk/doğa; hepsi kurala uyar.
+  technology_001: 'm', technology_002: 'm', technology_003: 'm', technology_004: 'f', technology_005: 'm',
+  technology_006: 'f', technology_007: 'm', technology_008: 'm', technology_009: 'f', technology_010: 'f',
+  technology_011: 'f', technology_012: 'm', technology_013: 'f', technology_014: 'm', technology_015: 'm',
+  technology_016: 'm', technology_017: 'f', technology_018: 'm', technology_019: 'm', technology_020: 'm',
+  technology_021: 'm', technology_022: 'f', technology_023: 'f', technology_024: 'f', technology_025: 'f',
+  technology_026: 'm', technology_027: 'f', technology_028: 'm', technology_029: 'f', technology_030: 'm',
+  technology_031: 'm', technology_032: 'f', technology_033: 'm', technology_034: 'm', technology_035: 'm',
+  technology_036: 'm', technology_037: 'f', technology_038: 'f', technology_039: 'n', technology_040: 'n',
+  technology_041: 'f', technology_042: 'f', technology_043: 'f', technology_044: 'n', technology_045: 'f',
+  technology_046: 'f', technology_047: 'm', technology_048: 'm', technology_049: 'm', technology_050: 'm',
+
+  journeys_001: 'n', journeys_002: 'm', journeys_003: 'm', journeys_004: 'f', journeys_005: 'f',
+  journeys_006: 'f', journeys_007: 'm', journeys_008: 'f', journeys_009: 'm', journeys_010: 'm',
+  journeys_011: 'm', journeys_012: 'f', journeys_013: 'm', journeys_014: 'f', journeys_015: 'm',
+  journeys_016: 'n', journeys_017: 'm', journeys_018: 'm', journeys_019: 'm', journeys_020: 'f',
+  journeys_021: 'm', journeys_022: 'f', journeys_023: 'm', journeys_024: 'm', journeys_025: 'n',
+  journeys_026: 'f', journeys_027: 'm', journeys_028: 'm', journeys_029: 'm', journeys_030: 'm',
+  journeys_031: 'm', journeys_032: 'm', journeys_033: 'm', journeys_034: 'f', journeys_035: 'm',
+  journeys_036: 'f', journeys_037: 'm', journeys_038: 'm', journeys_039: 'f', journeys_040: 'm',
+  journeys_041: 'm', journeys_042: 'f', journeys_043: 'm', journeys_044: 'f', journeys_045: 'm',
+  journeys_046: 'f', journeys_047: 'n', journeys_048: 'f', journeys_049: 'm', journeys_050: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -182,8 +205,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('538 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(538);
+    it('638 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(638);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -197,7 +220,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(520);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(620);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(18);
     });
   });

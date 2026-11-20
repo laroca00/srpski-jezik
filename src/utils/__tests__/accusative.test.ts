@@ -204,6 +204,29 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   clothing_036: 'supermarket', clothing_037: 'butik', clothing_038: 'rasprodaju', clothing_039: 'ponudu', clothing_040: 'kupovinu',
   clothing_041: 'prodavačicu', clothing_042: 'korpu', clothing_043: 'paket', clothing_044: 'broj', clothing_045: 'modu',
   clothing_046: 'kvalitet', clothing_047: 'narudžbinu', clothing_048: 'dostavu', clothing_049: 'trgovinu', clothing_050: 'stil',
+
+  // Teknoloji/ev ve yolculuk/doğa: cansız eril değişmez (punjač, polazak), -a dişil -u.
+  technology_001: 'laptop', technology_002: 'tablet', technology_003: 'ekran', technology_004: 'tastaturu', technology_005: 'punjač',
+  technology_006: 'bateriju', technology_007: 'kabl', technology_008: 'internet', technology_009: 'mrežu', technology_010: 'šifru',
+  technology_011: 'poruku', technology_012: 'imejl', technology_013: 'aplikaciju', technology_014: 'program', technology_015: 'fajl',
+  technology_016: 'fotoaparat', technology_017: 'kameru', technology_018: 'zvučnik', technology_019: 'štampač', technology_020: 'poziv',
+  technology_021: 'sajt', technology_022: 'struju', technology_023: 'utičnicu', technology_024: 'sijalicu', technology_025: 'mašinu',
+  technology_026: 'usisivač', technology_027: 'peglu', technology_028: 'fen', technology_029: 'četku', technology_030: 'umivaonik',
+  technology_031: 'tuš', technology_032: 'fioku', technology_033: 'hodnik', technology_034: 'podrum', technology_035: 'tavan',
+  technology_036: 'balkon', technology_037: 'garažu', technology_038: 'fotelju', technology_039: 'zvono', technology_040: 'grejanje',
+  technology_041: 'klimu', technology_042: 'sveću', technology_043: 'kantu', technology_044: 'smeće', technology_045: 'metlu',
+  technology_046: 'kofu', technology_047: 'čekić', technology_048: 'ekser', technology_049: 'alat', technology_050: 'signal',
+
+  journeys_001: 'putovanje', journeys_002: 'prtljag', journeys_003: 'let', journeys_004: 'kapiju', journeys_005: 'vizu',
+  journeys_006: 'carinu', journeys_007: 'smeštaj', journeys_008: 'recepciju', journeys_009: 'hostel', journeys_010: 'kamp',
+  journeys_011: 'šator', journeys_012: 'razglednicu', journeys_013: 'suvenir', journeys_014: 'menjačnicu', journeys_015: 'peron',
+  journeys_016: 'kašnjenje', journeys_017: 'polazak', journeys_018: 'dolazak', journeys_019: 'autoput', journeys_020: 'pumpu',
+  journeys_021: 'benzin', journeys_022: 'gumu', journeys_023: 'kamion', journeys_024: 'motor', journeys_025: 'vozilo',
+  journeys_026: 'luku', journeys_027: 'tunel', journeys_028: 'pravac', journeys_029: 'sever', journeys_030: 'jug',
+  journeys_031: 'istok', journeys_032: 'zapad', journeys_033: 'kraj', journeys_034: 'pećinu', journeys_035: 'vodopad',
+  journeys_036: 'dolinu', journeys_037: 'potok', journeys_038: 'talas', journeys_039: 'pustinju', journeys_040: 'okean',
+  journeys_041: 'vrh', journeys_042: 'stazu', journeys_043: 'svet', journeys_044: 'prirodu', journeys_045: 'pejzaž',
+  journeys_046: 'granu', journeys_047: 'lišće', journeys_048: 'senku', journeys_049: 'pogled', journeys_050: 'razdaljinu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');
@@ -239,9 +262,9 @@ describe('akuzatif', () => {
   });
 
   it('500 kelimelik genişlemenin isim kategorilerindeki bütün isimler ikinci tabloda', () => {
-    const categories = new Set(['schoolwork', 'wellbeing', 'kitchen', 'clothing']);
+    const categories = new Set(['schoolwork', 'wellbeing', 'kitchen', 'clothing', 'technology', 'journeys']);
     const newCategoryNouns = INITIAL_VOCABULARY.filter((word) => categories.has(word.category));
-    expect(newCategoryNouns).toHaveLength(200);
+    expect(newCategoryNouns).toHaveLength(300);
     expect(newCategoryNouns.filter((word) => !(word.id in NEW_NOUNS_TRUTH)).map((word) => word.id)).toEqual([]);
   });
 

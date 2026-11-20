@@ -372,6 +372,28 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Gömlek, atkı, yüzük, bavul, para üstü, indirim',
     description_en: 'Shirts, scarves, rings, suitcases, change, sales',
   },
+  {
+    id: 'technology',
+    name_sr: 'Tehnologija i dom',
+    name_tr: 'Teknoloji ve Ev',
+    name_en: 'Technology and Home',
+    icon: 'laptop-outline',
+    color: '#4A5A6E',
+    wordCount: 50,
+    description_tr: 'Dizüstü, şarj aleti, mesaj, ampul, bodrum, çöp',
+    description_en: 'Laptops, chargers, messages, bulbs, basements, rubbish',
+  },
+  {
+    id: 'journeys',
+    name_sr: 'Putovanja i priroda',
+    name_tr: 'Yolculuk ve Doğa',
+    name_en: 'Journeys and Nature',
+    icon: 'compass-outline',
+    color: '#4E6B4A',
+    wordCount: 50,
+    description_tr: 'Uçuş, bagaj, gümrük, kalkış, yönler, vadi, gölge',
+    description_en: 'Flights, luggage, customs, departures, directions, valleys, shade',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

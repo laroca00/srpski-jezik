@@ -162,6 +162,29 @@ const TRUTH: Record<string, string> = {
   clothing_036: 'supermarketa', clothing_037: 'butika', clothing_038: 'rasprodaje', clothing_039: 'ponude', clothing_040: 'kupovine',
   clothing_041: 'prodavačice', clothing_042: 'korpe', clothing_043: 'paketa', clothing_044: 'broja', clothing_045: 'mode',
   clothing_046: 'kvaliteta', clothing_047: 'narudžbine', clothing_048: 'dostave', clothing_049: 'trgovine', clothing_050: 'stila',
+
+  // Teknoloji/ev ve yolculuk/doğa: ses değişimi yok (poruke, luke), kayan a (polaska, dolaska), pravca.
+  technology_001: 'laptopa', technology_002: 'tableta', technology_003: 'ekrana', technology_004: 'tastature', technology_005: 'punjača',
+  technology_006: 'baterije', technology_007: 'kabla', technology_008: 'interneta', technology_009: 'mreže', technology_010: 'šifre',
+  technology_011: 'poruke', technology_012: 'imejla', technology_013: 'aplikacije', technology_014: 'programa', technology_015: 'fajla',
+  technology_016: 'fotoaparata', technology_017: 'kamere', technology_018: 'zvučnika', technology_019: 'štampača', technology_020: 'poziva',
+  technology_021: 'sajta', technology_022: 'struje', technology_023: 'utičnice', technology_024: 'sijalice', technology_025: 'mašine',
+  technology_026: 'usisivača', technology_027: 'pegle', technology_028: 'fena', technology_029: 'četke', technology_030: 'umivaonika',
+  technology_031: 'tuša', technology_032: 'fioke', technology_033: 'hodnika', technology_034: 'podruma', technology_035: 'tavana',
+  technology_036: 'balkona', technology_037: 'garaže', technology_038: 'fotelje', technology_039: 'zvona', technology_040: 'grejanja',
+  technology_041: 'klime', technology_042: 'sveće', technology_043: 'kante', technology_044: 'smeća', technology_045: 'metle',
+  technology_046: 'kofe', technology_047: 'čekića', technology_048: 'eksera', technology_049: 'alata', technology_050: 'signala',
+
+  journeys_001: 'putovanja', journeys_002: 'prtljaga', journeys_003: 'leta', journeys_004: 'kapije', journeys_005: 'vize',
+  journeys_006: 'carine', journeys_007: 'smeštaja', journeys_008: 'recepcije', journeys_009: 'hostela', journeys_010: 'kampa',
+  journeys_011: 'šatora', journeys_012: 'razglednice', journeys_013: 'suvenira', journeys_014: 'menjačnice', journeys_015: 'perona',
+  journeys_016: 'kašnjenja', journeys_017: 'polaska', journeys_018: 'dolaska', journeys_019: 'autoputa', journeys_020: 'pumpe',
+  journeys_021: 'benzina', journeys_022: 'gume', journeys_023: 'kamiona', journeys_024: 'motora', journeys_025: 'vozila',
+  journeys_026: 'luke', journeys_027: 'tunela', journeys_028: 'pravca', journeys_029: 'severa', journeys_030: 'juga',
+  journeys_031: 'istoka', journeys_032: 'zapada', journeys_033: 'kraja', journeys_034: 'pećine', journeys_035: 'vodopada',
+  journeys_036: 'doline', journeys_037: 'potoka', journeys_038: 'talasa', journeys_039: 'pustinje', journeys_040: 'okeana',
+  journeys_041: 'vrha', journeys_042: 'staze', journeys_043: 'sveta', journeys_044: 'prirode', journeys_045: 'pejzaža',
+  journeys_046: 'grane', journeys_047: 'lišća', journeys_048: 'senke', journeys_049: 'pogleda', journeys_050: 'razdaljine',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

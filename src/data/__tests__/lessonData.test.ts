@@ -6,9 +6,9 @@ import { STORIES } from '@data/storyData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('25 ünite ve 161 ders içerir', () => {
-    expect(UNITS).toHaveLength(25);
-    expect(ALL_LESSONS).toHaveLength(161);
+  it('27 ünite ve 175 ders içerir', () => {
+    expect(UNITS).toHaveLength(27);
+    expect(ALL_LESSONS).toHaveLength(175);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -47,8 +47,8 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('A1 listesi 882 kelime', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(882);
+    it('A1 listesi 982 kelime', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(982);
     });
 
     it('aynı kelime iki kez eklenmez (yazılış + anlam); eşsesliler ayrı anlamla ayrı kimlik alır', () => {
@@ -122,7 +122,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]);
+      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]);
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

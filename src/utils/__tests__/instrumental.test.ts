@@ -162,6 +162,29 @@ const TRUTH: Record<string, string> = {
   clothing_036: 'supermarketom', clothing_037: 'butikom', clothing_038: 'rasprodajom', clothing_039: 'ponudom', clothing_040: 'kupovinom',
   clothing_041: 'prodavačicom', clothing_042: 'korpom', clothing_043: 'paketom', clothing_044: 'brojem', clothing_045: 'modom',
   clothing_046: 'kvalitetom', clothing_047: 'narudžbinom', clothing_048: 'dostavom', clothing_049: 'trgovinom', clothing_050: 'stilom',
+
+  // Teknoloji/ev ve yolculuk/doğa: -em (punjačem, tušem, smeštajem, krajem, pejzažem, pravcem, autoputem), kayan a (polaskom).
+  technology_001: 'laptopom', technology_002: 'tabletom', technology_003: 'ekranom', technology_004: 'tastaturom', technology_005: 'punjačem',
+  technology_006: 'baterijom', technology_007: 'kablom', technology_008: 'internetom', technology_009: 'mrežom', technology_010: 'šifrom',
+  technology_011: 'porukom', technology_012: 'imejlom', technology_013: 'aplikacijom', technology_014: 'programom', technology_015: 'fajlom',
+  technology_016: 'fotoaparatom', technology_017: 'kamerom', technology_018: 'zvučnikom', technology_019: 'štampačem', technology_020: 'pozivom',
+  technology_021: 'sajtom', technology_022: 'strujom', technology_023: 'utičnicom', technology_024: 'sijalicom', technology_025: 'mašinom',
+  technology_026: 'usisivačem', technology_027: 'peglom', technology_028: 'fenom', technology_029: 'četkom', technology_030: 'umivaonikom',
+  technology_031: 'tušem', technology_032: 'fiokom', technology_033: 'hodnikom', technology_034: 'podrumom', technology_035: 'tavanom',
+  technology_036: 'balkonom', technology_037: 'garažom', technology_038: 'foteljom', technology_039: 'zvonom', technology_040: 'grejanjem',
+  technology_041: 'klimom', technology_042: 'svećom', technology_043: 'kantom', technology_044: 'smećem', technology_045: 'metlom',
+  technology_046: 'kofom', technology_047: 'čekićem', technology_048: 'ekserom', technology_049: 'alatom', technology_050: 'signalom',
+
+  journeys_001: 'putovanjem', journeys_002: 'prtljagom', journeys_003: 'letom', journeys_004: 'kapijom', journeys_005: 'vizom',
+  journeys_006: 'carinom', journeys_007: 'smeštajem', journeys_008: 'recepcijom', journeys_009: 'hostelom', journeys_010: 'kampom',
+  journeys_011: 'šatorom', journeys_012: 'razglednicom', journeys_013: 'suvenirom', journeys_014: 'menjačnicom', journeys_015: 'peronom',
+  journeys_016: 'kašnjenjem', journeys_017: 'polaskom', journeys_018: 'dolaskom', journeys_019: 'autoputem', journeys_020: 'pumpom',
+  journeys_021: 'benzinom', journeys_022: 'gumom', journeys_023: 'kamionom', journeys_024: 'motorom', journeys_025: 'vozilom',
+  journeys_026: 'lukom', journeys_027: 'tunelom', journeys_028: 'pravcem', journeys_029: 'severom', journeys_030: 'jugom',
+  journeys_031: 'istokom', journeys_032: 'zapadom', journeys_033: 'krajem', journeys_034: 'pećinom', journeys_035: 'vodopadom',
+  journeys_036: 'dolinom', journeys_037: 'potokom', journeys_038: 'talasom', journeys_039: 'pustinjom', journeys_040: 'okeanom',
+  journeys_041: 'vrhom', journeys_042: 'stazom', journeys_043: 'svetom', journeys_044: 'prirodom', journeys_045: 'pejzažem',
+  journeys_046: 'granom', journeys_047: 'lišćem', journeys_048: 'senkom', journeys_049: 'pogledom', journeys_050: 'razdaljinom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -167,6 +167,29 @@ const TRUTH: Record<string, string> = {
   clothing_036: 'supermarketu', clothing_037: 'butiku', clothing_038: 'rasprodaji', clothing_039: 'ponudi', clothing_040: 'kupovini',
   clothing_041: 'prodavačici', clothing_042: 'korpi', clothing_043: 'paketu', clothing_044: 'broju', clothing_045: 'modi',
   clothing_046: 'kvalitetu', clothing_047: 'narudžbini', clothing_048: 'dostavi', clothing_049: 'trgovini', clothing_050: 'stilu',
+
+  // Teknoloji/ev ve yolculuk/doğa ("kome? čemu?"): četki, poruci, luci, polasku, pravcu.
+  technology_001: 'laptopu', technology_002: 'tabletu', technology_003: 'ekranu', technology_004: 'tastaturi', technology_005: 'punjaču',
+  technology_006: 'bateriji', technology_007: 'kablu', technology_008: 'internetu', technology_009: 'mreži', technology_010: 'šifri',
+  technology_011: 'poruci', technology_012: 'imejlu', technology_013: 'aplikaciji', technology_014: 'programu', technology_015: 'fajlu',
+  technology_016: 'fotoaparatu', technology_017: 'kameri', technology_018: 'zvučniku', technology_019: 'štampaču', technology_020: 'pozivu',
+  technology_021: 'sajtu', technology_022: 'struji', technology_023: 'utičnici', technology_024: 'sijalici', technology_025: 'mašini',
+  technology_026: 'usisivaču', technology_027: 'pegli', technology_028: 'fenu', technology_029: 'četki', technology_030: 'umivaoniku',
+  technology_031: 'tušu', technology_032: 'fioci', technology_033: 'hodniku', technology_034: 'podrumu', technology_035: 'tavanu',
+  technology_036: 'balkonu', technology_037: 'garaži', technology_038: 'fotelji', technology_039: 'zvonu', technology_040: 'grejanju',
+  technology_041: 'klimi', technology_042: 'sveći', technology_043: 'kanti', technology_044: 'smeću', technology_045: 'metli',
+  technology_046: 'kofi', technology_047: 'čekiću', technology_048: 'ekseru', technology_049: 'alatu', technology_050: 'signalu',
+
+  journeys_001: 'putovanju', journeys_002: 'prtljagu', journeys_003: 'letu', journeys_004: 'kapiji', journeys_005: 'vizi',
+  journeys_006: 'carini', journeys_007: 'smeštaju', journeys_008: 'recepciji', journeys_009: 'hostelu', journeys_010: 'kampu',
+  journeys_011: 'šatoru', journeys_012: 'razglednici', journeys_013: 'suveniru', journeys_014: 'menjačnici', journeys_015: 'peronu',
+  journeys_016: 'kašnjenju', journeys_017: 'polasku', journeys_018: 'dolasku', journeys_019: 'autoputu', journeys_020: 'pumpi',
+  journeys_021: 'benzinu', journeys_022: 'gumi', journeys_023: 'kamionu', journeys_024: 'motoru', journeys_025: 'vozilu',
+  journeys_026: 'luci', journeys_027: 'tunelu', journeys_028: 'pravcu', journeys_029: 'severu', journeys_030: 'jugu',
+  journeys_031: 'istoku', journeys_032: 'zapadu', journeys_033: 'kraju', journeys_034: 'pećini', journeys_035: 'vodopadu',
+  journeys_036: 'dolini', journeys_037: 'potoku', journeys_038: 'talasu', journeys_039: 'pustinji', journeys_040: 'okeanu',
+  journeys_041: 'vrhu', journeys_042: 'stazi', journeys_043: 'svetu', journeys_044: 'prirodi', journeys_045: 'pejzažu',
+  journeys_046: 'grani', journeys_047: 'lišću', journeys_048: 'senci', journeys_049: 'pogledu', journeys_050: 'razdaljini',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

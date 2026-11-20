@@ -34,7 +34,7 @@ Sırpça dijgrafik bir dildir: Latin (abeceda) ve Kiril (azbuka) yazımlarının
 
 Sırpçada isim cinsiyeti büyük ölçüde son harften okunur: ünsüz → eril, -a → dişil, -o/-e → nötr.
 
-**Türetme yeniden kazandı:** 165 ismin **153'ü kuralla** doğru çözülüyor, yalnızca **12'si** istisna olarak yazılı (20 Kasım 2026: 438 ismin 420'si kuralla, 18 istisna — son eklenenler reč, bolest, ljubav, radost, leđa) (ilk 67 isimde 61/6; 8-10. ünitelerin 61 isminde 55/6; durum kategorilerinin 37 isminde 37/0). Fiil çekiminde tersi geçerliydi (8/25 düzensiz olduğu için elle yazıldı) — ölçüt her seferinde aynı: *kural kaç kelimeyi kurtarıyor.*
+**Türetme yeniden kazandı:** 165 ismin **153'ü kuralla** doğru çözülüyor, yalnızca **12'si** istisna olarak yazılı (20 Kasım 2026: 638 ismin 620'si kuralla, 18 istisna — son eklenenler reč, bolest, ljubav, radost, leđa) (ilk 67 isimde 61/6; 8-10. ünitelerin 61 isminde 55/6; durum kategorilerinin 37 isminde 37/0). Fiil çekiminde tersi geçerliydi (8/25 düzensiz olduğu için elle yazıldı) — ölçüt her seferinde aynı: *kural kaç kelimeyi kurtarıyor.*
 
 - `utils/gender.ts` saf kuralı, `data/nounData.ts` hangi kelimelerin isim olduğunu ve istisnaları tutar.
 - **İstisnalar wordId ile anahtarlanır, kelime metniyle DEĞİL:** veride "Sto" iki kez geçiyor — `objects_006` masa (eril isim), `numbers_013` yüz (sayı, isim bile değil). Metne göre anahtarlansaydı sayıya masanın cinsiyeti uygulanırdı.

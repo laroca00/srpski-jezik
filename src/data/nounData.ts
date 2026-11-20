@@ -32,6 +32,8 @@ const NOUN_CATEGORIES = [
   'wellbeing',
   'kitchen',
   'clothing',
+  'technology',
+  'journeys',
 ] as const;
 
 /** Hava kategorisi çoğunlukla kalıp ve zarf ("Pada kiša", "sunčano"); yalnızca gerçek isimler alınır. */
@@ -289,6 +291,9 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   kitchen_038: 'doručku', // kayan a
   kitchen_039: 'ručku', // kayan a
   clothing_019: 'dugmetu', // -et genişlemesi
+  technology_029: 'četki', // -tk-: ses değişimi yok (*četci)
+  journeys_017: 'polasku', // kayan a
+  journeys_018: 'dolasku', // kayan a
 };
 
 /**
@@ -336,6 +341,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   kitchen_038: 'doručka', // kayan a
   kitchen_039: 'ručka', // kayan a
   clothing_019: 'dugmeta', // -et genişlemesi
+  journeys_017: 'polaska', // kayan a
+  journeys_018: 'dolaska', // kayan a
 };
 
 /**
@@ -385,6 +392,9 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   kitchen_038: 'doručkom', // kayan a
   kitchen_039: 'ručkom', // kayan a
   clothing_019: 'dugmetom', // -et genişlemesi
+  journeys_017: 'polaskom', // kayan a
+  journeys_018: 'dolaskom', // kayan a
+  journeys_019: 'autoputem', // put → putem gibi (*autoputom)
 };
 
 function isNoun(wordId: string, category: string): boolean {
