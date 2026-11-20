@@ -127,10 +127,10 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
     setLicense(null);
   }, []);
 
-  // Hocaya giden link (srpskijezik://pro?k=…): uygulamayı açar ve kodu etkinleştirir.
+  // Hocaya giden link (fica://pro?k=…): uygulamayı açar ve kodu etkinleştirir.
   useEffect(() => {
     const handleUrl = (url: string | null) => {
-      if (!url || !/^srpskijezik:\/\/pro(\/|\?|$)/.test(url)) return;
+      if (!url || !/^fica:\/\/pro(\/|\?|$)/.test(url)) return;
       activate(url)
         .then((result) => {
           const copy = t.premium.license;

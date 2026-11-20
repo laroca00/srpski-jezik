@@ -106,7 +106,7 @@ const featureGraphic = page(
   `${background()}
    <div style="position:absolute;left:80px;top:0;bottom:56px;width:260px">${mark({ size: 260, scale: 0.92 })}</div>
    <div style="position:absolute;left:380px;top:0;bottom:56px;right:56px;display:flex;flex-direction:column;justify-content:center">
-     <div style="font-family:Display;font-weight:800;font-size:104px;line-height:1;color:${BONE}">Srpski Jezik</div>
+     <div style="font-family:Display;font-weight:800;font-size:104px;line-height:1;color:${BONE}">Fića</div>
      <div style="font-family:Body;font-weight:600;font-size:34px;color:${BONE};opacity:.9;margin-top:20px">Latinica i <span style="font-family:Cyr">ћирилица</span>, A1</div>
    </div>
    <div style="position:absolute;left:0;right:0;bottom:0;height:56px;line-height:0">${band(1024, 56)}</div>`,

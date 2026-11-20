@@ -516,7 +516,7 @@ export const tr = {
   },
 
   premium: {
-    brand: 'Srpski Pro',
+    brand: 'Fića Pro',
     badge: 'PRO',
     title: 'Sınırsız Sırpça',
     reasons: {

@@ -66,7 +66,7 @@ export function utf8Decode(bytes: Uint8Array): string | null {
   return out;
 }
 
-/** Kodu bir linkten ya da yapıştırılan metinden ayıklar (srpskijezik://pro?k=… ya da çıplak kod). */
+/** Kodu bir linkten ya da yapıştırılan metinden ayıklar (fica://pro?k=… ya da çıplak kod). */
 export function extractLicenseToken(input: string): string | null {
   const trimmed = input.trim();
   const fromLink = /[?&]k=([A-Za-z0-9._-]+)/.exec(trimmed);
