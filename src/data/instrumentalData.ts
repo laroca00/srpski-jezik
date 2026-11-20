@@ -17,6 +17,8 @@ export const TRANSPORT_IDS = new Set([
   'city_003', // Bicikl
   'city_004', // Avion
   'city_005', // Brod
+  'journeys_023', // Kamion
+  'journeys_024', // Motor
 ]);
 
 /** Araç: fiil + edatsız instrumental ("Pišem olovkom"). Değer boşluktan önceki kalıptır. */

@@ -38,4 +38,8 @@ export const TOWARD_PLACE_IDS = new Set([
   'city_010', // Centar
   'nature_004', // Planina
   'nature_013', // Plaža
+  'wellbeing_044', // Teretana
+  'clothing_036', // Supermarket
+  // Kapija, Peron, Luka, Sever, Jug, Istok, Zapad, Vodopad ("Idem prema severu")
+  ...['004', '015', '026', '029', '030', '031', '032', '035'].map((n) => `journeys_${n}`),
 ]);

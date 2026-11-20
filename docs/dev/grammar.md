@@ -129,6 +129,16 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - Kelime sayfası "prema X" kalıbıyla gösterir. Sözlükte datif ayrı satır olmaz (biçim lokativle aynı); lokativ satırının açıklaması "lokativ ya da datif" der.
 - Mutasyonla sınandı: lokativ istisnalarını datife geçirmemek, -a'lı eril isme -u vermek (*dedu), ses değişimini kaldırmak ve baki override'ını silmek testi kırıyor.
 
+## Yeni kategorilerin hâl soruları (22-27. üniteler)
+
+20 Kasım'da eklenen altı isim kategorisi (schoolwork, wellbeing, kitchen, clothing, technology, journeys) önce yalnızca cinsiyetle soruluyordu; biçimleri altı tabloda sınanmış olsa da hiçbir hâl kalıbı onları seçmiyordu (kalıp seçimi kategori adına bağlı). Şimdi:
+
+- **Rol kelime kelime yazıldı, kategoriden çıkarılmadı:** `data/caseRolesData.ts` → `NEW_PERSON_IDS` (17 kişi: učenik, šef, zubar, kupac, pacijent, prodavačica…), `NEW_THING_IDS` (eşya ve yiyecek: "Kupujem košulju", "Nema maslaca"), `NEW_TOPIC_IDS` (yalnızca konu: "Pričamo o matematici / o putovanju"). Aynı kategoride "Kupujem tiganj" doğal, "Kupujem ukus" saçma; `person` etiketi de yetmiyor (sıfatlarda ve milliyetlerde de var).
+- **Yerler mevcut listelere eklendi, ayrı liste yok:** `SITUATION_PLACE_IDS` (učionica, teretana, luka, garaža… ve "orada bulunulan" etkinlikler čas, ispit, sastanak, pauza), `NA_PLACE_IDS` (na času, na ispitu, na sastanku, na pauzi, na kapiji, na carini, na recepciji, na peronu, na pumpi, na tavanu, na balkonu), `TOWARD_PLACE_IDS` (prema severu/jugu/istoku/zapadu, prema luci, prema teretani), `TRANSPORT_IDS` (kamionom, motorom). Köken edatı yine lokativden türer (na sastanku → sa sastanka).
+- Rol başına kalıplar: kişi → akuzatif (Vidim), genitiv (Idem kod), instrumental (Pričam sa), datif (Pomažem), lokativ konu; eşya → akuzatif, genitiv "Nema", lokativ konu; yer → lokativ "Ja sam u/na", genitiv köken. Karışık quiz kuralları değişmedi (lokativ yalnızca yer, genitiv "Nema"sız, datif yalnızca kişi), yani 22-27. ünitelerin tekrar quizlerine artık genitiv/instrumental/datif kişi soruları da girer.
+- Bilinçli olarak dışarıda: vücut (stomak, grlo), duygular (radost, ljubav: iki biçimli instrumental), malzemeler (vuna, svila), öğünler ve genel isimler (hrana, jelo), zaman isimleri (raspust, smena). Ders akışının dilbilgisi aşaması değişmedi (bu derslerde cinsiyet).
+- Test: `data/__tests__/caseRoles.test.ts` — bağımsız u/na tablosu (27 yer), rol → kalıp eşlemesi, elle yazılmış cümleler ("Idem kod zubara", "Pomažem kupcu", "Pričam sa piscem", "sa sastanka", "Idem prema severu"), listede olmayan isimlerin sorulmaması. Mutasyonla sınandı: sastanak'ı "na" listesinden çıkarmak, datif/genitiv kişi dalını ve akuzatif eşya dalını kaldırmak testi kırıyor.
+
 ## Vokativ (hitap hâli)
 
 "Zdravo, brate!", "Hvala, sestro!", "Dobar dan, profesore!", "Laku noć, bako!". `utils/vocative.ts` saf kuralı, kişi listesi ve istisnalar `data/vocativeData.ts`'te; müfredatta 28. ünite `u28` (Hitap: `u28_voc` + tekrar), ekran `VocativeScreen` (öteki hâllerle aynı `CaseParts`). Yalnızca tekil ve yalnızca **seslenilen kişiler**: "sto" ya da "grad" için hitap biçimi öğretmek yanlış olurdu, bu yüzden 49 kişilik liste (`VOCATIVE_PERSON_IDS`) elle tutulur, kategoriden çıkmaz.

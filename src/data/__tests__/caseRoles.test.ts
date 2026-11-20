@@ -1,0 +1,239 @@
+import { NEW_PERSON_IDS, NEW_THING_IDS, NEW_TOPIC_IDS } from '@data/caseRolesData';
+import { SITUATION_PLACE_IDS, locativePreposition } from '@data/locativeData';
+import { TOWARD_PLACE_IDS } from '@data/dativeData';
+import { TRANSPORT_IDS } from '@data/instrumentalData';
+import { originPreposition } from '@data/genitiveData';
+import { getNounGender } from '@data/nounData';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import {
+  accusativeKind,
+  dativeKind,
+  dativeFrames,
+  generateQuizGroups,
+  genitiveFrames,
+  genitiveKind,
+  instrumentalFrames,
+  instrumentalKind,
+  locativeKind,
+} from '@services/quizService';
+import { toAccusative } from '@utils/accusative';
+import { toLocative } from '@utils/locative';
+import { toGenitive } from '@utils/genitive';
+import { toInstrumental } from '@utils/instrumental';
+import { toDative } from '@utils/dative';
+import type { VocabularyItem } from '@/types/vocabulary';
+
+/**
+ * 22-27. ünitelerin isimlerinin hâl sorularındaki rolü (caseRolesData).
+ * Biçimlerin kendisi altı doğruluk tablosunda sınanıyor; burada kalıp
+ * seçimi ve edat sınanır. Beklenen cümleler elle yazıldı.
+ */
+
+const NEW_CATEGORIES = ['schoolwork', 'wellbeing', 'kitchen', 'clothing', 'technology', 'journeys'];
+const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+const word = (id: string): VocabularyItem => byId.get(id)!;
+const noun = (id: string) => getNounGender(id, word(id).serbian, word(id).category)!;
+
+const NEW_PLACE_IDS = [...SITUATION_PLACE_IDS].filter((id) => NEW_CATEGORIES.includes(word(id).category));
+
+/** Bağımsız edat tablosu: "Ja sam ___ (yer)". Dil bilgisinden yazıldı. */
+const PREPOSITIONS: Record<string, 'u' | 'na'> = {
+  schoolwork_004: 'u', // u učionici
+  schoolwork_005: 'na', // na času
+  schoolwork_008: 'na', // na ispitu
+  schoolwork_031: 'na', // na sastanku
+  schoolwork_034: 'u', // u firmi
+  schoolwork_037: 'na', // na pauzi
+  wellbeing_012: 'u', // u ordinaciji
+  wellbeing_044: 'u', // u teretani
+  clothing_029: 'u', // u kabini
+  clothing_036: 'u', // u supermarketu
+  clothing_037: 'u', // u butiku
+  technology_033: 'u', // u hodniku
+  technology_034: 'u', // u podrumu
+  technology_035: 'na', // na tavanu
+  technology_036: 'na', // na balkonu
+  technology_037: 'u', // u garaži
+  journeys_004: 'na', // na kapiji
+  journeys_006: 'na', // na carini
+  journeys_008: 'na', // na recepciji
+  journeys_009: 'u', // u hostelu
+  journeys_010: 'u', // u kampu
+  journeys_014: 'u', // u menjačnici
+  journeys_015: 'na', // na peronu
+  journeys_020: 'na', // na pumpi
+  journeys_026: 'u', // u luci
+  journeys_034: 'u', // u pećini
+  journeys_036: 'u', // u dolini
+};
+
+describe('22-27. ünitelerin hâl rolleri', () => {
+  it('bütün kimlikler tek kelimelik birer isim', () => {
+    for (const id of [...NEW_PERSON_IDS, ...NEW_THING_IDS, ...NEW_TOPIC_IDS, ...NEW_PLACE_IDS]) {
+      expect([id, byId.has(id)]).toEqual([id, true]);
+      expect([id, getNounGender(id, word(id).serbian, word(id).category) !== undefined]).toEqual([id, true]);
+      expect([id, word(id).serbian.includes(' ')]).toEqual([id, false]);
+    }
+  });
+
+  it('bir isim tek bir role sahiptir (kişi, eşya, konu, yer)', () => {
+    const all = [...NEW_PERSON_IDS, ...NEW_THING_IDS, ...NEW_TOPIC_IDS, ...NEW_PLACE_IDS];
+    expect(all.length).toBe(new Set(all).size);
+  });
+
+  it('yeni yerlerin edatı bağımsız tabloyla aynı, köken edatı ona uyar (na → sa)', () => {
+    expect(NEW_PLACE_IDS.sort()).toEqual(Object.keys(PREPOSITIONS).sort());
+    for (const [id, preposition] of Object.entries(PREPOSITIONS)) {
+      expect([id, locativePreposition(id)]).toEqual([id, preposition]);
+      expect([id, originPreposition(id)]).toEqual([id, preposition === 'na' ? 'sa' : 'iz']);
+    }
+  });
+
+  it('her rol beklenen kalıplara düşer', () => {
+    for (const id of NEW_PERSON_IDS) {
+      const item = word(id);
+      expect([id, accusativeKind(item), genitiveKind(item), instrumentalKind(item), dativeKind(item), locativeKind(item)]).toEqual([
+        id, 'person', 'person', 'person', 'person', 'topic',
+      ]);
+    }
+    for (const id of NEW_THING_IDS) {
+      const item = word(id);
+      expect([id, accusativeKind(item), genitiveKind(item), locativeKind(item), dativeKind(item)]).toEqual([id, 'thing', 'thing', 'topic', null]);
+    }
+    for (const id of NEW_TOPIC_IDS) {
+      const item = word(id);
+      expect([id, accusativeKind(item), genitiveKind(item), instrumentalKind(item), dativeKind(item), locativeKind(item)]).toEqual([
+        id, null, null, null, null, 'topic',
+      ]);
+    }
+    for (const id of NEW_PLACE_IDS) {
+      const item = word(id);
+      expect([id, accusativeKind(item), genitiveKind(item), locativeKind(item)]).toEqual([id, null, 'place', 'place']);
+    }
+  });
+
+  it('listede olmayan yeni isimler hâl sorusuna girmez (Stomak, Ukus, Vuna, Raspust)', () => {
+    for (const id of ['wellbeing_018', 'kitchen_042', 'clothing_022', 'schoolwork_021', 'kitchen_048']) {
+      const item = word(id);
+      expect([id, accusativeKind(item), genitiveKind(item), instrumentalKind(item), dativeKind(item), locativeKind(item)]).toEqual([
+        id, null, null, null, null, null,
+      ]);
+    }
+  });
+
+  describe('elle yazılmış cümleler', () => {
+    it.each([
+      ['schoolwork_044', 'Idem kod zubara'],
+      ['schoolwork_049', 'Idem kod kupca'],
+      ['schoolwork_048', 'Ja sam kod konobarice'],
+    ])('genitiv kişi: %s → %s', (id, sentence) => {
+      const frames = genitiveFrames(word(id), 'person');
+      const form = toGenitive(word(id).serbian, noun(id)).toLowerCase();
+      expect(frames.map((frame) => `${frame} ${form}`)).toContain(sentence);
+    });
+
+    it.each([
+      ['schoolwork_031', 'sa sastanka'],
+      ['schoolwork_008', 'sa ispita'],
+      ['wellbeing_044', 'iz teretane'],
+      ['journeys_026', 'iz luke'],
+    ])('genitiv köken: %s → %s', (id, phrase) => {
+      expect(`${originPreposition(id)} ${toGenitive(word(id).serbian, noun(id)).toLowerCase()}`).toBe(phrase);
+      expect(genitiveFrames(word(id), 'place')).toContain(`Dolazim ${originPreposition(id)}`);
+    });
+
+    it.each([
+      ['kitchen_017', 'Nema maslaca'],
+      ['technology_029', 'Nema četke'],
+      ['kitchen_036', 'Nema kajmaka'],
+    ])('genitiv yokluk: %s → %s', (id, sentence) => {
+      const form = toGenitive(word(id).serbian, noun(id)).toLowerCase();
+      expect(genitiveFrames(word(id), 'thing').map((frame) => `${frame} ${form}`)).toContain(sentence);
+    });
+
+    it.each([
+      ['schoolwork_030', 'Pričam sa šefom'],
+      ['schoolwork_047', 'Pričam sa piscem'],
+      ['clothing_041', 'Idem sa prodavačicom'],
+      ['schoolwork_046', 'Idem sa seljakom'],
+      ['journeys_024', 'Idem motorom'],
+      ['journeys_023', 'Putujem kamionom'],
+    ])('instrumental: %s → %s', (id, sentence) => {
+      const kind = instrumentalKind(word(id))!;
+      const form = toInstrumental(word(id).serbian, noun(id)).toLowerCase();
+      expect(instrumentalFrames(word(id), kind).map((frame) => `${frame} ${form}`)).toContain(sentence);
+    });
+
+    it.each([
+      ['schoolwork_049', 'Pomažem kupcu'],
+      ['wellbeing_011', 'Pomažem pacijentu'],
+      ['schoolwork_046', 'Pišem pismo seljaku'],
+      ['schoolwork_048', 'Dajem poklon konobarici'],
+      ['journeys_029', 'Idem prema severu'],
+      ['journeys_035', 'Idem prema vodopadu'],
+      ['wellbeing_044', 'Idem prema teretani'],
+      ['journeys_026', 'Idem prema luci'],
+    ])('datif: %s → %s', (id, sentence) => {
+      const kind = dativeKind(word(id))!;
+      const form = toDative(word(id).serbian, noun(id)).toLowerCase();
+      expect(dativeFrames(kind).map((frame) => `${frame} ${form}`)).toContain(sentence);
+    });
+
+    it.each([
+      ['schoolwork_031', 'na sastanku'],
+      ['wellbeing_044', 'u teretani'],
+      ['journeys_026', 'u luci'],
+      ['technology_036', 'na balkonu'],
+      ['journeys_034', 'u pećini'],
+      ['clothing_036', 'u supermarketu'],
+    ])('lokativ yer: %s → %s', (id, phrase) => {
+      expect(`${locativePreposition(id)} ${toLocative(word(id).serbian, noun(id)).toLowerCase()}`).toBe(phrase);
+    });
+
+    it.each([
+      ['schoolwork_024', 'matematici'],
+      ['journeys_001', 'putovanju'],
+      ['schoolwork_036', 'projektu'],
+      ['journeys_016', 'kašnjenju'],
+      ['kitchen_030', 'čorbi'],
+      ['schoolwork_030', 'šefu'],
+    ])('lokativ konu: %s → o %s', (id, form) => {
+      expect(toLocative(word(id).serbian, noun(id)).toLowerCase()).toBe(form);
+    });
+
+    it.each([
+      ['schoolwork_047', 'pisca'],
+      ['schoolwork_044', 'zubara'],
+      ['clothing_001', 'košulju'],
+      ['clothing_004', 'kaput'],
+      ['kitchen_017', 'maslac'],
+      ['technology_042', 'sveću'],
+    ])('akuzatif: %s → %s', (id, form) => {
+      expect(toAccusative(word(id).serbian, noun(id)).toLowerCase()).toBe(form);
+    });
+  });
+
+  it('yeni yön ve ulaşım kimlikleri yeni kategorilerde ve kelime listesinde', () => {
+    for (const id of ['journeys_023', 'journeys_024']) expect(TRANSPORT_IDS.has(id)).toBe(true);
+    for (const id of ['journeys_029', 'journeys_030', 'journeys_031', 'journeys_032']) expect(TOWARD_PLACE_IDS.has(id)).toBe(true);
+  });
+
+  it('karışık quizde yeni kişiler genitiv, instrumental ve datifle, yeni eşyalar akuzatifle sorulur', () => {
+    // Bütün yeni kelimelerle (300) kişi sorusunun 30 quizde çıkması şansa kalıyordu; havuz rollerle sınırlı.
+    const roleIds = new Set([...NEW_PERSON_IDS, ...NEW_PLACE_IDS, ...[...NEW_THING_IDS].slice(0, 20)]);
+    const words = INITIAL_VOCABULARY.filter((item) => roleIds.has(item.id));
+    const options = { language: 'tr' as const, includeAccusative: true, includeGenitive: true, includeInstrumental: true, includeDative: true, includeLocative: true };
+    const questions = Array.from({ length: 60 }, () => generateQuizGroups(words, options))
+      .flat()
+      .flatMap((group) => group.questions);
+    const types = new Set(questions.filter((question) => NEW_PERSON_IDS.has(question.word.id)).map((question) => question.type));
+    for (const type of ['genitive', 'instrumental', 'dative'] as const) expect([type, types.has(type)]).toEqual([type, true]);
+    expect(questions.some((question) => question.type === 'accusative' && NEW_THING_IDS.has(question.word.id))).toBe(true);
+    expect(questions.some((question) => question.type === 'locative' && SITUATION_PLACE_IDS.has(question.word.id))).toBe(true);
+    // Karışık quizde lokativ yalnızca yerle, genitiv "Nema" olmadan.
+    for (const question of questions) {
+      if (question.type === 'locative') expect(SITUATION_PLACE_IDS.has(question.word.id)).toBe(true);
+      if (question.type === 'genitive') expect(question.contextSentence?.startsWith('Nema')).toBe(false);
+    }
+  });
+});

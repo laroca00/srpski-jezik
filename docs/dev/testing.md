@@ -4,7 +4,7 @@
 
 ## Testler
 
-`npm test` — 38 dosya, 1498 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
+`npm test` — 39 dosya, 1547 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
 
 | Dosya | Neyi sabitler |
 |---|---|
@@ -43,6 +43,7 @@
 | `utils/__tests__/future.test.ts` | 90 fiilin **bağımsız kaynaşık gelecek zaman tablosu** (radiću, biću, ješću, ići ću, igraću se, hteću, praću) + 6 fiilde altı kişi, kısa biçimlerin Hteti'den okunması, "ja ću se igrati" sırası, açıklama dalları, sorulmayan fiiller (hteti, moći, dönüşlü yardımcı türü), konu testinde iki türden en az 5. Mutasyonla sınandı: ješću, -ći ayrı yazımı, yardımcı türetme, dönüşlü "se" |
 | `utils/__tests__/donut.test.ts` | Halka grafik: yüzdelerin toplamı 100 (en büyük kalan), boş veri, tek dilim tam halka, boşluk + yuvarlak uç payı, küçük dilime en az açı (üst üste binmez), large-arc bayrağı, dilim etiketi eşiği, yeni kelime sayısı eksiye inmez |
 | `data/__tests__/exampleSentences.test.ts` | Örnek cümle denetimi: her kelimede SR/TR/EN cümle, iki kelime aynı cümleyi paylaşmaz, yalnız Latin, henüz öğretilmeyen gelecek zaman yok (ayrı klitik ću/ćeš… ve mastardan kaynaşık videćemo/radiću; "hoću", "kuću", "noću" yakalanmaz). Denetimin kendisi de sınanır (kaynaşık dal kapatılınca test kırılıyor) |
+| `data/__tests__/caseRoles.test.ts` | 22-27. ünitelerin isimlerinin hâl rolleri: bağımsız u/na tablosu (27 yer: na sastanku, na peronu, u luci), kişi/eşya/konu/yer → kalıp eşlemesi, elle yazılmış cümleler (Idem kod zubara, Pomažem kupcu, Pričam sa piscem, sa sastanka, Idem prema severu, Nema maslaca), listede olmayan isimler (Stomak, Ukus, Vuna) sorulmaz, karışık quiz kuralları korunur. Mutasyonla sınandı |
 | `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri, çekimli arama (fiil, ortaç, beş hâl: knjige → Knjiga, ocem → Otac, polaska → Polazak, majci → Majka; mutasyonla sınandı) |
 
 **Doğruluk tabloları kuraldan türetilmez, dil bilgisinden yazılır.** Testin değeri tam olarak bu: kural + istisna listesi bağımsız bir tabloyu üretebiliyor mu? Kural değişir ya da bir istisna düşerse test kırılır.

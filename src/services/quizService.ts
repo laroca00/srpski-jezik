@@ -30,6 +30,7 @@ import { explainInstrumental, instrumentalDistractors, toInstrumental } from '@u
 import { PAIRING_FRAMES, POSITION_FRAMES, TOOL_FRAMES, TRANSPORT_IDS } from '@data/instrumentalData';
 import { dativeDistractors, explainDative, toDative } from '@utils/dative';
 import { EXTRA_PERSON_IDS, PERSON_FRAMES, TOWARD_PLACE_IDS } from '@data/dativeData';
+import { NEW_PERSON_IDS, NEW_THING_IDS, NEW_TOPIC_IDS } from '@data/caseRolesData';
 import { explainVocative, toVocative, vocativeDistractors } from '@utils/vocative';
 import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
 import {
@@ -436,7 +437,9 @@ const ACCUSATIVE_VERBS_BY_KIND = {
   place: ['Tražim'],
 } as const;
 
-function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VERBS_BY_KIND | null {
+export function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VERBS_BY_KIND | null {
+  if (NEW_THING_IDS.has(word.id)) return 'thing';
+  if (NEW_PERSON_IDS.has(word.id)) return 'person';
   if (word.category === 'food' || word.category === 'objects' || word.category === 'produce') return 'thing';
   if (word.category === 'jobs') return word.tags.includes('person') ? 'person' : 'place';
   if (word.category === 'body' && word.tags.includes('clothes')) return 'thing';
@@ -474,13 +477,14 @@ function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestio
  * olarak edatıyla ("Ja sam u ___", "Pekar radi u ___"), öteki isimler konu
  * olarak ("Pričamo o ___"). Zaman, vücut ve hava isimleri sorulmaz.
  */
-function locativeKind(word: VocabularyItem): 'place' | 'topic' | null {
+export function locativeKind(word: VocabularyItem): 'place' | 'topic' | null {
   if (word.category === 'places' || SITUATION_PLACE_IDS.has(word.id)) return 'place';
   if (word.category === 'jobs') return word.tags.includes('place') ? 'place' : 'topic';
   if (word.category === 'food' || word.category === 'objects' || word.category === 'produce' || word.category === 'family') {
     return 'topic';
   }
   if (word.category === 'body' && word.tags.includes('clothes')) return 'topic';
+  if (NEW_THING_IDS.has(word.id) || NEW_TOPIC_IDS.has(word.id) || NEW_PERSON_IDS.has(word.id)) return 'topic';
   return null;
 }
 
@@ -540,6 +544,8 @@ export function genitiveKind(word: VocabularyItem): GenitiveKind | null {
   if (word.category === 'places' || SITUATION_PLACE_IDS.has(word.id)) return 'place';
   if (word.category === 'jobs') return word.tags.includes('place') ? 'place' : 'person';
   if (word.category === 'family' || word.id === 'restaurant_001' || word.id === 'health_001') return 'person';
+  if (NEW_PERSON_IDS.has(word.id)) return 'person';
+  if (NEW_THING_IDS.has(word.id)) return 'thing';
   if (word.category === 'food' || word.category === 'objects' || word.category === 'produce') return 'thing';
   if (word.category === 'restaurant' && word.id !== 'restaurant_011') return 'thing';
   if (word.category === 'body' && word.tags.includes('clothes')) return 'thing';
@@ -612,6 +618,7 @@ export function instrumentalKind(word: VocabularyItem): InstrumentalKind | null 
   if (POSITION_FRAMES[word.id]) return 'position';
   if (word.category === 'family' || word.id === 'restaurant_001' || word.id === 'health_001') return 'person';
   if (word.category === 'jobs' && word.tags.includes('person')) return 'person';
+  if (NEW_PERSON_IDS.has(word.id)) return 'person';
   return null;
 }
 
@@ -669,7 +676,7 @@ export type DativeKind = 'person' | 'toward';
 
 export function dativeKind(word: VocabularyItem): DativeKind | null {
   if (TOWARD_PLACE_IDS.has(word.id)) return 'toward';
-  if (EXTRA_PERSON_IDS.has(word.id)) return 'person';
+  if (EXTRA_PERSON_IDS.has(word.id) || NEW_PERSON_IDS.has(word.id)) return 'person';
   if (word.category === 'family' && word.id !== 'family_001') return 'person';
   if (word.category === 'jobs' && word.tags.includes('person')) return 'person';
   return null;
