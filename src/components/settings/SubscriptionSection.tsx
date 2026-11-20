@@ -8,6 +8,8 @@ import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/Theme
 import { usePremium } from '@context/PremiumContext';
 import { useT } from '@context/LocaleContext';
 import { FREE_DAILY_LESSONS } from '@utils/premium';
+import { formatLicenseDay } from '@utils/license';
+import { LicenseCodeForm } from '@components/premium/LicenseCodeForm';
 import type { Colors } from '@design/colors';
 
 /** Ayarlar > Abonelik: plan durumu, günlük ücretsiz hak ve Pro'ya geçiş. */
@@ -15,7 +17,8 @@ export function SubscriptionSection() {
   const colors = useThemeColors();
   const { buttonVariants } = useDesignTokens();
   const styles = useThemedStyles(createStyles);
-  const { isPremium, monetizationEnabled, entitlement, usage, openPaywall, endTestSubscription } = usePremium();
+  const { isPremium, monetizationEnabled, entitlement, license, licenseActive, activateLicense, removeLicense, usage, openPaywall, endTestSubscription } =
+    usePremium();
   const t = useT();
   const copy = t.premium;
 
@@ -32,7 +35,9 @@ export function SubscriptionSection() {
           <View style={styles.textBlock}>
             <Text style={styles.title}>{isPremium ? copy.brand : copy.settings.freeTitle}</Text>
             <Text style={styles.subtitle}>
-              {isPremium && entitlement.expiresAt
+              {licenseActive && license?.ok && !entitlement.expiresAt
+                ? copy.license.active(license.license.name, formatLicenseDay(license.license.lastDay, t.format.dateLocale))
+                : isPremium && entitlement.expiresAt
                 ? (entitlement.isTrial ? copy.settings.trialBody : copy.settings.proBody)(t.format.dateWithYear(new Date(entitlement.expiresAt)))
                 : copy.settings.freeBody(Math.min(usage.lessons, FREE_DAILY_LESSONS), FREE_DAILY_LESSONS)}
             </Text>
@@ -57,6 +62,7 @@ export function SubscriptionSection() {
           </Pressable>
         )}
       </View>
+      <LicenseCodeForm license={license} licenseActive={licenseActive} onActivate={activateLicense} onRemove={removeLicense} />
     </View>
   );
 }

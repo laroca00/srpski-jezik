@@ -36,7 +36,7 @@ Haftalık özet (`WeeklySummaryScreen`, Ana Sayfa'dan) takvim haftası değil **
 
 ## Ücretsiz / Pro (monetizasyon)
 
-29 Eylül'de eklendi. **Şu an KAPALI:** `src/config/features.ts` → `MONETIZATION_ENABLED = false`. Kapalıyken uygulama tamamen ücretsizdir: `hasFullAccess` herkes için true (sınır yok, seviye 4-5 / hata incelemesi / ayrıntılı istatistik / hata pratiği açık), paywall hiçbir yoldan açılmaz (`openPaywall` no-op), abonelik bölümü, abonelik koşulları belgesi, `AdSlot` ve can panelindeki Pro düğmesi görünmez. Canlar oyun kuralı olarak kalır (`isPremium`'a bakar, `hasFullAccess`'e değil). Gerekçe: fiyat gösterip ödeme almayan satış ekranı Play'in ödeme politikasına aykırı. Açma planı: `docs/store/payments-plan.md` (RevenueCat + Play Faturalandırma). **Özellik kilidi yazarken `hasFullAccess`, can için `isPremium` kullan.**
+29 Eylül'de eklendi. **20 Kasım 2026'da AÇILDI** (`MONETIZATION_ENABLED = true`): hocalar ve test edenler Ücretsiz ile Pro'yu karşılaştırabilsin diye. Mağaza bağlı değilken (`IS_TEST_STORE`) paywall fiyat ve satın alma **göstermez**, yalnızca aktivasyon kodu alanı gösterir (ödeme almayan satış ekranı Play politikasına aykırı olurdu; kod alanı değil). Pro bu sürümde yalnızca imzalı kodla açılır (aşağıda "Aktivasyon kodu"). Aşağıdaki paragraf açılmadan önceki durumu anlatıyor. **Önceden KAPALIYDI:** `src/config/features.ts` → `MONETIZATION_ENABLED = false`. Kapalıyken uygulama tamamen ücretsizdir: `hasFullAccess` herkes için true (sınır yok, seviye 4-5 / hata incelemesi / ayrıntılı istatistik / hata pratiği açık), paywall hiçbir yoldan açılmaz (`openPaywall` no-op), abonelik bölümü, abonelik koşulları belgesi, `AdSlot` ve can panelindeki Pro düğmesi görünmez. Canlar oyun kuralı olarak kalır (`isPremium`'a bakar, `hasFullAccess`'e değil). Gerekçe: fiyat gösterip ödeme almayan satış ekranı Play'in ödeme politikasına aykırı. Açma planı: `docs/store/payments-plan.md` (RevenueCat + Play Faturalandırma). **Özellik kilidi yazarken `hasFullAccess`, can için `isPremium` kullan.**
 
 Kurallar saf olarak `utils/premium.ts`'te, durum `context/PremiumContext.tsx`'te (`usePremium()`), satın alma `services/purchaseService.ts`'te, günlük sayaçlar `services/usageService.ts`'te.
 
@@ -58,6 +58,17 @@ Kurallar saf olarak `utils/premium.ts`'te, durum `context/PremiumContext.tsx`'te
 - **Gerçek mağaza YOK — test modu:** `IS_TEST_STORE = true`; "Pro'ya geç" hakkı anında settings'e yazar, ödeme almaz ve paywall bunu açıkça yazar. Gerçek satın alma (RevenueCat / `expo-iap`) ve ağ reklamı (`react-native-google-mobile-ads`) native modül ister → **Expo Go'yu kapatır**. Bağlanınca yalnızca `purchaseService`'in içi ve `AdSlot`'un içi değişir. Fiyatlar EUR yer tutucu (`PLAN_PRICES_EUR`: 4,99 €/ay, 29,99 €/yıl; biçim dile göre `formatEuro`); gerçek, bölgeye göre yerelleştirilmiş fiyat mağazadan okunmalı. **Gerçek ödeme ve reklam kullanıcı kararıyla EN SONA bırakıldı.**
 - **"Verileri Sıfırla" `premium.*` anahtarlarını silmez** (`clearAllData`): abonelik öğrenme verisi değil, satın alınmış hak.
 - Render sırasında saat okunmaz (React Compiler kuralı): `PremiumContext` `checkedAt`'i okuma/yazma/paywall açılışında tazeler; `GamificationContext` bugünün anahtarını `refresh`'te.
+
+## Aktivasyon kodu (hocalar ve test edenler, 20 Kasım 2026)
+
+Sunucusuz, imzalı kod: `utils/license.ts` (saf doğrulama, testli), `services/licenseService.ts` (saklama), `PremiumContext` (Pro hesabı + link), `components/premium/LicenseCodeForm.tsx` (Ayarlar > Profil > Abonelik altında ve test mağazasında paywall'da).
+
+- **Biçim:** `v1.<yük>.<imza>`, base64url. Yük UTF-8 JSON `{ n: ad, e: "YYYY-AA-GG" son gün (dahil), i: kimlik }`, Ed25519 imzalı (`tweetnacl`, saf JS; Expo Go'da çalışır). Uygulamada yalnızca **açık anahtar** var (`config/license.ts`): kod doğrulanır ama üretilemez.
+- **Kod üretmek:** `node scripts/pro-codes.mjs "Ayşe Hoca" 2027-01-31` → kod + link (`srpskijezik://pro?k=…`). Özel anahtar repoda değil: `~/.srpski-signing/pro-license.seed` (ilk kez `--init`). **Kaybolursa** yeni anahtar üretilir, `config/license.ts` güncellenir ve eski kodlar yeni sürümde geçersiz olur — anahtarı yedekle.
+- **Etkinleştirme:** linke dokunmak (uygulama açılır, onay uyarısı) ya da kodu Ayarlar'a yapıştırmak. Geçersiz kod çalışan eski kodun üstüne yazılmaz.
+- **Pro hesabı:** `isPremium = MONETIZATION_ENABLED && (satın alınmış hak || geçerli kod)`. Son gün yerel tarih dizesiyle karşılaştırılır (o gün dahil); açık kalan uygulamada gece yarısı geçerse `checkedAt` tazelenince düşer.
+- **Sınırlar:** kod iptal edilemez (süresi dolar), aynı kod birden çok cihazda çalışır. İkisi de sunucu ister (Supabase aşaması). Kod `premium.licenseToken`'da: "Verileri Sıfırla" silmez.
+- **Klavye:** Ayarlar alt sayfaları `KeyboardAvoidingView` ile sarılı (`SettingsPage`); Android kenardan kenara düzende pencere klavyeyle küçülmediği için ad ve kod alanları klavyenin altında kalıyordu.
 
 ## Günlük Hatırlatma (bildirim)
 

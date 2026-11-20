@@ -1,6 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Alert, Linking } from 'react-native';
 import { endTestSubscription, getEntitlement, purchase as persistPurchase, restorePurchases } from '@services/purchaseService';
 import { getDailyUsage, recordLessonUsage, recordSpeakingUsage } from '@services/usageService';
+import { activateLicense, readLicense, removeLicense as forgetLicense } from '@services/licenseService';
+import { useT } from '@context/LocaleContext';
+import { formatLicenseDay, type LicenseResult } from '@utils/license';
 import { PaywallModal } from '@components/premium/PaywallModal';
 import { MONETIZATION_ENABLED } from '@/config/features';
 import { toLocalDateKey } from '@utils/streak';
@@ -26,6 +30,12 @@ interface PremiumContextValue {
   hasFullAccess: boolean;
   monetizationEnabled: boolean;
   entitlement: Entitlement;
+  /** Kayıtlı aktivasyon kodunun durumu (hocalar / test); kod yoksa null. */
+  license: LicenseResult | null;
+  /** Aktivasyon kodu geçerli ve süresi dolmamış mı. */
+  licenseActive: boolean;
+  activateLicense: (input: string) => Promise<LicenseResult>;
+  removeLicense: () => Promise<void>;
   /** Bugünün sayaçları (ücretsiz plan sınırları için). */
   usage: DailyUsage;
   isLoading: boolean;
@@ -55,12 +65,15 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
   // Süre ve gün kontrolü render'da saat okumasın diye: her okuma/yazma ile ve
   // paywall açılırken tazelenir.
   const [checkedAt, setCheckedAt] = useState(() => Date.now());
+  const [license, setLicense] = useState<LicenseResult | null>(null);
+  const t = useT();
 
   useEffect(() => {
-    Promise.all([getEntitlement(), getDailyUsage()])
-      .then(([savedEntitlement, savedUsage]) => {
+    Promise.all([getEntitlement(), getDailyUsage(), readLicense(toLocalDateKey(new Date()))])
+      .then(([savedEntitlement, savedUsage, savedLicense]) => {
         setEntitlement(savedEntitlement);
         setUsage(savedUsage);
+        setLicense(savedLicense);
         setCheckedAt(Date.now());
       })
       .catch((error) => console.warn('[PremiumContext] Plan okunamadı:', error))
@@ -68,10 +81,13 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Satış kapalıyken kayıtlı (ör. test modundan kalma) hak sayılmaz: canlar herkes için aynı kural.
-  const isPremium = MONETIZATION_ENABLED && isEntitlementActive(entitlement, checkedAt);
+  const todayKey = toLocalDateKey(new Date(checkedAt));
+  // Kod yüklenirken doğrulandı; açık kalan uygulamada son gün geçerse burada düşer.
+  const licenseActive = license?.ok === true && license.license.lastDay >= todayKey;
+  const isPremium = MONETIZATION_ENABLED && (isEntitlementActive(entitlement, checkedAt) || licenseActive);
   const hasFullAccess = isPremium || !MONETIZATION_ENABLED;
   // Gece yarısını geçen açık uygulamada dünkü sayaç bugüne taşınmasın.
-  const todayUsage = usageForDay(usage, toLocalDateKey(new Date(checkedAt)));
+  const todayUsage = usageForDay(usage, todayKey);
 
   const openPaywall = useCallback((reason: PaywallReason = 'generic') => {
     // Monetizasyon kapalıyken satış ekranı hiçbir yoldan açılmaz.
@@ -98,6 +114,39 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
     setEntitlement(await endTestSubscription());
   }, []);
 
+  const activate = useCallback(async (input: string) => {
+    const now = Date.now();
+    const result = await activateLicense(input, toLocalDateKey(new Date(now)));
+    if (result.ok) setLicense(result);
+    setCheckedAt(now);
+    return result;
+  }, []);
+
+  const removeLicense = useCallback(async () => {
+    await forgetLicense();
+    setLicense(null);
+  }, []);
+
+  // Hocaya giden link (srpskijezik://pro?k=…): uygulamayı açar ve kodu etkinleştirir.
+  useEffect(() => {
+    const handleUrl = (url: string | null) => {
+      if (!url || !/^srpskijezik:\/\/pro(\/|\?|$)/.test(url)) return;
+      activate(url)
+        .then((result) => {
+          const copy = t.premium.license;
+          if (result.ok) {
+            Alert.alert(t.premium.brand, copy.success(result.license.name, formatLicenseDay(result.license.lastDay, t.format.dateLocale)));
+          } else {
+            Alert.alert(copy.title, copy.errors[result.reason]);
+          }
+        })
+        .catch((error) => console.warn('[PremiumContext] Kod etkinleştirilemedi:', error));
+    };
+    Linking.getInitialURL().then(handleUrl).catch(() => undefined);
+    const subscription = Linking.addEventListener('url', ({ url }) => handleUrl(url));
+    return () => subscription.remove();
+  }, [activate, t]);
+
   const recordLesson = useCallback(async () => {
     setUsage(await recordLessonUsage());
     setCheckedAt(Date.now());
@@ -114,6 +163,10 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       hasFullAccess,
       monetizationEnabled: MONETIZATION_ENABLED,
       entitlement,
+      license,
+      licenseActive,
+      activateLicense: activate,
+      removeLicense,
       usage: todayUsage,
       isLoading,
       canStartLesson: canStartLesson(todayUsage, hasFullAccess),
@@ -125,13 +178,36 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       recordLesson,
       recordSpeaking,
     }),
-    [isPremium, hasFullAccess, entitlement, todayUsage, isLoading, openPaywall, purchase, restore, endTest, recordLesson, recordSpeaking],
+    [
+      isPremium,
+      hasFullAccess,
+      entitlement,
+      license,
+      licenseActive,
+      activate,
+      removeLicense,
+      todayUsage,
+      isLoading,
+      openPaywall,
+      purchase,
+      restore,
+      endTest,
+      recordLesson,
+      recordSpeaking,
+    ],
   );
 
   return (
     <PremiumContext.Provider value={value}>
       {children}
-      <PaywallModal reason={paywallReason} onClose={closePaywall} onPurchase={purchase} onRestore={restore} />
+      <PaywallModal
+        reason={paywallReason}
+        onClose={closePaywall}
+        onPurchase={purchase}
+        onRestore={restore}
+        license={license}
+        onActivateLicense={activate}
+      />
     </PremiumContext.Provider>
   );
 }

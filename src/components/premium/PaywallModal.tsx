@@ -15,6 +15,8 @@ import type { Colors } from '@design/colors';
 import type { Messages } from '@/i18n';
 import { LegalDocumentModal } from '@components/legal/LegalDocumentModal';
 import type { LegalDocumentId } from '@data/legal';
+import { formatLicenseDay, type LicenseResult } from '@utils/license';
+import { LicenseCodeForm } from './LicenseCodeForm';
 
 interface PaywallModalProps {
   /** null: kapalı. */
@@ -23,7 +25,16 @@ interface PaywallModalProps {
   onPurchase: (plan: PlanId) => Promise<void>;
   /** true: geri yüklenen aktif bir hak bulundu. */
   onRestore: () => Promise<boolean>;
+  license: LicenseResult | null;
+  onActivateLicense: (input: string) => Promise<LicenseResult>;
 }
+
+/**
+ * Mağaza bağlı değilken (test sürümü) satın alma yok: ödeme almadan "Pro'ya
+ * geç" herkese bedava Pro demek olurdu. Bunun yerine aktivasyon kodu alanı
+ * çıkar (hocalar, test edenler). Mağaza bağlanınca planlar geri gelir.
+ */
+const CODE_ONLY = IS_TEST_STORE;
 
 function reasonText(t: Messages, reason: PaywallReason): string {
   const reasons = t.premium.reasons;
@@ -47,7 +58,7 @@ function reasonText(t: Messages, reason: PaywallReason): string {
  * ücretsiz planın NE verdiğini de gösterir — "her şey kilitli" hissi yerine
  * "temel her şey ücretsiz, Pro sınırı kaldırır".
  */
-export function PaywallModal({ reason, onClose, onPurchase, onRestore }: PaywallModalProps) {
+export function PaywallModal({ reason, onClose, onPurchase, onRestore, license, onActivateLicense }: PaywallModalProps) {
   const colors = useThemeColors();
   const { buttonVariants } = useDesignTokens();
   const styles = useThemedStyles(createStyles);
@@ -80,6 +91,12 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore }: Paywall
     } finally {
       setBusy(false);
     }
+  };
+
+  const handleActivated = (result: LicenseResult) => {
+    if (!result.ok) return;
+    onClose();
+    Alert.alert(copy.brand, copy.license.success(result.license.name, formatLicenseDay(result.license.lastDay, t.format.dateLocale)));
   };
 
   const handleRestore = async () => {
@@ -128,6 +145,11 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore }: Paywall
             ))}
           </View>
 
+          {CODE_ONLY ? (
+            <View style={styles.codeBlock}>
+              <LicenseCodeForm license={license} licenseActive={false} onActivate={onActivateLicense} onActivated={handleActivated} />
+            </View>
+          ) : (
           <View style={styles.plans} accessibilityRole="radiogroup">
             {offerings.map((offering) => {
               const isSelected = offering.plan === selected;
@@ -164,8 +186,14 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore }: Paywall
               );
             })}
           </View>
+          )}
         </ScrollView>
 
+        {CODE_ONLY ? (
+          <View style={styles.footer}>
+            <Text style={styles.testMode}>{copy.testMode}</Text>
+          </View>
+        ) : (
         <View style={styles.footer}>
           {/* Deneme koşulu butonun HEMEN üstünde: mağaza kuralları deneme sonrası ücretin açıkça görünmesini istiyor. */}
           {selectedOffering && trialDays > 0 && (
@@ -186,7 +214,6 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore }: Paywall
           <Pressable style={styles.restore} onPress={handleRestore} accessibilityRole="button">
             <Text style={styles.restoreText}>{copy.restore}</Text>
           </Pressable>
-          {IS_TEST_STORE && <Text style={styles.testMode}>{copy.testMode}</Text>}
           <Text style={styles.legal}>{copy.legal}</Text>
           <View style={styles.legalLinks}>
             {(['terms', 'subscription', 'privacy'] as const).map((id) => (
@@ -196,6 +223,7 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore }: Paywall
             ))}
           </View>
         </View>
+        )}
       </SafeAreaView>
       <LegalDocumentModal documentId={legalDoc} onClose={() => setLegalDoc(null)} />
     </Modal>
@@ -204,6 +232,7 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore }: Paywall
 
 function createStyles(colors: Colors) {
   return {
+    codeBlock: { gap: spacing.md, marginTop: spacing.lg },
     container: { flex: 1, backgroundColor: colors.background.primary },
     topBar: { flexDirection: 'row' as const, justifyContent: 'flex-end' as const, paddingHorizontal: spacing.md },
     close: { width: minTouchSize, height: minTouchSize, alignItems: 'center' as const, justifyContent: 'center' as const },
