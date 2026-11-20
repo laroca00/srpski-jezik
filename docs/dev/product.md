@@ -50,7 +50,7 @@ Kurallar saf olarak `utils/premium.ts`'te, durum `context/PremiumContext.tsx`'te
 | İstatistik | kelime sayıları + başarımlar | + quiz sayısı, doğruluk, son quizler, haftalık özet |
 | Reklam | sonuç ekranlarında `AdSlot` | yok |
 
-**Bilinçli olarak ÜCRETSİZ kalanlar:** pratik (can kazandıran tekrar — limit cezalandırmak için değil), bütün A1 içeriği, çevrimdışı çalışma, kategori quizleri, dilbilgisi kural ekranları. Çevrimdışı çalışma tüm uygulamanın temeli; onu Pro'ya taşımak özellik kaldırmak olurdu. "Yapay zekâ ile sohbet" paywall'da **Yakında** olarak listelenir, yapılmadı (sunucu + LLM anahtarı ister).
+**Bilinçli olarak ÜCRETSİZ kalanlar:** pratik (can kazandıran tekrar — limit cezalandırmak için değil), bütün A1 içeriği, çevrimdışı çalışma, kategori quizleri, dilbilgisi kural ekranları. Çevrimdışı çalışma tüm uygulamanın temeli; onu Pro'ya taşımak özellik kaldırmak olurdu. "Yapay zekâ ile sohbet" paywall'dan 20 Kasım'da kaldırıldı: olmayan bir özelliği ücretli planda "Yakında" diye göstermek Play'in yanıltıcı beyan kuralına takılabilir. Yapılınca geri eklenir (sunucu + LLM anahtarı ister).
 
 - **Sınır kapıları yalnızca oturum BAŞINDA değerlendirilir** (can kapısıyla aynı ilke): bitişte sayaç artar, kapı ortada kapanıp oturumu silmemeli. Paywall'dan Pro alınırsa açık kapı ekranı kendiliğinden açılır.
 - **Paywall bir rota değil**, `PremiumProvider`'ın kökte çizdiği `Modal`: üç ayrı stack'ten aynı şekilde açılır (`openPaywall(reason)`), kapanınca kullanıcı yerinde kalır. `PaywallModal` context'i okumaz, satın alma fonksiyonları prop gelir — okusaydı require cycle oluşuyordu.
@@ -106,3 +106,17 @@ Uygulamanın adı **Srpski Jezik → Fića** (Yugoslavya'nın simgesi küçük Z
 - **Neden:** Yugoslavya'yı çağrıştıran, Türkçe/İngilizcede kolay söylenen, kısa ve maskota uygun bir ad. Elenenler: Pionir (Sırp çikolata markası), Yugo/Jugo (araba markası), Bratstvo (siyasi slogan).
 - **Açık risk:** "Fića" Zastava'nın (iflas 2017, ardılı FCA Serbia) arabasının takma adı; resmî ürün adı Zastava 750. Yayından önce Sırbistan ve EUIPO marka sicilinde "Fića" araması yapılmalı.
 - Repo adı (`srpski-jezik`) ve iç kod adları değişmedi.
+
+## Gerçek satın alma: Google Play Faturalandırma (20 Kasım 2026)
+
+Doğrudan Play Faturalandırma, `expo-iap` (v6, OpenIAP). RevenueCat ve sunucu yok. Kod `services/purchaseService.ts`, saf kurallar `utils/billing.ts` (testli).
+
+- **Ürün (Play Console'da birebir böyle tanımlanır):** abonelik `fica_pro`; temel planlar `monthly` (P1M, otomatik yenilenir) ve `yearly` (P1Y); her iki temel plana teklif `trial7`: 7 gün ücretsiz, uygunluk "Yeni müşteri". Fiyat önerisi 4,99 € / ay, 29,99 € / yıl (Play diğer para birimlerini önerir; TRY'yi ayrıca gözden geçir).
+- **Teklif seçimi** (`chooseOffer`): Play deneme teklifini yalnızca hakkı olan kullanıcıya döndürür; varsa o, yoksa temel plan. Fiyat metni yenilenen (ücretli) aşamadan. Uygulamadaki `TRIAL_DAYS`/`trialUsed` yalnızca test yolunda.
+- **Hak:** her açılışta `getAvailablePurchases` → aktif `fica_pro` → Pro. Android bitiş tarihi vermiyor; hak `STORE_GRACE_MS` (3 gün) önbellekte durur, Play'e ulaşılamazsa (çevrimdışı) bu süre geçerli. Ayarlar'da tarih yerine "Google Play üzerinden yönetilir" + "Aboneliği yönet" (`deepLinkToSubscriptions`).
+- **Onay (acknowledge):** satın alma dinleyicisinde ve her açılışta `finishTransaction({ isConsumable: false })`. Android 3 gün içinde onaylanmayan satın alımı iade eder; uygulama satın alma sırasında kapansa bile sonraki açılışta onaylanır.
+- **İptal / bekleyen ödeme:** kullanıcı pencereyi kapatırsa uyarı yok (`PurchaseCancelledError`); nakit gibi bekleyen ödemede "onay bekliyor" (`PurchasePendingError`), hak tamamlanınca bir sonraki okumada açılır.
+- **Expo Go:** `ExpoIap` modülü yok → `isStoreAvailable()` false → paywall yalnızca aktivasyon kodu (eski davranış). Kütüphane yalnızca modül varken dinamik import ile yüklenir.
+- **Makbuz doğrulama yok** (sunucu yok): satın alım Play'in cihaza döndürdüğü listeye güvenir. Supabase gelince bir Edge Function ile `purchaseToken` Play Developer API'den doğrulanmalı.
+- **Test:** ürünler ancak uygulama bir kanala (dahili/kapalı test) yüklendikten sonra görünür; emülatörde yükleme öncesi `fetchProducts` boş döner ve paywall "Planlar alınamadı" der. Lisans test kullanıcılarıyla (Play Console > Ayarlar > Lisans testi) satın alma ücretsizdir, abonelik dakikalar içinde yenilenir.
+

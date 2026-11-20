@@ -148,6 +148,8 @@ export const en: Messages = {
       section: 'Data',
       reset: 'Reset all data',
       resetDescription: 'Deletes progress, quiz history and the audio cache',
+      adPrivacy: 'Ad privacy choices',
+      adPrivacyDescription: 'Change the consent you gave for ads',
       confirmBody: 'Your word progress, quiz history and downloaded audio will be permanently deleted. This can’t be undone.',
       confirm: 'Reset',
       resetDone: 'All data has been reset.',
@@ -526,7 +528,6 @@ export const en: Messages = {
       { label: 'Mistake review & practice', free: '—', pro: '✓' },
       { label: 'Statistics', free: 'Basic', pro: 'Detailed' },
       { label: 'Ads', free: 'Yes', pro: 'None' },
-      { label: 'AI conversation', free: '—', pro: 'Soon' },
     ],
     plans: {
       yearly: 'Yearly',
@@ -550,6 +551,8 @@ export const en: Messages = {
     purchased: 'Pro is active. Happy learning!',
     restoreNone: 'No purchases to restore.',
     purchaseFailed: 'The purchase could not be completed.',
+    plansUnavailable: 'The plans could not be loaded from Google Play right now. Check your connection and try again.',
+    purchasePending: 'Your payment is pending. Pro turns on by itself once it goes through.',
     unlock: 'Unlock with Pro',
     unlimited: 'Unlimited',
     ad: {
@@ -575,6 +578,8 @@ export const en: Messages = {
       freeBody: (used: number, limit: number) => `${used}/${limit} lessons today`,
       proBody: (date: string) => `Renews on ${date}`,
       cancelTest: 'End test subscription',
+      storeBody: 'Managed through Google Play',
+      manage: 'Manage subscription',
       trialBody: (date: string) => `Free trial · ends on ${date}`,
     },
     license: {

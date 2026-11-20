@@ -7,13 +7,13 @@
  */
 export const LEGAL_CONFIG = {
   /** Veri sorumlusu / geliştirici (kişi ya da şirket adı). */
-  controllerName: '',
+  controllerName: 'Tuğberk Akkurt',
   /** Gizlilik ve veri talepleri için e-posta. */
-  contactEmail: '',
+  contactEmail: 'fica.appsupport@gmail.com',
   /** Yayımlanmış gizlilik politikasının adresi (Play Console bunu ister). */
-  privacyPolicyUrl: '',
+  privacyPolicyUrl: 'https://laroca00.github.io/fica-legal/privacy-policy.html',
   /** Uyuşmazlıklarda uygulanacak hukuk. */
   governingLaw: { tr: 'Türkiye Cumhuriyeti', en: 'the Republic of Türkiye' },
   /** Metinlerin yürürlük tarihi (YYYY-MM-DD). */
-  effectiveDate: '2026-09-29',
+  effectiveDate: '2026-11-20',
 };

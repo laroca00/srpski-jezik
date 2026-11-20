@@ -10,6 +10,7 @@ import { useT } from '@context/LocaleContext';
 import { FREE_DAILY_LESSONS } from '@utils/premium';
 import { formatLicenseDay } from '@utils/license';
 import { LicenseCodeForm } from '@components/premium/LicenseCodeForm';
+import { openSubscriptionManagement } from '@services/purchaseService';
 import type { Colors } from '@design/colors';
 
 /** Ayarlar > Abonelik: plan durumu, günlük ücretsiz hak ve Pro'ya geçiş. */
@@ -37,6 +38,8 @@ export function SubscriptionSection() {
             <Text style={styles.subtitle}>
               {licenseActive && license?.ok && !entitlement.expiresAt
                 ? copy.license.active(license.license.name, formatLicenseDay(license.license.lastDay, t.format.dateLocale))
+                : isPremium && entitlement.source === 'store'
+                ? copy.settings.storeBody
                 : isPremium && entitlement.expiresAt
                 ? (entitlement.isTrial ? copy.settings.trialBody : copy.settings.proBody)(t.format.dateWithYear(new Date(entitlement.expiresAt)))
                 : copy.settings.freeBody(Math.min(usage.lessons, FREE_DAILY_LESSONS), FREE_DAILY_LESSONS)}
@@ -44,6 +47,17 @@ export function SubscriptionSection() {
           </View>
         </View>
 
+        {isPremium && entitlement.source === 'store' && (
+          <Pressable
+            style={styles.link}
+            onPress={() => {
+              openSubscriptionManagement().catch((error) => console.warn('Abonelik sayfası açılamadı:', error));
+            }}
+            accessibilityRole="link"
+          >
+            <Text style={styles.manageText}>{copy.settings.manage}</Text>
+          </Pressable>
+        )}
         {isPremium ? (
           entitlement.source === 'test' && (
             <Pressable
@@ -94,5 +108,6 @@ function createStyles(colors: Colors) {
     buttonText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.onAccent },
     link: { minHeight: minTouchSize, justifyContent: 'center' as const },
     linkText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.feedback.error },
+    manageText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.brand.primary },
   };
 }

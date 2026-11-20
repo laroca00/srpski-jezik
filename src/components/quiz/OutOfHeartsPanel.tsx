@@ -68,6 +68,7 @@ export function OutOfHeartsPanel({ duringSession, onPractice, onExit, onHeartEar
     try {
       const outcome = await showRewardedAd();
       if (outcome === 'rewarded') await grantHeart();
+      else if (outcome === 'unavailable') setHouseAdOpen(true);
       else if (outcome === 'failed') setAdError(true);
     } catch (error) {
       console.warn('Reklam gösterilemedi:', error);

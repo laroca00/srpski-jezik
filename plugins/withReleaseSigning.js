@@ -20,10 +20,10 @@ const MARKER = '// withReleaseSigning';
 const SIGNING_CONFIG = `
         release { ${MARKER}
             if (project.hasProperty('SRPSKI_UPLOAD_STORE_FILE')) {
-                storeFile file(SRPSKI_UPLOAD_STORE_FILE)
-                storePassword SRPSKI_UPLOAD_STORE_PASSWORD
-                keyAlias SRPSKI_UPLOAD_KEY_ALIAS
-                keyPassword SRPSKI_UPLOAD_KEY_PASSWORD
+                storeFile = file(SRPSKI_UPLOAD_STORE_FILE)
+                storePassword = SRPSKI_UPLOAD_STORE_PASSWORD
+                keyAlias = SRPSKI_UPLOAD_KEY_ALIAS
+                keyPassword = SRPSKI_UPLOAD_KEY_PASSWORD
             }
         }`;
 
@@ -35,9 +35,11 @@ function applySigning(gradle) {
     `$1${SIGNING_CONFIG}`,
   );
   // Yalnızca release buildType'ının içindeki satır değişir; debug'daki aynen kalır.
+  // İki yazım da kabul edilir: Expo şablonu `signingConfig signingConfigs.debug`
+  // yazar, expo-iap dosyayı Gradle 10 atama yazımına (`signingConfig = ...`) çevirir.
   const withBuildType = withConfig.replace(
-    /(release\s*\{[^{}]*?)signingConfig signingConfigs\.debug/,
-    "$1signingConfig project.hasProperty('SRPSKI_UPLOAD_STORE_FILE') ? signingConfigs.release : signingConfigs.debug",
+    /(release\s*\{[^{}]*?)signingConfig\s*=?\s*signingConfigs\.debug/,
+    "$1signingConfig = project.hasProperty('SRPSKI_UPLOAD_STORE_FILE') ? signingConfigs.release : signingConfigs.debug",
   );
 
   if (withConfig === gradle || withBuildType === withConfig) {

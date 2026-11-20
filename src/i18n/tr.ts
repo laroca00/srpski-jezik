@@ -160,6 +160,8 @@ export const tr = {
       section: 'Veri',
       reset: 'Tüm verileri sıfırla',
       resetDescription: 'İlerleme, quiz geçmişi ve ses önbelleğini siler',
+      adPrivacy: 'Reklam gizlilik tercihleri',
+      adPrivacyDescription: 'Reklamlar için verdiğin onayı değiştir',
       confirmBody: 'Kelime ilerlemen, quiz geçmişin ve indirilmiş sesler kalıcı olarak silinecek. Bu işlem geri alınamaz.',
       confirm: 'Sıfırla',
       resetDone: 'Tüm veriler sıfırlandı.',
@@ -539,7 +541,6 @@ export const tr = {
       { label: 'Hata incelemesi ve pratiği', free: '—', pro: '✓' },
       { label: 'İstatistik', free: 'Temel', pro: 'Ayrıntılı' },
       { label: 'Reklam', free: 'Var', pro: 'Yok' },
-      { label: 'Yapay zekâ ile sohbet', free: '—', pro: 'Yakında' },
     ],
     plans: {
       yearly: 'Yıllık',
@@ -563,6 +564,8 @@ export const tr = {
     purchased: 'Pro aktif. İyi çalışmalar!',
     restoreNone: 'Geri yüklenecek satın alım bulunamadı.',
     purchaseFailed: 'Satın alma tamamlanamadı.',
+    plansUnavailable: "Planlar şu an Google Play'den alınamadı. İnternet bağlantını kontrol edip yeniden dene.",
+    purchasePending: 'Ödemen onay bekliyor. Tamamlanınca Pro kendiliğinden açılır.',
     unlock: 'Pro ile aç',
     unlimited: 'Sınırsız',
     ad: {
@@ -588,6 +591,8 @@ export const tr = {
       freeBody: (used: number, limit: number) => `Bugün ${used}/${limit} ders yapıldı`,
       proBody: (date: string) => `${date} tarihinde yenilenir`,
       cancelTest: 'Test aboneliğini bitir',
+      storeBody: 'Google Play üzerinden yönetilir',
+      manage: 'Aboneliği yönet',
       trialBody: (date: string) => `Ücretsiz deneme · ${date} tarihinde biter`,
     },
     license: {
