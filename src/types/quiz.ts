@@ -22,6 +22,8 @@ export type QuizQuestionType =
   | 'instrumental'
   /** Kalıp + boşluk ("Pomažem ___", "Idem prema ___") → ismin datifi. */
   | 'dative'
+  /** Selam/teşekkür kalıbı + boşluk ("Zdravo, ___!") → ismin vokativi. */
+  | 'vocative'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

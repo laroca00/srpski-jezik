@@ -31,6 +31,7 @@ const SKILL_BY_TYPE: Partial<Record<QuizQuestionType, ScoredSkill>> = {
   genitive: 'grammar',
   instrumental: 'grammar',
   dative: 'grammar',
+  vocative: 'grammar',
   adjective: 'grammar',
   pronunciation: 'listening',
   dictation: 'listening',

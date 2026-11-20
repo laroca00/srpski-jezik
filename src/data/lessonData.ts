@@ -1878,6 +1878,36 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    id: 'u28',
+    titleTr: 'Hitap',
+    titleEn: 'Calling Someone',
+    subtitleTr: 'Zdravo, brate! Hvala, sestro! Dobar dan, profesore!',
+    subtitleEn: 'Zdravo, brate! Hvala, sestro! Dobar dan, profesore!',
+    icon: 'megaphone-outline',
+    color: '#5A4A7A',
+    lessons: [
+      {
+        id: 'u28_voc',
+        titleTr: 'Vokativ: Zdravo, brate!',
+        titleEn: 'Vocative: Zdravo, brate!',
+        descriptionTr: 'Birine seslenirken isim değişir: brate, sestro, profesore, mužu.',
+        descriptionEn: 'When you call someone, the noun changes: brate, sestro, profesore, mužu.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Vocative',
+      },
+      {
+        id: 'u28_l1',
+        titleTr: 'Ünite 28 Tekrarı',
+        titleEn: 'Unit 28 Review',
+        descriptionTr: 'Selamlaşmalar, aile ve meslekler hitapla karışık sorularda.',
+        descriptionEn: 'Greetings, family and jobs, mixed together with the vocative.',
+        kind: 'review',
+        wordIds: [...range('greetings', 1, 20), ...range('family', 1, 14), ...range('jobs', 1, 14)],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

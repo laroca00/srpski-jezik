@@ -162,11 +162,12 @@ describe('çekimli biçimle arama', () => {
     expect(inflectedForms(majka).filter((entry) => entry.kind === 'dative')).toEqual([]);
   });
 
-  it('beş hâlin her biri isim başına en fazla bir satır verir ve yalın hâli tekrarlamaz', () => {
+  it('her hâl isim başına en fazla bir satır verir ve yalın hâli tekrarlamaz (kişi isminde vokativ de)', () => {
     const otac = byWord('Otac');
     const kinds = inflectedForms(otac).map((entry) => entry.kind);
-    expect(kinds).toEqual(['accusative', 'locative', 'genitive', 'instrumental']);
-    expect(inflectedForms(otac).map((entry) => entry.form)).toEqual(['oca', 'ocu', 'oca', 'ocem']);
+    expect(kinds).toEqual(['accusative', 'locative', 'genitive', 'instrumental', 'vocative']);
+    expect(inflectedForms(otac).map((entry) => entry.form)).toEqual(['oca', 'ocu', 'oca', 'ocem', 'oče']);
+    expect(inflectedForms(byWord('Hleb')).some((entry) => entry.kind === 'vocative')).toBe(false);
   });
 
   it('düzensiz lokativ doğru kelimeyi bulur (stolu → masa, sayı olan Sto değil)', () => {

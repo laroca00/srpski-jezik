@@ -8,9 +8,11 @@ import { toLocative } from './locative';
 import { toGenitive } from './genitive';
 import { toInstrumental } from './instrumental';
 import { toDative } from './dative';
+import { toVocative } from './vocative';
 import { getConjugation, PERSONS } from '@data/conjugationData';
 import { getNounGender } from '@data/nounData';
 import { getAdjectiveForms } from '@data/adjectiveData';
+import { VOCATIVE_PERSON_IDS, vocativeInput } from '@data/vocativeData';
 import type { Gender } from '@/types/grammar';
 
 /**
@@ -84,7 +86,7 @@ function matchRank(query: string, fields: string[]): number | null {
 // Çekimli biçimler: öğrenci metinde gördüğünü arar ("idem", "kafu"), mastarı değil
 // ---------------------------------------------------------------------------
 
-export type InflectedKind = 'present' | 'past' | 'accusative' | 'locative' | 'genitive' | 'instrumental' | 'dative' | 'adjective';
+export type InflectedKind = 'present' | 'past' | 'accusative' | 'locative' | 'genitive' | 'instrumental' | 'dative' | 'vocative' | 'adjective';
 
 export interface InflectedForm {
   form: string;
@@ -106,7 +108,7 @@ const formCache = new Map<string, InflectedForm[]>();
 /**
  * Kelimenin çekimli biçimleri — dilbilgisi modüllerinden türetilir, burada
  * yazılmaz: şimdiki zaman `conjugationData`, ortaç `pastTense`, akuzatif
- * `nounData` + `accusative`, lokativ `nounData` + `locative`, genitiv `nounData` + `genitive`, instrumental `nounData` + `instrumental`, datif `dative` (lokativle aynıysa ayrı satır yok), sıfatın dişil/nötr biçimi `adjectiveData`. Sözlük biçimiyle aynı olan biçim listelenmez.
+ * `nounData` + `accusative`, lokativ `nounData` + `locative`, genitiv `nounData` + `genitive`, instrumental `nounData` + `instrumental`, datif `dative` (lokativle aynıysa ayrı satır yok), vokativ `vocative` (yalnızca seslenilen kişilerde: brate → Brat), sıfatın dişil/nötr biçimi `adjectiveData`. Sözlük biçimiyle aynı olan biçim listelenmez.
  */
 export function inflectedForms(word: VocabularyItem): InflectedForm[] {
   const cached = formCache.get(word.id);
@@ -141,6 +143,7 @@ export function inflectedForms(word: VocabularyItem): InflectedForm[] {
     // ikinci kez eklenmez, lokativ satırı ikisini birden anlatır (formLocative).
     const dative = toDative(word.serbian, noun);
     if (dative !== toLocative(word.serbian, noun)) add(dative, 'dative');
+    if (VOCATIVE_PERSON_IDS.has(word.id)) add(toVocative(word.serbian, vocativeInput(word.id, noun)), 'vocative');
   }
   const adjective = getAdjectiveForms(word.id, word.serbian);
   if (adjective) {

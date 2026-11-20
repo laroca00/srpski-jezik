@@ -128,3 +128,16 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - Şıklarda asıl tuzaklar: akuzatif (*majku, *brata: "kimi?" ile "kime?" karışır), ses değişimini unutmak (*majki), genitif (*majke), instrumental, yalın hâl. Lokativ şık olamaz, biçimi aynı.
 - Kelime sayfası "prema X" kalıbıyla gösterir. Sözlükte datif ayrı satır olmaz (biçim lokativle aynı); lokativ satırının açıklaması "lokativ ya da datif" der.
 - Mutasyonla sınandı: lokativ istisnalarını datife geçirmemek, -a'lı eril isme -u vermek (*dedu), ses değişimini kaldırmak ve baki override'ını silmek testi kırıyor.
+
+## Vokativ (hitap hâli)
+
+"Zdravo, brate!", "Hvala, sestro!", "Dobar dan, profesore!", "Laku noć, bako!". `utils/vocative.ts` saf kuralı, kişi listesi ve istisnalar `data/vocativeData.ts`'te; müfredatta 28. ünite `u28` (Hitap: `u28_voc` + tekrar), ekran `VocativeScreen` (öteki hâllerle aynı `CaseParts`). Yalnızca tekil ve yalnızca **seslenilen kişiler**: "sto" ya da "grad" için hitap biçimi öğretmek yanlış olurdu, bu yüzden 49 kişilik liste (`VOCATIVE_PERSON_IDS`) elle tutulur, kategoriden çıkmaz.
+
+- **Kural kazandı: 49 ismin 47'si.** Eril sert ünsüz → +e (brate, profesore, šefe); k/g/h → č/ž/š + e (radniče, učeniče, seljače); -ac → -če (prodavče, glumče, kupče, stranče); yumuşak ünsüz (j, lj, nj, č, ć, š, ž, đ, dž) → +u (mužu, prijatelju, vozaču); -ar/-er meslek eki → +u; -a dişil → -o (sestro, majko, bako, ćerko); -ica → -ice (učenice, konobarice); -a ile biten eril (deda, komšija) ve nötr (dete) değişmez.
+- **2 biçim veride** (`VOCATIVE_OVERRIDES`): otac → oče (kural *otče), pisac → pišče (kural *pisče; s, č'den önce š olur).
+- **İki biçimli 14 kelime quizde sorulmaz** (`VOCATIVE_DOUBLE_FORM_IDS`): -ar/-er meslekleri (konobaru / konobare, lekaru / lekare, frizeru / frizere, inženjeru / inženjere…) ve deda / dedo, komšija / komšijo. Tablo ikisini de yazar, kural birini vermeli. Ekranda ve kelime sayfasında görünürler; ekran "ikisi de doğru" der.
+- `vocative` quiz tipi iki kalıp ailesiyle (`quizService.vocativeKind`): aile samimi kalıplarla ("Zdravo / Hvala / Laku noć, ___!"), öteki kişiler selamlaşma derslerinin kalıplarıyla ("Dobar dan / Izvinite / Hvala, ___!"). Konu testi her aileden en az 4.
+- **Selamlaşma/aile bağı:** karışık quizde vokativ YALNIZCA selamlaşmalar ve seslenilebilen kişiler aynı dersteyse açılır — pratikte 28. ünitenin tekrarı (selamlar + aile + meslekler). 1. ünitenin selamlarında vokativ henüz öğretilmedi, 8. ünitenin ailesinde selam kalıbı yok; test ikisini de sabitler. Orada kotada ilk sırada (konunun kendisi).
+- Şıklarda asıl tuzaklar: yalın hâl (*Zdravo, brat!), -e / -u karışıklığı (*bratu — datif!, *muže), dişilde -e / -u (*sestre, *sestru), ses değişimini unutmak (*radnike).
+- Kelime sayfası kişi isimlerinde "Hitap: Zdravo, brate!" satırını gösterir; sözlük "brate" → Brat, "oče" → Otac bulur (yalnızca kişi isimlerinde vokativ satırı var).
+- Mutasyonla sınandı: k/g/h değişimini, -ica kuralını, yumuşak ünsüz -u'sunu, override'ları ve nötrün değişmezliğini kaldırmak testi kırıyor.

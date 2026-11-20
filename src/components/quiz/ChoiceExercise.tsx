@@ -113,6 +113,7 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
     case 'genitive':
     case 'instrumental':
     case 'dative':
+    case 'vocative':
     case 'adjective':
       return (
         <View style={styles.prompt}>
@@ -129,6 +130,8 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
                   ? copy.instrumental
                 : question.type === 'dative'
                   ? copy.dative
+                : question.type === 'vocative'
+                  ? copy.vocative
                 : question.type === 'adjective'
                   ? copy.adjective
                   : copy.conjugation}

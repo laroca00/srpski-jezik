@@ -210,6 +210,7 @@ function describeForm(t: Messages, form: InflectedForm, shown: string): string {
   if (form.kind === 'genitive') return t.dictionary.formGenitive(shown);
   if (form.kind === 'instrumental') return t.dictionary.formInstrumental(shown);
   if (form.kind === 'dative') return t.dictionary.formDative(shown);
+  if (form.kind === 'vocative') return t.dictionary.formVocative(shown);
   return t.dictionary.formAccusative(shown);
 }
 

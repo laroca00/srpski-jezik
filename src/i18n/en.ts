@@ -204,6 +204,17 @@ export const en: Messages = {
       masculine: (nom: string, dat: string) => `Masculine and neuter nouns take -u in the dative (${nom} → ${dat}).`,
       irregular: (nom: string, dat: string) => `Irregular form, learn it by heart: ${nom} → ${dat}. The locative is the same.`,
     },
+    vocative: {
+      unchanged: (nom: string) => `This noun doesn’t change when you call someone: ${nom}. Neuter nouns and masculine nouns in -a (deda) work like this.`,
+      feminineA: (nom: string, voc: string) => `Noun in -a: the -a becomes -o when you call someone (${nom} → ${voc}).`,
+      ica: (nom: string, voc: string) => `Noun in -ica: it becomes -ice when you call someone (${nom} → ${voc}).`,
+      feminineOther: (nom: string, voc: string) => `Feminine noun ending in a consonant: add -i (${nom} → ${voc}).`,
+      ac: (nom: string, voc: string) => `Noun in -ac: the a drops, c becomes č and -e is added (${nom} → ${voc}).`,
+      velar: (nom: string, voc: string) => `Before -e, k becomes č, g becomes ž and h becomes š (${nom} → ${voc}).`,
+      soft: (nom: string, voc: string) => `After a soft consonant (j, lj, nj, č, ć, š, ž) and after -ar / -er the ending is -u (${nom} → ${voc}).`,
+      masculine: (nom: string, voc: string) => `Masculine nouns take -e when you call someone (${nom} → ${voc}).`,
+      irregular: (nom: string, voc: string) => `Irregular form, learn it by heart: ${nom} → ${voc}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) is ${gender}${exception ? ' — ignore the ending, it is an exception' : ''}: ${phrase}.`,
@@ -371,6 +382,7 @@ export const en: Messages = {
     genitive: 'Choose the genitive form of the noun',
     instrumental: 'Choose the instrumental form of the noun',
     dative: 'Choose the dative form of the noun',
+    vocative: 'Which form do you use to call this person?',
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
@@ -419,6 +431,7 @@ export const en: Messages = {
     genitive: 'Genitive',
     instrumental: 'Instrumental',
     dative: 'Dative',
+    vocative: 'Vocative',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
     progress: 'Progress',
@@ -662,6 +675,7 @@ export const en: Messages = {
       Genitive: 'Absence and origin: nema hleba',
       Instrumental: 'With whom, with what: sa bratom',
       Dative: 'To whom? dajem bratu',
+      Vocative: 'Calling someone: Zdravo, brate!',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
     },
@@ -688,6 +702,7 @@ export const en: Messages = {
     formGenitive: (form: string) => `${form} · genitive (absence, origin)`,
     formInstrumental: (form: string) => `${form} · instrumental (with)`,
     formDative: (form: string) => `${form} · dative (to whom?)`,
+    formVocative: (form: string) => `${form} · calling someone (vocative)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} form`,
   },
 
@@ -701,6 +716,7 @@ export const en: Messages = {
     genitive: (form: string) => `Genitive: nema ${form} (there is no …)`,
     instrumental: (form: string) => `Instrumental: sa ${form} (with …)`,
     dative: (form: string) => `Dative: prema ${form} (towards …, to …)`,
+    vocative: (form: string) => `Calling someone (vocative): Zdravo, ${form}!`,
     adjectiveForms: (m: string, f: string, n: string) => `Masculine ${m} · feminine ${f} · neuter ${n}`,
     present: 'Present tense',
     past: (masculine: string, feminine: string) => `Past tense: ${masculine} (masculine) · ${feminine} (feminine)`,
@@ -916,6 +932,28 @@ export const en: Messages = {
     irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Most were irregular in the other cases too.',
   },
 
+  vocativeScreen: {
+    intro: 'When you call someone, the noun changes: Zdravo, brate! (Hi, brother!), Hvala, sestro! (Thanks, sis!), Dobar dan, profesore! (Good afternoon, professor!). English only changes the tone of voice; Serbian changes the ending. Almost every greeting ends in the vocative.',
+    usesTitle: 'Where will you hear it?',
+    usesDescription: 'In greetings, thanks and requests, the name or title of the person you are talking to is in the vocative.',
+    uses: {
+      hello: 'Greeting: zdravo, dobar dan + person',
+      thanks: 'Thanks: hvala + person',
+      excuse: 'Request: izvinite + person',
+      night: 'Goodbye: laku noć + person',
+    },
+    masculineTitle: 'Masculine: -e',
+    masculineDescription: 'Masculine nouns ending in a hard consonant add -e. If they end in k / g / h, it becomes č / ž / š before the -e: radnik → radniče. In -ac the a drops: prodavac → prodavče.',
+    softTitle: 'After a soft consonant: -u',
+    softDescription: 'Masculine nouns ending in j, lj, nj, č, ć, š, ž take -u: muž → mužu, prijatelj → prijatelju. Job names in -ar / -er usually take -u too (konobaru), but -e is also heard (konobare); both are correct.',
+    feminineTitle: 'Feminine: -o, -ica → -ice',
+    feminineDescription: 'In nouns ending in -a the -a becomes -o: sestra → sestro, baka → bako. Nouns in -ica take -ice: učenica → učenice.',
+    unchangedTitle: 'Nouns that stay the same',
+    unchangedDescription: 'Neuter nouns (dete) and masculine nouns in -a (deda, komšija) don’t change; for deda you’ll also hear dedo.',
+    irregularTitle: 'Watch out: irregular forms',
+    irregularDescription: 'Two forms the rule can’t produce; they have to be memorised: otac → oče, pisac → pišče.',
+  },
+
   dativeScreen: {
     intro: 'The dative does the work of English "to" for a person: dajem poklon bratu (I give my brother a present), pomažem majci (I help my mother), pišem pismo prijatelju (I write a letter to a friend). With "prema" it gives a direction: idem prema školi (I walk towards the school).',
     usesTitle: 'When is it dative?',
@@ -1003,6 +1041,8 @@ export const en: Messages = {
         '"With" is the instrumental: masculine nouns add -om (sa bratom, autobusom), -em after a soft consonant (sa mužem), and nouns in -a swap it for -om (sa sestrom).',
       dative:
         'The answer to "Kome?" (to whom?) is the dative: masculine nouns add -u (dajem bratu), nouns in -a swap it for -i (pomažem sestri). The forms are the same as the locative: majka → majci.',
+      vocative:
+        'When you call someone, the noun changes: masculine nouns add -e (Zdravo, brate!), after a soft consonant -u (Hvala, mužu!), and in nouns ending in -a the -a becomes -o (Laku noć, sestro!).',
     },
     tipLabel: 'Rule',
     speakInstruction: 'Listen and repeat out loud',

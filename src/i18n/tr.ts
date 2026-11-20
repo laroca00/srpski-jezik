@@ -216,6 +216,17 @@ export const tr = {
       masculine: (nom: string, dat: string) => `Eril ve nötr isim datifte -u alır (${nom} → ${dat}).`,
       irregular: (nom: string, dat: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${dat}. Lokativde de aynı.`,
     },
+    vocative: {
+      unchanged: (nom: string) => `Bu isim hitapta değişmez: ${nom}. Nötr isimler ve -a ile biten eriller (deda) böyledir.`,
+      feminineA: (nom: string, voc: string) => `-a ile biten isim: hitapta -a yerine -o gelir (${nom} → ${voc}).`,
+      ica: (nom: string, voc: string) => `-ica ile biten isim: hitapta -ice olur (${nom} → ${voc}).`,
+      feminineOther: (nom: string, voc: string) => `Ünsüzle biten dişil isim: sonuna -i eklenir (${nom} → ${voc}).`,
+      ac: (nom: string, voc: string) => `-ac ile biten isim: a düşer ve c → č olur, sonuna -e gelir (${nom} → ${voc}).`,
+      velar: (nom: string, voc: string) => `-e’den önce k → č, g → ž, h → š olur (${nom} → ${voc}).`,
+      soft: (nom: string, voc: string) => `Yumuşak ünsüzden (j, lj, nj, č, ć, š, ž) ve -ar / -er’den sonra -u gelir (${nom} → ${voc}).`,
+      masculine: (nom: string, voc: string) => `Eril isim hitapta -e alır (${nom} → ${voc}).`,
+      irregular: (nom: string, voc: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${voc}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) ${gender}${exception ? ' — sonuna bakma, istisna' : ''}: ${phrase}.`,
@@ -384,6 +395,7 @@ export const tr = {
     genitive: 'İsmin genitif hâlini seç',
     instrumental: 'İsmin instrumental hâlini seç',
     dative: 'İsmin datif hâlini seç',
+    vocative: 'Seslenirken ismin hangi biçimi kullanılır?',
     adjective: 'Sıfatı isme uydur',
     conjugation: 'Doğru çekimi seç',
     gender: 'Bu ismin cinsiyeti hangisi?',
@@ -432,6 +444,7 @@ export const tr = {
     genitive: 'Genitiv',
     instrumental: 'İnstrumental',
     dative: 'Datif',
+    vocative: 'Vokativ',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
     progress: 'İlerleme',
@@ -675,6 +688,7 @@ export const tr = {
       Genitive: 'Yokluk ve köken: nema hleba',
       Instrumental: 'Kiminle, neyle: sa bratom',
       Dative: 'Kime? dajem bratu',
+      Vocative: 'Hitap: Zdravo, brate!',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
     },
@@ -701,6 +715,7 @@ export const tr = {
     formGenitive: (form: string) => `${form} · genitiv (yokluk, köken)`,
     formInstrumental: (form: string) => `${form} · instrumental (ile)`,
     formDative: (form: string) => `${form} · datif (kime?)`,
+    formVocative: (form: string) => `${form} · hitap (vokativ)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} biçim`,
   },
 
@@ -714,6 +729,7 @@ export const tr = {
     genitive: (form: string) => `Genitiv: nema ${form} (… yok)`,
     instrumental: (form: string) => `İnstrumental: sa ${form} (… ile)`,
     dative: (form: string) => `Datif: prema ${form} (… -e doğru, … -e)`,
+    vocative: (form: string) => `Hitap (vokativ): Zdravo, ${form}!`,
     adjectiveForms: (m: string, f: string, n: string) => `Eril ${m} · dişil ${f} · nötr ${n}`,
     present: 'Şimdiki zaman',
     past: (masculine: string, feminine: string) => `Geçmiş zaman: ${masculine} (eril) · ${feminine} (dişil)`,
@@ -929,6 +945,28 @@ export const tr = {
     irregularDescription: 'Kuralın çözemediği biçimler, ezberlenir. Çoğu öteki hâllerde de düzensizdi.',
   },
 
+  vocativeScreen: {
+    intro: 'Birine seslenirken isim değişir: Zdravo, brate! (Merhaba kardeşim!), Hvala, sestro! (Sağ ol kardeşim!), Dobar dan, profesore! (İyi günler hocam!). Türkçede "hocam, abla" derken ismin kendisi değişmez; Sırpçada değişir. Selamlaşmaların hemen hepsi vokativle biter.',
+    usesTitle: 'Nerede duyarsın?',
+    usesDescription: 'Selamlaşma, teşekkür ve rica cümlelerinde, seslenilen kişinin adı ya da unvanı vokativdedir.',
+    uses: {
+      hello: 'Selamlaşma: zdravo, dobar dan + kişi',
+      thanks: 'Teşekkür: hvala + kişi',
+      excuse: 'Rica: izvinite + kişi',
+      night: 'Vedalaşma: laku noć + kişi',
+    },
+    masculineTitle: 'Eril: -e',
+    masculineDescription: 'Sert ünsüzle biten eril isimlere -e eklenir. Sonu k / g / h ise -e’den önce č / ž / š olur: radnik → radniče. -ac ile bitende a düşer: prodavac → prodavče.',
+    softTitle: 'Yumuşak ünsüzden sonra: -u',
+    softDescription: 'j, lj, nj, č, ć, š, ž ile biten eril isimler -u alır: muž → mužu, prijatelj → prijatelju. -ar / -er ile biten meslek isimleri de çoğunlukla -u alır (konobaru), ama -e de duyulur (konobare); ikisi de doğru.',
+    feminineTitle: 'Dişil: -o, -ica → -ice',
+    feminineDescription: '-a ile biten isimde -a yerine -o gelir: sestra → sestro, baka → bako. -ica ile bitenlerde -ice: učenica → učenice.',
+    unchangedTitle: 'Değişmeyenler',
+    unchangedDescription: 'Nötr isimler (dete) ve -a ile biten eriller (deda, komšija) değişmez; deda için dedo da duyulur.',
+    irregularTitle: 'Tuzak: düzensiz biçimler',
+    irregularDescription: 'Kuralın çözemediği iki biçim, ezberlenir: otac → oče, pisac → pišče.',
+  },
+
   dativeScreen: {
     intro: 'Datif Türkçedeki "-e" (yönelme) ekinin kişiye yönelen işini görür: dajem poklon bratu (kardeşime hediye veriyorum), pomažem majci (anneme yardım ediyorum), pišem pismo prijatelju (arkadaşıma mektup yazıyorum). "Prema" ile yön de bildirir: idem prema školi (okula doğru gidiyorum).',
     usesTitle: 'Ne zaman datif?',
@@ -1016,6 +1054,8 @@ export const tr = {
         '"İle" instrumentalle söylenir: eril isim -om alır (sa bratom, autobusom), yumuşak ünsüzden sonra -em (sa mužem), -a ile biten isimde -a yerine -om gelir (sa sestrom).',
       dative:
         '"Kime?" sorusunun cevabı datiftir: eril isim -u alır (dajem bratu), -a ile biten isimde -a yerine -i gelir (pomažem sestri). Biçimler lokativle aynı: majka → majci.',
+      vocative:
+        'Birine seslenirken isim değişir: eril isim -e alır (Zdravo, brate!), yumuşak ünsüzden sonra -u (Hvala, mužu!), -a ile biten isimde -a yerine -o gelir (Laku noć, sestro!).',
     },
     tipLabel: 'Kural',
     speakInstruction: 'Dinle ve sesli tekrar et',

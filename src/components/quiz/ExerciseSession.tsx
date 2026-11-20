@@ -36,6 +36,7 @@ const CHOICE_TYPES = new Set([
   'genitive',
   'instrumental',
   'dative',
+  'vocative',
   'adjective',
   'gender',
   'true_false',
