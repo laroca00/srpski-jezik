@@ -4,18 +4,18 @@
 
 ## Testler
 
-`npm test` — 30 dosya, 700 test. Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
+`npm test` — 39 dosya, 1547 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
 
 | Dosya | Neyi sabitler |
 |---|---|
 | `utils/__tests__/transliterate.test.ts` | 130 kelime + örnek cümlede gidiş-dönüş kayıpsızlığı, digraflar, istisnalar |
-| `data/__tests__/nounData.test.ts` | 165 ismin **bağımsız doğruluk tablosu** (153 kural + 12 istisna), isim sayılan her kelimenin tabloda olması, "Sto" ikiliği |
-| `data/__tests__/conjugationData.test.ts` | 150 biçim, düzensizler, örnek cümlelerle çapraz doğrulama |
+| `data/__tests__/nounData.test.ts` | 638 ismin **bağımsız doğruluk tablosu** (620 kural + 18 istisna; 20 Kasım'da reč, bolest, ljubav, radost, leđa eklendi), isim sayılan her kelimenin tabloda olması, "Sto" ikiliği |
+| `data/__tests__/conjugationData.test.ts` | 540 biçim (90 fiil, `verbs` + `actions`), 32 düzensiz/gövde değiştiren fiilin elle sabitlenmiş biçimi, dönüşlülükte "se" tutarlılığı, örnek cümlelerle çapraz doğrulama |
 | `data/__tests__/lessonData.test.ts` | Müfredat kapsamı: 130 kelimenin tamamı bir derste geçiyor mu |
 | `services/__tests__/lessonService.test.ts` | Kilit türetme kuralı |
 | `services/__tests__/quizService.test.ts` | `generateQuizGroups` değişmezleri (zamir↔cevap uyumu dâhil) |
-| `utils/__tests__/pastTense.test.ts` | 25 fiilin ortacı, "jeso" tuzağı, özne uyumu tablosu |
-| `utils/__tests__/accusative.test.ts` | 55 + 61 ismin **bağımsız akuzatif tabloları** (brata, oca, dedu, roditelje) + örnek cümlelerle çapraz doğrulama ("Zatvori vrata", *vratu değil) |
+| `utils/__tests__/pastTense.test.ts` | 90 fiilin ortacı (9 istisna: -ći'li sekiz fiil + jeo), "jeso" tuzağı, özne uyumu tablosu |
+| `utils/__tests__/accusative.test.ts` | 55 + 61 (+ 300 isim: okul/iş, sağlık/duygu, mutfak, kıyafet/alışveriş, teknoloji/ev, yolculuk/doğa) **bağımsız akuzatif tabloları** (brata, oca, dedu, roditelje, šefa, pisca, kupca) + örnek cümlelerle çapraz doğrulama ("Zatvori vrata", *vratu değil) |
 | `utils/__tests__/answerMatch.test.ts` | Yazma puanlaması: işaret eksikliği, đ→dj/d, Kiril girdi, kısa kelimede tolerans yok |
 | `utils/__tests__/streak.test.ts` | Seri + koruma harcama/kazanma, açılışın seriyi uzatmaması, hafta şeridi, yerel tarih (UTC hatası), ay/yıl sınırı |
 | `utils/__tests__/xpCalculator.test.ts` | Artan seviye eşikleri |
@@ -35,10 +35,16 @@
 | `data/__tests__/englishContent.test.ts` | İngilizce içerik eşliği: örnek cümleler, ders/kategori adları, not alanları |
 | `data/__tests__/readingData.test.ts` | Diyalog/hikâye bütünlüğü: iki dilde çeviri, Kiril gidiş-dönüş, sorulan replikte şıkların tekliği, kanıt cümlesi aralıkta, çeviri sorusuna yetecek dizilebilir cümle |
 | `services/__tests__/readingQuiz.test.ts` | Okuma alıştırması: replikler diyalog sırasıyla ve doğru bağlamla, anlama şıkları iki dilde, çeviri soruları farklı cümlelerle, seste kapalıyken dinleme yok, okuma kimlikleri kelime listesinde yok |
-| `utils/__tests__/adjective.test.ts` | 23 sıfatın **bağımsız üç cins tablosu** (kayan a, -e nötr, topla/teška/bela), sorunun ismin GERÇEK cinsiyetine uyması (deda, auto), anlamlı isim eşleşmesi, çoğul isim yok |
-| `utils/__tests__/genitive.test.ts` | 218 ismin **bağımsız genitif tablosu** (ses değişimi yok: banke; kayan a: petka, oca; deteta, stola, soli, çoğullar), gereksiz override yok, iz/sa = lokativin u/na, dört soru kalıbı, konu testinde her kalıptan en az 2, karışık quizde "Nema" yok. Mutasyonla sınandı: ses değişimi eklemek, kayan a’yı kaldırmak, ünsüz dişili -e yapmak, bir override silmek, deda kuralını bozmak testi kırıyor |
-| `utils/__tests__/instrumental.test.ts` | 218 ismin **bağımsız instrumental tablosu** (-om/-em: mužem, čajem, bratom; kayan a: novcem, petkom, ocem; solju, detetom, stolom), gereksiz override yok, beş soru kalıbı, kalıp listelerindeki her kimlik bir isim, konu testinde her kalıptan en az 2, karışık quizde yalnızca kişi/ulaşım. Mutasyonla sınandı: j/c’yi sert saymak, -em’i kaldırmak, nötr -e’yi -om yapmak, solju’yu silmek, kayan a’yı kaldırmak testi kırıyor |
-| `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri |
+| `utils/__tests__/adjective.test.ts` | 73 sıfatın **bağımsız üç cins tablosu** (niska, uska, slatka, kisela, svetla, drugačije) (kayan a, -e nötr, topla/teška/bela), sorunun ismin GERÇEK cinsiyetine uyması (deda, auto), anlamlı isim eşleşmesi (tat → yiyecek, ses → taşıt/alet, boyut → eşya/kıyafet; "sto" eşsesliğine dayanıklı), çoğul isim yok |
+| `utils/__tests__/genitive.test.ts` | 638 ismin **bağımsız genitif tablosu** (ses değişimi yok: banke, gramatike; kayan a: zadatka, sna, kašlja; ramena; kayan a: petka, oca; deteta, stola, soli, çoğullar), gereksiz override yok, iz/sa = lokativin u/na, dört soru kalıbı, konu testinde her kalıptan en az 2, karışık quizde "Nema" yok. Mutasyonla sınandı: ses değişimi eklemek, kayan a’yı kaldırmak, ünsüz dişili -e yapmak, bir override silmek, deda kuralını bozmak testi kırıyor |
+| `utils/__tests__/instrumental.test.ts` | 638 ismin **bağımsız instrumental tablosu** (-om/-em: mužem, čajem, bratom, zavojem, osećajem; kayan a: novcem, petkom, ocem; solju, detetom, stolom), gereksiz override yok, beş soru kalıbı, kalıp listelerindeki her kimlik bir isim, konu testinde her kalıptan en az 2, karışık quizde yalnızca kişi/ulaşım. Mutasyonla sınandı: j/c’yi sert saymak, -em’i kaldırmak, nötr -e’yi -om yapmak, solju’yu silmek, kayan a’yı kaldırmak testi kırıyor |
+| `utils/__tests__/dative.test.ts` | 638 ismin **bağımsız datif tablosu** (majci, knjizi, šefu, piscu, tuzi, baki, ćerki, dedi, komšiji, ocu, prodavcu, detetu, roditeljima), datif = lokativ paylaşımı, akuzatif/datif ayrımı (brata / bratu), iki soru kalıbı, konu testinde her kalıptan en az 5, karışık quizde yalnızca kişi ve aile quizinde datifin gerçekten çıkması. Mutasyonla sınandı: istisnaları geçirmemek, *dedu, ses değişimini kaldırmak, baki'yi silmek testi kırıyor |
+| `utils/__tests__/vocative.test.ts` | 49 kişi isminin **bağımsız vokativ tablosu** (brate, sine, oče, mužu, prijatelju, radniče, prodavče, pišče, sestro, bako, učenice, dete; iki biçimliler: konobaru/konobare, deda/dedo), iki biçimlilerin quizde sorulmaması, gereksiz override yok, şıklarda akuzatif/datif/yalın tuzakları, açıklama dalları, konu testinde aile ve kişiden en az 4, karışık quizde yalnızca 28. ünite tekrarında (u1 ve u8'de yok), sözlükte brate → Brat. Mutasyonla sınandı: k/g/h değişimi, -ica, yumuşak -u, override'lar, nötr değişmezliği |
+| `utils/__tests__/future.test.ts` | 90 fiilin **bağımsız kaynaşık gelecek zaman tablosu** (radiću, biću, ješću, ići ću, igraću se, hteću, praću) + 6 fiilde altı kişi, kısa biçimlerin Hteti'den okunması, "ja ću se igrati" sırası, açıklama dalları, sorulmayan fiiller (hteti, moći, dönüşlü yardımcı türü), konu testinde iki türden en az 5. Mutasyonla sınandı: ješću, -ći ayrı yazımı, yardımcı türetme, dönüşlü "se" |
+| `utils/__tests__/donut.test.ts` | Halka grafik: yüzdelerin toplamı 100 (en büyük kalan), boş veri, tek dilim tam halka, boşluk + yuvarlak uç payı, küçük dilime en az açı (üst üste binmez), large-arc bayrağı, dilim etiketi eşiği, yeni kelime sayısı eksiye inmez |
+| `data/__tests__/exampleSentences.test.ts` | Örnek cümle denetimi: her kelimede SR/TR/EN cümle, iki kelime aynı cümleyi paylaşmaz, yalnız Latin, henüz öğretilmeyen gelecek zaman yok (ayrı klitik ću/ćeš… ve mastardan kaynaşık videćemo/radiću; "hoću", "kuću", "noću" yakalanmaz). Denetimin kendisi de sınanır (kaynaşık dal kapatılınca test kırılıyor) |
+| `data/__tests__/caseRoles.test.ts` | 22-27. ünitelerin isimlerinin hâl rolleri: bağımsız u/na tablosu (27 yer: na sastanku, na peronu, u luci), kişi/eşya/konu/yer → kalıp eşlemesi, elle yazılmış cümleler (Idem kod zubara, Pomažem kupcu, Pričam sa piscem, sa sastanka, Idem prema severu, Nema maslaca), listede olmayan isimler (Stomak, Ukus, Vuna) sorulmaz, karışık quiz kuralları korunur. Mutasyonla sınandı |
+| `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri, çekimli arama (fiil, ortaç, beş hâl: knjige → Knjiga, ocem → Otac, polaska → Polazak, majci → Majka; mutasyonla sınandı) |
 
 **Doğruluk tabloları kuraldan türetilmez, dil bilgisinden yazılır.** Testin değeri tam olarak bu: kural + istisna listesi bağımsız bir tabloyu üretebiliyor mu? Kural değişir ya da bir istisna düşerse test kırılır.
 

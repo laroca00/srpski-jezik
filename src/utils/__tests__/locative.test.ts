@@ -108,6 +108,75 @@ const TRUTH: Record<string, string> = {
   city_006: 'mostu', city_007: 'trgu', city_008: 'zgradi', city_009: 'crkvi', city_010: 'centru',
   city_011: 'semaforu', city_012: 'raskrsnici', city_013: 'parkingu', city_014: 'saobraćaju', city_015: 'trotoaru',
   city_016: 'ulazu', city_017: 'izlazu', city_018: 'putu', city_019: 'gužvi', city_020: 'sedištu',
+
+  // Okul/iş ve sağlık/duygu: kayan a (zadatku, sastanku, projektu, kašlju, snu, rancu), ramenu, leđima; ses değişimi (gramatici, tuzi, brizi).
+  schoolwork_001: 'učeniku', schoolwork_002: 'učenici', schoolwork_003: 'razredu', schoolwork_004: 'učionici', schoolwork_005: 'času',
+  schoolwork_006: 'lekciji', schoolwork_007: 'zadatku', schoolwork_008: 'ispitu', schoolwork_009: 'oceni', schoolwork_010: 'pitanju',
+  schoolwork_011: 'odgovoru', schoolwork_012: 'reči', schoolwork_013: 'rečenici', schoolwork_014: 'rečniku', schoolwork_015: 'gramatici',
+  schoolwork_016: 'papiru', schoolwork_017: 'tabli', schoolwork_018: 'gumici', schoolwork_019: 'lenjiru', schoolwork_020: 'rancu',
+  schoolwork_021: 'raspustu', schoolwork_022: 'predmetu', schoolwork_023: 'istoriji', schoolwork_024: 'matematici', schoolwork_025: 'geografiji',
+  schoolwork_026: 'fizici', schoolwork_027: 'hemiji', schoolwork_028: 'diplomi', schoolwork_029: 'direktoru', schoolwork_030: 'šefu',
+  schoolwork_031: 'sastanku', schoolwork_032: 'plati', schoolwork_033: 'ugovoru', schoolwork_034: 'firmi', schoolwork_035: 'iskustvu',
+  schoolwork_036: 'projektu', schoolwork_037: 'pauzi', schoolwork_038: 'smeni', schoolwork_039: 'penziji', schoolwork_040: 'inženjeru',
+  schoolwork_041: 'advokatu', schoolwork_042: 'programeru', schoolwork_043: 'novinaru', schoolwork_044: 'zubaru', schoolwork_045: 'pilotu',
+  schoolwork_046: 'seljaku', schoolwork_047: 'piscu', schoolwork_048: 'konobarici', schoolwork_049: 'kupcu', schoolwork_050: 'sekretarici',
+
+  wellbeing_001: 'bolu', wellbeing_002: 'prehladi', wellbeing_003: 'gripu', wellbeing_004: 'kašlju', wellbeing_005: 'groznici',
+  wellbeing_006: 'alergiji', wellbeing_007: 'tableti', wellbeing_008: 'sirupu', wellbeing_009: 'flasteru', wellbeing_010: 'zavoju',
+  wellbeing_011: 'pacijentu', wellbeing_012: 'ordinaciji', wellbeing_013: 'terminu', wellbeing_014: 'toplomeru', wellbeing_015: 'povredi',
+  wellbeing_016: 'rani', wellbeing_017: 'bolesti', wellbeing_018: 'stomaku', wellbeing_019: 'grlu', wellbeing_020: 'leđima',
+  wellbeing_021: 'ramenu', wellbeing_022: 'licu', wellbeing_023: 'prstu', wellbeing_024: 'kolenu', wellbeing_025: 'koži',
+  wellbeing_026: 'vratu', wellbeing_027: 'osmehu', wellbeing_028: 'suzi', wellbeing_029: 'strahu', wellbeing_030: 'ljubavi',
+  wellbeing_031: 'sreći', wellbeing_032: 'tuzi', wellbeing_033: 'radosti', wellbeing_034: 'ljutnji', wellbeing_035: 'osećaju',
+  wellbeing_036: 'brizi', wellbeing_037: 'nadi', wellbeing_038: 'miru', wellbeing_039: 'stresu', wellbeing_040: 'snu',
+  wellbeing_041: 'umoru', wellbeing_042: 'raspoloženju', wellbeing_043: 'vežbi', wellbeing_044: 'teretani', wellbeing_045: 'dijeti',
+  wellbeing_046: 'vitaminu', wellbeing_047: 'težini', wellbeing_048: 'visini', wellbeing_049: 'masaži', wellbeing_050: 'glavobolji',
+
+  // Mutfak ve kıyafet/alışveriş: kayan a (loncu, doručku, ručku), maslacu (a düşmez), -et (sirćetu, dugmetu), ses değişimi (pavlaci, patici, kašičici).
+  kitchen_001: 'loncu', kitchen_002: 'tiganju', kitchen_003: 'šerpi', kitchen_004: 'činiji', kitchen_005: 'flaši',
+  kitchen_006: 'tegli', kitchen_007: 'kutiji', kitchen_008: 'salveti', kitchen_009: 'stolnjaku', kitchen_010: 'rerni',
+  kitchen_011: 'sudoperi', kitchen_012: 'česmi', kitchen_013: 'ulju', kitchen_014: 'sirćetu', kitchen_015: 'biberu',
+  kitchen_016: 'brašnu', kitchen_017: 'maslacu', kitchen_018: 'jogurtu', kitchen_019: 'pavlaci', kitchen_020: 'kobasici',
+  kitchen_021: 'testenini', kitchen_022: 'pici', kitchen_023: 'sendviču', kitchen_024: 'kolaču', kitchen_025: 'keksu',
+  kitchen_026: 'čokoladi', kitchen_027: 'medu', kitchen_028: 'džemu', kitchen_029: 'orahu', kitchen_030: 'čorbi',
+  kitchen_031: 'gulašu', kitchen_032: 'kifli', kitchen_033: 'pecivu', kitchen_034: 'bureku', kitchen_035: 'ajvaru',
+  kitchen_036: 'kajmaku', kitchen_037: 'pljeskavici', kitchen_038: 'doručku', kitchen_039: 'ručku', kitchen_040: 'večeri',
+  kitchen_041: 'užini', kitchen_042: 'ukusu', kitchen_043: 'pivu', kitchen_044: 'rakiji', kitchen_045: 'limunadi',
+  kitchen_046: 'sladoledu', kitchen_047: 'kašičici', kitchen_048: 'hrani', kitchen_049: 'piću', kitchen_050: 'jelu',
+
+  clothing_001: 'košulji', clothing_002: 'suknji', clothing_003: 'džemperu', clothing_004: 'kaputu', clothing_005: 'šalu',
+  clothing_006: 'rukavici', clothing_007: 'čarapi', clothing_008: 'kravati', clothing_009: 'kaišu', clothing_010: 'odelu',
+  clothing_011: 'pidžami', clothing_012: 'mantilu', clothing_013: 'prstenu', clothing_014: 'ogrlici', clothing_015: 'minđuši',
+  clothing_016: 'tašni', clothing_017: 'koferu', clothing_018: 'džepu', clothing_019: 'dugmetu', clothing_020: 'rukavu',
+  clothing_021: 'pamuku', clothing_022: 'vuni', clothing_023: 'svili', clothing_024: 'bluzi', clothing_025: 'šeširu',
+  clothing_026: 'prsluku', clothing_027: 'čizmi', clothing_028: 'patici', clothing_029: 'kabini', clothing_030: 'izlogu',
+  clothing_031: 'garanciji', clothing_032: 'kusuru', clothing_033: 'kovanici', clothing_034: 'novčanici', clothing_035: 'bankomatu',
+  clothing_036: 'supermarketu', clothing_037: 'butiku', clothing_038: 'rasprodaji', clothing_039: 'ponudi', clothing_040: 'kupovini',
+  clothing_041: 'prodavačici', clothing_042: 'korpi', clothing_043: 'paketu', clothing_044: 'broju', clothing_045: 'modi',
+  clothing_046: 'kvalitetu', clothing_047: 'narudžbini', clothing_048: 'dostavi', clothing_049: 'trgovini', clothing_050: 'stilu',
+
+  // Teknoloji/ev ve yolculuk/doğa: četki (-tk-, ses değişimi yok), poruci/fioci/luci/senci (ses değişimi), kayan a (polasku, dolasku), pravcu.
+  technology_001: 'laptopu', technology_002: 'tabletu', technology_003: 'ekranu', technology_004: 'tastaturi', technology_005: 'punjaču',
+  technology_006: 'bateriji', technology_007: 'kablu', technology_008: 'internetu', technology_009: 'mreži', technology_010: 'šifri',
+  technology_011: 'poruci', technology_012: 'imejlu', technology_013: 'aplikaciji', technology_014: 'programu', technology_015: 'fajlu',
+  technology_016: 'fotoaparatu', technology_017: 'kameri', technology_018: 'zvučniku', technology_019: 'štampaču', technology_020: 'pozivu',
+  technology_021: 'sajtu', technology_022: 'struji', technology_023: 'utičnici', technology_024: 'sijalici', technology_025: 'mašini',
+  technology_026: 'usisivaču', technology_027: 'pegli', technology_028: 'fenu', technology_029: 'četki', technology_030: 'umivaoniku',
+  technology_031: 'tušu', technology_032: 'fioci', technology_033: 'hodniku', technology_034: 'podrumu', technology_035: 'tavanu',
+  technology_036: 'balkonu', technology_037: 'garaži', technology_038: 'fotelji', technology_039: 'zvonu', technology_040: 'grejanju',
+  technology_041: 'klimi', technology_042: 'sveći', technology_043: 'kanti', technology_044: 'smeću', technology_045: 'metli',
+  technology_046: 'kofi', technology_047: 'čekiću', technology_048: 'ekseru', technology_049: 'alatu', technology_050: 'signalu',
+
+  journeys_001: 'putovanju', journeys_002: 'prtljagu', journeys_003: 'letu', journeys_004: 'kapiji', journeys_005: 'vizi',
+  journeys_006: 'carini', journeys_007: 'smeštaju', journeys_008: 'recepciji', journeys_009: 'hostelu', journeys_010: 'kampu',
+  journeys_011: 'šatoru', journeys_012: 'razglednici', journeys_013: 'suveniru', journeys_014: 'menjačnici', journeys_015: 'peronu',
+  journeys_016: 'kašnjenju', journeys_017: 'polasku', journeys_018: 'dolasku', journeys_019: 'autoputu', journeys_020: 'pumpi',
+  journeys_021: 'benzinu', journeys_022: 'gumi', journeys_023: 'kamionu', journeys_024: 'motoru', journeys_025: 'vozilu',
+  journeys_026: 'luci', journeys_027: 'tunelu', journeys_028: 'pravcu', journeys_029: 'severu', journeys_030: 'jugu',
+  journeys_031: 'istoku', journeys_032: 'zapadu', journeys_033: 'kraju', journeys_034: 'pećini', journeys_035: 'vodopadu',
+  journeys_036: 'dolini', journeys_037: 'potoku', journeys_038: 'talasu', journeys_039: 'pustinji', journeys_040: 'okeanu',
+  journeys_041: 'vrhu', journeys_042: 'stazi', journeys_043: 'svetu', journeys_044: 'prirodi', journeys_045: 'pejzažu',
+  journeys_046: 'grani', journeys_047: 'lišću', journeys_048: 'senci', journeys_049: 'pogledu', journeys_050: 'razdaljini',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -139,7 +208,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(39);
+    expect(overridden).toHaveLength(53);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

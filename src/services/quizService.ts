@@ -28,6 +28,17 @@ import { explainGenitive, genitiveDistractors, toGenitive } from '@utils/genitiv
 import { DRINK_MEASURES, WEEKDAY_IDS, originPreposition } from '@data/genitiveData';
 import { explainInstrumental, instrumentalDistractors, toInstrumental } from '@utils/instrumental';
 import { PAIRING_FRAMES, POSITION_FRAMES, TOOL_FRAMES, TRANSPORT_IDS } from '@data/instrumentalData';
+import { dativeDistractors, explainDative, toDative } from '@utils/dative';
+import { EXTRA_PERSON_IDS, PERSON_FRAMES, TOWARD_PLACE_IDS } from '@data/dativeData';
+import { NEW_PERSON_IDS, NEW_THING_IDS, NEW_TOPIC_IDS } from '@data/caseRolesData';
+import { explainVocative, toVocative, vocativeDistractors } from '@utils/vocative';
+import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
+import {
+  FAMILY_FRAMES as VOCATIVE_FAMILY_FRAMES,
+  PERSON_FRAMES as VOCATIVE_PERSON_FRAMES,
+  isAskableVocative,
+  vocativeInput,
+} from '@data/vocativeData';
 import { SITUATION_PLACE_IDS, locativePreposition, workersAt } from '@data/locativeData';
 import { gradeConjugatedForm, gradeTypedAnswer, isAcceptedGrade } from '@utils/answerMatch';
 import { isOrderableSentence, joinTokens, tokenizeSentence } from '@utils/sentenceOrder';
@@ -275,13 +286,20 @@ function adjectiveNounPool(kind: AdjectiveNounKind): VocabularyItem[] {
         return word.category === 'objects' || word.category === 'places' || isClothes(word);
       case 'color':
       case 'weight':
+      case 'size':
         return word.category === 'objects' || isClothes(word);
       case 'person':
         return word.category === 'family';
       case 'temperature':
         return word.category === 'food' && (word.tags.includes('drink') || word.tags.includes('dish'));
       case 'speed':
+      case 'sound':
         return word.tags.includes('transport') || word.tags.includes('technology');
+      case 'taste':
+        return (
+          word.category === 'produce' ||
+          (word.category === 'food' && (word.tags.includes('drink') || word.tags.includes('dish')))
+        );
     }
   };
   return INITIAL_VOCABULARY.filter(
@@ -419,7 +437,9 @@ const ACCUSATIVE_VERBS_BY_KIND = {
   place: ['Tražim'],
 } as const;
 
-function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VERBS_BY_KIND | null {
+export function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VERBS_BY_KIND | null {
+  if (NEW_THING_IDS.has(word.id)) return 'thing';
+  if (NEW_PERSON_IDS.has(word.id)) return 'person';
   if (word.category === 'food' || word.category === 'objects' || word.category === 'produce') return 'thing';
   if (word.category === 'jobs') return word.tags.includes('person') ? 'person' : 'place';
   if (word.category === 'body' && word.tags.includes('clothes')) return 'thing';
@@ -457,13 +477,14 @@ function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestio
  * olarak edatıyla ("Ja sam u ___", "Pekar radi u ___"), öteki isimler konu
  * olarak ("Pričamo o ___"). Zaman, vücut ve hava isimleri sorulmaz.
  */
-function locativeKind(word: VocabularyItem): 'place' | 'topic' | null {
+export function locativeKind(word: VocabularyItem): 'place' | 'topic' | null {
   if (word.category === 'places' || SITUATION_PLACE_IDS.has(word.id)) return 'place';
   if (word.category === 'jobs') return word.tags.includes('place') ? 'place' : 'topic';
   if (word.category === 'food' || word.category === 'objects' || word.category === 'produce' || word.category === 'family') {
     return 'topic';
   }
   if (word.category === 'body' && word.tags.includes('clothes')) return 'topic';
+  if (NEW_THING_IDS.has(word.id) || NEW_TOPIC_IDS.has(word.id) || NEW_PERSON_IDS.has(word.id)) return 'topic';
   return null;
 }
 
@@ -523,6 +544,8 @@ export function genitiveKind(word: VocabularyItem): GenitiveKind | null {
   if (word.category === 'places' || SITUATION_PLACE_IDS.has(word.id)) return 'place';
   if (word.category === 'jobs') return word.tags.includes('place') ? 'place' : 'person';
   if (word.category === 'family' || word.id === 'restaurant_001' || word.id === 'health_001') return 'person';
+  if (NEW_PERSON_IDS.has(word.id)) return 'person';
+  if (NEW_THING_IDS.has(word.id)) return 'thing';
   if (word.category === 'food' || word.category === 'objects' || word.category === 'produce') return 'thing';
   if (word.category === 'restaurant' && word.id !== 'restaurant_011') return 'thing';
   if (word.category === 'body' && word.tags.includes('clothes')) return 'thing';
@@ -595,6 +618,7 @@ export function instrumentalKind(word: VocabularyItem): InstrumentalKind | null 
   if (POSITION_FRAMES[word.id]) return 'position';
   if (word.category === 'family' || word.id === 'restaurant_001' || word.id === 'health_001') return 'person';
   if (word.category === 'jobs' && word.tags.includes('person')) return 'person';
+  if (NEW_PERSON_IDS.has(word.id)) return 'person';
   return null;
 }
 
@@ -640,6 +664,50 @@ function buildInstrumentalQuestion(word: VocabularyItem, t: Messages): QuizQuest
     correctAnswer,
     contextSentence: `${frame} ___`,
     explanation: explainInstrumental(t, word.serbian, noun),
+  };
+}
+
+/**
+ * Datif sorusu iki kalıpla sorulur: kişi ("Dajem poklon ___", "Pomažem ___",
+ * "Pišem pismo ___") ve yön ("Idem prema ___"). Yerler dativeData'da kelime
+ * kelime seçili.
+ */
+export type DativeKind = 'person' | 'toward';
+
+export function dativeKind(word: VocabularyItem): DativeKind | null {
+  if (TOWARD_PLACE_IDS.has(word.id)) return 'toward';
+  if (EXTRA_PERSON_IDS.has(word.id) || NEW_PERSON_IDS.has(word.id)) return 'person';
+  if (word.category === 'family' && word.id !== 'family_001') return 'person';
+  if (word.category === 'jobs' && word.tags.includes('person')) return 'person';
+  return null;
+}
+
+/** Sorunun kalıbı: boşluktan önceki kısım. */
+export function dativeFrames(kind: DativeKind): string[] {
+  return kind === 'person' ? [...PERSON_FRAMES] : ['Idem prema'];
+}
+
+function buildDativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const kind = dativeKind(word);
+  if (!kind) return null;
+  if (word.serbian.includes(' ')) return null;
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  if (!noun) return null;
+
+  const correctAnswer = toDative(word.serbian, noun).toLowerCase();
+  const distractors = dativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  if (distractors.length < 2) return null;
+
+  const frames = dativeFrames(kind);
+  const frame = frames[Math.floor(Math.random() * frames.length)];
+  return {
+    id: nextQuestionId('dat'),
+    type: 'dative',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: `${frame} ___`,
+    explanation: explainDative(t, word.serbian, noun),
   };
 }
 
@@ -761,6 +829,104 @@ function buildWordMatchGroup(blockWords: VocabularyItem[], language: AppLanguage
  * Kategori en az 12 farklı kelime içermelidir (mevcut 5 kategorinin hepsi
  * 20-30 kelime ile bu şartı fazlasıyla karşılıyor).
  */
+/**
+ * Vokativ sorusu seslenme kalıbıyla sorulur: aile samimi kalıplarla
+ * ("Zdravo, ___!", "Laku noć, ___!"), öteki kişiler selamlaşma derslerinin
+ * kalıplarıyla ("Dobar dan, ___!", "Izvinite, ___!"). Yalnızca tek doğru
+ * biçimi olan kişi isimleri sorulur (vocativeData).
+ */
+export type VocativeKind = 'family' | 'person';
+
+export function vocativeKind(word: VocabularyItem): VocativeKind | null {
+  if (!isAskableVocative(word.id)) return null;
+  return word.category === 'family' ? 'family' : 'person';
+}
+
+export function vocativeFrames(kind: VocativeKind): string[] {
+  return kind === 'family' ? [...VOCATIVE_FAMILY_FRAMES] : [...VOCATIVE_PERSON_FRAMES];
+}
+
+function buildVocativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const kind = vocativeKind(word);
+  if (!kind) return null;
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  if (!noun) return null;
+  const input = vocativeInput(word.id, noun);
+
+  const correctAnswer = toVocative(word.serbian, input).toLowerCase();
+  const distractors = vocativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  if (distractors.length < 2) return null;
+
+  const frames = vocativeFrames(kind);
+  const frame = frames[Math.floor(Math.random() * frames.length)];
+  return {
+    id: nextQuestionId('voc'),
+    type: 'vocative',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: frame,
+    explanation: explainVocative(t, word.serbian, input),
+  };
+}
+
+/**
+ * Gelecek zaman sorusu iki türlüdür:
+ * - `auxiliary`: "Ona ___ raditi" — kişiye göre kısa biçim (ću/ćeš/će…);
+ *   şıklar öteki kişilerin kısa biçimleri.
+ * - `fused`: "___ sutra. (mi)" — fiil başta, kaynaşık biçim (radićemo);
+ *   şıklar öteki kişilerin kaynaşık biçimleri + aynı kişinin şimdiki zamanı
+ *   (radimo: "zaman karıştı" tuzağı).
+ * Dönüşlü fiiller yardımcı türünde sorulmaz (klitik sırası: "ću se"); hteti ve
+ * moći hiç sorulmaz ("ja ću hteti" A1'de tuhaf).
+ */
+export type FutureKind = 'auxiliary' | 'fused';
+const FUTURE_SKIP_IDS = new Set(['verbs_024', 'verbs_026']);
+
+export function canAskFuture(word: VocabularyItem, kind: FutureKind): boolean {
+  const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
+  if (!entry || FUTURE_SKIP_IDS.has(word.id)) return false;
+  if (kind === 'auxiliary' && entry.infinitive.includes(' ')) return false;
+  return fusedFuture(entry.wordId, entry.infinitive, 'ja') !== null;
+}
+
+function buildFutureQuestion(word: VocabularyItem, t: Messages, kind: FutureKind): QuizQuestion | null {
+  if (!canAskFuture(word, kind)) return null;
+  const entry = CONJUGATIONS.find((item) => item.wordId === word.id)!;
+  const personLabel = PERSONS[Math.floor(Math.random() * PERSONS.length)];
+  const person = personLabel.person;
+  const pronoun = personLabel.pronoun.split('/')[0];
+  const infinitive = entry.infinitive.toLowerCase();
+
+  let correctAnswer: string;
+  let candidates: string[];
+  let contextSentence: string;
+  if (kind === 'auxiliary') {
+    correctAnswer = futureAuxiliary(person);
+    candidates = PERSONS.map((item) => futureAuxiliary(item.person));
+    contextSentence = `${pronoun[0].toUpperCase()}${pronoun.slice(1)} ___ ${infinitive} sutra.`;
+  } else {
+    correctAnswer = fusedFuture(entry.wordId, entry.infinitive, person)!;
+    candidates = [
+      ...PERSONS.map((item) => fusedFuture(entry.wordId, entry.infinitive, item.person) ?? ''),
+      entry.forms[person],
+    ];
+    contextSentence = `___ sutra. (${pronoun})`;
+  }
+  const distractors = shuffle(Array.from(new Set(candidates)).filter((form) => form && form !== correctAnswer)).slice(0, 3);
+  if (distractors.length < 2) return null;
+
+  return {
+    id: nextQuestionId('fut'),
+    type: 'future',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence,
+    explanation: explainFuture(t, entry.wordId, entry.infinitive, person, kind),
+  };
+}
+
 export interface QuizGenerationOptions {
   /**
    * Şıkların, çeviri kutucuklarının ve açıklamaların dili. Varsayılan Türkçe;
@@ -790,6 +956,14 @@ export interface QuizGenerationOptions {
   includeGenitive?: boolean;
   /** İnstrumental sorusu eklensin mi (kelime havuzunda kişi ya da taşıt ismi varsa). */
   includeInstrumental?: boolean;
+  /** Datif sorusu eklensin mi (kelime havuzunda kişi ismi varsa). */
+  includeDative?: boolean;
+  /**
+   * Vokativ sorusu eklensin mi: yalnızca selamlaşmalar ve seslenilebilen kişiler
+   * birlikteyse (28. ünite tekrarı). 1. ünitenin selamlaşmalarında vokativ
+   * henüz öğretilmedi, aile ünitesinde selam kalıbı yok.
+   */
+  includeVocative?: boolean;
   /** Sıfat uyumu sorusu eklensin mi (kelime havuzunda sıfat varsa). */
   includeAdjective?: boolean;
   /** Klavyeyle yazma sorusu. */
@@ -892,6 +1066,9 @@ export function buildQuizOptions(
     includeLocative: grammar && words.some((word) => locativeKind(word) === 'place'),
     includeGenitive: grammar && words.some((word) => isMixedGenitiveKind(genitiveKind(word))),
     includeInstrumental: grammar && words.some((word) => isMixedInstrumentalKind(instrumentalKind(word))),
+    includeDative: grammar && words.some((word) => dativeKind(word) === 'person'),
+    includeVocative:
+      grammar && words.some((word) => word.category === 'greetings') && words.some((word) => vocativeKind(word) !== null),
     includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
     generalTypes: profile.generalTypes,
     includeWordMatch: profile.includeWordMatch,
@@ -916,7 +1093,7 @@ export function buildQuizOptions(
  */
 const GRAMMAR_QUOTA_PER_TYPE = 2;
 
-type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'locative' | 'genitive' | 'instrumental' | 'accusative' | 'gender';
+type GrammarType = 'past_tense' | 'conjugation' | 'adjective' | 'locative' | 'genitive' | 'instrumental' | 'dative' | 'vocative' | 'accusative' | 'gender';
 
 const GRAMMAR_BUILDERS: Record<GrammarType, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
   past_tense: buildPastTenseQuestion,
@@ -927,6 +1104,9 @@ const GRAMMAR_BUILDERS: Record<GrammarType, (word: VocabularyItem, t: Messages) 
   // Karışık quizde "Nema ___" yok: her yiyecek/eşya ismine uyduğu için akuzatif ve cinsiyetin yerini kaplardı.
   genitive: (word, t) => (isMixedGenitiveKind(genitiveKind(word)) ? buildGenitiveQuestion(word, t) : null),
   instrumental: (word, t) => (isMixedInstrumentalKind(instrumentalKind(word)) ? buildInstrumentalQuestion(word, t) : null),
+  // Karışık quizde yalnızca kişi: "Idem prema ___" yer quizinde lokativin yerini kaplardı.
+  dative: (word, t) => (dativeKind(word) === 'person' ? buildDativeQuestion(word, t) : null),
+  vocative: buildVocativeQuestion,
   accusative: buildAccusativeQuestion,
   gender: buildGenderQuestion,
 };
@@ -959,6 +1139,12 @@ const LESSON_GENDER_CATEGORIES = new Set([
   'countries',
   'freetime',
   'city',
+  'schoolwork',
+  'wellbeing',
+  'kitchen',
+  'clothing',
+  'technology',
+  'journeys',
 ]);
 
 function lessonGrammarType(words: VocabularyItem[]): 'conjugation' | 'adjective' | 'locative' | 'gender' | null {
@@ -1054,6 +1240,12 @@ export const GRAMMAR_QUIZ_LENGTH = 12;
 export const GENITIVE_QUIZ_MIN_PER_KIND = 2;
 /** İnstrumental konu testinde her kalıptan en az bu kadar soru (ulaşımda yalnızca üç kelime var). */
 export const INSTRUMENTAL_QUIZ_MIN_PER_KIND = 2;
+/** Datif konu testinde iki kalıbın (kişi, yön) her birinden en az bu kadar soru. */
+export const DATIVE_QUIZ_MIN_PER_KIND = 5;
+/** Gelecek zaman konu testinde iki türün (yardımcı, kaynaşık) her birinden en az bu kadar soru. */
+export const FUTURE_QUIZ_MIN_PER_KIND = 5;
+/** Vokativ konu testinde aile ve öteki kişilerden en az bu kadar soru. */
+export const VOCATIVE_QUIZ_MIN_PER_KIND = 4;
 /** Lokativ konu testinde en az bu kadar soru yer ismiyle ("Gde?") sorulur. */
 export const LOCATIVE_QUIZ_MIN_PLACES = 8;
 /**
@@ -1189,6 +1381,45 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       const build = (word: VocabularyItem) => buildInstrumentalQuestion(word, t);
       const first = kinds.flatMap((kind) =>
         firstQuestions(pool.filter((word) => instrumentalKind(word) === kind), INSTRUMENTAL_QUIZ_MIN_PER_KIND, build),
+      );
+      const asked = new Set(first.map((question) => question.word.id));
+      questions = [
+        ...first,
+        ...firstQuestions(pool.filter((word) => !asked.has(word.id)), GRAMMAR_QUIZ_LENGTH - first.length, build),
+      ];
+      break;
+    }
+    case 'Future': {
+      // İki tür yarı yarıya, her fiil bir kez: yalnızca "ja ću ___" sormak kaynaşık biçimi hiç göstermezdi.
+      const verbs = pool.filter((word) => canAskFuture(word, 'fused'));
+      const first = firstQuestions(verbs, FUTURE_QUIZ_MIN_PER_KIND, (word) => buildFutureQuestion(word, t, 'fused'));
+      const asked = new Set(first.map((question) => question.word.id));
+      questions = [
+        ...first,
+        ...firstQuestions(verbs.filter((word) => !asked.has(word.id)), GRAMMAR_QUIZ_LENGTH - first.length, (word) =>
+          buildFutureQuestion(word, t, 'auxiliary'),
+        ),
+      ];
+      break;
+    }
+    case 'Vocative': {
+      // Aile ve öteki kişiler: yalnızca aileyi sormak -e / -u / -če ayrımlarını göstermezdi.
+      const build = (word: VocabularyItem) => buildVocativeQuestion(word, t);
+      const first = (['family', 'person'] as VocativeKind[]).flatMap((kind) =>
+        firstQuestions(pool.filter((word) => vocativeKind(word) === kind), VOCATIVE_QUIZ_MIN_PER_KIND, build),
+      );
+      const asked = new Set(first.map((question) => question.word.id));
+      questions = [
+        ...first,
+        ...firstQuestions(pool.filter((word) => !asked.has(word.id)), GRAMMAR_QUIZ_LENGTH - first.length, build),
+      ];
+      break;
+    }
+    case 'Dative': {
+      // Kişi ve yön yarı yarıya: yalnızca "Pomažem ___" sormak "prema"yı hiç göstermezdi.
+      const build = (word: VocabularyItem) => buildDativeQuestion(word, t);
+      const first = (['person', 'toward'] as DativeKind[]).flatMap((kind) =>
+        firstQuestions(pool.filter((word) => dativeKind(word) === kind), DATIVE_QUIZ_MIN_PER_KIND, build),
       );
       const asked = new Set(first.map((question) => question.word.id));
       questions = [
@@ -1379,9 +1610,17 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
   if (options.includeLocative) grammarTypes.push('locative');
   if (options.includeAccusative) grammarTypes.push('accusative');
   if (options.includeGender) grammarTypes.push('gender');
-  // En sonda: en yeni modül, mevcut tiplerin kotasını ilk turda yemesin.
-  if (options.includeGenitive) grammarTypes.push('genitive');
-  if (options.includeInstrumental) grammarTypes.push('instrumental');
+  // En sonda: en yeni modüller, mevcut tiplerin kotasını ilk turda yemesin.
+  // Kendi aralarında karışık sırada: aile quizinde dört hâlin hepsi uyar ama
+  // kota (8 tekli sorunun yarısı) dördüne yetmez; sabit sırada sonuncusu
+  // (datif) hiç sorulmuyordu.
+  const newestCases: GrammarType[] = [];
+  if (options.includeGenitive) newestCases.push('genitive');
+  if (options.includeInstrumental) newestCases.push('instrumental');
+  if (options.includeDative) newestCases.push('dative');
+  grammarTypes.push(...shuffle(newestCases));
+  // Vokativ yalnızca kendi ünitesinin tekrarında açılır; orada konunun kendisi, kotada önce gelir.
+  if (options.includeVocative) grammarTypes.unshift('vocative');
 
   const grammarCap = Math.floor(singleWords.length / 2);
   const questionByWord = new Map<string, QuizQuestion>();

@@ -18,7 +18,7 @@ Sırpça dijgrafik bir dildir: Latin (abeceda) ve Kiril (azbuka) yazımlarının
 
 ## Fiil Çekimi (şimdiki zaman)
 
-25 A1 fiilinin altı kişilik prezent çekimi — 150 biçim, `data/conjugationData.ts`.
+25 A1 fiilinin altı kişilik prezent çekimi — 150 biçim, `data/conjugationData.ts` (20 Kasım 2026: 90 fiil, 540 biçim; 50'si `actions` kategorisinde, 20'si düzensiz ya da gövde değiştiren: pomagati → pomažem, prodavati → prodajem, zvati → zovem, poslati → pošaljem…). Ölçek büyüdü ama karar değişmedi: 90 fiilin 26'sı kurala uymadığı için çekim yine elle yazılır.
 
 **Neden Kiril'deki gibi kuraldan türetilmiyor:** 25 fiilin 8'i düzensiz ya da gövde değiştiriyor (`Biti→sam`, `Ići→idem`, `Moći→mogu`, `Jesti→jedem`, `Piti→pijem`, `Doći→dođem`, `Pisati→pišem`, `Kupovati→kupujem`). 17 fiil için kural yazıp 8 istisnayı elle girmek, 150 biçimi doğrudan yazmaktan ne daha kısa ne daha güvenli olurdu. Türetme Kiril'de 130 kelimeyi kurtardığı için değerliydi; bu ölçekte sadece hata yüzeyi açıyor. **Kural mı yazılacak elle mi girilecek, ölçeğe bakılarak karar verilir.**
 
@@ -34,7 +34,7 @@ Sırpça dijgrafik bir dildir: Latin (abeceda) ve Kiril (azbuka) yazımlarının
 
 Sırpçada isim cinsiyeti büyük ölçüde son harften okunur: ünsüz → eril, -a → dişil, -o/-e → nötr.
 
-**Türetme yeniden kazandı:** 165 ismin **153'ü kuralla** doğru çözülüyor, yalnızca **12'si** istisna olarak yazılı (ilk 67 isimde 61/6; 8-10. ünitelerin 61 isminde 55/6; durum kategorilerinin 37 isminde 37/0). Fiil çekiminde tersi geçerliydi (8/25 düzensiz olduğu için elle yazıldı) — ölçüt her seferinde aynı: *kural kaç kelimeyi kurtarıyor.*
+**Türetme yeniden kazandı:** 165 ismin **153'ü kuralla** doğru çözülüyor, yalnızca **12'si** istisna olarak yazılı (20 Kasım 2026: 638 ismin 620'si kuralla, 18 istisna — son eklenenler reč, bolest, ljubav, radost, leđa) (ilk 67 isimde 61/6; 8-10. ünitelerin 61 isminde 55/6; durum kategorilerinin 37 isminde 37/0). Fiil çekiminde tersi geçerliydi (8/25 düzensiz olduğu için elle yazıldı) — ölçüt her seferinde aynı: *kural kaç kelimeyi kurtarıyor.*
 
 - `utils/gender.ts` saf kuralı, `data/nounData.ts` hangi kelimelerin isim olduğunu ve istisnaları tutar.
 - **İstisnalar wordId ile anahtarlanır, kelime metniyle DEĞİL:** veride "Sto" iki kez geçiyor — `objects_006` masa (eril isim), `numbers_013` yüz (sayı, isim bile değil). Metne göre anahtarlansaydı sayıya masanın cinsiyeti uygulanırdı.
@@ -70,7 +70,7 @@ Sırpçada isim cinsiyeti büyük ölçüde son harften okunur: ünsüz → eril
 
 "nov telefon / nova knjiga / novo jaje": sıfat ismin cinsiyetine uyar. Kural `utils/adjective.ts`'te, hangi kelimenin sıfat olduğu, isim eşleşme türü ve istisnalar `data/adjectiveData.ts`'te. Müfredatta 9. ünitede `u9_adj` (sıfat derslerinden önce); kural ekranı `AdjectiveScreen`, konu testi 12 soru (en az 2 düzensiz sıfat).
 
-- **Kural yine kazandı: 23 sıfatın 20'si.** Eril = sözlük biçimi, dişil -a, nötr -o. Kuralın içinde iki ses olayı: **kayan a** (iki heceli -an/-ar/-ak: dobar → dobra, srećan → srećna; tek heceli star/lak düşmez) ve **palatalden sonra nötr -e** (loš → loše). Veride yazılı 3 istisna: topao → topla, težak → teška (ž, k'den önce š olur), beo → bela.
+- **Kural yine kazandı: 23 sıfatın 20'si** (20 Kasım'da 73'ün 64'ü — `qualities` kategorisi; yeni istisnalar aynı iki ses olayı: -eo/-ao → -l- (debeo, kiseo, svetao) ve kayan a düşünce benzeşme (nizak → niska, uzak → uska, sladak → slatka)). Eril = sözlük biçimi, dişil -a, nötr -o. Kuralın içinde iki ses olayı: **kayan a** (iki heceli -an/-ar/-ak: dobar → dobra, srećan → srećna; tek heceli star/lak düşmez) ve **palatalden sonra nötr -e** (loš → loše). Veride yazılı 3 istisna: topao → topla, težak → teška (ž, k'den önce š olur), beo → bela.
 - **Soru ismin GERÇEK cinsiyetini kullanır** (`getNounGender`), sonunu değil: "umoran deda", "nov auto", "lepa jesen" — test, -a ile biten her ismi dişil sayan mutasyonu yakalar.
 - **Sıfat anlamlı isimle eşleşir** (`AdjectiveNounKind`): duygu → aile, sıcaklık → içecek/yemek, hız → taşıt/alet, renk/ağırlık → eşya/kıyafet, genel → eşya/kıyafet/yer. "Srećan sto" çıkmaz. Çoğul isimler (`isPluralNoun`: cipele, roditelji + çoğul-only'ler) hiç eşleşmez — tekil uyum onlara uymaz.
 - Ders akışında sıfat dersleri (u9_l4-l6) dilbilgisi aşaması olarak sıfat sorusu alır. Durumlardaki sıfat/zarflar (bolestan, skupo, ukusno) modüle alınmadı: 7. ünite sıfat dersinden önce.
@@ -84,7 +84,7 @@ Geçmiş zaman = **biti**'nin klitik biçimi (sam/si/je/smo/ste/su) + **radni pr
 
 **Kural yine kazandı.** 25 fiilin **21'i** mastardan türetiliyor (sondaki `-ti` atılır, `o/la/lo/li/le/la` eklenir), yalnızca **4'ü** elle yazılı. Şimdiki zamanda tersi geçerliydi (8/25 düzensiz olduğu için hepsi elle yazılmıştı) — ölçüt her seferinde aynı: *kural kaç kelimeyi kurtarıyor.*
 
-İstisnalar: `Ići→išao`, `Doći→došao`, `Moći→mogao` (üçü de `-ći` ile biter, kural hiç uygulanamaz) ve `Jesti→jeo`.
+İstisnalar: `Ići→išao`, `Doći→došao`, `Moći→mogao` (üçü de `-ći` ile biter, kural hiç uygulanamaz) ve `Jesti→jeo`. **20 Kasım:** 50 yeni fiille (`actions`) 90 fiilin 81'i kuraldan; yeni istisnaların dördü de -ći (`Naći→našao`, `Ući→ušao`, `Izaći→izašao`, `Otići→otišao`). prati → prao, zvati → zvao, početi → počeo, poslati → poslao şimdiki zamanda düzensiz ama ortaçta kurala uyar — şimdiki zamanla geçmiş zamanın düzensizliği ayrı şeyler.
 
 **`Jesti` neden ayrıca tehlikeli:** kural ona uygulanabiliyor ama **"jeso" gibi makul ama yanlış** bir sonuç üretiyor. Diğer üçü gürültülü şekilde başarısız olur (kural uygulanamaz), bu sessizce yanlış öğretir. Bu yüzden `getParticiple` istisna listesini HER ZAMAN kuraldan önce kontrol eder ve test bunu ayrıca sabitler.
 
@@ -111,8 +111,55 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 "Idem sa bratom", "Idem autobusom", "Pišem olovkom", "Kafa sa mlekom", "Sedimo za stolom". `utils/instrumental.ts` saf kuralı, cinsiyet `nounData`'dan; müfredatta 13. ünite `u13_ins` (Kiminle, Neyle?), ekran `InstrumentalScreen` (genitivle aynı `CaseParts`). Yalnızca tekil.
 
 - **Kural kazandı: 218 ismin 197'si.** Eril sert ünsüz → +om; eril yumuşak ünsüz (č ć š ž đ j c; lj/nj/dž son harfle yakalanır) → +em; -ac'ta kayan a düşer → -cem (novac → novcem); nötr -o → -om, nötr -e → -em (more → morem); -a ile biten dişil ve deda → -om (ses değişimi yok); ünsüzle biten dişil → +i; çoğul-only → -ima / -ama.
-- **21 biçim veride** (`nounData.INSTRUMENTAL_OVERRIDES`): kayan a (petkom, ocem, pirinčem, vetrom, graškom), -et/-en (detetom, jajetom, vremenom, podnevom), stolom, poslom, **so → solju**, naočarima, cipelama, roditeljima, glavnim jelom.
+- **21 biçim veride** (`nounData.INSTRUMENTAL_OVERRIDES`): kayan a (petkom, ocem, pirinčem, vetrom, graškom), -et/-en (detetom, jajetom, vremenom, podnevom), stolom, poslom, **so → solju**, **rečju, ljubavlju** (tek ünsüzlü gövdeli -i dişillerde norm -ju; -st gövdeliler radosti/bolesti -i'de kalır, iki biçim de doğru olduğu için bu sınıf instrumental quizinde sorulmaz), naočarima, cipelama, roditeljima, glavnim jelom.
 - **Çift biçim:** yumuşak gövdenin önceki hecesinde e varsa standart -om'a da izin verir (mesecem/mesecom, muzejem/muzejom). Kural ve tablo -em yazar; bu kelimeler hiçbir kalıpta sorulmaz. prijatelj/učitelj'de -em tek yaygın biçim, onlar sorulur.
 - **Plan düzeltmesi:** ispred / iza / pored genitif alır, instrumental değil. İnstrumentalin konum edatları pred / za / pod / nad.
 - `instrumental` quiz tipi beş kalıpla (`quizService.instrumentalKind`): kişi "Idem sa / Pričam sa ___" (aile, meslek kişileri, konobar, lekar), ulaşım "Idem / Putujem ___" (edatsız), araç (`TOOL_FRAMES`: Pišem olovkom, Plaćam karticom), eşlik eden yiyecek (`PAIRING_FRAMES`: Kafa sa mlekom), konum (`POSITION_FRAMES`: Sedimo za stolom, Čekam te pred školom). Kişi dışındakiler `data/instrumentalData.ts`'te kelime kelime seçili: "Pišem kašikom" gibi saçma cümle kurulmasın. **Karışık quizde yalnızca kişi ve ulaşım**, kotada genitivden sonra. Konu testi her kalıptan en az 2.
 - Şıklarda asıl tuzak -om / -em karışıklığı (*mužom, *gradem), lokativ -u, genitif -a/-e, yalın hâl.
+
+## Datif ("kime?")
+
+"Dajem poklon bratu", "Pomažem majci", "Pišem pismo prijatelju", "Idem prema školi". `utils/dative.ts`, kullanım bilgisi `data/dativeData.ts`; müfredatta 17. ünite `u17_dat` (Kime?), ekran `DativeScreen` (öteki hâllerle aynı `CaseParts`). Yalnızca tekil; zamir datifi (mi, ti, mu, joj — "sviđa mi se") bu modülde yok.
+
+- **Ayrı kural yazılmadı: tekilde datif = lokativ** (Sırpça dilbilgileri ikisini "DL" diye tek sütunda verir: bratu / o bratu, majci / o majci, ocu, detetu, baki). `toDative` lokativin kuralını ve lokativin 39 istisnasını (`nounData.LOCATIVE_OVERRIDES`) kullanır. Ayrı bir `DATIVE_OVERRIDES` aynı listenin kopyası olurdu ve zamanla kayardı. "Kural kaç kelimeyi kurtarıyor" sorusunun cevabı burada "hepsini, çünkü zaten yazılı". Doğruluk yine **bağımsız tabloyla** sınanır (337 isim, datif olarak yazıldı); lokativ tablosu bozulursa ya da iki hâl ayrışırsa test kırılır.
+- İki biçimli kelimelerde (kruška → krušci / kruški, pečurka → pečurci / pečurki) tablo lokativin seçtiği biçimi yazar; bunlar datif kalıplarında sorulmaz. İleride lokativde değişirse ikisi birlikte değişir.
+- `dative` quiz tipi iki kalıpla (`quizService.dativeKind`): kişi "Dajem poklon / Pomažem / Pišem pismo ___" (aile — Porodica hariç —, meslek kişileri, konobar, lekar, komšija) ve yön "Idem prema ___" (`TOWARD_PLACE_IDS`, elle seçili: "prema poslu" gibi tuhaf cümle çıkmasın). **Karışık quizde yalnızca kişi.** Konu testi her kalıptan en az 5.
+- **Karışık quizde en yeni üç hâl (genitiv, instrumental, datif) artık karışık sırada kotaya girer.** Aile quizinde dördü de uyar ama kota (8 tekli sorunun yarısı = 4) yetmez; sabit sırada sonuncu olan datif hiç sorulmuyordu (test yakaladı).
+- Şıklarda asıl tuzaklar: akuzatif (*majku, *brata: "kimi?" ile "kime?" karışır), ses değişimini unutmak (*majki), genitif (*majke), instrumental, yalın hâl. Lokativ şık olamaz, biçimi aynı.
+- Kelime sayfası "prema X" kalıbıyla gösterir. Sözlükte datif ayrı satır olmaz (biçim lokativle aynı); lokativ satırının açıklaması "lokativ ya da datif" der.
+- Mutasyonla sınandı: lokativ istisnalarını datife geçirmemek, -a'lı eril isme -u vermek (*dedu), ses değişimini kaldırmak ve baki override'ını silmek testi kırıyor.
+
+## Yeni kategorilerin hâl soruları (22-27. üniteler)
+
+20 Kasım'da eklenen altı isim kategorisi (schoolwork, wellbeing, kitchen, clothing, technology, journeys) önce yalnızca cinsiyetle soruluyordu; biçimleri altı tabloda sınanmış olsa da hiçbir hâl kalıbı onları seçmiyordu (kalıp seçimi kategori adına bağlı). Şimdi:
+
+- **Rol kelime kelime yazıldı, kategoriden çıkarılmadı:** `data/caseRolesData.ts` → `NEW_PERSON_IDS` (17 kişi: učenik, šef, zubar, kupac, pacijent, prodavačica…), `NEW_THING_IDS` (eşya ve yiyecek: "Kupujem košulju", "Nema maslaca"), `NEW_TOPIC_IDS` (yalnızca konu: "Pričamo o matematici / o putovanju"). Aynı kategoride "Kupujem tiganj" doğal, "Kupujem ukus" saçma; `person` etiketi de yetmiyor (sıfatlarda ve milliyetlerde de var).
+- **Yerler mevcut listelere eklendi, ayrı liste yok:** `SITUATION_PLACE_IDS` (učionica, teretana, luka, garaža… ve "orada bulunulan" etkinlikler čas, ispit, sastanak, pauza), `NA_PLACE_IDS` (na času, na ispitu, na sastanku, na pauzi, na kapiji, na carini, na recepciji, na peronu, na pumpi, na tavanu, na balkonu), `TOWARD_PLACE_IDS` (prema severu/jugu/istoku/zapadu, prema luci, prema teretani), `TRANSPORT_IDS` (kamionom, motorom). Köken edatı yine lokativden türer (na sastanku → sa sastanka).
+- Rol başına kalıplar: kişi → akuzatif (Vidim), genitiv (Idem kod), instrumental (Pričam sa), datif (Pomažem), lokativ konu; eşya → akuzatif, genitiv "Nema", lokativ konu; yer → lokativ "Ja sam u/na", genitiv köken. Karışık quiz kuralları değişmedi (lokativ yalnızca yer, genitiv "Nema"sız, datif yalnızca kişi), yani 22-27. ünitelerin tekrar quizlerine artık genitiv/instrumental/datif kişi soruları da girer.
+- Bilinçli olarak dışarıda: vücut (stomak, grlo), duygular (radost, ljubav: iki biçimli instrumental), malzemeler (vuna, svila), öğünler ve genel isimler (hrana, jelo), zaman isimleri (raspust, smena). Ders akışının dilbilgisi aşaması değişmedi (bu derslerde cinsiyet).
+- Test: `data/__tests__/caseRoles.test.ts` — bağımsız u/na tablosu (27 yer), rol → kalıp eşlemesi, elle yazılmış cümleler ("Idem kod zubara", "Pomažem kupcu", "Pričam sa piscem", "sa sastanka", "Idem prema severu"), listede olmayan isimlerin sorulmaması. Mutasyonla sınandı: sastanak'ı "na" listesinden çıkarmak, datif/genitiv kişi dalını ve akuzatif eşya dalını kaldırmak testi kırıyor.
+
+## Vokativ (hitap hâli)
+
+"Zdravo, brate!", "Hvala, sestro!", "Dobar dan, profesore!", "Laku noć, bako!". `utils/vocative.ts` saf kuralı, kişi listesi ve istisnalar `data/vocativeData.ts`'te; müfredatta 28. ünite `u28` (Hitap: `u28_voc` + tekrar), ekran `VocativeScreen` (öteki hâllerle aynı `CaseParts`). Yalnızca tekil ve yalnızca **seslenilen kişiler**: "sto" ya da "grad" için hitap biçimi öğretmek yanlış olurdu, bu yüzden 49 kişilik liste (`VOCATIVE_PERSON_IDS`) elle tutulur, kategoriden çıkmaz.
+
+- **Kural kazandı: 49 ismin 47'si.** Eril sert ünsüz → +e (brate, profesore, šefe); k/g/h → č/ž/š + e (radniče, učeniče, seljače); -ac → -če (prodavče, glumče, kupče, stranče); yumuşak ünsüz (j, lj, nj, č, ć, š, ž, đ, dž) → +u (mužu, prijatelju, vozaču); -ar/-er meslek eki → +u; -a dişil → -o (sestro, majko, bako, ćerko); -ica → -ice (učenice, konobarice); -a ile biten eril (deda, komšija) ve nötr (dete) değişmez.
+- **2 biçim veride** (`VOCATIVE_OVERRIDES`): otac → oče (kural *otče), pisac → pišče (kural *pisče; s, č'den önce š olur).
+- **İki biçimli 14 kelime quizde sorulmaz** (`VOCATIVE_DOUBLE_FORM_IDS`): -ar/-er meslekleri (konobaru / konobare, lekaru / lekare, frizeru / frizere, inženjeru / inženjere…) ve deda / dedo, komšija / komšijo. Tablo ikisini de yazar, kural birini vermeli. Ekranda ve kelime sayfasında görünürler; ekran "ikisi de doğru" der.
+- `vocative` quiz tipi iki kalıp ailesiyle (`quizService.vocativeKind`): aile samimi kalıplarla ("Zdravo / Hvala / Laku noć, ___!"), öteki kişiler selamlaşma derslerinin kalıplarıyla ("Dobar dan / Izvinite / Hvala, ___!"). Konu testi her aileden en az 4.
+- **Selamlaşma/aile bağı:** karışık quizde vokativ YALNIZCA selamlaşmalar ve seslenilebilen kişiler aynı dersteyse açılır — pratikte 28. ünitenin tekrarı (selamlar + aile + meslekler). 1. ünitenin selamlarında vokativ henüz öğretilmedi, 8. ünitenin ailesinde selam kalıbı yok; test ikisini de sabitler. Orada kotada ilk sırada (konunun kendisi).
+- Şıklarda asıl tuzaklar: yalın hâl (*Zdravo, brat!), -e / -u karışıklığı (*bratu — datif!, *muže), dişilde -e / -u (*sestre, *sestru), ses değişimini unutmak (*radnike).
+- Kelime sayfası kişi isimlerinde "Hitap: Zdravo, brate!" satırını gösterir; sözlük "brate" → Brat, "oče" → Otac bulur (yalnızca kişi isimlerinde vokativ satırı var).
+- Mutasyonla sınandı: k/g/h değişimini, -ica kuralını, yumuşak ünsüz -u'sunu, override'ları ve nötrün değişmezliğini kaldırmak testi kırıyor.
+
+## Gelecek Zaman (futur I)
+
+"Ja ću raditi", "Sutra ćemo putovati", "Radiću sutra", "Ići ću". `utils/future.ts` saf kuralı; müfredatta 29. ünite `u29` (`u29_fut` + fiil/zaman ifadesi tekrarı), ekran `FutureScreen` (öteki dilbilgisi ekranlarıyla aynı `CaseParts`).
+
+- **Yardımcı fiil ayrıca tanımlanmaz:** kısa biçimler (ću, ćeš, će, ćemo, ćete, će) `conjugationData`'daki Hteti çekiminden (hoću, hoćeš…) baştaki "ho" atılarak okunur — geçmiş zamanın Biti'yi okumasıyla aynı ilke.
+- **Kaynaşık biçim kuralla:** fiil cümle başındaysa mastarın -ti'si düşer ve kısa biçim yapışır (radiću, putovaćemo, igraću se). 90 fiilin 81'i yalnızca bu kuralla, 8 -ći fiili ayrı yazım dalıyla (ići ću, doći ćemo — kural bilir, istisna değil), **yalnızca 1'i elle**: jesti → ješću (s + ć → šć; kural *jesću verirdi, geçmiş zamandaki "jeso" gibi sessiz hata). "Kural kaç kelimeyi kurtarıyor": 89/90.
+- **Söz dizimi notu ekranda:** "Sutra radiću" denmez; ya "Sutra ću raditi" ya "Radiću sutra". Soru kökleri buna uyar: yardımcı türü "On ___ raditi sutra.", kaynaşık türü "___ sutra. (mi)".
+- `future` quiz tipi iki türle: yardımcı (şıklar öteki kişilerin kısa biçimleri) ve kaynaşık (şıklar öteki kişilerin kaynaşık biçimleri + aynı kişinin şimdiki zamanı: radimo — "zaman karıştı" tuzağı). Dönüşlü fiiller yardımcı türünde sorulmaz (klitik sırası "ću se"), hteti ve moći hiç sorulmaz ("ja ću hteti" A1'de tuhaf). Konu testi her türden en az 5.
+- **Karışık quizde YOK** (bilinçli): fiil içeren her ders gelecek zamanı isterdi ama 29. üniteden önceki derslerde öğretilmedi; vokativdeki gibi temiz bir "yalnızca bu ünite" sinyali de yok (fiil + zaman ifadesi 19. ünitede de var). Sonraki adım: ders kimliğine göre açmak.
+- Örnek cümle denetimi (`exampleSentences.test.ts`) gelecek zamanı yasaklamaya devam ediyor: örnek cümleler kelimenin ilk dersinden itibaren görünür, o dersler 29. üniteden önce.
+- Mutasyonla sınandı: ješću istisnasını silmek, -ći fiillerini kaynaştırmak, yardımcıyı yanlış türetmek ve dönüşlüde "se"yi düşürmek testi kırıyor.

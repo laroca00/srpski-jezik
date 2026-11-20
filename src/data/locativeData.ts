@@ -27,6 +27,12 @@ export const NA_PLACE_IDS = new Set([
   ...['008', '009', '010', '012', '015', '018', '020'].map((n) => `freetime_${n}`),
   // Şehir: na trgu, na mostu, na raskrsnici; binilen taşıt (na biciklu, na brodu).
   ...['003', '005', '006', '007', '011', '012', '013', '015', '016', '017', '018', '020'].map((n) => `city_${n}`),
+  // 22-27. üniteler: etkinlikler (na času, na ispitu, na sastanku, na pauzi), açık alan ve yüzeyler
+  // (na kapiji, na peronu, na pumpi, na balkonu, na tavanu) ve gişeler (na carini, na recepciji).
+  ...['005', '008', '031', '037'].map((n) => `schoolwork_${n}`),
+  ...['004', '006', '008', '015', '020'].map((n) => `journeys_${n}`),
+  'technology_035', // Tavan
+  'technology_036', // Balkon
 ]);
 
 export type LocativePreposition = 'u' | 'na';
@@ -45,6 +51,14 @@ export const SITUATION_PLACE_IDS = new Set([
   'travel_004', // Aerodrom
   'travel_009', // Ulica
   'travel_011', // Hotel
+  // 22-27. ünitelerin yerleri ve "orada bulunulan" etkinlikleri (bkz. caseRolesData.ts).
+  ...['004', '005', '008', '031', '034', '037'].map((n) => `schoolwork_${n}`), // Učionica, Čas, Ispit, Sastanak, Firma, Pauza
+  'wellbeing_012', // Ordinacija
+  'wellbeing_044', // Teretana
+  ...['029', '036', '037'].map((n) => `clothing_${n}`), // Kabina, Supermarket, Butik
+  ...['033', '034', '035', '036', '037'].map((n) => `technology_${n}`), // Hodnik, Podrum, Tavan, Balkon, Garaža
+  // Kapija, Carina, Recepcija, Hostel, Kamp, Menjačnica, Peron, Pumpa, Luka, Pećina, Dolina
+  ...['004', '006', '008', '009', '010', '014', '015', '020', '026', '034', '036'].map((n) => `journeys_${n}`),
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */

@@ -16,6 +16,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 import { UNITS } from '@data/lessonData';
 import { CONJUGATIONS, PERSONS, getConjugation } from '@data/conjugationData';
 import { getNounGender } from '@data/nounData';
+import { NEW_PERSON_IDS, NEW_THING_IDS } from '@data/caseRolesData';
 import { getMessages } from '@/i18n';
 import { toCyrillic } from '@utils/transliterate';
 import { getParticiple } from '@utils/pastTense';
@@ -355,8 +356,14 @@ describe('quiz soru üretimi', () => {
     it('yalnızca somut nesne, kişi ve yerlere sorulur (zaman isimlerine, vücuda değil)', () => {
       const all = collectQuestions(INITIAL_VOCABULARY, { includeAccusative: true }).filter((q) => q.type === 'accusative');
       const allowed = (q: QuizQuestion) =>
-        ['food', 'objects', 'family', 'places', 'produce', 'jobs'].includes(q.word.category) || q.word.tags.includes('clothes');
+        ['food', 'objects', 'family', 'places', 'produce', 'jobs'].includes(q.word.category) ||
+        q.word.tags.includes('clothes') ||
+        NEW_THING_IDS.has(q.word.id) ||
+        NEW_PERSON_IDS.has(q.word.id);
       expect(all.filter((q) => !allowed(q)).map((q) => q.word.serbian)).toEqual([]);
+      // 22-27. ünitelerin vücut, zaman ve soyut isimleri sorulmaz (Stomak, Raspust, Ukus, Vuna).
+      const asked = new Set(all.map((q) => q.word.id));
+      expect(['wellbeing_018', 'schoolwork_021', 'kitchen_042', 'clothing_022'].filter((id) => asked.has(id))).toEqual([]);
     });
 
     it('çoğul-only "vrata" sorulursa -u tuzağı şıklarda bulunur', () => {

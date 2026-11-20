@@ -116,6 +116,75 @@ const TRUTH: Record<string, string> = {
   city_006: 'mostom', city_007: 'trgom', city_008: 'zgradom', city_009: 'crkvom', city_010: 'centrom',
   city_011: 'semaforom', city_012: 'raskrsnicom', city_013: 'parkingom', city_014: 'saobraćajem', city_015: 'trotoarom',
   city_016: 'ulazom', city_017: 'izlazom', city_018: 'putem', city_019: 'gužvom', city_020: 'sedištem',
+
+  // Okul/iş ve sağlık/duygu: -em (zavojem, osećajem, rancem, piscem, kašljem), kayan a (zadatkom, snom), ramenom, leđima; ünsüzle biten dişil: -st gövdede -i (bolesti, radosti), tek ünsüzlü gövdede -ju (rečju, ljubavlju; -i de geçer).
+  schoolwork_001: 'učenikom', schoolwork_002: 'učenicom', schoolwork_003: 'razredom', schoolwork_004: 'učionicom', schoolwork_005: 'časom',
+  schoolwork_006: 'lekcijom', schoolwork_007: 'zadatkom', schoolwork_008: 'ispitom', schoolwork_009: 'ocenom', schoolwork_010: 'pitanjem',
+  schoolwork_011: 'odgovorom', schoolwork_012: 'rečju', schoolwork_013: 'rečenicom', schoolwork_014: 'rečnikom', schoolwork_015: 'gramatikom',
+  schoolwork_016: 'papirom', schoolwork_017: 'tablom', schoolwork_018: 'gumicom', schoolwork_019: 'lenjirom', schoolwork_020: 'rancem',
+  schoolwork_021: 'raspustom', schoolwork_022: 'predmetom', schoolwork_023: 'istorijom', schoolwork_024: 'matematikom', schoolwork_025: 'geografijom',
+  schoolwork_026: 'fizikom', schoolwork_027: 'hemijom', schoolwork_028: 'diplomom', schoolwork_029: 'direktorom', schoolwork_030: 'šefom',
+  schoolwork_031: 'sastankom', schoolwork_032: 'platom', schoolwork_033: 'ugovorom', schoolwork_034: 'firmom', schoolwork_035: 'iskustvom',
+  schoolwork_036: 'projektom', schoolwork_037: 'pauzom', schoolwork_038: 'smenom', schoolwork_039: 'penzijom', schoolwork_040: 'inženjerom',
+  schoolwork_041: 'advokatom', schoolwork_042: 'programerom', schoolwork_043: 'novinarom', schoolwork_044: 'zubarom', schoolwork_045: 'pilotom',
+  schoolwork_046: 'seljakom', schoolwork_047: 'piscem', schoolwork_048: 'konobaricom', schoolwork_049: 'kupcem', schoolwork_050: 'sekretaricom',
+
+  wellbeing_001: 'bolom', wellbeing_002: 'prehladom', wellbeing_003: 'gripom', wellbeing_004: 'kašljem', wellbeing_005: 'groznicom',
+  wellbeing_006: 'alergijom', wellbeing_007: 'tabletom', wellbeing_008: 'sirupom', wellbeing_009: 'flasterom', wellbeing_010: 'zavojem',
+  wellbeing_011: 'pacijentom', wellbeing_012: 'ordinacijom', wellbeing_013: 'terminom', wellbeing_014: 'toplomerom', wellbeing_015: 'povredom',
+  wellbeing_016: 'ranom', wellbeing_017: 'bolesti', wellbeing_018: 'stomakom', wellbeing_019: 'grlom', wellbeing_020: 'leđima',
+  wellbeing_021: 'ramenom', wellbeing_022: 'licem', wellbeing_023: 'prstom', wellbeing_024: 'kolenom', wellbeing_025: 'kožom',
+  wellbeing_026: 'vratom', wellbeing_027: 'osmehom', wellbeing_028: 'suzom', wellbeing_029: 'strahom', wellbeing_030: 'ljubavlju',
+  wellbeing_031: 'srećom', wellbeing_032: 'tugom', wellbeing_033: 'radosti', wellbeing_034: 'ljutnjom', wellbeing_035: 'osećajem',
+  wellbeing_036: 'brigom', wellbeing_037: 'nadom', wellbeing_038: 'mirom', wellbeing_039: 'stresom', wellbeing_040: 'snom',
+  wellbeing_041: 'umorom', wellbeing_042: 'raspoloženjem', wellbeing_043: 'vežbom', wellbeing_044: 'teretanom', wellbeing_045: 'dijetom',
+  wellbeing_046: 'vitaminom', wellbeing_047: 'težinom', wellbeing_048: 'visinom', wellbeing_049: 'masažom', wellbeing_050: 'glavoboljom',
+
+  // Mutfak ve kıyafet/alışveriş: -em (loncem, tiganjem, maslacem, sendvičem, kolačem, gulašem, kaišem, brojem, uljem, pićem), doručkom, ručkom, sirćetom, dugmetom.
+  kitchen_001: 'loncem', kitchen_002: 'tiganjem', kitchen_003: 'šerpom', kitchen_004: 'činijom', kitchen_005: 'flašom',
+  kitchen_006: 'teglom', kitchen_007: 'kutijom', kitchen_008: 'salvetom', kitchen_009: 'stolnjakom', kitchen_010: 'rernom',
+  kitchen_011: 'sudoperom', kitchen_012: 'česmom', kitchen_013: 'uljem', kitchen_014: 'sirćetom', kitchen_015: 'biberom',
+  kitchen_016: 'brašnom', kitchen_017: 'maslacem', kitchen_018: 'jogurtom', kitchen_019: 'pavlakom', kitchen_020: 'kobasicom',
+  kitchen_021: 'testeninom', kitchen_022: 'picom', kitchen_023: 'sendvičem', kitchen_024: 'kolačem', kitchen_025: 'keksom',
+  kitchen_026: 'čokoladom', kitchen_027: 'medom', kitchen_028: 'džemom', kitchen_029: 'orahom', kitchen_030: 'čorbom',
+  kitchen_031: 'gulašem', kitchen_032: 'kiflom', kitchen_033: 'pecivom', kitchen_034: 'burekom', kitchen_035: 'ajvarom',
+  kitchen_036: 'kajmakom', kitchen_037: 'pljeskavicom', kitchen_038: 'doručkom', kitchen_039: 'ručkom', kitchen_040: 'večerom',
+  kitchen_041: 'užinom', kitchen_042: 'ukusom', kitchen_043: 'pivom', kitchen_044: 'rakijom', kitchen_045: 'limunadom',
+  kitchen_046: 'sladoledom', kitchen_047: 'kašičicom', kitchen_048: 'hranom', kitchen_049: 'pićem', kitchen_050: 'jelom',
+
+  clothing_001: 'košuljom', clothing_002: 'suknjom', clothing_003: 'džemperom', clothing_004: 'kaputom', clothing_005: 'šalom',
+  clothing_006: 'rukavicom', clothing_007: 'čarapom', clothing_008: 'kravatom', clothing_009: 'kaišem', clothing_010: 'odelom',
+  clothing_011: 'pidžamom', clothing_012: 'mantilom', clothing_013: 'prstenom', clothing_014: 'ogrlicom', clothing_015: 'minđušom',
+  clothing_016: 'tašnom', clothing_017: 'koferom', clothing_018: 'džepom', clothing_019: 'dugmetom', clothing_020: 'rukavom',
+  clothing_021: 'pamukom', clothing_022: 'vunom', clothing_023: 'svilom', clothing_024: 'bluzom', clothing_025: 'šeširom',
+  clothing_026: 'prslukom', clothing_027: 'čizmom', clothing_028: 'patikom', clothing_029: 'kabinom', clothing_030: 'izlogom',
+  clothing_031: 'garancijom', clothing_032: 'kusurom', clothing_033: 'kovanicom', clothing_034: 'novčanicom', clothing_035: 'bankomatom',
+  clothing_036: 'supermarketom', clothing_037: 'butikom', clothing_038: 'rasprodajom', clothing_039: 'ponudom', clothing_040: 'kupovinom',
+  clothing_041: 'prodavačicom', clothing_042: 'korpom', clothing_043: 'paketom', clothing_044: 'brojem', clothing_045: 'modom',
+  clothing_046: 'kvalitetom', clothing_047: 'narudžbinom', clothing_048: 'dostavom', clothing_049: 'trgovinom', clothing_050: 'stilom',
+
+  // Teknoloji/ev ve yolculuk/doğa: -em (punjačem, tušem, smeštajem, krajem, pejzažem, pravcem, autoputem), kayan a (polaskom).
+  technology_001: 'laptopom', technology_002: 'tabletom', technology_003: 'ekranom', technology_004: 'tastaturom', technology_005: 'punjačem',
+  technology_006: 'baterijom', technology_007: 'kablom', technology_008: 'internetom', technology_009: 'mrežom', technology_010: 'šifrom',
+  technology_011: 'porukom', technology_012: 'imejlom', technology_013: 'aplikacijom', technology_014: 'programom', technology_015: 'fajlom',
+  technology_016: 'fotoaparatom', technology_017: 'kamerom', technology_018: 'zvučnikom', technology_019: 'štampačem', technology_020: 'pozivom',
+  technology_021: 'sajtom', technology_022: 'strujom', technology_023: 'utičnicom', technology_024: 'sijalicom', technology_025: 'mašinom',
+  technology_026: 'usisivačem', technology_027: 'peglom', technology_028: 'fenom', technology_029: 'četkom', technology_030: 'umivaonikom',
+  technology_031: 'tušem', technology_032: 'fiokom', technology_033: 'hodnikom', technology_034: 'podrumom', technology_035: 'tavanom',
+  technology_036: 'balkonom', technology_037: 'garažom', technology_038: 'foteljom', technology_039: 'zvonom', technology_040: 'grejanjem',
+  technology_041: 'klimom', technology_042: 'svećom', technology_043: 'kantom', technology_044: 'smećem', technology_045: 'metlom',
+  technology_046: 'kofom', technology_047: 'čekićem', technology_048: 'ekserom', technology_049: 'alatom', technology_050: 'signalom',
+
+  journeys_001: 'putovanjem', journeys_002: 'prtljagom', journeys_003: 'letom', journeys_004: 'kapijom', journeys_005: 'vizom',
+  journeys_006: 'carinom', journeys_007: 'smeštajem', journeys_008: 'recepcijom', journeys_009: 'hostelom', journeys_010: 'kampom',
+  journeys_011: 'šatorom', journeys_012: 'razglednicom', journeys_013: 'suvenirom', journeys_014: 'menjačnicom', journeys_015: 'peronom',
+  journeys_016: 'kašnjenjem', journeys_017: 'polaskom', journeys_018: 'dolaskom', journeys_019: 'autoputem', journeys_020: 'pumpom',
+  journeys_021: 'benzinom', journeys_022: 'gumom', journeys_023: 'kamionom', journeys_024: 'motorom', journeys_025: 'vozilom',
+  journeys_026: 'lukom', journeys_027: 'tunelom', journeys_028: 'pravcem', journeys_029: 'severom', journeys_030: 'jugom',
+  journeys_031: 'istokom', journeys_032: 'zapadom', journeys_033: 'krajem', journeys_034: 'pećinom', journeys_035: 'vodopadom',
+  journeys_036: 'dolinom', journeys_037: 'potokom', journeys_038: 'talasom', journeys_039: 'pustinjom', journeys_040: 'okeanom',
+  journeys_041: 'vrhom', journeys_042: 'stazom', journeys_043: 'svetom', journeys_044: 'prirodom', journeys_045: 'pejzažem',
+  journeys_046: 'granom', journeys_047: 'lišćem', journeys_048: 'senkom', journeys_049: 'pogledom', journeys_050: 'razdaljinom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {
@@ -262,5 +331,19 @@ describe('instrumental', () => {
       }
       expect(familyInstrumentals).toBeGreaterThan(0);
     });
+  });
+
+  it('ünsüzle biten dişil isimler instrumental quizinde sorulmaz (-i ve -ju ikisi de doğru)', () => {
+    // ljubav → ljubavlju doğru cevapken "ljubavi" yanlış şık olarak çıkarsa öğrenci haksız yere yanlış alır.
+    const iStem = INITIAL_VOCABULARY.filter((word) => {
+      const gender = getNounGender(word.id, word.serbian, word.category);
+      return gender?.gender === 'f' && !gender.pluralOnly && /[^aeiou]$/i.test(word.serbian);
+    });
+    expect(iStem.map((word) => word.id)).toEqual(
+      expect.arrayContaining(['schoolwork_012', 'wellbeing_030', 'wellbeing_033']),
+    );
+    for (const word of iStem) {
+      expect(instrumentalKind(word)).toBeNull();
+    }
   });
 });

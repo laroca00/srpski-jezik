@@ -28,6 +28,12 @@ const NOUN_CATEGORIES = [
   'countries',
   'freetime',
   'city',
+  'schoolwork',
+  'wellbeing',
+  'kitchen',
+  'clothing',
+  'technology',
+  'journeys',
 ] as const;
 
 /** Hava kategorisi çoğunlukla kalıp ve zarf ("Pada kiša", "sunčano"); yalnızca gerçek isimler alınır. */
@@ -153,6 +159,32 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: '-a ile bitmesine rağmen ERİL: erkek komşu. Kadın komşu komšinica. Deda gibi -a isimler gibi çekilir: komšiju, komšiji.',
     noteEn: 'Ends in -a but is MASCULINE: a male neighbour (a woman is komšinica). Like deda, it declines like -a nouns: komšiju, komšiji.',
   },
+  schoolwork_012: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL — noć, jesen, ljubav ile aynı sınıf: ova reč (bu kelime), reči (kelimenin).',
+    noteEn: 'Ends in a consonant but is FEMININE — the same class as noć, jesen and ljubav: ova reč (this word), reči (of the word).',
+  },
+  wellbeing_017: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -st ile biten soyut isimler (bolest, radost, mladost) hep dişildir.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -st (bolest, radost, mladost) are always feminine.',
+  },
+  wellbeing_020: {
+    gender: 'n',
+    pluralOnly: true,
+    noteTr: 'Çoğul-only: tekili yok. -a ile bittiği için dişil sanılır ama NÖTR çoğuldur (vrata, usta gibi).',
+    noteEn: 'Plural-only: there is no singular. It ends in -a so it looks feminine, but it is NEUTER plural (like vrata and usta).',
+  },
+  wellbeing_030: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL — ponoć ve jesen ile aynı sınıf: velika ljubav (büyük aşk).',
+    noteEn: 'Ends in a consonant but is FEMININE — the same class as ponoć and jesen: velika ljubav (a great love).',
+  },
+  wellbeing_033: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -st ile biten soyut isimler (radost, bolest) hep dişildir.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -st (radost, bolest) are always feminine.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -180,6 +212,9 @@ const ANIMATE_IDS = new Set([
   'countries_018', // Srbin
   'countries_019', // Turčin
   'countries_020', // Stranac
+  // 3. madde, 3. parti: okul ve iş kişileri, hasta
+  ...['001', '029', '030', '040', '041', '042', '043', '044', '045', '046', '047', '049'].map((n) => `schoolwork_${n}`),
+  'wellbeing_011', // Pacijent
 ]);
 
 /**
@@ -195,6 +230,8 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   jobs_014: 'policajca', // kayan a
   animals_001: 'psa', // kayan a: pas → psa
   countries_020: 'stranca', // kayan a
+  schoolwork_047: 'pisca', // kayan a
+  schoolwork_049: 'kupca', // kayan a
 };
 
 /**
@@ -243,6 +280,20 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   freetime_017: 'hobiju',
   city_002: 'taksiju',
   city_010: 'centru', // kayan a
+  schoolwork_007: 'zadatku', // kayan a
+  schoolwork_031: 'sastanku', // kayan a
+  schoolwork_036: 'projektu', // kayan a (-at)
+  wellbeing_004: 'kašlju', // kayan a
+  wellbeing_021: 'ramenu', // -en genişlemesi (vreme gibi)
+  wellbeing_040: 'snu', // kayan a
+  kitchen_014: 'sirćetu', // -et genişlemesi
+  kitchen_017: 'maslacu', // a düşmez: -ac kuralının istisnası
+  kitchen_038: 'doručku', // kayan a
+  kitchen_039: 'ručku', // kayan a
+  clothing_019: 'dugmetu', // -et genişlemesi
+  technology_029: 'četki', // -tk-: ses değişimi yok (*četci)
+  journeys_017: 'polasku', // kayan a
+  journeys_018: 'dolasku', // kayan a
 };
 
 /**
@@ -279,6 +330,19 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   freetime_017: 'hobija',
   city_002: 'taksija',
   city_010: 'centra', // kayan a
+  schoolwork_007: 'zadatka', // kayan a
+  schoolwork_031: 'sastanka', // kayan a
+  schoolwork_036: 'projekta', // kayan a (-at)
+  wellbeing_004: 'kašlja', // kayan a
+  wellbeing_021: 'ramena', // -en genişlemesi
+  wellbeing_040: 'sna', // kayan a
+  kitchen_014: 'sirćeta', // -et genişlemesi
+  kitchen_017: 'maslaca', // a düşmez: -ac kuralının istisnası
+  kitchen_038: 'doručka', // kayan a
+  kitchen_039: 'ručka', // kayan a
+  clothing_019: 'dugmeta', // -et genişlemesi
+  journeys_017: 'polaska', // kayan a
+  journeys_018: 'dolaska', // kayan a
 };
 
 /**
@@ -317,6 +381,24 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   city_002: 'taksijem',
   city_010: 'centrom', // kayan a
   city_018: 'putem', // put → putem (*putom)
+  schoolwork_007: 'zadatkom', // kayan a
+  schoolwork_031: 'sastankom', // kayan a
+  schoolwork_036: 'projektom', // kayan a (-at)
+  wellbeing_004: 'kašljem', // kayan a
+  wellbeing_021: 'ramenom', // -en genişlemesi
+  wellbeing_040: 'snom', // kayan a
+  kitchen_014: 'sirćetom', // -et genişlemesi
+  kitchen_017: 'maslacem', // a düşmez: -ac kuralının istisnası
+  kitchen_038: 'doručkom', // kayan a
+  kitchen_039: 'ručkom', // kayan a
+  clothing_019: 'dugmetom', // -et genişlemesi
+  journeys_017: 'polaskom', // kayan a
+  journeys_018: 'dolaskom', // kayan a
+  journeys_019: 'autoputem', // put → putem gibi (*autoputom)
+  // Tek ünsüzlü gövdeli -i dişillerde norm -ju (yumuşama ile); -i de geçer ama
+  // ders kitaplarının verdiği biçim bu. -st gövdeliler (radost, bolest) -i'de kalır.
+  schoolwork_012: 'rečju',
+  wellbeing_030: 'ljubavlju',
 };
 
 function isNoun(wordId: string, category: string): boolean {

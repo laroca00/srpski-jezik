@@ -1,0 +1,124 @@
+import { explainFuture, futureAuxiliary, futurePhrase, fusedFuture, isSeparateFuture } from '@utils/future';
+import { CONJUGATIONS, PERSONS } from '@data/conjugationData';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import { FUTURE_QUIZ_MIN_PER_KIND, canAskFuture, generateGrammarQuiz } from '@services/quizService';
+import { getMessages } from '@/i18n';
+
+/**
+ * Bağımsız doğruluk tablosu: 90 fiilin kaynaşık gelecek zaman 1. tekili (fiil
+ * cümle başında: "Radiću sutra"). Kuraldan türetilmedi, dil bilgisinden
+ * yazıldı. -ći fiilleri ayrı yazılır (ići ću), jesti → ješću.
+ */
+const FUSED_JA: Record<string, string> = {
+  Biti: 'biću', Imati: 'imaću', Ići: 'ići ću', Jesti: 'ješću', Piti: 'piću', Spavati: 'spavaću', Raditi: 'radiću',
+  Živeti: 'živeću', Voleti: 'voleću', Znati: 'znaću', Razumeti: 'razumeću', Govoriti: 'govoriću', Učiti: 'učiću',
+  Čitati: 'čitaću', Pisati: 'pisaću', Videti: 'videću', Slušati: 'slušaću', Gledati: 'gledaću', Kupovati: 'kupovaću',
+  'Igrati se': 'igraću se', Doći: 'doći ću', 'Videti se': 'videću se', Želeti: 'želeću', Moći: 'moći ću',
+  Praviti: 'praviću', Hteti: 'hteću', Morati: 'moraću', Reći: 'reći ću', Dati: 'daću', Uzeti: 'uzeću',
+  Pitati: 'pitaću', Čekati: 'čekaću', Misliti: 'misliću', Putovati: 'putovaću', Otvoriti: 'otvoriću',
+  Zatvoriti: 'zatvoriću', Sedeti: 'sedeću', Stajati: 'stajaću', Kuvati: 'kuvaću', Plivati: 'plivaću',
+  Trčati: 'trčaću', Hodati: 'hodaću', Šetati: 'šetaću', Voziti: 'voziću', Leteti: 'leteću', Ustajati: 'ustajaću',
+  'Oblačiti se': 'oblačiću se', 'Tuširati se': 'tuširaću se', Prati: 'praću', Čistiti: 'čistiću',
+  Pomagati: 'pomagaću', Plaćati: 'plaćaću', Prodavati: 'prodavaću', Nositi: 'nosiću', Tražiti: 'tražiću',
+  Naći: 'naći ću', Izgubiti: 'izgubiću', Zvati: 'zvaću', Odgovoriti: 'odgovoriću', Objasniti: 'objasniću',
+  Početi: 'počeću', Završiti: 'završiću', Pevati: 'pevaću', Plesati: 'plesaću', Crtati: 'crtaću',
+  Svirati: 'sviraću', 'Odmarati se': 'odmaraću se', 'Buditi se': 'budiću se', Ostati: 'ostaću',
+  'Vratiti se': 'vratiću se', Ući: 'ući ću', Izaći: 'izaći ću', Otići: 'otići ću', Poslati: 'poslaću',
+  Dobiti: 'dobiću', Koristiti: 'koristiću', Pokazati: 'pokazaću', Zaboraviti: 'zaboraviću',
+  'Sećati se': 'sećaću se', Upoznati: 'upoznaću', 'Smejati se': 'smejaću se', Plakati: 'plakaću',
+  'Nadati se': 'nadaću se', Verovati: 'verovaću', 'Osećati se': 'osećaću se', Vežbati: 'vežbaću',
+  Studirati: 'studiraću', Doručkovati: 'doručkovaću', Ručati: 'ručaću', Večerati: 'večeraću',
+};
+
+/** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */
+const FULL: Record<string, string[]> = {
+  Raditi: ['radiću', 'radićeš', 'radiće', 'radićemo', 'radićete', 'radiće'],
+  Biti: ['biću', 'bićeš', 'biće', 'bićemo', 'bićete', 'biće'],
+  Ići: ['ići ću', 'ići ćeš', 'ići će', 'ići ćemo', 'ići ćete', 'ići će'],
+  Jesti: ['ješću', 'ješćeš', 'ješće', 'ješćemo', 'ješćete', 'ješće'],
+  'Igrati se': ['igraću se', 'igraćeš se', 'igraće se', 'igraćemo se', 'igraćete se', 'igraće se'],
+  Putovati: ['putovaću', 'putovaćeš', 'putovaće', 'putovaćemo', 'putovaćete', 'putovaće'],
+};
+
+const t = getMessages('tr');
+const entryOf = (infinitive: string) => CONJUGATIONS.find((entry) => entry.infinitive === infinitive)!;
+
+describe('gelecek zaman (futur I)', () => {
+  it('kısa yardımcı biçimler hteti çekiminden okunur: ću ćeš će ćemo ćete će', () => {
+    expect(PERSONS.map((item) => futureAuxiliary(item.person))).toEqual(['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će']);
+  });
+
+  it('tablo 90 fiilin tamamını kapsar', () => {
+    expect(Object.keys(FUSED_JA).sort()).toEqual(CONJUGATIONS.map((entry) => entry.infinitive).sort());
+  });
+
+  it('kural + veri bağımsız 1. tekil tablosunu birebir üretir', () => {
+    const mismatches = CONJUGATIONS.filter((entry) => fusedFuture(entry.wordId, entry.infinitive, 'ja') !== FUSED_JA[entry.infinitive]).map(
+      (entry) => `${entry.infinitive}: beklenen ${FUSED_JA[entry.infinitive]}, kural ${fusedFuture(entry.wordId, entry.infinitive, 'ja')}`,
+    );
+    expect(mismatches).toEqual([]);
+  });
+
+  it('altı kişi temsilci fiillerde doğru (ayrı yazım, ješću, dönüşlü)', () => {
+    for (const [infinitive, forms] of Object.entries(FULL)) {
+      const entry = entryOf(infinitive);
+      expect(PERSONS.map((item) => fusedFuture(entry.wordId, entry.infinitive, item.person))).toEqual(forms);
+    }
+  });
+
+  it('yardımcı önde: "ja ću raditi", dönüşlüde "ja ću se igrati"', () => {
+    expect(futurePhrase('ja', 'Raditi')).toBe('ja ću raditi');
+    expect(futurePhrase('mi', 'Putovati')).toBe('mi ćemo putovati');
+    expect(futurePhrase('ja', 'Igrati se')).toBe('ja ću se igrati');
+  });
+
+  it('"jesću" tuzağı: istisna kuraldan önce gelir', () => {
+    const jesti = entryOf('Jesti');
+    expect(fusedFuture(jesti.wordId, jesti.infinitive, 'ja')).toBe('ješću');
+    expect(isSeparateFuture('Ići')).toBe(true);
+    expect(isSeparateFuture('Piti')).toBe(false);
+  });
+
+  it('açıklama doğru dalı söyler', () => {
+    const raditi = entryOf('Raditi');
+    const ici = entryOf('Ići');
+    const jesti = entryOf('Jesti');
+    expect(explainFuture(t, raditi.wordId, raditi.infinitive, 'mi', 'auxiliary')).toBe(t.grammar.future.auxiliary('ćemo', 'raditi'));
+    expect(explainFuture(t, raditi.wordId, raditi.infinitive, 'ja', 'fused')).toBe(t.grammar.future.fused('raditi', 'radiću'));
+    expect(explainFuture(t, ici.wordId, ici.infinitive, 'ja', 'fused')).toBe(t.grammar.future.separate('ići', 'ići ću'));
+    expect(explainFuture(t, jesti.wordId, jesti.infinitive, 'ja', 'fused')).toBe(t.grammar.future.irregular('jesti', 'ješću'));
+  });
+
+  describe('soru üretimi', () => {
+    it('hteti ve moći sorulmaz, dönüşlü fiil yalnızca kaynaşık türde sorulur', () => {
+      const word = (serbian: string) => INITIAL_VOCABULARY.find((item) => item.serbian === serbian)!;
+      expect(canAskFuture(word('Hteti'), 'fused')).toBe(false);
+      expect(canAskFuture(word('Moći'), 'auxiliary')).toBe(false);
+      expect(canAskFuture(word('Igrati se'), 'auxiliary')).toBe(false);
+      expect(canAskFuture(word('Igrati se'), 'fused')).toBe(true);
+      expect(canAskFuture(word('Kuća'), 'fused')).toBe(false);
+    });
+
+    it('konu testi: 12 soru, iki türden en az 5\'er, cevap tablodaki biçim, şıklar tekil', () => {
+      const auxiliaries = new Set(['ću', 'ćeš', 'će', 'ćemo', 'ćete']);
+      for (let run = 0; run < 10; run++) {
+        const questions = generateGrammarQuiz('Future', { language: 'tr' }).flatMap((group) => group.questions);
+        expect(questions).toHaveLength(12);
+        const future = questions.filter((question) => question.type === 'future');
+        for (const question of future) {
+          expect(new Set(question.options).size).toBe(question.options.length);
+          expect(question.options).toContain(question.correctAnswer);
+        }
+        // Doğru/yanlış önermeye dönen sorular türünü kaybeder; kalanlarda iki tür de bulunur.
+        const sentences = questions.map((question) => question.contextSentence ?? '');
+        const fusedCount = sentences.filter((sentence) => sentence.includes('sutra. (')).length;
+        const auxCount = questions.length - fusedCount;
+        expect(fusedCount).toBeGreaterThanOrEqual(FUTURE_QUIZ_MIN_PER_KIND);
+        expect(auxCount).toBeGreaterThanOrEqual(FUTURE_QUIZ_MIN_PER_KIND);
+        for (const question of future.filter((item) => !(item.contextSentence ?? '').includes('sutra. ('))) {
+          expect(auxiliaries.has(question.correctAnswer)).toBe(true);
+        }
+      }
+    });
+  });
+});

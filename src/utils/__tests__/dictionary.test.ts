@@ -64,8 +64,9 @@ describe('searchDictionary', () => {
 
   it('ikinci dildeki karşılık yalnızca en sona düşer', () => {
     // "bread" Türkçe profilde Sırpça ya da Türkçe alanda geçmiyor, İngilizcede geçiyor.
+    // "Kifla" (bread roll) da yalnızca İngilizce alanda eşleşir; tam eşleşme önde.
     const results = searchDictionary(INITIAL_VOCABULARY, 'bread', 'tr');
-    expect(serbianOf(results)).toEqual(['Hleb']);
+    expect(serbianOf(results)).toEqual(['Hleb', 'Kifla']);
   });
 
   it('boş sorgu sonuç döndürmez', () => {
@@ -135,6 +136,38 @@ describe('çekimli biçimle arama', () => {
     expect(ids('banci')[0]).toBe('Banka');
     const banka = byWord('Banka');
     expect(findInflectedMatch(banka, 'banci')).toEqual({ form: 'banci', kind: 'locative' });
+  });
+
+  it('ismin genitivi yalın hâli bulur (ses değişimi yok: knjige; kayan a: polaska)', () => {
+    expect(ids('knjige')[0]).toBe('Knjiga');
+    expect(findInflectedMatch(byWord('Knjiga'), 'knjige')).toEqual({ form: 'knjige', kind: 'genitive' });
+    expect(ids('polaska')[0]).toBe('Polazak');
+    expect(ids('hleba')[0]).toBe('Hleb');
+    expect(ids('deteta')[0]).toBe('Dete');
+  });
+
+  it('ismin instrumentali yalın hâli bulur (-om / -em, kayan a, override)', () => {
+    expect(ids('ocem')[0]).toBe('Otac');
+    expect(findInflectedMatch(byWord('Otac'), 'ocem')).toEqual({ form: 'ocem', kind: 'instrumental' });
+    expect(ids('olovkom')[0]).toBe('Olovka');
+    expect(ids('autoputem')[0]).toBe('Autoput');
+    expect(ids('solju')[0]).toBe('So');
+  });
+
+  it('datif lokativ satırıyla bulunur (tekilde aynı biçim, ayrı satır yok)', () => {
+    expect(ids('majci')[0]).toBe('Majka');
+    expect(ids('četki')[0]).toBe('Četka');
+    const majka = byWord('Majka');
+    expect(findInflectedMatch(majka, 'majci')?.kind).toBe('locative');
+    expect(inflectedForms(majka).filter((entry) => entry.kind === 'dative')).toEqual([]);
+  });
+
+  it('her hâl isim başına en fazla bir satır verir ve yalın hâli tekrarlamaz (kişi isminde vokativ de)', () => {
+    const otac = byWord('Otac');
+    const kinds = inflectedForms(otac).map((entry) => entry.kind);
+    expect(kinds).toEqual(['accusative', 'locative', 'genitive', 'instrumental', 'vocative']);
+    expect(inflectedForms(otac).map((entry) => entry.form)).toEqual(['oca', 'ocu', 'oca', 'ocem', 'oče']);
+    expect(inflectedForms(byWord('Hleb')).some((entry) => entry.kind === 'vocative')).toBe(false);
   });
 
   it('düzensiz lokativ doğru kelimeyi bulur (stolu → masa, sayı olan Sto değil)', () => {

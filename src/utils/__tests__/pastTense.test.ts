@@ -8,7 +8,7 @@ import {
 import { CONJUGATIONS } from '@data/conjugationData';
 
 /**
- * Bağımsız doğruluk tablosu: 40 fiilin GERÇEK eril/dişil tekil ortacı.
+ * Bağımsız doğruluk tablosu: 90 fiilin GERÇEK eril/dişil tekil ortacı.
  * Kuraldan türetilmedi, dil bilgisinden yazıldı — testin değeri burada.
  */
 const TRUTH: Record<string, { mSg: string; fSg: string }> = {
@@ -52,6 +52,56 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   verbs_038: { mSg: 'stajao', fSg: 'stajala' },
   verbs_039: { mSg: 'kuvao', fSg: 'kuvala' },
   verbs_040: { mSg: 'plivao', fSg: 'plivala' },
+  actions_001: { mSg: 'trčao', fSg: 'trčala' },
+  actions_002: { mSg: 'hodao', fSg: 'hodala' },
+  actions_003: { mSg: 'šetao', fSg: 'šetala' },
+  actions_004: { mSg: 'vozio', fSg: 'vozila' },
+  actions_005: { mSg: 'leteo', fSg: 'letela' },
+  actions_006: { mSg: 'ustajao', fSg: 'ustajala' },
+  actions_007: { mSg: 'oblačio se', fSg: 'oblačila se' },
+  actions_008: { mSg: 'tuširao se', fSg: 'tuširala se' },
+  actions_009: { mSg: 'prao', fSg: 'prala' },
+  actions_010: { mSg: 'čistio', fSg: 'čistila' },
+  actions_011: { mSg: 'pomagao', fSg: 'pomagala' },
+  actions_012: { mSg: 'plaćao', fSg: 'plaćala' },
+  actions_013: { mSg: 'prodavao', fSg: 'prodavala' },
+  actions_014: { mSg: 'nosio', fSg: 'nosila' },
+  actions_015: { mSg: 'tražio', fSg: 'tražila' },
+  actions_016: { mSg: 'našao', fSg: 'našla' },
+  actions_017: { mSg: 'izgubio', fSg: 'izgubila' },
+  actions_018: { mSg: 'zvao', fSg: 'zvala' },
+  actions_019: { mSg: 'odgovorio', fSg: 'odgovorila' },
+  actions_020: { mSg: 'objasnio', fSg: 'objasnila' },
+  actions_021: { mSg: 'počeo', fSg: 'počela' },
+  actions_022: { mSg: 'završio', fSg: 'završila' },
+  actions_023: { mSg: 'pevao', fSg: 'pevala' },
+  actions_024: { mSg: 'plesao', fSg: 'plesala' },
+  actions_025: { mSg: 'crtao', fSg: 'crtala' },
+  actions_026: { mSg: 'svirao', fSg: 'svirala' },
+  actions_027: { mSg: 'odmarao se', fSg: 'odmarala se' },
+  actions_028: { mSg: 'budio se', fSg: 'budila se' },
+  actions_029: { mSg: 'ostao', fSg: 'ostala' },
+  actions_030: { mSg: 'vratio se', fSg: 'vratila se' },
+  actions_031: { mSg: 'ušao', fSg: 'ušla' },
+  actions_032: { mSg: 'izašao', fSg: 'izašla' },
+  actions_033: { mSg: 'otišao', fSg: 'otišla' },
+  actions_034: { mSg: 'poslao', fSg: 'poslala' },
+  actions_035: { mSg: 'dobio', fSg: 'dobila' },
+  actions_036: { mSg: 'koristio', fSg: 'koristila' },
+  actions_037: { mSg: 'pokazao', fSg: 'pokazala' },
+  actions_038: { mSg: 'zaboravio', fSg: 'zaboravila' },
+  actions_039: { mSg: 'sećao se', fSg: 'sećala se' },
+  actions_040: { mSg: 'upoznao', fSg: 'upoznala' },
+  actions_041: { mSg: 'smejao se', fSg: 'smejala se' },
+  actions_042: { mSg: 'plakao', fSg: 'plakala' },
+  actions_043: { mSg: 'nadao se', fSg: 'nadala se' },
+  actions_044: { mSg: 'verovao', fSg: 'verovala' },
+  actions_045: { mSg: 'osećao se', fSg: 'osećala se' },
+  actions_046: { mSg: 'vežbao', fSg: 'vežbala' },
+  actions_047: { mSg: 'studirao', fSg: 'studirala' },
+  actions_048: { mSg: 'doručkovao', fSg: 'doručkovala' },
+  actions_049: { mSg: 'ručao', fSg: 'ručala' },
+  actions_050: { mSg: 'večerao', fSg: 'večerala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -63,7 +113,7 @@ function participleOf(wordId: string) {
 }
 
 describe('geçmiş zaman ortacı (radni pridev)', () => {
-  it('40 fiilin tamamı kapsanır', () => {
+  it('90 fiilin tamamı kapsanır', () => {
     expect(Object.keys(TRUTH)).toHaveLength(CONJUGATIONS.length);
   });
 
@@ -73,10 +123,20 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 5 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 9 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(5);
-    expect(irregular.sort()).toEqual(['verbs_003', 'verbs_004', 'verbs_021', 'verbs_024', 'verbs_028']);
+    expect(irregular).toHaveLength(9);
+    expect(irregular.sort()).toEqual([
+      'actions_016', // Naći
+      'actions_031', // Ući
+      'actions_032', // Izaći
+      'actions_033', // Otići
+      'verbs_003',
+      'verbs_004',
+      'verbs_021',
+      'verbs_024',
+      'verbs_028',
+    ]);
   });
 
   describe('sinsi istisna: Jesti', () => {
@@ -91,7 +151,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
 
   describe('-ći ile biten fiiller', () => {
     it('kural uygulanamaz, istisnadan gelir', () => {
-      for (const id of ['verbs_003', 'verbs_021', 'verbs_024', 'verbs_028']) {
+      for (const id of ['verbs_003', 'verbs_021', 'verbs_024', 'verbs_028', 'actions_016', 'actions_031', 'actions_032', 'actions_033']) {
         expect(isParticipleIrregular(id)).toBe(true);
         expect(participleOf(id)).not.toBeNull();
       }
@@ -161,7 +221,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(5);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(9);
   });
 });
 

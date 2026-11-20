@@ -112,6 +112,9 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
     case 'locative':
     case 'genitive':
     case 'instrumental':
+    case 'dative':
+    case 'vocative':
+    case 'future':
     case 'adjective':
       return (
         <View style={styles.prompt}>
@@ -126,6 +129,12 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
                   ? copy.genitive
                 : question.type === 'instrumental'
                   ? copy.instrumental
+                : question.type === 'dative'
+                  ? copy.dative
+                : question.type === 'vocative'
+                  ? copy.vocative
+                : question.type === 'future'
+                  ? copy.future
                 : question.type === 'adjective'
                   ? copy.adjective
                   : copy.conjugation}

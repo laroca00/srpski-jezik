@@ -12,7 +12,10 @@ import type { Messages } from '@/i18n';
  * - -ac ile biten eril isimde "kayan a" düşer ve -em gelir (novac → novcem)
  * - nötr -o → -om (selo → selom), nötr -e → -em (more → morem)
  * - -a ile biten dişil (ve deda gibi -a'lı eril) → -om (škola → školom); ses değişimi YOK
- * - ünsüzle biten dişil → +i (jesen → jeseni); so → solju veride
+ * - ünsüzle biten dişil → +i (jesen → jeseni, radost → radosti). İki biçim de
+ *   doğru (-i / -ju): tek ünsüzlü gövdede norm -ju olduğu için so → solju,
+ *   reč → rečju, ljubav → ljubavlju veride. Bu sınıf instrumental quizinde
+ *   sorulmaz: "ljubavi" yanlış şık olarak çıkarsa aslında doğru olurdu.
  * - çoğul-only: nötr -a → -ima (vrata → vratima), dişil -e → -ama (pantalone → pantalonama);
  *   naočare → naočarima veride, lokativdeki gibi
  *

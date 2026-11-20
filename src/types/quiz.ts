@@ -20,6 +20,12 @@ export type QuizQuestionType =
   | 'genitive'
   /** Kalıp + boşluk ("Idem sa ___", "Pišem ___") → ismin instrumentali. */
   | 'instrumental'
+  /** Kalıp + boşluk ("Pomažem ___", "Idem prema ___") → ismin datifi. */
+  | 'dative'
+  /** Selam/teşekkür kalıbı + boşluk ("Zdravo, ___!") → ismin vokativi. */
+  | 'vocative'
+  /** Gelecek zaman: "Ona ___ raditi" (yardımcı) ya da "___ sutra. (mi)" (kaynaşık biçim). */
+  | 'future'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

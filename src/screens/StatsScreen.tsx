@@ -22,6 +22,9 @@ import { useLocale } from '@context/LocaleContext';
 import { categoryNameOf, localized } from '@utils/localize';
 import { usePremium } from '@context/PremiumContext';
 import { LockedFeature } from '@components/premium/LockedFeature';
+import { WordDonut } from '@components/stats/WordDonut';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import { newWordCount } from '@utils/donut';
 
 const RECENT_QUIZ_LIMIT = 5;
 
@@ -73,17 +76,18 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
         </View>
 
         <Label style={styles.sectionTitle}>{copy.study}</Label>
-        <View style={styles.statsGrid}>
-          <StatTile value={stats.wordsKnown} label={copy.wordsKnown} />
-          <StatTile value={stats.wordsLearning} label={copy.wordsLearning} />
-          {hasFullAccess && (
-            <>
-              <StatTile value={stats.quizzesTaken} label={copy.quizzes} />
-              <StatTile value={formatPercentage(t, stats.averageAccuracy)} label={copy.averageAccuracy} />
-              <StatTile value={stats.perfectQuizzes} label={copy.perfectQuizzes} />
-            </>
-          )}
-        </View>
+        <WordDonut
+          known={stats.wordsKnown}
+          learning={stats.wordsLearning}
+          fresh={newWordCount(INITIAL_VOCABULARY.length, stats.wordsKnown, stats.wordsLearning)}
+        />
+        {hasFullAccess && (
+          <View style={styles.statsGrid}>
+            <StatTile value={stats.quizzesTaken} label={copy.quizzes} />
+            <StatTile value={formatPercentage(t, stats.averageAccuracy)} label={copy.averageAccuracy} />
+            <StatTile value={stats.perfectQuizzes} label={copy.perfectQuizzes} />
+          </View>
+        )}
         {!hasFullAccess && <LockedFeature title={t.premium.lockedStats.title} body={t.premium.lockedStats.body} reason="stats" />}
 
         <Label style={styles.sectionTitle}>{copy.achievements(unlockedCount, achievements.length)}</Label>
