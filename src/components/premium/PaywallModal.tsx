@@ -6,10 +6,10 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize, hitSlop } from '@design/spacing';
-import { buttonBase } from '@design/components';
+import { buttonBase, buttonDisabled } from '@design/components';
 import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
-import { getOfferings, IS_TEST_STORE, type Offering } from '@services/purchaseService';
+import { getOfferings, isStoreAvailable, PurchaseCancelledError, PurchasePendingError, type Offering } from '@services/purchaseService';
 import { FREE_DAILY_LESSONS, FREE_DAILY_SPEAKING, type PaywallReason, type PlanId } from '@utils/premium';
 import type { Colors } from '@design/colors';
 import type { Messages } from '@/i18n';
@@ -30,11 +30,11 @@ interface PaywallModalProps {
 }
 
 /**
- * Mağaza bağlı değilken (test sürümü) satın alma yok: ödeme almadan "Pro'ya
- * geç" herkese bedava Pro demek olurdu. Bunun yerine aktivasyon kodu alanı
- * çıkar (hocalar, test edenler). Mağaza bağlanınca planlar geri gelir.
+ * Play Faturalandırma'nın olmadığı sürümde (Expo Go) satın alma yok: ödeme
+ * almadan "Pro'ya geç" herkese bedava Pro demek olurdu. Bunun yerine aktivasyon
+ * kodu alanı çıkar (hocalar, test edenler). APK/AAB'de planlar ve satın alma.
  */
-const CODE_ONLY = IS_TEST_STORE;
+const CODE_ONLY = !isStoreAvailable();
 
 function reasonText(t: Messages, reason: PaywallReason): string {
   const reasons = t.premium.reasons;
@@ -65,6 +65,8 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore, license, 
   const { t, language } = useLocale();
   const copy = t.premium;
   const [offerings, setOfferings] = useState<Offering[]>([]);
+  /** Mağaza cevap verdi ama plan yok (ürün henüz Play'de tanımlı değil ya da bağlantı yok). */
+  const [plansMissing, setPlansMissing] = useState(false);
   const [selected, setSelected] = useState<PlanId>('yearly');
   const [busy, setBusy] = useState(false);
   const [legalDoc, setLegalDoc] = useState<LegalDocumentId | null>(null);
@@ -72,8 +74,14 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore, license, 
   useEffect(() => {
     if (!reason) return;
     getOfferings(language)
-      .then(setOfferings)
-      .catch((error) => console.warn('[Paywall] Planlar okunamadı:', error));
+      .then((loaded) => {
+        setOfferings(loaded);
+        setPlansMissing(loaded.length === 0);
+      })
+      .catch((error) => {
+        console.warn('[Paywall] Planlar okunamadı:', error);
+        setPlansMissing(true);
+      });
   }, [reason, language]);
 
   const selectedOffering = offerings.find((offering) => offering.plan === selected);
@@ -86,6 +94,11 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore, license, 
       onClose();
       Alert.alert(copy.brand, trialDays > 0 ? copy.trialStarted(trialDays) : copy.purchased);
     } catch (error) {
+      if (error instanceof PurchaseCancelledError) return;
+      if (error instanceof PurchasePendingError) {
+        Alert.alert(copy.brand, copy.purchasePending);
+        return;
+      }
       console.warn('[Paywall] Satın alma başarısız:', error);
       Alert.alert(t.common.error, copy.purchaseFailed);
     } finally {
@@ -151,6 +164,7 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore, license, 
             </View>
           ) : (
           <View style={styles.plans} accessibilityRole="radiogroup">
+            {plansMissing && <Text style={styles.plansMissing}>{copy.plansUnavailable}</Text>}
             {offerings.map((offering) => {
               const isSelected = offering.plan === selected;
               return (
@@ -200,7 +214,7 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore, license, 
             <Text style={styles.trialTerms}>{copy.trialThen(trialDays, selectedOffering.priceLabel, copy.period[selected])}</Text>
           )}
           <Pressable
-            style={[buttonBase, buttonVariants.filled, styles.cta]}
+            style={[buttonBase, buttonVariants.filled, styles.cta, (busy || offerings.length === 0) && buttonDisabled]}
             onPress={handlePurchase}
             disabled={busy || offerings.length === 0}
             accessibilityRole="button"
@@ -233,6 +247,7 @@ export function PaywallModal({ reason, onClose, onPurchase, onRestore, license, 
 function createStyles(colors: Colors) {
   return {
     codeBlock: { gap: spacing.md, marginTop: spacing.lg },
+    plansMissing: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary, textAlign: 'center' as const },
     container: { flex: 1, backgroundColor: colors.background.primary },
     topBar: { flexDirection: 'row' as const, justifyContent: 'flex-end' as const, paddingHorizontal: spacing.md },
     close: { width: minTouchSize, height: minTouchSize, alignItems: 'center' as const, justifyContent: 'center' as const },

@@ -9,7 +9,11 @@ import { REWARDED_AD_UNIT_ID } from '@/config/ads';
  * dinamik import ile yüklenir. Modül yoksa çağıran kendi reklam sayfamızı
  * gösterir (HouseAdModal).
  */
-export type RewardedAdOutcome = 'rewarded' | 'dismissed' | 'failed';
+/**
+ * 'unavailable': reklam istenemez (AB/İngiltere'de onay yok); çağıran kendi
+ * sayfamızı gösterir, kullanıcı canı yine kazanabilir.
+ */
+export type RewardedAdOutcome = 'rewarded' | 'dismissed' | 'failed' | 'unavailable';
 
 export function isNativeAdsAvailable(): boolean {
   return Platform.OS !== 'web' && TurboModuleRegistry.get('RNGoogleMobileAdsRewardedModule') != null;
@@ -17,9 +21,39 @@ export function isNativeAdsAvailable(): boolean {
 
 let initialized: Promise<unknown> | null = null;
 
+/**
+ * AB/İngiltere için onay (Google UMP; AdMob orada sertifikalı onay yönetimi
+ * istiyor). Gerekiyorsa formu gösterir, gerekmiyorsa (ör. Türkiye) hemen döner.
+ * Reklam istenebilir mi döndürür; onay okunamazsa reklam istenmez.
+ */
+async function canRequestAds(ads: typeof import('react-native-google-mobile-ads')): Promise<boolean> {
+  try {
+    const info = await ads.AdsConsent.gatherConsent();
+    return info.canRequestAds;
+  } catch (error) {
+    console.warn('[rewardedAd] Reklam onayı alınamadı:', error);
+    return false;
+  }
+}
+
+/** Ayarlar'da "Reklam gizlilik tercihleri" gösterilmeli mi (onay gereken bölgede). */
+export async function adPrivacyOptionsRequired(): Promise<boolean> {
+  if (!isNativeAdsAvailable()) return false;
+  const ads = await import('react-native-google-mobile-ads');
+  const info = await ads.AdsConsent.getConsentInfo();
+  return info.privacyOptionsRequirementStatus === ads.AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
+}
+
+/** Kullanıcının reklam onayını değiştirebileceği Google formu. */
+export async function showAdPrivacyOptions(): Promise<void> {
+  const ads = await import('react-native-google-mobile-ads');
+  await ads.AdsConsent.showPrivacyOptionsForm();
+}
+
 /** Reklamı yükler ve gösterir; ödül kazanıldıysa 'rewarded'. Yalnızca isNativeAdsAvailable() true iken çağrılır. */
 export async function showRewardedAd(): Promise<RewardedAdOutcome> {
   const ads = await import('react-native-google-mobile-ads');
+  if (!(await canRequestAds(ads))) return 'unavailable';
   initialized ??= ads.default().initialize();
   await initialized;
 

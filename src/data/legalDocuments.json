@@ -25,7 +25,7 @@
         },
         {
           "heading": "Reklamlar",
-          "body": "Ücretsiz planda canların bittiğinde \"Reklam izle\" düğmesine basarsan Google AdMob bir ödüllü reklam gösterir ve izlediğinde 1 can kazanırsın. Reklam yalnızca sen bu düğmeye bastığında yüklenir; uygulamanın başka bir yerinde ağ reklamı yoktur. Uygulama kişiselleştirilmemiş reklam ister.\n\nReklamı göstermek için Google cihazının reklam kimliğini, IP adresini ve cihaz bilgilerini işleyebilir; bu işlem Google'ın gizlilik politikasına tabidir (policies.google.com/privacy). Öğrenme verilerin reklam sağlayıcısıyla paylaşılmaz. Reklam kimliğini cihazının ayarlarından sıfırlayabilir ya da silebilirsin. Pro planda reklam gösterilmez."
+          "body": "Ücretsiz planda canların bittiğinde \"Reklam izle\" düğmesine basarsan Google AdMob bir ödüllü reklam gösterir ve izlediğinde 1 can kazanırsın. Reklam yalnızca sen bu düğmeye bastığında yüklenir; uygulamanın başka bir yerinde ağ reklamı yoktur. Uygulama kişiselleştirilmemiş reklam ister.\n\nReklamı göstermek için Google cihazının reklam kimliğini, IP adresini ve cihaz bilgilerini işleyebilir; bu işlem Google'ın gizlilik politikasına tabidir (policies.google.com/privacy). Öğrenme verilerin reklam sağlayıcısıyla paylaşılmaz. Reklam kimliğini cihazının ayarlarından sıfırlayabilir ya da silebilirsin. Avrupa Ekonomik Alanı ve Birleşik Krallık'ta reklamdan önce Google'ın onay formu gösterilir; seçimini Ayarlar > Gizlilik ve yasal > Reklam gizlilik tercihleri'nden değiştirebilirsin. Onay vermezsen can yine kazanılabilir, reklam yerine uygulamanın kendi bekleme sayfası açılır. Pro planda reklam gösterilmez."
         },
         {
           "heading": "Ödemeler",
@@ -70,7 +70,7 @@
         },
         {
           "heading": "Ads",
-          "body": "On the free plan, when you run out of hearts and tap \"Watch an ad\", Google AdMob shows a rewarded ad and you earn 1 heart for watching it. An ad is loaded only when you tap that button; there are no network ads anywhere else in the app. The app requests non-personalised ads.\n\nTo show the ad, Google may process your device's advertising ID, IP address and device information, under Google's privacy policy (policies.google.com/privacy). Your learning data is not shared with the ad provider. You can reset or delete your advertising ID in your device settings. Pro shows no ads."
+          "body": "On the free plan, when you run out of hearts and tap \"Watch an ad\", Google AdMob shows a rewarded ad and you earn 1 heart for watching it. An ad is loaded only when you tap that button; there are no network ads anywhere else in the app. The app requests non-personalised ads.\n\nTo show the ad, Google may process your device's advertising ID, IP address and device information, under Google's privacy policy (policies.google.com/privacy). Your learning data is not shared with the ad provider. You can reset or delete your advertising ID in your device settings. In the European Economic Area and the UK, Google's consent form is shown before any ad; you can change your choice in Settings > Privacy & legal > Ad privacy choices. If you do not consent you can still earn the heart: the app's own waiting page opens instead of an ad. Pro shows no ads."
         },
         {
           "heading": "Payments",

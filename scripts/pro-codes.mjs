@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* global Buffer */
 /**
  * Pro aktivasyon kodu üretir (bkz. src/utils/license.ts).
  *
