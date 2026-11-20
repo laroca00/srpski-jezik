@@ -108,6 +108,29 @@ const TRUTH: Record<string, string> = {
   city_006: 'mostu', city_007: 'trgu', city_008: 'zgradi', city_009: 'crkvi', city_010: 'centru',
   city_011: 'semaforu', city_012: 'raskrsnici', city_013: 'parkingu', city_014: 'saobraćaju', city_015: 'trotoaru',
   city_016: 'ulazu', city_017: 'izlazu', city_018: 'putu', city_019: 'gužvi', city_020: 'sedištu',
+
+  // Okul/iş ve sağlık/duygu: kayan a (zadatku, sastanku, projektu, kašlju, snu, rancu), ramenu, leđima; ses değişimi (gramatici, tuzi, brizi).
+  schoolwork_001: 'učeniku', schoolwork_002: 'učenici', schoolwork_003: 'razredu', schoolwork_004: 'učionici', schoolwork_005: 'času',
+  schoolwork_006: 'lekciji', schoolwork_007: 'zadatku', schoolwork_008: 'ispitu', schoolwork_009: 'oceni', schoolwork_010: 'pitanju',
+  schoolwork_011: 'odgovoru', schoolwork_012: 'reči', schoolwork_013: 'rečenici', schoolwork_014: 'rečniku', schoolwork_015: 'gramatici',
+  schoolwork_016: 'papiru', schoolwork_017: 'tabli', schoolwork_018: 'gumici', schoolwork_019: 'lenjiru', schoolwork_020: 'rancu',
+  schoolwork_021: 'raspustu', schoolwork_022: 'predmetu', schoolwork_023: 'istoriji', schoolwork_024: 'matematici', schoolwork_025: 'geografiji',
+  schoolwork_026: 'fizici', schoolwork_027: 'hemiji', schoolwork_028: 'diplomi', schoolwork_029: 'direktoru', schoolwork_030: 'šefu',
+  schoolwork_031: 'sastanku', schoolwork_032: 'plati', schoolwork_033: 'ugovoru', schoolwork_034: 'firmi', schoolwork_035: 'iskustvu',
+  schoolwork_036: 'projektu', schoolwork_037: 'pauzi', schoolwork_038: 'smeni', schoolwork_039: 'penziji', schoolwork_040: 'inženjeru',
+  schoolwork_041: 'advokatu', schoolwork_042: 'programeru', schoolwork_043: 'novinaru', schoolwork_044: 'zubaru', schoolwork_045: 'pilotu',
+  schoolwork_046: 'seljaku', schoolwork_047: 'piscu', schoolwork_048: 'konobarici', schoolwork_049: 'kupcu', schoolwork_050: 'sekretarici',
+
+  wellbeing_001: 'bolu', wellbeing_002: 'prehladi', wellbeing_003: 'gripu', wellbeing_004: 'kašlju', wellbeing_005: 'groznici',
+  wellbeing_006: 'alergiji', wellbeing_007: 'tableti', wellbeing_008: 'sirupu', wellbeing_009: 'flasteru', wellbeing_010: 'zavoju',
+  wellbeing_011: 'pacijentu', wellbeing_012: 'ordinaciji', wellbeing_013: 'terminu', wellbeing_014: 'toplomeru', wellbeing_015: 'povredi',
+  wellbeing_016: 'rani', wellbeing_017: 'bolesti', wellbeing_018: 'stomaku', wellbeing_019: 'grlu', wellbeing_020: 'leđima',
+  wellbeing_021: 'ramenu', wellbeing_022: 'licu', wellbeing_023: 'prstu', wellbeing_024: 'kolenu', wellbeing_025: 'koži',
+  wellbeing_026: 'vratu', wellbeing_027: 'osmehu', wellbeing_028: 'suzi', wellbeing_029: 'strahu', wellbeing_030: 'ljubavi',
+  wellbeing_031: 'sreći', wellbeing_032: 'tuzi', wellbeing_033: 'radosti', wellbeing_034: 'ljutnji', wellbeing_035: 'osećaju',
+  wellbeing_036: 'brizi', wellbeing_037: 'nadi', wellbeing_038: 'miru', wellbeing_039: 'stresu', wellbeing_040: 'snu',
+  wellbeing_041: 'umoru', wellbeing_042: 'raspoloženju', wellbeing_043: 'vežbi', wellbeing_044: 'teretani', wellbeing_045: 'dijeti',
+  wellbeing_046: 'vitaminu', wellbeing_047: 'težini', wellbeing_048: 'visini', wellbeing_049: 'masaži', wellbeing_050: 'glavobolji',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -139,7 +162,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(39);
+    expect(overridden).toHaveLength(45);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

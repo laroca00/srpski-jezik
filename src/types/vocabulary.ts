@@ -27,7 +27,9 @@ export type VocabularyCategoryId =
   | 'timewords'
   | 'connectors'
   | 'actions'
-  | 'qualities';
+  | 'qualities'
+  | 'schoolwork'
+  | 'wellbeing';
 
 export type VocabularyLevel = 'A1';
 

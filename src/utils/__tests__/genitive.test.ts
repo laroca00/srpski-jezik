@@ -116,6 +116,29 @@ const TRUTH: Record<string, string> = {
   city_006: 'mosta', city_007: 'trga', city_008: 'zgrade', city_009: 'crkve', city_010: 'centra',
   city_011: 'semafora', city_012: 'raskrsnice', city_013: 'parkinga', city_014: 'saobraćaja', city_015: 'trotoara',
   city_016: 'ulaza', city_017: 'izlaza', city_018: 'puta', city_019: 'gužve', city_020: 'sedišta',
+
+  // Okul/iş ve sağlık/duygu: kayan a (zadatka, projekta, kašlja, sna, pisca), ramena, leđa; ses değişimi YOK (gramatike, tuge).
+  schoolwork_001: 'učenika', schoolwork_002: 'učenice', schoolwork_003: 'razreda', schoolwork_004: 'učionice', schoolwork_005: 'časa',
+  schoolwork_006: 'lekcije', schoolwork_007: 'zadatka', schoolwork_008: 'ispita', schoolwork_009: 'ocene', schoolwork_010: 'pitanja',
+  schoolwork_011: 'odgovora', schoolwork_012: 'reči', schoolwork_013: 'rečenice', schoolwork_014: 'rečnika', schoolwork_015: 'gramatike',
+  schoolwork_016: 'papira', schoolwork_017: 'table', schoolwork_018: 'gumice', schoolwork_019: 'lenjira', schoolwork_020: 'ranca',
+  schoolwork_021: 'raspusta', schoolwork_022: 'predmeta', schoolwork_023: 'istorije', schoolwork_024: 'matematike', schoolwork_025: 'geografije',
+  schoolwork_026: 'fizike', schoolwork_027: 'hemije', schoolwork_028: 'diplome', schoolwork_029: 'direktora', schoolwork_030: 'šefa',
+  schoolwork_031: 'sastanka', schoolwork_032: 'plate', schoolwork_033: 'ugovora', schoolwork_034: 'firme', schoolwork_035: 'iskustva',
+  schoolwork_036: 'projekta', schoolwork_037: 'pauze', schoolwork_038: 'smene', schoolwork_039: 'penzije', schoolwork_040: 'inženjera',
+  schoolwork_041: 'advokata', schoolwork_042: 'programera', schoolwork_043: 'novinara', schoolwork_044: 'zubara', schoolwork_045: 'pilota',
+  schoolwork_046: 'seljaka', schoolwork_047: 'pisca', schoolwork_048: 'konobarice', schoolwork_049: 'kupca', schoolwork_050: 'sekretarice',
+
+  wellbeing_001: 'bola', wellbeing_002: 'prehlade', wellbeing_003: 'gripa', wellbeing_004: 'kašlja', wellbeing_005: 'groznice',
+  wellbeing_006: 'alergije', wellbeing_007: 'tablete', wellbeing_008: 'sirupa', wellbeing_009: 'flastera', wellbeing_010: 'zavoja',
+  wellbeing_011: 'pacijenta', wellbeing_012: 'ordinacije', wellbeing_013: 'termina', wellbeing_014: 'toplomera', wellbeing_015: 'povrede',
+  wellbeing_016: 'rane', wellbeing_017: 'bolesti', wellbeing_018: 'stomaka', wellbeing_019: 'grla', wellbeing_020: 'leđa',
+  wellbeing_021: 'ramena', wellbeing_022: 'lica', wellbeing_023: 'prsta', wellbeing_024: 'kolena', wellbeing_025: 'kože',
+  wellbeing_026: 'vrata', wellbeing_027: 'osmeha', wellbeing_028: 'suze', wellbeing_029: 'straha', wellbeing_030: 'ljubavi',
+  wellbeing_031: 'sreće', wellbeing_032: 'tuge', wellbeing_033: 'radosti', wellbeing_034: 'ljutnje', wellbeing_035: 'osećaja',
+  wellbeing_036: 'brige', wellbeing_037: 'nade', wellbeing_038: 'mira', wellbeing_039: 'stresa', wellbeing_040: 'sna',
+  wellbeing_041: 'umora', wellbeing_042: 'raspoloženja', wellbeing_043: 'vežbe', wellbeing_044: 'teretane', wellbeing_045: 'dijete',
+  wellbeing_046: 'vitamina', wellbeing_047: 'težine', wellbeing_048: 'visine', wellbeing_049: 'masaže', wellbeing_050: 'glavobolje',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

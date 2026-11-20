@@ -158,6 +158,29 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   city_006: 'most', city_007: 'trg', city_008: 'zgradu', city_009: 'crkvu', city_010: 'centar',
   city_011: 'semafor', city_012: 'raskrsnicu', city_013: 'parking', city_014: 'saobraćaj', city_015: 'trotoar',
   city_016: 'ulaz', city_017: 'izlaz', city_018: 'put', city_019: 'gužvu', city_020: 'sedište',
+
+  // Okul/iş ve sağlık/duygu isimleri: canlı eril (učenika, šefa), kayan a (pisca, kupca), leđa değişmez.
+  schoolwork_001: 'učenika', schoolwork_002: 'učenicu', schoolwork_003: 'razred', schoolwork_004: 'učionicu', schoolwork_005: 'čas',
+  schoolwork_006: 'lekciju', schoolwork_007: 'zadatak', schoolwork_008: 'ispit', schoolwork_009: 'ocenu', schoolwork_010: 'pitanje',
+  schoolwork_011: 'odgovor', schoolwork_012: 'reč', schoolwork_013: 'rečenicu', schoolwork_014: 'rečnik', schoolwork_015: 'gramatiku',
+  schoolwork_016: 'papir', schoolwork_017: 'tablu', schoolwork_018: 'gumicu', schoolwork_019: 'lenjir', schoolwork_020: 'ranac',
+  schoolwork_021: 'raspust', schoolwork_022: 'predmet', schoolwork_023: 'istoriju', schoolwork_024: 'matematiku', schoolwork_025: 'geografiju',
+  schoolwork_026: 'fiziku', schoolwork_027: 'hemiju', schoolwork_028: 'diplomu', schoolwork_029: 'direktora', schoolwork_030: 'šefa',
+  schoolwork_031: 'sastanak', schoolwork_032: 'platu', schoolwork_033: 'ugovor', schoolwork_034: 'firmu', schoolwork_035: 'iskustvo',
+  schoolwork_036: 'projekat', schoolwork_037: 'pauzu', schoolwork_038: 'smenu', schoolwork_039: 'penziju', schoolwork_040: 'inženjera',
+  schoolwork_041: 'advokata', schoolwork_042: 'programera', schoolwork_043: 'novinara', schoolwork_044: 'zubara', schoolwork_045: 'pilota',
+  schoolwork_046: 'seljaka', schoolwork_047: 'pisca', schoolwork_048: 'konobaricu', schoolwork_049: 'kupca', schoolwork_050: 'sekretaricu',
+
+  wellbeing_001: 'bol', wellbeing_002: 'prehladu', wellbeing_003: 'grip', wellbeing_004: 'kašalj', wellbeing_005: 'groznicu',
+  wellbeing_006: 'alergiju', wellbeing_007: 'tabletu', wellbeing_008: 'sirup', wellbeing_009: 'flaster', wellbeing_010: 'zavoj',
+  wellbeing_011: 'pacijenta', wellbeing_012: 'ordinaciju', wellbeing_013: 'termin', wellbeing_014: 'toplomer', wellbeing_015: 'povredu',
+  wellbeing_016: 'ranu', wellbeing_017: 'bolest', wellbeing_018: 'stomak', wellbeing_019: 'grlo', wellbeing_020: 'leđa',
+  wellbeing_021: 'rame', wellbeing_022: 'lice', wellbeing_023: 'prst', wellbeing_024: 'koleno', wellbeing_025: 'kožu',
+  wellbeing_026: 'vrat', wellbeing_027: 'osmeh', wellbeing_028: 'suzu', wellbeing_029: 'strah', wellbeing_030: 'ljubav',
+  wellbeing_031: 'sreću', wellbeing_032: 'tugu', wellbeing_033: 'radost', wellbeing_034: 'ljutnju', wellbeing_035: 'osećaj',
+  wellbeing_036: 'brigu', wellbeing_037: 'nadu', wellbeing_038: 'mir', wellbeing_039: 'stres', wellbeing_040: 'san',
+  wellbeing_041: 'umor', wellbeing_042: 'raspoloženje', wellbeing_043: 'vežbu', wellbeing_044: 'teretanu', wellbeing_045: 'dijetu',
+  wellbeing_046: 'vitamin', wellbeing_047: 'težinu', wellbeing_048: 'visinu', wellbeing_049: 'masažu', wellbeing_050: 'glavobolju',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');
@@ -190,6 +213,12 @@ describe('akuzatif', () => {
       return !tokens.includes(ruleAccusative(id));
     });
     expect(broken).toEqual([]);
+  });
+
+  it('okul/iş ve sağlık/duygu kategorilerinin bütün isimleri ikinci tabloda', () => {
+    const newCategoryNouns = INITIAL_VOCABULARY.filter((word) => word.category === 'schoolwork' || word.category === 'wellbeing');
+    expect(newCategoryNouns).toHaveLength(100);
+    expect(newCategoryNouns.filter((word) => !(word.id in NEW_NOUNS_TRUTH)).map((word) => word.id)).toEqual([]);
   });
 
   it('8-10. ünite isimlerinde kural + veri bağımsız tabloyu birebir üretir', () => {

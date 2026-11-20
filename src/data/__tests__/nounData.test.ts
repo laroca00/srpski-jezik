@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 import type { Gender } from '@/types/grammar';
 
 /**
- * Bağımsız doğruluk tablosu: 338 A1 isminin GERÇEK cinsiyeti.
+ * Bağımsız doğruluk tablosu: 438 A1 isminin GERÇEK cinsiyeti.
  *
  * Bu tablo kuraldan türetilmedi, dil bilgisinden yazıldı — testin değeri tam
  * olarak burada: kural + istisna listesi bu tabloyu birebir üretebiliyor mu?
@@ -104,6 +104,29 @@ const TRUTH: Record<string, Gender> = {
   city_006: 'm', city_007: 'm', city_008: 'f', city_009: 'f', city_010: 'm',
   city_011: 'm', city_012: 'f', city_013: 'm', city_014: 'm', city_015: 'm',
   city_016: 'm', city_017: 'm', city_018: 'm', city_019: 'f', city_020: 'n',
+
+  // 3. madde, 3. parti: reč, bolest, ljubav, radost ünsüzle biten dişil; leđa nötr çoğul.
+  schoolwork_001: 'm', schoolwork_002: 'f', schoolwork_003: 'm', schoolwork_004: 'f', schoolwork_005: 'm',
+  schoolwork_006: 'f', schoolwork_007: 'm', schoolwork_008: 'm', schoolwork_009: 'f', schoolwork_010: 'n',
+  schoolwork_011: 'm', schoolwork_012: 'f', schoolwork_013: 'f', schoolwork_014: 'm', schoolwork_015: 'f',
+  schoolwork_016: 'm', schoolwork_017: 'f', schoolwork_018: 'f', schoolwork_019: 'm', schoolwork_020: 'm',
+  schoolwork_021: 'm', schoolwork_022: 'm', schoolwork_023: 'f', schoolwork_024: 'f', schoolwork_025: 'f',
+  schoolwork_026: 'f', schoolwork_027: 'f', schoolwork_028: 'f', schoolwork_029: 'm', schoolwork_030: 'm',
+  schoolwork_031: 'm', schoolwork_032: 'f', schoolwork_033: 'm', schoolwork_034: 'f', schoolwork_035: 'n',
+  schoolwork_036: 'm', schoolwork_037: 'f', schoolwork_038: 'f', schoolwork_039: 'f', schoolwork_040: 'm',
+  schoolwork_041: 'm', schoolwork_042: 'm', schoolwork_043: 'm', schoolwork_044: 'm', schoolwork_045: 'm',
+  schoolwork_046: 'm', schoolwork_047: 'm', schoolwork_048: 'f', schoolwork_049: 'm', schoolwork_050: 'f',
+
+  wellbeing_001: 'm', wellbeing_002: 'f', wellbeing_003: 'm', wellbeing_004: 'm', wellbeing_005: 'f',
+  wellbeing_006: 'f', wellbeing_007: 'f', wellbeing_008: 'm', wellbeing_009: 'm', wellbeing_010: 'm',
+  wellbeing_011: 'm', wellbeing_012: 'f', wellbeing_013: 'm', wellbeing_014: 'm', wellbeing_015: 'f',
+  wellbeing_016: 'f', wellbeing_017: 'f', wellbeing_018: 'm', wellbeing_019: 'n', wellbeing_020: 'n',
+  wellbeing_021: 'n', wellbeing_022: 'n', wellbeing_023: 'm', wellbeing_024: 'n', wellbeing_025: 'f',
+  wellbeing_026: 'm', wellbeing_027: 'm', wellbeing_028: 'f', wellbeing_029: 'm', wellbeing_030: 'f',
+  wellbeing_031: 'f', wellbeing_032: 'f', wellbeing_033: 'f', wellbeing_034: 'f', wellbeing_035: 'm',
+  wellbeing_036: 'f', wellbeing_037: 'f', wellbeing_038: 'm', wellbeing_039: 'm', wellbeing_040: 'm',
+  wellbeing_041: 'm', wellbeing_042: 'n', wellbeing_043: 'f', wellbeing_044: 'f', wellbeing_045: 'f',
+  wellbeing_046: 'm', wellbeing_047: 'f', wellbeing_048: 'f', wellbeing_049: 'f', wellbeing_050: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -136,8 +159,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('338 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(338);
+    it('438 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(438);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -151,14 +174,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(325);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(13);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(420);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(18);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 13 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(13);
+    it('tam olarak 18 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(18);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

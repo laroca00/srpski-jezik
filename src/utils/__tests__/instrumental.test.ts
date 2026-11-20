@@ -116,6 +116,29 @@ const TRUTH: Record<string, string> = {
   city_006: 'mostom', city_007: 'trgom', city_008: 'zgradom', city_009: 'crkvom', city_010: 'centrom',
   city_011: 'semaforom', city_012: 'raskrsnicom', city_013: 'parkingom', city_014: 'saobraćajem', city_015: 'trotoarom',
   city_016: 'ulazom', city_017: 'izlazom', city_018: 'putem', city_019: 'gužvom', city_020: 'sedištem',
+
+  // Okul/iş ve sağlık/duygu: -em (zavojem, osećajem, rancem, piscem, kašljem), kayan a (zadatkom, snom), ramenom, leđima; ünsüzle biten dişil -i (reči, bolesti, ljubavi, radosti).
+  schoolwork_001: 'učenikom', schoolwork_002: 'učenicom', schoolwork_003: 'razredom', schoolwork_004: 'učionicom', schoolwork_005: 'časom',
+  schoolwork_006: 'lekcijom', schoolwork_007: 'zadatkom', schoolwork_008: 'ispitom', schoolwork_009: 'ocenom', schoolwork_010: 'pitanjem',
+  schoolwork_011: 'odgovorom', schoolwork_012: 'reči', schoolwork_013: 'rečenicom', schoolwork_014: 'rečnikom', schoolwork_015: 'gramatikom',
+  schoolwork_016: 'papirom', schoolwork_017: 'tablom', schoolwork_018: 'gumicom', schoolwork_019: 'lenjirom', schoolwork_020: 'rancem',
+  schoolwork_021: 'raspustom', schoolwork_022: 'predmetom', schoolwork_023: 'istorijom', schoolwork_024: 'matematikom', schoolwork_025: 'geografijom',
+  schoolwork_026: 'fizikom', schoolwork_027: 'hemijom', schoolwork_028: 'diplomom', schoolwork_029: 'direktorom', schoolwork_030: 'šefom',
+  schoolwork_031: 'sastankom', schoolwork_032: 'platom', schoolwork_033: 'ugovorom', schoolwork_034: 'firmom', schoolwork_035: 'iskustvom',
+  schoolwork_036: 'projektom', schoolwork_037: 'pauzom', schoolwork_038: 'smenom', schoolwork_039: 'penzijom', schoolwork_040: 'inženjerom',
+  schoolwork_041: 'advokatom', schoolwork_042: 'programerom', schoolwork_043: 'novinarom', schoolwork_044: 'zubarom', schoolwork_045: 'pilotom',
+  schoolwork_046: 'seljakom', schoolwork_047: 'piscem', schoolwork_048: 'konobaricom', schoolwork_049: 'kupcem', schoolwork_050: 'sekretaricom',
+
+  wellbeing_001: 'bolom', wellbeing_002: 'prehladom', wellbeing_003: 'gripom', wellbeing_004: 'kašljem', wellbeing_005: 'groznicom',
+  wellbeing_006: 'alergijom', wellbeing_007: 'tabletom', wellbeing_008: 'sirupom', wellbeing_009: 'flasterom', wellbeing_010: 'zavojem',
+  wellbeing_011: 'pacijentom', wellbeing_012: 'ordinacijom', wellbeing_013: 'terminom', wellbeing_014: 'toplomerom', wellbeing_015: 'povredom',
+  wellbeing_016: 'ranom', wellbeing_017: 'bolesti', wellbeing_018: 'stomakom', wellbeing_019: 'grlom', wellbeing_020: 'leđima',
+  wellbeing_021: 'ramenom', wellbeing_022: 'licem', wellbeing_023: 'prstom', wellbeing_024: 'kolenom', wellbeing_025: 'kožom',
+  wellbeing_026: 'vratom', wellbeing_027: 'osmehom', wellbeing_028: 'suzom', wellbeing_029: 'strahom', wellbeing_030: 'ljubavi',
+  wellbeing_031: 'srećom', wellbeing_032: 'tugom', wellbeing_033: 'radosti', wellbeing_034: 'ljutnjom', wellbeing_035: 'osećajem',
+  wellbeing_036: 'brigom', wellbeing_037: 'nadom', wellbeing_038: 'mirom', wellbeing_039: 'stresom', wellbeing_040: 'snom',
+  wellbeing_041: 'umorom', wellbeing_042: 'raspoloženjem', wellbeing_043: 'vežbom', wellbeing_044: 'teretanom', wellbeing_045: 'dijetom',
+  wellbeing_046: 'vitaminom', wellbeing_047: 'težinom', wellbeing_048: 'visinom', wellbeing_049: 'masažom', wellbeing_050: 'glavoboljom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

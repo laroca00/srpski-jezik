@@ -328,6 +328,28 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Uzun, dar, dolu, ilginç, tatlı, sarı',
     description_en: 'Tall, narrow, full, interesting, sweet, yellow',
   },
+  {
+    id: 'schoolwork',
+    name_sr: 'Škola i posao',
+    name_tr: 'Okul ve İş',
+    name_en: 'School and Work',
+    icon: 'school-outline',
+    color: '#5A6B3A',
+    wordCount: 50,
+    description_tr: 'Ders, sınav, toplantı, maaş, mühendis',
+    description_en: 'Lessons, exams, meetings, pay, engineers',
+  },
+  {
+    id: 'wellbeing',
+    name_sr: 'Zdravlje i osećanja',
+    name_tr: 'Sağlık ve Duygular',
+    name_en: 'Health and Feelings',
+    icon: 'heart-outline',
+    color: '#7A3B5A',
+    wordCount: 50,
+    description_tr: 'Ağrı, grip, hap, sırt, sevinç, korku, umut',
+    description_en: 'Pain, flu, pills, back, joy, fear, hope',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>
