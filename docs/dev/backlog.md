@@ -31,3 +31,5 @@
   - Güncel sayılar: 982 kelime, 35 kategori, 29 ünite, 192 ders, 39 test dosyası, 1547 test. `CLAUDE.md` hâlâ depoda yok (`.gitignore`'da), sayaç satırı güncellenemedi.
   - Karar: kuyruk boşken sahibin onayı olmadan büyük özellik açılmadı; yalnızca önceki turun yazılı önerisi (düşük risk, veri + test) yapıldı. Sonraki turlar için yeni madde eklenmedi; sahip yeni iş isterse bu dosyaya `- [ ]` satırı eklemeli.
   - Sahibin bakması gereken: 22-27. ünitelerin tekrar quizlerinde artık genitiv/instrumental/datif kişi soruları da çıkıyor (önceden yalnızca cinsiyet). LocativeScreen "na" listesini tümüyle gösteriyor; 11 yeni yerle liste uzadı (cihazda görülmedi).
+- **Tur 5 (20 Kasım):** Kuyruk boş (9/9), `main` değişmemiş; yeni iş açılmadı (tur 4'ün kararı geçerli). Dal yeşil doğrulandı: type-check, lint, 1547/1547 test. PR #13 açıklaması günceldi, değiştirilmedi.
+  - Bulgu: taze klonda yerel git kimliği önceden "Claude <noreply@anthropic.com>" olarak ayarlı geliyor; tur 2'deki yanlış yazarlı commit'lerin kaynağı bu. Her tur commit'ten önce kimliği laroca00 olarak **üzerine yazmalı** (yalnızca "ayarlı değilse" değil). Sahip ortam kurulumunda bunu düzeltebilir.
