@@ -6,9 +6,9 @@ import { STORIES } from '@data/storyData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('27 ünite ve 181 ders içerir', () => {
+  it('27 ünite ve 188 ders içerir', () => {
     expect(UNITS).toHaveLength(27);
-    expect(ALL_LESSONS).toHaveLength(181);
+    expect(ALL_LESSONS).toHaveLength(188);
   });
 
   it('ders id\'leri benzersizdir', () => {

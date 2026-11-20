@@ -1167,6 +1167,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('counting', 31, 40),
       },
+      storyLesson('u18_story', 's_grandma_market', ['counting_014', 'counting_002', 'counting_019', 'counting_021', 'counting_032', 'counting_031', 'counting_037']),
       {
         id: 'u18_l7',
         titleTr: 'Ünite 18 Tekrarı',
@@ -1259,6 +1260,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('connectors', 22, 30),
       },
+      storyLesson('u19_story', 's_late_bus', ['timewords_003', 'timewords_015', 'timewords_012', 'connectors_027', 'connectors_022', 'connectors_023', 'connectors_012']),
       {
         id: 'u19_l9',
         titleTr: 'Ünite 19 Tekrarı',
@@ -1341,6 +1343,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('actions', 46, 50),
       },
+      storyLesson('u20_story', 's_saturday', ['actions_008', 'actions_007', 'actions_010', 'actions_011', 'actions_001', 'actions_026', 'actions_027']),
       {
         id: 'u20_l8',
         titleTr: 'Ünite 20 Tekrarı',
@@ -1415,6 +1418,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('qualities', 42, 50),
       },
+      storyLesson('u21_story', 's_sisters', ['qualities_001', 'qualities_009', 'qualities_002', 'qualities_010', 'qualities_034', 'qualities_025', 'qualities_033', 'qualities_026', 'qualities_030', 'qualities_029', 'qualities_022']),
       {
         id: 'u21_l7',
         titleTr: 'Ünite 21 Tekrarı',
@@ -1637,6 +1641,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('kitchen', 43, 50),
       },
+      storyLesson('u24_story', 's_sunday_lunch', ['kitchen_001', 'kitchen_013', 'kitchen_014', 'kitchen_037', 'kitchen_035', 'kitchen_043', 'kitchen_024', 'kitchen_029']),
       {
         id: 'u24_l7',
         titleTr: 'Ünite 24 Tekrarı',
@@ -1711,6 +1716,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('clothing', 44, 50),
       },
+      storyLesson('u25_story', 's_new_coat', ['clothing_004', 'clothing_037', 'clothing_030', 'clothing_029', 'clothing_044', 'clothing_005', 'clothing_006']),
       {
         id: 'u25_l7',
         titleTr: 'Ünite 25 Tekrarı',
@@ -1785,6 +1791,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('technology', 39, 50),
       },
+      storyLesson('u26_story', 's_no_power', ['technology_022', 'technology_008', 'technology_006', 'technology_005', 'technology_042', 'technology_032']),
       {
         id: 'u26_l7',
         titleTr: 'Ünite 26 Tekrarı',
