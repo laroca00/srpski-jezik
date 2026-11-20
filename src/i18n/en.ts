@@ -936,7 +936,7 @@ export const en: Messages = {
     feminineTitle: 'Feminine in -a: -om',
     feminineDescription: 'The -a is replaced by -om. The locative’s sound change does not happen here: majka → majkom.',
     feminineOtherTitle: 'Feminine in a consonant: -i',
-    feminineOtherDescription: 'Add -i. Trap: so → solju.',
+    feminineOtherDescription: 'Add -i (jesen → jeseni, radost → radosti). Some take -ju instead: so → solju, ljubav → ljubavlju, reč → rečju.',
     irregularTitle: 'Trap: irregular forms',
     irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Most were irregular in the other cases too.',
   },

@@ -395,6 +395,10 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   journeys_017: 'polaskom', // kayan a
   journeys_018: 'dolaskom', // kayan a
   journeys_019: 'autoputem', // put → putem gibi (*autoputom)
+  // Tek ünsüzlü gövdeli -i dişillerde norm -ju (yumuşama ile); -i de geçer ama
+  // ders kitaplarının verdiği biçim bu. -st gövdeliler (radost, bolest) -i'de kalır.
+  schoolwork_012: 'rečju',
+  wellbeing_030: 'ljubavlju',
 };
 
 function isNoun(wordId: string, category: string): boolean {

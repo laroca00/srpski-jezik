@@ -117,10 +117,10 @@ const TRUTH: Record<string, string> = {
   city_011: 'semaforom', city_012: 'raskrsnicom', city_013: 'parkingom', city_014: 'saobraćajem', city_015: 'trotoarom',
   city_016: 'ulazom', city_017: 'izlazom', city_018: 'putem', city_019: 'gužvom', city_020: 'sedištem',
 
-  // Okul/iş ve sağlık/duygu: -em (zavojem, osećajem, rancem, piscem, kašljem), kayan a (zadatkom, snom), ramenom, leđima; ünsüzle biten dişil -i (reči, bolesti, ljubavi, radosti).
+  // Okul/iş ve sağlık/duygu: -em (zavojem, osećajem, rancem, piscem, kašljem), kayan a (zadatkom, snom), ramenom, leđima; ünsüzle biten dişil: -st gövdede -i (bolesti, radosti), tek ünsüzlü gövdede -ju (rečju, ljubavlju; -i de geçer).
   schoolwork_001: 'učenikom', schoolwork_002: 'učenicom', schoolwork_003: 'razredom', schoolwork_004: 'učionicom', schoolwork_005: 'časom',
   schoolwork_006: 'lekcijom', schoolwork_007: 'zadatkom', schoolwork_008: 'ispitom', schoolwork_009: 'ocenom', schoolwork_010: 'pitanjem',
-  schoolwork_011: 'odgovorom', schoolwork_012: 'reči', schoolwork_013: 'rečenicom', schoolwork_014: 'rečnikom', schoolwork_015: 'gramatikom',
+  schoolwork_011: 'odgovorom', schoolwork_012: 'rečju', schoolwork_013: 'rečenicom', schoolwork_014: 'rečnikom', schoolwork_015: 'gramatikom',
   schoolwork_016: 'papirom', schoolwork_017: 'tablom', schoolwork_018: 'gumicom', schoolwork_019: 'lenjirom', schoolwork_020: 'rancem',
   schoolwork_021: 'raspustom', schoolwork_022: 'predmetom', schoolwork_023: 'istorijom', schoolwork_024: 'matematikom', schoolwork_025: 'geografijom',
   schoolwork_026: 'fizikom', schoolwork_027: 'hemijom', schoolwork_028: 'diplomom', schoolwork_029: 'direktorom', schoolwork_030: 'šefom',
@@ -134,7 +134,7 @@ const TRUTH: Record<string, string> = {
   wellbeing_011: 'pacijentom', wellbeing_012: 'ordinacijom', wellbeing_013: 'terminom', wellbeing_014: 'toplomerom', wellbeing_015: 'povredom',
   wellbeing_016: 'ranom', wellbeing_017: 'bolesti', wellbeing_018: 'stomakom', wellbeing_019: 'grlom', wellbeing_020: 'leđima',
   wellbeing_021: 'ramenom', wellbeing_022: 'licem', wellbeing_023: 'prstom', wellbeing_024: 'kolenom', wellbeing_025: 'kožom',
-  wellbeing_026: 'vratom', wellbeing_027: 'osmehom', wellbeing_028: 'suzom', wellbeing_029: 'strahom', wellbeing_030: 'ljubavi',
+  wellbeing_026: 'vratom', wellbeing_027: 'osmehom', wellbeing_028: 'suzom', wellbeing_029: 'strahom', wellbeing_030: 'ljubavlju',
   wellbeing_031: 'srećom', wellbeing_032: 'tugom', wellbeing_033: 'radosti', wellbeing_034: 'ljutnjom', wellbeing_035: 'osećajem',
   wellbeing_036: 'brigom', wellbeing_037: 'nadom', wellbeing_038: 'mirom', wellbeing_039: 'stresom', wellbeing_040: 'snom',
   wellbeing_041: 'umorom', wellbeing_042: 'raspoloženjem', wellbeing_043: 'vežbom', wellbeing_044: 'teretanom', wellbeing_045: 'dijetom',
@@ -331,5 +331,19 @@ describe('instrumental', () => {
       }
       expect(familyInstrumentals).toBeGreaterThan(0);
     });
+  });
+
+  it('ünsüzle biten dişil isimler instrumental quizinde sorulmaz (-i ve -ju ikisi de doğru)', () => {
+    // ljubav → ljubavlju doğru cevapken "ljubavi" yanlış şık olarak çıkarsa öğrenci haksız yere yanlış alır.
+    const iStem = INITIAL_VOCABULARY.filter((word) => {
+      const gender = getNounGender(word.id, word.serbian, word.category);
+      return gender?.gender === 'f' && !gender.pluralOnly && /[^aeiou]$/i.test(word.serbian);
+    });
+    expect(iStem.map((word) => word.id)).toEqual(
+      expect.arrayContaining(['schoolwork_012', 'wellbeing_030', 'wellbeing_033']),
+    );
+    for (const word of iStem) {
+      expect(instrumentalKind(word)).toBeNull();
+    }
   });
 });

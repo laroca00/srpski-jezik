@@ -949,7 +949,7 @@ export const tr = {
     feminineTitle: '-a ile biten dişil: -om',
     feminineDescription: '-a yerine -om gelir. Lokativdeki ses değişimi burada yok: majka → majkom.',
     feminineOtherTitle: 'Ünsüzle biten dişil: -i',
-    feminineOtherDescription: 'Sonuna -i eklenir. Tuzak: so → solju.',
+    feminineOtherDescription: 'Sonuna -i eklenir (jesen → jeseni, radost → radosti). Bazılarında -ju da var: so → solju, ljubav → ljubavlju, reč → rečju.',
     irregularTitle: 'Tuzak: düzensiz biçimler',
     irregularDescription: 'Kuralın çözemediği biçimler, ezberlenir. Çoğu öteki hâllerde de düzensizdi.',
   },
