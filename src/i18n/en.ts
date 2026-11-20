@@ -212,6 +212,21 @@ export const en: Messages = {
       separate: (inf: string, form: string) => `Verbs ending in -ći don’t join up; they are written apart: ${form}.`,
       irregular: (inf: string, form: string) => `Irregular form, learn it by heart: ${inf} → ${form}.`,
     },
+    pronoun: {
+      caseNames: {
+        accusative: 'accusative',
+        genitive: 'genitive',
+        dative: 'dative',
+        instrumental: 'instrumental',
+        locative: 'locative',
+      },
+      short: (nom: string, caseName: string, short: string, long: string) =>
+        `${nom} → ${short} (${caseName}, short form). An unstressed pronoun takes the short form and sits in second place in the sentence; the long form (${long}) is only for emphasis.`,
+      long: (nom: string, caseName: string, preposition: string, long: string, short?: string) =>
+        `After a preposition the long form is used: ${preposition} ${long} (${nom}, ${caseName}).${short && short !== long ? ` The short form (${short}) never follows a preposition.` : ''}`,
+      order: (dative: string, accusative: string, cluster: string) =>
+        `When two short pronouns meet, the dative (to whom: ${dative}) comes first, then the accusative (what: ${accusative}): ${cluster}.`,
+    },
     vocative: {
       unchanged: (nom: string) => `This noun doesn’t change when you call someone: ${nom}. Neuter nouns and masculine nouns in -a (deda) work like this.`,
       feminineA: (nom: string, voc: string) => `Noun in -a: the -a becomes -o when you call someone (${nom} → ${voc}).`,
@@ -406,6 +421,7 @@ export const en: Messages = {
     dative: 'Choose the dative form of the noun',
     vocative: 'Which form do you use to call this person?',
     future: 'Choose the right future form',
+    pronoun: 'Choose the right pronoun form (short, long or order)',
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
@@ -456,6 +472,7 @@ export const en: Messages = {
     dative: 'Dative',
     vocative: 'Vocative',
     future: 'Future Tense',
+    pronouns: 'Pronouns',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
     progress: 'Progress',
@@ -719,6 +736,7 @@ export const en: Messages = {
       Dative: 'To whom? dajem bratu',
       Vocative: 'Calling someone: Zdravo, brate!',
       Future: 'ću + infinitive · radiću',
+      Pronouns: 'Volim te · sa tobom · dajem ti ga',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
     },
@@ -987,6 +1005,31 @@ export const en: Messages = {
     irregularDescription: 'The one form the rule can’t produce: s next to ć becomes šć.',
     reflexiveTitle: 'Reflexive verbs',
     reflexiveDescription: '"se" comes after the helper: ja ću se igrati; with the verb first, igraću se.',
+  },
+
+  pronounScreen: {
+    intro: 'Pronouns take cases too: ja → mene / me, ti → tebe / te, on → njega / ga. Most cases have two forms: long (stressed) and short (unstressed). Where the pronoun sits in the sentence decides which one you use.',
+    accusativeTitle: 'Accusative and genitive: me, you, him',
+    accusativeDescription: 'Long · short form. The two cases share their forms; only "ona" differs (accusative nju, genitive nje).',
+    genitiveNote: (form: string) => `genitive: ${form}`,
+    dativeTitle: 'Dative and locative: to me, to you, to him',
+    dativeDescription: 'Long · short form. The locative (o meni, o tebi) uses the long dative form and has no short form.',
+    instrumentalTitle: 'Instrumental: with me, with you',
+    instrumentalDescription: 'It has no short form and comes with "sa": sa mnom, sa tobom, sa njim.',
+    shortTitle: 'Short form: second place in the sentence',
+    shortDescription: 'An unstressed pronoun takes the short form and sits in second place: right after the first word (or the first phrase). A sentence never starts with a short form.',
+    longTitle: 'Long form: after a preposition and for emphasis',
+    longDescription: 'After a preposition (sa, o, kod, bez, za, na, prema) the long form is always used. It is also used for emphasis or contrast: "Volim tebe, ne njega."',
+    orderTitle: 'Two short pronouns: a fixed order',
+    orderDescription: 'Short forms always line up in the same order: dative first (mi, ti, mu, joj…), then accusative (me, te, ga, je…), then se. The auxiliary "je" goes last.',
+    orderCaptions: {
+      give: 'I am giving it to you.',
+      mama: 'Mum is giving it to me.',
+      past: 'He gave it to me.',
+      like: 'I like it.',
+    },
+    miTitle: 'Careful: "mi" means two things',
+    miDescription: 'As a subject, "mi" = we; as the short dative form, "mi" = to me. Its place in the sentence tells them apart.',
   },
 
   vocativeScreen: {

@@ -71,6 +71,8 @@ export type LessonsStackParamList = {
   Dative: undefined;
   Vocative: undefined;
   Future: undefined;
+  /** Şahıs zamirlerinin hâlleri: uzun / kısa biçim, klitik sırası. */
+  Pronouns: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
   /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */

@@ -34,6 +34,25 @@ import { NEW_PERSON_IDS, NEW_THING_IDS, NEW_TOPIC_IDS } from '@data/caseRolesDat
 import { explainVocative, toVocative, vocativeDistractors } from '@utils/vocative';
 import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
 import {
+  explainGiveIt,
+  explainPronoun,
+  giveItCluster,
+  giveItDistractors,
+  pronounAsWord,
+  pronounDistractors,
+  pronounForm,
+} from '@utils/pronouns';
+import {
+  ASKED_PRONOUN_IDS,
+  LONG_FRAMES as PRONOUN_LONG_FRAMES,
+  ORDER_FRAMES as PRONOUN_ORDER_FRAMES,
+  SHORT_FRAMES as PRONOUN_SHORT_FRAMES,
+  canAskInFrame,
+  type PronounFrame,
+  type PronounId,
+  type PronounOrderFrame,
+} from '@data/pronounData';
+import {
   FAMILY_FRAMES as VOCATIVE_FAMILY_FRAMES,
   PERSON_FRAMES as VOCATIVE_PERSON_FRAMES,
   isAskableVocative,
@@ -871,6 +890,79 @@ function buildVocativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion 
 }
 
 /**
+ * Zamir sorusu: kalıptaki boşluğa zamirin doğru biçimi. Üç tür:
+ * - `short`: fiilin nesnesi / "kime?", kısa biçim ikinci yerde (Volim te, Dajem ti poklon);
+ * - `long`: edattan sonra uzun biçim (Idem kod nje, sa tobom, o njemu);
+ * - `order`: iki kısa zamir yan yana, datif önce (Dajem ti ga).
+ * Zamir kelime listesinde olmadığı için soru `pronounAsWord` sahte kaydını taşır.
+ */
+export type PronounKind = 'short' | 'long' | 'order';
+
+export function buildPronounQuestion(id: PronounId, frame: PronounFrame, t: Messages): QuizQuestion | null {
+  if (!canAskInFrame(id, frame)) return null;
+  const correctAnswer = pronounForm(id, frame.case, frame.form);
+  const distractors = shuffle(pronounDistractors(id, frame)).slice(0, 3);
+  if (distractors.length < 2) return null;
+  return {
+    id: nextQuestionId('pronoun'),
+    type: 'pronoun',
+    word: pronounAsWord(id),
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: frame.sentence,
+    explanation: explainPronoun(t, id, frame),
+  };
+}
+
+export function buildPronounOrderQuestion(id: PronounId, frame: PronounOrderFrame, t: Messages): QuizQuestion | null {
+  if (!canAskInFrame(id, frame)) return null;
+  const correctAnswer = giveItCluster(id);
+  const distractors = giveItDistractors(id);
+  if (distractors.length < 2) return null;
+  return {
+    id: nextQuestionId('pronoun'),
+    type: 'pronoun',
+    word: pronounAsWord(id),
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: frame.sentence,
+    explanation: explainGiveIt(t, id),
+  };
+}
+
+/**
+ * (zamir, kalıp) çiftlerinden `count` soru: önce her zamir ve her kalıp en
+ * fazla bir kez, yetmezse tekrar serbest. Aynı zamiri art arda sormak
+ * tabloyu değil tek satırı öğretirdi.
+ */
+function pronounQuestions<F extends { sentence: string; exclude: PronounId[] }>(
+  frames: F[],
+  count: number,
+  build: (id: PronounId, frame: F) => QuizQuestion | null,
+): QuizQuestion[] {
+  const pairs = shuffle(frames.flatMap((frame) => ASKED_PRONOUN_IDS.map((id) => ({ id, frame }))));
+  const questions: QuizQuestion[] = [];
+  const usedIds = new Set<PronounId>();
+  const usedFrames = new Set<string>();
+  for (const strict of [true, false]) {
+    for (const { id, frame } of pairs) {
+      if (questions.length >= count) return questions;
+      if (strict && (usedIds.has(id) || usedFrames.has(frame.sentence))) continue;
+      if (questions.some((question) => question.word.id === `pronoun_${id}` && question.contextSentence === frame.sentence)) continue;
+      const question = build(id, frame);
+      if (!question) continue;
+      usedIds.add(id);
+      usedFrames.add(frame.sentence);
+      questions.push(question);
+    }
+  }
+  return questions;
+}
+
+/** Zamir konu testinde her türden kaç soru (toplam GRAMMAR_QUIZ_LENGTH). */
+export const PRONOUN_QUIZ_MIX: Record<PronounKind, number> = { short: 5, long: 5, order: 2 };
+
+/**
  * Gelecek zaman sorusu iki türlüdür:
  * - `auxiliary`: "Ona ___ raditi" — kişiye göre kısa biçim (ću/ćeš/će…);
  *   şıklar öteki kişilerin kısa biçimleri.
@@ -1415,6 +1507,14 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       ];
       break;
     }
+    case 'Pronouns':
+      // Kısa ve uzun biçim yarı yarıya + iki sıra sorusu: asıl öğretilen, hangi yerde hangisinin geldiği.
+      questions = [
+        ...pronounQuestions(PRONOUN_SHORT_FRAMES, PRONOUN_QUIZ_MIX.short, (id, frame) => buildPronounQuestion(id, frame, t)),
+        ...pronounQuestions(PRONOUN_LONG_FRAMES, PRONOUN_QUIZ_MIX.long, (id, frame) => buildPronounQuestion(id, frame, t)),
+        ...pronounQuestions(PRONOUN_ORDER_FRAMES, PRONOUN_QUIZ_MIX.order, (id, frame) => buildPronounOrderQuestion(id, frame, t)),
+      ];
+      break;
     case 'Dative': {
       // Kişi ve yön yarı yarıya: yalnızca "Pomažem ___" sormak "prema"yı hiç göstermezdi.
       const build = (word: VocabularyItem) => buildDativeQuestion(word, t);

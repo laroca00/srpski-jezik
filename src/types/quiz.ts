@@ -26,6 +26,8 @@ export type QuizQuestionType =
   | 'vocative'
   /** Gelecek zaman: "Ona ___ raditi" (yardımcı) ya da "___ sutra. (mi)" (kaynaşık biçim). */
   | 'future'
+  /** Şahıs zamiri: "Volim ___." → te (kısa), "Idem sa ___." → tobom (uzun), "Dajem ___ sutra." → ti ga (sıra). */
+  | 'pronoun'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

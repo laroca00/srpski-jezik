@@ -224,6 +224,21 @@ export const tr = {
       separate: (inf: string, form: string) => `-ći ile biten fiil kaynaşmaz, ayrı yazılır: ${form}.`,
       irregular: (inf: string, form: string) => `Düzensiz biçim, ezberlenir: ${inf} → ${form}.`,
     },
+    pronoun: {
+      caseNames: {
+        accusative: 'akuzatif',
+        genitive: 'genitiv',
+        dative: 'datif',
+        instrumental: 'instrumental',
+        locative: 'lokativ',
+      },
+      short: (nom: string, caseName: string, short: string, long: string) =>
+        `${nom} → ${short} (${caseName}, kısa biçim). Vurgusuz zamir cümlenin ikinci yerine kısa biçimle gelir; uzun biçim (${long}) yalnızca vurgu için.`,
+      long: (nom: string, caseName: string, preposition: string, long: string, short?: string) =>
+        `Edattan sonra uzun biçim gelir: ${preposition} ${long} (${nom}, ${caseName}).${short && short !== long ? ` Kısa biçim (${short}) edattan sonra kullanılmaz.` : ''}`,
+      order: (dative: string, accusative: string, cluster: string) =>
+        `İki kısa zamir yan yana gelince önce datif (kime: ${dative}), sonra akuzatif (neyi: ${accusative}) gelir: ${cluster}.`,
+    },
     vocative: {
       unchanged: (nom: string) => `Bu isim hitapta değişmez: ${nom}. Nötr isimler ve -a ile biten eriller (deda) böyledir.`,
       feminineA: (nom: string, voc: string) => `-a ile biten isim: hitapta -a yerine -o gelir (${nom} → ${voc}).`,
@@ -419,6 +434,7 @@ export const tr = {
     dative: 'İsmin datif hâlini seç',
     vocative: 'Seslenirken ismin hangi biçimi kullanılır?',
     future: 'Gelecek zamanın doğru biçimini seç',
+    pronoun: 'Zamirin doğru biçimini seç (kısa, uzun ya da sıra)',
     adjective: 'Sıfatı isme uydur',
     conjugation: 'Doğru çekimi seç',
     gender: 'Bu ismin cinsiyeti hangisi?',
@@ -469,6 +485,7 @@ export const tr = {
     dative: 'Datif',
     vocative: 'Vokativ',
     future: 'Gelecek Zaman',
+    pronouns: 'Zamirler',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
     progress: 'İlerleme',
@@ -732,6 +749,7 @@ export const tr = {
       Dative: 'Kime? dajem bratu',
       Vocative: 'Hitap: Zdravo, brate!',
       Future: 'ću + mastar · radiću',
+      Pronouns: 'Volim te · sa tobom · dajem ti ga',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
     },
@@ -1000,6 +1018,31 @@ export const tr = {
     irregularDescription: 'Kuralın çözemediği tek biçim: s ile ć yan yana gelince šć olur.',
     reflexiveTitle: 'Dönüşlü fiiller',
     reflexiveDescription: '"se" yardımcının arkasına gelir: ja ću se igrati; fiil baştaysa igraću se.',
+  },
+
+  pronounScreen: {
+    intro: 'Zamirler de hâl alır: ja → mene / me, ti → tebe / te, on → njega / ga. Çoğu hâlin iki biçimi var: uzun (vurgulu) ve kısa (vurgusuz). Hangisinin geleceğini cümledeki yer belirler.',
+    accusativeTitle: 'Akuzatif ve genitiv: beni, seni, onu',
+    accusativeDescription: 'Uzun · kısa biçim. İki hâlin biçimleri aynıdır; yalnızca "ona"da ayrılır (akuzatif nju, genitiv nje).',
+    genitiveNote: (form: string) => `genitiv: ${form}`,
+    dativeTitle: 'Datif ve lokativ: bana, sana, ona',
+    dativeDescription: 'Uzun · kısa biçim. Lokativ (o meni, o tebi) datifin uzun biçimini alır, kısa biçimi yoktur.',
+    instrumentalTitle: 'İnstrumental: benimle, seninle',
+    instrumentalDescription: 'Kısa biçimi yoktur ve hep "sa" ile gelir: sa mnom, sa tobom, sa njim.',
+    shortTitle: 'Kısa biçim: cümlenin ikinci yerinde',
+    shortDescription: 'Zamir vurgusuzsa kısa biçim gelir ve cümlenin ikinci yerine yerleşir: ilk kelimeden (ya da ilk öbekten) hemen sonra. Cümle kısa biçimle başlamaz.',
+    longTitle: 'Uzun biçim: edattan sonra ve vurguda',
+    longDescription: 'Edattan sonra (sa, o, kod, bez, za, na, prema) daima uzun biçim gelir. Vurgu ya da karşıtlık için de uzun biçim kullanılır: "Volim tebe, ne njega."',
+    orderTitle: 'İki kısa zamir: sıra sabit',
+    orderDescription: 'Kısa biçimler hep aynı sırayla dizilir: önce datif (mi, ti, mu, joj…), sonra akuzatif (me, te, ga, je…), sonra se. Yardımcı fiil "je" en sona gider.',
+    orderCaptions: {
+      give: 'Onu sana veriyorum.',
+      mama: 'Annem onu bana veriyor.',
+      past: 'Onu bana verdi.',
+      like: 'Hoşuma gidiyor.',
+    },
+    miTitle: 'Dikkat: "mi" iki şeydir',
+    miDescription: 'Yalın hâlde "mi" = biz; datifin kısa biçimi olarak "mi" = bana. Cümledeki yeri ayırt ettirir.',
   },
 
   vocativeScreen: {

@@ -1938,6 +1938,40 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    id: 'u30',
+    titleTr: 'Beni, Seni, Onu',
+    titleEn: 'Me, You, Him',
+    subtitleTr: 'Zamirlerin hâlleri: Volim te, Idem sa tobom, Dajem ti ga',
+    subtitleEn: 'Pronoun cases: Volim te, Idem sa tobom, Dajem ti ga',
+    icon: 'person-outline',
+    color: '#3B5B7A',
+    lessons: [
+      {
+        id: 'u30_pro',
+        titleTr: 'Zamirler: Volim te',
+        titleEn: 'Pronouns: Volim te',
+        descriptionTr: 'mene / me, tebe / te, njega / ga: kısa biçim cümlenin ikinci yerinde, uzun biçim edattan sonra.',
+        descriptionEn: 'mene / me, tebe / te, njega / ga: the short form in second place, the long form after a preposition.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Pronouns',
+      },
+      {
+        id: 'u30_l1',
+        titleTr: 'Ünite 30 Tekrarı',
+        titleEn: 'Unit 30 Review',
+        descriptionTr: 'Zamirle kullanılan fiiller (voleti, videti, dati, pomagati…) ve aile, karışık sorularda.',
+        descriptionEn: 'Verbs used with pronouns (voleti, videti, dati, pomagati…) and family, mixed together.',
+        kind: 'review',
+        wordIds: [
+          'verbs_009', 'verbs_011', 'verbs_015', 'verbs_016', 'verbs_029', 'verbs_031', 'verbs_032',
+          'actions_011', 'actions_018', 'actions_037',
+          ...range('family', 1, 14),
+        ],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

@@ -92,6 +92,7 @@ const SERBIAN_ANSWER_TYPES = new Set([
   'dative',
   'vocative',
   'future',
+  'pronoun',
   'adjective',
   'sentence_order',
   'translate_bank',

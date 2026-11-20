@@ -115,6 +115,7 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
     case 'dative':
     case 'vocative':
     case 'future':
+    case 'pronoun':
     case 'adjective':
       return (
         <View style={styles.prompt}>
@@ -135,6 +136,8 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
                   ? copy.vocative
                 : question.type === 'future'
                   ? copy.future
+                : question.type === 'pronoun'
+                  ? copy.pronoun
                 : question.type === 'adjective'
                   ? copy.adjective
                   : copy.conjugation}
