@@ -240,12 +240,14 @@ export const tr = {
   },
 
   feedback: {
-    praise: ['Harika!', 'Doğru!', 'Çok iyi!', 'Aynen böyle!', 'Mükemmel!'],
-    correct: 'Doğru!',
-    almost: 'Neredeyse!',
+    praise: ['Harika', 'Doğru', 'Çok iyi', 'Aynen böyle', 'Mükemmel'],
+    correct: 'Doğru',
+    almost: 'Neredeyse',
+    wrong: 'Yanlış',
     diacriticsNote: 'İşaretli harflere dikkat (š, č, ć, ž, đ).',
     typoNote: 'Küçük bir yazım hatası vardı.',
-    correctAnswer: 'Doğru cevap:',
+    correctAnswer: 'Doğru cevap',
+    yourAnswer: 'Senin cevabın',
     meaning: (meaning: string) => `Anlamı: ${meaning}`,
   },
 
@@ -411,7 +413,7 @@ export const tr = {
     trueFalse: 'Doğru mu, yanlış mı?',
     trueLabel: 'Doğru',
     falseLabel: 'Yanlış',
-    trueFalseFix: (statement: string) => `Doğrusu: ${statement}`,
+    trueFalseFix: (statement: string) => statement,
     sentenceOrder: 'Cümleyi Sırpça kur',
     translateBank: 'Bu cümleyi Sırpçaya çevir',
     reverseBank: 'Bu cümleyi Türkçeye çevir',

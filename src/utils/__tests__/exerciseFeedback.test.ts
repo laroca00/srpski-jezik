@@ -26,6 +26,22 @@ describe('geri bildirim paneli', () => {
     expect(describeFeedback(tr, q('multiple_choice', 'Merhaba'), 'Selam')).toMatchObject({ correct: false, solution: 'Merhaba' });
   });
 
+  it('yanlışta öğrencinin kendi cevabı da verilir, karşılaştırılsın diye', () => {
+    expect(describeFeedback(tr, q('multiple_choice', 'Merhaba'), 'Selam')).toMatchObject({ title: 'Yanlış', given: 'Selam' });
+    expect(describeFeedback(tr, q('typing', 'Hvala'), 'fala')).toMatchObject({ correct: false, given: 'fala', solution: 'Hvala' });
+  });
+
+  it('doğruda, boş cevapta ve atlamada öğrencinin cevabı gösterilmez', () => {
+    expect(describeFeedback(tr, q('multiple_choice', 'Merhaba'), 'Merhaba').given).toBeUndefined();
+    expect(describeFeedback(tr, q('typing', 'Hvala'), '   ').given).toBeUndefined();
+  });
+
+  it('başlıklarda ünlem yok', () => {
+    for (const title of [...tr.feedback.praise, tr.feedback.correct, tr.feedback.almost, tr.feedback.wrong]) {
+      expect(title).not.toContain('!');
+    }
+  });
+
   it('gramer açıklaması doğru cevapta da görünür', () => {
     const feedback = describeFeedback(tr, q('accusative', 'kafu', { explanation: 'kural' }), 'kafu');
     expect(feedback).toMatchObject({ correct: true, note: 'kural' });
@@ -42,7 +58,7 @@ describe('geri bildirim paneli', () => {
 
   it('İngilizce arayüzde cümlenin İngilizce anlamı ve İngilizce başlık verilir', () => {
     const feedback = describeFeedback(en, q('translate_bank', 'Zdravo kako si'), 'kako si');
-    expect(feedback.title).toBe('Correct answer:');
+    expect(feedback.title).toBe('Not quite');
     expect(feedback.note).toContain(WORD.exampleEnglishFull);
   });
 });

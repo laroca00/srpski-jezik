@@ -16,6 +16,14 @@ export interface ExerciseFeedback {
   solution?: string;
   /** Kural açıklaması ya da "işaretlere dikkat" gibi not. */
   note?: string;
+  /** Yalnızca yanlışta: öğrencinin verdiği cevap, doğrusuyla yan yana görülsün diye. */
+  given?: string;
+}
+
+/** Boş cevap (atlama) gösterilmez: karşılaştıracak bir şey yok. */
+function givenAnswer(answer: string): string | undefined {
+  const trimmed = answer.trim();
+  return trimmed || undefined;
 }
 
 /** Soru kimliğinden türetilir: aynı soruda aynı övgü, sorular arasında çeşitlilik. */
@@ -38,7 +46,7 @@ export function describeFeedback(t: Messages, question: QuizQuestion, answer: st
     if (grade === 'typo') {
       return { correct: true, title: t.feedback.almost, solution: question.correctAnswer, note: t.feedback.typoNote };
     }
-    return { correct: false, title: t.feedback.correctAnswer, solution: question.correctAnswer };
+    return { correct: false, title: t.feedback.wrong, solution: question.correctAnswer, given: givenAnswer(answer) };
   }
 
   const correct = answer === question.correctAnswer;
@@ -47,15 +55,22 @@ export function describeFeedback(t: Messages, question: QuizQuestion, answer: st
   if (correct) return { correct, title: praiseFor(t, question.id), note };
 
   if (question.type === 'script_match') {
-    return { correct, title: t.feedback.correctAnswer, solution: `${toCyrillic(question.correctAnswer)} = ${question.correctAnswer}`, note };
+    const solution = `${toCyrillic(question.correctAnswer)} = ${question.correctAnswer}`;
+    return { correct, title: t.feedback.wrong, solution, note, given: givenAnswer(answer) };
   }
   if (question.type === 'reverse_bank' || question.type === 'translate_bank' || question.type === 'listen_order') {
     // Kelime bankasında çevirinin tamamı gösterilir; kullanıcı neyi kaçırdığını
     // ancak iki cümleyi yan yana görünce anlar.
     const meaning = question.type === 'reverse_bank' ? undefined : exampleTranslationOf(question.word, t.language);
-    return { correct, title: t.feedback.correctAnswer, solution: question.correctAnswer, note: meaning ? t.feedback.meaning(meaning) : note };
+    return {
+      correct,
+      title: t.feedback.wrong,
+      solution: question.correctAnswer,
+      note: meaning ? t.feedback.meaning(meaning) : note,
+      given: givenAnswer(answer),
+    };
   }
-  return { correct, title: t.feedback.correctAnswer, solution: question.correctAnswer, note };
+  return { correct, title: t.feedback.wrong, solution: question.correctAnswer, note, given: givenAnswer(answer) };
 }
 
 /**

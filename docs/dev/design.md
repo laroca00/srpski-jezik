@@ -85,3 +85,13 @@ Kullanıcı isteğiyle tasarım Apple'ın Human Interface Guidelines'ına göre 
 - Dilim üstündeki sayı metin token'ıyla (`text.onAccent` dolu dilimde, `text.primary` nötr izde), seri rengiyle değil.
 - Ćilim: düz `background.secondary` yüzey, gölge/degrade/giriş animasyonu yok; ekranın tek dolu bloğu hâlâ seviye paneli.
 - Cihazda görülmedi; geometri tarayıcıda SVG olarak iki temada ve uç durumlarda (boş, %100, 1/1/480, 241/241/0) kontrol edildi.
+
+## Cevap paneli (20 Kasım 2026)
+
+`components/quiz/CheckFooter.tsx`, her soru tipinin "Kontrol Et" sonrası paneli. Eski hâl Duolingo kalıbıydı: panelin tamamı yarı saydam yeşil/pembe, 2px renkli üst kenar, renkli "Devam", yuvarlak rozette tik/çarpı; yanlışta **doğru cevap kırmızıyla** yazılıyordu (öğrencinin aklında kalacak biçim hata renginde) ve başlık "Doğru cevap:" etiketiydi, cevabın kendisi altında küçük.
+
+- **Sakin karar:** zemin `background.surface` + üstte ince çizgi; durum rengi yalnızca işarette ve tek kelimelik başlıkta (Doğru / Yanlış / Neredeyse, ünlemsiz). "Devam" her iki durumda marka yeşili `Button`: ilerleme eylemi, ceza değil.
+- **An:** doğru biçim panelin en büyük yazısı (heading1), **ana metin renginde**; 20 karakteri aşan çözüm (cümle) heading2. Yanlışta öğrencinin kendi cevabı (`ExerciseFeedback.given`) hemen üstünde soluk ve üstü çizili: ikisi alt alta karşılaştırılır. Atlamada (boş cevap) gösterilmez.
+- **İmza:** `KilimMark` (`utils/kilimMark.ts`), 7×7 kilim ızgarasında iç içe baklava; yanlışta ortadan dikey bölünmüş. İki durum şekille de ayrılır (renk körlüğü). Bir kez oynar: doğruda küçükten yerine oturur, yanlışta kısa yana sallanma; "hareketi azalt" açıksa oynamaz. Ekran okuyucudan gizli, anlamı başlık ve paneldeki tek özet etiket taşır.
+- Panelde Kiril çıkabilen her metin `ScriptText` (Kiril sorusunun "Добро јутро = Dobro jutro" çözümü Sofia Sans'la "jympo" çiziliyordu).
+- Doğru/yanlış sorusunun açıklaması "Doğrusu: …" ön ekini kaybetti: öğrenci doğru bildiğinde de gösteriliyor, "doğrusu" orada yanlış okunuyordu.
