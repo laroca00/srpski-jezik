@@ -216,6 +216,12 @@ export const tr = {
       masculine: (nom: string, dat: string) => `Eril ve nötr isim datifte -u alır (${nom} → ${dat}).`,
       irregular: (nom: string, dat: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${dat}. Lokativde de aynı.`,
     },
+    future: {
+      auxiliary: (aux: string, inf: string) => `Gelecek zaman = hteti’nin kısa biçimi + mastar: ${aux} ${inf}. Kısa biçim kişiyi gösterir (ću, ćeš, će, ćemo, ćete, će).`,
+      fused: (inf: string, form: string) => `Fiil cümlenin başındaysa kısa biçim mastara yapışır ve -ti düşer: ${inf} → ${form}.`,
+      separate: (inf: string, form: string) => `-ći ile biten fiil kaynaşmaz, ayrı yazılır: ${form}.`,
+      irregular: (inf: string, form: string) => `Düzensiz biçim, ezberlenir: ${inf} → ${form}.`,
+    },
     vocative: {
       unchanged: (nom: string) => `Bu isim hitapta değişmez: ${nom}. Nötr isimler ve -a ile biten eriller (deda) böyledir.`,
       feminineA: (nom: string, voc: string) => `-a ile biten isim: hitapta -a yerine -o gelir (${nom} → ${voc}).`,
@@ -396,6 +402,7 @@ export const tr = {
     instrumental: 'İsmin instrumental hâlini seç',
     dative: 'İsmin datif hâlini seç',
     vocative: 'Seslenirken ismin hangi biçimi kullanılır?',
+    future: 'Gelecek zamanın doğru biçimini seç',
     adjective: 'Sıfatı isme uydur',
     conjugation: 'Doğru çekimi seç',
     gender: 'Bu ismin cinsiyeti hangisi?',
@@ -445,6 +452,7 @@ export const tr = {
     instrumental: 'İnstrumental',
     dative: 'Datif',
     vocative: 'Vokativ',
+    future: 'Gelecek Zaman',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
     progress: 'İlerleme',
@@ -689,6 +697,7 @@ export const tr = {
       Instrumental: 'Kiminle, neyle: sa bratom',
       Dative: 'Kime? dajem bratu',
       Vocative: 'Hitap: Zdravo, brate!',
+      Future: 'ću + mastar · radiću',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
     },
@@ -943,6 +952,20 @@ export const tr = {
     feminineOtherDescription: 'Sonuna -i eklenir. Tuzak: so → solju.',
     irregularTitle: 'Tuzak: düzensiz biçimler',
     irregularDescription: 'Kuralın çözemediği biçimler, ezberlenir. Çoğu öteki hâllerde de düzensizdi.',
+  },
+
+  futureScreen: {
+    intro: 'Gelecek zaman iki parçadır: hteti (istemek) fiilinin kısa biçimi + mastar. "Ja ću raditi" (Çalışacağım), "Sutra ćemo putovati" (Yarın yolculuk edeceğiz). Kısa biçim kişiyi gösterir; mastar hiç değişmez.',
+    auxiliaryTitle: 'Kısa biçim: ću, ćeš, će…',
+    auxiliaryDescription: 'Hteti’nin çekimini (hoću, hoćeš…) biliyorsun; başındaki "ho" düşünce gelecek zamanın yardımcısı kalır.',
+    fusedTitle: 'Fiil başta: radiću',
+    fusedDescription: 'Cümle fiille başlıyorsa kısa biçim mastarın arkasına yapışır ve -ti düşer: raditi → radiću, putovati → putovaćemo. "Sutra radiću" denmez: ya "Sutra ću raditi" ya "Radiću sutra".',
+    separateTitle: '-ći ile bitenler ayrı yazılır',
+    separateDescription: 'ići, doći, moći gibi fiiller kaynaşmaz: ići ću, doći ćemo.',
+    irregularTitle: 'Tuzak: jesti → ješću',
+    irregularDescription: 'Kuralın çözemediği tek biçim: s ile ć yan yana gelince šć olur.',
+    reflexiveTitle: 'Dönüşlü fiiller',
+    reflexiveDescription: '"se" yardımcının arkasına gelir: ja ću se igrati; fiil baştaysa igraću se.',
   },
 
   vocativeScreen: {

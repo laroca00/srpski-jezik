@@ -4,8 +4,9 @@ import { CONJUGATIONS } from "@data/conjugationData";
 /**
  * Örnek cümle denetimi (backlog 5. madde). Her kelimenin Sırpça cümlesi ve
  * iki çevirisi olmalı, cümle başka bir kelimeyle paylaşılmamalı (aynı cümle
- * iki kartta çıkınca biri öbürünün cevabını verir) ve henüz öğretilmeyen
- * gelecek zaman kullanılmamalı (futur modülü gelene kadar).
+ * iki kartta çıkınca biri öbürünün cevabını verir) ve gelecek zaman
+ * kullanılmamalı: futur 29. ünitede öğretiliyor, örnek cümleler ise kelimenin
+ * ilk geçtiği dersten itibaren (çoğu 29. üniteden önce) gösteriliyor.
  */
 const tokens = (sentence: string) =>
   sentence

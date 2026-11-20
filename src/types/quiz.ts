@@ -24,6 +24,8 @@ export type QuizQuestionType =
   | 'dative'
   /** Selam/teşekkür kalıbı + boşluk ("Zdravo, ___!") → ismin vokativi. */
   | 'vocative'
+  /** Gelecek zaman: "Ona ___ raditi" (yardımcı) ya da "___ sutra. (mi)" (kaynaşık biçim). */
+  | 'future'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

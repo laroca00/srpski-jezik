@@ -204,6 +204,12 @@ export const en: Messages = {
       masculine: (nom: string, dat: string) => `Masculine and neuter nouns take -u in the dative (${nom} → ${dat}).`,
       irregular: (nom: string, dat: string) => `Irregular form, learn it by heart: ${nom} → ${dat}. The locative is the same.`,
     },
+    future: {
+      auxiliary: (aux: string, inf: string) => `Future = the short form of hteti + the infinitive: ${aux} ${inf}. The short form shows the person (ću, ćeš, će, ćemo, ćete, će).`,
+      fused: (inf: string, form: string) => `When the verb starts the sentence, the short form joins the infinitive and -ti drops: ${inf} → ${form}.`,
+      separate: (inf: string, form: string) => `Verbs ending in -ći don’t join up; they are written apart: ${form}.`,
+      irregular: (inf: string, form: string) => `Irregular form, learn it by heart: ${inf} → ${form}.`,
+    },
     vocative: {
       unchanged: (nom: string) => `This noun doesn’t change when you call someone: ${nom}. Neuter nouns and masculine nouns in -a (deda) work like this.`,
       feminineA: (nom: string, voc: string) => `Noun in -a: the -a becomes -o when you call someone (${nom} → ${voc}).`,
@@ -383,6 +389,7 @@ export const en: Messages = {
     instrumental: 'Choose the instrumental form of the noun',
     dative: 'Choose the dative form of the noun',
     vocative: 'Which form do you use to call this person?',
+    future: 'Choose the right future form',
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
@@ -432,6 +439,7 @@ export const en: Messages = {
     instrumental: 'Instrumental',
     dative: 'Dative',
     vocative: 'Vocative',
+    future: 'Future Tense',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
     progress: 'Progress',
@@ -676,6 +684,7 @@ export const en: Messages = {
       Instrumental: 'With whom, with what: sa bratom',
       Dative: 'To whom? dajem bratu',
       Vocative: 'Calling someone: Zdravo, brate!',
+      Future: 'ću + infinitive · radiću',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
     },
@@ -930,6 +939,20 @@ export const en: Messages = {
     feminineOtherDescription: 'Add -i. Trap: so → solju.',
     irregularTitle: 'Trap: irregular forms',
     irregularDescription: 'Forms the rule can’t produce; they have to be memorised. Most were irregular in the other cases too.',
+  },
+
+  futureScreen: {
+    intro: 'The future has two parts: the short form of hteti (to want) + the infinitive. "Ja ću raditi" (I will work), "Sutra ćemo putovati" (Tomorrow we will travel). The short form shows the person; the infinitive never changes.',
+    auxiliaryTitle: 'The short form: ću, ćeš, će…',
+    auxiliaryDescription: 'You already know hteti (hoću, hoćeš…); drop the "ho" and you have the future helper.',
+    fusedTitle: 'Verb first: radiću',
+    fusedDescription: 'When the sentence starts with the verb, the short form joins the end of the infinitive and -ti drops: raditi → radiću, putovati → putovaćemo. Not "Sutra radiću": say "Sutra ću raditi" or "Radiću sutra".',
+    separateTitle: 'Verbs in -ći stay apart',
+    separateDescription: 'Verbs like ići, doći, moći don’t join up: ići ću, doći ćemo.',
+    irregularTitle: 'Watch out: jesti → ješću',
+    irregularDescription: 'The one form the rule can’t produce: s next to ć becomes šć.',
+    reflexiveTitle: 'Reflexive verbs',
+    reflexiveDescription: '"se" comes after the helper: ja ću se igrati; with the verb first, igraću se.',
   },
 
   vocativeScreen: {

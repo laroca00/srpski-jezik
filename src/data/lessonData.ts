@@ -1908,6 +1908,36 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    id: 'u29',
+    titleTr: 'Yarın Ne Yapacaksın?',
+    titleEn: 'What Will You Do Tomorrow?',
+    subtitleTr: 'Gelecek zaman: ja ću raditi, radiću sutra',
+    subtitleEn: 'The future tense: ja ću raditi, radiću sutra',
+    icon: 'arrow-forward-circle-outline',
+    color: '#3B5A6B',
+    lessons: [
+      {
+        id: 'u29_fut',
+        titleTr: 'Gelecek Zaman: Radiću',
+        titleEn: 'Future Tense: Radiću',
+        descriptionTr: '"Ja ću raditi", "Sutra ćemo putovati", "Radiću sutra" — ću + mastar ve kaynaşık biçim.',
+        descriptionEn: '"Ja ću raditi", "Sutra ćemo putovati", "Radiću sutra" — ću + infinitive and the joined form.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Future',
+      },
+      {
+        id: 'u29_l1',
+        titleTr: 'Ünite 29 Tekrarı',
+        titleEn: 'Unit 29 Review',
+        descriptionTr: 'Fiiller ve zaman ifadeleri karışık sorularda.',
+        descriptionEn: 'Verbs and time expressions, mixed together.',
+        kind: 'review',
+        wordIds: [...range('verbs', 1, 40), ...range('timewords', 1, 30)],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

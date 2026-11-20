@@ -31,6 +31,7 @@ import { PAIRING_FRAMES, POSITION_FRAMES, TOOL_FRAMES, TRANSPORT_IDS } from '@da
 import { dativeDistractors, explainDative, toDative } from '@utils/dative';
 import { EXTRA_PERSON_IDS, PERSON_FRAMES, TOWARD_PLACE_IDS } from '@data/dativeData';
 import { explainVocative, toVocative, vocativeDistractors } from '@utils/vocative';
+import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
 import {
   FAMILY_FRAMES as VOCATIVE_FAMILY_FRAMES,
   PERSON_FRAMES as VOCATIVE_PERSON_FRAMES,
@@ -862,6 +863,63 @@ function buildVocativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion 
   };
 }
 
+/**
+ * Gelecek zaman sorusu iki türlüdür:
+ * - `auxiliary`: "Ona ___ raditi" — kişiye göre kısa biçim (ću/ćeš/će…);
+ *   şıklar öteki kişilerin kısa biçimleri.
+ * - `fused`: "___ sutra. (mi)" — fiil başta, kaynaşık biçim (radićemo);
+ *   şıklar öteki kişilerin kaynaşık biçimleri + aynı kişinin şimdiki zamanı
+ *   (radimo: "zaman karıştı" tuzağı).
+ * Dönüşlü fiiller yardımcı türünde sorulmaz (klitik sırası: "ću se"); hteti ve
+ * moći hiç sorulmaz ("ja ću hteti" A1'de tuhaf).
+ */
+export type FutureKind = 'auxiliary' | 'fused';
+const FUTURE_SKIP_IDS = new Set(['verbs_024', 'verbs_026']);
+
+export function canAskFuture(word: VocabularyItem, kind: FutureKind): boolean {
+  const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
+  if (!entry || FUTURE_SKIP_IDS.has(word.id)) return false;
+  if (kind === 'auxiliary' && entry.infinitive.includes(' ')) return false;
+  return fusedFuture(entry.wordId, entry.infinitive, 'ja') !== null;
+}
+
+function buildFutureQuestion(word: VocabularyItem, t: Messages, kind: FutureKind): QuizQuestion | null {
+  if (!canAskFuture(word, kind)) return null;
+  const entry = CONJUGATIONS.find((item) => item.wordId === word.id)!;
+  const personLabel = PERSONS[Math.floor(Math.random() * PERSONS.length)];
+  const person = personLabel.person;
+  const pronoun = personLabel.pronoun.split('/')[0];
+  const infinitive = entry.infinitive.toLowerCase();
+
+  let correctAnswer: string;
+  let candidates: string[];
+  let contextSentence: string;
+  if (kind === 'auxiliary') {
+    correctAnswer = futureAuxiliary(person);
+    candidates = PERSONS.map((item) => futureAuxiliary(item.person));
+    contextSentence = `${pronoun[0].toUpperCase()}${pronoun.slice(1)} ___ ${infinitive} sutra.`;
+  } else {
+    correctAnswer = fusedFuture(entry.wordId, entry.infinitive, person)!;
+    candidates = [
+      ...PERSONS.map((item) => fusedFuture(entry.wordId, entry.infinitive, item.person) ?? ''),
+      entry.forms[person],
+    ];
+    contextSentence = `___ sutra. (${pronoun})`;
+  }
+  const distractors = shuffle(Array.from(new Set(candidates)).filter((form) => form && form !== correctAnswer)).slice(0, 3);
+  if (distractors.length < 2) return null;
+
+  return {
+    id: nextQuestionId('fut'),
+    type: 'future',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence,
+    explanation: explainFuture(t, entry.wordId, entry.infinitive, person, kind),
+  };
+}
+
 export interface QuizGenerationOptions {
   /**
    * Şıkların, çeviri kutucuklarının ve açıklamaların dili. Varsayılan Türkçe;
@@ -1177,6 +1235,8 @@ export const GENITIVE_QUIZ_MIN_PER_KIND = 2;
 export const INSTRUMENTAL_QUIZ_MIN_PER_KIND = 2;
 /** Datif konu testinde iki kalıbın (kişi, yön) her birinden en az bu kadar soru. */
 export const DATIVE_QUIZ_MIN_PER_KIND = 5;
+/** Gelecek zaman konu testinde iki türün (yardımcı, kaynaşık) her birinden en az bu kadar soru. */
+export const FUTURE_QUIZ_MIN_PER_KIND = 5;
 /** Vokativ konu testinde aile ve öteki kişilerden en az bu kadar soru. */
 export const VOCATIVE_QUIZ_MIN_PER_KIND = 4;
 /** Lokativ konu testinde en az bu kadar soru yer ismiyle ("Gde?") sorulur. */
@@ -1319,6 +1379,19 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       questions = [
         ...first,
         ...firstQuestions(pool.filter((word) => !asked.has(word.id)), GRAMMAR_QUIZ_LENGTH - first.length, build),
+      ];
+      break;
+    }
+    case 'Future': {
+      // İki tür yarı yarıya, her fiil bir kez: yalnızca "ja ću ___" sormak kaynaşık biçimi hiç göstermezdi.
+      const verbs = pool.filter((word) => canAskFuture(word, 'fused'));
+      const first = firstQuestions(verbs, FUTURE_QUIZ_MIN_PER_KIND, (word) => buildFutureQuestion(word, t, 'fused'));
+      const asked = new Set(first.map((question) => question.word.id));
+      questions = [
+        ...first,
+        ...firstQuestions(verbs.filter((word) => !asked.has(word.id)), GRAMMAR_QUIZ_LENGTH - first.length, (word) =>
+          buildFutureQuestion(word, t, 'auxiliary'),
+        ),
       ];
       break;
     }

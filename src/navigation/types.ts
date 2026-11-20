@@ -70,6 +70,7 @@ export type LessonsStackParamList = {
   Instrumental: undefined;
   Dative: undefined;
   Vocative: undefined;
+  Future: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
   /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */

@@ -4,7 +4,7 @@
 
 ## Testler
 
-`npm test` — 37 dosya, 1487 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
+`npm test` — 38 dosya, 1498 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
 
 | Dosya | Neyi sabitler |
 |---|---|
@@ -40,6 +40,7 @@
 | `utils/__tests__/instrumental.test.ts` | 638 ismin **bağımsız instrumental tablosu** (-om/-em: mužem, čajem, bratom, zavojem, osećajem; kayan a: novcem, petkom, ocem; solju, detetom, stolom), gereksiz override yok, beş soru kalıbı, kalıp listelerindeki her kimlik bir isim, konu testinde her kalıptan en az 2, karışık quizde yalnızca kişi/ulaşım. Mutasyonla sınandı: j/c’yi sert saymak, -em’i kaldırmak, nötr -e’yi -om yapmak, solju’yu silmek, kayan a’yı kaldırmak testi kırıyor |
 | `utils/__tests__/dative.test.ts` | 638 ismin **bağımsız datif tablosu** (majci, knjizi, šefu, piscu, tuzi, baki, ćerki, dedi, komšiji, ocu, prodavcu, detetu, roditeljima), datif = lokativ paylaşımı, akuzatif/datif ayrımı (brata / bratu), iki soru kalıbı, konu testinde her kalıptan en az 5, karışık quizde yalnızca kişi ve aile quizinde datifin gerçekten çıkması. Mutasyonla sınandı: istisnaları geçirmemek, *dedu, ses değişimini kaldırmak, baki'yi silmek testi kırıyor |
 | `utils/__tests__/vocative.test.ts` | 49 kişi isminin **bağımsız vokativ tablosu** (brate, sine, oče, mužu, prijatelju, radniče, prodavče, pišče, sestro, bako, učenice, dete; iki biçimliler: konobaru/konobare, deda/dedo), iki biçimlilerin quizde sorulmaması, gereksiz override yok, şıklarda akuzatif/datif/yalın tuzakları, açıklama dalları, konu testinde aile ve kişiden en az 4, karışık quizde yalnızca 28. ünite tekrarında (u1 ve u8'de yok), sözlükte brate → Brat. Mutasyonla sınandı: k/g/h değişimi, -ica, yumuşak -u, override'lar, nötr değişmezliği |
+| `utils/__tests__/future.test.ts` | 90 fiilin **bağımsız kaynaşık gelecek zaman tablosu** (radiću, biću, ješću, ići ću, igraću se, hteću, praću) + 6 fiilde altı kişi, kısa biçimlerin Hteti'den okunması, "ja ću se igrati" sırası, açıklama dalları, sorulmayan fiiller (hteti, moći, dönüşlü yardımcı türü), konu testinde iki türden en az 5. Mutasyonla sınandı: ješću, -ći ayrı yazımı, yardımcı türetme, dönüşlü "se" |
 | `utils/__tests__/donut.test.ts` | Halka grafik: yüzdelerin toplamı 100 (en büyük kalan), boş veri, tek dilim tam halka, boşluk + yuvarlak uç payı, küçük dilime en az açı (üst üste binmez), large-arc bayrağı, dilim etiketi eşiği, yeni kelime sayısı eksiye inmez |
 | `data/__tests__/exampleSentences.test.ts` | Örnek cümle denetimi: her kelimede SR/TR/EN cümle, iki kelime aynı cümleyi paylaşmaz, yalnız Latin, henüz öğretilmeyen gelecek zaman yok (ayrı klitik ću/ćeš… ve mastardan kaynaşık videćemo/radiću; "hoću", "kuću", "noću" yakalanmaz). Denetimin kendisi de sınanır (kaynaşık dal kapatılınca test kırılıyor) |
 | `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri, çekimli arama (fiil, ortaç, beş hâl: knjige → Knjiga, ocem → Otac, polaska → Polazak, majci → Majka; mutasyonla sınandı) |

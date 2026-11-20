@@ -141,3 +141,15 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - Şıklarda asıl tuzaklar: yalın hâl (*Zdravo, brat!), -e / -u karışıklığı (*bratu — datif!, *muže), dişilde -e / -u (*sestre, *sestru), ses değişimini unutmak (*radnike).
 - Kelime sayfası kişi isimlerinde "Hitap: Zdravo, brate!" satırını gösterir; sözlük "brate" → Brat, "oče" → Otac bulur (yalnızca kişi isimlerinde vokativ satırı var).
 - Mutasyonla sınandı: k/g/h değişimini, -ica kuralını, yumuşak ünsüz -u'sunu, override'ları ve nötrün değişmezliğini kaldırmak testi kırıyor.
+
+## Gelecek Zaman (futur I)
+
+"Ja ću raditi", "Sutra ćemo putovati", "Radiću sutra", "Ići ću". `utils/future.ts` saf kuralı; müfredatta 29. ünite `u29` (`u29_fut` + fiil/zaman ifadesi tekrarı), ekran `FutureScreen` (öteki dilbilgisi ekranlarıyla aynı `CaseParts`).
+
+- **Yardımcı fiil ayrıca tanımlanmaz:** kısa biçimler (ću, ćeš, će, ćemo, ćete, će) `conjugationData`'daki Hteti çekiminden (hoću, hoćeš…) baştaki "ho" atılarak okunur — geçmiş zamanın Biti'yi okumasıyla aynı ilke.
+- **Kaynaşık biçim kuralla:** fiil cümle başındaysa mastarın -ti'si düşer ve kısa biçim yapışır (radiću, putovaćemo, igraću se). 90 fiilin 81'i yalnızca bu kuralla, 8 -ći fiili ayrı yazım dalıyla (ići ću, doći ćemo — kural bilir, istisna değil), **yalnızca 1'i elle**: jesti → ješću (s + ć → šć; kural *jesću verirdi, geçmiş zamandaki "jeso" gibi sessiz hata). "Kural kaç kelimeyi kurtarıyor": 89/90.
+- **Söz dizimi notu ekranda:** "Sutra radiću" denmez; ya "Sutra ću raditi" ya "Radiću sutra". Soru kökleri buna uyar: yardımcı türü "On ___ raditi sutra.", kaynaşık türü "___ sutra. (mi)".
+- `future` quiz tipi iki türle: yardımcı (şıklar öteki kişilerin kısa biçimleri) ve kaynaşık (şıklar öteki kişilerin kaynaşık biçimleri + aynı kişinin şimdiki zamanı: radimo — "zaman karıştı" tuzağı). Dönüşlü fiiller yardımcı türünde sorulmaz (klitik sırası "ću se"), hteti ve moći hiç sorulmaz ("ja ću hteti" A1'de tuhaf). Konu testi her türden en az 5.
+- **Karışık quizde YOK** (bilinçli): fiil içeren her ders gelecek zamanı isterdi ama 29. üniteden önceki derslerde öğretilmedi; vokativdeki gibi temiz bir "yalnızca bu ünite" sinyali de yok (fiil + zaman ifadesi 19. ünitede de var). Sonraki adım: ders kimliğine göre açmak.
+- Örnek cümle denetimi (`exampleSentences.test.ts`) gelecek zamanı yasaklamaya devam ediyor: örnek cümleler kelimenin ilk dersinden itibaren görünür, o dersler 29. üniteden önce.
+- Mutasyonla sınandı: ješću istisnasını silmek, -ći fiillerini kaynaştırmak, yardımcıyı yanlış türetmek ve dönüşlüde "se"yi düşürmek testi kırıyor.
