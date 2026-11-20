@@ -4,7 +4,7 @@
 
 ## Testler
 
-`npm test` — 35 dosya, 1402 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
+`npm test` — 35 dosya, 1405 test (20 Kasım 2026). Hedef **saf mantık**: gramer verisi, kural türetmeleri ve soru üretimi. Ekran/render testi yok (bilinçli: UI bu projede hızla değişiyor, asıl kırılgan yer içerik doğruluğu).
 
 | Dosya | Neyi sabitler |
 |---|---|
@@ -40,7 +40,7 @@
 | `utils/__tests__/instrumental.test.ts` | 638 ismin **bağımsız instrumental tablosu** (-om/-em: mužem, čajem, bratom, zavojem, osećajem; kayan a: novcem, petkom, ocem; solju, detetom, stolom), gereksiz override yok, beş soru kalıbı, kalıp listelerindeki her kimlik bir isim, konu testinde her kalıptan en az 2, karışık quizde yalnızca kişi/ulaşım. Mutasyonla sınandı: j/c’yi sert saymak, -em’i kaldırmak, nötr -e’yi -om yapmak, solju’yu silmek, kayan a’yı kaldırmak testi kırıyor |
 | `utils/__tests__/dative.test.ts` | 638 ismin **bağımsız datif tablosu** (majci, knjizi, šefu, piscu, tuzi, baki, ćerki, dedi, komšiji, ocu, prodavcu, detetu, roditeljima), datif = lokativ paylaşımı, akuzatif/datif ayrımı (brata / bratu), iki soru kalıbı, konu testinde her kalıptan en az 5, karışık quizde yalnızca kişi ve aile quizinde datifin gerçekten çıkması. Mutasyonla sınandı: istisnaları geçirmemek, *dedu, ses değişimini kaldırmak, baki'yi silmek testi kırıyor |
 | `utils/__tests__/donut.test.ts` | Halka grafik: yüzdelerin toplamı 100 (en büyük kalan), boş veri, tek dilim tam halka, boşluk + yuvarlak uç payı, küçük dilime en az açı (üst üste binmez), large-arc bayrağı, dilim etiketi eşiği, yeni kelime sayısı eksiye inmez |
-| `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri |
+| `utils/__tests__/dictionary.test.ts` | Sözlük: işaret/Kiril/Türkçe karakter katlama, eşleşme sırası, abeceda ≠ azbuka sırası, digraf baş harfleri, çekimli arama (fiil, ortaç, beş hâl: knjige → Knjiga, ocem → Otac, polaska → Polazak, majci → Majka; mutasyonla sınandı) |
 
 **Doğruluk tabloları kuraldan türetilmez, dil bilgisinden yazılır.** Testin değeri tam olarak bu: kural + istisna listesi bağımsız bir tabloyu üretebiliyor mu? Kural değişir ya da bir istisna düşerse test kırılır.
 
