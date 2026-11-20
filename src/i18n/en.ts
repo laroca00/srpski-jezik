@@ -228,12 +228,14 @@ export const en: Messages = {
   },
 
   feedback: {
-    praise: ['Great!', 'Correct!', 'Very good!', 'Exactly!', 'Perfect!'],
-    correct: 'Correct!',
-    almost: 'Almost!',
+    praise: ['Great', 'Correct', 'Very good', 'Exactly', 'Perfect'],
+    correct: 'Correct',
+    almost: 'Almost',
+    wrong: 'Not quite',
     diacriticsNote: 'Watch the accented letters (š, č, ć, ž, đ).',
     typoNote: 'There was a small typo.',
-    correctAnswer: 'Correct answer:',
+    correctAnswer: 'Correct answer',
+    yourAnswer: 'Your answer',
     meaning: (meaning: string) => `Meaning: ${meaning}`,
   },
 
@@ -398,7 +400,7 @@ export const en: Messages = {
     trueFalse: 'True or false?',
     trueLabel: 'True',
     falseLabel: 'False',
-    trueFalseFix: (statement: string) => `Correct form: ${statement}`,
+    trueFalseFix: (statement: string) => statement,
     sentenceOrder: 'Build the sentence in Serbian',
     translateBank: 'Translate this sentence into Serbian',
     reverseBank: 'Translate this sentence into English',

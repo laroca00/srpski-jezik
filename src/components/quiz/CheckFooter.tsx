@@ -2,16 +2,16 @@ import { Pressable, Text, View } from 'react-native';
 import Animated, { SlideInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { SerbianText } from '@components/SerbianText';
-import { fontFamily, fontSize } from '@design/typography';
+import { ScriptText } from '@components/common/ScriptText';
+import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
-import { ledgeOf } from '@design/identity';
 import { Button } from '@components/common/Button';
-import { LedgePressable } from '@components/common/LedgePressable';
 import { springConfig } from '@design/animations';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import type { ExerciseFeedback } from '@utils/exerciseFeedback';
 import { useT } from '@context/LocaleContext';
+import { KilimMark } from './KilimMark';
 
 interface CheckFooterProps {
   canCheck: boolean;
@@ -24,17 +24,23 @@ interface CheckFooterProps {
   onDisableAudio?: () => void;
 }
 
+/** Bundan uzun çözüm cümle sayılır ve küçük puntoyla yazılır. */
+const LONG_SOLUTION_CHARS = 20;
+
 const panelEnter = SlideInDown.springify()
   .stiffness(springConfig.stiffness ?? 300)
   .damping(springConfig.damping ?? 25);
 
 /**
  * Her soru tipinin ortak alt çubuğu. Kontrol öncesi "Kontrol Et" (seçim
- * yapılana kadar pasif); kontrol sonrası alttan yay animasyonuyla açılan panel:
- * doğru/yanlış başlığı, gerekirse doğru cevap ve kural notu, "Devam".
+ * yapılana kadar pasif); kontrol sonrası alttan açılan panel.
  *
- * Renk anlamlıdır (Tasarım Prensibi 2): panel zemini yalnızca burada
- * feedback.success/error tonuna boyanır.
+ * Panel sakin bir karar verir: zemin nötr yüzey, durum rengi yalnızca kilim
+ * işaretinde ve tek kelimelik başlıkta. Panelin en büyük yazısı doğru biçimdir
+ * ve her zaman ana metin renginde durur — öğrencinin aklında kalacak şey hata
+ * renginde gösterilmez. Yanlışta öğrencinin kendi cevabı üstte, soluk ve üstü
+ * çizili; ikisi alt alta karşılaştırılır. "Devam" her iki durumda ilerleme
+ * eylemidir (marka yeşili), ceza gibi kırmızıya boyanmaz.
  */
 export function CheckFooter({ canCheck, feedback, solutionIsSerbian, onCheck, onContinue, onDisableAudio }: CheckFooterProps) {
   const colors = useThemeColors();
@@ -56,37 +62,40 @@ export function CheckFooter({ canCheck, feedback, solutionIsSerbian, onCheck, on
   }
 
   const tone = feedback.correct ? colors.feedback.success : colors.feedback.error;
+  // Sırpça çözüm kullanıcının alfabesinde; öteki metinler (Kiril sorusunun
+  // "Добро јутро = Dobro jutro" çözümü dahil) ScriptText ile, yoksa Sofia Sans
+  // küçük Kiril'i Bulgar biçimiyle çizer (т → m).
+  const AnswerText = solutionIsSerbian ? SerbianText : ScriptText;
+  // Kelime ya da kısa ifade büyük durur; cümle (kelime bankası) bir boy küçük, yoksa panel ekranı kaplar.
+  const longSolution = (feedback.solution?.length ?? 0) > LONG_SOLUTION_CHARS;
+  const summary = [
+    feedback.title,
+    feedback.given ? `${t.feedback.yourAnswer}: ${feedback.given}` : null,
+    feedback.solution ? `${t.feedback.correctAnswer}: ${feedback.solution}` : null,
+    feedback.note ?? null,
+  ]
+    .filter(Boolean)
+    .join('. ');
+
   return (
-    <Animated.View
-      entering={panelEnter}
-      style={[styles.bar, styles.panel, { backgroundColor: `${tone}1F`, borderTopColor: tone }]}
-      accessibilityLiveRegion="polite"
-    >
-      <View style={styles.titleRow}>
-        <View style={[styles.badge, { backgroundColor: tone }]}>
-          <Ionicons name={feedback.correct ? 'checkmark' : 'close'} size={20} color={colors.text.onAccent} />
+    <Animated.View entering={panelEnter} style={[styles.bar, styles.panel]}>
+      <View style={styles.verdict} accessible accessibilityLiveRegion="polite" accessibilityLabel={summary}>
+        <View style={styles.titleRow}>
+          <KilimMark state={feedback.correct ? 'correct' : 'wrong'} color={tone} />
+          <Text style={[styles.title, { color: tone }]}>{feedback.title}</Text>
         </View>
-        <Text style={[styles.title, { color: tone }]}>{feedback.title}</Text>
+
+        {(feedback.given || feedback.solution) && (
+          <View style={styles.answers}>
+            {feedback.given && <AnswerText style={styles.given}>{feedback.given}</AnswerText>}
+            {feedback.solution && <AnswerText style={[styles.solution, longSolution && styles.solutionLong]}>{feedback.solution}</AnswerText>}
+          </View>
+        )}
+
+        {feedback.note && <ScriptText style={styles.note}>{feedback.note}</ScriptText>}
       </View>
 
-      {feedback.solution &&
-        (solutionIsSerbian ? (
-          <SerbianText style={[styles.solution, { color: tone }]}>{feedback.solution}</SerbianText>
-        ) : (
-          <Text style={[styles.solution, { color: tone }]}>{feedback.solution}</Text>
-        ))}
-      {feedback.note && <Text style={styles.note}>{feedback.note}</Text>}
-
-      <LedgePressable
-        onPress={onContinue}
-        faceColor={tone}
-        ledgeColor={ledgeOf(tone)}
-        containerStyle={styles.continueWrap}
-        style={styles.continueFace}
-        accessibilityRole="button"
-      >
-        <Text style={styles.buttonText}>{t.exercise.continue}</Text>
-      </LedgePressable>
+      <Button label={t.exercise.continue} onPress={onContinue} />
     </Animated.View>
   );
 }
@@ -102,21 +111,32 @@ function createStyles(colors: Colors) {
       borderTopColor: colors.border.default,
       backgroundColor: colors.background.primary,
     },
-    panel: { borderTopWidth: 2, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
-    titleRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
-    badge: {
-      width: 32,
-      height: 32,
-      borderRadius: radius.full,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
+    panel: {
+      paddingTop: spacing.lg,
+      gap: spacing.lg,
+      backgroundColor: colors.background.surface,
+      borderTopLeftRadius: radius.xl,
+      borderTopRightRadius: radius.xl,
     },
-    title: { fontFamily: fontFamily.bold, fontSize: fontSize.heading2 },
-    solution: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body },
-    note: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 20, color: colors.text.secondary },
-    continueWrap: { marginTop: spacing.xs },
-    continueFace: { minHeight: 48, alignItems: 'center' as const, justifyContent: 'center' as const, paddingHorizontal: spacing.lg },
-    buttonText: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.text.onAccent },
+    verdict: { gap: spacing.md },
+    titleRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
+    title: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body },
+    answers: { gap: spacing.xs },
+    given: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.body,
+      lineHeight: lineHeight.body,
+      color: colors.text.secondary,
+      textDecorationLine: 'line-through' as const,
+    },
+    solution: {
+      fontFamily: fontFamily.semiBold,
+      fontSize: fontSize.heading1,
+      lineHeight: lineHeight.heading1,
+      color: colors.text.primary,
+    },
+    solutionLong: { fontSize: fontSize.heading2, lineHeight: lineHeight.heading2 },
+    note: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 22, color: colors.text.secondary },
     audioOff: {
       flexDirection: 'row' as const,
       alignItems: 'center' as const,
