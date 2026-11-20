@@ -912,6 +912,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('nature', 15, 20),
       },
+      storyLesson('u14_story', 's_lake_house', ['home_004', 'home_006', 'home_019', 'nature_003', 'nature_004', 'nature_005', 'nature_007', 'nature_013', 'nature_020']),
       {
         id: 'u14_l7',
         titleTr: 'Ünite 14 Tekrarı',
@@ -986,6 +987,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('freetime', 15, 20),
       },
+      storyLesson('u15_story', 's_birthday', ['freetime_018', 'freetime_003', 'freetime_006', 'freetime_008', 'freetime_020', 'animals_001', 'animals_002', 'animals_020']),
       {
         id: 'u15_l7',
         titleTr: 'Ünite 15 Tekrarı',
@@ -1060,6 +1062,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('city', 15, 20),
       },
+      storyLesson('u16_story', 's_emre', ['countries_012', 'countries_013', 'countries_017', 'countries_019', 'city_001', 'city_006', 'city_007', 'city_010', 'city_019']),
       {
         id: 'u16_l7',
         titleTr: 'Ünite 16 Tekrarı',
@@ -1485,6 +1488,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('schoolwork', 40, 50),
       },
+      storyLesson('u22_story', 's_first_job', ['schoolwork_028', 'schoolwork_030', 'schoolwork_031', 'schoolwork_032', 'schoolwork_034', 'schoolwork_036', 'schoolwork_037', 'schoolwork_042']),
       {
         id: 'u22_l7',
         titleTr: 'Ünite 22 Tekrarı',
@@ -1559,6 +1563,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('wellbeing', 43, 50),
       },
+      storyLesson('u23_story', 's_flu', ['wellbeing_003', 'wellbeing_004', 'wellbeing_005', 'wellbeing_008', 'wellbeing_044', 'health_001']),
       {
         id: 'u23_l7',
         titleTr: 'Ünite 23 Tekrarı',
@@ -1854,6 +1859,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: range('journeys', 43, 50),
       },
+      dialogueLesson('u27_d1', 'd_airport', ['journeys_002', 'journeys_003', 'journeys_004', 'journeys_014', 'journeys_016', 'countries_016']),
       {
         id: 'u27_l7',
         titleTr: 'Ünite 27 Tekrarı',

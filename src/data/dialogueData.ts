@@ -332,6 +332,77 @@ export const DIALOGUES: Dialogue[] = [
       },
     ],
   },
+  {
+    // 27. ünite: havalimanında; prtljag, let, kašnjenje, kapija, menjačnica (pored + genitiv).
+    id: 'd_airport',
+    titleTr: 'Havalimanında',
+    titleEn: 'At the Airport',
+    sceneTr: 'Havalimanında check-in bankosundasın. Görevli seninle konuşuyor.',
+    sceneEn: 'You are at the check-in desk at the airport. The clerk speaks to you.',
+    otherTr: 'Görevli',
+    otherEn: 'Clerk',
+    icon: 'airplane-outline',
+    lines: [
+      {
+        role: 'other',
+        serbian: 'Dobar dan! Vaš pasoš, molim.',
+        turkish: 'İyi günler! Pasaportunuz, lütfen.',
+        english: 'Good afternoon! Your passport, please.',
+      },
+      {
+        role: 'you',
+        serbian: 'Izvolite, ovo je moj pasoš.',
+        turkish: 'Buyurun, pasaportum bu.',
+        english: 'Here you are, this is my passport.',
+        replyDistractors: ['Imam samo jednu torbu.', 'Hvala. Gde je kapija?'],
+      },
+      {
+        role: 'other',
+        serbian: 'Gde putujete danas?',
+        turkish: 'Bugün nereye uçuyorsunuz?',
+        english: 'Where are you travelling today?',
+      },
+      {
+        role: 'you',
+        serbian: 'Putujem u Istanbul.',
+        turkish: 'İstanbul’a gidiyorum.',
+        english: 'I’m travelling to Istanbul.',
+        replyDistractors: ['Izvolite, ovo je moj pasoš.', 'Imam samo jednu torbu.'],
+      },
+      {
+        role: 'other',
+        serbian: 'Koliko komada prtljaga imate?',
+        turkish: 'Kaç parça bagajınız var?',
+        english: 'How many pieces of luggage do you have?',
+      },
+      {
+        role: 'you',
+        serbian: 'Imam samo jednu torbu.',
+        turkish: 'Sadece bir çantam var.',
+        english: 'I only have one bag.',
+        replyDistractors: ['Putujem u Istanbul.', 'Izvolite, ovo je moj pasoš.'],
+      },
+      {
+        role: 'other',
+        serbian: 'U redu. Let ima kašnjenje od pola sata.',
+        turkish: 'Tamam. Uçuşta yarım saatlik gecikme var.',
+        english: 'All right. The flight is delayed by half an hour.',
+      },
+      {
+        role: 'you',
+        serbian: 'Hvala. Gde je kapija?',
+        turkish: 'Teşekkürler. Kapı nerede?',
+        english: 'Thank you. Where is the gate?',
+        replyDistractors: ['Putujem u Istanbul.', 'Imam samo jednu torbu.'],
+      },
+      {
+        role: 'other',
+        serbian: 'Kapija pet, pored menjačnice.',
+        turkish: 'Beş numaralı kapı, döviz bürosunun yanında.',
+        english: 'Gate five, next to the exchange office.',
+      },
+    ],
+  },
 ];
 
 const DIALOGUE_BY_ID = new Map(DIALOGUES.map((dialogue) => [dialogue.id, dialogue]));

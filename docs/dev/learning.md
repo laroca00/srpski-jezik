@@ -48,6 +48,7 @@ Kelime ve tek cümle düzeyindeki soruların ölçemediği şeyi ölçer: birka�
 - Ardından metnin cümleleriyle iki yönde kelime bankası + (ses açıksa) dinle-diz, her biri farklı cümleyle; fazla kutucuklar aynı metinden gelir.
 - **Replik/cümle soru motoruna `readingLineAsWord` ile girer** (`dialogue_` / `story_` önekli sahte kelime, harf sorularındaki `letterAsWord` deseni): kelime istatistiği, tekrar kaydı ve günlük hedef bunları saymaz. Beceri paneline **okuma** olarak yazılırlar. Konuşma (`speak`) sorusu bilinçli olarak YOK: `spoken_words` kelime kimliğine yazıldığı için konuşma yüzdesini sahte kimliklerle şişirirdi.
 - Hikâyeler öğretilecek dilbilgisini önceden kullanabilir (u4'te "jabuku"): bağlamda görmek kuralı tanıdık kılar.
+- **12. üniteden sonraki okumalar (20 Kasım, backlog 6. madde, yarım):** 14-16, 22 ve 23. ünitelere tekrardan hemen önce birer hikâye (`s_lake_house`, `s_birthday`, `s_emre`, `s_first_job`, `s_flu`), 27. üniteye havalimanı diyaloğu (`d_airport`, 4 sorulu replik). Metinler 12-13. ünitelerin hâllerini bilinçli kullanır (ispred kuće, posle ručka, od kašlja, tramvajem, sa šefom) ama gelecek zamanı ve zamir klitiklerini (mu, ga) kullanmaz — ikisi de henüz öğretilmedi. Diyalog şıkları yine elle: kapı sorulmadan önce "Gde je kapija?" yanlış şıktır. Kalan: 18-21 ve 24-26. üniteler (12, 13 ve 17. tek dersli dilbilgisi üniteleri bilinçli olarak dışarıda).
 
 ## 300 Kelimelik Liste (8-10. üniteler)
 
