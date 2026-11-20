@@ -96,9 +96,11 @@ export function LessonQuizScreen({ route, navigation }: LessonsStackScreenProps<
     });
   }, [navigation]);
   const handleExit = useCallback(() => navigation.goBack(), [navigation]);
+  // Reklamla can kazanılınca aynı quiz baştan (kapı ve can yeniden değerlendirilir).
+  const restart = useCallback(() => navigation.replace(route.name, route.params), [navigation, route.name, route.params]);
 
   if ((gate === 'blocked' && !isPremium) || outOfHearts) {
-    return <OutOfHeartsPanel duringSession={outOfHearts} onPractice={goPractice} onExit={handleExit} />;
+    return <OutOfHeartsPanel duringSession={outOfHearts} onPractice={goPractice} onExit={handleExit} onHeartEarned={restart} />;
   }
 
   // Panelden Pro alınırsa kapı kendiliğinden açılır.

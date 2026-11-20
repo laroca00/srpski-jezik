@@ -5,7 +5,7 @@
       "sections": [
         {
           "heading": "Kısaca",
-          "body": "Srpski Jezik bir hesap istemez, reklam ya da analiz aracı içermez ve öğrenme verilerini hiçbir sunucuya göndermez. Uygulamada ürettiğin her şey yalnızca bu cihazda saklanır."
+          "body": "Srpski Jezik bir hesap istemez, analiz aracı içermez ve öğrenme verilerini hiçbir sunucuya göndermez. Uygulamada ürettiğin her şey yalnızca bu cihazda saklanır. Tek istisna, yalnızca sen istediğinde gösterilen ödüllü reklamdır (aşağıda \"Reklamlar\")."
         },
         {
           "heading": "Veri sorumlusu",
@@ -17,11 +17,15 @@
         },
         {
           "heading": "Toplamadığımız veriler",
-          "body": "Konum, rehber, fotoğraf, mikrofon kaydı, cihaz kimliği, reklam kimliği ya da kullanım analizi toplanmaz. Konuşma alıştırmaları mikrofonu kullanmaz: cümleyi sesli tekrarlarsın ve kendin onaylarsın."
+          "body": "Konum, rehber, fotoğraf, mikrofon kaydı, cihaz kimliği ya da kullanım analizi toplanmaz. Konuşma alıştırmaları mikrofonu kullanmaz: cümleyi sesli tekrarlarsın ve kendin onaylarsın."
         },
         {
           "heading": "İzinler",
           "body": "Bildirim izni yalnızca günlük hatırlatmayı açarsan istenir; hatırlatmalar cihazda zamanlanır, bir sunucudan gönderilmez. Seslendirme cihazının metin okuma motoruyla yapılır."
+        },
+        {
+          "heading": "Reklamlar",
+          "body": "Ücretsiz planda canların bittiğinde \"Reklam izle\" düğmesine basarsan Google AdMob bir ödüllü reklam gösterir ve izlediğinde 1 can kazanırsın. Reklam yalnızca sen bu düğmeye bastığında yüklenir; uygulamanın başka bir yerinde ağ reklamı yoktur. Uygulama kişiselleştirilmemiş reklam ister.\n\nReklamı göstermek için Google cihazının reklam kimliğini, IP adresini ve cihaz bilgilerini işleyebilir; bu işlem Google'ın gizlilik politikasına tabidir (policies.google.com/privacy). Öğrenme verilerin reklam sağlayıcısıyla paylaşılmaz. Reklam kimliğini cihazının ayarlarından sıfırlayabilir ya da silebilirsin. Pro planda reklam gösterilmez."
         },
         {
           "heading": "Ödemeler",
@@ -37,7 +41,7 @@
         },
         {
           "heading": "Değişiklikler",
-          "body": "Hesap, bulut yedekleme, reklam gibi veri işleyen bir özellik eklenirse bu politika o özellik yayımlanmadan önce güncellenir ve uygulamada bildirilir."
+          "body": "Hesap ya da bulut yedekleme gibi veri işleyen yeni bir özellik eklenirse bu politika o özellik yayımlanmadan önce güncellenir ve uygulamada bildirilir."
         }
       ]
     },
@@ -46,7 +50,7 @@
       "sections": [
         {
           "heading": "In short",
-          "body": "Srpski Jezik does not ask for an account, contains no ads or analytics tools and never sends your learning data to a server. Everything you create in the app is stored only on this device."
+          "body": "Srpski Jezik does not ask for an account, contains no analytics tools and never sends your learning data to a server. Everything you create in the app is stored only on this device. The only exception is a rewarded ad shown when you ask for one (see \"Ads\" below)."
         },
         {
           "heading": "Data controller",
@@ -58,11 +62,15 @@
         },
         {
           "heading": "Data we do not collect",
-          "body": "We do not collect location, contacts, photos, microphone recordings, device identifiers, advertising IDs or usage analytics. Speaking exercises do not use the microphone: you repeat the sentence aloud and confirm it yourself."
+          "body": "We do not collect location, contacts, photos, microphone recordings, device identifiers or usage analytics. Speaking exercises do not use the microphone: you repeat the sentence aloud and confirm it yourself."
         },
         {
           "heading": "Permissions",
           "body": "Notification permission is requested only if you turn on the daily reminder; reminders are scheduled on the device, not sent from a server. Audio is produced by the device's text-to-speech engine."
+        },
+        {
+          "heading": "Ads",
+          "body": "On the free plan, when you run out of hearts and tap \"Watch an ad\", Google AdMob shows a rewarded ad and you earn 1 heart for watching it. An ad is loaded only when you tap that button; there are no network ads anywhere else in the app. The app requests non-personalised ads.\n\nTo show the ad, Google may process your device's advertising ID, IP address and device information, under Google's privacy policy (policies.google.com/privacy). Your learning data is not shared with the ad provider. You can reset or delete your advertising ID in your device settings. Pro shows no ads."
         },
         {
           "heading": "Payments",
@@ -78,7 +86,7 @@
         },
         {
           "heading": "Changes",
-          "body": "If a feature that processes data (accounts, cloud backup, ads) is added, this policy will be updated before that feature is released and you will be informed in the app."
+          "body": "If a new feature that processes data (such as accounts or cloud backup) is added, this policy will be updated before that feature is released and you will be informed in the app."
         }
       ]
     }

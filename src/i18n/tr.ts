@@ -377,6 +377,18 @@ export const tr = {
     bodyBefore: 'Yeni ders ve quiz için en az 1 can gerekiyor.',
     practice: (reward: number) => `Pratik yap · +${reward} can`,
     exit: 'Şimdilik çık',
+    watchAd: 'Reklam izle · +1 can',
+    adLoading: 'Reklam yükleniyor',
+    adFailed: 'Şu an gösterilecek reklam yok. Biraz sonra yeniden dene ya da pratik yap.',
+    adEarned: '+1 can kazandın.',
+    houseAd: {
+      label: 'Reklam',
+      title: 'Beklerken birkaç cümle',
+      remaining: (time: string) => `${time} kaldı`,
+      claim: '+1 can al',
+      close: 'Kapat',
+      leaveEarly: 'Süre dolmadan kapatırsan can verilmez.',
+    },
   },
 
   achievementUnlocked: 'Başarım açıldı',
