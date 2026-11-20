@@ -5,8 +5,8 @@ import { radius as cornerRadius, spacing } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import { useT } from '@context/LocaleContext';
-import { formatPercentage } from '@utils/formatters';
-import { computeSlices, fitsLabel, layoutSlices, ringSegments, sliceLabelPoint, type DonutSlice } from '@utils/donut';
+import { formatSharePercentage } from '@utils/formatters';
+import { computeSlices, labelledSlices, layoutSlices, ringSegments, sliceLabelPoint, type DonutSlice } from '@utils/donut';
 
 type WordState = 'known' | 'learning' | 'new';
 
@@ -60,7 +60,7 @@ export function WordDonut({ known, learning, fresh }: { known: number; learning:
     learning: copy.wordSplitLearning,
     new: copy.wordSplitNew,
   };
-  const percentText = (slice: DonutSlice<WordState>) => formatPercentage(t, slice.percent);
+  const percentText = (slice: DonutSlice<WordState>) => formatSharePercentage(t, slice.value, slice.percent);
   const summary = copy.wordSplitA11y(
     total,
     slices.map((slice) => copy.wordSplitPart(label[slice.key], slice.value, percentText(slice))).join(', '),
@@ -88,24 +88,22 @@ export function WordDonut({ known, learning, fresh }: { known: number; learning:
                 <Path key={segment.key} d={segment.path} stroke={fill[segment.key]} strokeWidth={THICKNESS} strokeLinecap="round" fill="none" />
               );
             })}
-            {laidOut
-              .filter((slice) => fitsLabel(slice, RING_RADIUS, MIN_LABEL_ARC))
-              .map((slice) => {
-                const point = sliceLabelPoint(slice, CENTER, CENTER, RING_RADIUS);
-                return (
-                  <SvgText
-                    key={slice.key}
-                    x={point.x}
-                    y={point.y + 4}
-                    textAnchor="middle"
-                    fontFamily={fontFamily.semiBold}
-                    fontSize={fontSize.micro}
-                    fill={ink[slice.key]}
-                  >
-                    {String(slice.value)}
-                  </SvgText>
-                );
-              })}
+            {labelledSlices(laidOut, RING_RADIUS, MIN_LABEL_ARC).map((slice) => {
+              const point = sliceLabelPoint(slice, CENTER, CENTER, RING_RADIUS);
+              return (
+                <SvgText
+                  key={slice.key}
+                  x={point.x}
+                  y={point.y + 4}
+                  textAnchor="middle"
+                  fontFamily={fontFamily.semiBold}
+                  fontSize={fontSize.micro}
+                  fill={ink[slice.key]}
+                >
+                  {String(slice.value)}
+                </SvgText>
+              );
+            })}
           </Svg>
           <View style={styles.center} pointerEvents="none">
             <Text style={styles.centerValue}>{total}</Text>

@@ -1,4 +1,4 @@
-import { arcPath, computeSlices, fitsLabel, layoutSlices, newWordCount, polarToCartesian, ringSegments, roundedPercents } from '@utils/donut';
+import { arcPath, computeSlices, fitsLabel, labelledSlices, layoutSlices, newWordCount, polarToCartesian, ringSegments, roundedPercents } from '@utils/donut';
 
 const GEOMETRY = { cx: 100, cy: 100, radius: 80, thickness: 24, gap: 4 };
 
@@ -122,6 +122,21 @@ describe('halka grafiği', () => {
     ]);
     expect(fitsLabel(small, 80, 28)).toBe(false);
     expect(fitsLabel(big, 80, 28)).toBe(true);
+  });
+
+  it('tek dolu dilimde sayı yazılmaz (ortadaki toplamla aynı olurdu)', () => {
+    const onlyNew = computeSlices([
+      { key: 'known', value: 0 },
+      { key: 'learning', value: 0 },
+      { key: 'new', value: 982 },
+    ]);
+    expect(labelledSlices(onlyNew, 80, 28)).toEqual([]);
+    const mixed = computeSlices([
+      { key: 'known', value: 300 },
+      { key: 'learning', value: 5 },
+      { key: 'new', value: 677 },
+    ]);
+    expect(labelledSlices(mixed, 80, 28).map((slice) => slice.key)).toEqual(['known', 'new']);
   });
 
   it('yeni kelime sayısı eksiye inmez', () => {

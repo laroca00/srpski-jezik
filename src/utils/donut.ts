@@ -157,6 +157,16 @@ export function fitsLabel(slice: DonutSlice<string>, radius: number, minArcPx: n
   return slice.fraction > 0 && arcPx >= minArcPx;
 }
 
+/**
+ * Üstüne sayı yazılacak dilimler. Tek dolu dilim varsa (yeni kullanıcıda
+ * %100 "yeni") hiçbirine yazılmaz: ortadaki toplamla aynı sayıyı tekrar ederdi.
+ */
+export function labelledSlices<K extends string>(slices: DonutSlice<K>[], radius: number, minArcPx: number): DonutSlice<K>[] {
+  const filled = slices.filter((slice) => slice.fraction > 0);
+  if (filled.length < 2) return [];
+  return filled.filter((slice) => fitsLabel(slice, radius, minArcPx));
+}
+
 /** Etiketin konumu: dilimin ortası, halkanın orta çizgisinde. Çizimle aynı açılar için `layoutSlices` sonucu verilir. */
 export function sliceLabelPoint(slice: DonutSlice<string>, cx: number, cy: number, radius: number): { x: number; y: number } {
   return polarToCartesian(cx, cy, radius, (slice.startDeg + slice.endDeg) / 2);

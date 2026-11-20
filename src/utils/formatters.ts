@@ -25,6 +25,16 @@ export function formatPercentage(t: Messages, value: number): string {
   return t.format.percent(Math.round(value));
 }
 
+/**
+ * Bir payın yüzdesi: sıfır olmayan ama %1'in altına yuvarlanan pay "%0" değil
+ * "<%1" yazılır (982 kelimenin 4'ü %0 görünüp boşmuş gibi okunmasın).
+ */
+export function formatSharePercentage(t: Messages, count: number, percent: number): string {
+  const rounded = Math.round(percent);
+  if (count > 0 && rounded === 0) return `<${t.format.percent(1)}`;
+  return t.format.percent(rounded);
+}
+
 export function formatXp(value: number): string {
   return `${value} XP`;
 }
