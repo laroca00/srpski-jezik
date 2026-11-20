@@ -70,6 +70,16 @@ Sunucusuz, imzalı kod: `utils/license.ts` (saf doğrulama, testli), `services/l
 - **Sınırlar:** kod iptal edilemez (süresi dolar), aynı kod birden çok cihazda çalışır. İkisi de sunucu ister (Supabase aşaması). Kod `premium.licenseToken`'da: "Verileri Sıfırla" silmez.
 - **Klavye:** Ayarlar alt sayfaları `KeyboardAvoidingView` ile sarılı (`SettingsPage`); Android kenardan kenara düzende pencere klavyeyle küçülmediği için ad ve kod alanları klavyenin altında kalıyordu.
 
+## Ödüllü reklam: "Reklam izle · +1 can" (20 Kasım 2026)
+
+Can bitince `OutOfHeartsPanel`'de, yalnızca ücretsiz planda (`monetizationEnabled && !isPremium`). Kazanılınca ekran aynı quizi aynı parametrelerle baştan açar (`onHeartEarned` → `navigation.replace(route.name, route.params)`): oturum ortasında can bitince oturum zaten bitmiştir.
+
+- **İki yol, tek düğme** (`services/rewardedAdService.ts`): AdMob'un native modülü derlenmişse (`TurboModuleRegistry.get('RNGoogleMobileAdsRewardedModule')`) gerçek ödüllü reklam; yoksa (Expo Go, yani iPhone'da ücretsiz test) kendi sayfamız `HouseAdModal`. Kütüphane yalnızca modül varken dinamik `import()` ile yüklenir: üstten import Expo Go'da modül değerlendirilirken çöker.
+- **Kendi sayfamız:** `HOUSE_AD_SECONDS` (120 sn) geri sayım; bu sürede 15 sn'de bir dönen 8 örnek cümle (Latin + Kiril + çeviri), bekleme öğrenmeye dönsün diye. Süre dolmadan kapatılırsa can yok (AdMob'un ödüllü reklam sözleşmesiyle aynı). Saf kurallar `utils/houseAd.ts`, testli.
+- **AdMob:** `react-native-google-mobile-ads` (native; dev build/APK ister, Expo Go'da yok). Ödüllü reklamın süresini biz seçemeyiz (5-30 sn); "2 dakikalık reklam" yalnızca kendi sayfamızda var. Kişiselleştirilmemiş reklam istenir. **Kimlikler şimdilik Google'ın herkese açık TEST kimlikleri** (`config/ads.ts`, `app.json` eklentisi): test reklamı gösterir, gelir getirmez.
+- **Gizlilik politikası güncellendi** ("Reklamlar" bölümü, TR+EN): önceki metin "reklam kimliği toplanmaz" diyordu ve reklam eklenmeden önce güncelleneceğini söylüyordu.
+- **Mağaza yayınından ÖNCE (engelleyici):** (1) AdMob hesabı, gerçek uygulama kimliği `app.json`'a, ödüllü birim kimliği `config/ads.ts`'e; (2) AEA/İngiltere için onay formu (UMP, kütüphanedeki `AdsConsent`) — AdMob orada sertifikalı onay yönetimi istiyor; (3) Play Console Veri Güvenliği formunda reklam kimliği ve "Reklam içerir" beyanı; (4) `AD_ID` izni eklenti tarafından manifeste eklenir, izin listesi buna göre güncellenir.
+
 ## Günlük Hatırlatma (bildirim)
 
 `expo-notifications`, yalnızca **yerel** zamanlanmış bildirim (sunucu/push yok). Ayarlar'da açılır, 5 saat seçeneği var (09-22).

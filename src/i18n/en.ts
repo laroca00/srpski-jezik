@@ -364,6 +364,18 @@ export const en: Messages = {
     bodyBefore: 'You need at least 1 heart for a new lesson or quiz.',
     practice: (reward: number) => `Practise · +${reward} ${reward === 1 ? 'heart' : 'hearts'}`,
     exit: 'Leave for now',
+    watchAd: 'Watch an ad · +1 heart',
+    adLoading: 'Loading the ad',
+    adFailed: 'No ad is available right now. Try again in a bit, or practise.',
+    adEarned: 'You earned 1 heart.',
+    houseAd: {
+      label: 'Ad',
+      title: 'A few sentences while you wait',
+      remaining: (time: string) => `${time} left`,
+      claim: 'Get 1 heart',
+      close: 'Close',
+      leaveEarly: 'If you close before the time is up, you get no heart.',
+    },
   },
 
   achievementUnlocked: 'Achievement unlocked',

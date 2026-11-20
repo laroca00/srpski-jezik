@@ -99,9 +99,11 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     navigation.replace('Quiz', { categoryId: PRACTICE_QUIZ_ID });
   }, [navigation]);
   const handleExit = useCallback(() => navigation.goBack(), [navigation]);
+  // Reklamla can kazanılınca aynı quiz baştan (kapı ve can yeniden değerlendirilir).
+  const restart = useCallback(() => navigation.replace(route.name, route.params), [navigation, route.name, route.params]);
 
   if ((gate === 'blocked' && !isPremium) || outOfHearts) {
-    return <OutOfHeartsPanel duringSession={outOfHearts} onPractice={goPractice} onExit={handleExit} />;
+    return <OutOfHeartsPanel duringSession={outOfHearts} onPractice={goPractice} onExit={handleExit} onHeartEarned={restart} />;
   }
 
   if (gate === 'loading' || !wordsReady) {
