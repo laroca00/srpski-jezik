@@ -30,6 +30,8 @@ const NOUN_CATEGORIES = [
   'city',
   'schoolwork',
   'wellbeing',
+  'kitchen',
+  'clothing',
 ] as const;
 
 /** Hava kategorisi çoğunlukla kalıp ve zarf ("Pada kiša", "sunčano"); yalnızca gerçek isimler alınır. */
@@ -282,6 +284,11 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   wellbeing_004: 'kašlju', // kayan a
   wellbeing_021: 'ramenu', // -en genişlemesi (vreme gibi)
   wellbeing_040: 'snu', // kayan a
+  kitchen_014: 'sirćetu', // -et genişlemesi
+  kitchen_017: 'maslacu', // a düşmez: -ac kuralının istisnası
+  kitchen_038: 'doručku', // kayan a
+  kitchen_039: 'ručku', // kayan a
+  clothing_019: 'dugmetu', // -et genişlemesi
 };
 
 /**
@@ -324,6 +331,11 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   wellbeing_004: 'kašlja', // kayan a
   wellbeing_021: 'ramena', // -en genişlemesi
   wellbeing_040: 'sna', // kayan a
+  kitchen_014: 'sirćeta', // -et genişlemesi
+  kitchen_017: 'maslaca', // a düşmez: -ac kuralının istisnası
+  kitchen_038: 'doručka', // kayan a
+  kitchen_039: 'ručka', // kayan a
+  clothing_019: 'dugmeta', // -et genişlemesi
 };
 
 /**
@@ -368,6 +380,11 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   wellbeing_004: 'kašljem', // kayan a
   wellbeing_021: 'ramenom', // -en genişlemesi
   wellbeing_040: 'snom', // kayan a
+  kitchen_014: 'sirćetom', // -et genişlemesi
+  kitchen_017: 'maslacem', // a düşmez: -ac kuralının istisnası
+  kitchen_038: 'doručkom', // kayan a
+  kitchen_039: 'ručkom', // kayan a
+  clothing_019: 'dugmetom', // -et genişlemesi
 };
 
 function isNoun(wordId: string, category: string): boolean {

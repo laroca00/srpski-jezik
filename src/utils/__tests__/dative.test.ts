@@ -144,6 +144,29 @@ const TRUTH: Record<string, string> = {
   wellbeing_036: 'brizi', wellbeing_037: 'nadi', wellbeing_038: 'miru', wellbeing_039: 'stresu', wellbeing_040: 'snu',
   wellbeing_041: 'umoru', wellbeing_042: 'raspoloženju', wellbeing_043: 'vežbi', wellbeing_044: 'teretani', wellbeing_045: 'dijeti',
   wellbeing_046: 'vitaminu', wellbeing_047: 'težini', wellbeing_048: 'visini', wellbeing_049: 'masaži', wellbeing_050: 'glavobolji',
+
+  // Mutfak ve kıyafet/alışveriş: loncu, doručku, maslacu, sirćetu, dugmetu, pavlaci, patici, prodavačici.
+  kitchen_001: 'loncu', kitchen_002: 'tiganju', kitchen_003: 'šerpi', kitchen_004: 'činiji', kitchen_005: 'flaši',
+  kitchen_006: 'tegli', kitchen_007: 'kutiji', kitchen_008: 'salveti', kitchen_009: 'stolnjaku', kitchen_010: 'rerni',
+  kitchen_011: 'sudoperi', kitchen_012: 'česmi', kitchen_013: 'ulju', kitchen_014: 'sirćetu', kitchen_015: 'biberu',
+  kitchen_016: 'brašnu', kitchen_017: 'maslacu', kitchen_018: 'jogurtu', kitchen_019: 'pavlaci', kitchen_020: 'kobasici',
+  kitchen_021: 'testenini', kitchen_022: 'pici', kitchen_023: 'sendviču', kitchen_024: 'kolaču', kitchen_025: 'keksu',
+  kitchen_026: 'čokoladi', kitchen_027: 'medu', kitchen_028: 'džemu', kitchen_029: 'orahu', kitchen_030: 'čorbi',
+  kitchen_031: 'gulašu', kitchen_032: 'kifli', kitchen_033: 'pecivu', kitchen_034: 'bureku', kitchen_035: 'ajvaru',
+  kitchen_036: 'kajmaku', kitchen_037: 'pljeskavici', kitchen_038: 'doručku', kitchen_039: 'ručku', kitchen_040: 'večeri',
+  kitchen_041: 'užini', kitchen_042: 'ukusu', kitchen_043: 'pivu', kitchen_044: 'rakiji', kitchen_045: 'limunadi',
+  kitchen_046: 'sladoledu', kitchen_047: 'kašičici', kitchen_048: 'hrani', kitchen_049: 'piću', kitchen_050: 'jelu',
+
+  clothing_001: 'košulji', clothing_002: 'suknji', clothing_003: 'džemperu', clothing_004: 'kaputu', clothing_005: 'šalu',
+  clothing_006: 'rukavici', clothing_007: 'čarapi', clothing_008: 'kravati', clothing_009: 'kaišu', clothing_010: 'odelu',
+  clothing_011: 'pidžami', clothing_012: 'mantilu', clothing_013: 'prstenu', clothing_014: 'ogrlici', clothing_015: 'minđuši',
+  clothing_016: 'tašni', clothing_017: 'koferu', clothing_018: 'džepu', clothing_019: 'dugmetu', clothing_020: 'rukavu',
+  clothing_021: 'pamuku', clothing_022: 'vuni', clothing_023: 'svili', clothing_024: 'bluzi', clothing_025: 'šeširu',
+  clothing_026: 'prsluku', clothing_027: 'čizmi', clothing_028: 'patici', clothing_029: 'kabini', clothing_030: 'izlogu',
+  clothing_031: 'garanciji', clothing_032: 'kusuru', clothing_033: 'kovanici', clothing_034: 'novčanici', clothing_035: 'bankomatu',
+  clothing_036: 'supermarketu', clothing_037: 'butiku', clothing_038: 'rasprodaji', clothing_039: 'ponudi', clothing_040: 'kupovini',
+  clothing_041: 'prodavačici', clothing_042: 'korpi', clothing_043: 'paketu', clothing_044: 'broju', clothing_045: 'modi',
+  clothing_046: 'kvalitetu', clothing_047: 'narudžbini', clothing_048: 'dostavi', clothing_049: 'trgovini', clothing_050: 'stilu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -350,6 +350,28 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Ağrı, grip, hap, sırt, sevinç, korku, umut',
     description_en: 'Pain, flu, pills, back, joy, fear, hope',
   },
+  {
+    id: 'kitchen',
+    name_sr: 'Kuhinja i trpeza',
+    name_tr: 'Mutfak ve Sofra',
+    name_en: 'Kitchen and Table',
+    icon: 'pizza-outline',
+    color: '#8A4A2E',
+    wordCount: 50,
+    description_tr: 'Tencere, tava, tereyağı, börek, öğle yemeği',
+    description_en: 'Pots, pans, butter, burek, lunch',
+  },
+  {
+    id: 'clothing',
+    name_sr: 'Odeća i kupovina',
+    name_tr: 'Kıyafet ve Alışveriş',
+    name_en: 'Clothes and Shopping',
+    icon: 'shirt-outline',
+    color: '#3E5A7A',
+    wordCount: 50,
+    description_tr: 'Gömlek, atkı, yüzük, bavul, para üstü, indirim',
+    description_en: 'Shirts, scarves, rings, suitcases, change, sales',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

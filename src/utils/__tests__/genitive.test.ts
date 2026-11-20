@@ -139,6 +139,29 @@ const TRUTH: Record<string, string> = {
   wellbeing_036: 'brige', wellbeing_037: 'nade', wellbeing_038: 'mira', wellbeing_039: 'stresa', wellbeing_040: 'sna',
   wellbeing_041: 'umora', wellbeing_042: 'raspoloženja', wellbeing_043: 'vežbe', wellbeing_044: 'teretane', wellbeing_045: 'dijete',
   wellbeing_046: 'vitamina', wellbeing_047: 'težine', wellbeing_048: 'visine', wellbeing_049: 'masaže', wellbeing_050: 'glavobolje',
+
+  // Mutfak ve kıyafet/alışveriş: lonca, doručka, ručka, maslaca (a düşmez), sirćeta, dugmeta; pavlake (ses değişimi yok).
+  kitchen_001: 'lonca', kitchen_002: 'tiganja', kitchen_003: 'šerpe', kitchen_004: 'činije', kitchen_005: 'flaše',
+  kitchen_006: 'tegle', kitchen_007: 'kutije', kitchen_008: 'salvete', kitchen_009: 'stolnjaka', kitchen_010: 'rerne',
+  kitchen_011: 'sudopere', kitchen_012: 'česme', kitchen_013: 'ulja', kitchen_014: 'sirćeta', kitchen_015: 'bibera',
+  kitchen_016: 'brašna', kitchen_017: 'maslaca', kitchen_018: 'jogurta', kitchen_019: 'pavlake', kitchen_020: 'kobasice',
+  kitchen_021: 'testenine', kitchen_022: 'pice', kitchen_023: 'sendviča', kitchen_024: 'kolača', kitchen_025: 'keksa',
+  kitchen_026: 'čokolade', kitchen_027: 'meda', kitchen_028: 'džema', kitchen_029: 'oraha', kitchen_030: 'čorbe',
+  kitchen_031: 'gulaša', kitchen_032: 'kifle', kitchen_033: 'peciva', kitchen_034: 'bureka', kitchen_035: 'ajvara',
+  kitchen_036: 'kajmaka', kitchen_037: 'pljeskavice', kitchen_038: 'doručka', kitchen_039: 'ručka', kitchen_040: 'večere',
+  kitchen_041: 'užine', kitchen_042: 'ukusa', kitchen_043: 'piva', kitchen_044: 'rakije', kitchen_045: 'limunade',
+  kitchen_046: 'sladoleda', kitchen_047: 'kašičice', kitchen_048: 'hrane', kitchen_049: 'pića', kitchen_050: 'jela',
+
+  clothing_001: 'košulje', clothing_002: 'suknje', clothing_003: 'džempera', clothing_004: 'kaputa', clothing_005: 'šala',
+  clothing_006: 'rukavice', clothing_007: 'čarape', clothing_008: 'kravate', clothing_009: 'kaiša', clothing_010: 'odela',
+  clothing_011: 'pidžame', clothing_012: 'mantila', clothing_013: 'prstena', clothing_014: 'ogrlice', clothing_015: 'minđuše',
+  clothing_016: 'tašne', clothing_017: 'kofera', clothing_018: 'džepa', clothing_019: 'dugmeta', clothing_020: 'rukava',
+  clothing_021: 'pamuka', clothing_022: 'vune', clothing_023: 'svile', clothing_024: 'bluze', clothing_025: 'šešira',
+  clothing_026: 'prsluka', clothing_027: 'čizme', clothing_028: 'patike', clothing_029: 'kabine', clothing_030: 'izloga',
+  clothing_031: 'garancije', clothing_032: 'kusura', clothing_033: 'kovanice', clothing_034: 'novčanice', clothing_035: 'bankomata',
+  clothing_036: 'supermarketa', clothing_037: 'butika', clothing_038: 'rasprodaje', clothing_039: 'ponude', clothing_040: 'kupovine',
+  clothing_041: 'prodavačice', clothing_042: 'korpe', clothing_043: 'paketa', clothing_044: 'broja', clothing_045: 'mode',
+  clothing_046: 'kvaliteta', clothing_047: 'narudžbine', clothing_048: 'dostave', clothing_049: 'trgovine', clothing_050: 'stila',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

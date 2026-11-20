@@ -139,6 +139,29 @@ const TRUTH: Record<string, string> = {
   wellbeing_036: 'brigom', wellbeing_037: 'nadom', wellbeing_038: 'mirom', wellbeing_039: 'stresom', wellbeing_040: 'snom',
   wellbeing_041: 'umorom', wellbeing_042: 'raspoloženjem', wellbeing_043: 'vežbom', wellbeing_044: 'teretanom', wellbeing_045: 'dijetom',
   wellbeing_046: 'vitaminom', wellbeing_047: 'težinom', wellbeing_048: 'visinom', wellbeing_049: 'masažom', wellbeing_050: 'glavoboljom',
+
+  // Mutfak ve kıyafet/alışveriş: -em (loncem, tiganjem, maslacem, sendvičem, kolačem, gulašem, kaišem, brojem, uljem, pićem), doručkom, ručkom, sirćetom, dugmetom.
+  kitchen_001: 'loncem', kitchen_002: 'tiganjem', kitchen_003: 'šerpom', kitchen_004: 'činijom', kitchen_005: 'flašom',
+  kitchen_006: 'teglom', kitchen_007: 'kutijom', kitchen_008: 'salvetom', kitchen_009: 'stolnjakom', kitchen_010: 'rernom',
+  kitchen_011: 'sudoperom', kitchen_012: 'česmom', kitchen_013: 'uljem', kitchen_014: 'sirćetom', kitchen_015: 'biberom',
+  kitchen_016: 'brašnom', kitchen_017: 'maslacem', kitchen_018: 'jogurtom', kitchen_019: 'pavlakom', kitchen_020: 'kobasicom',
+  kitchen_021: 'testeninom', kitchen_022: 'picom', kitchen_023: 'sendvičem', kitchen_024: 'kolačem', kitchen_025: 'keksom',
+  kitchen_026: 'čokoladom', kitchen_027: 'medom', kitchen_028: 'džemom', kitchen_029: 'orahom', kitchen_030: 'čorbom',
+  kitchen_031: 'gulašem', kitchen_032: 'kiflom', kitchen_033: 'pecivom', kitchen_034: 'burekom', kitchen_035: 'ajvarom',
+  kitchen_036: 'kajmakom', kitchen_037: 'pljeskavicom', kitchen_038: 'doručkom', kitchen_039: 'ručkom', kitchen_040: 'večerom',
+  kitchen_041: 'užinom', kitchen_042: 'ukusom', kitchen_043: 'pivom', kitchen_044: 'rakijom', kitchen_045: 'limunadom',
+  kitchen_046: 'sladoledom', kitchen_047: 'kašičicom', kitchen_048: 'hranom', kitchen_049: 'pićem', kitchen_050: 'jelom',
+
+  clothing_001: 'košuljom', clothing_002: 'suknjom', clothing_003: 'džemperom', clothing_004: 'kaputom', clothing_005: 'šalom',
+  clothing_006: 'rukavicom', clothing_007: 'čarapom', clothing_008: 'kravatom', clothing_009: 'kaišem', clothing_010: 'odelom',
+  clothing_011: 'pidžamom', clothing_012: 'mantilom', clothing_013: 'prstenom', clothing_014: 'ogrlicom', clothing_015: 'minđušom',
+  clothing_016: 'tašnom', clothing_017: 'koferom', clothing_018: 'džepom', clothing_019: 'dugmetom', clothing_020: 'rukavom',
+  clothing_021: 'pamukom', clothing_022: 'vunom', clothing_023: 'svilom', clothing_024: 'bluzom', clothing_025: 'šeširom',
+  clothing_026: 'prslukom', clothing_027: 'čizmom', clothing_028: 'patikom', clothing_029: 'kabinom', clothing_030: 'izlogom',
+  clothing_031: 'garancijom', clothing_032: 'kusurom', clothing_033: 'kovanicom', clothing_034: 'novčanicom', clothing_035: 'bankomatom',
+  clothing_036: 'supermarketom', clothing_037: 'butikom', clothing_038: 'rasprodajom', clothing_039: 'ponudom', clothing_040: 'kupovinom',
+  clothing_041: 'prodavačicom', clothing_042: 'korpom', clothing_043: 'paketom', clothing_044: 'brojem', clothing_045: 'modom',
+  clothing_046: 'kvalitetom', clothing_047: 'narudžbinom', clothing_048: 'dostavom', clothing_049: 'trgovinom', clothing_050: 'stilom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

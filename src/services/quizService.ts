@@ -1019,6 +1019,8 @@ const LESSON_GENDER_CATEGORIES = new Set([
   'city',
   'schoolwork',
   'wellbeing',
+  'kitchen',
+  'clothing',
 ]);
 
 function lessonGrammarType(words: VocabularyItem[]): 'conjugation' | 'adjective' | 'locative' | 'gender' | null {

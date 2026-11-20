@@ -181,6 +181,29 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   wellbeing_036: 'brigu', wellbeing_037: 'nadu', wellbeing_038: 'mir', wellbeing_039: 'stres', wellbeing_040: 'san',
   wellbeing_041: 'umor', wellbeing_042: 'raspoloženje', wellbeing_043: 'vežbu', wellbeing_044: 'teretanu', wellbeing_045: 'dijetu',
   wellbeing_046: 'vitamin', wellbeing_047: 'težinu', wellbeing_048: 'visinu', wellbeing_049: 'masažu', wellbeing_050: 'glavobolju',
+
+  // Mutfak ve kıyafet/alışveriş: cansız eril değişmez (lonac, maslac, kaiš), -a dişil -u.
+  kitchen_001: 'lonac', kitchen_002: 'tiganj', kitchen_003: 'šerpu', kitchen_004: 'činiju', kitchen_005: 'flašu',
+  kitchen_006: 'teglu', kitchen_007: 'kutiju', kitchen_008: 'salvetu', kitchen_009: 'stolnjak', kitchen_010: 'rernu',
+  kitchen_011: 'sudoperu', kitchen_012: 'česmu', kitchen_013: 'ulje', kitchen_014: 'sirće', kitchen_015: 'biber',
+  kitchen_016: 'brašno', kitchen_017: 'maslac', kitchen_018: 'jogurt', kitchen_019: 'pavlaku', kitchen_020: 'kobasicu',
+  kitchen_021: 'testeninu', kitchen_022: 'picu', kitchen_023: 'sendvič', kitchen_024: 'kolač', kitchen_025: 'keks',
+  kitchen_026: 'čokoladu', kitchen_027: 'med', kitchen_028: 'džem', kitchen_029: 'orah', kitchen_030: 'čorbu',
+  kitchen_031: 'gulaš', kitchen_032: 'kiflu', kitchen_033: 'pecivo', kitchen_034: 'burek', kitchen_035: 'ajvar',
+  kitchen_036: 'kajmak', kitchen_037: 'pljeskavicu', kitchen_038: 'doručak', kitchen_039: 'ručak', kitchen_040: 'večeru',
+  kitchen_041: 'užinu', kitchen_042: 'ukus', kitchen_043: 'pivo', kitchen_044: 'rakiju', kitchen_045: 'limunadu',
+  kitchen_046: 'sladoled', kitchen_047: 'kašičicu', kitchen_048: 'hranu', kitchen_049: 'piće', kitchen_050: 'jelo',
+
+  clothing_001: 'košulju', clothing_002: 'suknju', clothing_003: 'džemper', clothing_004: 'kaput', clothing_005: 'šal',
+  clothing_006: 'rukavicu', clothing_007: 'čarapu', clothing_008: 'kravatu', clothing_009: 'kaiš', clothing_010: 'odelo',
+  clothing_011: 'pidžamu', clothing_012: 'mantil', clothing_013: 'prsten', clothing_014: 'ogrlicu', clothing_015: 'minđušu',
+  clothing_016: 'tašnu', clothing_017: 'kofer', clothing_018: 'džep', clothing_019: 'dugme', clothing_020: 'rukav',
+  clothing_021: 'pamuk', clothing_022: 'vunu', clothing_023: 'svilu', clothing_024: 'bluzu', clothing_025: 'šešir',
+  clothing_026: 'prsluk', clothing_027: 'čizmu', clothing_028: 'patiku', clothing_029: 'kabinu', clothing_030: 'izlog',
+  clothing_031: 'garanciju', clothing_032: 'kusur', clothing_033: 'kovanicu', clothing_034: 'novčanicu', clothing_035: 'bankomat',
+  clothing_036: 'supermarket', clothing_037: 'butik', clothing_038: 'rasprodaju', clothing_039: 'ponudu', clothing_040: 'kupovinu',
+  clothing_041: 'prodavačicu', clothing_042: 'korpu', clothing_043: 'paket', clothing_044: 'broj', clothing_045: 'modu',
+  clothing_046: 'kvalitet', clothing_047: 'narudžbinu', clothing_048: 'dostavu', clothing_049: 'trgovinu', clothing_050: 'stil',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');
@@ -215,9 +238,10 @@ describe('akuzatif', () => {
     expect(broken).toEqual([]);
   });
 
-  it('okul/iş ve sağlık/duygu kategorilerinin bütün isimleri ikinci tabloda', () => {
-    const newCategoryNouns = INITIAL_VOCABULARY.filter((word) => word.category === 'schoolwork' || word.category === 'wellbeing');
-    expect(newCategoryNouns).toHaveLength(100);
+  it('500 kelimelik genişlemenin isim kategorilerindeki bütün isimler ikinci tabloda', () => {
+    const categories = new Set(['schoolwork', 'wellbeing', 'kitchen', 'clothing']);
+    const newCategoryNouns = INITIAL_VOCABULARY.filter((word) => categories.has(word.category));
+    expect(newCategoryNouns).toHaveLength(200);
     expect(newCategoryNouns.filter((word) => !(word.id in NEW_NOUNS_TRUTH)).map((word) => word.id)).toEqual([]);
   });
 
