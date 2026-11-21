@@ -182,6 +182,16 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
           <ScriptText style={styles.instruction}>{question.contextSentence}</ScriptText>
         </View>
       );
+    case 'listening_comprehension':
+      // Metin GÖSTERİLMEZ: soru dinlemeden okunarak cevaplanamasın. Hikâye
+      // baştan sona yeniden çalınabilir; kanıt cümlesi cevaptan sonra açıklamada.
+      return (
+        <View style={styles.prompt}>
+          <ScriptText style={styles.subtle}>{copy.listeningComprehension}</ScriptText>
+          <AudioButton wordId={`${word.id}_story`} text={question.listeningText ?? word.serbian} size={64} showReplay />
+          <ScriptText style={styles.instruction}>{question.contextSentence}</ScriptText>
+        </View>
+      );
     case 'gender':
       return (
         <View style={styles.prompt}>

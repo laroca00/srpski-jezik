@@ -1,7 +1,9 @@
+import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useFocusEffect } from '@react-navigation/native';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { ListGroup, ListRow, SectionHeader } from '@components/common/ListGroup';
 import { fontFamily, fontSize } from '@design/typography';
@@ -15,6 +17,8 @@ import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
 import { ROLEPLAY_SCENES } from '@data/roleplayData';
 import { roleplayReplyRange } from '@utils/roleplay';
+import { listeningLessons } from '@utils/listening';
+import { areAudioExercisesEnabled } from '@services/audioPreferenceService';
 import type { GrammarRoute } from '@/types/lesson';
 import { useLocale } from '@context/LocaleContext';
 import { categoryNameOf, localized } from '@utils/localize';
@@ -40,6 +44,8 @@ const GRAMMAR_ENTRIES: { route: GrammarRoute; navKey: 'alphabet' | 'conjugation'
 
 /** Okuma dersleri müfredat sırasıyla; kural ekranları gibi burada kilitsizdir. */
 const READING_LESSONS = ALL_LESSONS.filter((lesson) => lesson.kind === 'story' || lesson.kind === 'dialogue');
+/** Dinleyerek anlama: aynı hikâyeler, metinsiz. */
+const LISTENING_LESSONS = listeningLessons(ALL_LESSONS);
 
 /**
  * Müfredat dışı serbest gezinme. Kelime araması artık Sözlük'te: eskiden
@@ -52,6 +58,23 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
   const tabBarHeight = useBottomTabBarHeight();
   const { t, language } = useLocale();
   const copy = t.browse;
+  // "Şu an dinleyemiyorum" açıkken dinleme modu gösterilmez; ekrana her dönüşte yeniden okunur.
+  const [audioEnabled, setAudioEnabled] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      areAudioExercisesEnabled()
+        .then((enabled) => {
+          if (!cancelled) setAudioEnabled(enabled);
+        })
+        .catch(() => {
+          if (!cancelled) setAudioEnabled(true);
+        });
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
 
   return (
     <SafeAreaView style={styles.container} edges={[]}>
@@ -103,6 +126,35 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
         </ListGroup>
 
         <View style={styles.sectionSpacer} />
+
+        {audioEnabled && (
+          <>
+            <SectionHeader
+              icon="headset-outline"
+              iconColor={colors.accent.slateBlue}
+              title={copy.listeningTitle}
+              subtitle={copy.listeningSubtitle}
+              trailingLabel={`${LISTENING_LESSONS.length}`}
+            />
+            <ListGroup style={styles.group}>
+              {LISTENING_LESSONS.map((lesson) => {
+                const story = getStoryById(lesson.storyId ?? '');
+                return (
+                  <ListRow
+                    key={lesson.id}
+                    title={localized(lesson, 'title', language)}
+                    meta={t.reading.storyMeta(story?.sentences.length ?? 0, story?.questions.length ?? 0)}
+                    icon="headset-outline"
+                    badgeColor={colors.accent.slateBlue}
+                    onPress={() => story && navigation.navigate('ListeningStory', { storyId: story.id })}
+                  />
+                );
+              })}
+            </ListGroup>
+
+            <View style={styles.sectionSpacer} />
+          </>
+        )}
 
         <SectionHeader
           icon="people-outline"

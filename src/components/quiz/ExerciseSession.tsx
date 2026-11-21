@@ -49,6 +49,7 @@ const CHOICE_TYPES = new Set([
   'letter_to_cyrillic',
   'dialogue_reply',
   'reading_comprehension',
+  'listening_comprehension',
 ]);
 const TYPE_TYPES = new Set(['typing', 'dictation', 'conjugation_typing']);
 

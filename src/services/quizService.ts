@@ -1182,6 +1182,8 @@ export interface QuizGenerationOptions {
   dialogueId?: string;
   /** Hikâye dersinin alıştırması (bkz. generateStoryQuiz); verilirse kelime havuzu yok sayılır. */
   storyId?: string;
+  /** Dinleyerek anlama modunun soruları (bkz. generateListeningStoryQuiz); verilirse kelime havuzu yok sayılır. */
+  listeningStoryId?: string;
   /** false: dinleme ve konuşma soruları üretilmez ("Şu an dinleyemiyorum"). */
   audioEnabled?: boolean;
   /** Ders akışında konuşma adımı (false: ücretsiz planın günlük konuşma hakkı bitti). */
@@ -1219,6 +1221,8 @@ export interface QuizOptionSettings {
   dialogueId?: string;
   /** Hikâye dersinin alıştırması. */
   storyId?: string;
+  /** Dinleyerek anlama modunun soruları. */
+  listeningStoryId?: string;
 }
 
 export function buildQuizOptions(
@@ -1235,12 +1239,14 @@ export function buildQuizOptions(
     presentQuiz,
     dialogueId,
     storyId,
+    listeningStoryId,
   }: QuizOptionSettings,
 ): QuizGenerationOptions {
   if (grammarQuiz) return { language, grammarQuiz };
   if (presentQuiz) return { language, presentQuiz };
   if (dialogueId) return { language, audioEnabled, dialogueId };
   if (storyId) return { language, audioEnabled, storyId };
+  if (listeningStoryId) return { language, audioEnabled, listeningStoryId };
   if (lessonFlow) return { language, lessonFlow, audioEnabled, speakingEnabled, distractorPool };
   const profile = levelProfile(level, audioEnabled);
   const grammar = profile.includeGrammar;
@@ -1776,6 +1782,36 @@ export function generateStoryQuiz(story: Story, options: QuizGenerationOptions =
   return [...groups, ...readingTranslationGroups(words, language, options.audioEnabled ?? true)];
 }
 
+/**
+ * Dinleyerek anlama: hikâyenin anlama soruları, hikâyedeki sırayla. Metin
+ * soruda GÖSTERİLMEZ (`passage` yok); soru ekranı hikâyenin tamamını yeniden
+ * çalabilir (`listeningText`). Kanıt cümlesi cevaptan sonra açıklamada
+ * görünür: "metin istenirse açılır" ilkesi. Çeviri adımı yok: çeviri soruları
+ * metni gösterir ve dinlemeyi okumaya çevirirdi.
+ */
+export function generateListeningStoryQuiz(story: Story, options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
+  const language = options.language ?? 'tr';
+  const t = getMessages(language);
+  const words = story.sentences.map((sentence, index) => readingLineAsWord(storySentenceId(story.id, index), sentence));
+  const listeningText = story.sentences.map((sentence) => sentence.serbian).join(' ');
+
+  return story.questions.map((item) => {
+    const choices = pick(language, item.optionsTr, item.optionsEn);
+    const evidence = story.sentences[item.evidence];
+    const question: QuizQuestion = {
+      id: nextQuestionId('listening'),
+      type: 'listening_comprehension',
+      word: words[item.evidence],
+      options: shuffle(choices),
+      correctAnswer: choices[0],
+      contextSentence: localized(item, 'prompt', language),
+      listeningText,
+      explanation: t.reading.evidence(evidence.serbian, meaningOf(evidence, language)),
+    };
+    return { type: question.type, questions: [question], stage: 'listening' as const };
+  });
+}
+
 export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
   if (options.grammarQuiz) return generateGrammarQuiz(options.grammarQuiz, options);
   if (options.presentQuiz) return generatePresentQuiz(options);
@@ -1786,6 +1822,10 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
   if (options.storyId) {
     const story = getStoryById(options.storyId);
     return story ? generateStoryQuiz(story, options) : [];
+  }
+  if (options.listeningStoryId) {
+    const story = getStoryById(options.listeningStoryId);
+    return story ? generateListeningStoryQuiz(story, options) : [];
   }
   if (options.lessonFlow) return generateLessonFlow(words, options);
   const drawCount = Math.min(QUESTIONS_PER_QUIZ, words.length);

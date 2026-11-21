@@ -32,6 +32,8 @@ export const UNIT_TEST_HEARTS = 3;
  * - test:   kilitli üniteyi atlama sınavı; kendi 3 canı, bitince o üniteye
  *           kadar her şey tamamlanır.
  * - reading: diyalog / hikâye dersinin alıştırması (okuma ekranından sonra); bitince ders tamamlanır.
+ * - listening: hikâyenin dinleyerek anlama soruları (Serbest çalışmadan); dersi
+ *   TAMAMLAMAZ — sırası gelmemiş bir hikâye dersini tamamlamak kilit sırasını bozardı.
  *
  * "Bitti" artık doğruluk eşiği değil: oturum ancak her soru doğru bilinince
  * biter (yanlışlar sona tekrar gelir), yani bitirmek zaten geçmek demek. Eski
@@ -70,7 +72,7 @@ export function LessonQuizScreen({ route, navigation }: LessonsStackScreenProps<
       if (outcome === 'won') {
         recordLesson().catch((error) => console.warn('Ders sayacı yazılamadı:', error));
       }
-      if (outcome === 'won' && lesson) {
+      if (outcome === 'won' && lesson && mode !== 'listening') {
         const save =
           mode === 'level' && level
             ? raiseLessonLevel(lesson.id, level, summary.accuracy)
@@ -129,6 +131,7 @@ export function LessonQuizScreen({ route, navigation }: LessonsStackScreenProps<
         grammarQuiz: mode === 'grammar' ? lesson.grammarRoute : undefined,
         dialogueId: mode === 'reading' ? lesson.dialogueId : undefined,
         storyId: mode === 'reading' ? lesson.storyId : undefined,
+        listeningStoryId: mode === 'listening' ? lesson.storyId : undefined,
       })}
       heartsMode={isTest ? 'local' : isPremium ? 'none' : 'global'}
       localHearts={UNIT_TEST_HEARTS}

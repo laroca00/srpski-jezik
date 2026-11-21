@@ -29,7 +29,7 @@ export type HomeStackParamList = {
 // Browse (serbest gezinme) ve dilbilgisi ekranları da bu stack'te.
 // ---------------------------------------------------------------------------
 
-export type LessonSessionMode = 'lesson' | 'grammar' | 'review' | 'level' | 'test' | 'reading';
+export type LessonSessionMode = 'lesson' | 'grammar' | 'review' | 'level' | 'test' | 'reading' | 'listening';
 
 export type LessonsStackParamList = {
   /** Müfredat kökü: üniteler ve dersler. */
@@ -83,6 +83,8 @@ export type LessonsStackParamList = {
   Dialogue: { dialogueId: string };
   /** Kısa hikâye: dokunulabilir cümleler, sonunda anlama soruları. */
   Story: { storyId: string };
+  /** Dinleyerek anlama: hikâye metni gizli, cümleler sırayla çalınır, sonra sorular. */
+  ListeningStory: { storyId: string };
   /** Rol yapma sahnesi: dallanan sohbet, öğrenci cevabını seçer. */
   /** lessonId: sahne 33. ünitedeki dersinden açıldıysa; sona ulaşınca o ders tamamlanır. */
   Roleplay: { sceneId: string; lessonId?: string };

@@ -1,4 +1,12 @@
-import { buildQuizOptions, DIALOGUE_CONTEXT_LINES, generateDialogueQuiz, generateQuizGroups, generateStoryQuiz } from '@services/quizService';
+import {
+  buildQuizOptions,
+  DIALOGUE_CONTEXT_LINES,
+  generateDialogueQuiz,
+  generateListeningStoryQuiz,
+  generateQuizGroups,
+  generateStoryQuiz,
+} from '@services/quizService';
+import { skillOfType } from '@utils/skills';
 import { DIALOGUES } from '@data/dialogueData';
 import { STORIES } from '@data/storyData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
@@ -85,6 +93,49 @@ describe('hikâye alıştırması', () => {
       const types = generateStoryQuiz(story).map((group) => group.type);
       expect(types).toEqual(expect.arrayContaining(['translate_bank', 'reverse_bank']));
     }
+  });
+});
+
+describe('dinleyerek anlama', () => {
+  it.each(STORIES.map((story) => [story.id, story] as const))('%s: yalnızca anlama soruları, hikâye sırasıyla, metin gösterilmeden', (_, story) => {
+    for (let run = 0; run < RUNS; run++) {
+      const groups = generateListeningStoryQuiz(story, { language: 'tr' });
+      // Çeviri adımı yok: çeviri soruları metni gösterirdi.
+      expect(groups.map((group) => group.type)).toEqual(story.questions.map(() => 'listening_comprehension'));
+      expect(groups.every((group) => group.stage === 'listening')).toBe(true);
+      questionsOf(groups).forEach((question, index) => {
+        const item = story.questions[index];
+        expect(question.correctAnswer).toBe(item.optionsTr[0]);
+        expect([...question.options].sort()).toEqual([...item.optionsTr].sort());
+        expect(question.contextSentence).toBe(item.promptTr);
+        expect(question.passage).toBeUndefined();
+        expect(question.passageHighlight).toBeUndefined();
+        // Yeniden dinleme: hikâyenin bütün cümleleri, sırasıyla.
+        expect(question.listeningText).toBe(story.sentences.map((sentence) => sentence.serbian).join(' '));
+        // Kanıt cümlesi ancak açıklamada (cevaptan sonra) görünür.
+        expect(question.explanation).toContain(story.sentences[item.evidence].serbian);
+      });
+    }
+  });
+
+  it('İngilizce arayüzde soru ve şıklar İngilizce', () => {
+    const [story] = STORIES;
+    const [question] = questionsOf(generateListeningStoryQuiz(story, { language: 'en' }));
+    expect(question.contextSentence).toBe(story.questions[0].promptEn);
+    expect(question.correctAnswer).toBe(story.questions[0].optionsEn[0]);
+  });
+
+  it('cevaplar dinleme becerisine yazılır, okumaya değil', () => {
+    expect(skillOfType('listening_comprehension')).toBe('listening');
+    expect(skillOfType('reading_comprehension')).toBe('reading');
+  });
+
+  it('buildQuizOptions dinleme kimliğini taşır; bilinmeyen kimlik boş oturum', () => {
+    const [story] = STORIES;
+    const groups = generateQuizGroups([], buildQuizOptions([], 'latin', { language: 'tr', listeningStoryId: story.id }));
+    expect(groups).toHaveLength(story.questions.length);
+    expect(groups.every((group) => group.type === 'listening_comprehension')).toBe(true);
+    expect(generateQuizGroups([], { listeningStoryId: 'yok' })).toEqual([]);
   });
 });
 

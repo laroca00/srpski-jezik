@@ -330,6 +330,7 @@ export const tr = {
     failed: 'Sınav geçilemedi',
     unitSkipped: 'Ünite atlandı!',
     lessonDone: 'Ders tamamlandı!',
+    listeningDone: 'Dinleme tamamlandı!',
     reviewFallback: 'Tekrar',
     firstTry: 'İlk denemede',
     mistakes: 'Hata',
@@ -487,6 +488,7 @@ export const tr = {
     match: 'Kelimeleri Türkçe karşılıklarıyla eşleştir',
     matched: (done: number, total: number) => `${done} / ${total} eşleşti`,
     dialogueReply: 'Sıradaki cevabı seç',
+    listeningComprehension: 'Dinlediğin hikâyeye göre cevapla. Yeniden dinlemek için düğmeye dokun.',
     yourTurn: 'Senin sıran…',
   },
 
@@ -520,6 +522,7 @@ export const tr = {
     dialogue: 'Diyalog',
     story: 'Hikâye',
     roleplay: 'Rol Yapma',
+    listening: 'Dinleme',
     dictionary: 'Sözlük',
     word: 'Kelime',
   },
@@ -764,6 +767,8 @@ export const tr = {
     searchA11y: 'Sözlüğü aç',
     readingTitle: 'Okuma',
     readingSubtitle: 'Kısa hikâyeler ve durum diyalogları',
+    listeningTitle: 'Dinleyerek anlama',
+    listeningSubtitle: 'Hikâyeler metinsiz: dinle, sonra soruları cevapla',
     roleplayTitle: 'Rol yapma',
     roleplaySubtitle: 'Sohbette sıra sende: cevabını seç',
     roleplayMeta: (min: number, max: number) => (min === max ? `${min} cevap` : `${min}-${max} cevap`),
@@ -853,6 +858,20 @@ export const tr = {
     answerQuestions: (count: number) => `Soruları cevapla (${count})`,
     notFound: 'Bu metin bulunamadı.',
     lineA11y: (speaker: string, text: string) => `${speaker}: ${text}`,
+  },
+
+  listening: {
+    hint: 'Metin gizli. Hikâyeyi dinle, sonra soruları cevapla. Takılırsan cümleyi tekrarla, yavaşlat ya da metni aç.',
+    sentenceOf: (index: number, total: number) => `Cümle ${index} / ${total}`,
+    play: 'Dinle',
+    pause: 'Durdur',
+    playAgain: 'Baştan dinle',
+    repeat: 'Bu cümleyi tekrarla',
+    slow: 'Yavaş',
+    showText: 'Metni göster',
+    hideText: 'Metni gizle',
+    listenFirst: 'Önce hikâyeyi sonuna kadar dinle.',
+    notFound: 'Bu hikâye bulunamadı.',
   },
 
   roleplay: {
