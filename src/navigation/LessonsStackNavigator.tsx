@@ -19,6 +19,7 @@ import { DativeScreen } from '@screens/DativeScreen';
 import { VocativeScreen } from '@screens/VocativeScreen';
 import { PronounScreen } from '@screens/PronounScreen';
 import { NumbersScreen } from '@screens/NumbersScreen';
+import { NegationScreen } from '@screens/NegationScreen';
 import { FutureScreen } from '@screens/FutureScreen';
 import { AdjectiveScreen } from '@screens/AdjectiveScreen';
 import { DialogueScreen } from '@screens/DialogueScreen';
@@ -69,6 +70,7 @@ export function LessonsStackNavigator() {
       <Stack.Screen name="Future" component={FutureScreen} options={{ title: t.nav.future }} />
       <Stack.Screen name="Pronouns" component={PronounScreen} options={{ title: t.nav.pronouns }} />
       <Stack.Screen name="Numbers" component={NumbersScreen} options={{ title: t.nav.numbers }} />
+      <Stack.Screen name="Negation" component={NegationScreen} options={{ title: t.nav.negation }} />
       <Stack.Screen name="Adjective"component={AdjectiveScreen} options={{ title: t.nav.adjective }} />
       <Stack.Screen name="Dialogue" component={DialogueScreen} options={{ title: t.nav.dialogue }} />
       <Stack.Screen name="Story" component={StoryScreen} options={{ title: t.nav.story }} />

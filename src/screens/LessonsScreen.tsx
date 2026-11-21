@@ -18,7 +18,7 @@ import { useLocale } from '@context/LocaleContext';
 import { categoryNameOf, localized } from '@utils/localize';
 
 /** Serbest çalışmadan ulaşılan dilbilgisi ekranları; başlıklar navigasyon başlıklarıyla aynı (t.nav). */
-const GRAMMAR_ENTRIES: { route: GrammarRoute; navKey: 'alphabet' | 'conjugation' | 'gender' | 'accusative' | 'locative' | 'genitive' | 'instrumental' | 'dative' | 'vocative' | 'future' | 'pronouns' | 'numbers' | 'pastTense' | 'adjective'; icon: keyof typeof Ionicons.glyphMap }[] = [
+const GRAMMAR_ENTRIES: { route: GrammarRoute; navKey: 'alphabet' | 'conjugation' | 'gender' | 'accusative' | 'locative' | 'genitive' | 'instrumental' | 'dative' | 'vocative' | 'future' | 'pronouns' | 'numbers' | 'negation' | 'pastTense' | 'adjective'; icon: keyof typeof Ionicons.glyphMap }[] = [
   { route: 'Alphabet', navKey: 'alphabet', icon: 'text-outline' },
   { route: 'Conjugation', navKey: 'conjugation', icon: 'swap-horizontal-outline' },
   { route: 'Gender', navKey: 'gender', icon: 'male-female-outline' },
@@ -31,6 +31,7 @@ const GRAMMAR_ENTRIES: { route: GrammarRoute; navKey: 'alphabet' | 'conjugation'
   { route: 'Future', navKey: 'future', icon: 'arrow-forward-circle-outline' },
   { route: 'Pronouns', navKey: 'pronouns', icon: 'person-outline' },
   { route: 'Numbers', navKey: 'numbers', icon: 'calculator-outline' },
+  { route: 'Negation', navKey: 'negation', icon: 'help-circle-outline' },
   { route: 'PastTense', navKey: 'pastTense', icon: 'time-outline' },
   { route: 'Adjective', navKey: 'adjective', icon: 'color-palette-outline' },
 ];

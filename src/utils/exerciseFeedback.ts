@@ -94,6 +94,7 @@ const SERBIAN_ANSWER_TYPES = new Set([
   'future',
   'pronoun',
   'count',
+  'negation',
   'adjective',
   'sentence_order',
   'translate_bank',

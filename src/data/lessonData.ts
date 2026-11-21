@@ -2005,6 +2005,39 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    id: 'u32',
+    titleTr: 'Ne Znam',
+    titleEn: 'Ne Znam',
+    subtitleTr: 'Olumsuzluk ve soru: nisam, ne znam, Govoriš li?, Gde si?',
+    subtitleEn: 'Negation and questions: nisam, ne znam, Govoriš li?, Gde si?',
+    icon: 'help-circle-outline',
+    color: '#3B5B7A',
+    lessons: [
+      {
+        id: 'u32_neg',
+        titleTr: 'Olumsuzluk ve Soru: ne znam',
+        titleEn: 'Negation and Questions: ne znam',
+        descriptionTr: 'nisam / nemam / neću, ne + fiil, kısa cevap; "li" ve "Da li" ile soru, soru kelimeleri.',
+        descriptionEn: 'nisam / nemam / neću, ne + verb, short answers; questions with "li" and "Da li", question words.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Negation',
+      },
+      {
+        id: 'u32_l1',
+        titleTr: 'Ünite 32 Tekrarı',
+        titleEn: 'Unit 32 Review',
+        descriptionTr: 'Soru kelimeleri (ko, šta, gde, kada, zašto, kako) ve en sık olumsuzlanan fiiller, karışık sorularda.',
+        descriptionEn: 'Question words (ko, šta, gde, kada, zašto, kako) and the verbs most often negated, mixed together.',
+        kind: 'review',
+        wordIds: [
+          ...range('basics', 1, 8),
+          'verbs_001', 'verbs_002', 'verbs_007', 'verbs_010', 'verbs_011', 'verbs_012', 'verbs_024', 'verbs_026',
+        ],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

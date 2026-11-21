@@ -35,6 +35,8 @@ import { explainVocative, toVocative, vocativeDistractors } from '@utils/vocativ
 import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
 import { countDistractors, countNounFor, countForm, countedNoun, explainCount, fillCountFrame, type CountForm } from '@utils/numbers';
 import { COUNT_FRAMES, type CountFrame } from '@data/countData';
+import { NEGATION_FRAMES, type NegationFrame, type NegationKind } from '@data/negationData';
+import { explainNegation, negationAnswer, negationDistractors } from '@utils/negation';
 import {
   explainGiveIt,
   explainPronoun,
@@ -1013,6 +1015,48 @@ function countQuestions(t: Messages): QuizQuestion[] {
   return questions;
 }
 
+/**
+ * Olumsuzluk / soru sorusu: "Ja ___ umoran." → nisam, "___ vi srpski?" →
+ * Govorite li, "Gde ___?" → si. Kalıp, fiil ve kişi negationData'dan;
+ * soru fiilin kelime kaydını taşır (pill'de fiil ve anlamı görünür).
+ */
+export function buildNegationQuestion(frame: NegationFrame, t: Messages): QuizQuestion | null {
+  const word = INITIAL_VOCABULARY.find((item) => item.id === frame.verbId);
+  if (!word) return null;
+  const correctAnswer = negationAnswer(frame);
+  const distractors = shuffle(negationDistractors(frame)).slice(0, 3);
+  if (distractors.length < 2) return null;
+  return {
+    id: nextQuestionId('negation'),
+    type: 'negation',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: frame.sentence,
+    explanation: explainNegation(t, frame),
+  };
+}
+
+/**
+ * Olumsuzluk konu testinde her türden kaç soru (toplam GRAMMAR_QUIZ_LENGTH).
+ * Olumsuz biçim en çok; "da li" yalnızca bir: asıl tuzak (se'nin yeri) tek
+ * soruda görülür, kalıp havuzu da küçük.
+ */
+export const NEGATION_QUIZ_MIX: Record<NegationKind, number> = { negative: 5, li: 3, da_li: 1, wh: 3 };
+
+/** Her türden NEGATION_QUIZ_MIX kadar soru; her kalıp en fazla bir kez. */
+function negationQuestions(t: Messages): QuizQuestion[] {
+  return (Object.keys(NEGATION_QUIZ_MIX) as NegationKind[]).flatMap((kind) => {
+    const questions: QuizQuestion[] = [];
+    for (const frame of shuffle(NEGATION_FRAMES.filter((item) => item.kind === kind))) {
+      if (questions.length >= NEGATION_QUIZ_MIX[kind]) break;
+      const question = buildNegationQuestion(frame, t);
+      if (question) questions.push(question);
+    }
+    return questions;
+  });
+}
+
 /** Zamir konu testinde her türden kaç soru (toplam GRAMMAR_QUIZ_LENGTH). */
 export const PRONOUN_QUIZ_MIX: Record<PronounKind, number> = { short: 5, long: 5, order: 2 };
 
@@ -1571,6 +1615,9 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       break;
     case 'Numbers':
       questions = countQuestions(t);
+      break;
+    case 'Negation':
+      questions = negationQuestions(t);
       break;
     case 'Dative': {
       // Kişi ve yön yarı yarıya: yalnızca "Pomažem ___" sormak "prema"yı hiç göstermezdi.

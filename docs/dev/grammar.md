@@ -200,13 +200,19 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - **Karışık quizde YOK** (zamirlerdeki gibi): sayı sorusu kalıba bağlı, karışık quiz kelimeden soru kurar. 31. ünitenin tekrarı sayılar, zaman birimleri ve para kelimeleriyle kelime tekrarı.
 - Mutasyonla sınandı (ikinci adım): evro istisnasını ya da cinsiyet istisnasını silmek, akuzatif kalıplarına 1 eklemek, brat'ı 5 ile sormak, şıklardan doğru cevabı ayıklamamak, {N}'yi büyük harfe çevirmemek, 11-14 açıklamasını silmek, 11-14 önceliğini kaldırmak ve isim tekrarına izin vermek — hepsi testi kırıyor.
 
-## Olumsuzluk ve Soru (21 Kasım 2026, sürüyor)
+## Olumsuzluk ve Soru (21 Kasım 2026)
 
-"Ne, nisam umoran", "Nemam vremena", "Ne znam", "Da li govoriš srpski?", "Jesi li umoran?". Saf katman hazır: `data/negationData.ts` (elle tablolar), `utils/negation.ts` (kural). Soru tipleri, ekran ve ünite henüz yok (backlog `[~]`).
+"Ne, nisam umoran", "Nemam vremena", "Ne znam", "Da li govoriš srpski?", "Jesi li umoran?", "Gde si?". `data/negationData.ts` (elle tablolar + 35 kalıp), `utils/negation.ts` (kural, şıklar, açıklama), `negation` soru tipi, `NegationScreen`, 32. ünite "Ne Znam" (`u32_neg` + tekrar).
 
 - **Kural yok, elle tablo:** yalnızca üç fiil olumsuzlukla kaynaşır ve biçimleri düzensiz: biti → nisam, nisi, nije, nismo, niste, nisu; imati → nemam…; hteti → neću… (anahtar wordId). Öteki her fiil ayrı "ne" alır: ne govorim, ne mogu, ne znam. **"neznam", "nemogu" yazım hatası**; soru tipinde şık olarak kullanılabilir. Test, tablo dışındaki 87 fiilin hepsinde "ne" + çekim olduğunu sabitler.
 - **Soru iki yolla:** "Da li + fiil" (Da li govoriš?) ya da "fiil + li" (Govoriš li?). İkisi de doğru; soru tipinde ikisinden biri yanlış sayılmamalı. Biti'de "li" uzun biçimle: Jesi li, Jesmo li; **3. tekilde "Je li"** (Je li on ovde?), "Jeste li" 2. çoğul.
 - **Tuzak: dönüşlü "se" klitik sırasına uyar.** "li" sorusunda li'den sonra (Igraš li se?), "da li" sorusunda li'nin hemen ardından, fiilin ÖNÜNDE (Da li se igrate?, *Da li igrate se). Bu hata ilk sürümde vardı; bağımsız tablo yakaladı.
 - **Kısa cevap fiille:** Da, znam / Ne, ne znam; biti'de uzun biçim: Da, jesam / Ne, nisam; 3. tekil "Da, jeste".
+- **Soru kelimesiyle soru:** "li" ve "da li" gelmez (Gde živiš?); biti kısa biçimde kalır (Gde si?, *Gde jesi); dönüşlü "se" soru kelimesinin hemen arkasına, fiilin önüne geçer (Kada se budiš?, *Kada budiš se). `whVerb` = "da li" sorusunun fiil kısmı.
+- **Soru tipi (`negation`), dört tür:** `negative` (Ja ___ umoran → nisam; kısa cevap "Jesi li umoran? — Ne, ___."), `li` (___ vi srpski? → Govorite li), `da_li` (___ ujutru? → Da li se tuširaš), `wh` (Gde ___? → si). Konu testi 5 + 3 + 1 + 3; ilk 4'ü doğru/yanlış önermesine döner.
+- **Karar: "li" ve "Da li" birbirinin şıkkı olamaz.** İkisi de doğru; şıklar yalnızca biçim ve sıra hatasıdır (*Li govorite, *Da govorite li, *Si li, *Igraš se li, *Da li igraju se, *Gde da li si). Test, her kalıp için ötekisi de doğru olan biçimi elle listeleyip şıklarda olmadığını doğrular.
+- **Karar: kişi şıkkı yalnızca öznesi belli kalıpta.** `negative` ve `li` kalıplarında özne yazılı (Ja, Mi, ti, vi, Marko) ya da sorudan belli; öznesiz "Gde ___?" sorusunda "je" de doğru olurdu, o yüzden `da_li` / `wh` şıkları kişi değiştirmez. Yanlış kişi sabit tablodan (`WRONG_PERSON`): ti → vi, çünkü ti → on "Je li ti umoran?" verirdi ve "ti" datif okunabilir.
+- **Karar: "da li" kalıpları yalnızca dönüşlü fiillerle.** Asıl tuzak se'nin yeri; dönüşsüz fiilde "Da li govoriš" ile "Govoriš li" farkı şıkla sınanamaz (ikisi de doğru).
+- **Cümle sıralama soru tipi bu turda eklenmedi:** Sırpçada söz dizimi serbest ("Srpski ne znam" da doğru), kutucuk sorusu tek bir doğru sıra bekliyor; yanlış "yanlış" riski yüksek. Doğru/yanlış önermeleri konu testinde var.
 - Mutasyonla sınandı: nije yazımını bozmak, "ne"yi fiile yapıştırmak, 3. tekilde "jeste li", se'yi li'den önce almak, "da li" sorusunda se'yi fiilden sonra bırakmak, biti kısa cevabında kısa biçim ve hteti'yi kaynaşanlardan çıkarmak — yedisi de testi kırıyor.
 

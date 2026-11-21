@@ -30,6 +30,8 @@ export type QuizQuestionType =
   | 'pronoun'
   /** Sayı + isim: "Imam pet ___." → stolova, "Dve ___, molim." → kafe. */
   | 'count'
+  /** Olumsuzluk ve soru: "Ja ___ umoran." → nisam, "___ vi srpski?" → Govorite li, "Gde ___?" → si. */
+  | 'negation'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'
