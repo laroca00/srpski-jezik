@@ -199,3 +199,14 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - **Saat:** "Sada je pet sati / Sada su dva sata / Sada je jedan sat" ekranda; fiil uyumu (je / su) sorulmuyor, yalnızca açıklamada.
 - **Karışık quizde YOK** (zamirlerdeki gibi): sayı sorusu kalıba bağlı, karışık quiz kelimeden soru kurar. 31. ünitenin tekrarı sayılar, zaman birimleri ve para kelimeleriyle kelime tekrarı.
 - Mutasyonla sınandı (ikinci adım): evro istisnasını ya da cinsiyet istisnasını silmek, akuzatif kalıplarına 1 eklemek, brat'ı 5 ile sormak, şıklardan doğru cevabı ayıklamamak, {N}'yi büyük harfe çevirmemek, 11-14 açıklamasını silmek, 11-14 önceliğini kaldırmak ve isim tekrarına izin vermek — hepsi testi kırıyor.
+
+## Olumsuzluk ve Soru (21 Kasım 2026, sürüyor)
+
+"Ne, nisam umoran", "Nemam vremena", "Ne znam", "Da li govoriš srpski?", "Jesi li umoran?". Saf katman hazır: `data/negationData.ts` (elle tablolar), `utils/negation.ts` (kural). Soru tipleri, ekran ve ünite henüz yok (backlog `[~]`).
+
+- **Kural yok, elle tablo:** yalnızca üç fiil olumsuzlukla kaynaşır ve biçimleri düzensiz: biti → nisam, nisi, nije, nismo, niste, nisu; imati → nemam…; hteti → neću… (anahtar wordId). Öteki her fiil ayrı "ne" alır: ne govorim, ne mogu, ne znam. **"neznam", "nemogu" yazım hatası**; soru tipinde şık olarak kullanılabilir. Test, tablo dışındaki 87 fiilin hepsinde "ne" + çekim olduğunu sabitler.
+- **Soru iki yolla:** "Da li + fiil" (Da li govoriš?) ya da "fiil + li" (Govoriš li?). İkisi de doğru; soru tipinde ikisinden biri yanlış sayılmamalı. Biti'de "li" uzun biçimle: Jesi li, Jesmo li; **3. tekilde "Je li"** (Je li on ovde?), "Jeste li" 2. çoğul.
+- **Tuzak: dönüşlü "se" klitik sırasına uyar.** "li" sorusunda li'den sonra (Igraš li se?), "da li" sorusunda li'nin hemen ardından, fiilin ÖNÜNDE (Da li se igrate?, *Da li igrate se). Bu hata ilk sürümde vardı; bağımsız tablo yakaladı.
+- **Kısa cevap fiille:** Da, znam / Ne, ne znam; biti'de uzun biçim: Da, jesam / Ne, nisam; 3. tekil "Da, jeste".
+- Mutasyonla sınandı: nije yazımını bozmak, "ne"yi fiile yapıştırmak, 3. tekilde "jeste li", se'yi li'den önce almak, "da li" sorusunda se'yi fiilden sonra bırakmak, biti kısa cevabında kısa biçim ve hteti'yi kaynaşanlardan çıkarmak — yedisi de testi kırıyor.
+
