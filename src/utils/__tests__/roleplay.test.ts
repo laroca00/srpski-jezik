@@ -5,7 +5,9 @@ import {
   finalTurns,
   getRoleplayNode,
   isRoleplayFinished,
+  roleplayChoiceOrder,
   roleplayPaths,
+  roleplayReplyRange,
   roleplayProblems,
   startRoleplay,
   type RoleplayState,
@@ -189,5 +191,39 @@ describe('yapı denetimi bozuk sahneleri yakalar', () => {
     const scene = base();
     breakIt(scene);
     expect(roleplayProblems(scene)).not.toEqual([]);
+  });
+});
+
+describe('ekran yardımcıları', () => {
+  /** Cevap sayıları sahne tasarımından elle sayıldı (yukarıdaki yollarla aynı kaynaktan değil, düğüm adımlarından). */
+  const EXPECTED_REPLIES: Record<string, { min: number; max: number }> = {
+    rp_cafe: { min: 4, max: 4 },
+    rp_market: { min: 4, max: 4 },
+    rp_taxi: { min: 3, max: 3 },
+    rp_directions: { min: 2, max: 3 },
+    rp_doctor: { min: 3, max: 3 },
+    rp_hotel: { min: 3, max: 3 },
+    rp_phone: { min: 3, max: 4 },
+  };
+
+  it.each(Object.entries(EXPECTED_REPLIES))('%s: öğrenci beklenen sayıda cevap verir', (id, range) => {
+    expect(roleplayReplyRange(sceneById(id))).toEqual(range);
+  });
+
+  it('seçenek sırası her indeksi tam bir kez içerir', () => {
+    for (const count of [2, 3]) {
+      for (let run = 0; run < 50; run++) {
+        expect([...roleplayChoiceOrder(count)].sort()).toEqual(Array.from({ length: count }, (_, index) => index));
+      }
+    }
+  });
+
+  it('seçenek sırası gerçekten karışır: uygun seçenek (indeks 0) ilk sırada kalmayabilir', () => {
+    // random() hep 0 → Fisher-Yates her adımda ilk elemanla takas eder: [1, 2, 0].
+    expect(roleplayChoiceOrder(3, () => 0)).toEqual([1, 2, 0]);
+    // random() 1'e yakın → hiçbir takas olmaz, veri sırası korunur.
+    expect(roleplayChoiceOrder(3, () => 0.999)).toEqual([0, 1, 2]);
+    const firsts = new Set(Array.from({ length: 200 }, () => roleplayChoiceOrder(3)[0]));
+    expect(firsts).toEqual(new Set([0, 1, 2]));
   });
 });

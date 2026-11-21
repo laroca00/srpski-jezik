@@ -144,3 +144,28 @@ export function roleplayPaths(scene: RoleplayScene): string[][] {
   };
   return walk(scene.start, []);
 }
+
+/**
+ * Bir sahnede öğrencinin kaç cevap vereceği (en kısa ve en uzun yol):
+ * Serbest çalışma satırındaki "3-4 cevap" bilgisi. Yol uzunluğu düğüm
+ * sayısıdır; cevap sayısı ondan bir eksik (son düğümde seçenek yok).
+ */
+export function roleplayReplyRange(scene: RoleplayScene): { min: number; max: number } {
+  const replies = roleplayPaths(scene).map((path) => path.length - 1);
+  return { min: Math.min(...replies), max: Math.max(...replies) };
+}
+
+/**
+ * Seçeneklerin ekrandaki sırası: veri indekslerinin karıştırılmış dizisi
+ * (Fisher-Yates). Veride uygun seçenek hep ilk sırada yazılı; ekran bunu
+ * düğüm başına bir kez karıştırır. `random` testte sabitlenebilsin diye
+ * dışarıdan verilir.
+ */
+export function roleplayChoiceOrder(count: number, random: () => number = Math.random): number[] {
+  const order = Array.from({ length: count }, (_, index) => index);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}

@@ -480,3 +480,7 @@ export const ROLEPLAY_SCENES: RoleplayScene[] = [
     ],
   },
 ];
+
+export function getRoleplaySceneById(id: string): RoleplayScene | undefined {
+  return ROLEPLAY_SCENES.find((scene) => scene.id === id);
+}

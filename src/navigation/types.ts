@@ -83,6 +83,8 @@ export type LessonsStackParamList = {
   Dialogue: { dialogueId: string };
   /** Kısa hikâye: dokunulabilir cümleler, sonunda anlama soruları. */
   Story: { storyId: string };
+  /** Rol yapma sahnesi: dallanan sohbet, öğrenci cevabını seçer. */
+  Roleplay: { sceneId: string };
   /** Tüm kelimeler: arama, kategori filtresi, harfe göre liste. */
   Dictionary: undefined;
   /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
