@@ -86,7 +86,7 @@
       "color": "#6B4A62",
       "description_tr": "Fiyat sorma, ödeme ve mağazada kullanılan ifadeler",
       "description_en": "Asking prices, paying and phrases for the shop",
-      "wordCount": 12
+      "wordCount": 14
     },
     {
       "id": "travel",
@@ -575,6 +575,8 @@
     { "id": "shopping_010", "serbian": "Kesa", "turkish": "Poşet", "english": "Plastic bag", "pronunciation": "ˈkɛsa", "exampleSerbianFull": "Treba li vam kesa?", "exampleTurkishFull": "Poşet ister misiniz?", "exampleEnglishFull": "Do you need a bag?", "category": "shopping", "level": "A1", "difficulty": 1, "tags": ["shopping", "object"] },
     { "id": "shopping_011", "serbian": "Veličina", "turkish": "Beden", "english": "Size", "pronunciation": "ˈvɛlitʃina", "exampleSerbianFull": "Imate li ovo u većoj veličini?", "exampleTurkishFull": "Bunun daha büyük bedeni var mı?", "exampleEnglishFull": "Do you have this in a bigger size?", "category": "shopping", "level": "A1", "difficulty": 2, "tags": ["shopping", "clothes"] },
     { "id": "shopping_012", "serbian": "Popust", "turkish": "İndirim", "english": "Discount", "pronunciation": "ˈpɔpust", "exampleSerbianFull": "Danas je popust na sve.", "exampleTurkishFull": "Bugün her şeyde indirim var.", "exampleEnglishFull": "There is a discount on everything today.", "category": "shopping", "level": "A1", "difficulty": 2, "tags": ["shopping", "paying"] },
+    { "id": "shopping_013", "serbian": "Dinar", "turkish": "Dinar", "english": "Dinar", "pronunciation": "ˈdinar", "exampleSerbianFull": "Kafa košta sto dinara.", "exampleTurkishFull": "Kahve yüz dinar.", "exampleEnglishFull": "The coffee costs a hundred dinars.", "category": "shopping", "level": "A1", "difficulty": 1, "tags": ["shopping", "paying", "money"] },
+    { "id": "shopping_014", "serbian": "Evro", "turkish": "Avro", "english": "Euro", "pronunciation": "ˈɛvrɔ", "exampleSerbianFull": "Karta košta pet evra.", "exampleTurkishFull": "Bilet beş avro.", "exampleEnglishFull": "The ticket costs five euros.", "category": "shopping", "level": "A1", "difficulty": 1, "tags": ["shopping", "paying", "money"] },
 
     { "id": "travel_001", "serbian": "Autobus", "turkish": "Otobüs", "english": "Bus", "pronunciation": "ˈautɔbus", "exampleSerbianFull": "Autobus kasni deset minuta.", "exampleTurkishFull": "Otobüs on dakika gecikiyor.", "exampleEnglishFull": "The bus is ten minutes late.", "category": "travel", "level": "A1", "difficulty": 1, "tags": ["travel", "transport"] },
     { "id": "travel_002", "serbian": "Voz", "turkish": "Tren", "english": "Train", "pronunciation": "vɔz", "exampleSerbianFull": "Voz za Niš polazi sada.", "exampleTurkishFull": "Niş treni şimdi kalkıyor.", "exampleEnglishFull": "The train to Niš is leaving now.", "category": "travel", "level": "A1", "difficulty": 1, "tags": ["travel", "transport"] },

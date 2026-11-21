@@ -1972,6 +1972,39 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    id: 'u31',
+    titleTr: 'Koliko Košta?',
+    titleEn: 'Koliko Košta?',
+    subtitleTr: 'Sayı + isim: dve kafe, pet stolova, sto dinara',
+    subtitleEn: 'Number + noun: dve kafe, pet stolova, sto dinara',
+    icon: 'calculator-outline',
+    color: '#6B4A62',
+    lessons: [
+      {
+        id: 'u31_num',
+        titleTr: 'Sayı ve İsim: dve kafe',
+        titleEn: 'Numbers and Nouns: dve kafe',
+        descriptionTr: '1 → yalın, 2-4 → tekil genitif, 5 ve üstü → çoğul genitif; fiyat ve saat.',
+        descriptionEn: '1 → nominative, 2-4 → genitive singular, 5 and up → genitive plural; prices and the time.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Numbers',
+      },
+      {
+        id: 'u31_l1',
+        titleTr: 'Ünite 31 Tekrarı',
+        titleEn: 'Unit 31 Review',
+        descriptionTr: 'Sayılar, zaman birimleri, para (dinar, evro) ve alışveriş, karışık sorularda.',
+        descriptionEn: 'Numbers, units of time, money (dinar, evro) and shopping, mixed together.',
+        kind: 'review',
+        wordIds: [
+          ...range('numbers', 2, 20),
+          'shopping_003', 'shopping_004', 'shopping_005', 'shopping_006', 'shopping_013', 'shopping_014',
+        ],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

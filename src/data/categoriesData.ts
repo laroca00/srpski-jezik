@@ -93,7 +93,7 @@ export const CATEGORIES: VocabularyCategory[] = [
     name_en: 'Shopping',
     icon: 'bag-handle-outline',
     color: '#6B4A62',
-    wordCount: 12,
+    wordCount: 14,
     description_tr: 'Fiyat sorma, ödeme ve mağazada kullanılan ifadeler',
     description_en: 'Asking prices, paying and phrases for the shop',
   },

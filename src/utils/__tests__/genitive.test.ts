@@ -67,7 +67,7 @@ const TRUTH: Record<string, string> = {
   health_001: 'lekara', health_002: 'bolnice', health_003: 'apoteke', health_004: 'leka', health_007: 'temperature',
   health_008: 'pregleda', health_010: 'recepta', health_011: 'zuba', health_012: 'zdravlja',
 
-  shopping_001: 'prodavnice', shopping_002: 'pijace', shopping_003: 'cene', shopping_007: 'kase', shopping_008: 'kartice',
+  shopping_001: 'prodavnice', shopping_002: 'pijace', shopping_003: 'cene', shopping_007: 'kase', shopping_008: 'kartice', shopping_013: 'dinara', shopping_014: 'evra',
   shopping_009: 'gotovine', shopping_010: 'kese', shopping_011: 'veličine', shopping_012: 'popusta',
 
   travel_001: 'autobusa', travel_002: 'voza', travel_003: 'stanice', travel_004: 'aerodroma', travel_005: 'karte',

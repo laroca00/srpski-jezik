@@ -33,6 +33,8 @@ import { EXTRA_PERSON_IDS, PERSON_FRAMES, TOWARD_PLACE_IDS } from '@data/dativeD
 import { NEW_PERSON_IDS, NEW_THING_IDS, NEW_TOPIC_IDS } from '@data/caseRolesData';
 import { explainVocative, toVocative, vocativeDistractors } from '@utils/vocative';
 import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
+import { countDistractors, countNounFor, countForm, countedNoun, explainCount, fillCountFrame, type CountForm } from '@utils/numbers';
+import { COUNT_FRAMES, type CountFrame } from '@data/countData';
 import {
   explainGiveIt,
   explainPronoun,
@@ -959,6 +961,58 @@ function pronounQuestions<F extends { sentence: string; exclude: PronounId[] }>(
   return questions;
 }
 
+/**
+ * Sayı + isim sorusu: "Imam pet ___." → stolova. Kalıp, isim ve sayı
+ * countData'dan; kalıp yalnızca kendi isimleri ve sayılarıyla kurulur.
+ */
+export function buildCountQuestion(frame: CountFrame, wordId: string, n: number, t: Messages): QuizQuestion | null {
+  const word = INITIAL_VOCABULARY.find((item) => item.id === wordId);
+  const item = countNounFor(wordId);
+  if (!word || !item || !frame.ids.includes(wordId) || !frame.numbers.includes(n)) return null;
+  const correctAnswer = countedNoun(n, item);
+  const distractors = shuffle(countDistractors(n, item)).slice(0, 3);
+  if (distractors.length < 2) return null;
+  return {
+    id: nextQuestionId('count'),
+    type: 'count',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: fillCountFrame(frame.template, n, item.genitive.gender),
+    explanation: explainCount(t, n, item),
+  };
+}
+
+/**
+ * Sayı konu testinde her biçimden kaç soru (toplam GRAMMAR_QUIZ_LENGTH).
+ * Çoğul genitif en çok: yeni kural o; içinden en az biri 11-14 tuzağı.
+ */
+export const COUNT_QUIZ_MIX: Record<CountForm, number> = { nominative: 2, paucal: 4, genitive_plural: 6 };
+
+/** Her biçimden COUNT_QUIZ_MIX kadar soru; her isim bir kez, 11-14 en az bir kez. */
+function countQuestions(t: Messages): QuizQuestion[] {
+  const triples = shuffle(
+    COUNT_FRAMES.flatMap((frame) => frame.ids.flatMap((id) => frame.numbers.map((n) => ({ frame, id, n })))),
+  );
+  const isTeen = (n: number) => n % 100 >= 11 && n % 100 <= 14;
+  // Tuzak önce sırada: 11-14'lü bir üçlü başa alınır, ötekiler karışık kalır.
+  const teenIndex = triples.findIndex(({ n }) => isTeen(n));
+  if (teenIndex > 0) triples.unshift(...triples.splice(teenIndex, 1));
+  const left: Record<CountForm, number> = { ...COUNT_QUIZ_MIX };
+  const usedIds = new Set<string>();
+  const questions: QuizQuestion[] = [];
+  for (const { frame, id, n } of triples) {
+    const form = countForm(n);
+    if (left[form] <= 0 || usedIds.has(id)) continue;
+    const question = buildCountQuestion(frame, id, n, t);
+    if (!question) continue;
+    left[form] -= 1;
+    usedIds.add(id);
+    questions.push(question);
+  }
+  return questions;
+}
+
 /** Zamir konu testinde her türden kaç soru (toplam GRAMMAR_QUIZ_LENGTH). */
 export const PRONOUN_QUIZ_MIX: Record<PronounKind, number> = { short: 5, long: 5, order: 2 };
 
@@ -1514,6 +1568,9 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
         ...pronounQuestions(PRONOUN_LONG_FRAMES, PRONOUN_QUIZ_MIX.long, (id, frame) => buildPronounQuestion(id, frame, t)),
         ...pronounQuestions(PRONOUN_ORDER_FRAMES, PRONOUN_QUIZ_MIX.order, (id, frame) => buildPronounOrderQuestion(id, frame, t)),
       ];
+      break;
+    case 'Numbers':
+      questions = countQuestions(t);
       break;
     case 'Dative': {
       // Kişi ve yön yarı yarıya: yalnızca "Pomažem ___" sormak "prema"yı hiç göstermezdi.

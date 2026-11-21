@@ -107,7 +107,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
 
   shopping_001: 'prodavnicu', shopping_002: 'pijacu', shopping_003: 'cenu', shopping_007: 'kasu',
   shopping_008: 'karticu', shopping_009: 'gotovinu', shopping_010: 'kesu', shopping_011: 'veličinu',
-  shopping_012: 'popust',
+  shopping_012: 'popust', shopping_013: 'dinar', shopping_014: 'evro',
 
   travel_001: 'autobus', travel_002: 'voz', travel_003: 'stanicu', travel_004: 'aerodrom',
   travel_005: 'kartu', travel_009: 'ulicu', travel_010: 'mapu', travel_011: 'hotel',

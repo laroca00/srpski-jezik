@@ -2,7 +2,9 @@ import type { Gender } from '@/types/grammar';
 import { GENITIVE_PLURAL_OVERRIDES, NUMERAL_WORDS } from '@data/countData';
 import { getNounGender } from '@data/nounData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
+import type { Messages } from '@/i18n';
 import { toGenitive, type GenitiveInput } from './genitive';
+import { toInstrumental, type InstrumentalInput } from './instrumental';
 
 /**
  * Sayı + isim. Sayının SON iki basamağı ismin biçimini belirler:
@@ -110,6 +112,8 @@ export interface CountNoun {
   noun: string;
   genitive: GenitiveInput;
   genitivePlural: GenitivePluralInput;
+  /** Yalnızca yanlış şık için (kafom, stolom): sayıdan sonra hiç gelmeyen bir hâl. */
+  instrumental?: InstrumentalInput;
 }
 
 /** Sayıya göre ismin biçimi: kafa / kafe / kafa, sto / stola / stolova. */
@@ -125,6 +129,11 @@ export function countPhrase(n: number, item: CountNoun): string {
   return `${numeralWord(n, item.genitive.gender)} ${countedNoun(n, item)}`;
 }
 
+/** Ekran cümlesi: "{phrase}" yerine sayı + isim (Kafa košta osamdeset dinara.). */
+export function fillCountSentence(template: string, n: number, item: CountNoun): string {
+  return template.replace('{phrase}', countPhrase(n, item));
+}
+
 /** Kelime listesindeki isim için sayı bilgisi (cinsiyet ve tekil genitif nounData'dan). */
 export function countNounFor(wordId: string): CountNoun | undefined {
   const word = INITIAL_VOCABULARY.find((item) => item.id === wordId);
@@ -134,5 +143,46 @@ export function countNounFor(wordId: string): CountNoun | undefined {
     noun: word.serbian,
     genitive: noun,
     genitivePlural: { gender: noun.gender, pluralOnly: noun.pluralOnly, genitivePlural: GENITIVE_PLURAL_OVERRIDES[wordId] },
+    instrumental: noun,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Quiz
+// ---------------------------------------------------------------------------
+
+/** Kalıbı doldurur: "{n}" sayının yazımı, "{N}" büyük harfle (cümle başı); "___" yerinde kalır. */
+export function fillCountFrame(template: string, n: number, gender: Gender): string {
+  const word = numeralWord(n, gender);
+  return template.replace('{N}', `${word.charAt(0).toUpperCase()}${word.slice(1)}`).replace('{n}', word);
+}
+
+/**
+ * Yanlış şıklar: aynı ismin öteki iki sayı biçimi (yalın, tekil genitif,
+ * çoğul genitif) ve sayıdan sonra hiç gelmeyen instrumental (kafom). Doğru
+ * cevapla aynı olanlar düşer: dişilde yalın = çoğul genitif (kafa).
+ */
+export function countDistractors(n: number, item: CountNoun): string[] {
+  const correct = countedNoun(n, item);
+  const nominative = item.noun.toLowerCase();
+  const candidates = [
+    nominative,
+    toGenitive(item.noun, item.genitive).toLowerCase(),
+    toGenitivePlural(item.noun, item.genitivePlural),
+    toInstrumental(nominative, item.instrumental ?? { gender: item.genitive.gender }).toLowerCase(),
+  ];
+  return [...new Set(candidates)].filter((form) => form !== correct);
+}
+
+/** Geri bildirim: hangi sayı hangi biçimi ister, düzensizse ezber notu. */
+export function explainCount(t: Messages, n: number, item: CountNoun): string {
+  const copy = t.grammar.count;
+  const phrase = countPhrase(n, item);
+  const lastTwo = n % 100;
+  const form = countForm(n);
+  if (form === 'nominative') return copy.nominative(phrase);
+  if (form === 'paucal') return copy.paucal(phrase);
+  const rule = lastTwo >= 11 && lastTwo <= 14 ? copy.teen(phrase) : copy.genitivePlural(phrase);
+  const override = item.genitivePlural.genitivePlural;
+  return override ? `${rule} ${copy.irregular(item.noun.toLowerCase(), override)}` : rule;
 }

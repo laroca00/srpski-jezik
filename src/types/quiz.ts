@@ -28,6 +28,8 @@ export type QuizQuestionType =
   | 'future'
   /** Şahıs zamiri: "Volim ___." → te (kısa), "Idem sa ___." → tobom (uzun), "Dajem ___ sutra." → ti ga (sıra). */
   | 'pronoun'
+  /** Sayı + isim: "Imam pet ___." → stolova, "Dve ___, molim." → kafe. */
+  | 'count'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

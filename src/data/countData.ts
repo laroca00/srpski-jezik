@@ -30,6 +30,8 @@ export const COUNTABLE_IDS: string[] = [
   // Okul ve boş zaman
   'freetime_004', 'freetime_015', 'schoolwork_005', 'schoolwork_008', 'schoolwork_007', 'schoolwork_012',
   'freetime_005',
+  // Para
+  'shopping_013', 'shopping_014',
 ];
 
 /**
@@ -54,6 +56,7 @@ export const GENITIVE_PLURAL_OVERRIDES: Readonly<Record<string, string>> = {
   body_015: 'jakni', // Jakna (*jakana)
   body_002: 'ruku', // Ruka (*ruka)
   body_003: 'nogu', // Noga (*noga)
+  shopping_014: 'evra', // Evro: eril, -o düşer (*evara)
 };
 
 /** Sayıların yazımı (1-20, onlar, 100). Bileşik sayılar boşlukla kurulur: dvadeset pet. */
@@ -63,3 +66,121 @@ export const NUMERAL_WORDS: Readonly<Record<number, string>> = {
   17: 'sedamnaest', 18: 'osamnaest', 19: 'devetnaest', 20: 'dvadeset', 30: 'trideset', 40: 'četrdeset',
   50: 'pedeset', 60: 'šezdeset', 70: 'sedamdeset', 80: 'osamdeset', 90: 'devedeset', 100: 'sto',
 };
+
+// ---------------------------------------------------------------------------
+// Quiz kalıpları
+// ---------------------------------------------------------------------------
+
+/**
+ * Sayı sorusunun kalıbı: "{n}" sayının yazımı (isme uyar: dve, jedna),
+ * "___" ismin biçimi. Her kalıp yalnızca anlamlı düştüğü isimlerle ve
+ * sayılarla sorulur ("Vidim pet ruku" ya da "Imam dvadeset braće" kurulmasın).
+ *
+ * Akuzatif kalıplarında (Imam, Vidim, Kupujem, Čekam) son basamağı 1 olan
+ * sayı YOK: orada isim yalın değil akuzatif olur (Imam jednu sestru), yani
+ * "1 → yalın" kuralı tek başına doğru cevabı vermez. 1 yalnızca yalın
+ * kalıplarda (Jedna kafa, molim) ve cansız eril parada (košta jedan evro:
+ * akuzatif = yalın) sorulur.
+ *
+ * Dete kalıplarda yok: 5 ve üstünde toplu sayı ister (petoro dece), A1 dışı.
+ */
+export interface CountFrame {
+  key: string;
+  template: string;
+  ids: string[];
+  numbers: number[];
+}
+
+/** Akuzatif kalıplarının sayıları: 2-4, 5+, 11-14 tuzağı ve 22 / 25. Son basamağı 1 olan yok. */
+const MANY = [2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15, 20, 22, 25];
+
+export const COUNT_FRAMES: CountFrame[] = [
+  { key: 'order', template: '{N} ___, molim.', ids: ['food_003', 'food_004', 'kitchen_043', 'food_006', 'kitchen_024', 'kitchen_022', 'kitchen_023'], numbers: [1, 2, 3, 4, 5, 6] },
+  { key: 'price_dinar', template: 'Kafa košta {n} ___.', ids: ['shopping_013'], numbers: [21, 30, 50, 60, 80, 90, 100] },
+  { key: 'price_euro', template: 'Karta košta {n} ___.', ids: ['shopping_014'], numbers: [1, 2, 3, 4, 5, 10, 12, 20, 21, 22, 25] },
+  { key: 'wait', template: 'Čekam {n} ___.', ids: ['numbers_015', 'numbers_016', 'numbers_017'], numbers: [2, 3, 4, 5, 10, 15, 20, 22, 25] },
+  { key: 'learn', template: 'Učim srpski {n} ___.', ids: ['numbers_017', 'numbers_018', 'numbers_019', 'numbers_020'], numbers: [2, 3, 4, 5, 6, 11, 12] },
+  {
+    key: 'buy',
+    template: 'Kupujem {n} ___.',
+    ids: [
+      'food_019', 'produce_001', 'produce_002', 'food_016', 'food_020', 'produce_013', 'food_011', 'food_012',
+      'kitchen_005', 'restaurant_006', 'objects_021', 'objects_023', 'objects_024', 'objects_025', 'objects_022',
+      'objects_015', 'objects_016', 'shopping_010', 'travel_005', 'freetime_019',
+    ],
+    numbers: MANY,
+  },
+  {
+    key: 'have',
+    template: 'Imam {n} ___.',
+    ids: ['objects_003', 'objects_004', 'objects_014', 'objects_012', 'body_011', 'body_013', 'body_015', 'objects_018'],
+    numbers: MANY,
+  },
+  { key: 'family', template: 'Imam {n} ___.', ids: ['family_006', 'family_007', 'family_008', 'family_014'], numbers: [2, 3, 4, 5] },
+  { key: 'brothers', template: 'Imam {n} ___.', ids: ['family_005'], numbers: [2, 3, 4] },
+  { key: 'today', template: 'Danas imam {n} ___.', ids: ['schoolwork_005', 'schoolwork_008', 'schoolwork_007'], numbers: [2, 3, 4, 5, 6] },
+  { key: 'see', template: 'Vidim {n} ___.', ids: ['animals_001', 'animals_002', 'animals_003', 'travel_001', 'jobs_003', 'schoolwork_001'], numbers: MANY },
+  {
+    key: 'city',
+    template: 'U gradu ima {n} ___.',
+    ids: ['places_011', 'places_006', 'travel_011', 'jobs_022', 'places_007', 'shopping_001', 'city_006'],
+    numbers: MANY,
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Kural ekranı
+// ---------------------------------------------------------------------------
+
+/** Ekrandaki ifade satırı: sayı + isim (biçim `countPhrase` kuralından gelir). */
+export interface CountExample {
+  n: number;
+  id: string;
+}
+
+/** 1 → yalın, 2-4 → tekil genitif, 5+ → çoğul genitif: aynı isimler üç bölümde. */
+export const ONE_EXAMPLES: CountExample[] = [
+  { n: 1, id: 'objects_006' }, { n: 1, id: 'food_003' }, { n: 1, id: 'kitchen_043' }, { n: 21, id: 'numbers_017' },
+];
+export const FEW_EXAMPLES: CountExample[] = [
+  { n: 2, id: 'objects_006' }, { n: 2, id: 'food_003' }, { n: 3, id: 'kitchen_043' }, { n: 4, id: 'numbers_017' },
+  { n: 22, id: 'shopping_014' },
+];
+export const MANY_EXAMPLES: CountExample[] = [
+  { n: 5, id: 'objects_006' }, { n: 10, id: 'food_003' }, { n: 6, id: 'kitchen_043' }, { n: 11, id: 'food_019' },
+  { n: 100, id: 'shopping_013' },
+];
+/** Çoğul genitifte kümeye "a" girer. */
+export const INSERT_A_EXAMPLES: CountExample[] = [
+  { n: 5, id: 'family_006' }, { n: 5, id: 'objects_015' }, { n: 5, id: 'objects_024' }, { n: 5, id: 'jobs_003' },
+  { n: 5, id: 'freetime_015' },
+];
+/** Kuraldan çıkmayanlar (GENITIVE_PLURAL_OVERRIDES'tan seçme). */
+export const IRREGULAR_EXAMPLES: CountExample[] = [
+  { n: 5, id: 'numbers_015' }, { n: 6, id: 'numbers_019' }, { n: 5, id: 'family_005' }, { n: 5, id: 'animals_001' },
+  { n: 10, id: 'wellbeing_023' }, { n: 5, id: 'objects_016' }, { n: 5, id: 'shopping_014' },
+];
+
+/** Fiyat ve süre cümleleri: "{phrase}" yerine sayı + isim gelir. */
+export interface CountSentence extends CountExample {
+  template: string;
+  turkish: string;
+  english: string;
+}
+
+export const PRICE_SENTENCES: CountSentence[] = [
+  { template: 'Kafa košta {phrase}.', n: 80, id: 'shopping_013', turkish: 'Kahve seksen dinar.', english: 'The coffee costs eighty dinars.' },
+  { template: 'Karta košta {phrase}.', n: 2, id: 'shopping_014', turkish: 'Bilet iki avro.', english: 'The ticket costs two euros.' },
+  { template: 'Pivo košta {phrase}.', n: 3, id: 'shopping_014', turkish: 'Bira üç avro.', english: 'The beer costs three euros.' },
+  { template: 'Sok košta {phrase}.', n: 21, id: 'shopping_013', turkish: 'Meyve suyu yirmi bir dinar.', english: 'The juice costs twenty-one dinars.' },
+];
+
+export const TIME_SENTENCES: CountSentence[] = [
+  { template: 'Sada je {phrase}.', n: 1, id: 'numbers_015', turkish: 'Şimdi saat bir.', english: 'It is one o’clock now.' },
+  { template: 'Sada su {phrase}.', n: 2, id: 'numbers_015', turkish: 'Şimdi saat iki.', english: 'It is two o’clock now.' },
+  { template: 'Sada je {phrase}.', n: 5, id: 'numbers_015', turkish: 'Şimdi saat beş.', english: 'It is five o’clock now.' },
+  { template: 'Čekam {phrase}.', n: 10, id: 'numbers_016', turkish: 'On dakikadır bekliyorum.', english: 'I have been waiting for ten minutes.' },
+  { template: 'Učim srpski {phrase}.', n: 3, id: 'numbers_019', turkish: 'Üç aydır Sırpça öğreniyorum.', english: 'I have been learning Serbian for three months.' },
+  { template: 'Nedelja ima {phrase}.', n: 7, id: 'numbers_017', turkish: 'Bir haftada yedi gün var.', english: 'A week has seven days.' },
+  { template: 'Godina ima {phrase}.', n: 12, id: 'numbers_019', turkish: 'Bir yılda on iki ay var.', english: 'A year has twelve months.' },
+];
