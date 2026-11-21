@@ -31,3 +31,12 @@ npx expo run:android --device Pixel_7         # derle + kur + Metro'yu başlat
 - **Play için imzalı AAB:** `cd android && ./gradlew bundleRelease`. İmzayı `plugins/withReleaseSigning.js` ekler; anahtar proje dışında (`~/.srpski-signing/upload.jks`, şifreler `~/.gradle/gradle.properties` → `SRPSKI_UPLOAD_*`). Yoksa derleme sessizce debug anahtarına düşer ve Play yüklemeyi reddeder. Her yüklemede `app.json` → `android.versionCode` +1. Ayrıntı: `docs/store/RELEASE.md`.
 - **İkon/splash/mağaza görselleri elle çizilmez:** `node scripts/generate-brand-assets.js` (Edge headless) tek tasarımdan hepsini üretir.
 - **Kurulu dev build'i açılışta `libreactnative.so` bulunamadı diye çöküyorsa** APK bozuktur; `npx expo run:android --device Pixel_7 --no-bundler` ile yeniden kur (29 Eylül'de böyle oldu, 32 sn sürdü).
+
+## iPhone'a sideload (Mac olmadan)
+
+`.github/workflows/ios-unsigned.yml` macOS runner'da imzasız bir `Fica-unsigned.ipa` üretir. Yalnızca elle tetiklenir: GitHub → Actions → "iOS unsigned IPA" → Run workflow (ya da `gh workflow run ios-unsigned.yml --ref <dal>`). Çıktı run sayfasında artifact olarak 14 gün durur.
+
+- **Maliyet:** repo private; macOS dakikası bedava kotadan 10 kat düşer. Bir derleme ~20-30 dk, yani ayda birkaç derleme. Pod cache ikinci derlemeyi kısaltır.
+- **Kurulum:** Windows'ta Sideloadly (ya da AltStore) IPA'yı bedava Apple ID ile yeniden imzalar. İmza 7 gün geçerli; aynı anda en fazla 3 sideload uygulama. iOS 16+ için Ayarlar → Gizlilik ve Güvenlik → Geliştirici Modu açık olmalı.
+- **Ne çalışmaz:** push entitlement (`aps-environment`) bedava hesapta yok; imzasız derleme entitlement gömmediği için sorun çıkarmaz, yerel bildirimler çalışır. `expo-iap` StoreKit satın alması çalışmaz; Pro aktivasyon koduyla açılır. AdMob test kimliğiyle test reklamı gösterir.
+- Release derlemesi JS'i gömer: Metro ve aynı Wi-Fi gerekmez, Expo Go'dan farkı bu.
