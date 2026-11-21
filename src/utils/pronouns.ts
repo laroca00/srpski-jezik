@@ -170,7 +170,9 @@ export function explainPronoun(t: Messages, id: PronounId, frame: Pick<PronounFr
   const forms = pronoun.forms[frame.case];
   const caseName = copy.caseNames[frame.case];
   if (frame.form === 'short') return copy.short(pronoun.nominative, caseName, forms.short ?? forms.long, forms.long);
-  return copy.long(pronoun.nominative, caseName, framePreposition(frame.sentence), forms.long, forms.short);
+  // Akuzatifte edattan sonra kısa biçim de standarttır (za me, na te, uza nj): "kullanılmaz" denmez.
+  const shortAfterPreposition = frame.case === 'accusative' ? undefined : forms.short;
+  return copy.long(pronoun.nominative, caseName, framePreposition(frame.sentence), forms.long, shortAfterPreposition);
 }
 
 export function explainGiveIt(t: Messages, recipient: PronounId): string {

@@ -246,6 +246,21 @@ describe('zamir soruları', () => {
     expect(order?.explanation).toMatch(/ti ga/);
   });
 
+  it('akuzatifte edattan sonra kısa biçim "kullanılmaz" denmez (za me, na te standart)', () => {
+    const na = LONG_FRAMES.find((item) => item.sentence === 'Mislim na ___.');
+    const za = LONG_FRAMES.find((item) => item.sentence === 'Ovaj poklon je za ___.');
+    if (!na || !za) throw new Error('kalıp yok');
+    expect(buildPronounQuestion('ti', na, getMessages('tr'))?.explanation).toBe(
+      'Edattan sonra uzun biçim gelir: na tebe (ti, akuzatif).',
+    );
+    expect(buildPronounQuestion('ti', na, getMessages('en'))?.explanation).toBe(
+      'After a preposition the long form is used: na tebe (ti, accusative).',
+    );
+    expect(buildPronounQuestion('ona', za, getMessages('en'))?.explanation).toBe(
+      'After a preposition the long form is used: za nju (ona, accusative).',
+    );
+  });
+
   it('zamir kayıtları kelime listesinde yok (istatistiğe yazılmaz)', () => {
     const ids = new Set(INITIAL_VOCABULARY.map((word) => word.id));
     expect(PRONOUNS.some((item) => ids.has(pronounAsWord(item.id).id))).toBe(false);
