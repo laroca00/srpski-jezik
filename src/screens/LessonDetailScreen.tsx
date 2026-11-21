@@ -24,6 +24,8 @@ import { useWordText } from '@hooks/useWordText';
 import { GRAMMAR_QUIZ_LENGTH } from '@services/quizService';
 import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
+import { getRoleplaySceneById } from '@data/roleplayData';
+import { roleplayReplyRange } from '@utils/roleplay';
 
 export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProps<'LessonDetail'>) {
   const { lessonId } = route.params;
@@ -56,7 +58,9 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
   const isVocabulary = lesson.kind === 'vocabulary';
   const dialogue = lesson.dialogueId ? getDialogueById(lesson.dialogueId) : undefined;
   const story = lesson.storyId ? getStoryById(lesson.storyId) : undefined;
-  const isReading = dialogue !== undefined || story !== undefined;
+  const scene = lesson.roleplayId ? getRoleplaySceneById(lesson.roleplayId) : undefined;
+  // Rol yapma da okuma gibi serbest: can ve günlük ders hakkı harcamaz.
+  const isReading = dialogue !== undefined || story !== undefined || scene !== undefined;
   const replyCount = dialogue?.lines.filter((line) => line.role === 'you' && line.replyDistractors?.length).length ?? 0;
   const nextLevel = Math.min(MAX_LESSON_LEVEL, level + 1);
 
@@ -93,6 +97,10 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
       navigation.navigate('Story', { storyId: story.id });
       return;
     }
+    if (scene) {
+      navigation.navigate('Roleplay', { sceneId: scene.id, lessonId: lesson.id });
+      return;
+    }
 
     // Kelime dersi: seviye 1 = kartlarla tanışma + çok aşamalı alıştırma
     // (dinleme, çeviri, dilbilgisi, konuşma, mini quiz); ders ancak alıştırma
@@ -105,6 +113,7 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
   };
 
   const startLabel = (): string => {
+    if (scene) return isCompleted ? copy.playAgain : copy.openRoleplay;
     if (isReading) return isCompleted ? copy.readAgain : dialogue ? copy.openDialogue : copy.readStory;
     if (!isCompleted) return lesson.kind === 'review' ? copy.startQuiz : copy.startLesson;
     if (!isVocabulary) return copy.studyAgain;
@@ -168,9 +177,17 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
 
         {isReading && (
           <View style={styles.noteCard}>
-            <Ionicons name={dialogue ? 'chatbubbles-outline' : 'reader-outline'} size={16} color={colors.brand.secondary} />
+            <Ionicons
+              name={dialogue ? 'chatbubbles-outline' : scene ? 'people-outline' : 'reader-outline'}
+              size={16}
+              color={colors.brand.secondary}
+            />
             <Text style={styles.noteText}>
-              {dialogue ? copy.dialogueNote(replyCount) : copy.storyNote(story?.questions.length ?? 0)}
+              {dialogue
+                ? copy.dialogueNote(replyCount)
+                : scene
+                  ? copy.roleplayNote(roleplayReplyRange(scene).min, roleplayReplyRange(scene).max)
+                  : copy.storyNote(story?.questions.length ?? 0)}
             </Text>
           </View>
         )}

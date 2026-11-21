@@ -2,13 +2,14 @@ import { ALL_LESSONS, UNITS, getLessonById, getUnitById } from '@data/lessonData
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { DIALOGUES } from '@data/dialogueData';
 import { STORIES } from '@data/storyData';
+import { ROLEPLAY_SCENES } from '@data/roleplayData';
 
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('32 ünite ve 198 ders içerir', () => {
-    expect(UNITS).toHaveLength(32);
-    expect(ALL_LESSONS).toHaveLength(198);
+  it('33 ünite ve 206 ders içerir', () => {
+    expect(UNITS).toHaveLength(33);
+    expect(ALL_LESSONS).toHaveLength(206);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -102,7 +103,48 @@ describe('müfredat', () => {
       for (const lesson of ALL_LESSONS) {
         expect(lesson.dialogueId !== undefined).toBe(lesson.kind === 'dialogue');
         expect(lesson.storyId !== undefined).toBe(lesson.kind === 'story');
+        expect(lesson.roleplayId !== undefined).toBe(lesson.kind === 'roleplay');
       }
+    });
+
+    it('her rol yapma sahnesi müfredatta tam bir kez geçer', () => {
+      const sceneIds = ALL_LESSONS.filter((l) => l.kind === 'roleplay').map((l) => l.roleplayId);
+      expect([...sceneIds].sort()).toEqual(ROLEPLAY_SCENES.map((scene) => scene.id).sort());
+    });
+
+    it('rol yapma dersleri yalnızca son ünitede, 1-32. ünitelerin ardından (sahneler onların dilbilgisini kullanıyor)', () => {
+      // Sabit liste elle yazıldı: sıra ve kimlikler bir kez verildi, değişmez.
+      const last = UNITS[UNITS.length - 1];
+      expect(last.id).toBe('u33');
+      expect(last.lessons.map((l) => l.id)).toEqual([
+        'u33_rp_cafe',
+        'u33_rp_market',
+        'u33_rp_taxi',
+        'u33_rp_directions',
+        'u33_rp_doctor',
+        'u33_rp_hotel',
+        'u33_rp_phone',
+        'u33_l1',
+      ]);
+      for (const unit of UNITS.slice(0, -1)) {
+        expect(unit.lessons.some((l) => l.kind === 'roleplay')).toBe(false);
+      }
+    });
+
+    it('rol yapma dersinin kelimeleri sahnenin metninde geçer', () => {
+      const missing: string[] = [];
+      for (const lesson of ALL_LESSONS.filter((l) => l.kind === 'roleplay')) {
+        const scene = ROLEPLAY_SCENES.find((item) => item.id === lesson.roleplayId);
+        const text = (scene?.nodes ?? [])
+          .flatMap((node) => [node.line.serbian, ...node.choices.map((choice) => choice.serbian)])
+          .join(' ')
+          .toLowerCase();
+        for (const id of lesson.wordIds) {
+          const form = (INITIAL_VOCABULARY.find((item) => item.id === id)?.serbian ?? id).toLowerCase().replace(/[?!]$/, '');
+          if (!text.includes(form)) missing.push(`${lesson.id}: ${form}`);
+        }
+      }
+      expect(missing).toEqual([]);
     });
 
     it('2-6. ünitelerde tekrardan hemen önce bir hikâye var, 7. ünitede her durum dersini diyaloğu izler', () => {
@@ -122,7 +164,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]);
+      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]);
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

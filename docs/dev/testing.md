@@ -11,7 +11,7 @@
 | `utils/__tests__/transliterate.test.ts` | 130 kelime + örnek cümlede gidiş-dönüş kayıpsızlığı, digraflar, istisnalar |
 | `data/__tests__/nounData.test.ts` | 638 ismin **bağımsız doğruluk tablosu** (620 kural + 18 istisna; 20 Kasım'da reč, bolest, ljubav, radost, leđa eklendi), isim sayılan her kelimenin tabloda olması, "Sto" ikiliği |
 | `data/__tests__/conjugationData.test.ts` | 540 biçim (90 fiil, `verbs` + `actions`), 32 düzensiz/gövde değiştiren fiilin elle sabitlenmiş biçimi, dönüşlülükte "se" tutarlılığı, örnek cümlelerle çapraz doğrulama |
-| `data/__tests__/lessonData.test.ts` | Müfredat kapsamı: 130 kelimenin tamamı bir derste geçiyor mu |
+| `data/__tests__/lessonData.test.ts` | Müfredat kapsamı: 33 ünite / 206 ders, kelime listesinin tamamı bir derste geçiyor mu, ders türü ↔ kimlik alanı (dialogueId / storyId / roleplayId) eşleşmesi, her diyalog / hikâye / rol yapma sahnesi tam bir kez, rol yapma dersleri yalnızca 33. ünitede (id'ler elle yazıldı), rol yapma dersinin kelimeleri sahne metninde geçiyor. Mutasyonla sınandı (yanlış kelime, eksik sahne) |
 | `services/__tests__/lessonService.test.ts` | Kilit türetme kuralı |
 | `services/__tests__/quizService.test.ts` | `generateQuizGroups` değişmezleri (zamir↔cevap uyumu dâhil) |
 | `utils/__tests__/pastTense.test.ts` | 90 fiilin ortacı (9 istisna: -ći'li sekiz fiil + jeo), "jeso" tuzağı, özne uyumu tablosu |

@@ -3,6 +3,8 @@ import { ListRow } from '@components/common/ListGroup';
 import { useLocale } from '@context/LocaleContext';
 import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
+import { getRoleplaySceneById } from '@data/roleplayData';
+import { roleplayReplyRange } from '@utils/roleplay';
 import { MAX_LESSON_LEVEL } from '@utils/difficulty';
 import { formatPercentage } from '@utils/formatters';
 import { localized } from '@utils/localize';
@@ -14,7 +16,15 @@ const KIND_ICON: Record<LessonState['lesson']['kind'], keyof typeof Ionicons.gly
   review: 'refresh-outline',
   dialogue: 'chatbubbles-outline',
   story: 'reader-outline',
+  roleplay: 'people-outline',
 };
+
+function roleplayMeta(format: (min: number, max: number) => string, sceneId: string | undefined): string {
+  const scene = getRoleplaySceneById(sceneId ?? '');
+  if (!scene) return '';
+  const replies = roleplayReplyRange(scene);
+  return format(replies.min, replies.max);
+}
 
 interface LessonRowProps {
   lessonState: LessonState;
@@ -39,7 +49,9 @@ export function LessonRow({ lessonState, unitColor, onPress }: LessonRowProps) {
           ? copy.dialogueMeta(getDialogueById(lesson.dialogueId ?? '')?.lines.length ?? 0)
           : lesson.kind === 'story'
             ? copy.storyMeta(getStoryById(lesson.storyId ?? '')?.sentences.length ?? 0)
-            : copy.words(lesson.wordIds.length)) +
+            : lesson.kind === 'roleplay'
+              ? roleplayMeta(t.browse.roleplayMeta, lesson.roleplayId)
+              : copy.words(lesson.wordIds.length)) +
     (isCompleted && bestAccuracy !== undefined && lesson.kind === 'review' ? ` · ${formatPercentage(t, bestAccuracy)}` : '') +
     (isCompleted && lesson.kind === 'vocabulary' ? copy.levelMeta(level, MAX_LESSON_LEVEL) : '');
 

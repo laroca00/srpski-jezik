@@ -18,6 +18,7 @@ import { useAudioSettings } from '@context/AudioContext';
 import { useLocale } from '@context/LocaleContext';
 import { getRoleplaySceneById } from '@data/roleplayData';
 import { answerFeedback } from '@services/haptics';
+import { useLessons } from '@hooks/useLessons';
 import { localized, pick } from '@utils/localize';
 import {
   chooseRoleplay,
@@ -53,11 +54,13 @@ function orderFor(scene: RoleplayScene, state: RoleplayState): number[] {
  * düzeltme kartı gösterir ve denenen seçenek soluklaşır, öğrenci aynı
  * repliğe yeniden cevap verir. Sonda sohbetin tamamı ekranda kalır.
  *
- * Ders tamamlama, XP ve can yok: Serbest çalışmadan açılan bir alıştırma
- * (bkz. learning.md, Rol Yapma Sahneleri).
+ * 33. ünitedeki dersinden açıldıysa (`lessonId`) sona ulaşmak o dersi
+ * tamamlar; Serbest çalışmadan açıldıysa tamamlamaz (sırası gelmemiş bir dersi
+ * tamamlamak kilit sırasını bozardı). XP ve can yok (bkz. learning.md,
+ * Rol Yapma Sahneleri).
  */
 export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'Roleplay'>) {
-  const { sceneId } = route.params;
+  const { sceneId, lessonId } = route.params;
   const scene = getRoleplaySceneById(sceneId);
   const styles = useThemedStyles(createStyles);
   const textStyles = useTextStyles();
@@ -66,6 +69,7 @@ export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'R
   const { autoPlayEnabled } = useAudioSettings();
   const { t, language } = useLocale();
   const copy = t.roleplay;
+  const { markCompleted } = useLessons();
 
   const scrollRef = useRef<ScrollView>(null);
   const [state, setState] = useState<RoleplayState | null>(() => (scene ? startRoleplay(scene) : null));
@@ -100,6 +104,9 @@ export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'R
       return;
     }
     answerFeedback(true);
+    if (lessonId && isEndNode(getRoleplayNode(scene, result.state.nodeId))) {
+      markCompleted(lessonId).catch((error) => console.warn('[RoleplayScreen] Ders tamamlanamadı:', error));
+    }
     setState(result.state);
     setOrder(orderFor(scene, result.state));
     setTried([]);
@@ -224,9 +231,15 @@ export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'R
           <Animated.View entering={FadeIn.duration(250)} style={styles.doneCard}>
             <Text style={styles.doneTitle}>{copy.doneTitle}</Text>
             <Text style={styles.doneBody}>{state.mistakes === 0 ? copy.donePerfect : copy.doneMistakes(state.mistakes)}</Text>
+            {lessonId ? (
+              <View style={styles.lessonDone}>
+                <Ionicons name="checkmark-circle" size={16} color={colors.feedback.success} />
+                <Text style={styles.lessonDoneText}>{copy.lessonDone}</Text>
+              </View>
+            ) : null}
             <View style={styles.doneActions}>
               <Button label={copy.again} icon="refresh" onPress={restart} />
-              <Button label={copy.back} variant="ghost" onPress={() => navigation.goBack()} />
+              <Button label={lessonId ? copy.backToLesson : copy.back} variant="ghost" onPress={() => navigation.goBack()} />
             </View>
           </Animated.View>
         )}
@@ -316,6 +329,8 @@ function createStyles(colors: Colors) {
     },
     doneTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.heading2, color: colors.text.primary },
     doneBody: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 20, color: colors.text.secondary },
+    lessonDone: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
+    lessonDoneText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
     doneActions: { gap: spacing.xs, marginTop: spacing.sm },
   };
 }

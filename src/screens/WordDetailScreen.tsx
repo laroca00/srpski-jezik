@@ -37,7 +37,7 @@ import type { WordStat } from '@utils/weakWords';
 import type { Colors } from '@design/colors';
 
 /** Sözlükte kelime sayfasında gösterilen dersler: tekrar dersleri her kelimeyi içerdiği için bilgi taşımaz. */
-const LINKED_LESSON_KINDS = new Set(['vocabulary', 'dialogue', 'story']);
+const LINKED_LESSON_KINDS = new Set(['vocabulary', 'dialogue', 'story', 'roleplay']);
 
 /**
  * Tek kelimenin sözlük sayfası. Dilbilgisi bilgisi yeniden yazılmaz, ilgili
@@ -198,7 +198,15 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
                 <ListRow
                   key={lesson.id}
                   title={localized(lesson, 'title', language)}
-                  icon={lesson.kind === 'dialogue' ? 'chatbubbles-outline' : lesson.kind === 'story' ? 'reader-outline' : 'layers-outline'}
+                  icon={
+                    lesson.kind === 'dialogue'
+                      ? 'chatbubbles-outline'
+                      : lesson.kind === 'story'
+                        ? 'reader-outline'
+                        : lesson.kind === 'roleplay'
+                          ? 'people-outline'
+                          : 'layers-outline'
+                  }
                   onPress={() => navigation.navigate('LessonDetail', { lessonId: lesson.id })}
                 />
               ))}

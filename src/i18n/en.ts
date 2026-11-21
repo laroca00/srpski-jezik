@@ -352,6 +352,10 @@ export const en: Messages = {
     openDialogue: 'Open the dialogue',
     readStory: 'Read the story',
     readAgain: 'Read again',
+    roleplayNote: (min: number, max: number) =>
+      `The other person speaks and you pick one of the options; the conversation branches on your choice. ${min === max ? min : `${min}-${max}`} replies. An unsuitable or rude choice gets a polite explanation and you choose again. The lesson is complete when the conversation ends.`,
+    openRoleplay: 'Start the conversation',
+    playAgain: 'Play again',
   },
 
   quizResult: {
@@ -856,6 +860,8 @@ export const en: Messages = {
     doneMistakes: (count: number) => `You tried another reply ${count === 1 ? 'once' : `${count} times`}. The whole conversation is above.`,
     again: 'Play again',
     back: 'Back to the scenes',
+    backToLesson: 'Back to the lesson',
+    lessonDone: 'Lesson complete',
     notFound: 'This scene couldn’t be found.',
   },
 

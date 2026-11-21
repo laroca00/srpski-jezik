@@ -8,8 +8,10 @@
  * - `dialogue`: durum diyaloğu replik replik okunur ve dinlenir, ardından
  *   "sıradaki cevabı seç" + çeviri alıştırması; alıştırma bitince biter.
  * - `story`: kısa hikâye okunur, ardından anlama soruları + çeviri; alıştırma bitince biter.
+ * - `roleplay`: dallanan rol yapma sahnesi (data/roleplayData.ts); sahne sona
+ *   ulaşınca biter. XP ve can yok (bkz. learning.md, Rol Yapma Sahneleri).
  */
-export type LessonKind = 'vocabulary' | 'grammar' | 'review' | 'dialogue' | 'story';
+export type LessonKind = 'vocabulary' | 'grammar' | 'review' | 'dialogue' | 'story' | 'roleplay';
 
 /** Dilbilgisi dersinin açacağı referans ekranı (LessonsStackParamList ile aynı isimler). */
 export type GrammarRoute = 'Alphabet' | 'Conjugation' | 'Gender' | 'PastTense' | 'Accusative' | 'Adjective' | 'Locative' | 'Genitive' | 'Instrumental' | 'Dative' | 'Vocative' | 'Future' | 'Pronouns' | 'Numbers' | 'Negation';
@@ -26,7 +28,7 @@ export interface Lesson {
   kind: LessonKind;
   /**
    * vocabulary ve review derslerinde çalışılacak kelimeler; dialogue ve story
-   * derslerinde metinde geçen kelimeler (ders ekranında listelenir, sorulmaz).
+   * ve roleplay derslerinde metinde geçen kelimeler (ders ekranında listelenir, sorulmaz).
    */
   wordIds: string[];
   /** Sadece grammar dersleri için. */
@@ -35,6 +37,8 @@ export interface Lesson {
   dialogueId?: string;
   /** Sadece story dersleri için (data/storyData.ts). */
   storyId?: string;
+  /** Sadece roleplay dersleri için (data/roleplayData.ts). */
+  roleplayId?: string;
 }
 
 export interface Unit {

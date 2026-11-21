@@ -365,6 +365,10 @@ export const tr = {
     openDialogue: 'Diyaloğu aç',
     readStory: 'Hikâyeyi oku',
     readAgain: 'Tekrar oku',
+    roleplayNote: (min: number, max: number) =>
+      `Karşındaki kişi konuşur, sen seçeneklerden birini seçersin; sohbet seçimine göre dallanır. ${min === max ? min : `${min}-${max}`} cevap. Uygun olmayan ya da kaba bir seçimde kibar bir açıklama çıkar, yeniden seçersin. Ders sohbet sona erince tamamlanır.`,
+    openRoleplay: 'Sohbete başla',
+    playAgain: 'Baştan oyna',
   },
 
   quizResult: {
@@ -868,6 +872,8 @@ export const tr = {
     doneMistakes: (count: number) => `${count} kez başka bir cevap denedin. Sohbetin tamamı yukarıda.`,
     again: 'Baştan oyna',
     back: 'Sahnelere dön',
+    backToLesson: 'Derse dön',
+    lessonDone: 'Ders tamamlandı',
     notFound: 'Bu sahne bulunamadı.',
   },
 
