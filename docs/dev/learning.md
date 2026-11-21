@@ -162,3 +162,14 @@ Hedef 482 → ~980 kelime, 100'erlik beş parti; her parti kendi kategorileri ve
 - **Çift biçim:** ünsüzle biten dişillerin instrumentali iki biçimlidir (ljubavi / ljubavlju, radosti / radošću, bolesti / bolešću, reči / rečju). Tablo jesen ve ponoć'la tutarlı olarak -i yazar; bu kelimeler instrumental kalıplarında sorulmaz.
 - Hâl quizleri (akuzatif, lokativ, genitiv, instrumental, datif) yeni kategorileri henüz sormaz: kalıp türü (`accusativeKind`, `dativeKind`…) kategoriye göre seçiliyor ve "Pričamo o stresu" gibi kalıplar elle seçilmeden doğal olmayabilir. İleride meslek kişileri (inženjer, zubar) datif/instrumental kişi kalıbına eklenebilir. Kelime sayfası ve sözlük bütün hâl biçimlerini zaten gösterir/bulur.
 - **Alınmayanlar:** braon, roze (çekimsiz; kural *braona üretirdi), lenj (nötr biçimi lenjo/lenje tartışmalı), skup/jeftin/vruć (mevcut skupo/jeftino/vruće ile aynı anlam).
+
+## Rol Yapma Sahneleri (21 Kasım 2026, sürüyor)
+
+Kafe, market, taksi, yol sorma, doktor, otel, telefon: yedi dallanan sahne. Veri `data/roleplayData.ts` (elle), tipler `types/roleplay.ts`, saf mantık `utils/roleplay.ts`. Ekran, Serbest çalışma bölümü ve ünitelere yerleştirme henüz yok (backlog `[~]`).
+
+- **Karar: yanlış ya da kaba seçim ilerletmez.** Kibar geri bildirim gösterilir, öğrenci aynı soruya yeniden cevap verir; hata sayılır. Ayrı bir "düzeltme dalı" yazılmadı: her yanlış için ek düğüm ağacı ikiye katlardı ve ölü uç riski doğardı. Bu sayede ilerleme yalnızca uygun seçeneklerle olur ve yapı denetimi (döngü yok + her düğüm ulaşılabilir + sona ermeyen her düğümde uygun seçenek) her yolun bir sona varmasını garanti eder.
+- **Dallanma gerçek:** her sahnede en az bir düğümde iki uygun seçenek farklı düğüme gider (Imate li čaj? → çay dalı; Jednu kafu → yiyecek dalı). Dallar sonra birleşir; sahneler 3-5 adım.
+- **Yanlış seçenek yakın seçilir:** soruyu yanlış anlamak (kaç gece yerine kaç kişi), sağ / sol, sayıyı karıştırmak (dvadeset dva / dvanaest, osam / sedam), yanlış zamanda selam. **Kaba seçenek** emir kipi ve "molim"siz kısa cevaptır (Daj kafu., Vozi!, Ne. Ćao.); geri bildirim kibar biçimi Sırpça verir.
+- **Yalnızca öğretilmiş dilbilgisi**, elle gözden geçirildi (otomatik denetlenemez): şimdiki zaman, olumsuzluk ve soru, tekil hâller, sayı + isim, vokativ (Milane), kalıp emirler (izvolite, idite, pijte). Yabancıyla "vi", arkadaşla "ti".
+- **Tartışmalı vokativ kaçınıldı:** "Hvala, doktorka / doktorko" yerine "Hvala vam puno"; uygulamanın -a → -o kuralı "doktorko" verir, ama konuşmada "doktorka" da duyulur.
+- Seçenekler veride sabit sırada; **ekran karıştırmalı** (uygun seçenek hep ilk sırada).
