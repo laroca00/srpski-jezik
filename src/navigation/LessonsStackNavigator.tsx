@@ -17,10 +17,14 @@ import { GenitiveScreen } from '@screens/GenitiveScreen';
 import { InstrumentalScreen } from '@screens/InstrumentalScreen';
 import { DativeScreen } from '@screens/DativeScreen';
 import { VocativeScreen } from '@screens/VocativeScreen';
+import { PronounScreen } from '@screens/PronounScreen';
+import { NumbersScreen } from '@screens/NumbersScreen';
+import { NegationScreen } from '@screens/NegationScreen';
 import { FutureScreen } from '@screens/FutureScreen';
 import { AdjectiveScreen } from '@screens/AdjectiveScreen';
 import { DialogueScreen } from '@screens/DialogueScreen';
 import { StoryScreen } from '@screens/StoryScreen';
+import { RoleplayScreen } from '@screens/RoleplayScreen';
 import { DictionaryScreen } from '@screens/DictionaryScreen';
 import { WordDetailScreen } from '@screens/WordDetailScreen';
 import { fontFamily, fontSize } from '@design/typography';
@@ -65,9 +69,13 @@ export function LessonsStackNavigator() {
       <Stack.Screen name="Dative" component={DativeScreen} options={{ title: t.nav.dative }} />
       <Stack.Screen name="Vocative" component={VocativeScreen} options={{ title: t.nav.vocative }} />
       <Stack.Screen name="Future" component={FutureScreen} options={{ title: t.nav.future }} />
+      <Stack.Screen name="Pronouns" component={PronounScreen} options={{ title: t.nav.pronouns }} />
+      <Stack.Screen name="Numbers" component={NumbersScreen} options={{ title: t.nav.numbers }} />
+      <Stack.Screen name="Negation" component={NegationScreen} options={{ title: t.nav.negation }} />
       <Stack.Screen name="Adjective"component={AdjectiveScreen} options={{ title: t.nav.adjective }} />
       <Stack.Screen name="Dialogue" component={DialogueScreen} options={{ title: t.nav.dialogue }} />
       <Stack.Screen name="Story" component={StoryScreen} options={{ title: t.nav.story }} />
+      <Stack.Screen name="Roleplay" component={RoleplayScreen} options={{ title: t.nav.roleplay }} />
       <Stack.Screen name="Dictionary" component={DictionaryScreen} options={{ title: t.nav.dictionary }} />
       <Stack.Screen name="WordDetail" component={WordDetailScreen} options={{ title: t.nav.word }} />
     </Stack.Navigator>

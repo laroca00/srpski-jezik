@@ -13,12 +13,14 @@ import { CATEGORIES } from '@data/categoriesData';
 import { ALL_LESSONS } from '@data/lessonData';
 import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
+import { ROLEPLAY_SCENES } from '@data/roleplayData';
+import { roleplayReplyRange } from '@utils/roleplay';
 import type { GrammarRoute } from '@/types/lesson';
 import { useLocale } from '@context/LocaleContext';
 import { categoryNameOf, localized } from '@utils/localize';
 
 /** Serbest çalışmadan ulaşılan dilbilgisi ekranları; başlıklar navigasyon başlıklarıyla aynı (t.nav). */
-const GRAMMAR_ENTRIES: { route: GrammarRoute; navKey: 'alphabet' | 'conjugation' | 'gender' | 'accusative' | 'locative' | 'genitive' | 'instrumental' | 'dative' | 'vocative' | 'future' | 'pastTense' | 'adjective'; icon: keyof typeof Ionicons.glyphMap }[] = [
+const GRAMMAR_ENTRIES: { route: GrammarRoute; navKey: 'alphabet' | 'conjugation' | 'gender' | 'accusative' | 'locative' | 'genitive' | 'instrumental' | 'dative' | 'vocative' | 'future' | 'pronouns' | 'numbers' | 'negation' | 'pastTense' | 'adjective'; icon: keyof typeof Ionicons.glyphMap }[] = [
   { route: 'Alphabet', navKey: 'alphabet', icon: 'text-outline' },
   { route: 'Conjugation', navKey: 'conjugation', icon: 'swap-horizontal-outline' },
   { route: 'Gender', navKey: 'gender', icon: 'male-female-outline' },
@@ -29,6 +31,9 @@ const GRAMMAR_ENTRIES: { route: GrammarRoute; navKey: 'alphabet' | 'conjugation'
   { route: 'Dative', navKey: 'dative', icon: 'gift-outline' },
   { route: 'Vocative', navKey: 'vocative', icon: 'megaphone-outline' },
   { route: 'Future', navKey: 'future', icon: 'arrow-forward-circle-outline' },
+  { route: 'Pronouns', navKey: 'pronouns', icon: 'person-outline' },
+  { route: 'Numbers', navKey: 'numbers', icon: 'calculator-outline' },
+  { route: 'Negation', navKey: 'negation', icon: 'help-circle-outline' },
   { route: 'PastTense', navKey: 'pastTense', icon: 'time-outline' },
   { route: 'Adjective', navKey: 'adjective', icon: 'color-palette-outline' },
 ];
@@ -92,6 +97,31 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
                     ? navigation.navigate('Dialogue', { dialogueId: dialogue.id })
                     : story && navigation.navigate('Story', { storyId: story.id })
                 }
+              />
+            );
+          })}
+        </ListGroup>
+
+        <View style={styles.sectionSpacer} />
+
+        <SectionHeader
+          icon="people-outline"
+          iconColor={colors.accent.clay}
+          title={copy.roleplayTitle}
+          subtitle={copy.roleplaySubtitle}
+          trailingLabel={`${ROLEPLAY_SCENES.length}`}
+        />
+        <ListGroup style={styles.group}>
+          {ROLEPLAY_SCENES.map((scene) => {
+            const replies = roleplayReplyRange(scene);
+            return (
+              <ListRow
+                key={scene.id}
+                title={localized(scene, 'title', language)}
+                meta={copy.roleplayMeta(replies.min, replies.max)}
+                icon={scene.icon as keyof typeof Ionicons.glyphMap}
+                badgeColor={colors.accent.clay}
+                onPress={() => navigation.navigate('Roleplay', { sceneId: scene.id })}
               />
             );
           })}

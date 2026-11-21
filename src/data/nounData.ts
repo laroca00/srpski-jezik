@@ -56,7 +56,7 @@ const NOUN_IDS_IN_ADJECTIVES = new Set(['adjectives_019']); // Boja
 const NOUN_IDS_IN_SITUATIONS = new Set([
   ...['001', '002', '003', '004', '005', '006', '007', '008', '009', '010', '011'].map((n) => `restaurant_${n}`),
   ...['001', '002', '003', '004', '007', '008', '010', '011', '012'].map((n) => `health_${n}`),
-  ...['001', '002', '003', '007', '008', '009', '010', '011', '012'].map((n) => `shopping_${n}`),
+  ...['001', '002', '003', '007', '008', '009', '010', '011', '012', '013', '014'].map((n) => `shopping_${n}`),
   ...['001', '002', '003', '004', '005', '009', '010', '011'].map((n) => `travel_${n}`),
 ]);
 
@@ -103,6 +103,11 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     gender: 'm',
     noteTr: 'Yabancı kökenli (auto), -o ile biter ama ERİL çekilir: auto, auta.',
     noteEn: 'A loanword (auto) ending in -o, but declined as MASCULINE: auto, auta.',
+  },
+  shopping_014: {
+    gender: 'm',
+    noteTr: 'Yabancı kökenli (euro), -o ile biter ama ERİL çekilir: evro, evra; dva evra, pet evra.',
+    noteEn: 'A loanword (euro) ending in -o, but declined as MASCULINE: evro, evra; dva evra, pet evra.',
   },
   objects_006: {
     gender: 'm',

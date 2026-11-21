@@ -316,7 +316,7 @@ describe('quiz soru üretimi', () => {
       // sorulmaz: kalıp ve yer isimleriyle doğal "Kupujem ___" cümlesi kurulmuyor.
       for (const category of SITUATIONS) {
         const pool = INITIAL_VOCABULARY.filter((word) => word.category === category);
-        expect(pool).toHaveLength(12);
+        expect(pool.length).toBeGreaterThanOrEqual(12);
         for (let i = 0; i < 50; i++) {
           const groups = generateQuizGroups(pool, buildQuizOptions(pool, 'both', { language: 'tr' }));
           expect(groups.reduce((sum, group) => sum + group.questions.length, 0)).toBe(12);

@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 import type { Gender } from '@/types/grammar';
 
 /**
- * Bağımsız doğruluk tablosu: 638 A1 isminin GERÇEK cinsiyeti.
+ * Bağımsız doğruluk tablosu: 640 A1 isminin GERÇEK cinsiyeti.
  *
  * Bu tablo kuraldan türetilmedi, dil bilgisinden yazıldı — testin değeri tam
  * olarak burada: kural + istisna listesi bu tabloyu birebir üretebiliyor mu?
@@ -56,6 +56,7 @@ const TRUTH: Record<string, Gender> = {
 
   shopping_001: 'f', shopping_002: 'f', shopping_003: 'f', shopping_007: 'f', shopping_008: 'f',
   shopping_009: 'f', shopping_010: 'f', shopping_011: 'f', shopping_012: 'm',
+  shopping_013: 'm', shopping_014: 'm',
 
   travel_001: 'm', travel_002: 'm', travel_003: 'f', travel_004: 'm', travel_005: 'f',
   travel_009: 'f', travel_010: 'f', travel_011: 'm',
@@ -205,8 +206,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('638 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(638);
+    it('640 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(640);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -220,14 +221,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(620);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(18);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(621);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(19);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 18 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(18);
+    it('tam olarak 19 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(19);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

@@ -71,12 +71,20 @@ export type LessonsStackParamList = {
   Dative: undefined;
   Vocative: undefined;
   Future: undefined;
+  /** Şahıs zamirlerinin hâlleri: uzun / kısa biçim, klitik sırası. */
+  Pronouns: undefined;
+  /** Sayı + isim: 1 / 2-4 / 5+ kuralı, çoğul genitif, fiyat ve süre. */
+  Numbers: undefined;
+  /** Olumsuzluk ve soru: nisam / nemam / neću, ne + fiil, li ve da li, soru kelimeleri. */
+  Negation: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
   /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */
   Dialogue: { dialogueId: string };
   /** Kısa hikâye: dokunulabilir cümleler, sonunda anlama soruları. */
   Story: { storyId: string };
+  /** Rol yapma sahnesi: dallanan sohbet, öğrenci cevabını seçer. */
+  Roleplay: { sceneId: string };
   /** Tüm kelimeler: arama, kategori filtresi, harfe göre liste. */
   Dictionary: undefined;
   /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
