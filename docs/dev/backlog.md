@@ -21,6 +21,8 @@
 - [ ] **Hata defteri** — tüm yanlış cevaplar tek ekranda: soru, verilen cevap, doğrusu ve gerekçe (mevcut explanation alanları), hâl/konuya göre gruplu, "bunlardan quiz" düğmesi. Veritabanında eksik alan varsa `migrateIfNeeded` bloğu. Zayıf kelimeler listesiyle çakışmasın (bkz. learning.md).
 - [ ] **Seviye testi** — onboarding sonunda isteğe bağlı, ~20 soruluk uyarlamalı test (ünite gruplarından örnek soru; iki yanlışta durur). Sonuca göre o noktaya kadarki dersler "testle geçildi" olarak tamamlanır (ders id'leri değişmez). Ayarlar'dan yeniden yapılabilir. Saf puanlama `utils/placement.ts` testli.
 - [ ] **Çoğul hâller (A2 kapısı)** — isim çoğulu (stolovi, žene, sela; -ovi/-evi eklenmesi, düzensizler ljudi, deca, oči, uši), çoğul akuzatif/lokativ/instrumental (stolove, u gradovima, sa prijateljima). Önce çoğul yalın ve akuzatif; tablo + istisnalar wordId ile. Kullanıcıya "A2" denmez (bkz. learning.md, İlerleme Paneli).
+- [ ] **Eşleştirmede dokunarak seçim** — `QuestionWordMatch` yalnızca sürükle-bırak; TalkBack/VoiceOver kullanıcısı soruyu çözemiyor, dokunuşla hiçbir şey olmuyor. Sürüklemeye ek olarak dokun-seç-dokun-eşle: soldaki kutu seçili görünür, sağdaki kutuya dokununca aynı `handleDropAttempt` mantığı çalışır; her kutuya erişilebilirlik etiketi ve seçili durumu. Sürükleme olduğu gibi kalır. (21 Kasım, emülatörde fark edildi.)
+- [ ] **Kelime halkası küçük değerlerde** — İstatistikler > Kelimelerin durumu: 5 bilinen / 15 öğrenilen kelimede dilimler yuvarlak uçlarla iki nokta gibi çiziliyor, "962" etiketi halkanın altına kayıyor. Çok küçük dilim için en az görünür açı ya da düz uç; etiket yerleşimi. Mağaza görüntülerine bu yüzden alınmadı.
 
 ## Elle yapılacaklar (gece turu almaz)
 
