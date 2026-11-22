@@ -25,6 +25,14 @@ import { toGenitivePlural } from './numbers';
  *   (zadatak → zadaci). Akuzatif -e alır ve ses değişimi YOKTUR
  *   (gradove, telefone, učenike, zadatke).
  *
+ *
+ * Datif / lokativ / instrumental çoğul tek biçim (-ima / -ama):
+ * -a'lı dişil ve eril → -ama (žena → ženama, ruka → rukama: ses değişimi
+ * YOK, tekil datif ruci'den farklı); ünsüzlü dişil → +ima (reč → rečima);
+ * nötr → -ima (selo → selima); eril → yalın çoğulun -i'si yerine -ima,
+ * yalındaki -ov- / -ev- ve ses değişimi korunur (gradovima, učenicima,
+ * zadacima). Akuzatifin gövdesinden değil, YALININ gövdesinden.
+ *
  * Hece sayısı yalın tekilden sayılır (zadatak iki hece, gövdesi zadatk-
  * değil). Kuralın çözemediği biçimler `PLURAL_OVERRIDES`'tan gelir.
  */
@@ -57,24 +65,30 @@ export function toPlural(noun: string, { gender, genitive, override }: PluralInp
   if (override) return override;
   const lower = noun.toLowerCase();
   if (gender !== 'n' && /a$/.test(lower)) {
-    const form = `${lower.slice(0, -1)}e`;
-    return { nominative: form, accusative: form };
+    const stem = lower.slice(0, -1);
+    return same(`${stem}e`, `${stem}ama`);
   }
-  if (gender === 'f') {
-    const form = `${lower}i`;
-    return { nominative: form, accusative: form };
-  }
+  if (gender === 'f') return same(`${lower}i`, `${lower}ima`);
   if (gender === 'n') {
-    const form = `${lower.slice(0, -1)}a`;
-    return { nominative: form, accusative: form };
+    const stem = lower.slice(0, -1);
+    return same(`${stem}a`, `${stem}ima`);
   }
   const stem = masculineStem(lower, genitive);
   const syllables = lower.match(VOWELS)?.length ?? 0;
-  if (syllables <= 1) {
-    const base = `${stem}${SOFT_END.test(stem) ? 'ev' : 'ov'}`;
-    return { nominative: `${base}i`, accusative: `${base}e` };
-  }
-  return { nominative: `${sibilarize(stem)}i`, accusative: `${stem}e` };
+  const short = `${stem}${SOFT_END.test(stem) ? 'ev' : 'ov'}`;
+  const nominativeStem = syllables <= 1 ? short : sibilarize(stem);
+  const accusativeStem = syllables <= 1 ? short : stem;
+  return {
+    nominative: `${nominativeStem}i`,
+    accusative: `${accusativeStem}e`,
+    dativeLocative: `${nominativeStem}ima`,
+    instrumental: `${nominativeStem}ima`,
+  };
+}
+
+/** Yalın = akuzatif, datif = lokativ = instrumental (dişil ve nötr). */
+function same(direct: string, oblique: string): PluralForms {
+  return { nominative: direct, accusative: direct, dativeLocative: oblique, instrumental: oblique };
 }
 
 /** Kelime listesindeki isim: sözlük biçimi, nounData bilgisi ve çoğul girdisi. */
@@ -107,7 +121,7 @@ function isKnownPlural(form: string): boolean {
   knownPlurals ??= new Set(
     PLURAL_IDS.flatMap((id) => {
       const forms = pluralFor(id);
-      return forms ? [forms.nominative, forms.accusative] : [];
+      return forms ? Object.values(forms) : [];
     }),
   );
   return knownPlurals.has(form);

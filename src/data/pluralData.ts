@@ -21,9 +21,19 @@ export const PLURAL_IDS: string[] = [
   'body_005', // Uho
 ];
 
+/**
+ * Çoğulun dört biçimi. Datif, lokativ ve instrumental çoğulda tek biçimdir
+ * (-ima / -ama: gradovima, ženama); yalnızca toplu çoğullarda (braća, deca)
+ * datif-lokativ ile instrumental ayrılır (deci / decom), çünkü onlar dişil
+ * tekil gibi çekilir.
+ */
 export interface PluralForms {
   nominative: string;
   accusative: string;
+  /** Datif ve lokativ: "Dajem poklone deci", "u gradovima". */
+  dativeLocative: string;
+  /** Instrumental: "sa prijateljima", "sa decom". */
+  instrumental: string;
 }
 
 /**
@@ -31,16 +41,16 @@ export interface PluralForms {
  * biçim yorumda.
  */
 export const PLURAL_OVERRIDES: Readonly<Record<string, PluralForms>> = {
-  numbers_015: { nominative: 'sati', accusative: 'sate' }, // Sat: saat (süre); *satovi = kol saatleri
-  numbers_017: { nominative: 'dani', accusative: 'dane' }, // Dan (*danovi)
-  health_011: { nominative: 'zubi', accusative: 'zube' }, // Zub (*zubovi)
-  wellbeing_023: { nominative: 'prsti', accusative: 'prste' }, // Prst (*prstovi)
-  animals_001: { nominative: 'psi', accusative: 'pse' }, // Pas: kayan a (*psovi)
-  family_003: { nominative: 'očevi', accusative: 'očeve' }, // Otac: c → č + -evi (*oci)
-  family_005: { nominative: 'braća', accusative: 'braću' }, // Brat: toplu çoğul, dişil tekil gibi çekilir
-  family_011: { nominative: 'deca', accusative: 'decu' }, // Dete: toplu çoğul, dişil tekil gibi çekilir
-  body_004: { nominative: 'oči', accusative: 'oči' }, // Oko: eski ikil, dişil (*oka)
-  body_005: { nominative: 'uši', accusative: 'uši' }, // Uho: eski ikil, dişil (*uha)
+  numbers_015: { nominative: 'sati', accusative: 'sate', dativeLocative: 'satima', instrumental: 'satima' }, // Sat: saat (süre); *satovi = kol saatleri
+  numbers_017: { nominative: 'dani', accusative: 'dane', dativeLocative: 'danima', instrumental: 'danima' }, // Dan (*danovi)
+  health_011: { nominative: 'zubi', accusative: 'zube', dativeLocative: 'zubima', instrumental: 'zubima' }, // Zub (*zubovi)
+  wellbeing_023: { nominative: 'prsti', accusative: 'prste', dativeLocative: 'prstima', instrumental: 'prstima' }, // Prst (*prstovi)
+  animals_001: { nominative: 'psi', accusative: 'pse', dativeLocative: 'psima', instrumental: 'psima' }, // Pas: kayan a (*psovi)
+  family_003: { nominative: 'očevi', accusative: 'očeve', dativeLocative: 'očevima', instrumental: 'očevima' }, // Otac: c → č + -evi (*oci)
+  family_005: { nominative: 'braća', accusative: 'braću', dativeLocative: 'braći', instrumental: 'braćom' }, // Brat: toplu çoğul, dişil tekil gibi çekilir
+  family_011: { nominative: 'deca', accusative: 'decu', dativeLocative: 'deci', instrumental: 'decom' }, // Dete: toplu çoğul, dişil tekil gibi çekilir
+  body_004: { nominative: 'oči', accusative: 'oči', dativeLocative: 'očima', instrumental: 'očima' }, // Oko: eski ikil, dişil (*oka)
+  body_005: { nominative: 'uši', accusative: 'uši', dativeLocative: 'ušima', instrumental: 'ušima' }, // Uho: eski ikil, dişil (*uha)
 };
 
 // ---------------------------------------------------------------------------

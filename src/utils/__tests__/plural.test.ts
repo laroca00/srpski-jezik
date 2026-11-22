@@ -58,6 +58,34 @@ const PLURAL: Record<string, [string, string]> = {
   Učenica: ['učenice', 'učenice'], Oko: ['oči', 'oči'], Uho: ['uši', 'uši'],
 };
 
+/**
+ * Bağımsız datif / lokativ / instrumental çoğul tablosu: dil bilgisinden
+ * yazıldı ("u ___", "sa ___", "Dajem poklone ___" diye düşünülerek), kuraldan
+ * ya da yukarıdaki tablodan türetilmedi. Tek değer DLI ortak biçimi;
+ * toplu çoğullarda [datif-lokativ, instrumental].
+ */
+const OBLIQUE: Record<string, string | [string, string]> = {
+  Sat: 'satima', Minut: 'minutima', Dan: 'danima', Nedelja: 'nedeljama', Mesec: 'mesecima', Godina: 'godinama',
+  Jabuka: 'jabukama', Kruška: 'kruškama', Šljiva: 'šljivama', Jaje: 'jajima', Kafa: 'kafama', Čaj: 'čajevima',
+  Pivo: 'pivima', Sok: 'sokovima', Banana: 'bananama', Limun: 'limunima', Krompir: 'krompirima',
+  Kolač: 'kolačima', Pica: 'picama', Sendvič: 'sendvičima', Paradajz: 'paradajzima',
+  Flaša: 'flašama', Čaša: 'čašama', Šolja: 'šoljama', Kašika: 'kašikama', Viljuška: 'viljuškama',
+  Nož: 'noževima', Tanjir: 'tanjirima', Sto: 'stolovima', Stolica: 'stolicama', Knjiga: 'knjigama',
+  Olovka: 'olovkama', Sveska: 'sveskama', Torba: 'torbama', Tašna: 'tašnama', Ključ: 'ključevima',
+  Telefon: 'telefonima', Karta: 'kartama', Lampa: 'lampama', Krevet: 'krevetima', Kompjuter: 'kompjuterima',
+  Kesa: 'kesama', Paket: 'paketima', Poklon: 'poklonima', Prozor: 'prozorima',
+  Majica: 'majicama', Haljina: 'haljinama', Jakna: 'jaknama',
+  Brat: ['braći', 'braćom'], Sestra: 'sestrama', Sin: 'sinovima', Ćerka: 'ćerkama', Dete: ['deci', 'decom'],
+  Žena: 'ženama', Prijatelj: 'prijateljima', Student: 'studentima', Učenik: 'učenicima',
+  Grad: 'gradovima', Selo: 'selima', Ulica: 'ulicama', Kuća: 'kućama', Stan: 'stanovima', Soba: 'sobama',
+  Banka: 'bankama', Prodavnica: 'prodavnicama', Autobus: 'autobusima', Voz: 'vozovima', Restoran: 'restoranima',
+  Hotel: 'hotelima', Muzej: 'muzejima', Park: 'parkovima', Most: 'mostovima', Reka: 'rekama', Planina: 'planinama',
+  Mačka: 'mačkama', Pas: 'psima', Ptica: 'pticama', Ruka: 'rukama', Noga: 'nogama', Zub: 'zubima', Prst: 'prstima',
+  Film: 'filmovima', Koncert: 'koncertima', Čas: 'časovima', Ispit: 'ispitima', Zadatak: 'zadacima',
+  Reč: 'rečima', Pesma: 'pesmama', Dinar: 'dinarima', Evro: 'evrima',
+  Otac: 'očevima', Muž: 'muževima', Profesor: 'profesorima', Učenica: 'učenicama', Oko: 'očima', Uho: 'ušima',
+};
+
 const wordOf = (id: string) => {
   const word = INITIAL_VOCABULARY.find((item) => item.id === id);
   if (!word) throw new Error(id);
@@ -73,7 +101,13 @@ describe('çoğul yalın ve akuzatif', () => {
   it.each(PLURAL_IDS)('%s bağımsız tabloyla aynı', (id) => {
     const word = wordOf(id);
     const [nominative, accusative] = PLURAL[word.serbian];
-    expect(pluralFor(id)).toEqual({ nominative, accusative });
+    const oblique = OBLIQUE[word.serbian];
+    const [dativeLocative, instrumental] = typeof oblique === 'string' ? [oblique, oblique] : oblique;
+    expect(pluralFor(id)).toEqual({ nominative, accusative, dativeLocative, instrumental });
+  });
+
+  it('datif-lokativ-instrumental tablosu da her ismi kapsıyor', () => {
+    expect(Object.keys(OBLIQUE).sort()).toEqual(Object.keys(PLURAL).sort());
   });
 
   it('kural, istisnasız isimlerin çoğunu tek başına çözüyor', () => {
@@ -90,22 +124,37 @@ describe('çoğul yalın ve akuzatif', () => {
     }
   });
 
-  it('akuzatifte ses değişimi yok, yalında var', () => {
-    expect(toPlural('Učenik', { gender: 'm' })).toEqual({ nominative: 'učenici', accusative: 'učenike' });
-    expect(toPlural('bubreg', { gender: 'm' })).toEqual({ nominative: 'bubrezi', accusative: 'bubrege' });
-    expect(toPlural('monah', { gender: 'm' })).toEqual({ nominative: 'monasi', accusative: 'monahe' });
+  const forms4 = (nominative: string, accusative: string, oblique: string) => ({
+    nominative,
+    accusative,
+    dativeLocative: oblique,
+    instrumental: oblique,
+  });
+
+  it('akuzatifte ses değişimi yok, yalında ve -ima biçiminde var', () => {
+    expect(toPlural('Učenik', { gender: 'm' })).toEqual(forms4('učenici', 'učenike', 'učenicima'));
+    expect(toPlural('bubreg', { gender: 'm' })).toEqual(forms4('bubrezi', 'bubrege', 'bubrezima'));
+    expect(toPlural('monah', { gender: 'm' })).toEqual(forms4('monasi', 'monahe', 'monasima'));
+  });
+
+  it('-a ile biten dişilde -ama biçiminde ses değişimi yok (tekil datif ruci, çoğul rukama)', () => {
+    expect(toPlural('Ruka', { gender: 'f' }).dativeLocative).toBe('rukama');
+    expect(toPlural('Knjiga', { gender: 'f' }).instrumental).toBe('knjigama');
+    expect(toPlural('Snaha', { gender: 'f' }).dativeLocative).toBe('snahama');
   });
 
   it('-a ile biten eril dişil gibi çoğullanır', () => {
-    expect(toPlural('Deda', { gender: 'm' })).toEqual({ nominative: 'dede', accusative: 'dede' });
-    expect(toPlural('Tata', { gender: 'm' })).toEqual({ nominative: 'tate', accusative: 'tate' });
+    expect(toPlural('Deda', { gender: 'm' })).toEqual(forms4('dede', 'dede', 'dedama'));
+    expect(toPlural('Tata', { gender: 'm' })).toEqual(forms4('tate', 'tate', 'tatama'));
   });
 
   it('kelime listesi dışındaki tipik isimler', () => {
-    expect(toPlural('broj', { gender: 'm' })).toEqual({ nominative: 'brojevi', accusative: 'brojeve' });
-    expect(toPlural('more', { gender: 'n' })).toEqual({ nominative: 'mora', accusative: 'mora' });
-    expect(toPlural('stvar', { gender: 'f' })).toEqual({ nominative: 'stvari', accusative: 'stvari' });
-    expect(toPlural('novac', { gender: 'm' })).toEqual({ nominative: 'novci', accusative: 'novce' });
+    expect(toPlural('broj', { gender: 'm' })).toEqual(forms4('brojevi', 'brojeve', 'brojevima'));
+    expect(toPlural('more', { gender: 'n' })).toEqual(forms4('mora', 'mora', 'morima'));
+    expect(toPlural('polje', { gender: 'n' })).toEqual(forms4('polja', 'polja', 'poljima'));
+    expect(toPlural('stvar', { gender: 'f' })).toEqual(forms4('stvari', 'stvari', 'stvarima'));
+    expect(toPlural('novac', { gender: 'm' })).toEqual(forms4('novci', 'novce', 'novcima'));
+    expect(toPlural('zid', { gender: 'm' })).toEqual(forms4('zidovi', 'zidove', 'zidovima'));
   });
 
   it('isim olmayan ve çoğul-only kelimede çoğul yok', () => {
