@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { getLevelInfo, getStreakState, getTodayXp, getTotalXp, recordDailyActivity } from '@services/gamificationService';
 import { syncAchievements } from '@services/achievementService';
-import { addHearts as persistAddHearts, getHearts, spendHeart as persistSpendHeart } from '@services/heartsService';
+import { getHearts, rewardHeart as persistRewardHeart, spendHeart as persistSpendHeart, type HeartsView } from '@services/heartsService';
 import { MAX_HEARTS } from '@utils/hearts';
 import { toLocalDateKey, type StreakState } from '@utils/streak';
 import type { Achievement } from '@/types/achievement';
@@ -28,12 +28,19 @@ interface GamificationContextValue {
   /** Kalan can (0-MAX_HEARTS) ve bir sonraki canın geleceği an (tamsa null). */
   hearts: number;
   nextHeartAt: number | null;
+  /**
+   * Can sunucusuna son çağrıda ulaşıldı mı. false iken ücretsiz kullanıcı yeni
+   * oturum başlatamaz (bkz. useSessionPrerequisites); Pro çevrimdışı çalışır.
+   */
+  heartsOnline: boolean;
   /** Ders/kategori quizinde yanlış cevap. */
   spendHeart: () => Promise<void>;
-  /** Pratik ödülü. */
-  addHearts: (amount: number) => Promise<void>;
+  /** Pratik ödülü ya da reklam ödülü (+1 can; günlük sınırı sunucu uygular). */
+  rewardHeart: (reason: 'practice' | 'ad') => Promise<void>;
   /** Geri sayım dolunca (ya da ekran açılınca) dolumları uygular. */
   refreshHearts: () => Promise<void>;
+  /** Canları sunucudan tazeler ve sunucuya ulaşılıp ulaşılamadığını döner (ders başlatmadan önce). */
+  checkServer: () => Promise<boolean>;
   isLoading: boolean;
   /** Bir quiz/flashcard oturumu bittikten sonra çağrılır — XP/seviye/streak'i veritabanından yeniden okur + başarımları senkronlar. */
   refresh: () => Promise<void>;
@@ -80,6 +87,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
   const [streakState, setStreakState] = useState<StreakState>(EMPTY_STREAK);
   const [hearts, setHearts] = useState(MAX_HEARTS);
   const [nextHeartAt, setNextHeartAt] = useState<number | null>(null);
+  const [heartsOnline, setHeartsOnline] = useState(true);
   const [celebrations, setCelebrations] = useState<Celebration[]>([]);
   // Bugünün anahtarı render'da değil tazelemede okunur (render saf kalmalı);
   // her oturum refresh çağırdığı için gece yarısını geçen açık uygulama da doğru günü görür.
@@ -87,22 +95,29 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
   // İlk yüklemede seviye "atlanmış" sayılmasın diye önceki seviye ayrıca tutulur.
   const previousLevel = useRef<number | null>(null);
 
-  const applyHearts = useCallback((resolved: { state: { hearts: number }; nextRefillAt: number | null }) => {
-    setHearts(resolved.state.hearts);
-    setNextHeartAt(resolved.nextRefillAt);
+  const applyHearts = useCallback((view: HeartsView) => {
+    setHearts(view.hearts);
+    setNextHeartAt(view.nextRefillAt);
+    setHeartsOnline(view.online);
   }, []);
 
   const refreshHearts = useCallback(async () => {
     applyHearts(await getHearts());
   }, [applyHearts]);
 
+  const checkServer = useCallback(async () => {
+    const view = await getHearts();
+    applyHearts(view);
+    return view.online;
+  }, [applyHearts]);
+
   const spendHeart = useCallback(async () => {
     applyHearts(await persistSpendHeart());
   }, [applyHearts]);
 
-  const addHearts = useCallback(
-    async (amount: number) => {
-      applyHearts(await persistAddHearts(amount));
+  const rewardHeart = useCallback(
+    async (reason: 'practice' | 'ad') => {
+      applyHearts(await persistRewardHeart(reason));
     },
     [applyHearts],
   );
@@ -178,9 +193,11 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
       streakFreezes,
       hearts,
       nextHeartAt,
+      heartsOnline,
       spendHeart,
-      addHearts,
+      rewardHeart,
       refreshHearts,
+      checkServer,
       isLoading,
       refresh,
       completeActivity,
@@ -201,9 +218,11 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
       streakDoneToday,
       hearts,
       nextHeartAt,
+      heartsOnline,
       spendHeart,
-      addHearts,
+      rewardHeart,
       refreshHearts,
+      checkServer,
       isLoading,
       refresh,
       completeActivity,

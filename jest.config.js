@@ -20,6 +20,7 @@ module.exports = {
     // expo-sqlite native bir modül; Node altında yüklenemez. Testler yalnızca
     // saf mantığı hedefliyor, bu yüzden import zincirinin çökmemesine yetecek
     // kadar ince bir sahte modül kullanılıyor.
+    '^expo-sqlite/kv-store$': '<rootDir>/test/mocks/expo-sqlite-kv-store.js',
     '^expo-sqlite$': '<rootDir>/test/mocks/expo-sqlite.js',
   },
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.d.ts', '!src/**/__tests__/**'],

@@ -1,33 +1,26 @@
-import { getSetting, saveSetting } from './settingsService';
-import { toLocalDateKey } from '@utils/streak';
-import { usageForDay, type DailyUsage } from '@utils/premium';
+import { getServerState, recordLessonOnServer, recordSpeakingOnServer, type ServerView } from './serverService';
+import type { DailyUsage } from '@utils/premium';
 
-// Ücretsiz planın günlük sayaçları. Gün değişince `usageForDay` sıfırdan
-// başlatır; ayrı bir gece yarısı işi gerekmez.
-const KEY_DAY = 'usage.day';
-const KEY_LESSONS = 'usage.lessons';
-const KEY_SPEAKING = 'usage.speaking';
+// Ücretsiz planın günlük sayaçları sunucuda; "gün" sunucu saati + cihazın
+// saat dilimi (bkz. serverService). Gün değişince sunucu yeni satırla başlar.
 
-export async function getDailyUsage(now: Date = new Date()): Promise<DailyUsage> {
-  const [day, lessons, speaking] = await Promise.all([getSetting(KEY_DAY), getSetting(KEY_LESSONS), getSetting(KEY_SPEAKING)]);
-  const stored = day ? { day, lessons: Number(lessons ?? '0'), speaking: Number(speaking ?? '0') } : null;
-  return usageForDay(stored, toLocalDateKey(now));
+export interface UsageView extends DailyUsage {
+  online: boolean;
 }
 
-async function write(usage: DailyUsage): Promise<DailyUsage> {
-  await saveSetting(KEY_DAY, usage.day);
-  await saveSetting(KEY_LESSONS, String(usage.lessons));
-  await saveSetting(KEY_SPEAKING, String(usage.speaking));
-  return usage;
+function toUsage(view: ServerView): UsageView {
+  return { day: view.day, lessons: view.lessons, speaking: view.speaking, online: view.online };
+}
+
+export async function getDailyUsage(): Promise<UsageView> {
+  return toUsage(await getServerState());
 }
 
 /** Bitirilen ders oturumu (kelime dersi, seviye, tekrar, konu testi, ünite sınavı). */
-export async function recordLessonUsage(now: Date = new Date()): Promise<DailyUsage> {
-  const usage = await getDailyUsage(now);
-  return write({ ...usage, lessons: usage.lessons + 1 });
+export async function recordLessonUsage(): Promise<UsageView> {
+  return toUsage(await recordLessonOnServer());
 }
 
-export async function recordSpeakingUsage(count: number, now: Date = new Date()): Promise<DailyUsage> {
-  const usage = await getDailyUsage(now);
-  return count > 0 ? write({ ...usage, speaking: usage.speaking + count }) : usage;
+export async function recordSpeakingUsage(count: number): Promise<UsageView> {
+  return toUsage(await recordSpeakingOnServer(count));
 }

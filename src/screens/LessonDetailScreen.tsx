@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -36,7 +37,8 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
   const lesson = getLessonById(lessonId);
   const unit = lesson ? getUnitById(lesson.unitId) : undefined;
   const { units } = useLessons();
-  const { hearts } = useGamificationContext();
+  const { hearts, checkServer } = useGamificationContext();
+  const [checkingServer, setCheckingServer] = useState(false);
   const { isPremium, hasFullAccess, canStartLesson, openPaywall } = usePremium();
   const { items: words, isLoading } = useVocabulary({ wordIds: lesson?.wordIds });
   const { t, language } = useLocale();
@@ -66,10 +68,21 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
 
   const levelLocked = isVocabulary && isCompleted && level < MAX_LESSON_LEVEL && levelRequiresPremium(nextLevel) && !hasFullAccess;
 
-  const start = () => {
+  const start = async () => {
     if (levelLocked) {
       openPaywall('advanced');
       return;
+    }
+    // Ücretsiz planda alıştırma sunucuya bağlı (can, günlük hak): kartları
+    // bitirip quizde "İnternete bağlan" görmesin diye kapı burada da var.
+    if (!isPremium && lesson.kind !== 'grammar' && !isReading) {
+      setCheckingServer(true);
+      const online = await checkServer().catch(() => false);
+      setCheckingServer(false);
+      if (!online) {
+        Alert.alert(t.premium.offline.title, t.premium.offline.body);
+        return;
+      }
     }
     // Kural ekranı ve okuma metni serbest (okumak ders hakkı harcamaz); limit alıştırmada uygulanır.
     if (!canStartLesson && lesson.kind !== 'grammar' && !isReading) {
@@ -231,7 +244,14 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: tabBarHeight + spacing.md }]}>
-        <Button label={startLabel()} icon={levelLocked ? 'diamond' : undefined} onPress={start} />
+        <Button
+          label={startLabel()}
+          icon={levelLocked ? 'diamond' : undefined}
+          loading={checkingServer}
+          onPress={() => {
+            start().catch((error) => console.warn('Ders başlatılamadı:', error));
+          }}
+        />
         {isVocabulary && isCompleted && (
           <Pressable style={styles.secondaryButton} onPress={() => openFlashcards()} accessibilityRole="button">
             <Text style={styles.secondaryText}>{copy.reviewCards}</Text>

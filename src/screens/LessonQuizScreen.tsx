@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { LessonsStackScreenProps } from '@navigation/types';
@@ -18,6 +18,7 @@ import { useLocale } from '@context/LocaleContext';
 import { useGamificationContext } from '@context/GamificationContext';
 import { usePremium } from '@context/PremiumContext';
 import { LessonLimitPanel } from '@components/premium/LessonLimitPanel';
+import { OfflinePanel } from '@components/premium/OfflinePanel';
 import type { Colors } from '@design/colors';
 
 /** Ünite sınavının kendi canı — kalıcı canlara dokunmaz (Duolingo'daki "atlama testi"). */
@@ -50,14 +51,28 @@ export function LessonQuizScreen({ route, navigation }: LessonsStackScreenProps<
   const { items: words, isLoading } = useVocabulary({ wordIds: lesson?.wordIds });
   const { markCompleted } = useLessons();
   const { refresh } = useGamificationContext();
-  const { isPremium, hasFullAccess, isLoading: isPlanLoading, canStartLesson, canSpeak, recordLesson, recordSpeaking } = usePremium();
+  const { isPremium, hasFullAccess, isLoading: isPlanLoading, canStartLesson, canSpeak, recordLesson, recordSpeaking, refreshUsage } = usePremium();
   // Pro'da can yok: kalıcı canlar ne harcanır ne kapı olur.
-  const { gate, scriptPreference, audioEnabled } = useSessionPrerequisites(!isTest && !isPremium);
+  const { gate, scriptPreference, audioEnabled } = useSessionPrerequisites(!isTest && !isPremium, !isPremium);
   const [outOfHearts, setOutOfHearts] = useState(false);
   // Günlük ders hakkı yalnızca oturum BAŞINDA değerlendirilir: bu oturumun
   // kendisi bitince sayaç artar ve kapı ortada kapanıp oturumu silmemeli.
   const [lessonGate, setLessonGate] = useState<'loading' | 'open' | 'limited'>('loading');
-  if (lessonGate === 'loading' && !isPlanLoading) {
+  // Sayaç sunucudan taze okunmadan kapı açılmaz (açık kalan uygulamada gün değişmiş olabilir).
+  const [usageChecked, setUsageChecked] = useState(hasFullAccess);
+  useEffect(() => {
+    if (hasFullAccess) return;
+    let cancelled = false;
+    refreshUsage()
+      .catch((error) => console.warn('Günlük sayaç okunamadı:', error))
+      .finally(() => {
+        if (!cancelled) setUsageChecked(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [hasFullAccess, refreshUsage]);
+  if (lessonGate === 'loading' && !isPlanLoading && usageChecked) {
     setLessonGate(canStartLesson ? 'open' : 'limited');
   }
 
@@ -100,6 +115,10 @@ export function LessonQuizScreen({ route, navigation }: LessonsStackScreenProps<
   const handleExit = useCallback(() => navigation.goBack(), [navigation]);
   // Reklamla can kazanılınca aynı quiz baştan (kapı ve can yeniden değerlendirilir).
   const restart = useCallback(() => navigation.replace(route.name, route.params), [navigation, route.name, route.params]);
+
+  if (gate === 'offline') {
+    return <OfflinePanel onRetry={restart} onExit={handleExit} />;
+  }
 
   if ((gate === 'blocked' && !isPremium) || outOfHearts) {
     return <OutOfHeartsPanel duringSession={outOfHearts} onPractice={goPractice} onExit={handleExit} onHeartEarned={restart} />;
