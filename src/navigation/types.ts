@@ -22,6 +22,8 @@ export type HomeStackParamList = {
   Progress: undefined;
   /** Sık karıştırılan kelime çiftleri + hata pratiği. */
   Mistakes: undefined;
+  /** Hata defteri: yanlış cevaplanan sorular, konuya göre gruplu + defterden quiz. */
+  MistakeBook: undefined;
 };
 
 // ---------------------------------------------------------------------------
@@ -29,7 +31,7 @@ export type HomeStackParamList = {
 // Browse (serbest gezinme) ve dilbilgisi ekranları da bu stack'te.
 // ---------------------------------------------------------------------------
 
-export type LessonSessionMode = 'lesson' | 'grammar' | 'review' | 'level' | 'test' | 'reading';
+export type LessonSessionMode = 'lesson' | 'grammar' | 'review' | 'level' | 'test' | 'reading' | 'listening';
 
 export type LessonsStackParamList = {
   /** Müfredat kökü: üniteler ve dersler. */
@@ -77,14 +79,18 @@ export type LessonsStackParamList = {
   Numbers: undefined;
   /** Olumsuzluk ve soru: nisam / nemam / neću, ne + fiil, li ve da li, soru kelimeleri. */
   Negation: undefined;
+  Plural: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
   /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */
   Dialogue: { dialogueId: string };
   /** Kısa hikâye: dokunulabilir cümleler, sonunda anlama soruları. */
   Story: { storyId: string };
+  /** Dinleyerek anlama: hikâye metni gizli, cümleler sırayla çalınır, sonra sorular. */
+  ListeningStory: { storyId: string };
   /** Rol yapma sahnesi: dallanan sohbet, öğrenci cevabını seçer. */
-  Roleplay: { sceneId: string };
+  /** lessonId: sahne 33. ünitedeki dersinden açıldıysa; sona ulaşınca o ders tamamlanır. */
+  Roleplay: { sceneId: string; lessonId?: string };
   /** Tüm kelimeler: arama, kategori filtresi, harfe göre liste. */
   Dictionary: undefined;
   /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
@@ -116,6 +122,8 @@ export type SettingsStackParamList = {
   SettingsReminder: undefined;
   SettingsAudio: undefined;
   SettingsPrivacy: undefined;
+  /** Seviye testini yeniden yapma (tam ekran, sekme çubuğu gizli). */
+  SettingsPlacement: undefined;
 };
 
 export type MainTabParamList = {

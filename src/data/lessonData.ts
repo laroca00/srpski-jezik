@@ -1,6 +1,7 @@
 import type { Lesson, Unit } from '@/types/lesson';
 import { getDialogueById } from './dialogueData';
 import { getStoryById } from './storyData';
+import { getRoleplaySceneById } from './roleplayData';
 
 /**
  * A1 müfredatı: 10 ünite, kelime listesinin tamamını (300), altı dilbilgisi
@@ -55,6 +56,22 @@ function dialogueLesson(id: string, dialogueId: string, wordIds: string[]): Less
     kind: 'dialogue',
     wordIds,
     dialogueId,
+  };
+}
+
+/** Rol yapma dersi: başlık ve açıklama sahneden gelir (Serbest çalışmadaki satırla aynı). */
+function roleplayLesson(id: string, roleplayId: string, wordIds: string[]): LessonSpec {
+  const scene = getRoleplaySceneById(roleplayId);
+  if (!scene) throw new Error(`Rol yapma sahnesi bulunamadı: ${roleplayId}`);
+  return {
+    id,
+    titleTr: scene.titleTr,
+    titleEn: scene.titleEn,
+    descriptionTr: scene.sceneTr,
+    descriptionEn: scene.sceneEn,
+    kind: 'roleplay',
+    wordIds,
+    roleplayId,
   };
 }
 
@@ -2034,6 +2051,79 @@ const UNIT_SPECS: UnitSpec[] = [
         wordIds: [
           ...range('basics', 1, 8),
           'verbs_001', 'verbs_002', 'verbs_007', 'verbs_010', 'verbs_011', 'verbs_012', 'verbs_024', 'verbs_026',
+        ],
+      },
+    ],
+  },
+  {
+    // Rol yapma ünitesi en sonda: sahneler 1-32. ünitelerin dilbilgisini
+    // (olumsuzluk, sayı + isim, hâller, vokativ) birlikte kullanıyor, daha önceye
+    // konamaz. Kelime listeleri sahne metninde geçen içerik kelimeleri (elle).
+    id: 'u33',
+    titleTr: 'Razgovori',
+    titleEn: 'Razgovori',
+    subtitleTr: 'Rol yapma: kafede, markette, takside, yol sorarken, doktorda, otelde, telefonda',
+    subtitleEn: 'Role-play: at the café, the market, in a taxi, asking the way, at the doctor’s, the hotel, on the phone',
+    icon: 'people-outline',
+    color: '#1C4B3A',
+    lessons: [
+      roleplayLesson('u33_rp_cafe', 'rp_cafe', ['food_004', 'restaurant_004', 'shopping_004', 'greetings_010', 'greetings_009', 'greetings_020', 'basics_023', 'counting_039']),
+      roleplayLesson('u33_rp_market', 'rp_market', ['food_001', 'food_005', 'food_019', 'shopping_008', 'shopping_009', 'shopping_004', 'greetings_011', 'counting_012']),
+      roleplayLesson('u33_rp_taxi', 'rp_taxi', ['travel_004', 'city_010', 'clothing_017', 'journeys_002', 'schoolwork_020', 'basics_016', 'adjectives_015']),
+      roleplayLesson('u33_rp_directions', 'rp_directions', ['health_003', 'travel_003', 'travel_006', 'travel_008', 'connectors_016', 'greetings_011']),
+      roleplayLesson('u33_rp_doctor', 'rp_doctor', ['health_004', 'health_006', 'health_003', 'body_001', 'wellbeing_019', 'numbers_023', 'timewords_014']),
+      roleplayLesson('u33_rp_hotel', 'rp_hotel', ['home_001', 'home_009', 'countries_016', 'kitchen_038', 'timewords_004', 'greetings_005', 'travel_006']),
+      roleplayLesson('u33_rp_phone', 'rp_phone', ['greetings_014', 'greetings_015', 'greetings_008', 'numbers_022', 'basics_015', 'places_010', 'timewords_004', 'connectors_014']),
+      {
+        id: 'u33_l1',
+        titleTr: 'Ünite 33 Tekrarı',
+        titleEn: 'Unit 33 Review',
+        descriptionTr: 'Sahnelerin kelimeleri (çay, hesap, kart, havalimanı, eczane, ilaç, oda, pasaport…), karışık sorularda.',
+        descriptionEn: 'The words from the scenes (tea, bill, card, airport, pharmacy, medicine, room, passport…), mixed together.',
+        kind: 'review',
+        wordIds: [
+          'food_004', 'restaurant_004', 'food_001', 'food_005', 'food_019', 'shopping_008', 'shopping_009',
+          'travel_004', 'city_010', 'clothing_017', 'journeys_002', 'travel_003', 'travel_006', 'travel_008',
+          'health_003', 'health_004', 'body_001', 'wellbeing_019', 'home_001', 'home_009', 'countries_016',
+          'kitchen_038', 'places_010', 'numbers_022', 'numbers_023',
+        ],
+      },
+    ],
+  },
+  {
+    // Çoğul (A2 kapısı; kullanıcıya "A2" denmez). Rol yapma ünitesinden sonra:
+    // önceye konsaydı, u33'ü bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
+    // Örnekler yalnızca öğretilmiş fiillerle (imam, vidim, kupujem, volim, perem, učim, radim).
+    id: 'u34',
+    titleTr: 'Ovo Su Stolovi',
+    titleEn: 'Ovo Su Stolovi',
+    subtitleTr: 'Çoğul ve çoğul akuzatif: stolovi, žene, sela; Vidim stolove',
+    subtitleEn: 'The plural and the plural accusative: stolovi, žene, sela; Vidim stolove',
+    icon: 'albums-outline',
+    color: '#7C5A8C',
+    lessons: [
+      {
+        id: 'u34_pl',
+        titleTr: 'Çoğul: stolovi, žene',
+        titleEn: 'The Plural: stolovi, žene',
+        descriptionTr: 'Dişil -e, nötr -a, eril -ovi / -evi / -i; eril akuzatif -e; deca, braća, oči gibi düzensizler.',
+        descriptionEn: 'Feminine -e, neuter -a, masculine -ovi / -evi / -i; masculine accusative -e; irregulars like deca, braća and oči.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Plural',
+      },
+      {
+        id: 'u34_l1',
+        titleTr: 'Ünite 34 Tekrarı',
+        titleEn: 'Unit 34 Review',
+        descriptionTr: 'Çoğulu sorulan isimler (aile, okul, şehir, eşya), karışık sorularda.',
+        descriptionEn: 'The nouns whose plurals you practised (family, school, city, things), mixed together.',
+        kind: 'review',
+        wordIds: [
+          'family_005', 'family_006', 'family_007', 'family_008', 'family_011', 'family_003', 'family_009',
+          'schoolwork_001', 'schoolwork_002', 'schoolwork_007', 'schoolwork_012', 'jobs_002', 'jobs_003',
+          'places_001', 'places_002', 'objects_003', 'objects_006', 'objects_014', 'objects_004', 'animals_001',
+          'body_004', 'body_005', 'health_011',
         ],
       },
     ],

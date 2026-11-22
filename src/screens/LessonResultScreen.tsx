@@ -24,6 +24,7 @@ function heroTitle(t: Messages, mode: LessonSessionMode, passed: boolean, level:
   if (!passed) return t.lessonResult.failed;
   if (mode === 'test') return t.lessonResult.unitSkipped;
   if (mode === 'level' && level) return t.levels.completed(level);
+  if (mode === 'listening') return t.lessonResult.listeningDone;
   return t.lessonResult.lessonDone;
 }
 

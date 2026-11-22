@@ -36,6 +36,7 @@ const SKILL_BY_TYPE: Partial<Record<QuizQuestionType, ScoredSkill>> = {
   pronoun: 'grammar',
   count: 'grammar',
   negation: 'grammar',
+  plural: 'grammar',
   adjective: 'grammar',
   pronunciation: 'listening',
   dictation: 'listening',
@@ -47,6 +48,7 @@ const SKILL_BY_TYPE: Partial<Record<QuizQuestionType, ScoredSkill>> = {
   fill_blank: 'reading',
   dialogue_reply: 'reading',
   reading_comprehension: 'reading',
+  listening_comprehension: 'listening',
 };
 
 /** Kelime soruları (çeviri, eşleştirme…) kelime becerisine yazılmaz: kelime yüzdesi öğrenilen kelimeden gelir. */

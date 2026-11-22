@@ -11,6 +11,9 @@ import { useAudioSettings } from '@context/AudioContext';
 import { useDailyGoal } from '@hooks/useDailyGoal';
 import { getReminderSettings, type ReminderSettings } from '@services/notificationService';
 import { formatReminderTime } from '@utils/reminder';
+import { getPlacementRecord, type PlacementRecord } from '@services/placementService';
+import { placementStartUnitId } from '@utils/placement';
+import { UNITS } from '@data/lessonData';
 import { spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
 import type { SettingsStackScreenProps } from '@navigation/types';
@@ -31,6 +34,8 @@ export function SettingsScreen({ navigation }: SettingsStackScreenProps<'Setting
   const { goal } = useDailyGoal();
   const { playbackRate } = useAudioSettings();
   const [reminder, setReminder] = useState<ReminderSettings | null>(null);
+  // undefined = henüz okunmadı, null = test hiç yapılmadı.
+  const [placement, setPlacement] = useState<PlacementRecord | null | undefined>(undefined);
   const copy = t.settings;
 
   // Hatırlatma context'te değil; alt sayfadan dönünce satırın değeri tazelensin.
@@ -42,6 +47,11 @@ export function SettingsScreen({ navigation }: SettingsStackScreenProps<'Setting
           if (!cancelled) setReminder(value);
         })
         .catch((error) => console.warn('Hatırlatma ayarı okunamadı:', error));
+      getPlacementRecord()
+        .then((value) => {
+          if (!cancelled) setPlacement(value);
+        })
+        .catch((error) => console.warn('Seviye testi sonucu okunamadı:', error));
       return () => {
         cancelled = true;
       };
@@ -49,6 +59,16 @@ export function SettingsScreen({ navigation }: SettingsStackScreenProps<'Setting
   );
 
   const languageName = profile.language === 'tr' ? 'Türkçe' : 'English';
+  const placementMeta =
+    placement === undefined
+      ? undefined
+      : placement === null
+        ? t.placement.settingsNotTaken
+        : t.placement.settingsMeta(
+            placement.unitId === null
+              ? null
+              : (UNITS.find((unit) => unit.id === placementStartUnitId(placement.unitId, UNITS.map((item) => item.id)))?.order ?? null),
+          );
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -95,6 +115,13 @@ export function SettingsScreen({ navigation }: SettingsStackScreenProps<'Setting
             title={copy.audio.section}
             meta={`${playbackRate}x`}
             onPress={() => navigation.navigate('SettingsAudio')}
+          />
+          <ListRow
+            icon="podium-outline"
+            badgeColor={colors.brand.primary}
+            title={t.placement.settingsRow}
+            meta={placementMeta}
+            onPress={() => navigation.navigate('SettingsPlacement')}
           />
         </ListGroup>
 

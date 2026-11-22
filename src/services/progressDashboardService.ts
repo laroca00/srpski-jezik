@@ -1,5 +1,6 @@
 import { getDatabase } from './databaseService';
 import { getConfusionPairs, getSkillCounters, getSpokenWordCount } from './learningSignalsService';
+import { getMistakeBookCount } from './mistakeBookService';
 import { getReviewForecast } from './progressService';
 import { getWeeklySummary } from './weeklySummaryService';
 import { ALL_LESSONS } from '@data/lessonData';
@@ -34,11 +35,13 @@ export interface ProgressDashboard {
   feedback: WeeklyFeedback[];
   forecast: ReviewForecast;
   confusions: ConfusionPair[];
+  /** Hata defterindeki soru sayısı. */
+  mistakeBookCount: number;
 }
 
 export async function getProgressDashboard(now: Date = new Date()): Promise<ProgressDashboard> {
   const db = await getDatabase();
-  const [learnedRow, lessonRow, counters, spoken, weekly, forecast, confusions] = await Promise.all([
+  const [learnedRow, lessonRow, counters, spoken, weekly, forecast, confusions, mistakeBookCount] = await Promise.all([
     db.getFirstAsync<{ count: number }>(
       "SELECT COUNT(*) AS count FROM user_progress WHERE status = 'known' OR confidence_level >= ?",
       LEARNED_CONFIDENCE,
@@ -49,6 +52,7 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
     getWeeklySummary(now),
     getReviewForecast(now),
     getConfusionPairs(10),
+    getMistakeBookCount(),
   ]);
 
   const totalWords = INITIAL_VOCABULARY.length;
@@ -82,5 +86,6 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
     }),
     forecast,
     confusions,
+    mistakeBookCount,
   };
 }

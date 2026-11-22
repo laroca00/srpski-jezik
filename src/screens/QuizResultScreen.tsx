@@ -18,6 +18,7 @@ import {
   PRESENT_QUIZ_ID,
   specialQuizName,
 } from '@services/practiceService';
+import { MISTAKE_BOOK_QUIZ_ID } from '@services/mistakeBookService';
 import { PRACTICE_HEART_REWARD } from '@utils/hearts';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
@@ -58,7 +59,7 @@ export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'Qu
   // düşerse "Yeni Quiz" Selamlaşma quizini başlatırdı.
   const isPractice = summary.categoryId === PRACTICE_QUIZ_ID;
   const title = specialQuizName(t, summary.categoryId) ?? categoryNameOf(category, language);
-  const isPersonal = isPractice || summary.categoryId === MISTAKES_QUIZ_ID;
+  const isPersonal = isPractice || summary.categoryId === MISTAKES_QUIZ_ID || summary.categoryId === MISTAKE_BOOK_QUIZ_ID;
   const heroColor = isPersonal ? colors.brand.primary : categoryTone(colors, category.id);
   const heroIcon = (isPersonal ? 'fitness-outline' : category.icon) as keyof typeof Ionicons.glyphMap;
 

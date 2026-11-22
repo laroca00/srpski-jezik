@@ -36,6 +36,8 @@ import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
 import { countDistractors, countNounFor, countForm, countedNoun, explainCount, fillCountFrame, type CountForm } from '@utils/numbers';
 import { COUNT_FRAMES, type CountFrame } from '@data/countData';
 import { NEGATION_FRAMES, type NegationFrame, type NegationKind } from '@data/negationData';
+import { PLURAL_FRAMES, type PluralCase, type PluralFrame } from '@data/pluralData';
+import { explainPlural, pluralDistractors, pluralNounFor, toPlural } from '@utils/plural';
 import { explainNegation, negationAnswer, negationDistractors } from '@utils/negation';
 import {
   explainGiveIt,
@@ -1057,6 +1059,74 @@ function negationQuestions(t: Messages): QuizQuestion[] {
   });
 }
 
+/**
+ * Çoğul sorusu: "Ovo su ___." → stolovi, "Vidim ___." → stolove. Kalıp ve
+ * isim pluralData'dan; kalıp yalnızca kendi isimleriyle kurulur.
+ */
+export function buildPluralQuestion(frame: PluralFrame, wordId: string, t: Messages): QuizQuestion | null {
+  const word = INITIAL_VOCABULARY.find((item) => item.id === wordId);
+  const item = pluralNounFor(wordId);
+  if (!word || !item || !frame.ids.includes(wordId)) return null;
+  const correctAnswer = toPlural(item.noun, item.plural)[frame.case];
+  const distractors = shuffle(pluralDistractors(item, frame.case)).slice(0, 3);
+  if (distractors.length < 2) return null;
+  return {
+    id: nextQuestionId('plural'),
+    type: 'plural',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: frame.template,
+    explanation: explainPlural(t, item, frame.case),
+  };
+}
+
+/**
+ * Çoğul konu testinde her hâlden kaç soru (toplam GRAMMAR_QUIZ_LENGTH).
+ * Akuzatif biraz daha çok: yeni olan (-e, ses değişimi yok) orada.
+ */
+export const PLURAL_QUIZ_MIX: Record<PluralCase, number> = { nominative: 5, accusative: 7 };
+/** En az bu kadar eril soru: dişil ve nötrde yalın = akuzatif, fark erilde. */
+export const PLURAL_QUIZ_MIN_MASCULINE = 6;
+/** Ses değişimi tuzağı (učenici / učenike, zadaci / zadatke): en az bir soru. */
+export const PLURAL_SIBILARIZATION_IDS: readonly string[] = ['schoolwork_001', 'schoolwork_007'];
+
+/**
+ * Her hâlden PLURAL_QUIZ_MIX kadar soru, her isim bir kez. Önce bir ses
+ * değişimi ve bir düzensiz çoğul, sonra eril isimler, sonra geri kalanı.
+ */
+function pluralQuestions(t: Messages): QuizQuestion[] {
+  const pairs = shuffle(PLURAL_FRAMES.flatMap((frame) => frame.ids.map((id) => ({ frame, id }))));
+  const isMasculine = (id: string) => {
+    const item = pluralNounFor(id);
+    return item !== undefined && item.plural.gender === 'm' && !/a$/i.test(item.noun);
+  };
+  const stages: ((id: string) => boolean)[] = [
+    (id) => PLURAL_SIBILARIZATION_IDS.includes(id),
+    (id) => pluralNounFor(id)?.plural.override !== undefined,
+    isMasculine,
+    () => true,
+  ];
+  const limits = [1, 1, PLURAL_QUIZ_MIN_MASCULINE, GRAMMAR_QUIZ_LENGTH];
+  const left: Record<PluralCase, number> = { ...PLURAL_QUIZ_MIX };
+  const usedIds = new Set<string>();
+  const questions: QuizQuestion[] = [];
+  stages.forEach((matches, stage) => {
+    let taken = 0;
+    for (const { frame, id } of pairs) {
+      if (taken >= limits[stage] || questions.length >= GRAMMAR_QUIZ_LENGTH) break;
+      if (left[frame.case] <= 0 || usedIds.has(id) || !matches(id)) continue;
+      const question = buildPluralQuestion(frame, id, t);
+      if (!question) continue;
+      left[frame.case] -= 1;
+      usedIds.add(id);
+      questions.push(question);
+      taken += 1;
+    }
+  });
+  return shuffle(questions);
+}
+
 /** Zamir konu testinde her türden kaç soru (toplam GRAMMAR_QUIZ_LENGTH). */
 export const PRONOUN_QUIZ_MIX: Record<PronounKind, number> = { short: 5, long: 5, order: 2 };
 
@@ -1182,6 +1252,8 @@ export interface QuizGenerationOptions {
   dialogueId?: string;
   /** Hikâye dersinin alıştırması (bkz. generateStoryQuiz); verilirse kelime havuzu yok sayılır. */
   storyId?: string;
+  /** Dinleyerek anlama modunun soruları (bkz. generateListeningStoryQuiz); verilirse kelime havuzu yok sayılır. */
+  listeningStoryId?: string;
   /** false: dinleme ve konuşma soruları üretilmez ("Şu an dinleyemiyorum"). */
   audioEnabled?: boolean;
   /** Ders akışında konuşma adımı (false: ücretsiz planın günlük konuşma hakkı bitti). */
@@ -1219,6 +1291,8 @@ export interface QuizOptionSettings {
   dialogueId?: string;
   /** Hikâye dersinin alıştırması. */
   storyId?: string;
+  /** Dinleyerek anlama modunun soruları. */
+  listeningStoryId?: string;
 }
 
 export function buildQuizOptions(
@@ -1235,12 +1309,14 @@ export function buildQuizOptions(
     presentQuiz,
     dialogueId,
     storyId,
+    listeningStoryId,
   }: QuizOptionSettings,
 ): QuizGenerationOptions {
   if (grammarQuiz) return { language, grammarQuiz };
   if (presentQuiz) return { language, presentQuiz };
   if (dialogueId) return { language, audioEnabled, dialogueId };
   if (storyId) return { language, audioEnabled, storyId };
+  if (listeningStoryId) return { language, audioEnabled, listeningStoryId };
   if (lessonFlow) return { language, lessonFlow, audioEnabled, speakingEnabled, distractorPool };
   const profile = levelProfile(level, audioEnabled);
   const grammar = profile.includeGrammar;
@@ -1619,6 +1695,9 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
     case 'Negation':
       questions = negationQuestions(t);
       break;
+    case 'Plural':
+      questions = pluralQuestions(t);
+      break;
     case 'Dative': {
       // Kişi ve yön yarı yarıya: yalnızca "Pomažem ___" sormak "prema"yı hiç göstermezdi.
       const build = (word: VocabularyItem) => buildDativeQuestion(word, t);
@@ -1776,6 +1855,36 @@ export function generateStoryQuiz(story: Story, options: QuizGenerationOptions =
   return [...groups, ...readingTranslationGroups(words, language, options.audioEnabled ?? true)];
 }
 
+/**
+ * Dinleyerek anlama: hikâyenin anlama soruları, hikâyedeki sırayla. Metin
+ * soruda GÖSTERİLMEZ (`passage` yok); soru ekranı hikâyenin tamamını yeniden
+ * çalabilir (`listeningText`). Kanıt cümlesi cevaptan sonra açıklamada
+ * görünür: "metin istenirse açılır" ilkesi. Çeviri adımı yok: çeviri soruları
+ * metni gösterir ve dinlemeyi okumaya çevirirdi.
+ */
+export function generateListeningStoryQuiz(story: Story, options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
+  const language = options.language ?? 'tr';
+  const t = getMessages(language);
+  const words = story.sentences.map((sentence, index) => readingLineAsWord(storySentenceId(story.id, index), sentence));
+  const listeningText = story.sentences.map((sentence) => sentence.serbian).join(' ');
+
+  return story.questions.map((item) => {
+    const choices = pick(language, item.optionsTr, item.optionsEn);
+    const evidence = story.sentences[item.evidence];
+    const question: QuizQuestion = {
+      id: nextQuestionId('listening'),
+      type: 'listening_comprehension',
+      word: words[item.evidence],
+      options: shuffle(choices),
+      correctAnswer: choices[0],
+      contextSentence: localized(item, 'prompt', language),
+      listeningText,
+      explanation: t.reading.evidence(evidence.serbian, meaningOf(evidence, language)),
+    };
+    return { type: question.type, questions: [question], stage: 'listening' as const };
+  });
+}
+
 export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
   if (options.grammarQuiz) return generateGrammarQuiz(options.grammarQuiz, options);
   if (options.presentQuiz) return generatePresentQuiz(options);
@@ -1786,6 +1895,10 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
   if (options.storyId) {
     const story = getStoryById(options.storyId);
     return story ? generateStoryQuiz(story, options) : [];
+  }
+  if (options.listeningStoryId) {
+    const story = getStoryById(options.listeningStoryId);
+    return story ? generateListeningStoryQuiz(story, options) : [];
   }
   if (options.lessonFlow) return generateLessonFlow(words, options);
   const drawCount = Math.min(QUESTIONS_PER_QUIZ, words.length);

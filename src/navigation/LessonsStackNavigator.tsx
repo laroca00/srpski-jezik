@@ -20,11 +20,13 @@ import { VocativeScreen } from '@screens/VocativeScreen';
 import { PronounScreen } from '@screens/PronounScreen';
 import { NumbersScreen } from '@screens/NumbersScreen';
 import { NegationScreen } from '@screens/NegationScreen';
+import { PluralScreen } from '@screens/PluralScreen';
 import { FutureScreen } from '@screens/FutureScreen';
 import { AdjectiveScreen } from '@screens/AdjectiveScreen';
 import { DialogueScreen } from '@screens/DialogueScreen';
 import { StoryScreen } from '@screens/StoryScreen';
 import { RoleplayScreen } from '@screens/RoleplayScreen';
+import { ListeningStoryScreen } from '@screens/ListeningStoryScreen';
 import { DictionaryScreen } from '@screens/DictionaryScreen';
 import { WordDetailScreen } from '@screens/WordDetailScreen';
 import { fontFamily, fontSize } from '@design/typography';
@@ -72,10 +74,12 @@ export function LessonsStackNavigator() {
       <Stack.Screen name="Pronouns" component={PronounScreen} options={{ title: t.nav.pronouns }} />
       <Stack.Screen name="Numbers" component={NumbersScreen} options={{ title: t.nav.numbers }} />
       <Stack.Screen name="Negation" component={NegationScreen} options={{ title: t.nav.negation }} />
+      <Stack.Screen name="Plural" component={PluralScreen} options={{ title: t.nav.plural }} />
       <Stack.Screen name="Adjective"component={AdjectiveScreen} options={{ title: t.nav.adjective }} />
       <Stack.Screen name="Dialogue" component={DialogueScreen} options={{ title: t.nav.dialogue }} />
       <Stack.Screen name="Story" component={StoryScreen} options={{ title: t.nav.story }} />
       <Stack.Screen name="Roleplay" component={RoleplayScreen} options={{ title: t.nav.roleplay }} />
+      <Stack.Screen name="ListeningStory" component={ListeningStoryScreen} options={{ title: t.nav.listening }} />
       <Stack.Screen name="Dictionary" component={DictionaryScreen} options={{ title: t.nav.dictionary }} />
       <Stack.Screen name="WordDetail" component={WordDetailScreen} options={{ title: t.nav.word }} />
     </Stack.Navigator>

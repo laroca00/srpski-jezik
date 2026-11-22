@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { QuizStackScreenProps } from '@navigation/types';
 import { ExerciseSession } from '@components/quiz/ExerciseSession';
@@ -17,6 +17,11 @@ import {
   getMistakeWordIds,
   getPracticeWordIds,
 } from '@services/practiceService';
+import { MISTAKE_BOOK_QUIZ_ID, getMistakeBookQuiz } from '@services/mistakeBookService';
+import { Button } from '@components/common/Button';
+import type { QuizQuestionGroup } from '@/types/quiz';
+import { fontFamily, fontSize } from '@design/typography';
+import { spacing } from '@design/spacing';
 import { useGamificationContext } from '@context/GamificationContext';
 import { PRACTICE_HEART_REWARD } from '@utils/hearts';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -26,7 +31,9 @@ import type { Colors } from '@design/colors';
 /**
  * Kategori quizi — ya da categoryId PRACTICE_QUIZ_ID ise kişisel pratik,
  * MISTAKES_QUIZ_ID ise hata pratiği (karıştırılan kelimeler; can ödülü yok),
- * PRESENT_QUIZ_ID ise fiillerle prezent quizi (kategori quizi gibi can harcar).
+ * PRESENT_QUIZ_ID ise fiillerle prezent quizi (kategori quizi gibi can harcar),
+ * MISTAKE_BOOK_QUIZ_ID ise hata defterindeki soruların kendisi (can harcamaz,
+ * can ödülü yok; sorular kelimeden üretilmez, defterden gelir).
  *
  * Kategori quizi can harcar. Pratik can harcamaz, bitirilince can kazandırır;
  * kelimeleri aralıklı tekrardan gelir (hafızası en zayıf olanlar), şıklar ise
@@ -35,11 +42,12 @@ import type { Colors } from '@design/colors';
 export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
-  const { language } = useLocale();
+  const { language, t } = useLocale();
   const { categoryId } = route.params;
   const isHeartPractice = categoryId === PRACTICE_QUIZ_ID;
   // İkisi de kişisel kelime listesiyle kurulur ve can harcamaz.
-  const isPractice = isHeartPractice || categoryId === MISTAKES_QUIZ_ID;
+  const isBook = categoryId === MISTAKE_BOOK_QUIZ_ID;
+  const isPractice = isHeartPractice || categoryId === MISTAKES_QUIZ_ID || isBook;
   const { addHearts } = useGamificationContext();
   const { isPremium } = usePremium();
   const { gate, scriptPreference, audioEnabled } = useSessionPrerequisites(!isPractice && !isPremium);
@@ -49,7 +57,7 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
   // soru listesi yeniden kurulmamalı.
   const [practiceIds, setPracticeIds] = useState<string[] | null>(isPractice ? null : []);
   useEffect(() => {
-    if (!isPractice) return;
+    if (!isPractice || isBook) return;
     let cancelled = false;
     (isHeartPractice ? getPracticeWordIds() : getMistakeWordIds())
       .then((ids) => {
@@ -59,7 +67,27 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     return () => {
       cancelled = true;
     };
-  }, [isHeartPractice, isPractice]);
+  }, [isBook, isHeartPractice, isPractice]);
+
+  // Defter soruları ses tercihi okunduktan sonra bir kez yüklenir (sesli sorular ona göre düşer).
+  const [bookGroups, setBookGroups] = useState<QuizQuestionGroup[] | null>(null);
+  const prerequisitesReady = gate !== 'loading';
+  useEffect(() => {
+    // Yalnızca bir kez: oturum sırasında defter değişse de sorular sabit kalmalı.
+    if (!isBook || !prerequisitesReady || bookGroups !== null) return;
+    let cancelled = false;
+    getMistakeBookQuiz(audioEnabled)
+      .then((groups) => {
+        if (!cancelled) setBookGroups(groups);
+      })
+      .catch((error) => {
+        console.warn('Hata defteri okunamadı:', error);
+        if (!cancelled) setBookGroups([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [audioEnabled, bookGroups, isBook, prerequisitesReady]);
 
   const isPresent = categoryId === PRESENT_QUIZ_ID;
   const { items: categoryWords, isLoading: isCategoryLoading } = useVocabulary({
@@ -78,8 +106,8 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     !isPracticeLoading &&
     practiceWords.length === practiceIds.length &&
     practiceWords.every((word, index) => word.id === practiceIds[index]);
-  const words = isPractice ? practiceWords : categoryWords;
-  const wordsReady = isPractice ? practiceReady && !isCategoryLoading : !isCategoryLoading;
+  const words = isBook ? [] : isPractice ? practiceWords : categoryWords;
+  const wordsReady = isBook ? bookGroups !== null : isPractice ? practiceReady && !isCategoryLoading : !isCategoryLoading;
 
   const handleFinish = useCallback(
     ({ summary, outcome }: SessionResult) => {
@@ -114,10 +142,21 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     );
   }
 
+  if (isBook && bookGroups?.length === 0) {
+    // Son açık soru da çözülünce "Yeni quiz" buraya düşer.
+    return (
+      <SafeAreaView style={styles.emptyContainer}>
+        <Text style={styles.emptyText}>{t.mistakeBook.empty}</Text>
+        <Button label={t.mistakeBook.back} variant="outlined" onPress={handleExit} />
+      </SafeAreaView>
+    );
+  }
+
   return (
     <ExerciseSession
       categoryId={categoryId}
       words={words}
+      groups={isBook ? (bookGroups ?? undefined) : undefined}
       options={buildQuizOptions(words, scriptPreference, {
         language,
         audioEnabled,
@@ -138,6 +177,20 @@ function createStyles(colors: Colors) {
       backgroundColor: colors.background.primary,
       alignItems: 'center' as const,
       justifyContent: 'center' as const,
+    },
+    emptyContainer: {
+      flex: 1,
+      backgroundColor: colors.background.primary,
+      justifyContent: 'center' as const,
+      padding: spacing.lg,
+      gap: spacing.md,
+    },
+    emptyText: {
+      fontFamily: fontFamily.regular,
+      fontSize: fontSize.body,
+      lineHeight: 22,
+      color: colors.text.secondary,
+      textAlign: 'center' as const,
     },
   };
 }

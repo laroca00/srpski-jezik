@@ -32,6 +32,8 @@ export type QuizQuestionType =
   | 'count'
   /** Olumsuzluk ve soru: "Ja ___ umoran." → nisam, "___ vi srpski?" → Govorite li, "Gde ___?" → si. */
   | 'negation'
+  /** Çoğul: "Ovo su ___." → stolovi (yalın), "Vidim ___." → stolove (akuzatif). */
+  | 'plural'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'
@@ -50,7 +52,9 @@ export type QuizQuestionType =
   /** Diyalog: önceki replikler gösterilir, öğrencinin sıradaki cevabı Sırpça şıklardan seçilir. */
   | 'dialogue_reply'
   /** Hikâye: metin gösterilir, arayüz dilindeki anlama sorusu cevaplanır. */
-  | 'reading_comprehension';
+  | 'reading_comprehension'
+  /** Dinleyerek anlama: metin GÖSTERİLMEZ, hikâye yeniden dinlenebilir; aynı anlama sorusu. */
+  | 'listening_comprehension';
 
 /**
  * Oturumun aşama etiketleri. Kelime dersi akışı (bkz. quizService.generateLessonFlow)
@@ -98,6 +102,8 @@ export interface QuizQuestion {
   passage?: PassageLine[];
   /** Hikâye sorusunda cevabın geçtiği cümle (passage içindeki sıra) — cevaptan SONRA vurgulanır. */
   passageHighlight?: number;
+  /** Dinleyerek anlama sorusunda yeniden çalınabilen hikâye metni (ekranda gösterilmez). */
+  listeningText?: string;
 }
 
 /** word_match'in 4'lü blok halinde işlenmesi dışında her grup tek bir soru içerir. */
