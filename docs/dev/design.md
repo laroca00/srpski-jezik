@@ -80,11 +80,13 @@ Kullanıcı isteğiyle tasarım Apple'ın Human Interface Guidelines'ına göre 
 
 - **Çizim:** her dilim halkanın orta çizgisinde kalın bir yay (`stroke`, `strokeLinecap="round"`). Yuvarlak uç yayın iki ucundan kalınlığın yarısı kadar taştığı için yay o pay + 4px boşluk kadar kısaltılır. Tek dolu dilim (%100) boşluksuz tam halka; veri yoksa nötr iz.
 - **Küçük dilim tuzağı:** %1'lik dilim uç payından kısaydı, komşusunun ucunun altında kalıyordu (3 / 10 / 469 önizlemesinde iki nokta üst üste). `layoutSlices` dolu her dilime en az bir uç + boşluk kadar açı verir, farkı büyük dilimlerden alır; yalnızca görünüm, yüzdeler değişmez.
+- **Düz uç (23 Kasım):** en az uç payı da yetmedi — 5 / 15 / 962'de küçük dilimler uç + boşluk kadar açı alınca yay kısmı sıfıra iniyor, iki yuvarlak nokta gibi okunuyordu. Karar: herhangi bir dolu dilim yuvarlak uçlarla en az bir kalınlık boyu düz kısım gösteremiyorsa (yay < 2 × kalınlık + boşluk) **bütün halka düz uçla** (`strokeLinecap="butt"`, `ringCap`) çizilir; o zaman en küçük dilim `MIN_FLAT_ARC_PX` (8px) + boşluk alır, nokta hiç çizilmez. Karışık uç kullanılmadı (halka tek biçimde okunsun). Yeterince büyük dilimlerde yuvarlak uç aynen kalır.
+- **Tek etiket yazılmaz:** yalnızca bir dilime sayı sığıyorsa hiçbirine yazılmaz. 962 tek başına halkanın dibinde, ortadaki 982'nin altında yanlış yere konmuş bir başlık gibi duruyordu; sayılar lejantta zaten var.
 - **Yüzdeler en büyük kalan yöntemiyle** yuvarlanır, toplam hep 100 (düz `Math.round` 33+33+33 = 99 verirdi; erişilebilirlik özetinde göze batar).
 - **Renk:** bilinen = `brand.primary` (ilerleme), öğreniliyor = `accent.slateBlue`, yeni = `border.strong` (halkanın izi gibi; üçüncü bir vurgu yok). dataviz doğrulayıcısı iki tonu "lightness band / chroma" ölçütünde FAIL veriyor (marka tonları o banda göre seçilmedi), CVD ayrımı iki temada geçiyor (ΔE ≥ 15.8); nötr iz düşük kontrastlı. Telafi: lejantta her dilimin adı + sayısı + yüzdesi, dilim üstünde sayı (sığıyorsa), ekran okuyucuya tek cümle özet. Anlam renge bağlı değil.
 - Dilim üstündeki sayı metin token'ıyla (`text.onAccent` dolu dilimde, `text.primary` nötr izde), seri rengiyle değil.
 - Ćilim: düz `background.secondary` yüzey, gölge/degrade/giriş animasyonu yok; ekranın tek dolu bloğu hâlâ seviye paneli.
-- Cihazda görülmedi; geometri tarayıcıda SVG olarak iki temada ve uç durumlarda (boş, %100, 1/1/480, 241/241/0) kontrol edildi.
+- Cihazda görülmedi; geometri tarayıcıda SVG olarak iki temada ve uç durumlarda (boş, %100, 1/1/480, 241/241/0) kontrol edildi. 23 Kasım düz uç değişikliği yalnızca testle (5 / 15 / 962 ekrandaki geometriyle); cihazda bakılmadı.
 
 ## Cevap paneli (20 Kasım 2026)
 
