@@ -22,6 +22,8 @@ export type HomeStackParamList = {
   Progress: undefined;
   /** Sık karıştırılan kelime çiftleri + hata pratiği. */
   Mistakes: undefined;
+  /** Hata defteri: yanlış cevaplanan sorular, konuya göre gruplu + defterden quiz. */
+  MistakeBook: undefined;
 };
 
 // ---------------------------------------------------------------------------

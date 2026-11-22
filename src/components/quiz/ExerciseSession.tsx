@@ -10,7 +10,7 @@ import { TypeExercise } from './TypeExercise';
 import { TileExercise } from './TileExercise';
 import { QuestionWordMatch } from './QuestionWordMatch';
 import { SpeakExercise } from './SpeakExercise';
-import type { LessonStage } from '@/types/quiz';
+import type { LessonStage, QuizQuestionGroup } from '@/types/quiz';
 import { CheckFooter } from './CheckFooter';
 import { useExerciseSession, type HeartsMode, type SessionResult } from '@hooks/useExerciseSession';
 import { fontFamily, fontSize } from '@design/typography';
@@ -57,6 +57,8 @@ interface ExerciseSessionProps {
   categoryId: string;
   words: VocabularyItem[];
   options: QuizGenerationOptions;
+  /** Hazır soru grupları (hata defteri quizi). */
+  groups?: QuizQuestionGroup[];
   heartsMode: HeartsMode;
   localHearts?: number;
   onFinish: (result: SessionResult) => void;
@@ -69,9 +71,9 @@ interface ExerciseSessionProps {
  * GİRER; kontrol, ilerleme, can ve kayıt burada (bkz. useExerciseSession).
  * Kategori quizi, ders seviyesi, ünite sınavı ve pratik hepsi bunu kullanır.
  */
-export function ExerciseSession({ categoryId, words, options, heartsMode, localHearts, onFinish, onExit }: ExerciseSessionProps) {
+export function ExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts, onFinish, onExit }: ExerciseSessionProps) {
   const styles = useThemedStyles(createStyles);
-  const session = useExerciseSession({ categoryId, words, options, heartsMode, localHearts, onFinish });
+  const session = useExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts, onFinish });
   const { item, question, answer, setAnswer, feedback } = session;
 
   if (!item || !question) {

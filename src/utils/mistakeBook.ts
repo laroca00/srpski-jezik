@@ -242,7 +242,8 @@ export function replayQuestion(
     ...question,
     id: `mistake_${index}`,
     word: findWord(question.word.id) ?? question.word,
-    options: shuffleOptions([...question.options]),
+    // Doğru / Yanlış hep bu sırada durur; karıştırmak düğmelerin yerini oynatırdı.
+    options: question.type === 'true_false' ? [...question.options] : shuffleOptions([...question.options]),
     // Ders akışındaki ön kural kartı defter quizinde tekrar gösterilmez.
     tip: undefined,
   };

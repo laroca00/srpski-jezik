@@ -147,6 +147,18 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
           )}
         </View>
 
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.cardTitle}>{t.mistakeBook.cardTitle}</Text>
+            {dashboard.mistakeBookCount > 0 && (
+              <Pressable onPress={() => navigation.navigate('MistakeBook')} style={styles.link} accessibilityRole="button">
+                <Text style={styles.linkText}>{t.mistakeBook.open}</Text>
+              </Pressable>
+            )}
+          </View>
+          <Text style={styles.cardBody}>{t.mistakeBook.cardBody(dashboard.mistakeBookCount)}</Text>
+        </View>
+
         <Pressable style={styles.statsLink} onPress={() => navigation.navigate('Stats')} accessibilityRole="button">
           <Text style={styles.linkText}>{copy.detailedStats}</Text>
           <Ionicons name="chevron-forward" size={16} color={colors.brand.primary} />

@@ -19,7 +19,7 @@ const DATABASE_NAME = 'srpski.db';
  * `migrateIfNeeded` içine bir `if (version < N)` bloğu eklenir — bloklar
  * sırayla çalıştığı için eski bir kurulum aradaki tüm adımlardan geçer.
  */
-const CURRENT_USER_VERSION = 4;
+const CURRENT_USER_VERSION = 5;
 
 /**
  * SQLite'ta tarih ve boolean tipi yok. Tarihler epoch milisaniye (INTEGER),
@@ -164,6 +164,25 @@ CREATE TABLE IF NOT EXISTS spoken_words (
 );
 `;
 
+/**
+ * Sürüm 5 (22 Kasım): hata defteri. Yanlış cevaplanan SORU olduğu gibi
+ * (şıklar, kök, açıklama) JSON olarak saklanır; word_stats kelime başına sayaç
+ * tuttuğu için "hangi soruda ne dedin, doğrusu neydi, neden" oradan
+ * çıkarılamaz. Anahtar içerikten kurulur (bkz. utils/mistakeBook.mistakeKey).
+ */
+const SCHEMA_V5_SQL = `
+CREATE TABLE IF NOT EXISTS mistake_book (
+  key TEXT PRIMARY KEY NOT NULL,
+  word_id TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  question TEXT NOT NULL,
+  selected_answer TEXT,
+  wrong_count INTEGER NOT NULL,
+  first_at INTEGER NOT NULL,
+  last_at INTEGER NOT NULL
+);
+`;
+
 let transactionQueue: Promise<void> = Promise.resolve();
 
 /**
@@ -194,6 +213,7 @@ const ALL_TABLES = [
   'skill_stats',
   'word_confusions',
   'spoken_words',
+  'mistake_book',
 ];
 
 async function migrateIfNeeded(db: SQLiteDatabase): Promise<void> {
@@ -218,6 +238,10 @@ async function migrateIfNeeded(db: SQLiteDatabase): Promise<void> {
 
   if (version < 4) {
     await db.execAsync(SCHEMA_V4_SQL);
+  }
+
+  if (version < 5) {
+    await db.execAsync(SCHEMA_V5_SQL);
   }
 
   // Parametre bağlanamayan tek yer: PRAGMA yer tutucu kabul etmez. Değer

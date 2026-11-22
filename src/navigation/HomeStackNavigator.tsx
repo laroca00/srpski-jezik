@@ -6,6 +6,7 @@ import { WeeklySummaryScreen } from '@screens/WeeklySummaryScreen';
 import { StreakScreen } from '@screens/StreakScreen';
 import { ProgressScreen } from '@screens/ProgressScreen';
 import { MistakesScreen } from '@screens/MistakesScreen';
+import { MistakeBookScreen } from '@screens/MistakeBookScreen';
 import { fontFamily, fontSize } from '@design/typography';
 import { useThemeColors } from '@context/ThemeContext';
 import { useT } from '@context/LocaleContext';
@@ -32,6 +33,7 @@ export function HomeStackNavigator() {
       <Stack.Screen name="Streak" component={StreakScreen} options={{ title: t.nav.streak }} />
       <Stack.Screen name="Progress" component={ProgressScreen} options={{ title: t.nav.progress }} />
       <Stack.Screen name="Mistakes" component={MistakesScreen} options={{ title: t.nav.mistakes }} />
+      <Stack.Screen name="MistakeBook" component={MistakeBookScreen} options={{ title: t.nav.mistakeBook }} />
     </Stack.Navigator>
   );
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { VocabularyItem } from '@/types/vocabulary';
-import type { QuizAnswerRecord, QuizQuestion, QuizResultSummary } from '@/types/quiz';
+import type { QuizAnswerRecord, QuizQuestion, QuizQuestionGroup, QuizResultSummary } from '@/types/quiz';
 import {
   generateQuizGroups,
   outcomeFromAnswer,
@@ -11,6 +11,7 @@ import {
 import { recordWordOutcomes } from '@services/wordStatsService';
 import { recordQuizReviews } from '@services/progressService';
 import { recordLearningSignals } from '@services/learningSignalsService';
+import { recordMistakeBook } from '@services/mistakeBookService';
 import { disableAudioExercises } from '@services/audioPreferenceService';
 import { calculateAnswerXp } from '@utils/xpCalculator';
 import { describeFeedback, type ExerciseFeedback } from '@utils/exerciseFeedback';
@@ -50,20 +51,22 @@ interface UseExerciseSessionParams {
   categoryId: string;
   words: VocabularyItem[];
   options: QuizGenerationOptions;
+  /** Hazır soru grupları (hata defteri quizi); verilirse words/options'tan soru üretilmez. */
+  groups?: QuizQuestionGroup[];
   heartsMode: HeartsMode;
   /** heartsMode 'local' için başlangıç canı. */
   localHearts?: number;
   onFinish: (result: SessionResult) => void;
 }
 
-export function useExerciseSession({ categoryId, words, options, heartsMode, localHearts = 3, onFinish }: UseExerciseSessionParams) {
+export function useExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts = 3, onFinish }: UseExerciseSessionParams) {
   const { hearts: globalHearts, spendHeart, refresh, completeActivity } = useGamificationContext();
   const { t, language } = useLocale();
 
   // Sorular yalnızca ilk render'da üretilir; sonraki render'larda sabit kalmalı.
   const [state, setState] = useState<SessionState>(() =>
     createSession(
-      generateQuizGroups(words, options),
+      groups ?? generateQuizGroups(words, options),
       heartsMode === 'none' ? null : heartsMode === 'local' ? localHearts : globalHearts,
     ),
   );
@@ -134,6 +137,10 @@ export function useExerciseSession({ categoryId, words, options, heartsMode, loc
         recordWordOutcomes(wordRecords),
         recordQuizReviews(wordRecords.map((record) => ({ wordId: record.wordId, correct: record.outcome === 'correct' }))),
         recordLearningSignals(allRecords, language),
+        recordMistakeBook(
+          allRecords,
+          finalState.items.flatMap((sessionItem) => sessionItem.group.questions),
+        ),
       ])
         // Seri yalnızca bitirilen oturumla uzar; can bitince oturum "yapılmış" sayılmaz.
         .then(() => (outcome === 'won' ? completeActivity() : refresh()))

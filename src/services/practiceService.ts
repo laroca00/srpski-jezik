@@ -7,6 +7,7 @@ import { isWeak } from '@utils/weakWords';
 import { shuffle } from '@utils/randomizers';
 import { QUESTIONS_PER_QUIZ } from '@utils/constants';
 import type { Messages } from '@/i18n';
+import { MISTAKE_BOOK_QUIZ_ID } from './mistakeBookService';
 
 /** Pratik quizinin quiz geçmişindeki "kategori" kimliği — gerçek bir kategori değil. */
 export const PRACTICE_QUIZ_ID = 'practice';
@@ -57,6 +58,7 @@ export async function getPracticeWordIds(now: number = Date.now()): Promise<stri
 export function specialQuizName(t: Messages, categoryId: string): string | undefined {
   if (categoryId === PRACTICE_QUIZ_ID) return t.quizNames.practice;
   if (categoryId === MISTAKES_QUIZ_ID) return t.quizNames.mistakes;
+  if (categoryId === MISTAKE_BOOK_QUIZ_ID) return t.quizNames.mistakeBook;
   if (categoryId === 'timed_match') return t.quizNames.timedMatch;
   if (categoryId === PRESENT_QUIZ_ID) return t.quizNames.present;
   // 29 Eylül'deki ara sürümün kimliği; geçmiş kayıtlarda kalmış olabilir.

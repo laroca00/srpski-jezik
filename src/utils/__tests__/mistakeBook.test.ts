@@ -1,5 +1,6 @@
 import type { QuizAnswerRecord, QuizQuestion, QuizQuestionType } from '@/types/quiz';
 import { INITIAL_VOCABULARY } from '@data/initialData';
+import { buildQuizOptions, generateQuizGroups } from '@services/quizService';
 import {
   collectSessionMistakes,
   groupMistakes,
@@ -228,6 +229,13 @@ describe('hata defteri — birleştirme, sınır, gruplama, quiz', () => {
     expect(stored.question.options).toEqual(['kuću', 'kuća', 'kući', 'kućom']);
   });
 
+  it('doğru/yanlış sorusunun düğme sırası karışmaz', () => {
+    const stored = entry('k', 'vocabulary', 1, 1, 'true_false');
+    stored.question = { ...stored.question, options: ['Doğru', 'Yanlış'], correctAnswer: 'Yanlış' };
+    const group = replayQuestion(stored, 0, () => undefined, (options) => [...options].reverse());
+    expect(group.questions[0].options).toEqual(['Doğru', 'Yanlış']);
+  });
+
   it('listede olmayan kelime (harf sorusu) kayıttaki gibi kalır', () => {
     const letter = { ...KUCA, id: 'letter_ж', serbian: 'Ж' };
     const stored = entry('k', 'alphabet', 1, 1, 'letter_to_latin');
@@ -252,5 +260,28 @@ describe('hata defteri — kayıt biçimi', () => {
     ['doğru cevapsız', JSON.stringify({ ...question('q', 'accusative'), correctAnswer: 3 })],
   ])('%s → null', (_label, json) => {
     expect(parseStoredQuestion(json)).toBeNull();
+  });
+});
+
+describe('hata defteri — gerçek sorularla', () => {
+  // Üretici değişir de soru JSON'a sığmayan bir alan (fonksiyon, Date) alırsa burada görünür.
+  it('karışık quizin ve konu testlerinin her sorusu kayıttan aynen geri okunur', () => {
+    const seen = new Set<QuizQuestionType>();
+    const sources = [
+      generateQuizGroups(INITIAL_VOCABULARY, buildQuizOptions(INITIAL_VOCABULARY, 'both', { language: 'tr' })),
+      generateQuizGroups(INITIAL_VOCABULARY, buildQuizOptions(INITIAL_VOCABULARY, 'latin', { language: 'en', level: 5 })),
+      generateQuizGroups([], { language: 'tr', grammarQuiz: 'Accusative' }),
+      generateQuizGroups([], { language: 'en', grammarQuiz: 'Negation' }),
+      generateQuizGroups([], { language: 'tr', grammarQuiz: 'Alphabet' }),
+    ];
+    for (const groups of sources) {
+      for (const group of groups) {
+        for (const q of group.questions) {
+          seen.add(q.type);
+          expect(parseStoredQuestion(JSON.stringify(q))).toEqual(q);
+        }
+      }
+    }
+    expect(seen.size).toBeGreaterThan(5);
   });
 });
