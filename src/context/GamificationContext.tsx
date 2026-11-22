@@ -39,6 +39,8 @@ interface GamificationContextValue {
   rewardHeart: (reason: 'practice' | 'ad') => Promise<void>;
   /** Geri sayım dolunca (ya da ekran açılınca) dolumları uygular. */
   refreshHearts: () => Promise<void>;
+  /** Canları sunucudan tazeler ve sunucuya ulaşılıp ulaşılamadığını döner (ders başlatmadan önce). */
+  checkServer: () => Promise<boolean>;
   isLoading: boolean;
   /** Bir quiz/flashcard oturumu bittikten sonra çağrılır — XP/seviye/streak'i veritabanından yeniden okur + başarımları senkronlar. */
   refresh: () => Promise<void>;
@@ -101,6 +103,12 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
 
   const refreshHearts = useCallback(async () => {
     applyHearts(await getHearts());
+  }, [applyHearts]);
+
+  const checkServer = useCallback(async () => {
+    const view = await getHearts();
+    applyHearts(view);
+    return view.online;
   }, [applyHearts]);
 
   const spendHeart = useCallback(async () => {
@@ -189,6 +197,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
       spendHeart,
       rewardHeart,
       refreshHearts,
+      checkServer,
       isLoading,
       refresh,
       completeActivity,
@@ -213,6 +222,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
       spendHeart,
       rewardHeart,
       refreshHearts,
+      checkServer,
       isLoading,
       refresh,
       completeActivity,
