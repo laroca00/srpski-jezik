@@ -51,3 +51,18 @@ Karar (22 Kasım 2026, sahip): **sunucu olmadan mağazaya çıkılmaz.** Kapalı
 2. Supabase CLI ile bağlanmak için erişim token'ı (`supabase login`) bu makinede yapılır; şema `supabase/migrations/` altında repoda tutulur.
 3. 2. aşama için: Google Cloud'da hizmet hesabı + Play Console'da API erişimi (adımlar o aşamada yazılır).
 4. 1. aşamadaki reklam ödülü için: AdMob hesabı ve ödüllü reklam biriminde SSV geri çağrı URL'si.
+
+## Aşama 1 durumu (22 Kasım)
+
+Yapıldı (`feat/server-hearts`): `supabase/migrations/20261122090000_hearts_usage.sql`, `services/serverService.ts` (anonim oturum, cihaz anahtarı, RPC, çevrimdışı kuyruk, önbellek), `utils/serverSnapshot.ts` (saf, testli), `OfflinePanel`, ders ekranında bağlantı kontrolü.
+
+- **Cihaz anahtarı:** `android:` / `ios:` + SHA-512(`fica:` + Android ID / IDFV) ilk 32 bayt. Ham kimlik sunucuya gitmez. iOS'ta IDFV, aynı geliştiricinin son uygulaması silinince değişir; iOS'ta sıfırlama hilesi bu yüzden tam kapanmaz (Android'de kapanır).
+- **Zamanlar epoch ms:** SQL zamanları `bigint` milisaniye döner; Postgres ISO metni mikrosaniyeli, Hermes `Date.parse`'ına güvenilmedi.
+- **Sayaç günü sunucunun günü:** `PremiumContext` sayacı artık cihaz gününe göre sıfırlamıyor (eskiden `usageForDay(usage, todayKey)` saati ileri alınca sayacı sıfırlıyordu).
+- **Çevrimdışı kuyruk:** oturum ortasında bağlantı koparsa harcanan can / biten ders / konuşma `server.pending`'e yazılır, sonraki çağrıdan önce tek tek iletilir. Ödül kuyruğa alınmaz. "Verileri sıfırla" kuyruğu da siler (bilinen küçük açık: oturum ortasında çevrimdışı harcanan can sıfırlamayla kaybolur).
+- **Sunucu sınamaları** (anonim kullanıcı olarak REST üzerinden, 22 kontrol + saat dilimi): 5 canla başlama, harcama/dolum anı 4 sa, pratik/reklam ödülü, 2 dk reklam aralığı, ders/konuşma sayacı ve üst sınırı, saat dilimi değişikliği 20 saatte bir (Pago Pago → İstanbul reddi), can 0 altına inmez, tablolara doğrudan okuma/yazma/güncelleme 403, yardımcı fonksiyon 403, girişsiz 401, yeni anonim hesap + aynı cihaz aynı durumu görür.
+- **Emülatörde (Pixel_7, debug):** yanlış cevap canı sunucuda düşürdü; `pm clear` sonrası can yine 4; cihaz saati 2 gün ileri alınınca can 4 ve geri sayım "3 sa 58 dk" (sunucu saatine göre); uçak modunda kategori quizi `OfflinePanel` gösterdi.
+- **Cihazda görülmedi:** kelime dersinde "Derse başla" uyarısı (yeni kurulumda kelime dersleri kilitli), çevrimdışı kuyruğun bağlantı gelince iletilmesi, reklam ödülünün sunucu sınırına takılınca panelde ne gösterdiği, iPhone.
+- **Expo Go:** yeni native modül yok (`expo-application` zaten Expo Go'da); Expo Go'da cihaz kimliği Expo Go'nun Android ID'si olur, yani Expo Go'daki tüm projeler aynı cihaz anahtarını paylaşır (yalnızca geliştirme).
+
+Kalan (aşama 1b): AdMob SSV ile reklam ödülü; seri sunucuya (aşama 4 ile).

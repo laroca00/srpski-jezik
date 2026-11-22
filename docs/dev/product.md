@@ -18,6 +18,8 @@ Hedef kitle Türkçe, İngilizce ya da ikisini birden bilen öğrenciler. **Hesa
 - Rota parametresine çevrilmiş metin konmaz (dil değişince bayat kalır): Quiz rotasındaki `categoryName` bu yüzden kaldırıldı, Flashcard başlığı `lessonId`'den okunur.
 - Konsol logları ve kod yorumları Türkçe kalır (geliştiriciye yönelik).
 
+> **22 Kasım:** canlar ve ücretsiz günlük sayaçlar sunucuda (bkz. [server.md](server.md)). Ücretsiz kullanıcı ders/quiz için internete bağlı; Pro çevrimdışı çalışır.
+
 ## Seri Koruma ve Haftalık Özet
 
 Seri kuralı saf olarak `utils/streak.ts`'te, `gamificationService` yalnızca okur/uygular/yazar:
