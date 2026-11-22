@@ -1321,6 +1321,33 @@ export const tr = {
     toCyrillic: 'Bu Latin harfin Kiril karşılığı hangisi?',
   },
 
+  placement: {
+    introTitle: 'Biraz Sırpça biliyor musun?',
+    introBody:
+      'Kısa bir testle bildiğin üniteleri atlayabilirsin. En fazla 20 soru, kolaydan zora. İkinci yanlışta test biter ve oradan başlarsın.',
+    retakeBody:
+      'Testi yeniden yapabilirsin. Daha düşük bir sonuç, tamamladığın dersleri geri almaz.',
+    lastResult: (order: number | null) => (order === null ? 'Son sonuç: baştan başla' : `Son sonuç: ${order}. üniteden başla`),
+    know: 'Biraz Sırpça biliyorum',
+    fromStart: 'Baştan başla',
+    startTest: 'Testi başlat',
+    back: 'Geri dön',
+    exit: 'Testi bırak',
+    questionOf: (current: number, total: number) => `Soru ${current} / ${total}`,
+    resultStartTitle: 'Baştan başlıyorsun',
+    resultStartBody: 'İlk ünite alfabe ve selamlaşmayla başlar. Bildiğin yerleri hızlı geçersin.',
+    resultTitle: (order: number) => `${order}. üniteden başlıyorsun`,
+    resultBody: (count: number) =>
+      `İlk ${count} ünitenin dersleri testle geçildi olarak işaretlendi. Onlara istediğin zaman dönebilirsin.`,
+    resultUnit: (order: number, title: string) => `${order}. ünite: ${title}`,
+    toLessons: 'Derslere geç',
+    saving: 'Kaydediliyor',
+    saveFailed: 'Sonuç kaydedilemedi. Testi Ayarlar\'dan yeniden yapabilirsin.',
+    settingsRow: 'Seviye testi',
+    settingsNotTaken: 'Yapılmadı',
+    settingsMeta: (order: number | null) => (order === null ? 'Baştan' : `${order}. üniteden`),
+  },
+
   grammarTest: {
     title: 'Konuyu test et',
     subtitle: (count: number) => `${count} soru. Ders test bitince tamamlanır.`,

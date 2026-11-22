@@ -7,6 +7,7 @@ import { BottomTabNavigator } from './BottomTabNavigator';
 import { SplashScreen } from '@screens/SplashScreen';
 import { StartupErrorScreen } from '@screens/StartupErrorScreen';
 import { OnboardingScreen } from '@screens/OnboardingScreen';
+import { PlacementFlow } from '@components/placement/PlacementFlow';
 import { AchievementUnlockOverlay } from '@components/AchievementUnlockOverlay';
 import { CelebrationOverlay } from '@components/CelebrationOverlay';
 import { initializeDatabase } from '@services/databaseService';
@@ -98,6 +99,9 @@ function AppContent() {
   const [status, setStatus] = useState<StartupStatus>('loading');
   const [startupError, setStartupError] = useState<unknown>(null);
   const [needsOnboarding, setNeedsOnboarding] = useState(false);
+  // Yalnızca tanıtımı az önce bitiren kurulumda: isteğe bağlı seviye testi.
+  // Kalıcı değil; uygulama burada kapanırsa test Ayarlar'dan yapılır.
+  const [offerPlacement, setOfferPlacement] = useState(false);
 
   // Senkron setState çağrısı YOK — effect'in kendisi sadece bu promise
   // zincirini kurar, setState'ler .then()/.catch() içinde (yani effect'in
@@ -140,25 +144,35 @@ function AppContent() {
   const handleOnboardingComplete = useCallback((choices: OnboardingChoices) => {
     completeOnboarding(choices)
       .catch((error) => console.warn('Tanıtım durumu kaydedilemedi:', error))
-      .finally(() => setNeedsOnboarding(false));
+      .finally(() => {
+        setOfferPlacement(true);
+        setNeedsOnboarding(false);
+      });
   }, []);
 
   if (status === 'loading') return <SplashScreen />;
   if (status === 'error') return <StartupErrorScreen error={startupError} onRetry={handleRetry} />;
   if (needsOnboarding) return <OnboardingScreen onComplete={handleOnboardingComplete} />;
 
+  // Seviye testi SettingsProvider'ın içinde (Sırpça metin alfabe tercihini okur),
+  // GamificationProvider'dan ÖNCE: test bitince tamamlanan dersler, sağlayıcı
+  // mount olurken ilk okumada görünür.
   return (
     <SettingsProvider>
-      <PremiumProvider>
-        <GamificationProvider>
-          <NavigationContainer ref={navigationRef}>
-            <BottomTabNavigator />
-          </NavigationContainer>
-          <CelebrationOverlay />
-          <AchievementUnlockOverlay />
-          <ReminderSync />
-        </GamificationProvider>
-      </PremiumProvider>
+      {offerPlacement ? (
+        <PlacementFlow entry="onboarding" onDone={() => setOfferPlacement(false)} />
+      ) : (
+        <PremiumProvider>
+          <GamificationProvider>
+            <NavigationContainer ref={navigationRef}>
+              <BottomTabNavigator />
+            </NavigationContainer>
+            <CelebrationOverlay />
+            <AchievementUnlockOverlay />
+            <ReminderSync />
+          </GamificationProvider>
+        </PremiumProvider>
+      )}
     </SettingsProvider>
   );
 }

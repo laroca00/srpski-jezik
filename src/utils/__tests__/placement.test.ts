@@ -2,6 +2,7 @@ import { UNITS } from '@data/lessonData';
 import {
   bandQuestionSources,
   placementProgress,
+  placementStartUnitId,
   placementUnitId,
   PLACEMENT_BANDS,
   PLACEMENT_QUESTIONS_PER_BAND,
@@ -92,5 +93,26 @@ describe('seviye testi — kuşaklar müfredatla uyumlu', () => {
     expect(bandQuestionSources({ unitIds: ['x'], grammar: [] }, true)).toEqual(['vocabulary', 'vocabulary']);
     expect(bandQuestionSources({ unitIds: ['x'], grammar: ['Dative'] }, false)).toEqual(['grammar', 'grammar']);
     expect(bandQuestionSources({ unitIds: ['x'], grammar: [] }, false)).toEqual([]);
+  });
+});
+
+describe('seviye testi — sonuç ekranındaki başlangıç ünitesi', () => {
+  const ids = UNITS.map((unit) => unit.id);
+
+  it('yerleştirme yoksa ilk üniteden başlanır', () => {
+    expect(placementStartUnitId(null, ids)).toBe('u1');
+  });
+
+  it('yerleştirilen ünitenin bir sonrası', () => {
+    expect(placementStartUnitId('u3', ids)).toBe('u4');
+    expect(placementStartUnitId('u11', ids)).toBe('u12');
+    // Bütün test geçilince rol yapma ünitesi kalır.
+    expect(placementStartUnitId('u32', ids)).toBe('u33');
+  });
+
+  it('son ünite ya da bilinmeyen ünite: başlangıç yok', () => {
+    expect(placementStartUnitId('u33', ids)).toBeNull();
+    expect(placementStartUnitId('u999', ids)).toBeNull();
+    expect(placementStartUnitId(null, [])).toBeNull();
   });
 });

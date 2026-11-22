@@ -119,3 +119,15 @@ export function bandQuestionSources(band: PlacementBand, hasVocabulary: boolean)
   if (hasGrammar) return ['grammar', 'grammar'];
   return [];
 }
+
+/**
+ * Sonuç ekranında "N. üniteden başlıyorsun": yerleştirilen ünitenin bir
+ * sonrası. Yerleştirme yoksa (null) ilk ünite. Yerleştirilen ünite listede
+ * yoksa ya da son üniteyse null (gösterilecek bir başlangıç yok).
+ */
+export function placementStartUnitId(placedUnitId: string | null, unitIds: readonly string[]): string | null {
+  if (placedUnitId === null) return unitIds[0] ?? null;
+  const index = unitIds.indexOf(placedUnitId);
+  if (index < 0) return null;
+  return unitIds[index + 1] ?? null;
+}

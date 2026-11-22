@@ -1309,6 +1309,33 @@ export const en: Messages = {
     toCyrillic: 'Which Cyrillic letter matches this Latin letter?',
   },
 
+  placement: {
+    introTitle: 'Do you know some Serbian?',
+    introBody:
+      'A short test lets you skip the units you already know. At most 20 questions, from easy to hard. The test ends at the second mistake and you start from there.',
+    retakeBody:
+      'You can take the test again. A lower result does not undo lessons you have completed.',
+    lastResult: (order: number | null) => (order === null ? 'Last result: start from the beginning' : `Last result: start at unit ${order}`),
+    know: 'I know some Serbian',
+    fromStart: 'Start from the beginning',
+    startTest: 'Start the test',
+    back: 'Go back',
+    exit: 'Leave the test',
+    questionOf: (current: number, total: number) => `Question ${current} of ${total}`,
+    resultStartTitle: 'You start from the beginning',
+    resultStartBody: 'The first unit begins with the alphabet and greetings. You will move quickly through what you know.',
+    resultTitle: (order: number) => `You start at unit ${order}`,
+    resultBody: (count: number) =>
+      `The lessons of the first ${count} units are marked as passed by the test. You can go back to them any time.`,
+    resultUnit: (order: number, title: string) => `Unit ${order}: ${title}`,
+    toLessons: 'Go to lessons',
+    saving: 'Saving',
+    saveFailed: 'The result could not be saved. You can take the test again from Settings.',
+    settingsRow: 'Placement test',
+    settingsNotTaken: 'Not taken',
+    settingsMeta: (order: number | null) => (order === null ? 'From the start' : `From unit ${order}`),
+  },
+
   grammarTest: {
     title: 'Test yourself',
     subtitle: (count: number) => `${count} questions. The lesson is complete when you finish.`,

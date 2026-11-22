@@ -6,6 +6,7 @@ import { SettingsGoalScreen } from '@screens/SettingsGoalScreen';
 import { SettingsReminderScreen } from '@screens/SettingsReminderScreen';
 import { SettingsAudioScreen } from '@screens/SettingsAudioScreen';
 import { SettingsPrivacyScreen } from '@screens/SettingsPrivacyScreen';
+import { PlacementScreen } from '@screens/PlacementScreen';
 import { fontFamily, fontSize } from '@design/typography';
 import { useThemeColors } from '@context/ThemeContext';
 import { useT } from '@context/LocaleContext';
@@ -34,6 +35,7 @@ export function SettingsStackNavigator() {
       <Stack.Screen name="SettingsReminder" component={SettingsReminderScreen} options={{ title: t.settings.reminder.section }} />
       <Stack.Screen name="SettingsAudio" component={SettingsAudioScreen} options={{ title: t.settings.audio.section }} />
       <Stack.Screen name="SettingsPrivacy" component={SettingsPrivacyScreen} options={{ title: t.legal.section }} />
+      <Stack.Screen name="SettingsPlacement" component={PlacementScreen} options={{ headerShown: false }} />
     </Stack.Navigator>
   );
 }

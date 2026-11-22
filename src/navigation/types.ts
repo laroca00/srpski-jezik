@@ -121,6 +121,8 @@ export type SettingsStackParamList = {
   SettingsReminder: undefined;
   SettingsAudio: undefined;
   SettingsPrivacy: undefined;
+  /** Seviye testini yeniden yapma (tam ekran, sekme çubuğu gizli). */
+  SettingsPlacement: undefined;
 };
 
 export type MainTabParamList = {

@@ -136,14 +136,19 @@ Kelime, en az bir kez yanlış cevaplandıysa ya da atlandıysa zayıftır; **ar
 - **Bilinen sınır:** açıklama ve Doğru/Yanlış etiketleri sorunun kaydedildiği arayüz dilinde saklanır. Kullanıcı dili değiştirirse eski satırlar eski dilde görünür (yeni yanlışlar yeni dilde). Açıklamaları dilden bağımsız saklamak her soru üreticisini değiştirmek demekti; nadir bir durum için değmedi.
 - Oturum sonunda `useExerciseSession` öteki kayıtlarla birlikte `recordMistakeBook` çağırır; sorular oturum durumundaki öğelerden toplanır (tekrar kopyaları aynı soru nesnesi). Defter quizi soruları hazır gruplar olarak `ExerciseSession`'a verilir (`groups` prop'u).
 
-## Seviye Testi (22 Kasım 2026, saf katman; ekran sonraki tur)
+## Seviye Testi (22 Kasım 2026)
 
-`utils/placement.ts` (puanlama) + `placementService` (soru seçimi, sonucu uygulama). Ekran ve onboarding / Ayarlar girişleri henüz yok.
+`utils/placement.ts` (puanlama) + `placementService` (soru seçimi, sonucu uygulama) + `components/placement/PlacementFlow.tsx` (giriş → test → sonuç; onboarding sonrası ve Ayarlar > Seviye testi aynı akışı kullanır).
 
 - **Kuşaklar elle yazıldı:** u1-u32 on kuşağa bölündü, sınırlar dilbilgisi konularının geldiği yerde (u1-3 alfabe + prezent, u4-6 cinsiyet / akuzatif / geçmiş zaman, u7-9 sıfat, u10-11 lokativ, u12-13 genitiv + instrumental, u14-17 datif, u18-21 ve u22-27 yalnızca kelime, u28-30 vokativ / gelecek / zamir, u31-32 sayı + olumsuzluk). 33. ünite (rol yapma) teste girmez, açık kalır. Test, kuşakların müfredatı boşluksuz kapladığını ve dilbilgisi listelerinin derslerle aynı olduğunu sabitler: müfredata ünite eklenirse test kırılır ve kuşak elle güncellenir.
 - **Her kuşaktan 2 soru (toplam 20):** kelimesi ve dilbilgisi olan kuşakta önce bir kelime (anlam, iki yönde), sonra bir dilbilgisi sorusu; yalnızca biri varsa ikisi de ondan, iki dilbilgisi sorusu iki ayrı konudan. Yalnızca şıklı ve sessiz tipler: yazma ve ses yok (onboarding sonunda klavye / ses beklemek testi uzatır), Doğru/Yanlış yok (yarı yarıya tahminle geçilir).
 - **İkinci yanlışta durur.** Bir dikkatsizlik hoş görülür. Yerleştirme, ikinci yanlıştan önce bütün soruları cevaplanmış kuşakların sonuna kadardır; ikinci yanlışın geldiği kuşak geçilmez. Durum tutulmaz, cevap listesinden hesaplanır (`placementProgress`).
 - **Sonuç:** geçilen son kuşağın son ünitesine kadar dersler ünite sınavındaki gibi `completeLessonsThroughUnit` ile tamamlanır. "Testle geçildi" ayrı bir ders durumu olarak SAKLANMIYOR (şema değişikliği isterdi, ünite sınavı da ayırmıyor); sonuç `settings`'te `placement.result` (`unitId`, tarih) olarak durur, Ayarlar'da gösterilecek. Test yeniden yapılınca daha düşük sonuç ilerlemeyi geri almaz.
+- **Ekran oturum motorunu KULLANMAZ** (06:00 turu): `useExerciseSession` yanlışı kuyruğun sonuna ekler, can düşer, XP / kelime istatistiği / hata defteri yazar. Seviye testi hiçbirini yapmaz; `ChoiceExercise` + `CheckFooter` doğrudan kullanılır, ekran yalnızca doğru/yanlış listesini büyütür, `placementProgress` "bitti" deyince sonuç uygulanır. Geri bildirim paneli yine görünür: yanlışın doğrusu gösterilsin, test de bir şey öğretsin.
+- **Onboarding girişi kalıcı değil:** tanıtımı az önce bitiren kurulumda, ana uygulamadan önce "Biraz Sırpça biliyor musun?" (Biraz Sırpça biliyorum / Baştan başla). `RootNavigator`'da `SettingsProvider`'ın içinde (Sırpça metin alfabe tercihini okur) ama `GamificationProvider`'dan önce: tamamlanan dersler sağlayıcının ilk okumasında görünür. Uygulama tam bu ekranda kapanırsa teklif kaybolur; test Ayarlar'dan yapılır (ayrı bir "teklif gösterildi" kaydı gereksiz bulundu).
+- **Testi bırakmak (×) sonuç uygulamaz:** onay sorulmaz, hiçbir ders tamamlanmaz, `placement.result` yazılmaz. Yarım test bir sonuç değildir.
+- **Ayarlar > Seviye testi:** satırın değeri son sonucun başlangıç ünitesi ("12. üniteden") ya da "Yapılmadı". Ekran tam ekran (`FULLSCREEN_ROUTES`, sekme çubuğu Kontrol Et'i örtmesin); sonuç uygulanınca `refresh()` ile `dataVersion` artar, Dersler sekmesi tazelenir.
+- **Sonuç ekranı "N. üniteden başlıyorsun":** yerleştirilen ünitenin bir sonrası (`placementStartUnitId`); bütün test geçilirse 33. ünite (Razgovori). Hiç kuşak geçilmezse "Baştan başlıyorsun".
 
 ## 482 Kelimelik Liste (14-16. üniteler)
 
