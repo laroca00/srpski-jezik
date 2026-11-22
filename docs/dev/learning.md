@@ -136,6 +136,15 @@ Kelime, en az bir kez yanlış cevaplandıysa ya da atlandıysa zayıftır; **ar
 - **Bilinen sınır:** açıklama ve Doğru/Yanlış etiketleri sorunun kaydedildiği arayüz dilinde saklanır. Kullanıcı dili değiştirirse eski satırlar eski dilde görünür (yeni yanlışlar yeni dilde). Açıklamaları dilden bağımsız saklamak her soru üreticisini değiştirmek demekti; nadir bir durum için değmedi.
 - Oturum sonunda `useExerciseSession` öteki kayıtlarla birlikte `recordMistakeBook` çağırır; sorular oturum durumundaki öğelerden toplanır (tekrar kopyaları aynı soru nesnesi). Defter quizi soruları hazır gruplar olarak `ExerciseSession`'a verilir (`groups` prop'u).
 
+## Seviye Testi (22 Kasım 2026, saf katman; ekran sonraki tur)
+
+`utils/placement.ts` (puanlama) + `placementService` (soru seçimi, sonucu uygulama). Ekran ve onboarding / Ayarlar girişleri henüz yok.
+
+- **Kuşaklar elle yazıldı:** u1-u32 on kuşağa bölündü, sınırlar dilbilgisi konularının geldiği yerde (u1-3 alfabe + prezent, u4-6 cinsiyet / akuzatif / geçmiş zaman, u7-9 sıfat, u10-11 lokativ, u12-13 genitiv + instrumental, u14-17 datif, u18-21 ve u22-27 yalnızca kelime, u28-30 vokativ / gelecek / zamir, u31-32 sayı + olumsuzluk). 33. ünite (rol yapma) teste girmez, açık kalır. Test, kuşakların müfredatı boşluksuz kapladığını ve dilbilgisi listelerinin derslerle aynı olduğunu sabitler: müfredata ünite eklenirse test kırılır ve kuşak elle güncellenir.
+- **Her kuşaktan 2 soru (toplam 20):** kelimesi ve dilbilgisi olan kuşakta önce bir kelime (anlam, iki yönde), sonra bir dilbilgisi sorusu; yalnızca biri varsa ikisi de ondan, iki dilbilgisi sorusu iki ayrı konudan. Yalnızca şıklı ve sessiz tipler: yazma ve ses yok (onboarding sonunda klavye / ses beklemek testi uzatır), Doğru/Yanlış yok (yarı yarıya tahminle geçilir).
+- **İkinci yanlışta durur.** Bir dikkatsizlik hoş görülür. Yerleştirme, ikinci yanlıştan önce bütün soruları cevaplanmış kuşakların sonuna kadardır; ikinci yanlışın geldiği kuşak geçilmez. Durum tutulmaz, cevap listesinden hesaplanır (`placementProgress`).
+- **Sonuç:** geçilen son kuşağın son ünitesine kadar dersler ünite sınavındaki gibi `completeLessonsThroughUnit` ile tamamlanır. "Testle geçildi" ayrı bir ders durumu olarak SAKLANMIYOR (şema değişikliği isterdi, ünite sınavı da ayırmıyor); sonuç `settings`'te `placement.result` (`unitId`, tarih) olarak durur, Ayarlar'da gösterilecek. Test yeniden yapılınca daha düşük sonuç ilerlemeyi geri almaz.
+
 ## 482 Kelimelik Liste (14-16. üniteler)
 
 18 Kasım 2026'da liste 362 → **482** kelimeye çıktı: 6 yeni kategori, her biri 20 isim — `home` (ev, eşyalar, komšija), `animals`, `nature`, `countries` (ülkeler, şehirler, milliyetler, jezik, pasoš), `freetime` (spor, müzik, etkinlikler), `city` (taşıtlar, şehir yerleri, yol). Müfredatta **14. Ev ve Doğa, 15. Hayvanlar ve Boş Zaman, 16. Dünya ve Şehir** (her ünite 6 kelime dersi + tekrar; toplam 100 ders). Sona eklendikleri için mevcut ilerleme kilitlenmez.
