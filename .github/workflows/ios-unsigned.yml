@@ -4,8 +4,6 @@ name: iOS unsigned IPA
 
 on:
   workflow_dispatch:
-  push:
-    branches: [chore/ios-unsigned-build] # GEÇİCİ: main öncesi deneme
 
 concurrency:
   group: ios-unsigned

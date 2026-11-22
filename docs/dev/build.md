@@ -36,7 +36,8 @@ npx expo run:android --device Pixel_7         # derle + kur + Metro'yu başlat
 
 `.github/workflows/ios-unsigned.yml` macOS runner'da imzasız bir `Fica-unsigned.ipa` üretir. Yalnızca elle tetiklenir: GitHub → Actions → "iOS unsigned IPA" → Run workflow (ya da `gh workflow run ios-unsigned.yml --ref <dal>`). Çıktı run sayfasında artifact olarak 14 gün durur.
 
-- **Maliyet:** repo private; macOS dakikası bedava kotadan 10 kat düşer. Bir derleme ~20-30 dk, yani ayda birkaç derleme. Pod cache ikinci derlemeyi kısaltır.
+- **Maliyet:** repo private; macOS dakikası bedava kotadan 10 kat düşer. İlk derleme 6,5 dk sürdü (22 Kasım), yani kota ~30 derlemeye yeter. Pod cache sonrakileri kısaltır.
+- **Proje adı `Fia`:** prebuild "Fića"daki ć'yi atıyor; scheme ve `.app` adı `Fia`. Workflow adı prebuild çıktısından okur, sabit yazma. Ana ekranda görünen ad yine "Fića".
 - **Kurulum:** Windows'ta Sideloadly (ya da AltStore) IPA'yı bedava Apple ID ile yeniden imzalar. İmza 7 gün geçerli; aynı anda en fazla 3 sideload uygulama. iOS 16+ için Ayarlar → Gizlilik ve Güvenlik → Geliştirici Modu açık olmalı.
 - **Ne çalışmaz:** push entitlement (`aps-environment`) bedava hesapta yok; imzasız derleme entitlement gömmediği için sorun çıkarmaz, yerel bildirimler çalışır. `expo-iap` StoreKit satın alması çalışmaz; Pro aktivasyon koduyla açılır. AdMob test kimliğiyle test reklamı gösterir.
 - Release derlemesi JS'i gömer: Metro ve aynı Wi-Fi gerekmez, Expo Go'dan farkı bu.
