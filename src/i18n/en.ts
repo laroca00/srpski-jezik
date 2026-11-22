@@ -623,6 +623,13 @@ export const en: Messages = {
       body: 'Pro removes ads and makes lessons and hearts unlimited.',
       cta: 'See Pro',
     },
+    offline: {
+      title: 'Connect to the internet',
+      body: 'On the free plan your hearts and daily lessons are kept on our server, so lessons and quizzes need a connection. Grammar, the dictionary and reading work offline. Pro works offline.',
+      retry: 'Try again',
+      upgrade: 'Work offline with Pro',
+      exit: 'Close',
+    },
     lessonLimit: {
       title: "You've used today's free lessons",
       body: (limit: number) => `The free plan includes ${limit} lessons a day; they reset tomorrow. Practice is always free.`,

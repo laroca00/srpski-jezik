@@ -11,8 +11,10 @@ import type { Messages } from '@/i18n';
  * - Pratik oturumunu bitirmek +1 can verir (bkz. PRACTICE_HEART_REWARD):
  *   can bitince uygulama kilitlenmez, kullanıcı tekrar yaparak geri kazanır.
  *
- * Sunucu yok, zaman cihazın saatinden okunur; saati ileri almak hile yapar.
- * Tek kişilik, çevrimdışı bir uygulamada bu bilinçli olarak kabul edildi.
+ * Yetkili kopya sunucuda (supabase/migrations/*_hearts_usage.sql, 22 Kasım):
+ * dolum sunucu saatiyle hesaplanır, cihaz saatini ileri almak can vermez.
+ * Buradaki fonksiyonlar kuralın istemci tarafı tanımı ve testleri; SQL
+ * değişirse ikisi birlikte değişir.
  */
 export const MAX_HEARTS = 5;
 export const HEART_REFILL_MS = 4 * 60 * 60 * 1000;

@@ -3,7 +3,7 @@ import { areAudioExercisesEnabled } from '@services/audioPreferenceService';
 import { useGamificationContext } from '@context/GamificationContext';
 import { useScriptPreference } from '@hooks/useScriptPreference';
 
-type Gate = 'loading' | 'ready' | 'blocked';
+type Gate = 'loading' | 'ready' | 'blocked' | 'offline';
 
 /**
  * Bir oturum başlamadan önce okunması gereken her şey: alfabe tercihi, ses
@@ -14,12 +14,17 @@ type Gate = 'loading' | 'ready' | 'blocked';
  * Can kapısı YALNIZCA başlangıçta değerlendirilir: oturum ortasında can
  * biterse bunu oturumun kendisi yönetir; kapı yeniden kapanıp oturumu
  * silmemeli.
+ *
+ * `requiresServer`: ücretsiz kullanıcı oturumu yalnızca sunucuya ulaşılabilirken
+ * başlatır (can, günlük hak ve ödül sunucuda; bkz. docs/dev/server.md). Pro
+ * için false: Pro çevrimdışı çalışır. Ulaşılamazsa kapı 'offline'.
  */
-export function useSessionPrerequisites(consumesHearts: boolean) {
-  const { hearts, refreshHearts } = useGamificationContext();
+export function useSessionPrerequisites(consumesHearts: boolean, requiresServer: boolean) {
+  const { hearts, heartsOnline, refreshHearts } = useGamificationContext();
+  const checksServer = consumesHearts || requiresServer;
   const { preference, isLoading: isScriptLoading } = useScriptPreference();
   const [audioEnabled, setAudioEnabled] = useState<boolean | null>(null);
-  const [heartsChecked, setHeartsChecked] = useState(!consumesHearts);
+  const [heartsChecked, setHeartsChecked] = useState(!checksServer);
   const [gate, setGate] = useState<Gate>('loading');
 
   useEffect(() => {
@@ -31,7 +36,7 @@ export function useSessionPrerequisites(consumesHearts: boolean) {
       .catch(() => {
         if (!cancelled) setAudioEnabled(true);
       });
-    if (consumesHearts) {
+    if (checksServer) {
       refreshHearts()
         .catch((error) => console.warn('Can okunamadı:', error))
         .finally(() => {
@@ -41,11 +46,12 @@ export function useSessionPrerequisites(consumesHearts: boolean) {
     return () => {
       cancelled = true;
     };
-  }, [consumesHearts, refreshHearts]);
+  }, [checksServer, refreshHearts]);
 
   const loaded = !isScriptLoading && audioEnabled !== null && heartsChecked;
   if (gate === 'loading' && loaded) {
-    setGate(consumesHearts && hearts <= 0 ? 'blocked' : 'ready');
+    if (requiresServer && !heartsOnline) setGate('offline');
+    else setGate(consumesHearts && hearts <= 0 ? 'blocked' : 'ready');
   }
 
   return { gate, scriptPreference: preference, audioEnabled: audioEnabled ?? true };

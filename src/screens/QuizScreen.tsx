@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { QuizStackScreenProps } from '@navigation/types';
 import { ExerciseSession } from '@components/quiz/ExerciseSession';
 import { OutOfHeartsPanel } from '@components/quiz/OutOfHeartsPanel';
+import { OfflinePanel } from '@components/premium/OfflinePanel';
 import { useVocabulary } from '@hooks/useVocabulary';
 import { useSessionPrerequisites } from '@hooks/useSessionPrerequisites';
 import { usePremium } from '@context/PremiumContext';
@@ -23,7 +24,6 @@ import type { QuizQuestionGroup } from '@/types/quiz';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
 import { useGamificationContext } from '@context/GamificationContext';
-import { PRACTICE_HEART_REWARD } from '@utils/hearts';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import type { Colors } from '@design/colors';
@@ -48,9 +48,9 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
   // İkisi de kişisel kelime listesiyle kurulur ve can harcamaz.
   const isBook = categoryId === MISTAKE_BOOK_QUIZ_ID;
   const isPractice = isHeartPractice || categoryId === MISTAKES_QUIZ_ID || isBook;
-  const { addHearts } = useGamificationContext();
+  const { rewardHeart } = useGamificationContext();
   const { isPremium } = usePremium();
-  const { gate, scriptPreference, audioEnabled } = useSessionPrerequisites(!isPractice && !isPremium);
+  const { gate, scriptPreference, audioEnabled } = useSessionPrerequisites(!isPractice && !isPremium, !isPremium);
   const [outOfHearts, setOutOfHearts] = useState(false);
 
   // Pratik kelimeleri bir kez seçilir; oturum sırasında kayıtlar değişse de
@@ -116,11 +116,11 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
         return;
       }
       if (isHeartPractice) {
-        addHearts(PRACTICE_HEART_REWARD).catch((error) => console.warn('Can eklenemedi:', error));
+        rewardHeart('practice').catch((error) => console.warn('Can eklenemedi:', error));
       }
       navigation.replace('QuizResult', { summary });
     },
-    [addHearts, isHeartPractice, navigation],
+    [rewardHeart, isHeartPractice, navigation],
   );
 
   const goPractice = useCallback(() => {
@@ -129,6 +129,10 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
   const handleExit = useCallback(() => navigation.goBack(), [navigation]);
   // Reklamla can kazanılınca aynı quiz baştan (kapı ve can yeniden değerlendirilir).
   const restart = useCallback(() => navigation.replace(route.name, route.params), [navigation, route.name, route.params]);
+
+  if (gate === 'offline') {
+    return <OfflinePanel onRetry={restart} onExit={handleExit} />;
+  }
 
   if ((gate === 'blocked' && !isPremium) || outOfHearts) {
     return <OutOfHeartsPanel duringSession={outOfHearts} onPractice={goPractice} onExit={handleExit} onHeartEarned={restart} />;

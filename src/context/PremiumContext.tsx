@@ -13,7 +13,6 @@ import {
   canStartLesson,
   isEntitlementActive,
   NO_ENTITLEMENT,
-  usageForDay,
   type DailyUsage,
   type Entitlement,
   type PaywallReason,
@@ -47,6 +46,8 @@ interface PremiumContextValue {
   endTestSubscription: () => Promise<void>;
   recordLesson: () => Promise<void>;
   recordSpeaking: (count: number) => Promise<void>;
+  /** Sayaçları sunucudan yeniden okur (ders başlamadan önce). */
+  refreshUsage: () => Promise<void>;
 }
 
 const PremiumContext = createContext<PremiumContextValue | null>(null);
@@ -59,7 +60,9 @@ const PremiumContext = createContext<PremiumContextValue | null>(null);
  */
 export function PremiumProvider({ children }: { children: ReactNode }) {
   const [entitlement, setEntitlement] = useState<Entitlement>(NO_ENTITLEMENT);
-  const [usage, setUsage] = useState<DailyUsage>(() => usageForDay(null, toLocalDateKey(new Date())));
+  // Sayaçların günü SUNUCUNUN günü: cihaz gününe göre sıfırlamak saati ileri
+  // alarak günlük hakkı yenilemeye izin verirdi.
+  const [usage, setUsage] = useState<DailyUsage>({ day: '', lessons: 0, speaking: 0 });
   const [isLoading, setIsLoading] = useState(true);
   const [paywallReason, setPaywallReason] = useState<PaywallReason | null>(null);
   // Süre ve gün kontrolü render'da saat okumasın diye: her okuma/yazma ile ve
@@ -86,8 +89,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
   const licenseActive = license?.ok === true && license.license.lastDay >= todayKey;
   const isPremium = MONETIZATION_ENABLED && (isEntitlementActive(entitlement, checkedAt) || licenseActive);
   const hasFullAccess = isPremium || !MONETIZATION_ENABLED;
-  // Gece yarısını geçen açık uygulamada dünkü sayaç bugüne taşınmasın.
-  const todayUsage = usageForDay(usage, todayKey);
+  const todayUsage = usage;
 
   const openPaywall = useCallback((reason: PaywallReason = 'generic') => {
     // Monetizasyon kapalıyken satış ekranı hiçbir yoldan açılmaz.
@@ -157,6 +159,11 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
     setCheckedAt(Date.now());
   }, []);
 
+  const refreshUsage = useCallback(async () => {
+    setUsage(await getDailyUsage());
+    setCheckedAt(Date.now());
+  }, []);
+
   const value = useMemo<PremiumContextValue>(
     () => ({
       isPremium,
@@ -177,6 +184,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       endTestSubscription: endTest,
       recordLesson,
       recordSpeaking,
+      refreshUsage,
     }),
     [
       isPremium,
@@ -194,6 +202,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       endTest,
       recordLesson,
       recordSpeaking,
+      refreshUsage,
     ],
   );
 

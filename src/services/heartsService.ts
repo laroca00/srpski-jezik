@@ -1,39 +1,31 @@
-import { getSetting, saveSetting } from './settingsService';
-import { fullHearts, gainHearts, loseHeart, resolveHearts, type HeartsState, type ResolvedHearts } from '@utils/hearts';
-
-const KEY_HEARTS = 'hearts.count';
-const KEY_ANCHOR = 'hearts.anchor';
+import { getServerState, rewardHeartOnServer, spendHeartOnServer, type ServerView } from './serverService';
 
 /**
- * Canlar settings tablosunda iki anahtar olarak durur — ayrı tablo açmaya
- * değmeyen skaler durum. Kural `utils/hearts.ts`'te; burası oku-uygula-yaz.
- * Kayıt yoksa (ilk açılış, "Verileri Sıfırla") kullanıcı tam canla başlar.
+ * Canlar sunucuda (bkz. serverService, docs/dev/server.md): dolum sunucu
+ * saatiyle hesaplanır, cihaz saatini ileri almak can vermez. Kural sunucudaki
+ * SQL'de ve `utils/hearts.ts`'te aynı.
  */
-async function readState(now: number): Promise<HeartsState> {
-  const [hearts, anchor] = await Promise.all([getSetting(KEY_HEARTS), getSetting(KEY_ANCHOR)]);
-  if (hearts === null || anchor === null) return fullHearts(now);
-  return { hearts: Number(hearts), anchor: Number(anchor) };
+export interface HeartsView {
+  hearts: number;
+  /** Bir sonraki canın geleceği an, CİHAZ saatiyle; can tamsa null. */
+  nextRefillAt: number | null;
+  /** false: sunucuya ulaşılamadı, sayı son bilinen değer. */
+  online: boolean;
 }
 
-async function writeState(state: HeartsState): Promise<void> {
-  await saveSetting(KEY_HEARTS, String(state.hearts));
-  await saveSetting(KEY_ANCHOR, String(state.anchor));
+function toHearts(view: ServerView): HeartsView {
+  return { hearts: view.hearts, nextRefillAt: view.nextRefillAt, online: view.online };
 }
 
-export async function getHearts(now: number = Date.now()): Promise<ResolvedHearts> {
-  const resolved = resolveHearts(await readState(now), now);
-  await writeState(resolved.state);
-  return resolved;
+export async function getHearts(): Promise<HeartsView> {
+  return toHearts(await getServerState());
 }
 
-export async function spendHeart(now: number = Date.now()): Promise<ResolvedHearts> {
-  const next = loseHeart(await readState(now), now);
-  await writeState(next);
-  return resolveHearts(next, now);
+export async function spendHeart(): Promise<HeartsView> {
+  return toHearts(await spendHeartOnServer());
 }
 
-export async function addHearts(amount: number, now: number = Date.now()): Promise<ResolvedHearts> {
-  const next = gainHearts(await readState(now), now, amount);
-  await writeState(next);
-  return resolveHearts(next, now);
+/** 'practice': pratik oturumu bitti; 'ad': ödüllü reklam izlendi. Günlük sınırı sunucu uygular. */
+export async function rewardHeart(reason: 'practice' | 'ad'): Promise<HeartsView> {
+  return toHearts(await rewardHeartOnServer(reason));
 }

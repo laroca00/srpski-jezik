@@ -636,6 +636,13 @@ export const tr = {
       body: 'Pro ile reklamlar kalkar, dersler ve canlar sınırsız olur.',
       cta: "Pro'yu incele",
     },
+    offline: {
+      title: 'İnternete bağlan',
+      body: 'Ücretsiz planda canların ve günlük derslerin sunucuda tutuluyor, bu yüzden ders ve quiz için bağlantı gerekiyor. Dilbilgisi, sözlük ve okuma bağlantısız da açık. Pro çevrimdışı çalışır.',
+      retry: 'Yeniden dene',
+      upgrade: 'Pro ile çevrimdışı çalış',
+      exit: 'Kapat',
+    },
     lessonLimit: {
       title: 'Bugünlük ücretsiz derslerin bitti',
       body: (limit: number) => `Ücretsiz planda günde ${limit} ders yapabilirsin; yarın yeniden açılır. Pratik ise her zaman serbest.`,

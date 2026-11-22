@@ -24,8 +24,6 @@ interface OutOfHeartsPanelProps {
   onHeartEarned: () => void;
 }
 
-/** Reklam başına kazanılan can. */
-const AD_HEART_REWARD = 1;
 
 /**
  * Can bitince kilitlenmek yerine yol gösterir: bir sonraki canın geri sayımı,
@@ -37,7 +35,7 @@ export function OutOfHeartsPanel({ duringSession, onPractice, onExit, onHeartEar
   const colors = useThemeColors();
   const { buttonVariants } = useDesignTokens();
   const styles = useThemedStyles(createStyles);
-  const { hearts, nextHeartAt, refreshHearts, addHearts } = useGamificationContext();
+  const { hearts, nextHeartAt, refreshHearts, rewardHeart } = useGamificationContext();
   const { monetizationEnabled, isPremium, openPaywall } = usePremium();
   const [adBusy, setAdBusy] = useState(false);
   const [houseAdOpen, setHouseAdOpen] = useState(false);
@@ -54,7 +52,7 @@ export function OutOfHeartsPanel({ duringSession, onPractice, onExit, onHeartEar
   }, [now, nextHeartAt, refreshHearts]);
 
   const grantHeart = async () => {
-    await addHearts(AD_HEART_REWARD);
+    await rewardHeart('ad');
     onHeartEarned();
   };
 
