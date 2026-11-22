@@ -125,6 +125,17 @@ Kelime, en az bir kez yanlış cevaplandıysa ya da atlandıysa zayıftır; **ar
 - İlerleme panelinde ilk 3 çift, `MistakesScreen`'de ilk 10. **Çiftler herkese görünür, "Hatalarını çalış" Pro** (`MISTAKES_QUIZ_ID`): çiftlerin iki tarafı + zayıf kelimeler, can harcamaz, can ödülü yok (can ödülü yalnızca Kişisel Pratik'te).
 - Sinyaller (beceri, karıştırma, konuşma) oturum sonunda tek transaction'da `recordLearningSignals` ile yazılır; can bitse de yazılır.
 
+## Hata Defteri (22 Kasım 2026)
+
+`utils/mistakeBook.ts` (saf) + `mistakeBookService` + `MistakeBookScreen` (İlerleme panelindeki "Hata defteri" kartından açılır). Yanlış cevaplanan ve atlanan **sorular** tek ekranda: soru (kök ya da kelime), verilen cevap, doğrusu, gerekçe (sorunun o anki `explanation` alanı), kaç kez yanlış; konuya göre gruplu (alfabe, kelimeler, cümle kurma, prezent, cinsiyet, sıfat, altı hâl, geçmiş / gelecek zaman, zamir, sayı, olumsuzluk, okuma-dinleme; müfredat sırasıyla).
+
+- **Zayıf kelimelerle çakışmama kararı:** zayıf kelime listesi KELİME tutar ve yeni soru üretir; defter SORU tutar ve aynı soruyu yeniden sorar. Aynı kelimenin akuzatif sorusu ile anlam sorusu defterde iki ayrı satırdır. Defter zayıf kelime sayaçlarına dokunmaz, Kişisel Pratik / "Hatalarını çalış" defteri okumaz.
+- **Anahtar:** tip + kelime + kök + iddia + doğru cevap. Soru kimliği oturuma özgü (`q_17`) olduğu için kullanılamaz; içerik anahtarı sayesinde bir hafta sonra aynı soru yeniden üretildiğinde satırla eşleşir.
+- **Defterden çıkma:** soru bir oturumda **ilk denemede** doğru bilinirse (o oturumda hiç yanlış yapılmadan) silinir; defter quizinde de, sıradan bir derste de. Yanlıştan sonra sona eklenen tekrar sorusunu bilmek silmez: doğrusu birkaç saniye önce gösterilmişti. `word_match` (blok bitince kendiliğinden doğru) ve `speak` (puanlanmaz) deftere girmez.
+- **"Bunlardan quiz"** (`MISTAKE_BOOK_QUIZ_ID`): en çok yanlış yapılan önce, eşitlikte en yeni; en fazla 12 soru; can harcamaz, can ödülü yok; ses kapalıysa sesli sorular (dikte, telaffuz, dinle-sırala, dinleyerek anlama) atlanır. Kelime güncel listeden alınır (çeviri düzeltildiyse yenisi), şıklar yeniden karışır, Doğru/Yanlış düğme sırası korunur, ders akışındaki ön kural kartı gösterilmez. Defter herkese açık, defterden quiz **Pro** — "Hatalarını çalış" ile aynı kural (sahip değiştirmek isterse tek yer: `MistakeBookScreen`).
+- **Bilinen sınır:** açıklama ve Doğru/Yanlış etiketleri sorunun kaydedildiği arayüz dilinde saklanır. Kullanıcı dili değiştirirse eski satırlar eski dilde görünür (yeni yanlışlar yeni dilde). Açıklamaları dilden bağımsız saklamak her soru üreticisini değiştirmek demekti; nadir bir durum için değmedi.
+- Oturum sonunda `useExerciseSession` öteki kayıtlarla birlikte `recordMistakeBook` çağırır; sorular oturum durumundaki öğelerden toplanır (tekrar kopyaları aynı soru nesnesi). Defter quizi soruları hazır gruplar olarak `ExerciseSession`'a verilir (`groups` prop'u).
+
 ## 482 Kelimelik Liste (14-16. üniteler)
 
 18 Kasım 2026'da liste 362 → **482** kelimeye çıktı: 6 yeni kategori, her biri 20 isim — `home` (ev, eşyalar, komšija), `animals`, `nature`, `countries` (ülkeler, şehirler, milliyetler, jezik, pasoš), `freetime` (spor, müzik, etkinlikler), `city` (taşıtlar, şehir yerleri, yol). Müfredatta **14. Ev ve Doğa, 15. Hayvanlar ve Boş Zaman, 16. Dünya ve Şehir** (her ünite 6 kelime dersi + tekrar; toplam 100 ders). Sona eklendikleri için mevcut ilerleme kilitlenmez.
