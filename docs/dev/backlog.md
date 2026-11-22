@@ -27,8 +27,8 @@
 ## Elle yapılacaklar (gece turu almaz)
 
 - Quiz cevap ekranının yeniden tasarımı (sahibiyle, cihazda bakarak).
-- Hesap + senkron (Supabase): sahibin proje açması gerekiyor.
-- Play Store iç test sürümü.
+- **Sunucu (Supabase), yayından önce zorunlu** (22 Kasım kararı): plan `docs/dev/server.md`. Sahibin Frankfurt bölgesinde proje açıp URL + anon anahtarı vermesi gerekiyor; o gelene kadar gece turu bu işe başlamaz.
+- Play Store kapalı test: sunuculu sürümle başlar (22 Kasım kararı), önce değil.
 
 ## Tamamlananlar
 
