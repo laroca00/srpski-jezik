@@ -1169,7 +1169,8 @@ export const PLURAL_OBLIQUE_MIN_FEMININE_A = 3;
 
 /**
  * Önce bir toplu çoğul instrumentalde (sa decom: *sa decima tuzağı), bir
- * ses değişimi (učenicima, zadacima), en az üç -ama, sonra geri kalanı.
+ * ses değişimi (učenicima, zadacima), en az üç -ama, sonra instrumental
+ * (kişi isimleri datifte tükenmesin), sonra geri kalanı.
  */
 function pluralObliqueQuestions(t: Messages): QuizQuestion[] {
   const isFeminineA = (id: string) => {
@@ -1180,6 +1181,9 @@ function pluralObliqueQuestions(t: Messages): QuizQuestion[] {
     { matches: (id, frame) => PLURAL_COLLECTIVE_IDS.includes(id) && frame.case === 'instrumental', limit: 1 },
     { matches: (id) => PLURAL_SIBILARIZATION_IDS.includes(id), limit: 1 },
     { matches: isFeminineA, limit: PLURAL_OBLIQUE_MIN_FEMININE_A },
+    // Instrumental kalıpları yalnızca kişi + psi alır; datif kişileri bitirmeden önce doldurulur
+    // (yoksa ~%0,5 testte 12 yerine 11 soru çıkıyordu).
+    { matches: (_id, frame) => frame.case === 'instrumental', limit: GRAMMAR_QUIZ_LENGTH },
     { matches: () => true, limit: GRAMMAR_QUIZ_LENGTH },
   ]);
 }

@@ -382,7 +382,8 @@ describe('datif / lokativ / instrumental çoğul sorusu', () => {
   it('konu testi 12 soru, her isim bir kez; toplu çoğul instrumentalde, ses değişimi ve -ama soruları var', () => {
     expect(PLURAL_OBLIQUE_QUIZ_MIX.dativeLocative + PLURAL_OBLIQUE_QUIZ_MIX.instrumental).toBe(GRAMMAR_QUIZ_LENGTH);
     const feminineA = new Set(['family_006', 'family_008', 'objects_001', 'freetime_005', 'objects_003', 'animals_002', 'schoolwork_002']);
-    for (let i = 0; i < 30; i++) {
+    // 300 tur: instrumental aşaması olmadan ~%0,5 testte 11 soru çıkıyordu (kişi isimleri datifte tükeniyor).
+    for (let i = 0; i < 300; i++) {
       const questions = generateGrammarQuiz('PluralCases', { language: 'tr' }).flatMap((group) => group.questions);
       const ids = questions.map((question) => question.word.id);
       expect(questions).toHaveLength(GRAMMAR_QUIZ_LENGTH);
