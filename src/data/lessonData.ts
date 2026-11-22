@@ -2167,6 +2167,41 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // Çoğulda sıfat uyumu. u35'in ardında: -im biçimi -ima / -ama'yı bilmeyi ister.
+    id: 'u36',
+    titleTr: 'Novi Stolovi',
+    titleEn: 'Novi Stolovi',
+    subtitleTr: 'Sıfat çoğula uyar: novi stolovi, nove knjige, nova sela; u velikim gradovima',
+    subtitleEn: 'Adjectives agree with the plural: novi stolovi, nove knjige, nova sela; u velikim gradovima',
+    icon: 'color-filter-outline',
+    color: '#3E6B4A',
+    lessons: [
+      {
+        id: 'u36_adjpl',
+        titleTr: 'Çoğulda sıfat: -i / -e / -a, -im',
+        titleEn: 'Plural Adjectives: -i / -e / -a, -im',
+        descriptionTr: 'Yalın çoğulda cinse göre -i / -e / -a, eril akuzatifte -e, datif-lokativ-instrumentalde -im; deca ile mala deca.',
+        descriptionEn: 'Nominative plural -i / -e / -a by gender, masculine accusative -e, dative-locative-instrumental -im; mala deca with deca.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'AdjectivePlural',
+      },
+      {
+        id: 'u36_l1',
+        titleTr: 'Ünite 36 Tekrarı',
+        titleEn: 'Unit 36 Review',
+        descriptionTr: 'Bu ünitenin sıfatları (nov, star, lep, dobar, zanimljiv, svež), karışık sorularda.',
+        descriptionEn: 'The adjectives of this unit (nov, star, lep, dobar, zanimljiv, svež), mixed together.',
+        kind: 'review',
+        wordIds: [
+          'adjectives_001', 'adjectives_002', 'adjectives_003', 'adjectives_004', 'adjectives_005', 'adjectives_006',
+          'adjectives_007', 'adjectives_012', 'adjectives_020', 'adjectives_022', 'qualities_014', 'qualities_015',
+          'qualities_021', 'qualities_030', 'qualities_031', 'qualities_037', 'qualities_041', 'qualities_046',
+        ],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

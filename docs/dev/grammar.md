@@ -76,6 +76,15 @@ Sırpçada isim cinsiyeti büyük ölçüde son harften okunur: ünsüz → eril
 - Ders akışında sıfat dersleri (u9_l4-l6) dilbilgisi aşaması olarak sıfat sorusu alır. Durumlardaki sıfat/zarflar (bolestan, skupo, ukusno) modüle alınmadı: 7. ünite sıfat dersinden önce.
 - Sözlükte "crvena" → Crven (dişil biçim); kelime sayfasında üç biçim + istisna notu.
 
+### Çoğulda sıfat (23 Kasım, 36. ünite "Novi Stolovi")
+
+- **Kural, istisnasız:** `agreeAdjectivePlural` — yalın çoğul eril -i, dişil -e, nötr -a; akuzatif çoğulda yalnızca eril -e (stare filmove); datif / lokativ / instrumental üç cinste -im (velikim gradovima). **Gövde dişil tekilin -a'sız hâli:** kayan a ve -ao/-eo → -l- orada zaten çözülmüş (dobra → dobri, topla → topli, teška → teški), bu yüzden 9 tekil istisnası çoğulda ek veri istemedi. Bağımsız tablo 73 sıfatın eril çoğulu + 14 sıfatın beş biçimi.
+- **Tuzak: palatalden sonra nötr TEKİL -e (loše, sveže) ama nötr ÇOĞUL hep -a** (loša, sveža jaja). Sıfatta k / g / h değişmez (jaki, dugi, tihi; isimdeki učenici gibi değil). İkisi de mutasyonla sınandı; ayrıca gövdeyi sözlük biçiminden almak (*dobari), eril akuzatifi atlamak, -ima yazmak — beşi de testi kırıyor.
+- **Soru elle seçilmiş 25 çiftle** (`ADJECTIVE_PLURAL_ITEMS`: sıfat + isim + kalıp + hâl; 10 yalın, 8 akuzatif, 7 -im). Rastgele eşleştirme yerine elle: "prljave tanjire", "vrednim učenicima" gibi doğal öbekler; kalıplar 34-35. ünitedekilerle aynı fiil ve edatlar. Soru tipi `adjective` (aynı bileşen), konu testi 5 yalın + 4 akuzatif + 3 -im, her zaman bir sveža jaja. Eril akuzatif sorusu veriden garanti (dişil/nötr akuzatif çifti 3 < 4, test sabitler; ayrı aşama gereksizdi, mutasyonda sağ kaldığı için kaldırıldı).
+- **Şıklar:** yalında üç cins + tekil (nov), akuzatifte yalın biçimler (*stari filmove), -im'de ismin ekini sıfata taşımak (*velikima gradovima), yalın ve akuzatif.
+- **Toplu ve ikil çoğullar sorulmaz:** deca / braća dişil tekil uyum alır (mala deca, Vidim malu decu, Imam dobru braću), oči / uši dişil çoğul (plave oči). Ekranda elle yazılmış dört cümle (`COLLECTIVE_ADJECTIVE_SENTENCES`); tekil akuzatif sıfat kuralı modülde olmadığı için kuraldan kurulmadı.
+- Seviye testine girmedi (u33-u36 dışarıda).
+
 ## Geçmiş Zaman (perfekat)
 
 Geçmiş zaman = **biti**'nin klitik biçimi (sam/si/je/smo/ste/su) + **radni pridev** (ortaç).
@@ -242,4 +251,4 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - **Tartışmalı, sahibine:** doğru-yanlışa dönen soruda tekil şık gösterilirse cümle ("Pomažem sestri.") dilbilgisel olarak doğru Sırpçadır ama "yanlış" sayılır; 34. ünitede de aynı ("Vidim grad."). Gerekirse çoğul sorularında tekil şık doğru-yanlışa hiç girmemeli.
 - Mutasyonla sınandı (soru katmanı): toplu çoğul aşamasını, -ama aşamasını, *-ima / *decima / *učenikima şıklarını, "üç hâl aynı" cümlesini, toplu çoğul açıklamasını, "gerçek çoğul" süzgecinin kendi-biçim istisnasını kaldırmak ve kişi kalıbına otac eklemek — dokuzu da testi kırıyor.
 - Seviye testine girmedi (u33-u35 dışarıda, u34 gibi).
-- **Kalan:** sıfat çoğul uyumu (novi stolovi, nove knjige, novim gradovima) henüz yok.
+- Sıfat çoğul uyumu: aşağıda, Sıfat Uyumu > Çoğulda sıfat.

@@ -11,8 +11,18 @@ import type {
 } from '@/types/quiz';
 import { CONJUGATIONS, PERSONS, hasConjugation } from '@data/conjugationData';
 import { GENDER_EXCEPTION_IDS, getNounGender, isPluralNoun } from '@data/nounData';
-import { ADJECTIVE_EXCEPTION_IDS, adjectiveKind, getAdjectiveForms, isAdjective, type AdjectiveNounKind } from '@data/adjectiveData';
+import {
+  ADJECTIVE_EXCEPTION_IDS,
+  ADJECTIVE_PLURAL_ITEMS,
+  adjectiveKind,
+  getAdjectiveForms,
+  isAdjective,
+  type AdjectiveNounKind,
+  type AdjectivePluralCase,
+  type AdjectivePluralItem,
+} from '@data/adjectiveData';
 import { adjectivePhrase } from '@utils/adjective';
+import { solveAdjectivePlural } from '@utils/adjectivePlural';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { ALPHABET_GROUPS, ALPHABET_LETTERS } from '@data/alphabetData';
 import { buildLetterQuestionSpec, letterAsWord, type LetterQuestionSpec } from '@utils/alphabetQuiz';
@@ -1174,6 +1184,78 @@ function pluralObliqueQuestions(t: Messages): QuizQuestion[] {
   ]);
 }
 
+/**
+ * Çoğul sıfat sorusu: "Ovo su ___ telefoni." → novi. İsim çoğulu kuraldan,
+ * sıfat biçimi `agreeAdjectivePlural`'dan; çift ve kalıp elle (adjectiveData).
+ * Şıklar: yalında üç cins + tekil (nov); akuzatifte yalın biçimler (*novi
+ * krevete); -im hâlinde yalın, akuzatif ve ismin ekini sıfata taşımak
+ * (*novima filmovima).
+ */
+export function buildAdjectivePluralQuestion(item: AdjectivePluralItem, t: Messages): QuizQuestion | null {
+  const solved = solveAdjectivePlural(item);
+  if (!solved) return null;
+  const { forms, singular, gender, answer: correctAnswer, nounText } = solved;
+  const candidates =
+    item.case === 'nominative'
+      ? [forms.nominative.m, forms.nominative.f, forms.nominative.n, singular[gender]]
+      : item.case === 'accusative'
+        ? [forms.accusative[gender], forms.nominative.m, forms.nominative.f, forms.nominative.n]
+        : [forms.oblique, `${forms.oblique}a`, forms.nominative[gender], forms.accusative[gender]];
+  const wrong = [...new Set(candidates)].filter((form) => form !== correctAnswer);
+  if (wrong.length < 2) return null;
+  const copy = t.grammar.adjectivePlural;
+  const phrase = `${correctAnswer} ${nounText}`;
+  const explanation =
+    item.case === 'oblique'
+      ? copy.oblique(phrase)
+      : item.case === 'accusative' && gender === 'm'
+        ? copy.accusative(`${forms.nominative.m} ${solved.nounNominative}`, phrase)
+        : copy.nominative(nounText, t.grammar.genderLabel[gender], phrase) +
+          (gender === 'n' && singular.n.endsWith('e') ? ` ${copy.palatal(singular.n, forms.nominative.n)}` : '');
+  return {
+    id: nextQuestionId('adjpl'),
+    type: 'adjective',
+    word: solved.adjective,
+    options: shuffle([correctAnswer, ...shuffle(wrong).slice(0, 3)]),
+    correctAnswer,
+    contextSentence: solved.template,
+    explanation,
+  };
+}
+
+/** Çoğul sıfat konu testinde her hâlden kaç soru (toplam GRAMMAR_QUIZ_LENGTH). */
+export const ADJECTIVE_PLURAL_QUIZ_MIX: Record<AdjectivePluralCase, number> = { nominative: 5, accusative: 4, oblique: 3 };
+
+/**
+ * Her hâlden ADJECTIVE_PLURAL_QUIZ_MIX kadar; önce bir palatal sonrası nötr
+ * (sveža jaja: *sveže). Eril akuzatif (stare filmove: *stari) veriden
+ * garanti: dişil/nötr akuzatif çifti, akuzatif sorusu sayısından az (test).
+ */
+function adjectivePluralQuestions(t: Messages): QuizQuestion[] {
+  const items = shuffle(ADJECTIVE_PLURAL_ITEMS);
+  const isPalatalNeuter = (item: AdjectivePluralItem) => item.adjectiveId === 'qualities_041';
+  const left: Record<AdjectivePluralCase, number> = { ...ADJECTIVE_PLURAL_QUIZ_MIX };
+  const used = new Set<AdjectivePluralItem>();
+  const questions: QuizQuestion[] = [];
+  for (const [matches, limit] of [
+    [isPalatalNeuter, 1],
+    [() => true, GRAMMAR_QUIZ_LENGTH],
+  ] as const) {
+    let taken = 0;
+    for (const item of items) {
+      if (taken >= limit || questions.length >= GRAMMAR_QUIZ_LENGTH) break;
+      if (left[item.case] <= 0 || used.has(item) || !matches(item)) continue;
+      const question = buildAdjectivePluralQuestion(item, t);
+      if (!question) continue;
+      left[item.case] -= 1;
+      used.add(item);
+      questions.push(question);
+      taken += 1;
+    }
+  }
+  return shuffle(questions);
+}
+
 /** Zamir konu testinde her türden kaç soru (toplam GRAMMAR_QUIZ_LENGTH). */
 export const PRONOUN_QUIZ_MIX: Record<PronounKind, number> = { short: 5, long: 5, order: 2 };
 
@@ -1747,6 +1829,9 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       break;
     case 'PluralCases':
       questions = pluralObliqueQuestions(t);
+      break;
+    case 'AdjectivePlural':
+      questions = adjectivePluralQuestions(t);
       break;
     case 'Dative': {
       // Kişi ve yön yarı yarıya: yalnızca "Pomažem ___" sormak "prema"yı hiç göstermezdi.

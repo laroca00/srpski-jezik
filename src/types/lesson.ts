@@ -14,7 +14,7 @@
 export type LessonKind = 'vocabulary' | 'grammar' | 'review' | 'dialogue' | 'story' | 'roleplay';
 
 /** Dilbilgisi dersinin açacağı referans ekranı (LessonsStackParamList ile aynı isimler). */
-export type GrammarRoute = 'Alphabet' | 'Conjugation' | 'Gender' | 'PastTense' | 'Accusative' | 'Adjective' | 'Locative' | 'Genitive' | 'Instrumental' | 'Dative' | 'Vocative' | 'Future' | 'Pronouns' | 'Numbers' | 'Negation' | 'Plural' | 'PluralCases';
+export type GrammarRoute = 'Alphabet' | 'Conjugation' | 'Gender' | 'PastTense' | 'Accusative' | 'Adjective' | 'Locative' | 'Genitive' | 'Instrumental' | 'Dative' | 'Vocative' | 'Future' | 'Pronouns' | 'Numbers' | 'Negation' | 'Plural' | 'PluralCases' | 'AdjectivePlural';
 
 export interface Lesson {
   id: string;

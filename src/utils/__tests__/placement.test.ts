@@ -62,7 +62,7 @@ describe('seviye testi — yerleştirme ünitesi', () => {
 describe('seviye testi — kuşaklar müfredatla uyumlu', () => {
   it('kuşaklar u1-u32 arasını boşluksuz ve sırayla kaplar; rol yapma ve çoğul üniteleri dışarıda', () => {
     const covered = PLACEMENT_BANDS.flatMap((band) => band.unitIds);
-    const expected = UNITS.map((unit) => unit.id).filter((id) => !['u33', 'u34', 'u35'].includes(id));
+    const expected = UNITS.map((unit) => unit.id).filter((id) => !['u33', 'u34', 'u35', 'u36'].includes(id));
     expect(covered).toEqual(expected);
   });
 
@@ -111,7 +111,7 @@ describe('seviye testi — sonuç ekranındaki başlangıç ünitesi', () => {
   });
 
   it('son ünite ya da bilinmeyen ünite: başlangıç yok', () => {
-    expect(placementStartUnitId('u35', ids)).toBeNull();
+    expect(placementStartUnitId('u36', ids)).toBeNull();
     expect(placementStartUnitId('u999', ids)).toBeNull();
     expect(placementStartUnitId(null, [])).toBeNull();
   });

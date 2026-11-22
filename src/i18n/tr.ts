@@ -285,6 +285,14 @@ export const tr = {
       masculine: (nom: string, voc: string) => `Eril isim hitapta -e alır (${nom} → ${voc}).`,
       irregular: (nom: string, voc: string) => `Düzensiz biçim, ezberlenir: ${nom} → ${voc}.`,
     },
+    adjectivePlural: {
+      nominative: (noun: string, gender: string, phrase: string) =>
+        `${noun} ${gender} bir ismin çoğulu. Çoğulda sıfat eril -i, dişil -e, nötr -a alır: ${phrase}.`,
+      accusative: (nominative: string, phrase: string) =>
+        `Akuzatif çoğulda eril sıfat da isim gibi -i yerine -e alır: ${nominative} → ${phrase}. Dişil ve nötr değişmez.`,
+      oblique: (phrase: string) => `Datif, lokativ ve instrumental çoğulda sıfat üç cinste de -im alır: ${phrase}. -ima isimde kalır, sıfata geçmez.`,
+      palatal: (singular: string, plural: string) => `Tekilde ${singular} olsa da nötr çoğul hep -a: ${plural}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) ${gender}${exception ? ' — sonuna bakma, istisna' : ''}: ${phrase}.`,
@@ -534,6 +542,7 @@ export const tr = {
     numbers: 'Sayı ve İsim',
     plural: 'Çoğul',
     pluralCases: 'Çoğulda Hâller',
+    adjectivePlural: 'Çoğulda Sıfat',
     negation: 'Olumsuzluk ve Soru',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
@@ -848,6 +857,7 @@ export const tr = {
       Numbers: 'dve kafe · pet stolova · sto dinara',
       Plural: 'stolovi · žene · Vidim stolove',
       PluralCases: 'u gradovima · sa prijateljima · deci',
+      AdjectivePlural: 'novi stolovi · nove knjige · u velikim gradovima',
       Negation: 'nisam · ne znam · Govoriš li?',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
@@ -1246,6 +1256,18 @@ export const tr = {
     sentencesDescription: 'Kime (datif), kimden / nerede (lokativ), kiminle (instrumental): aynı -ima / -ama.',
     pluralLabel: 'çoğul',
     obliqueLabel: 'datif · lokativ · instrumental',
+  },
+
+  adjectivePluralScreen: {
+    intro: 'Sıfat ismin çoğuluna da uyar: nov telefon → novi telefoni, nova knjiga → nove knjige, novo selo → nova sela. Gövde dişil tekilden okunur: dobra → dobri, topla → topli.',
+    nominativeTitle: 'Yalın çoğul: -i / -e / -a',
+    nominativeDescription: 'Eril -i, dişil -e, nötr -a. Tuzak: palatalden sonra nötr tekil -e alır (sveže jaje) ama nötr çoğul hep -a’dır (sveža jaja). Sıfatta k / g / h değişmez: jaki, dugi, tihi.',
+    accusativeTitle: 'Akuzatif çoğul: eril -e',
+    accusativeDescription: 'Eril isim -e alınca sıfat da -e alır: stari filmovi → Volim stare filmove. Dişil ve nötr yalınla aynı kalır.',
+    obliqueTitle: 'Datif, lokativ, instrumental: -im',
+    obliqueDescription: 'Üç hâlde ve üç cinste sıfat -im alır, isim -ima / -ama: u velikim gradovima, sa dobrim prijateljima, o zanimljivim knjigama. "*velikima" denmez.',
+    collectiveTitle: 'Ayrıca: deca, braća, oči',
+    collectiveDescription: 'Deca ve braća dişil tekil gibi uyum alır: mala deca, Vidim malu decu, sa malom decom. Oči ve uši dişil çoğuldur: plave oči.',
   },
 
   vocativeScreen: {
