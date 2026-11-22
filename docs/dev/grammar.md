@@ -216,3 +216,13 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - **Cümle sıralama soru tipi bu turda eklenmedi:** Sırpçada söz dizimi serbest ("Srpski ne znam" da doğru), kutucuk sorusu tek bir doğru sıra bekliyor; yanlış "yanlış" riski yüksek. Doğru/yanlış önermeleri konu testinde var.
 - Mutasyonla sınandı: nije yazımını bozmak, "ne"yi fiile yapıştırmak, 3. tekilde "jeste li", se'yi li'den önce almak, "da li" sorusunda se'yi fiilden sonra bırakmak, biti kısa cevabında kısa biçim ve hteti'yi kaynaşanlardan çıkarmak — yedisi de testi kırıyor.
 
+
+## Çoğul Yalın ve Akuzatif (22 Kasım 2026)
+
+"Ovo su stolovi", "Vidim stolove", "Imam dve sestre" değil — sayısız çoğul: "Volim knjige", "Deca su u parku". Kural `utils/plural.ts`, veri `data/pluralData.ts`. Kullanıcıya "A2" denmez.
+
+- **Kapsam elle tutulur** (`PLURAL_IDS`): sayılabilen 90 isim (`COUNTABLE_IDS`) + otac, muž, profesor, učenica, oko, uho. Sayılamayan (hleb, voda) ve çoğul-only (vrata) isimler yok.
+- **Kural 96 ismin 86'sını çözüyor.** -a'lı dişil ve eril (deda) → -e; ünsüzlü dişil → +i; nötr → -a (jaje → jaja da kuraldan: -et- genişlemesi çoğulda yok); akuzatif üçünde de yalınla aynı. Eril gövde **tekil genitiften** okunur (stola → stol-, zadatka → zadatk-): tek heceli (yalın tekilden sayılır) → +ovi / yumuşak ünsüzden sonra +evi (gradovi, čajevi, noževi, ključevi), çok heceli → +i. Yalında -i'den önce k / g / h → c / z / s ve "tc" → "c" (učenici, zadaci); **akuzatifte ses değişimi yok** (učenike, zadatke) — asıl tuzak bu.
+- **10 biçim veride** (`PLURAL_OVERRIDES`, wordId ile): sati (*satovi "kol saatleri" demek), dani, zubi, prsti, psi, očevi, braća / braću ve deca / decu (toplu çoğul, dişil tekil gibi çekilir: "Deca su ovde", "Vidim decu"), oči, uši (eski ikil). Test her istisnanın gerçekten gerekli olduğunu da sınar.
+- **Evro → evri / evre** kuraldan (eril, -o düşer). Tartışmaya açık değil ama sahibi bakabilir.
+- Mutasyonla sınandı: -evi'yi kaldırmak, "tc" → "c"'yi kaldırmak, ses değişimini kaldırmak, akuzatife ses değişimi uygulamak, tek heceli dalı kaldırmak, genitif istisnasını yok saymak, heceyi gövdeden saymak, -a'lı erili dişil saymamak, pas ve brat istisnalarını silmek — onu da testi kırıyor.
