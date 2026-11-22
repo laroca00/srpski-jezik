@@ -34,6 +34,7 @@ export const PLACEMENT_TYPES: ReadonlySet<QuizQuestionType> = new Set([
   'pronoun',
   'count',
   'negation',
+  'plural',
   'letter_to_latin',
   'letter_to_cyrillic',
   'script_match',

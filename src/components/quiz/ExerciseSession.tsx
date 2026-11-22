@@ -41,6 +41,7 @@ const CHOICE_TYPES = new Set([
   'pronoun',
   'count',
   'negation',
+  'plural',
   'adjective',
   'gender',
   'true_false',

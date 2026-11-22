@@ -118,6 +118,7 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
     case 'pronoun':
     case 'count':
     case 'negation':
+    case 'plural':
     case 'adjective':
       return (
         <View style={styles.prompt}>
@@ -144,6 +145,8 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
                   ? copy.count
                 : question.type === 'negation'
                   ? copy.negation
+                : question.type === 'plural'
+                  ? copy.plural
                 : question.type === 'adjective'
                   ? copy.adjective
                   : copy.conjugation}

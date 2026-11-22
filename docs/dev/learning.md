@@ -213,3 +213,9 @@ Serbest çalışmada "Dinleyerek anlama" bölümü: müfredattaki 19 hikâye, me
 - **Sorular:** yeni tür `listening_comprehension`, hikâyenin anlama soruları hikâye sırasıyla; metin soruda yok, hikâyenin tamamı soru ekranında yeniden çalınabilir (`listeningText`). Kanıt cümlesi cevaptan sonra açıklamada ("metin istenirse açılır"). Çeviri adımı yok (çeviri soruları metni gösterir). Beceri: **dinleme** (`skills.ts`); XP quiz geçmişinden normal yolla.
 - **Ders tamamlanmaz:** dinleme Serbest çalışmadan açılır; sırası gelmemiş hikâye dersini tamamlamak kilit zincirini bozardı (rol yapmadaki kararla aynı). Günlük ders hakkı ve can okuma alıştırması gibi uygulanır.
 - **Ses kapalıyken:** "Şu an dinleyemiyorum" (bir saatlik) açıkken bölüm gösterilmez; Serbest çalışma ekranına her dönüşte yeniden okunur. `listening_comprehension` bilinçli olarak `AUDIO_TYPES`'ta değil: o kümede olsaydı oturumdaki "Şu an dinleyemiyorum" düğmesi kalan bütün soruları düşürür, oturum boşalırdı; dinleme oturumunu bilerek açan kullanıcı çıkabilir.
+
+## Çoğul Ünitesi (22 Kasım 2026)
+
+- **34. ünite "Ovo Su Stolovi" (`u34_pl` + `u34_l1`), rol yapma ünitesinin ARDINDA.** Önüne konsaydı ders sırası kaydığı için u33'ü bitirmiş kullanıcıda u33'ün ilk dersi yeniden kilitlenirdi (kilit, bir önceki dersin tamamlanmasına bakıyor). Rol yapma sahneleri çoğul kullanmadığı için sıra öğretim açısından da sorun değil.
+- **Seviye testi u34'ü kapsamaz** (u33 gibi): kuşaklar u1-u32, toplam 20 soru sabit. Testten en yüksek sonuç "33. üniteden başla"; çoğul ünitesi herkes için açık kalır.
+- Kullanıcıya "A2" denmez; ünite başlığı ve alt başlık yalnızca konuyu söyler.

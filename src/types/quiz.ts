@@ -32,6 +32,8 @@ export type QuizQuestionType =
   | 'count'
   /** Olumsuzluk ve soru: "Ja ___ umoran." → nisam, "___ vi srpski?" → Govorite li, "Gde ___?" → si. */
   | 'negation'
+  /** Çoğul: "Ovo su ___." → stolovi (yalın), "Vidim ___." → stolove (akuzatif). */
+  | 'plural'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

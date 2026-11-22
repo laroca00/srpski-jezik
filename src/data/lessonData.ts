@@ -2090,6 +2090,44 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // Çoğul (A2 kapısı; kullanıcıya "A2" denmez). Rol yapma ünitesinden sonra:
+    // önceye konsaydı, u33'ü bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
+    // Örnekler yalnızca öğretilmiş fiillerle (imam, vidim, kupujem, volim, perem, učim, radim).
+    id: 'u34',
+    titleTr: 'Ovo Su Stolovi',
+    titleEn: 'Ovo Su Stolovi',
+    subtitleTr: 'Çoğul ve çoğul akuzatif: stolovi, žene, sela; Vidim stolove',
+    subtitleEn: 'The plural and the plural accusative: stolovi, žene, sela; Vidim stolove',
+    icon: 'albums-outline',
+    color: '#7C5A8C',
+    lessons: [
+      {
+        id: 'u34_pl',
+        titleTr: 'Çoğul: stolovi, žene',
+        titleEn: 'The Plural: stolovi, žene',
+        descriptionTr: 'Dişil -e, nötr -a, eril -ovi / -evi / -i; eril akuzatif -e; deca, braća, oči gibi düzensizler.',
+        descriptionEn: 'Feminine -e, neuter -a, masculine -ovi / -evi / -i; masculine accusative -e; irregulars like deca, braća and oči.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'Plural',
+      },
+      {
+        id: 'u34_l1',
+        titleTr: 'Ünite 34 Tekrarı',
+        titleEn: 'Unit 34 Review',
+        descriptionTr: 'Çoğulu sorulan isimler (aile, okul, şehir, eşya), karışık sorularda.',
+        descriptionEn: 'The nouns whose plurals you practised (family, school, city, things), mixed together.',
+        kind: 'review',
+        wordIds: [
+          'family_005', 'family_006', 'family_007', 'family_008', 'family_011', 'family_003', 'family_009',
+          'schoolwork_001', 'schoolwork_002', 'schoolwork_007', 'schoolwork_012', 'jobs_002', 'jobs_003',
+          'places_001', 'places_002', 'objects_003', 'objects_006', 'objects_014', 'objects_004', 'animals_001',
+          'body_004', 'body_005', 'health_011',
+        ],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

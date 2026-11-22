@@ -254,7 +254,7 @@ describe('hata defteri — kayıt biçimi', () => {
   it.each([
     ['bozuk JSON', '{'],
     ['dizi', '[]'],
-    ['bilinmeyen tip', JSON.stringify({ ...question('q', 'accusative'), type: 'plural' })],
+    ['bilinmeyen tip', JSON.stringify({ ...question('q', 'accusative'), type: 'no_such_type' })],
     ['şıklar dizi değil', JSON.stringify({ ...question('q', 'accusative'), options: 'kuću' })],
     ['kelimesiz', JSON.stringify({ ...question('q', 'accusative'), word: null })],
     ['doğru cevapsız', JSON.stringify({ ...question('q', 'accusative'), correctAnswer: 3 })],
