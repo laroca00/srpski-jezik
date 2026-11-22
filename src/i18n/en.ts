@@ -234,6 +234,12 @@ export const en: Messages = {
       accusative: (plural: string, acc: string) => `In the masculine plural accusative -i becomes -e: ${plural} → ${acc}.`,
       sibilarization: (plural: string, acc: string) => `Before -i, k / g / h become c / z / s (${plural}); not in the accusative (${acc}).`,
       irregular: (nom: string, plural: string, acc: string) => `Irregular plural, to memorise: ${nom} → ${plural}, accusative ${acc}.`,
+      obliqueFeminineA: (nom: string, form: string) => `A noun ending in -a takes -ama in the dative, locative and instrumental plural; k / g / h do not change (${nom} → ${form}).`,
+      obliqueOther: (nom: string, form: string) => `Neuter nouns and feminine nouns ending in a consonant take -ima in the dative, locative and instrumental plural (${nom} → ${form}).`,
+      obliqueMasculine: (plural: string, form: string) => `The -i of the nominative plural becomes -ima; -ov- / -ev- and the k / g / h → c / z / s change stay (${plural} → ${form}).`,
+      obliqueSame: 'The dative, locative and instrumental plural share one form.',
+      obliqueCollective: (nom: string, plural: string, dl: string, ins: string) =>
+        `${nom} → ${plural} is a collective plural and declines like a feminine singular: dative and locative ${dl}, instrumental ${ins}.`,
     },
     future: {
       auxiliary: (aux: string, inf: string) => `Future = the short form of hteti + the infinitive: ${aux} ${inf}. The short form shows the person (ću, ćeš, će, ćemo, ćete, će).`,
@@ -514,6 +520,7 @@ export const en: Messages = {
     pronouns: 'Pronouns',
     numbers: 'Numbers and Nouns',
     plural: 'Plural',
+    pluralCases: 'Plural Cases',
     negation: 'Negation and Questions',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
@@ -828,6 +835,7 @@ export const en: Messages = {
       Pronouns: 'Volim te · sa tobom · dajem ti ga',
       Numbers: 'dve kafe · pet stolova · sto dinara',
       Plural: 'stolovi · žene · Vidim stolove',
+      PluralCases: 'u gradovima · sa prijateljima · deci',
       Negation: 'nisam · ne znam · Govoriš li?',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
@@ -1210,6 +1218,22 @@ export const en: Messages = {
     sentencesDescription: 'The same noun: nominative plural as the subject, accusative plural as the object.',
     nominativeLabel: 'plural',
     accusativeLabel: 'accusative',
+  },
+
+  pluralCasesScreen: {
+    intro: 'In the plural, the dative, locative and instrumental share ONE form: Pomažem prijateljima (I help my friends), Pričamo o prijateljima (We talk about our friends), Idem sa prijateljima (I go with my friends). Learn one ending, use it in three places.',
+    feminineTitle: 'Nouns ending in -a: -ama',
+    feminineDescription: 'žena → ženama, knjiga → knjigama, ruka → rukama. Unlike the singular, k / g / h do not change: singular dative ruci, but plural rukama.',
+    otherTitle: 'Neuter and consonant feminine: -ima',
+    otherDescription: 'A neuter noun swaps -a for -ima (selo → selima, jaje → jajima); a feminine noun ending in a consonant adds -ima (reč → rečima).',
+    masculineTitle: 'Masculine: -ima on the nominative plural',
+    masculineDescription: 'The -i of the nominative plural becomes -ima; -ov- / -ev- and the sound change stay as they are: gradovi → gradovima, čajevi → čajevima, učenici → učenicima, zadaci → zadacima.',
+    collectiveTitle: 'Watch out: deca and braća',
+    collectiveDescription: 'Collective plurals decline like a feminine singular, so here there are two forms: dative and locative deci / braći, instrumental decom / braćom. Never "sa decima".',
+    sentencesTitle: 'In a sentence',
+    sentencesDescription: 'To whom (dative), about / where (locative), with whom (instrumental): the same -ima / -ama.',
+    pluralLabel: 'plural',
+    obliqueLabel: 'dative · locative · instrumental',
   },
 
   vocativeScreen: {

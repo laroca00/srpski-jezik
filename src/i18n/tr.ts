@@ -246,6 +246,12 @@ export const tr = {
       accusative: (plural: string, acc: string) => `Eril çoğul akuzatifte -i yerine -e gelir: ${plural} → ${acc}.`,
       sibilarization: (plural: string, acc: string) => `-i'den önce k / g / h → c / z / s olur (${plural}), akuzatifte olmaz (${acc}).`,
       irregular: (nom: string, plural: string, acc: string) => `Düzensiz çoğul, ezberlenir: ${nom} → ${plural}, akuzatif ${acc}.`,
+      obliqueFeminineA: (nom: string, form: string) => `-a ile biten isim datif, lokativ ve instrumental çoğulda -ama alır; k / g / h değişmez (${nom} → ${form}).`,
+      obliqueOther: (nom: string, form: string) => `Nötr ve ünsüzle biten dişil isim datif, lokativ ve instrumental çoğulda -ima alır (${nom} → ${form}).`,
+      obliqueMasculine: (plural: string, form: string) => `Çoğul yalının -i'si yerine -ima gelir; -ov- / -ev- ve k / g / h → c / z / s değişimi kalır (${plural} → ${form}).`,
+      obliqueSame: 'Datif, lokativ ve instrumental çoğulda aynı biçimdir.',
+      obliqueCollective: (nom: string, plural: string, dl: string, ins: string) =>
+        `${nom} → ${plural} toplu çoğuldur, dişil tekil gibi çekilir: datif ve lokativ ${dl}, instrumental ${ins}.`,
     },
     future: {
       auxiliary: (aux: string, inf: string) => `Gelecek zaman = hteti’nin kısa biçimi + mastar: ${aux} ${inf}. Kısa biçim kişiyi gösterir (ću, ćeš, će, ćemo, ćete, će).`,
@@ -527,6 +533,7 @@ export const tr = {
     pronouns: 'Zamirler',
     numbers: 'Sayı ve İsim',
     plural: 'Çoğul',
+    pluralCases: 'Çoğulda Hâller',
     negation: 'Olumsuzluk ve Soru',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
@@ -840,6 +847,7 @@ export const tr = {
       Pronouns: 'Volim te · sa tobom · dajem ti ga',
       Numbers: 'dve kafe · pet stolova · sto dinara',
       Plural: 'stolovi · žene · Vidim stolove',
+      PluralCases: 'u gradovima · sa prijateljima · deci',
       Negation: 'nisam · ne znam · Govoriš li?',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
@@ -1222,6 +1230,22 @@ export const tr = {
     sentencesDescription: 'Aynı isim: özne olunca yalın çoğul, nesne olunca akuzatif çoğul.',
     nominativeLabel: 'çoğul',
     accusativeLabel: 'akuzatif',
+  },
+
+  pluralCasesScreen: {
+    intro: 'Çoğulda datif, lokativ ve instrumental TEK biçimdir: Pomažem prijateljima (Arkadaşlarıma yardım ediyorum), Pričamo o prijateljima (Arkadaşlarımızdan bahsediyoruz), Idem sa prijateljima (Arkadaşlarımla gidiyorum). Bir ek öğrenirsin, üç yerde kullanırsın.',
+    feminineTitle: '-a ile biten isim: -ama',
+    feminineDescription: 'žena → ženama, knjiga → knjigama, ruka → rukama. Tekildeki gibi k / g / h değişmez: tekil datif ruci, ama çoğul rukama.',
+    otherTitle: 'Nötr ve ünsüzlü dişil: -ima',
+    otherDescription: 'Nötr isim -a yerine -ima alır (selo → selima, jaje → jajima); ünsüzle biten dişil sonuna -ima ekler (reč → rečima).',
+    masculineTitle: 'Eril: çoğul yalından -ima',
+    masculineDescription: 'Çoğul yalının -i’si yerine -ima gelir; -ov- / -ev- ve ses değişimi olduğu gibi kalır: gradovi → gradovima, čajevi → čajevima, učenici → učenicima, zadaci → zadacima.',
+    collectiveTitle: 'Tuzak: deca ve braća',
+    collectiveDescription: 'Toplu çoğullar dişil tekil gibi çekilir, bu yüzden burada iki biçim var: datif ve lokativ deci / braći, instrumental decom / braćom. "sa decima" denmez.',
+    sentencesTitle: 'Cümlede',
+    sentencesDescription: 'Kime (datif), kimden / nerede (lokativ), kiminle (instrumental): aynı -ima / -ama.',
+    pluralLabel: 'çoğul',
+    obliqueLabel: 'datif · lokativ · instrumental',
   },
 
   vocativeScreen: {

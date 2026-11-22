@@ -2128,6 +2128,45 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // Çoğulda datif / lokativ / instrumental (-ima / -ama). u34'ün ardında:
+    // yalın çoğul (gradovi) bilinmeden "gradovima" kurulamaz; önüne konsaydı
+    // u34'ü bitirmiş kullanıcıda kilit sırası bozulurdu.
+    // Kalıplar yalnızca tekilde öğretilmiş fiil + edatlarla (pomažem, dajem, pričamo o, živimo u, sa).
+    id: 'u35',
+    titleTr: 'Sa Prijateljima',
+    titleEn: 'Sa Prijateljima',
+    subtitleTr: 'Çoğulda datif, lokativ, instrumental: u gradovima, sa prijateljima, deci',
+    subtitleEn: 'Dative, locative and instrumental plural: u gradovima, sa prijateljima, deci',
+    icon: 'git-network-outline',
+    color: '#3B5B7A',
+    lessons: [
+      {
+        id: 'u35_plc',
+        titleTr: 'Çoğulda hâller: -ima / -ama',
+        titleEn: 'Plural Cases: -ima / -ama',
+        descriptionTr: 'Datif, lokativ ve instrumental çoğulda tek biçim: ženama, selima, gradovima, učenicima; deci / decom.',
+        descriptionEn: 'One form for the dative, locative and instrumental plural: ženama, selima, gradovima, učenicima; deci / decom.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'PluralCases',
+      },
+      {
+        id: 'u35_l1',
+        titleTr: 'Ünite 35 Tekrarı',
+        titleEn: 'Unit 35 Review',
+        descriptionTr: 'Bu ünitede çekilen isimler (aile, okul, şehir, film ve şarkı), karışık sorularda.',
+        descriptionEn: 'The nouns you declined in this unit (family, school, city, films and songs), mixed together.',
+        kind: 'review',
+        wordIds: [
+          'family_005', 'family_006', 'family_007', 'family_008', 'family_011', 'family_014', 'jobs_003',
+          'schoolwork_001', 'schoolwork_002', 'schoolwork_007', 'schoolwork_008', 'jobs_002', 'places_001',
+          'places_002', 'objects_001', 'objects_002', 'freetime_004', 'freetime_005', 'freetime_015',
+          'objects_003', 'animals_001', 'animals_002',
+        ],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

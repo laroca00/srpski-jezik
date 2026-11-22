@@ -1,4 +1,10 @@
 import {
+  OBLIQUE_COLLECTIVE_EXAMPLES,
+  OBLIQUE_FEMININE_A_EXAMPLES,
+  OBLIQUE_MASCULINE_EXAMPLES,
+  OBLIQUE_OTHER_EXAMPLES,
+  PLURAL_OBLIQUE_FRAMES,
+  PLURAL_OBLIQUE_SENTENCES,
   FEMININE_NEUTER_EXAMPLES,
   IRREGULAR_PLURAL_EXAMPLES,
   LONG_MASCULINE_EXAMPLES,
@@ -12,6 +18,9 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 import { getMessages } from '@/i18n';
 import {
   GRAMMAR_QUIZ_LENGTH,
+  PLURAL_COLLECTIVE_IDS,
+  PLURAL_OBLIQUE_MIN_FEMININE_A,
+  PLURAL_OBLIQUE_QUIZ_MIX,
   PLURAL_QUIZ_MIN_MASCULINE,
   PLURAL_QUIZ_MIX,
   PLURAL_SIBILARIZATION_IDS,
@@ -298,5 +307,118 @@ describe('çoğul ekranı', () => {
       expect(sentence.turkish.length).toBeGreaterThan(0);
       expect(sentence.english.length).toBeGreaterThan(0);
     }
+  });
+});
+
+const obliqueFrameOf = (key: string) => {
+  const frame = PLURAL_OBLIQUE_FRAMES.find((item) => item.key === key);
+  if (!frame) throw new Error(key);
+  return frame;
+};
+
+describe('datif / lokativ / instrumental çoğul sorusu', () => {
+  it('kalıpların isimleri listede, kalıp başına tekrarsız; kişi kalıplarında otac ve muž yok', () => {
+    for (const frame of PLURAL_OBLIQUE_FRAMES) {
+      expect(new Set(frame.ids).size).toBe(frame.ids.length);
+      for (const id of frame.ids) expect(PLURAL_IDS).toContain(id);
+      expect(['dativeLocative', 'instrumental']).toContain(frame.case);
+    }
+    for (const key of ['help', 'gift', 'park', 'talk']) {
+      expect(obliqueFrameOf(key).ids).not.toContain('family_003');
+      expect(obliqueFrameOf(key).ids).not.toContain('family_009');
+    }
+  });
+
+  it('her (kalıp, isim) çifti soru kurar: doğru cevap şıklarda bir kez, en az iki yanlış şık', () => {
+    for (const frame of PLURAL_OBLIQUE_FRAMES) {
+      for (const id of frame.ids) {
+        const question = buildPluralQuestion(frame, id, t);
+        expect(question).not.toBeNull();
+        if (!question) continue;
+        expect(question.options.filter((option) => option === question.correctAnswer)).toHaveLength(1);
+        expect(question.options.length).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it('elle yazılmış örnek sorular', () => {
+    expect(buildPluralQuestion(obliqueFrameOf('help'), 'family_011', t)?.correctAnswer).toBe('deci');
+    expect(buildPluralQuestion(obliqueFrameOf('park'), 'family_011', t)?.correctAnswer).toBe('decom');
+    expect(buildPluralQuestion(obliqueFrameOf('talk'), 'family_005', t)?.correctAnswer).toBe('braćom');
+    expect(buildPluralQuestion(obliqueFrameOf('gift'), 'schoolwork_001', t)?.correctAnswer).toBe('učenicima');
+    expect(buildPluralQuestion(obliqueFrameOf('about'), 'schoolwork_007', t)?.correctAnswer).toBe('zadacima');
+    expect(buildPluralQuestion(obliqueFrameOf('live'), 'places_002', t)?.correctAnswer).toBe('selima');
+    expect(buildPluralQuestion(obliqueFrameOf('about'), 'freetime_005', t)?.correctAnswer).toBe('pesmama');
+    expect(buildPluralQuestion(obliqueFrameOf('park'), 'animals_001', t)?.correctAnswer).toBe('psima');
+    expect(buildPluralQuestion(obliqueFrameOf('talk'), 'family_006', t)?.correctAnswer).toBe('sestrama');
+  });
+
+  it('şıklar: yalın ve akuzatif çoğul, tekil, tipik hatalar; doğru cevap yok', () => {
+    expect(pluralDistractors(itemOf('family_011'), 'instrumental')).toEqual(expect.arrayContaining(['deci', 'decima', 'deca', 'decu']));
+    expect(pluralDistractors(itemOf('family_005'), 'dativeLocative')).toEqual(expect.arrayContaining(['braćom', 'braćima']));
+    expect(pluralDistractors(itemOf('schoolwork_001'), 'dativeLocative')).toEqual(expect.arrayContaining(['učenikima', 'učenici', 'učenike', 'učeniku']));
+    expect(pluralDistractors(itemOf('family_010'), 'dativeLocative')).toEqual(expect.arrayContaining(['ženima', 'žene', 'ženi']));
+    expect(pluralDistractors(itemOf('places_001'), 'instrumental')).toEqual(expect.arrayContaining(['gradima', 'gradom', 'gradovi']));
+    expect(pluralDistractors(itemOf('objects_004'), 'dativeLocative')).toContain('telefonovima');
+    for (const id of PLURAL_IDS) {
+      for (const pluralCase of ['dativeLocative', 'instrumental'] as const) {
+        const item = itemOf(id);
+        expect(pluralDistractors(item, pluralCase)).not.toContain(toPlural(item.noun, item.plural)[pluralCase]);
+      }
+    }
+  });
+
+  it('açıklama kuralı ve üç hâlin aynı olduğunu söyler; toplu çoğulda iki biçimi', () => {
+    expect(explainPlural(t, itemOf('schoolwork_001'), 'dativeLocative')).toContain('učenici → učenicima');
+    expect(explainPlural(t, itemOf('family_006'), 'instrumental')).toContain('sestra → sestrama');
+    expect(explainPlural(t, itemOf('places_002'), 'dativeLocative')).toContain('selo → selima');
+    expect(explainPlural(t, itemOf('places_001'), 'instrumental')).toContain(t.grammar.plural.obliqueSame);
+    const collective = explainPlural(t, itemOf('family_011'), 'instrumental');
+    expect(collective).toContain('deci');
+    expect(collective).toContain('decom');
+    expect(explainPlural(getMessages('en'), itemOf('family_005'), 'dativeLocative')).toContain('instrumental braćom');
+  });
+
+  it('konu testi 12 soru, her isim bir kez; toplu çoğul instrumentalde, ses değişimi ve -ama soruları var', () => {
+    expect(PLURAL_OBLIQUE_QUIZ_MIX.dativeLocative + PLURAL_OBLIQUE_QUIZ_MIX.instrumental).toBe(GRAMMAR_QUIZ_LENGTH);
+    const feminineA = new Set(['family_006', 'family_008', 'objects_001', 'freetime_005', 'objects_003', 'animals_002', 'schoolwork_002']);
+    for (let i = 0; i < 30; i++) {
+      const questions = generateGrammarQuiz('PluralCases', { language: 'tr' }).flatMap((group) => group.questions);
+      const ids = questions.map((question) => question.word.id);
+      expect(questions).toHaveLength(GRAMMAR_QUIZ_LENGTH);
+      expect(new Set(ids).size).toBe(GRAMMAR_QUIZ_LENGTH);
+      expect(ids.some((id) => PLURAL_SIBILARIZATION_IDS.includes(id))).toBe(true);
+      expect(ids.some((id) => PLURAL_COLLECTIVE_IDS.includes(id))).toBe(true);
+      expect(ids.filter((id) => feminineA.has(id)).length).toBeGreaterThanOrEqual(PLURAL_OBLIQUE_MIN_FEMININE_A);
+      // Toplu çoğul "sa ___" kalıbında (decom / braćom; doğru-yanlışa dönmüş olabilir).
+      expect(
+        questions.some((question) => PLURAL_COLLECTIVE_IDS.includes(question.word.id) && / sa /.test(` ${question.contextSentence ?? ''}`)),
+      ).toBe(true);
+    }
+  });
+});
+
+describe('çoğulda hâller ekranı', () => {
+  it('bölümler kendi kuralını gösterir', () => {
+    for (const id of OBLIQUE_FEMININE_A_EXAMPLES) expect(pluralFor(id)?.dativeLocative).toMatch(/ama$/);
+    for (const id of [...OBLIQUE_OTHER_EXAMPLES, ...OBLIQUE_MASCULINE_EXAMPLES]) expect(pluralFor(id)?.dativeLocative).toMatch(/ima$/);
+    for (const id of OBLIQUE_MASCULINE_EXAMPLES) expect(itemOf(id).plural.gender).toBe('m');
+    for (const id of OBLIQUE_COLLECTIVE_EXAMPLES) expect(pluralFor(id)?.dativeLocative).not.toBe(pluralFor(id)?.instrumental);
+  });
+
+  it('cümle örnekleri (elle yazıldı)', () => {
+    const sentences = PLURAL_OBLIQUE_SENTENCES.map((sentence) => {
+      const forms = pluralFor(sentence.id);
+      if (!forms) throw new Error(sentence.id);
+      return fillPluralSentence(sentence.template, forms[sentence.case]);
+    });
+    expect(sentences).toEqual([
+      'Pomažem prijateljima.',
+      'Dajem poklone deci.',
+      'Pričamo o filmovima.',
+      'Živimo u gradovima.',
+      'Idem u park sa decom.',
+      'Pričam sa sestrama.',
+    ]);
   });
 });

@@ -57,7 +57,11 @@ export const PLURAL_OVERRIDES: Readonly<Record<string, PluralForms>> = {
 // Quiz kalıpları
 // ---------------------------------------------------------------------------
 
-export type PluralCase = 'nominative' | 'accusative';
+/** 34. ünitenin hâlleri. */
+export type DirectPluralCase = 'nominative' | 'accusative';
+/** 35. ünitenin hâlleri: datif-lokativ ve instrumental (-ima / -ama). */
+export type ObliquePluralCase = 'dativeLocative' | 'instrumental';
+export type PluralCase = DirectPluralCase | ObliquePluralCase;
 
 /**
  * Çoğul sorusunun kalıbı: "___" ismin çoğulu. Her kalıp yalnızca anlamlı
@@ -102,6 +106,42 @@ export const PLURAL_FRAMES: PluralFrame[] = [
   { key: 'do', template: 'Radim ___.', case: 'accusative', ids: ['schoolwork_007', 'schoolwork_008'] },
 ];
 
+/**
+ * 35. ünitenin kalıpları: datif ("Pomažem ___", "Dajem poklone ___"),
+ * lokativ ("Pričamo o ___", "Živimo u ___") ve instrumental ("sa ___").
+ * Fiiller ve edatlar 9-14. ünitelerde tekilde öğretildi. Kişi kalıplarında
+ * otac ve muž yok ("Pomažem očevima" yapay); "Idem u park sa ___"
+ * hayvanlardan yalnızca psi ile kurulur.
+ */
+const HELPED = [
+  'family_005', 'family_006', 'family_007', 'family_008', 'family_011', 'family_014',
+  'jobs_003', 'schoolwork_001', 'schoolwork_002',
+];
+
+export const PLURAL_OBLIQUE_FRAMES: PluralFrame[] = [
+  { key: 'help', template: 'Pomažem ___.', case: 'dativeLocative', ids: HELPED },
+  { key: 'gift', template: 'Dajem poklone ___.', case: 'dativeLocative', ids: [...HELPED, 'jobs_002'] },
+  {
+    key: 'about',
+    template: 'Pričamo o ___.',
+    case: 'dativeLocative',
+    ids: ['freetime_004', 'freetime_005', 'freetime_015', 'schoolwork_008', 'schoolwork_007', 'places_001', 'family_011', 'objects_003', 'animals_001', 'animals_002', 'family_014'],
+  },
+  { key: 'live', template: 'Živimo u ___.', case: 'dativeLocative', ids: ['places_001', 'places_002', 'objects_001', 'objects_002'] },
+  {
+    key: 'park',
+    template: 'Idem u park sa ___.',
+    case: 'instrumental',
+    ids: ['family_005', 'family_006', 'family_007', 'family_008', 'family_011', 'family_014', 'animals_001'],
+  },
+  {
+    key: 'talk',
+    template: 'Pričam sa ___.',
+    case: 'instrumental',
+    ids: ['family_005', 'family_006', 'family_011', 'family_014', 'jobs_003', 'schoolwork_001', 'schoolwork_002', 'jobs_002'],
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Ekran örnekleri (biçimler kuraldan kurulur, burada yalnızca kimlikler)
 // ---------------------------------------------------------------------------
@@ -133,4 +173,26 @@ export const PLURAL_SENTENCES: PluralSentence[] = [
   { template: 'Volim ___.', id: 'freetime_004', case: 'accusative', turkish: 'Filmleri severim.', english: 'I love films.' },
   { template: 'Gde su ___?', id: 'family_011', case: 'nominative', turkish: 'Çocuklar nerede?', english: 'Where are the children?' },
   { template: 'Vidim ___.', id: 'family_011', case: 'accusative', turkish: 'Çocukları görüyorum.', english: 'I see the children.' },
+];
+
+// ---------------------------------------------------------------------------
+// 35. ünite ekranı: datif / lokativ / instrumental çoğul
+// ---------------------------------------------------------------------------
+
+/** -a ile biten: -ama (ses değişimi yok: rukama). */
+export const OBLIQUE_FEMININE_A_EXAMPLES = ['family_010', 'objects_003', 'body_002', 'family_006'];
+/** Nötr ve ünsüzlü dişil: -ima. */
+export const OBLIQUE_OTHER_EXAMPLES = ['places_002', 'food_016', 'schoolwork_012'];
+/** Eril: yalın çoğuldan -ima (-ov- / -ev- ve ses değişimi kalır). */
+export const OBLIQUE_MASCULINE_EXAMPLES = ['places_001', 'food_004', 'objects_004', 'schoolwork_001', 'schoolwork_007'];
+/** Toplu çoğullar: datif-lokativ ile instrumental ayrılır. */
+export const OBLIQUE_COLLECTIVE_EXAMPLES = ['family_011', 'family_005'];
+
+export const PLURAL_OBLIQUE_SENTENCES: PluralSentence[] = [
+  { template: 'Pomažem ___.', id: 'family_014', case: 'dativeLocative', turkish: 'Arkadaşlarıma yardım ediyorum.', english: 'I help my friends.' },
+  { template: 'Dajem poklone ___.', id: 'family_011', case: 'dativeLocative', turkish: 'Çocuklara hediye veriyorum.', english: 'I give presents to the children.' },
+  { template: 'Pričamo o ___.', id: 'freetime_004', case: 'dativeLocative', turkish: 'Filmlerden bahsediyoruz.', english: 'We are talking about films.' },
+  { template: 'Živimo u ___.', id: 'places_001', case: 'dativeLocative', turkish: 'Şehirlerde yaşıyoruz.', english: 'We live in cities.' },
+  { template: 'Idem u park sa ___.', id: 'family_011', case: 'instrumental', turkish: 'Çocuklarla parka gidiyorum.', english: 'I am going to the park with the children.' },
+  { template: 'Pričam sa ___.', id: 'family_006', case: 'instrumental', turkish: 'Kız kardeşlerimle konuşuyorum.', english: 'I am talking with my sisters.' },
 ];
