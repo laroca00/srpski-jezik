@@ -252,3 +252,14 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - Mutasyonla sınandı (soru katmanı): toplu çoğul aşamasını, -ama aşamasını, *-ima / *decima / *učenikima şıklarını, "üç hâl aynı" cümlesini, toplu çoğul açıklamasını, "gerçek çoğul" süzgecinin kendi-biçim istisnasını kaldırmak ve kişi kalıbına otac eklemek — dokuzu da testi kırıyor.
 - Seviye testine girmedi (u33-u35 dışarıda, u34 gibi).
 - Sıfat çoğul uyumu: aşağıda, Sıfat Uyumu > Çoğulda sıfat.
+
+## Hâllerde sıfat ve zamir (23 Kasım, 43. ünite "U Našem Novom Stanu")
+
+Hâl modülleri yalnızca ismi çekiyordu; sahibin isteğiyle her hâl ekranının sonuna ortak bir bölüm (`components/grammar/CaseAgreementSection`) ve ayrı bir modül (`CaseAgreement`, ekran `CaseAgreementScreen`, ders `u43_agr`) eklendi.
+
+- **Sıfat: kural, istisnasız.** `utils/adjectiveCase.declineAdjective`: gövde dişil tekilin -a'sız hâli (kayan a ve -ao/-eo → -l- orada çözülmüş: dobr-, topl-, cel-). Eril/nötr genitiv -og, datif-lokativ -om, instrumental -im; palatal gövdeden sonra -eg / -em (lošeg, svežem, poslednjem). Dişil -u, -e, -oj, -om. Akuzatif: dişil -u, nötr ve cansız eril yalın, **canlı eril genitif** (Vidim dobrog prijatelja). Uzun biçimler (novoga, novome) ve kısa eril genitif (nova) A1'de yok.
+- **İşaret ve iyelik zamirleri elle** (`data/caseAgreementData`): moj / tvoj kısa biçim alır (mog, mom; kuralın vereceği mojeg eski ve seyrek), ovaj / taj / onaj gövdeyi kısaltır (ovog, tog). naš, vaš, njegov, njen, njihov sıfat kuralıyla birebir; test ikisini karşılaştırır, biri kayarsa kırılır.
+- **Şahıs zamirleri** mevcut `pronounData` tablosundan (30. ünite); bölüm hâl başına uzun / kısa biçimi ve hâle özgü kullanım notunu gösterir (lokativ ve instrumentalde kısa biçim yok).
+- **Soru elle seçilmiş 37 öbekle** (`AGREEMENT_ITEMS`: kalıp + niteleyen + isim + hâl). İsim öteki modüllerin kuralı + verisiyle çekilir, niteleyen sıfat kuralından ya da zamir tablosundan. Soru tipi `adjective`; kök "Živim u ___. (nov stan)". **Şıklarda isim hep doğru, yalnızca niteleyenin eki yanlış** (*novog stanu, *novoj stanu): öğretilen şey uyum, ismin hâli değil (o kendi modülünde). Tuzaklar bilinçli: -a ile biten eril isim (starom komšiji, našeg komšiju), palatal (svežeg hleba, poslednjem spratu), -ao (okruglim stolom). Konu testi her hâlden en az 2 öbek (`pickAgreementItems`).
+- Doğrulama: 8 sıfatın 3 cins × 6 hâl bağımsız tablosu + 37 öbeğin elle yazılmış cevabı. Mutasyon: palatal -eg'i kaldırmak, canlı akuzatifi kaldırmak, dişil -oj → -i, moj'un kısa biçimini kaldırmak testi kırıyor.
+- Karışık quize ve seviye testine girmedi. Cihazda görülmedi: bölümün beş hâl ekranında görünüşü, uzun satırlar (njegovog / njegove / njegovog) dar ekranda.

@@ -7,9 +7,9 @@ import { ROLEPLAY_SCENES } from '@data/roleplayData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('42 ünite ve 258 ders içerir', () => {
-    expect(UNITS).toHaveLength(42);
-    expect(ALL_LESSONS).toHaveLength(258);
+  it('43 ünite ve 260 ders içerir', () => {
+    expect(UNITS).toHaveLength(43);
+    expect(ALL_LESSONS).toHaveLength(260);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -73,16 +73,16 @@ describe('müfredat', () => {
   describe('ders türleri', () => {
     it('dilbilgisi dersleri bir referans ekranına bağlıdır ve kelime taşımaz', () => {
       const grammar = ALL_LESSONS.filter((lesson) => lesson.kind === 'grammar');
-      expect(grammar).toHaveLength(18);
+      expect(grammar).toHaveLength(19);
       for (const lesson of grammar) {
         expect(lesson.grammarRoute).toBeDefined();
         expect(lesson.wordIds).toEqual([]);
       }
     });
 
-    it('on sekiz dilbilgisi modülünün her biri müfredatta bir kez geçer', () => {
+    it('on dokuz dilbilgisi modülünün her biri müfredatta bir kez geçer', () => {
       const routes = ALL_LESSONS.filter((l) => l.kind === 'grammar').map((l) => l.grammarRoute).sort();
-      expect(routes).toEqual(['Accusative', 'Adjective', 'AdjectivePlural', 'Alphabet', 'Conjugation', 'Dative', 'Future', 'Gender', 'Genitive', 'Instrumental', 'Locative', 'Negation', 'Numbers', 'PastTense', 'Plural', 'PluralCases', 'Pronouns', 'Vocative']);
+      expect(routes).toEqual(['Accusative', 'Adjective', 'AdjectivePlural', 'Alphabet', 'CaseAgreement', 'Conjugation', 'Dative', 'Future', 'Gender', 'Genitive', 'Instrumental', 'Locative', 'Negation', 'Numbers', 'PastTense', 'Plural', 'PluralCases', 'Pronouns', 'Vocative']);
     });
 
     it('kelime ve tekrar dersleri boş değildir', () => {
@@ -117,9 +117,9 @@ describe('müfredat', () => {
       // u34 (çoğul) sonradan eklendi ve u33'ün ARDINDA: önüne konsaydı u33'ü
       // bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
       // u35 (çoğulda hâller) ve u36 (çoğulda sıfat) da aynı nedenle sonda;
-      // 23 Kasım'daki kelime üniteleri u37-u42 de.
-      expect(UNITS.map((unit) => unit.id).slice(-10)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42']);
-      const last = UNITS[UNITS.length - 10];
+      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de.
+      expect(UNITS.map((unit) => unit.id).slice(-11)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43']);
+      const last = UNITS[UNITS.length - 11];
       expect(last.lessons.map((l) => l.id)).toEqual([
         'u33_rp_cafe',
         'u33_rp_market',
@@ -168,7 +168,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 42 }, (_, index) => index + 1));
+      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 43 }, (_, index) => index + 1));
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

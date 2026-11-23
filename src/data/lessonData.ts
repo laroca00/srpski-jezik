@@ -2685,6 +2685,42 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // Hâllerde sıfat ve zamir: u37-u42'nin ev ve hayat kelimeleriyle (u novom stanu, kod mog ujaka).
+    id: 'u43',
+    titleTr: 'U Našem Novom Stanu',
+    titleEn: 'U Našem Novom Stanu',
+    subtitleTr: 'Sıfat ve zamir de hâle girer: u novom stanu, kod mog brata, sa mojom sestrom',
+    subtitleEn: 'Adjectives and pronouns take the case too: u novom stanu, kod mog brata, sa mojom sestrom',
+    icon: 'layers-outline',
+    color: '#3E5A6B',
+    lessons: [
+      {
+        id: 'u43_agr',
+        titleTr: 'Hâllerde sıfat ve zamir',
+        titleEn: 'Adjectives and Pronouns in Cases',
+        descriptionTr: 'Sıfatın altı hâli (-og, -om, -im; -u, -e, -oj, -om), ovaj / moj / naš tabloları ve şahıs zamirlerinin beş hâli.',
+        descriptionEn: 'The six cases of an adjective (-og, -om, -im; -u, -e, -oj, -om), the ovaj / moj / naš tables and personal pronouns in five cases.',
+        kind: 'grammar',
+        wordIds: [],
+        grammarRoute: 'CaseAgreement',
+      },
+      {
+        id: 'u43_l1',
+        titleTr: 'Ünite 43 Tekrarı',
+        titleEn: 'Unit 43 Review',
+        descriptionTr: 'Öbeklerin kelimeleri (stan, kuhinja, komšija, tetka, krevet; nov, udoban, prostran) karışık sorularda.',
+        descriptionEn: 'The words of the phrases (stan, kuhinja, komšija, tetka, krevet; nov, udoban, prostran), mixed together.',
+        kind: 'review',
+        wordIds: [
+          'objects_002', 'objects_001', 'objects_010', 'objects_012', 'home_002', 'home_005', 'home_011', 'home_019',
+          'family_014', 'family_006', 'life_030', 'life_031', 'life_027', 'furniture_006', 'furniture_032', 'furniture_033',
+          'furniture_043', 'furniture_048', 'household_009', 'household_046', 'adjectives_005', 'adjectives_001',
+          'descriptions_003', 'descriptions_004', 'descriptions_008', 'descriptions_031', 'descriptions_046',
+        ],
+      },
+    ],
+  },
 ];
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({

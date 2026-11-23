@@ -23,6 +23,7 @@ import { NegationScreen } from '@screens/NegationScreen';
 import { PluralScreen } from '@screens/PluralScreen';
 import { PluralCasesScreen } from '@screens/PluralCasesScreen';
 import { AdjectivePluralScreen } from '@screens/AdjectivePluralScreen';
+import { CaseAgreementScreen } from '@screens/CaseAgreementScreen';
 import { FutureScreen } from '@screens/FutureScreen';
 import { AdjectiveScreen } from '@screens/AdjectiveScreen';
 import { DialogueScreen } from '@screens/DialogueScreen';
@@ -79,6 +80,7 @@ export function LessonsStackNavigator() {
       <Stack.Screen name="Plural" component={PluralScreen} options={{ title: t.nav.plural }} />
       <Stack.Screen name="PluralCases" component={PluralCasesScreen} options={{ title: t.nav.pluralCases }} />
       <Stack.Screen name="AdjectivePlural" component={AdjectivePluralScreen} options={{ title: t.nav.adjectivePlural }} />
+      <Stack.Screen name="CaseAgreement" component={CaseAgreementScreen} options={{ title: t.nav.caseAgreement }} />
       <Stack.Screen name="Adjective"component={AdjectiveScreen} options={{ title: t.nav.adjective }} />
       <Stack.Screen name="Dialogue" component={DialogueScreen} options={{ title: t.nav.dialogue }} />
       <Stack.Screen name="Story" component={StoryScreen} options={{ title: t.nav.story }} />
