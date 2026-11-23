@@ -34,8 +34,8 @@ Sahibin isteği: kelime açığını kapat (verdiği listedeki kelimeler + türe
 - [x] **Hâllerde sıfat + isim (tekil)** — 23 Kasım: `declineAdjective` kuralı, 37 öbeklik soru, `CaseAgreementScreen` + her hâl ekranında bölüm, 43. ünite.
 - [x] **Hâllerde şahıs zamirleri** — 23 Kasım: her hâl ekranında zamir bölümü (uzun / kısa, hâle özgü not), CaseAgreement ekranında beş hâllik tablo.
 - [x] **İyelik ve işaret zamirleri hâllerde** — 23 Kasım: 10 zamirin elle tablosu, öbek sorularında moj / naš / ovaj / taj / njen.
-- [ ] **Yeni kategorileri hâl kalıplarına bağlamak** (u dnevnoj sobi, na spratu, sa gostom, Dajem poklon tetki).
-- [ ] **Yeni kelimelerle okuma metinleri** (taşınma, slava, ev işi).
+- [x] **Yeni kategorileri hâl kalıplarına bağlamak** — 23 Kasım: caseRolesData'ya kişi (akrabalar, gost, majstor), eşya (mobilya, yatak takımı, alet), konu (selidba, slava, odluka), locativeData'ya yer (u trpezariji, na spratu); yapı parçaları, maddeler, çoğul-only ve iki kelimeli odalar bilinçli dışarıda.
+- [x] **Yeni kelimelerle okuma metinleri** — 23 Kasım: s_moving (u37), s_heater (u38), s_slava (u39), 4'er anlama sorusu; dinleme modunda da var (22 hikâye).
 
 ## Elle yapılacaklar (gece turu almaz)
 

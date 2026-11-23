@@ -7,9 +7,9 @@ import { ROLEPLAY_SCENES } from '@data/roleplayData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('43 ünite ve 260 ders içerir', () => {
+  it('43 ünite ve 263 ders içerir', () => {
     expect(UNITS).toHaveLength(43);
-    expect(ALL_LESSONS).toHaveLength(260);
+    expect(ALL_LESSONS).toHaveLength(263);
   });
 
   it('ders id\'leri benzersizdir', () => {

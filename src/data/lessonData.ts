@@ -2284,6 +2284,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: ['furniture_045', 'furniture_046', 'furniture_047', 'furniture_048', 'furniture_049'],
       },
+      storyLesson('u37_story', 's_moving', ['furniture_048', 'furniture_043', 'furniture_006', 'furniture_019', 'furniture_001', 'furniture_008', 'furniture_007', 'furniture_029', 'furniture_042', 'furniture_047', 'furniture_049']),
       {
         id: 'u37_l9',
         titleTr: 'Ünite 37 Tekrarı',
@@ -2367,6 +2368,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: ['household_038', 'household_040', 'household_041', 'household_042', 'household_043', 'household_044', 'household_045', 'household_046', 'household_047', 'household_048'],
       },
+      storyLesson('u38_story', 's_heater', ['household_001', 'household_009', 'household_013', 'household_010', 'household_035', 'household_007', 'household_042', 'household_043', 'household_044']),
       {
         id: 'u38_l8',
         titleTr: 'Ünite 38 Tekrarı',
@@ -2450,6 +2452,7 @@ const UNIT_SPECS: UnitSpec[] = [
         kind: 'vocabulary',
         wordIds: ['life_002', 'life_003', 'life_004', 'life_005', 'life_010', 'life_043', 'life_044', 'life_045', 'life_048', 'life_049'],
       },
+      storyLesson('u39_story', 's_slava', ['life_016', 'life_020', 'life_030', 'life_031', 'life_029', 'life_001', 'life_006']),
       {
         id: 'u39_l8',
         titleTr: 'Ünite 39 Tekrarı',

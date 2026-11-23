@@ -37,8 +37,8 @@ describe('sıradaki cümle', () => {
 describe('dinleme dersleri', () => {
   const lessons = listeningLessons(ALL_LESSONS);
 
-  it('müfredattaki 19 hikâyenin tamamı, müfredat sırasıyla; diyaloglar yok (anlama sorusu yok)', () => {
-    expect(lessons).toHaveLength(19);
+  it('müfredattaki 22 hikâyenin tamamı, müfredat sırasıyla; diyaloglar yok (anlama sorusu yok)', () => {
+    expect(lessons).toHaveLength(22);
     expect(lessons.slice(0, 3).map((lesson) => lesson.id)).toEqual(['u2_story', 'u3_story', 'u4_story']);
     expect(lessons.every((lesson) => lesson.kind === 'story')).toBe(true);
     expect(new Set(lessons.map((lesson) => lesson.storyId))).toEqual(new Set(STORIES.map((story) => story.id)));
