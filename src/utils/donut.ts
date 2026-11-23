@@ -4,10 +4,12 @@
  * `components/stats/WordDonut.tsx`'te; burada React ya da SVG yok, test edilir.
  *
  * Geometri: her dilim halkanın orta yarıçapında çizilen kalın bir yaydır
- * (`stroke`), uçları yuvarlaktır (`strokeLinecap="round"`). Yuvarlak uç yayın
- * iki ucundan kalınlığın yarısı kadar taşar; bu yüzden yay, taşma payı ve
- * dilimler arası boşluk kadar kısaltılır. Açılar saat 12'den başlar, saat
- * yönünde artar (derece).
+ * (`stroke`). Uçlar normalde yuvarlaktır (`strokeLinecap="round"`): yuvarlak
+ * uç yayın iki ucundan kalınlığın yarısı kadar taşar; bu yüzden yay, taşma
+ * payı ve dilimler arası boşluk kadar kısaltılır. Bir dilim yuvarlak uçlarla
+ * yay gibi okunamayacak kadar küçükse bütün halka DÜZ uçla çizilir (`ringCap`):
+ * 5 / 15 / 962 verisinde küçük dilimler iki nokta gibi görünüyordu. Açılar
+ * saat 12'den başlar, saat yönünde artar (derece).
  */
 
 export interface DonutInput<K extends string> {
@@ -81,6 +83,11 @@ export function arcPath(cx: number, cy: number, radius: number, startDeg: number
   return `M ${fmt(start.x)} ${fmt(start.y)} A ${fmt(radius)} ${fmt(radius)} 0 ${largeArc} 1 ${fmt(end.x)} ${fmt(end.y)}`;
 }
 
+/** Düz uçlu halkada en küçük dilimin görünür uzunluğu (px): ince ama seçilebilir bir şerit. */
+export const MIN_FLAT_ARC_PX = 8;
+
+export type RingCap = 'round' | 'butt';
+
 export type RingSegment<K extends string> =
   | { key: K; kind: 'full' }
   | { key: K; kind: 'arc'; path: string; startDeg: number; endDeg: number }
@@ -99,6 +106,20 @@ export interface RingGeometry {
 }
 
 /**
+ * Uç biçimi: her dolu dilim yuvarlak uçlarla en az bir kalınlık boyu düz
+ * kısım gösterebiliyorsa (yay ≥ 2 × kalınlık + boşluk) yuvarlak, yoksa düz.
+ * Karışık uç (bir dilim yuvarlak, öteki düz) kullanılmaz: halka tek biçimde
+ * okunur. Tek dolu dilim tam halkadır, uç yoktur.
+ */
+export function ringCap<K extends string>(slices: DonutSlice<K>[], geometry: RingGeometry): RingCap {
+  const filled = slices.filter((slice) => slice.fraction > 0);
+  if (filled.length <= 1) return 'round';
+  const degPerPx = 360 / (2 * Math.PI * geometry.radius);
+  const roundMinDeg = (2 * geometry.thickness + geometry.gap) * degPerPx;
+  return filled.every((slice) => slice.fraction * 360 >= roundMinDeg) ? 'round' : 'butt';
+}
+
+/**
  * Çizim için açıları ayarlar: dolu her dilim en az bir yuvarlak uç + boşluk
  * kadar yer kaplar (yoksa %1'lik dilim komşusunun ucunun altında kaybolur,
  * önizlemede 3 / 10 / 469 verisinde iki küçük dilim üst üste biniyordu).
@@ -109,7 +130,9 @@ export function layoutSlices<K extends string>(slices: DonutSlice<K>[], geometry
   const filled = slices.filter((slice) => slice.fraction > 0);
   if (filled.length <= 1) return filled;
   const degPerPx = 360 / (2 * Math.PI * geometry.radius);
-  const minSweep = Math.min((geometry.thickness + geometry.gap) * degPerPx, 360 / filled.length);
+  // Yuvarlak uçta en az bir uç + boşluk; düz uçta en az MIN_FLAT_ARC_PX + boşluk.
+  const minPx = ringCap(slices, geometry) === 'round' ? geometry.thickness + geometry.gap : MIN_FLAT_ARC_PX + geometry.gap;
+  const minSweep = Math.min(minPx * degPerPx, 360 / filled.length);
   const sweeps = filled.map((slice) => slice.fraction * 360);
   const deficit = sweeps.reduce((sum, sweep) => sum + Math.max(0, minSweep - sweep), 0);
   const surplus = sweeps.reduce((sum, sweep) => sum + Math.max(0, sweep - minSweep), 0);
@@ -133,8 +156,9 @@ export function ringSegments<K extends string>(slices: DonutSlice<K>[], geometry
   if (laid.length === 1) return [{ key: laid[0].key, kind: 'full' }];
   const { cx, cy, radius, thickness, gap } = geometry;
   const degPerPx = 360 / (2 * Math.PI * radius);
-  // Her uçta: boşluğun yarısı + yuvarlak ucun taşması (kalınlığın yarısı).
-  const trimDeg = (gap / 2 + thickness / 2) * degPerPx;
+  // Her uçta: boşluğun yarısı + (yuvarlak uçta) ucun taşması, kalınlığın yarısı.
+  const overhang = ringCap(slices, geometry) === 'round' ? thickness / 2 : 0;
+  const trimDeg = (gap / 2 + overhang) * degPerPx;
   return laid.map((slice) => {
     const startDeg = slice.startDeg + trimDeg;
     const endDeg = slice.endDeg - trimDeg;
@@ -160,11 +184,15 @@ export function fitsLabel(slice: DonutSlice<string>, radius: number, minArcPx: n
 /**
  * Üstüne sayı yazılacak dilimler. Tek dolu dilim varsa (yeni kullanıcıda
  * %100 "yeni") hiçbirine yazılmaz: ortadaki toplamla aynı sayıyı tekrar ederdi.
+ * Yalnızca BİR dilime sayı sığıyorsa da hiçbirine yazılmaz: 5 / 15 / 962'de
+ * tek başına "962" halkanın dibinde, ortadaki 982'nin altında yanlış yere
+ * konmuş bir başlık gibi duruyordu; sayılar lejantta zaten var.
  */
 export function labelledSlices<K extends string>(slices: DonutSlice<K>[], radius: number, minArcPx: number): DonutSlice<K>[] {
   const filled = slices.filter((slice) => slice.fraction > 0);
   if (filled.length < 2) return [];
-  return filled.filter((slice) => fitsLabel(slice, radius, minArcPx));
+  const fitting = filled.filter((slice) => fitsLabel(slice, radius, minArcPx));
+  return fitting.length >= 2 ? fitting : [];
 }
 
 /** Etiketin konumu: dilimin ortası, halkanın orta çizgisinde. Çizimle aynı açılar için `layoutSlices` sonucu verilir. */

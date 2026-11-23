@@ -80,6 +80,8 @@ export type LessonsStackParamList = {
   /** Olumsuzluk ve soru: nisam / nemam / neću, ne + fiil, li ve da li, soru kelimeleri. */
   Negation: undefined;
   Plural: undefined;
+  PluralCases: undefined;
+  AdjectivePlural: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
   /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */

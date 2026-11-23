@@ -6,7 +6,7 @@ import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import { useT } from '@context/LocaleContext';
 import { formatSharePercentage } from '@utils/formatters';
-import { computeSlices, labelledSlices, layoutSlices, ringSegments, sliceLabelPoint, type DonutSlice } from '@utils/donut';
+import { computeSlices, labelledSlices, layoutSlices, ringCap, ringSegments, sliceLabelPoint, type DonutSlice } from '@utils/donut';
 
 type WordState = 'known' | 'learning' | 'new';
 
@@ -43,6 +43,7 @@ export function WordDonut({ known, learning, fresh }: { known: number; learning:
   const geometry = { cx: CENTER, cy: CENTER, radius: RING_RADIUS, thickness: THICKNESS, gap: GAP };
   const segments = ringSegments(slices, geometry);
   const laidOut = layoutSlices(slices, geometry);
+  const cap = ringCap(slices, geometry);
 
   const fill: Record<WordState, string> = {
     known: colors.brand.primary,
@@ -85,7 +86,7 @@ export function WordDonut({ known, learning, fresh }: { known: number; learning:
                 return <Circle key={segment.key} cx={segment.x} cy={segment.y} r={THICKNESS / 2} fill={fill[segment.key]} />;
               }
               return (
-                <Path key={segment.key} d={segment.path} stroke={fill[segment.key]} strokeWidth={THICKNESS} strokeLinecap="round" fill="none" />
+                <Path key={segment.key} d={segment.path} stroke={fill[segment.key]} strokeWidth={THICKNESS} strokeLinecap={cap} fill="none" />
               );
             })}
             {labelledSlices(laidOut, RING_RADIUS, MIN_LABEL_ARC).map((slice) => {

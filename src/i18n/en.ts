@@ -234,6 +234,12 @@ export const en: Messages = {
       accusative: (plural: string, acc: string) => `In the masculine plural accusative -i becomes -e: ${plural} → ${acc}.`,
       sibilarization: (plural: string, acc: string) => `Before -i, k / g / h become c / z / s (${plural}); not in the accusative (${acc}).`,
       irregular: (nom: string, plural: string, acc: string) => `Irregular plural, to memorise: ${nom} → ${plural}, accusative ${acc}.`,
+      obliqueFeminineA: (nom: string, form: string) => `A noun ending in -a takes -ama in the dative, locative and instrumental plural; k / g / h do not change (${nom} → ${form}).`,
+      obliqueOther: (nom: string, form: string) => `Neuter nouns and feminine nouns ending in a consonant take -ima in the dative, locative and instrumental plural (${nom} → ${form}).`,
+      obliqueMasculine: (plural: string, form: string) => `The -i of the nominative plural becomes -ima; -ov- / -ev- and the k / g / h → c / z / s change stay (${plural} → ${form}).`,
+      obliqueSame: 'The dative, locative and instrumental plural share one form.',
+      obliqueCollective: (nom: string, plural: string, dl: string, ins: string) =>
+        `${nom} → ${plural} is a collective plural and declines like a feminine singular: dative and locative ${dl}, instrumental ${ins}.`,
     },
     future: {
       auxiliary: (aux: string, inf: string) => `Future = the short form of hteti + the infinitive: ${aux} ${inf}. The short form shows the person (ću, ćeš, će, ćemo, ćete, će).`,
@@ -266,6 +272,14 @@ export const en: Messages = {
       soft: (nom: string, voc: string) => `After a soft consonant (j, lj, nj, č, ć, š, ž) and after -ar / -er the ending is -u (${nom} → ${voc}).`,
       masculine: (nom: string, voc: string) => `Masculine nouns take -e when you call someone (${nom} → ${voc}).`,
       irregular: (nom: string, voc: string) => `Irregular form, learn it by heart: ${nom} → ${voc}.`,
+    },
+    adjectivePlural: {
+      nominative: (noun: string, gender: string, phrase: string) =>
+        `${noun} is the plural of a ${gender} noun. In the plural an adjective takes -i (masculine), -e (feminine), -a (neuter): ${phrase}.`,
+      accusative: (nominative: string, phrase: string) =>
+        `In the accusative plural a masculine adjective, like the noun, swaps -i for -e: ${nominative} → ${phrase}. Feminine and neuter do not change.`,
+      oblique: (phrase: string) => `In the dative, locative and instrumental plural the adjective takes -im in all three genders: ${phrase}. The -ima stays on the noun.`,
+      palatal: (singular: string, plural: string) => `The singular is ${singular}, but the neuter plural is always -a: ${plural}.`,
     },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
@@ -486,6 +500,9 @@ export const en: Messages = {
     insertLetter: (letter: string) => `Insert the letter ${letter}`,
     match: 'Match the words with their English meanings',
     matched: (done: number, total: number) => `${done} / ${total} matched`,
+    matchWordHint: 'Tap to select, then tap its meaning. You can also drag it.',
+    matchTranslationHint: 'Tap to match it with the selected word.',
+    matchedA11y: (label: string) => `${label}, matched`,
     listeningComprehension: 'Answer from the story you heard. Tap the button to listen again.',
     dialogueReply: 'Choose the next reply',
     yourTurn: 'Your turn…',
@@ -514,6 +531,8 @@ export const en: Messages = {
     pronouns: 'Pronouns',
     numbers: 'Numbers and Nouns',
     plural: 'Plural',
+    pluralCases: 'Plural Cases',
+    adjectivePlural: 'Plural Adjectives',
     negation: 'Negation and Questions',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
@@ -828,6 +847,8 @@ export const en: Messages = {
       Pronouns: 'Volim te · sa tobom · dajem ti ga',
       Numbers: 'dve kafe · pet stolova · sto dinara',
       Plural: 'stolovi · žene · Vidim stolove',
+      PluralCases: 'u gradovima · sa prijateljima · deci',
+      AdjectivePlural: 'novi stolovi · nove knjige · u velikim gradovima',
       Negation: 'nisam · ne znam · Govoriš li?',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
@@ -1210,6 +1231,34 @@ export const en: Messages = {
     sentencesDescription: 'The same noun: nominative plural as the subject, accusative plural as the object.',
     nominativeLabel: 'plural',
     accusativeLabel: 'accusative',
+  },
+
+  pluralCasesScreen: {
+    intro: 'In the plural, the dative, locative and instrumental share ONE form: Pomažem prijateljima (I help my friends), Pričamo o prijateljima (We talk about our friends), Idem sa prijateljima (I go with my friends). Learn one ending, use it in three places.',
+    feminineTitle: 'Nouns ending in -a: -ama',
+    feminineDescription: 'žena → ženama, knjiga → knjigama, ruka → rukama. Unlike the singular, k / g / h do not change: singular dative ruci, but plural rukama.',
+    otherTitle: 'Neuter and consonant feminine: -ima',
+    otherDescription: 'A neuter noun swaps -a for -ima (selo → selima, jaje → jajima); a feminine noun ending in a consonant adds -ima (reč → rečima).',
+    masculineTitle: 'Masculine: -ima on the nominative plural',
+    masculineDescription: 'The -i of the nominative plural becomes -ima; -ov- / -ev- and the sound change stay as they are: gradovi → gradovima, čajevi → čajevima, učenici → učenicima, zadaci → zadacima.',
+    collectiveTitle: 'Watch out: deca and braća',
+    collectiveDescription: 'Collective plurals decline like a feminine singular, so here there are two forms: dative and locative deci / braći, instrumental decom / braćom. Never "sa decima".',
+    sentencesTitle: 'In a sentence',
+    sentencesDescription: 'To whom (dative), about / where (locative), with whom (instrumental): the same -ima / -ama.',
+    pluralLabel: 'plural',
+    obliqueLabel: 'dative · locative · instrumental',
+  },
+
+  adjectivePluralScreen: {
+    intro: 'Adjectives agree with plural nouns too: nov telefon → novi telefoni, nova knjiga → nove knjige, novo selo → nova sela. The stem comes from the feminine singular: dobra → dobri, topla → topli.',
+    nominativeTitle: 'Nominative plural: -i / -e / -a',
+    nominativeDescription: 'Masculine -i, feminine -e, neuter -a. Watch out: after a soft consonant the neuter singular takes -e (sveže jaje), but the neuter plural is always -a (sveža jaja). In adjectives k / g / h never change: jaki, dugi, tihi.',
+    accusativeTitle: 'Accusative plural: masculine -e',
+    accusativeDescription: 'When a masculine noun takes -e, so does the adjective: stari filmovi → Volim stare filmove. Feminine and neuter stay as in the nominative.',
+    obliqueTitle: 'Dative, locative, instrumental: -im',
+    obliqueDescription: 'In all three cases and all three genders the adjective takes -im, the noun -ima / -ama: u velikim gradovima, sa dobrim prijateljima, o zanimljivim knjigama. Never "*velikima".',
+    collectiveTitle: 'Also: deca, braća, oči',
+    collectiveDescription: 'Deca and braća agree like a feminine singular: mala deca, Vidim malu decu, sa malom decom. Oči and uši are feminine plural: plave oči.',
   },
 
   vocativeScreen: {

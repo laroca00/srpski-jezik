@@ -1,0 +1,203 @@
+import { agreeAdjective, agreeAdjectivePlural } from '@utils/adjective';
+import { solveAdjectivePlural } from '@utils/adjectivePlural';
+import { ADJECTIVE_IDS, ADJECTIVE_PLURAL_ITEMS, COLLECTIVE_ADJECTIVE_SENTENCES, getAdjectiveForms } from '@data/adjectiveData';
+import { PLURAL_IDS } from '@data/pluralData';
+import { INITIAL_VOCABULARY } from '@data/initialData';
+import { getMessages } from '@/i18n';
+import {
+  ADJECTIVE_PLURAL_QUIZ_MIX,
+  GRAMMAR_QUIZ_LENGTH,
+  buildAdjectivePluralQuestion,
+  generateGrammarQuiz,
+} from '@services/quizService';
+
+/**
+ * BAĞIMSIZ doğruluk tablosu: 73 sıfatın eril yalın çoğulu ("Ovo su ___
+ * stolovi" diye düşünülerek), dil bilgisinden yazıldı; kuraldan ya da
+ * tekil tablodan türetilmedi.
+ */
+const MASCULINE_PLURAL: Record<string, string> = {
+  Veliki: 'veliki', Mali: 'mali', Dobar: 'dobri', Loš: 'loši', Nov: 'novi', Star: 'stari', Lep: 'lepi',
+  Mlad: 'mladi', Topao: 'topli', Hladan: 'hladni', Lak: 'laki', Težak: 'teški', Brz: 'brzi', Spor: 'spori',
+  Srećan: 'srećni', Umoran: 'umorni', Gladan: 'gladni', Žedan: 'žedni', Crven: 'crveni', Plav: 'plavi',
+  Zelen: 'zeleni', Beo: 'beli', Crn: 'crni', Visok: 'visoki', Nizak: 'niski', Dug: 'dugi', Kratak: 'kratki',
+  Širok: 'široki', Uzak: 'uski', Debeo: 'debeli', Tanak: 'tanki', Mršav: 'mršavi', Jak: 'jaki', Slab: 'slabi',
+  Bogat: 'bogati', Siromašan: 'siromašni', Čist: 'čisti', Prljav: 'prljavi', Pun: 'puni', Prazan: 'prazni',
+  Otvoren: 'otvoreni', Zatvoren: 'zatvoreni', Važan: 'važni', Zanimljiv: 'zanimljivi', Dosadan: 'dosadni',
+  Tužan: 'tužni', Ljut: 'ljuti', Miran: 'mirni', Zauzet: 'zauzeti', Slobodan: 'slobodni', Zdrav: 'zdravi',
+  Ljubazan: 'ljubazni', Pametan: 'pametni', Vredan: 'vredni', Hrabar: 'hrabri', Glasan: 'glasni', Tih: 'tihi',
+  Mek: 'meki', Tvrd: 'tvrdi', Sladak: 'slatki', Kiseo: 'kiseli', Gorak: 'gorki', Slan: 'slani', Svež: 'sveži',
+  Isti: 'isti', Drugačiji: 'drugačiji', Moderan: 'moderni', Poznat: 'poznati', Žut: 'žuti', Siv: 'sivi',
+  Taman: 'tamni', Svetao: 'svetli', Mokar: 'mokri',
+};
+
+/**
+ * Dört biçimin tamamı, elle: [eril, dişil, nötr yalın çoğul, eril akuzatif
+ * çoğul, -im biçimi]. Kuralın zorlandığı yerler: kayan a, -ao/-eo, ž → š,
+ * palatal sonrası nötr çoğul (loša, sveža: tekilde loše, sveže), sıfatta
+ * k / g / h'nin değişmemesi (jaki, dugi, tihi).
+ */
+const FULL: Record<string, [string, string, string, string, string]> = {
+  Nov: ['novi', 'nove', 'nova', 'nove', 'novim'],
+  Dobar: ['dobri', 'dobre', 'dobra', 'dobre', 'dobrim'],
+  Loš: ['loši', 'loše', 'loša', 'loše', 'lošim'],
+  Svež: ['sveži', 'sveže', 'sveža', 'sveže', 'svežim'],
+  Topao: ['topli', 'tople', 'topla', 'tople', 'toplim'],
+  Beo: ['beli', 'bele', 'bela', 'bele', 'belim'],
+  Težak: ['teški', 'teške', 'teška', 'teške', 'teškim'],
+  Sladak: ['slatki', 'slatke', 'slatka', 'slatke', 'slatkim'],
+  Veliki: ['veliki', 'velike', 'velika', 'velike', 'velikim'],
+  Jak: ['jaki', 'jake', 'jaka', 'jake', 'jakim'],
+  Dug: ['dugi', 'duge', 'duga', 'duge', 'dugim'],
+  Tih: ['tihi', 'tihe', 'tiha', 'tihe', 'tihim'],
+  Srećan: ['srećni', 'srećne', 'srećna', 'srećne', 'srećnim'],
+  Drugačiji: ['drugačiji', 'drugačije', 'drugačija', 'drugačije', 'drugačijim'],
+};
+
+const pluralOf = (id: string) => {
+  const word = INITIAL_VOCABULARY.find((item) => item.id === id);
+  const forms = word ? getAdjectiveForms(id, word.serbian) : undefined;
+  if (!word || !forms) throw new Error(id);
+  return { serbian: word.serbian, plural: agreeAdjectivePlural(forms) };
+};
+
+describe('sıfatın çoğul uyumu', () => {
+  it('tablo her sıfatı kapsıyor', () => {
+    expect(ADJECTIVE_IDS.map((id) => pluralOf(id).serbian).sort()).toEqual(Object.keys(MASCULINE_PLURAL).sort());
+  });
+
+  it.each(ADJECTIVE_IDS)('%s eril çoğulu bağımsız tabloyla aynı', (id) => {
+    const { serbian, plural } = pluralOf(id);
+    expect(plural.nominative.m).toBe(MASCULINE_PLURAL[serbian]);
+  });
+
+  it.each(Object.keys(FULL))('%s: dört biçim elle yazılmış tabloyla aynı', (serbian) => {
+    const id = ADJECTIVE_IDS.find((item) => pluralOf(item).serbian === serbian);
+    if (!id) throw new Error(serbian);
+    const { plural } = pluralOf(id);
+    const [m, f, n, accusativeM, oblique] = FULL[serbian];
+    expect(plural.nominative).toEqual({ m, f, n });
+    expect(plural.accusative).toEqual({ m: accusativeM, f, n });
+    expect(plural.oblique).toBe(oblique);
+  });
+
+  it('nötr çoğul palatalden sonra da -a (tekilde -e)', () => {
+    const singular = agreeAdjective('loš');
+    expect(singular.n).toBe('loše');
+    expect(agreeAdjectivePlural(singular).nominative.n).toBe('loša');
+  });
+});
+
+const t = getMessages('tr');
+
+/** Her çiftin cümlesi, elle: sıra ADJECTIVE_PLURAL_ITEMS ile aynı. */
+const SENTENCES = [
+  'Ovo su novi telefoni.',
+  'Ovo su zanimljive knjige.',
+  'Ovo su sveža jaja.',
+  'Gde su crvene olovke?',
+  'Ovo su lepa sela.',
+  'Ovo su zelene jabuke.',
+  'Ovo su slatki kolači.',
+  'Ovde su dobri hoteli.',
+  'Gde su čiste čaše?',
+  'Ovo su loše stolice.',
+  'Kupujem nove krevete.',
+  'Volim stare filmove.',
+  'Kupujem žute banane.',
+  'Perem prljave tanjire.',
+  'Radim teške zadatke.',
+  'Volim lepe pesme.',
+  'Kupujem sveža jaja.',
+  'Vidim velike mostove.',
+  'Živimo u velikim gradovima.',
+  'Pričamo o novim filmovima.',
+  'Idem u park sa dobrim prijateljima.',
+  'Pomažem vrednim učenicima.',
+  'Pričam sa pametnim studentima.',
+  'Živimo u malim kućama.',
+  'Pričamo o zanimljivim knjigama.',
+];
+
+const solve = (index: number) => {
+  const solved = solveAdjectivePlural(ADJECTIVE_PLURAL_ITEMS[index]);
+  if (!solved) throw new Error(String(index));
+  return solved;
+};
+
+describe('çoğul sıfat sorusu', () => {
+  it('her çiftin cümlesi elle yazılmış listeyle aynı', () => {
+    expect(ADJECTIVE_PLURAL_ITEMS.map((_, index) => solve(index).sentence)).toEqual(SENTENCES);
+  });
+
+  it('çiftler sıfat + çoğulu olan isim; toplu ve ikil çoğullar yok', () => {
+    for (const item of ADJECTIVE_PLURAL_ITEMS) {
+      expect(ADJECTIVE_IDS).toContain(item.adjectiveId);
+      expect(PLURAL_IDS).toContain(item.nounId);
+      expect(['family_005', 'family_011', 'body_004', 'body_005']).not.toContain(item.nounId);
+      expect(item.template).toContain('___');
+      expect(item.template).toContain('{n}');
+    }
+  });
+
+  it('her çift soru kurar: doğru cevap şıklarda bir kez, en az iki yanlış', () => {
+    for (const item of ADJECTIVE_PLURAL_ITEMS) {
+      const question = buildAdjectivePluralQuestion(item, t);
+      expect(question).not.toBeNull();
+      if (!question) continue;
+      expect(question.options.filter((option) => option === question.correctAnswer)).toHaveLength(1);
+      expect(question.options.length).toBeGreaterThanOrEqual(3);
+      expect(question.contextSentence).toContain('___');
+    }
+  });
+
+  it('şıklarda tipik hatalar: eril akuzatifte yalın, -im yerine -ima, nötrde -e', () => {
+    const optionsOf = (sentence: string) => {
+      const index = SENTENCES.indexOf(sentence);
+      return buildAdjectivePluralQuestion(ADJECTIVE_PLURAL_ITEMS[index], t)?.options ?? [];
+    };
+    expect(optionsOf('Volim stare filmove.')).toContain('stari');
+    expect(optionsOf('Živimo u velikim gradovima.')).toContain('velikima');
+    expect(optionsOf('Ovo su sveža jaja.')).toContain('sveže');
+  });
+
+  it('açıklama: -im kuralı, eril akuzatif, palatal sonrası nötr çoğul', () => {
+    const explain = (sentence: string) => buildAdjectivePluralQuestion(ADJECTIVE_PLURAL_ITEMS[SENTENCES.indexOf(sentence)], t)?.explanation ?? '';
+    expect(explain('Živimo u velikim gradovima.')).toContain('-im');
+    expect(explain('Volim stare filmove.')).toContain('stari filmovi → stare filmove');
+    expect(explain('Ovo su sveža jaja.')).toContain('sveže');
+    expect(explain('Ovo su zanimljive knjige.')).toContain('dişil');
+  });
+
+  it('eril akuzatif sorusu veriden garanti: dişil/nötr akuzatif çifti akuzatif sayısından az', () => {
+    const accusative = ADJECTIVE_PLURAL_ITEMS.filter((item) => item.case === 'accusative');
+    const notMasculine = accusative.filter((item) => solveAdjectivePlural(item)?.gender !== 'm');
+    expect(notMasculine.length).toBeLessThan(ADJECTIVE_PLURAL_QUIZ_MIX.accusative);
+  });
+
+  it('konu testi 12 soru; palatal nötr ve eril akuzatif her zaman var', () => {
+    const total = ADJECTIVE_PLURAL_QUIZ_MIX.nominative + ADJECTIVE_PLURAL_QUIZ_MIX.accusative + ADJECTIVE_PLURAL_QUIZ_MIX.oblique;
+    expect(total).toBe(GRAMMAR_QUIZ_LENGTH);
+    for (let i = 0; i < 30; i++) {
+      const questions = generateGrammarQuiz('AdjectivePlural', { language: 'tr' }).flatMap((group) => group.questions);
+      expect(questions).toHaveLength(GRAMMAR_QUIZ_LENGTH);
+      const contexts = questions.map((question) => question.contextSentence ?? '');
+      expect(new Set(contexts).size).toBe(GRAMMAR_QUIZ_LENGTH);
+      expect(contexts.some((context) => /jaja/.test(context))).toBe(true);
+      expect(contexts.some((context) => /filmove|krevete|mostove|zadatke|tanjire/.test(context))).toBe(true);
+    }
+  });
+
+  it('toplu çoğul cümleleri (elle) iki dilde', () => {
+    expect(COLLECTIVE_ADJECTIVE_SENTENCES.map((sentence) => sentence.serbian)).toEqual([
+      'Mala deca su u parku.',
+      'Vidim malu decu.',
+      'Imam dobru braću.',
+      'Ona ima plave oči.',
+    ]);
+    for (const sentence of COLLECTIVE_ADJECTIVE_SENTENCES) {
+      expect(sentence.turkish.length).toBeGreaterThan(0);
+      expect(sentence.english.length).toBeGreaterThan(0);
+    }
+  });
+});

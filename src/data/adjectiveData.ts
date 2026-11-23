@@ -210,3 +210,65 @@ export function getAdjectiveException(wordId: string): AdjectiveException | unde
 
 export const ADJECTIVE_IDS = Object.keys(ADJECTIVES);
 export const ADJECTIVE_EXCEPTION_IDS = ADJECTIVE_IDS.filter((id) => ADJECTIVES[id].irregular);
+
+// ---------------------------------------------------------------------------
+// Çoğul uyum (36. ünite): elle yazılmış sıfat + isim çiftleri
+// ---------------------------------------------------------------------------
+
+/** Çoğul sıfat sorusunun hâli: yalın, akuzatif, datif-lokativ-instrumental (-im). */
+export type AdjectivePluralCase = 'nominative' | 'accusative' | 'oblique';
+
+/**
+ * "___" sıfatın çoğulu, "{n}" ismin aynı hâldeki çoğulu (utils/plural'dan).
+ * Çiftler elle seçildi: anlamca doğal ("zanimljive knjige", "prljave
+ * tanjire") ve kalıplar yalnızca öğretilmiş fiil + edatlarla. Toplu ve ikil
+ * çoğullar (deca, braća, oči, uši) YOK: deca / braća dişil tekil gibi uyum
+ * alır (mala deca, Vidim malu decu), oči / uši dişil çoğul — ekranda ayrıca
+ * gösterilir, soru kuralı karıştırmasın.
+ */
+export interface AdjectivePluralItem {
+  template: string;
+  adjectiveId: string;
+  nounId: string;
+  case: AdjectivePluralCase;
+}
+
+export const ADJECTIVE_PLURAL_ITEMS: AdjectivePluralItem[] = [
+  { template: 'Ovo su ___ {n}.', adjectiveId: 'adjectives_005', nounId: 'objects_004', case: 'nominative' }, // novi telefoni
+  { template: 'Ovo su ___ {n}.', adjectiveId: 'qualities_021', nounId: 'objects_003', case: 'nominative' }, // zanimljive knjige
+  { template: 'Ovo su ___ {n}.', adjectiveId: 'qualities_041', nounId: 'food_016', case: 'nominative' }, // sveža jaja
+  { template: 'Gde su ___ {n}?', adjectiveId: 'adjectives_020', nounId: 'objects_015', case: 'nominative' }, // crvene olovke
+  { template: 'Ovo su ___ {n}.', adjectiveId: 'adjectives_007', nounId: 'places_002', case: 'nominative' }, // lepa sela
+  { template: 'Ovo su ___ {n}.', adjectiveId: 'adjectives_022', nounId: 'food_019', case: 'nominative' }, // zelene jabuke
+  { template: 'Ovo su ___ {n}.', adjectiveId: 'qualities_037', nounId: 'kitchen_024', case: 'nominative' }, // slatki kolači
+  { template: 'Ovde su ___ {n}.', adjectiveId: 'adjectives_003', nounId: 'travel_011', case: 'nominative' }, // dobri hoteli
+  { template: 'Gde su ___ {n}?', adjectiveId: 'qualities_014', nounId: 'restaurant_006', case: 'nominative' }, // čiste čaše
+  { template: 'Ovo su ___ {n}.', adjectiveId: 'adjectives_004', nounId: 'objects_007', case: 'nominative' }, // loše stolice
+  { template: 'Kupujem ___ {n}.', adjectiveId: 'adjectives_005', nounId: 'objects_010', case: 'accusative' }, // nove krevete
+  { template: 'Volim ___ {n}.', adjectiveId: 'adjectives_006', nounId: 'freetime_004', case: 'accusative' }, // stare filmove
+  { template: 'Kupujem ___ {n}.', adjectiveId: 'qualities_046', nounId: 'food_020', case: 'accusative' }, // žute banane
+  { template: 'Perem ___ {n}.', adjectiveId: 'qualities_015', nounId: 'objects_022', case: 'accusative' }, // prljave tanjire
+  { template: 'Radim ___ {n}.', adjectiveId: 'adjectives_012', nounId: 'schoolwork_007', case: 'accusative' }, // teške zadatke
+  { template: 'Volim ___ {n}.', adjectiveId: 'adjectives_007', nounId: 'freetime_005', case: 'accusative' }, // lepe pesme
+  { template: 'Kupujem ___ {n}.', adjectiveId: 'qualities_041', nounId: 'food_016', case: 'accusative' }, // sveža jaja
+  { template: 'Vidim ___ {n}.', adjectiveId: 'adjectives_001', nounId: 'city_006', case: 'accusative' }, // velike mostove
+  { template: 'Živimo u ___ {n}.', adjectiveId: 'adjectives_001', nounId: 'places_001', case: 'oblique' }, // velikim gradovima
+  { template: 'Pričamo o ___ {n}.', adjectiveId: 'adjectives_005', nounId: 'freetime_004', case: 'oblique' }, // novim filmovima
+  { template: 'Idem u park sa ___ {n}.', adjectiveId: 'adjectives_003', nounId: 'family_014', case: 'oblique' }, // dobrim prijateljima
+  { template: 'Pomažem ___ {n}.', adjectiveId: 'qualities_031', nounId: 'schoolwork_001', case: 'oblique' }, // vrednim učenicima
+  { template: 'Pričam sa ___ {n}.', adjectiveId: 'qualities_030', nounId: 'jobs_003', case: 'oblique' }, // pametnim studentima
+  { template: 'Živimo u ___ {n}.', adjectiveId: 'adjectives_002', nounId: 'objects_001', case: 'oblique' }, // malim kućama
+  { template: 'Pričamo o ___ {n}.', adjectiveId: 'qualities_021', nounId: 'objects_003', case: 'oblique' }, // zanimljivim knjigama
+];
+
+/**
+ * Toplu ve ikil çoğulların sıfatı (ekran için, elle): deca / braća dişil
+ * tekil gibi uyum alır (mala, malu), oči dişil çoğul (plave). Küçük ve
+ * düzensiz: kuraldan kurulmaz, sorulmaz.
+ */
+export const COLLECTIVE_ADJECTIVE_SENTENCES: { serbian: string; turkish: string; english: string }[] = [
+  { serbian: 'Mala deca su u parku.', turkish: 'Küçük çocuklar parkta.', english: 'The little children are in the park.' },
+  { serbian: 'Vidim malu decu.', turkish: 'Küçük çocukları görüyorum.', english: 'I see the little children.' },
+  { serbian: 'Imam dobru braću.', turkish: 'İyi erkek kardeşlerim var.', english: 'I have good brothers.' },
+  { serbian: 'Ona ima plave oči.', turkish: 'Onun mavi gözleri var.', english: 'She has blue eyes.' },
+];

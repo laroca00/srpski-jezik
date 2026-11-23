@@ -41,6 +41,32 @@ export function agreeAdjective(citation: string, irregular?: Partial<AdjectiveFo
   };
 }
 
+/**
+ * Çoğul uyum: yalın çoğulda eril -i, dişil -e, nötr -a (novi stolovi, nove
+ * knjige, nova sela); akuzatif çoğulda eril de -e alır (Vidim nove stolove),
+ * dişil ve nötr değişmez; datif / lokativ / instrumental çoğul üç cinste
+ * -im (u novim gradovima, sa novim knjigama).
+ *
+ * Gövde dişil tekilin -a'sız hâlidir: kayan a ve -ao/-eo → -l- orada
+ * çözülmüş (dobra → dobr-, topla → topl-, teška → tešk-). Palatalden sonra
+ * nötr TEKİL -e alır (loše) ama nötr ÇOĞUL hep -a'dır (loša sela); sıfatta
+ * k / g / h değişmez (jaki, dugi, tihi).
+ */
+export interface AdjectivePluralForms {
+  /** Yalın çoğul, cinse göre. */
+  nominative: AdjectiveForms;
+  /** Akuzatif çoğul: yalnızca eril değişir (-e). */
+  accusative: AdjectiveForms;
+  /** Datif, lokativ, instrumental çoğul: üç cinste aynı. */
+  oblique: string;
+}
+
+export function agreeAdjectivePlural(singular: AdjectiveForms): AdjectivePluralForms {
+  const stem = singular.f.slice(0, -1);
+  const nominative = { m: `${stem}i`, f: `${stem}e`, n: `${stem}a` };
+  return { nominative, accusative: { ...nominative, m: `${stem}e` }, oblique: `${stem}im` };
+}
+
 /** Sıfat + isim öbeği: "crvena jakna". */
 export function adjectivePhrase(forms: AdjectiveForms, gender: Gender, noun: string): string {
   return `${forms[gender]} ${noun.toLowerCase()}`;

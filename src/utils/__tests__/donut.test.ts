@@ -1,4 +1,16 @@
-import { arcPath, computeSlices, fitsLabel, labelledSlices, layoutSlices, newWordCount, polarToCartesian, ringSegments, roundedPercents } from '@utils/donut';
+import {
+  MIN_FLAT_ARC_PX,
+  arcPath,
+  computeSlices,
+  fitsLabel,
+  labelledSlices,
+  layoutSlices,
+  newWordCount,
+  polarToCartesian,
+  ringCap,
+  ringSegments,
+  roundedPercents,
+} from '@utils/donut';
 
 const GEOMETRY = { cx: 100, cy: 100, radius: 80, thickness: 24, gap: 4 };
 
@@ -70,33 +82,69 @@ describe('halka grafiği', () => {
       expect(visibleGapDeg).toBeCloseTo(GEOMETRY.gap * degPerPx);
     });
 
-    it('yuvarlak uçlara sığmayan küçük dilim nokta olarak çizilir, kaybolmaz', () => {
+    it('yuvarlak uçlara sığmayan küçük dilim varsa halka düz uçla çizilir: nokta yok, dilim kaybolmaz', () => {
       const slices = computeSlices([
         { key: 'tiny', value: 1 },
         { key: 'big', value: 999 },
       ]);
+      expect(ringCap(slices, GEOMETRY)).toBe('butt');
       const segments = ringSegments(slices, GEOMETRY);
-      expect(segments[0].kind).toBe('dot');
-      expect(segments[1].kind).toBe('arc');
+      expect(segments.map((segment) => segment.kind)).toEqual(['arc', 'arc']);
+    });
+
+    it('her dilim yeterince büyükse uçlar yuvarlak kalır', () => {
+      const slices = computeSlices([
+        { key: 'a', value: 1 },
+        { key: 'b', value: 1 },
+        { key: 'c', value: 2 },
+      ]);
+      expect(ringCap(slices, GEOMETRY)).toBe('round');
+      expect(ringCap(computeSlices([{ key: 'only', value: 5 }]), GEOMETRY)).toBe('round');
+    });
+
+    it('nokta olmayacak kadar ama yay gibi okunmayacak kadar küçük dilim (≈40 px, kalınlık 24) de düz uç ister', () => {
+      // %8 × 2π·80 ≈ 40 px: yuvarlak uçta yalnızca ~12 px düz kısım kalırdı, hap değil nokta gibi okunur.
+      const slices = computeSlices([
+        { key: 'small', value: 8 },
+        { key: 'big', value: 92 },
+      ]);
+      expect(ringCap(slices, GEOMETRY)).toBe('butt');
     });
   });
 
-  it('küçük dilimler en az bir uç + boşluk kadar yer alır, üst üste binmez (3 / 10 / 469)', () => {
-    const laid = layoutSlices(
-      computeSlices([
-        { key: 'known', value: 3 },
-        { key: 'learning', value: 10 },
-        { key: 'new', value: 469 },
-      ]),
-      GEOMETRY,
-    );
+  it('küçük dilimler düz uçta en az MIN_FLAT_ARC_PX + boşluk kadar yer alır, üst üste binmez (3 / 10 / 469)', () => {
+    const slices = computeSlices([
+      { key: 'known', value: 3 },
+      { key: 'learning', value: 10 },
+      { key: 'new', value: 469 },
+    ]);
+    const laid = layoutSlices(slices, GEOMETRY);
     const degPerPx = 360 / (2 * Math.PI * GEOMETRY.radius);
-    const minSweep = (GEOMETRY.thickness + GEOMETRY.gap) * degPerPx;
+    const minSweep = (MIN_FLAT_ARC_PX + GEOMETRY.gap) * degPerPx;
     for (const slice of laid) expect(slice.endDeg - slice.startDeg).toBeGreaterThanOrEqual(minSweep - 1e-9);
     for (let i = 1; i < laid.length; i++) expect(laid[i].startDeg).toBeCloseTo(laid[i - 1].endDeg);
     expect(laid[laid.length - 1].endDeg).toBeCloseTo(360);
     // Yüzdeler görünüm ayarından etkilenmez.
     expect(laid.map((slice) => slice.percent)).toEqual([1, 2, 97]);
+  });
+
+  it('sahibinin gördüğü durum (5 / 15 / 962, ekrandaki geometri): düz uç, görünür şeritler, boşluklu, tek etiket yok', () => {
+    // WordDonut: SIZE 184, THICKNESS 26, GAP 4, MIN_LABEL_ARC 34.
+    const geometry = { cx: 92, cy: 92, radius: (184 - 26) / 2, thickness: 26, gap: 4 };
+    const slices = computeSlices([
+      { key: 'known', value: 5 },
+      { key: 'learning', value: 15 },
+      { key: 'new', value: 962 },
+    ]);
+    expect(ringCap(slices, geometry)).toBe('butt');
+    const segments = ringSegments(slices, geometry);
+    const degPerPx = 360 / (2 * Math.PI * geometry.radius);
+    const arcs = segments.flatMap((segment) => (segment.kind === 'arc' ? [segment] : []));
+    expect(arcs).toHaveLength(3);
+    for (const arc of arcs) expect((arc.endDeg - arc.startDeg) / degPerPx).toBeGreaterThanOrEqual(MIN_FLAT_ARC_PX - 1e-6);
+    for (let i = 1; i < arcs.length; i++) expect((arcs[i].startDeg - arcs[i - 1].endDeg) / degPerPx).toBeCloseTo(geometry.gap);
+    // Yalnızca "962" sığardı: tek başına halkanın dibinde durmasın.
+    expect(labelledSlices(layoutSlices(slices, geometry), geometry.radius, 34)).toEqual([]);
   });
 
   describe('SVG geometrisi', () => {

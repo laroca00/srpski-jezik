@@ -76,6 +76,15 @@ Sırpçada isim cinsiyeti büyük ölçüde son harften okunur: ünsüz → eril
 - Ders akışında sıfat dersleri (u9_l4-l6) dilbilgisi aşaması olarak sıfat sorusu alır. Durumlardaki sıfat/zarflar (bolestan, skupo, ukusno) modüle alınmadı: 7. ünite sıfat dersinden önce.
 - Sözlükte "crvena" → Crven (dişil biçim); kelime sayfasında üç biçim + istisna notu.
 
+### Çoğulda sıfat (23 Kasım, 36. ünite "Novi Stolovi")
+
+- **Kural, istisnasız:** `agreeAdjectivePlural` — yalın çoğul eril -i, dişil -e, nötr -a; akuzatif çoğulda yalnızca eril -e (stare filmove); datif / lokativ / instrumental üç cinste -im (velikim gradovima). **Gövde dişil tekilin -a'sız hâli:** kayan a ve -ao/-eo → -l- orada zaten çözülmüş (dobra → dobri, topla → topli, teška → teški), bu yüzden 9 tekil istisnası çoğulda ek veri istemedi. Bağımsız tablo 73 sıfatın eril çoğulu + 14 sıfatın beş biçimi.
+- **Tuzak: palatalden sonra nötr TEKİL -e (loše, sveže) ama nötr ÇOĞUL hep -a** (loša, sveža jaja). Sıfatta k / g / h değişmez (jaki, dugi, tihi; isimdeki učenici gibi değil). İkisi de mutasyonla sınandı; ayrıca gövdeyi sözlük biçiminden almak (*dobari), eril akuzatifi atlamak, -ima yazmak — beşi de testi kırıyor.
+- **Soru elle seçilmiş 25 çiftle** (`ADJECTIVE_PLURAL_ITEMS`: sıfat + isim + kalıp + hâl; 10 yalın, 8 akuzatif, 7 -im). Rastgele eşleştirme yerine elle: "prljave tanjire", "vrednim učenicima" gibi doğal öbekler; kalıplar 34-35. ünitedekilerle aynı fiil ve edatlar. Soru tipi `adjective` (aynı bileşen), konu testi 5 yalın + 4 akuzatif + 3 -im, her zaman bir sveža jaja. Eril akuzatif sorusu veriden garanti (dişil/nötr akuzatif çifti 3 < 4, test sabitler; ayrı aşama gereksizdi, mutasyonda sağ kaldığı için kaldırıldı).
+- **Şıklar:** yalında üç cins + tekil (nov), akuzatifte yalın biçimler (*stari filmove), -im'de ismin ekini sıfata taşımak (*velikima gradovima), yalın ve akuzatif.
+- **Toplu ve ikil çoğullar sorulmaz:** deca / braća dişil tekil uyum alır (mala deca, Vidim malu decu, Imam dobru braću), oči / uši dişil çoğul (plave oči). Ekranda elle yazılmış dört cümle (`COLLECTIVE_ADJECTIVE_SENTENCES`); tekil akuzatif sıfat kuralı modülde olmadığı için kuraldan kurulmadı.
+- Seviye testine girmedi (u33-u36 dışarıda).
+
 ## Geçmiş Zaman (perfekat)
 
 Geçmiş zaman = **biti**'nin klitik biçimi (sam/si/je/smo/ste/su) + **radni pridev** (ortaç).
@@ -231,4 +240,15 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - **Konu testi:** 5 yalın + 7 akuzatif (`PLURAL_QUIZ_MIX`), her isim bir kez; önce bir ses değişimi (učenik / zadatak), bir düzensiz çoğul, en az 6 eril (dişil ve nötrde iki hâl aynı, fark erilde).
 - **Karışık quizde YOK** (sayı ve zamirlerdeki gibi): soru kalıba bağlı. 34. ünitenin tekrarı çoğulu sorulan isimlerle kelime tekrarı.
 - Mutasyonla sınandı (ikinci adım): ses değişimi, düzensiz ve eril aşamalarını kaldırmak, "gerçek çoğul" süzgecini kaldırmak, instrumental şıkkı kaldırmak, açıklamadan akuzatif ve ses değişimi cümlelerini silmek, "Volim" kalıbına kafa eklemek, isim tekrarına izin vermek — dokuzu da testi kırıyor.
-- **Kalan (A2 kapısının devamı):** çoğul lokativ / instrumental / datif (-ima / -ama: u gradovima, sa prijateljima), çoğul genitif zaten sayı modülünde. Sıfat çoğul uyumu (novi stolovi, nove knjige) henüz yok.
+- **Datif / lokativ / instrumental çoğul (23 Kasım):** üçü tek biçim, `PluralForms` dört alana çıktı (`dativeLocative`, `instrumental`). -a'lı dişil ve eril → -ama (ženama, dedama); ünsüzlü dişil → +ima (rečima); nötr → -ima (selima, jajima); eril → **yalın çoğulun gövdesi** + -ima, yani -ov- / -ev- ve ses değişimi korunur (gradovima, čajevima, učenicima, zadacima). Akuzatif gövdesinden kurulsaydı *učenikima çıkardı — mutasyonla sınandı.
+- **Tuzak: -a'lı dişilde ses değişimi yok** (ruka → tekil datif ruci, ama çoğul rukama; knjigama). Test bunu ayrıca sabitler.
+- **Toplu çoğullar ayrılır:** braća / deca dişil tekil gibi çekilir: datif-lokativ braći / deci, instrumental braćom / decom ("sa decom", *sa decima değil). Bu yüzden datif-lokativ ile instrumental ayrı alan; öteki 94 isimde aynı.
+- 10 istisnanın dört biçimi de veride elle (satima, danima, psima, očevima, očima, ušima…). Bağımsız tablo (96 isim) dilbilgisinden yazıldı. Mutasyon: -ama → -ima, eril gövdeyi akuzatiften almak, nötrde -ama, ünsüzlü dişilde -ama, braćom → braći, deci → decima — altısı da testi kırıyor.
+- **Not, kelime listesi dışı:** tek heceli her eril -ovi almaz: konj → konji, gost → gosti, put → putevi. Listeye böyle bir isim girerse istisnaya yazılmalı.
+- **35. ünite "Sa Prijateljima"** (`u35_plc` + `u35_l1` tekrar, u34'ün ardında; dilbilgisi rotası `PluralCases`, ekran `PluralCasesScreen`). Soru tipi yine `plural`, kalıplar ayrı liste (`PLURAL_OBLIQUE_FRAMES`): datif "Pomažem ___", "Dajem poklone ___"; lokativ "Pričamo o ___", "Živimo u ___"; instrumental "Idem u park sa ___", "Pričam sa ___". Hepsi tekilde öğretilmiş fiil + edat. Kişi kalıplarında otac / muž yok ("Pomažem očevima" yapay); parkta hayvanlardan yalnızca psi.
+- **Şıklar:** yalın ve akuzatif çoğul, aynı hâlin tekili (gradu / gradom; yönerge "çoğul" diyor), dişilde *-ima (*ženima), erilde öteki ek (*gradima, *telefonovima) ve ses değişimini unutmak (*učenikima, *zadatkima); toplu çoğulda öteki hâl (deci ↔ decom) ve *decima / *braćima. **Başka ismin gerçek çoğulu şık olmaz:** učenica için *učenicima yanlış değil, "erkek öğrencilere" demek; süzülür. Kendi tekili (učenici, kız öğrenciye) süzülmez.
+- **Konu testi:** 7 datif-lokativ + 5 instrumental (`PLURAL_OBLIQUE_QUIZ_MIX`), her isim bir kez; önce bir toplu çoğul instrumentalde (sa decom / sa braćom), bir ses değişimi, en az üç -ama. Sonra instrumental, en son geri kalanı: instrumental kalıpları yalnızca kişi + psi alır, datif kişileri bitirirse ~%0,5 testte 11 soru çıkıyordu (tam suite'te yakalandı; test 300 tura çıktı, 4000 turda 0 eksik).
+- **Tartışmalı, sahibine:** doğru-yanlışa dönen soruda tekil şık gösterilirse cümle ("Pomažem sestri.") dilbilgisel olarak doğru Sırpçadır ama "yanlış" sayılır; 34. ünitede de aynı ("Vidim grad."). Gerekirse çoğul sorularında tekil şık doğru-yanlışa hiç girmemeli.
+- Mutasyonla sınandı (soru katmanı): toplu çoğul aşamasını, -ama aşamasını, *-ima / *decima / *učenikima şıklarını, "üç hâl aynı" cümlesini, toplu çoğul açıklamasını, "gerçek çoğul" süzgecinin kendi-biçim istisnasını kaldırmak ve kişi kalıbına otac eklemek — dokuzu da testi kırıyor.
+- Seviye testine girmedi (u33-u35 dışarıda, u34 gibi).
+- Sıfat çoğul uyumu: aşağıda, Sıfat Uyumu > Çoğulda sıfat.
