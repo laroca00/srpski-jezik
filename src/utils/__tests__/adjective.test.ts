@@ -6,7 +6,7 @@ import { buildQuizOptions, generateGrammarQuiz, generateQuizGroups } from '@serv
 import type { QuizQuestion } from '@/types/quiz';
 
 /**
- * BAĞIMSIZ doğruluk tablosu: 73 sıfatın eril / dişil / nötr tekili. Kuraldan
+ * BAĞIMSIZ doğruluk tablosu: 123 sıfatın eril / dişil / nötr tekili. Kuraldan
  * türetilmedi, dil bilgisinden yazıldı — kural + istisna listesi bunu
  * üretebiliyor mu? Kayan a (dobra), -e nötr (loše), ž → š (teška) ve -ao/-eo
  * (topla, bela) tam olarak kuralın zorlandığı yerler.
@@ -85,6 +85,56 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   qualities_048: ['taman', 'tamna', 'tamno'],
   qualities_049: ['svetao', 'svetla', 'svetlo'],
   qualities_050: ['mokar', 'mokra', 'mokro'],
+  descriptions_001: ['uspešan', 'uspešna', 'uspešno'],
+  descriptions_002: ['zavisan', 'zavisna', 'zavisno'],
+  descriptions_003: ['udoban', 'udobna', 'udobno'],
+  descriptions_004: ['prostran', 'prostrana', 'prostrano'],
+  descriptions_005: ['mračan', 'mračna', 'mračno'],
+  descriptions_006: ['uredan', 'uredna', 'uredno'],
+  descriptions_007: ['neuredan', 'neuredna', 'neuredno'],
+  descriptions_008: ['drven', 'drvena', 'drveno'],
+  descriptions_009: ['staklen', 'staklena', 'stakleno'],
+  descriptions_010: ['siguran', 'sigurna', 'sigurno'],
+  descriptions_011: ['spreman', 'spremna', 'spremno'],
+  descriptions_012: ['zadovoljan', 'zadovoljna', 'zadovoljno'],
+  descriptions_013: ['nervozan', 'nervozna', 'nervozno'],
+  descriptions_014: ['ponosan', 'ponosna', 'ponosno'],
+  descriptions_015: ['zaljubljen', 'zaljubljena', 'zaljubljeno'],
+  descriptions_016: ['usamljen', 'usamljena', 'usamljeno'],
+  descriptions_017: ['zaposlen', 'zaposlena', 'zaposleno'],
+  descriptions_018: ['poseban', 'posebna', 'posebno'],
+  descriptions_019: ['običan', 'obična', 'obično'],
+  descriptions_020: ['jednostavan', 'jednostavna', 'jednostavno'],
+  descriptions_021: ['šaren', 'šarena', 'šareno'],
+  descriptions_022: ['tačan', 'tačna', 'tačno'],
+  descriptions_023: ['pogrešan', 'pogrešna', 'pogrešno'],
+  descriptions_024: ['prijatan', 'prijatna', 'prijatno'],
+  descriptions_025: ['opasan', 'opasna', 'opasno'],
+  descriptions_026: ['bezbedan', 'bezbedna', 'bezbedno'],
+  descriptions_027: ['jeftin', 'jeftina', 'jeftino'],
+  descriptions_028: ['skup', 'skupa', 'skupo'],
+  descriptions_029: ['svilen', 'svilena', 'svileno'],
+  descriptions_030: ['vunen', 'vunena', 'vuneno'],
+  descriptions_031: ['poslednji', 'poslednja', 'poslednje'],
+  descriptions_032: ['sledeći', 'sledeća', 'sledeće'],
+  descriptions_033: ['prošli', 'prošla', 'prošlo'],
+  descriptions_034: ['praznični', 'praznična', 'praznično'],
+  descriptions_035: ['dečji', 'dečja', 'dečje'],
+  descriptions_036: ['kućni', 'kućna', 'kućno'],
+  descriptions_037: ['odrastao', 'odrasla', 'odraslo'],
+  descriptions_038: ['veseo', 'vesela', 'veselo'],
+  descriptions_039: ['divan', 'divna', 'divno'],
+  descriptions_040: ['strašan', 'strašna', 'strašno'],
+  descriptions_041: ['čudan', 'čudna', 'čudno'],
+  descriptions_042: ['slavan', 'slavna', 'slavno'],
+  descriptions_043: ['radostan', 'radosna', 'radosno'],
+  descriptions_044: ['suv', 'suva', 'suvo'],
+  descriptions_045: ['oštar', 'oštra', 'oštro'],
+  descriptions_046: ['okrugao', 'okrugla', 'okruglo'],
+  descriptions_047: ['ceo', 'cela', 'celo'],
+  descriptions_048: ['ukusan', 'ukusna', 'ukusno'],
+  descriptions_049: ['koristan', 'korisna', 'korisno'],
+  descriptions_050: ['lenj', 'lenja', 'lenje'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -100,11 +150,18 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('73 sıfatın 64\'ü kuraldan, 9\'u istisnadan', () => {
+    it('123 sıfatın 107 tanesi kuraldan, 16 tanesi istisnadan', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
         'adjectives_023', // beo
+        'descriptions_004', // prostran → prostrana
+        'descriptions_037', // odrastao → odrasla
+        'descriptions_038', // veseo → vesela
+        'descriptions_043', // radostan → radosna
+        'descriptions_046', // okrugao → okrugla
+        'descriptions_047', // ceo → cela
+        'descriptions_049', // koristan → korisna
         'qualities_002', // nizak → niska
         'qualities_006', // uzak → uska
         'qualities_007', // debeo

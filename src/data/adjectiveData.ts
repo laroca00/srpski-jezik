@@ -5,7 +5,7 @@ import { agreeAdjective, type AdjectiveForms } from '@utils/adjective';
  * kuralın yanıldığı biçimler.
  *
  * Biçimlerin KENDİSİ burada tutulmaz: `utils/adjective.ts` sözlük biçiminden
- * türetir, yalnızca kuralın yanıldığı 9 sıfat aşağıda yazılıdır (73'ün 64'ü
+ * türetir, yalnızca kuralın yanıldığı 16 sıfat aşağıda yazılıdır (123'ün 107'si
  * kuralla — cinsiyet ve akuzatifteki ölçütün aynısı). İstisnaların hepsi aynı
  * iki ses olayı: -ao/-eo → -l- (topao, beo, debeo, kiseo, svetao) ve kayan a
  * düşünce ünsüz benzeşmesi (težak → teška, nizak → niska, uzak → uska,
@@ -182,6 +182,113 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
     },
   },
   qualities_050: { kind: 'weight' }, // Mokar
+  // 23 Kasım: descriptions kategorisi
+  descriptions_001: { kind: 'person' }, // Uspešan
+  descriptions_002: { kind: 'person' }, // Zavisan
+  descriptions_003: { kind: 'thing' }, // Udoban
+  descriptions_004: {
+    kind: 'thing',
+    irregular: {
+      f: 'prostrana',
+      n: 'prostrano',
+      noteTr: 'Her -an kayan a değildir: prostran → prostrana, prostrano (*prostrna olmaz). Sözlükten öğrenilir.',
+      noteEn: 'Not every -an has a fleeting a: prostran → prostrana, prostrano (not *prostrna). Learn it from the dictionary.',
+    },
+  },
+  descriptions_005: { kind: 'thing' }, // Mračan
+  descriptions_006: { kind: 'person' }, // Uredan
+  descriptions_007: { kind: 'person' }, // Neuredan
+  descriptions_008: { kind: 'thing' }, // Drven
+  descriptions_009: { kind: 'thing' }, // Staklen
+  descriptions_010: { kind: 'person' }, // Siguran
+  descriptions_011: { kind: 'person' }, // Spreman
+  descriptions_012: { kind: 'person' }, // Zadovoljan
+  descriptions_013: { kind: 'person' }, // Nervozan
+  descriptions_014: { kind: 'person' }, // Ponosan
+  descriptions_015: { kind: 'person' }, // Zaljubljen
+  descriptions_016: { kind: 'person' }, // Usamljen
+  descriptions_017: { kind: 'person' }, // Zaposlen
+  descriptions_018: { kind: 'thing' }, // Poseban
+  descriptions_019: { kind: 'thing' }, // Običan
+  descriptions_020: { kind: 'thing' }, // Jednostavan
+  descriptions_021: { kind: 'color' }, // Šaren
+  descriptions_022: { kind: 'thing' }, // Tačan
+  descriptions_023: { kind: 'thing' }, // Pogrešan
+  descriptions_024: { kind: 'thing' }, // Prijatan
+  descriptions_025: { kind: 'thing' }, // Opasan
+  descriptions_026: { kind: 'thing' }, // Bezbedan
+  descriptions_027: { kind: 'thing' }, // Jeftin
+  descriptions_028: { kind: 'thing' }, // Skup
+  descriptions_029: { kind: 'thing' }, // Svilen
+  descriptions_030: { kind: 'thing' }, // Vunen
+  descriptions_031: { kind: 'thing' }, // Poslednji
+  descriptions_032: { kind: 'thing' }, // Sledeći
+  descriptions_033: { kind: 'thing' }, // Prošli
+  descriptions_034: { kind: 'thing' }, // Praznični
+  descriptions_035: { kind: 'thing' }, // Dečji
+  descriptions_036: { kind: 'thing' }, // Kućni
+  descriptions_037: {
+    kind: 'person',
+    irregular: {
+      f: 'odrasla',
+      n: 'odraslo',
+      noteTr: 'Eril biçimdeki -ao, öteki biçimlerde -l- olur: odrastao → odrasla, odraslo (topao gibi).',
+      noteEn: 'The masculine -ao becomes -l- in the other forms: odrastao → odrasla, odraslo (like topao).',
+    },
+  },
+  descriptions_038: {
+    kind: 'person',
+    irregular: {
+      f: 'vesela',
+      n: 'veselo',
+      noteTr: 'Eril biçimdeki -eo, öteki biçimlerde -el- olur: veseo → vesela, veselo (debeo gibi).',
+      noteEn: 'The masculine -eo becomes -el- in the other forms: veseo → vesela, veselo (like debeo).',
+    },
+  },
+  descriptions_039: { kind: 'thing' }, // Divan
+  descriptions_040: { kind: 'thing' }, // Strašan
+  descriptions_041: { kind: 'thing' }, // Čudan
+  descriptions_042: { kind: 'person' }, // Slavan
+  descriptions_043: {
+    kind: 'person',
+    irregular: {
+      f: 'radosna',
+      n: 'radosno',
+      noteTr: 'Kayan a düşünce üç ünsüz yan yana gelir ve t düşer: radostan → radosna, radosno.',
+      noteEn: 'When the a drops, three consonants meet and the t drops: radostan → radosna, radosno.',
+    },
+  },
+  descriptions_044: { kind: 'thing' }, // Suv
+  descriptions_045: { kind: 'thing' }, // Oštar
+  descriptions_046: {
+    kind: 'size',
+    irregular: {
+      f: 'okrugla',
+      n: 'okruglo',
+      noteTr: 'Eril biçimdeki -ao, öteki biçimlerde -l- olur: okrugao → okrugla, okruglo.',
+      noteEn: 'The masculine -ao becomes -l- in the other forms: okrugao → okrugla, okruglo.',
+    },
+  },
+  descriptions_047: {
+    kind: 'thing',
+    irregular: {
+      f: 'cela',
+      n: 'celo',
+      noteTr: 'Eril biçimdeki -eo, öteki biçimlerde -el- olur: ceo → cela, celo (ceo dan, cela noć, celo selo).',
+      noteEn: 'The masculine -eo becomes -el- in the other forms: ceo → cela, celo (ceo dan, cela noć, celo selo).',
+    },
+  },
+  descriptions_048: { kind: 'taste' }, // Ukusan
+  descriptions_049: {
+    kind: 'thing',
+    irregular: {
+      f: 'korisna',
+      n: 'korisno',
+      noteTr: 'Kayan a düşünce t düşer: koristan → korisna, korisno (radostan gibi).',
+      noteEn: 'When the a drops, the t drops too: koristan → korisna, korisno (like radostan).',
+    },
+  },
+  descriptions_050: { kind: 'person' }, // Lenj
 };
 
 export function isAdjective(wordId: string): boolean {

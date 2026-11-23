@@ -449,6 +449,17 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Karar vermek, başarmak, kutlamak, taşınmak, ütülemek, özlemek',
     description_en: 'Deciding, succeeding, celebrating, moving house, ironing, missing someone',
   },
+  {
+    id: 'descriptions',
+    name_sr: 'Opisi',
+    name_tr: 'Nitelikler',
+    name_en: 'Descriptions',
+    icon: 'color-wand-outline',
+    color: '#5C4E7A',
+    wordCount: 50,
+    description_tr: 'Başarılı, rahat, hazır, gururlu, özel, tehlikeli, kullanışlı',
+    description_en: 'Successful, comfortable, ready, proud, special, dangerous, useful',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

@@ -38,7 +38,8 @@ export type VocabularyCategoryId =
   | 'household'
   | 'life'
   | 'whereandhow'
-  | 'moreverbs';
+  | 'moreverbs'
+  | 'descriptions';
 
 export type VocabularyLevel = 'A1';
 
