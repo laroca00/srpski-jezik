@@ -7,9 +7,9 @@ import { ROLEPLAY_SCENES } from '@data/roleplayData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('36 ünite ve 212 ders içerir', () => {
-    expect(UNITS).toHaveLength(36);
-    expect(ALL_LESSONS).toHaveLength(212);
+  it('40 ünite ve 244 ders içerir', () => {
+    expect(UNITS).toHaveLength(40);
+    expect(ALL_LESSONS).toHaveLength(244);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -48,8 +48,8 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('A1 listesi 984 kelime', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(984);
+    it('A1 listesi 1174 kelime', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(1174);
     });
 
     it('aynı kelime iki kez eklenmez (yazılış + anlam); eşsesliler ayrı anlamla ayrı kimlik alır', () => {
@@ -116,9 +116,10 @@ describe('müfredat', () => {
       // Sabit liste elle yazıldı: sıra ve kimlikler bir kez verildi, değişmez.
       // u34 (çoğul) sonradan eklendi ve u33'ün ARDINDA: önüne konsaydı u33'ü
       // bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
-      // u35 (çoğulda hâller) ve u36 (çoğulda sıfat) da aynı nedenle sonda.
-      expect(UNITS.map((unit) => unit.id).slice(-4)).toEqual(['u33', 'u34', 'u35', 'u36']);
-      const last = UNITS[UNITS.length - 4];
+      // u35 (çoğulda hâller) ve u36 (çoğulda sıfat) da aynı nedenle sonda;
+      // 23 Kasım'daki kelime üniteleri u37-u40 de.
+      expect(UNITS.map((unit) => unit.id).slice(-8)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40']);
+      const last = UNITS[UNITS.length - 8];
       expect(last.lessons.map((l) => l.id)).toEqual([
         'u33_rp_cafe',
         'u33_rp_market',
@@ -167,7 +168,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]);
+      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 40 }, (_, index) => index + 1));
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {
