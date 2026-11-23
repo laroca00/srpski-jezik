@@ -1248,7 +1248,7 @@ export const tr = {
   pluralCasesScreen: {
     intro: 'Çoğulda datif, lokativ ve instrumental TEK biçimdir: Pomažem prijateljima (Arkadaşlarıma yardım ediyorum), Pričamo o prijateljima (Arkadaşlarımızdan bahsediyoruz), Idem sa prijateljima (Arkadaşlarımla gidiyorum). Bir ek öğrenirsin, üç yerde kullanırsın.',
     feminineTitle: '-a ile biten isim: -ama',
-    feminineDescription: 'žena → ženama, knjiga → knjigama, ruka → rukama. Tekildeki gibi k / g / h değişmez: tekil datif ruci, ama çoğul rukama.',
+    feminineDescription: 'žena → ženama, knjiga → knjigama, ruka → rukama. Tekildekinin aksine k / g / h değişmez: tekil datif ruci, ama çoğul rukama.',
     otherTitle: 'Nötr ve ünsüzlü dişil: -ima',
     otherDescription: 'Nötr isim -a yerine -ima alır (selo → selima, jaje → jajima); ünsüzle biten dişil sonuna -ima ekler (reč → rečima).',
     masculineTitle: 'Eril: çoğul yalından -ima',

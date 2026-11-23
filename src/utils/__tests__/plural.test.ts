@@ -400,6 +400,13 @@ describe('datif / lokativ / instrumental çoğul sorusu', () => {
 });
 
 describe('çoğulda hâller ekranı', () => {
+  it('-ama metni iki dilde de tekille KARŞITLIK kurar (tekil ruci, çoğul rukama)', () => {
+    // Tekilde k / g / h değişir (ruka → ruci), çoğulda değişmez (rukama).
+    expect(getMessages('en').pluralCasesScreen.feminineDescription).toContain('Unlike the singular');
+    expect(getMessages('tr').pluralCasesScreen.feminineDescription).toContain('Tekildekinin aksine');
+    expect(getMessages('tr').pluralCasesScreen.feminineDescription).not.toContain('Tekildeki gibi');
+  });
+
   it('bölümler kendi kuralını gösterir', () => {
     for (const id of OBLIQUE_FEMININE_A_EXAMPLES) expect(pluralFor(id)?.dativeLocative).toMatch(/ama$/);
     for (const id of [...OBLIQUE_OTHER_EXAMPLES, ...OBLIQUE_MASCULINE_EXAMPLES]) expect(pluralFor(id)?.dativeLocative).toMatch(/ima$/);
