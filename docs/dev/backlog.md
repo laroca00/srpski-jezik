@@ -24,6 +24,19 @@
 - [x] **Eşleştirmede dokunarak seçim** — 23 Kasım: `QuestionWordMatch`'e dokun-seç-dokun-eşle (sürükleme aynen duruyor; deneme ikisinde de aynı `attempt` yolundan, yanlışta seçim kalır), saf karar `utils/wordMatch.ts` (5 test, 5 mutasyon), seçili görünüm, `activate` erişilebilirlik eylemi, sağ kutular `Pressable`, iki dilde etiket/ipucu, doğru/yanlış titreşimi. Cihazda görülmedi: TalkBack/VoiceOver ile çözüm ve dokunuş-sürükleme ayrımı sabah denenmeli.
 - [x] **Kelime halkası küçük değerlerde** — 23 Kasım: küçük dilim varsa bütün halka düz uçla (`ringCap`, en küçük dilim 8px + boşluk, nokta yok), yalnızca bir dilime sayı sığıyorsa hiç dilim etiketi yok (tek "962" halkanın dibinde kalmasın). 5 / 15 / 962 ekran geometrisiyle test, 5 mutasyon (eşik mutasyonu önce sağ kaldı, sınır testi eklendi; commit mesajında yanlışlıkla "six" yazıyor). Cihazda görülmedi: mağaza görüntüsü için sabah bakılmalı.
 
+## İçerik genişlemesi (23 Kasım, elle, `content/vocab-grammar-expansion`)
+
+Sahibin isteği: kelime açığını kapat (verdiği listedeki kelimeler + türevleri + çok daha fazlası), hâl derslerini isimle sınırlı bırakma (sıfat + isim, şahıs zamirleri, iyelik/işaret zamirleri her hâlde; ayrıntılı anlatım + quiz), yeni kelimelerle yeni dersler.
+
+- [x] **190 kelime** — 23 Kasım: `furniture`, `household`, `life` (150 isim, beş hâl tablosunda elle), `whereandhow` (40 zarf); 37-40. üniteler (32 ders).
+- [ ] **50 fiil** (zavisiti, poželeti, posetiti, odlučiti, uspeti, nastaviti, slaviti, seliti se…): şimdiki zaman, geçmiş ve gelecek tabloları; ünite.
+- [ ] **50 sıfat** (uspešan, zavisan, udoban, prostran, siguran, spreman…): tekil ve çoğul uyum tabloları; ünite.
+- [ ] **Hâllerde sıfat + isim (tekil)**: novog / novom / novim / novu / novoj; kural + bağımsız tablo, her hâl ekranında bölüm, quiz soruları.
+- [ ] **Hâllerde şahıs zamirleri**: her hâl ekranında zamir tablosu (mene/me, meni/mi, sa mnom, o meni) + quiz.
+- [ ] **İyelik ve işaret zamirleri hâllerde** (moj, tvoj, njegov, njen, naš, vaš, njihov; ovaj, taj, onaj).
+- [ ] **Yeni kategorileri hâl kalıplarına bağlamak** (u dnevnoj sobi, na spratu, sa gostom, Dajem poklon tetki).
+- [ ] **Yeni kelimelerle okuma metinleri** (taşınma, slava, ev işi).
+
 ## Elle yapılacaklar (gece turu almaz)
 
 - Quiz cevap ekranının yeniden tasarımı (sahibiyle, cihazda bakarak).
