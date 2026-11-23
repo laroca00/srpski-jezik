@@ -29,8 +29,8 @@
 Sahibin isteği: kelime açığını kapat (verdiği listedeki kelimeler + türevleri + çok daha fazlası), hâl derslerini isimle sınırlı bırakma (sıfat + isim, şahıs zamirleri, iyelik/işaret zamirleri her hâlde; ayrıntılı anlatım + quiz), yeni kelimelerle yeni dersler.
 
 - [x] **190 kelime** — 23 Kasım: `furniture`, `household`, `life` (150 isim, beş hâl tablosunda elle), `whereandhow` (40 zarf); 37-40. üniteler (32 ders).
-- [ ] **50 fiil** (zavisiti, poželeti, posetiti, odlučiti, uspeti, nastaviti, slaviti, seliti se…): şimdiki zaman, geçmiş ve gelecek tabloları; ünite.
-- [ ] **50 sıfat** (uspešan, zavisan, udoban, prostran, siguran, spreman…): tekil ve çoğul uyum tabloları; ünite.
+- [x] **50 fiil** — 23 Kasım: `moreverbs` (zavisiti, poželeti, odlučiti, uspeti, seliti se, peglati, sviđati se, nedostajati…), 840 biçimlik çekim tablosu (7 gövde değiştiren notlu), geçmiş ve gelecek tablolarında; kurallar yeni istisna istemedi. 41. ünite.
+- [x] **50 sıfat** — 23 Kasım: `descriptions` (udoban, prostran, uspešan, praznični, dečji, poslednji…), 7 gerçek istisna (prostrana, radosna, korisna, cela, vesela, okrugla, odrasla), tekil + eril çoğul tablolarında. 42. ünite.
 - [ ] **Hâllerde sıfat + isim (tekil)**: novog / novom / novim / novu / novoj; kural + bağımsız tablo, her hâl ekranında bölüm, quiz soruları.
 - [ ] **Hâllerde şahıs zamirleri**: her hâl ekranında zamir tablosu (mene/me, meni/mi, sa mnom, o meni) + quiz.
 - [ ] **İyelik ve işaret zamirleri hâllerde** (moj, tvoj, njegov, njen, naš, vaš, njihov; ovaj, taj, onaj).
