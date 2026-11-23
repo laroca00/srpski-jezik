@@ -438,6 +438,17 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Yukarı, aşağı, yakın, uzak, içeride, dışarıda, en azından',
     description_en: 'Up, down, near, far, inside, outside, at least',
   },
+  {
+    id: 'moreverbs',
+    name_sr: 'Još glagola',
+    name_tr: 'Daha Fazla Fiil',
+    name_en: 'More Verbs',
+    icon: 'repeat-outline',
+    color: '#8A5A2E',
+    wordCount: 50,
+    description_tr: 'Karar vermek, başarmak, kutlamak, taşınmak, ütülemek, özlemek',
+    description_en: 'Deciding, succeeding, celebrating, moving house, ironing, missing someone',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

@@ -2,7 +2,7 @@ import { CONJUGATIONS, PERSONS, getConjugation, getIrregularVerbs, hasConjugatio
 import { INITIAL_VOCABULARY } from '@data/initialData';
 
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
-const VERB_CATEGORIES = new Set(['verbs', 'actions']);
+const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs']);
 const VERBS = INITIAL_VOCABULARY.filter((word) => VERB_CATEGORIES.has(word.category));
 
 describe('fiil çekimi (şimdiki zaman)', () => {

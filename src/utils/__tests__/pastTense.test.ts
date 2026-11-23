@@ -8,7 +8,7 @@ import {
 import { CONJUGATIONS } from '@data/conjugationData';
 
 /**
- * Bağımsız doğruluk tablosu: 90 fiilin GERÇEK eril/dişil tekil ortacı.
+ * Bağımsız doğruluk tablosu: 140 fiilin GERÇEK eril/dişil tekil ortacı.
  * Kuraldan türetilmedi, dil bilgisinden yazıldı — testin değeri burada.
  */
 const TRUTH: Record<string, { mSg: string; fSg: string }> = {
@@ -102,6 +102,56 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   actions_048: { mSg: 'doručkovao', fSg: 'doručkovala' },
   actions_049: { mSg: 'ručao', fSg: 'ručala' },
   actions_050: { mSg: 'večerao', fSg: 'večerala' },
+  moreverbs_001: { mSg: 'zavisio', fSg: 'zavisila' },
+  moreverbs_002: { mSg: 'poželeo', fSg: 'poželela' },
+  moreverbs_003: { mSg: 'posetio', fSg: 'posetila' },
+  moreverbs_004: { mSg: 'odlučio', fSg: 'odlučila' },
+  moreverbs_005: { mSg: 'uspeo', fSg: 'uspela' },
+  moreverbs_006: { mSg: 'nastavio', fSg: 'nastavila' },
+  moreverbs_007: { mSg: 'slavio', fSg: 'slavila' },
+  moreverbs_008: { mSg: 'čestitao', fSg: 'čestitala' },
+  moreverbs_009: { mSg: 'venčao se', fSg: 'venčala se' },
+  moreverbs_010: { mSg: 'selio se', fSg: 'selila se' },
+  moreverbs_011: { mSg: 'iznajmio', fSg: 'iznajmila' },
+  moreverbs_012: { mSg: 'spremao', fSg: 'spremala' },
+  moreverbs_013: { mSg: 'usisavao', fSg: 'usisavala' },
+  moreverbs_014: { mSg: 'peglao', fSg: 'peglala' },
+  moreverbs_015: { mSg: 'brisao', fSg: 'brisala' },
+  moreverbs_016: { mSg: 'ložio', fSg: 'ložila' },
+  moreverbs_017: { mSg: 'upalio', fSg: 'upalila' },
+  moreverbs_018: { mSg: 'ugasio', fSg: 'ugasila' },
+  moreverbs_019: { mSg: 'uključio', fSg: 'uključila' },
+  moreverbs_020: { mSg: 'isključio', fSg: 'isključila' },
+  moreverbs_021: { mSg: 'popravio', fSg: 'popravila' },
+  moreverbs_022: { mSg: 'okačio', fSg: 'okačila' },
+  moreverbs_023: { mSg: 'stavio', fSg: 'stavila' },
+  moreverbs_024: { mSg: 'zalivao', fSg: 'zalivala' },
+  moreverbs_025: { mSg: 'sušio', fSg: 'sušila' },
+  moreverbs_026: { mSg: 'grejao', fSg: 'grejala' },
+  moreverbs_027: { mSg: 'kupao se', fSg: 'kupala se' },
+  moreverbs_028: { mSg: 'sanjao', fSg: 'sanjala' },
+  moreverbs_029: { mSg: 'planirao', fSg: 'planirala' },
+  moreverbs_030: { mSg: 'rešio', fSg: 'rešila' },
+  moreverbs_031: { mSg: 'pogrešio', fSg: 'pogrešila' },
+  moreverbs_032: { mSg: 'promenio', fSg: 'promenila' },
+  moreverbs_033: { mSg: 'menjao', fSg: 'menjala' },
+  moreverbs_034: { mSg: 'izabrao', fSg: 'izabrala' },
+  moreverbs_035: { mSg: 'primetio', fSg: 'primetila' },
+  moreverbs_036: { mSg: 'ponovio', fSg: 'ponovila' },
+  moreverbs_037: { mSg: 'probao', fSg: 'probala' },
+  moreverbs_038: { mSg: 'pokušao', fSg: 'pokušala' },
+  moreverbs_039: { mSg: 'desio se', fSg: 'desila se' },
+  moreverbs_040: { mSg: 'trebao', fSg: 'trebala' },
+  moreverbs_041: { mSg: 'sviđao se', fSg: 'sviđala se' },
+  moreverbs_042: { mSg: 'dopadao se', fSg: 'dopadala se' },
+  moreverbs_043: { mSg: 'nedostajao', fSg: 'nedostajala' },
+  moreverbs_044: { mSg: 'kasnio', fSg: 'kasnila' },
+  moreverbs_045: { mSg: 'žurio', fSg: 'žurila' },
+  moreverbs_046: { mSg: 'bojao se', fSg: 'bojala se' },
+  moreverbs_047: { mSg: 'brinuo', fSg: 'brinula' },
+  moreverbs_048: { mSg: 'ljutio se', fSg: 'ljutila se' },
+  moreverbs_049: { mSg: 'zvonio', fSg: 'zvonila' },
+  moreverbs_050: { mSg: 'kucao', fSg: 'kucala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -113,7 +163,7 @@ function participleOf(wordId: string) {
 }
 
 describe('geçmiş zaman ortacı (radni pridev)', () => {
-  it('90 fiilin tamamı kapsanır', () => {
+  it('140 fiilin tamamı kapsanır', () => {
     expect(Object.keys(TRUTH)).toHaveLength(CONJUGATIONS.length);
   });
 
