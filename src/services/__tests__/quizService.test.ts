@@ -1,4 +1,5 @@
 import {
+  orderForWordMatch,
   buildClozeSentence,
   buildQuizOptions,
   generateQuizGroups,
@@ -792,5 +793,27 @@ describe('yazılışı aynı kelimeler (Sto, Nedelja)', () => {
     const questions = collectQuestions(words, buildQuizOptions(words, 'latin', { language: 'tr' }), 300);
     const broken = questions.filter((q) => !FREE_OR_TILE.has(q.type) && new Set(q.options).size !== q.options.length);
     expect(broken.map((q) => `${q.type}:${q.word.serbian}:${q.options.join('|')}`)).toEqual([]);
+  });
+});
+
+describe('eşleştirme bloğunda aynı anlam', () => {
+  it('aynı anlamlı kelimeler aynı bloğa düşmez (Sto / Lice: Yüz)', () => {
+    const sto = INITIAL_VOCABULARY.find((w) => w.serbian === 'Sto' && w.turkish === 'Yüz')!;
+    const lice = INITIAL_VOCABULARY.find((w) => w.serbian === 'Lice')!;
+    const others = INITIAL_VOCABULARY.filter((w) => w.category === 'food').slice(0, 4);
+    const ordered = orderForWordMatch([sto, lice, ...others], 'tr');
+    const block = ordered.slice(0, 4);
+    expect(new Set(block.map((w) => w.turkish)).size).toBe(4);
+    expect(ordered).toHaveLength(6);
+    expect(ordered).toContain(lice);
+  });
+
+  it('karışık quizlerde eşleştirme şıkları hiç tekrar etmez', () => {
+    for (let run = 0; run < 300; run++) {
+      const match = generateQuizGroups(INITIAL_VOCABULARY, { language: 'tr' }).find((g) => g.type === 'word_match');
+      if (!match) continue;
+      const options = match.questions[0].options;
+      expect(new Set(options).size).toBe(options.length);
+    }
   });
 });
