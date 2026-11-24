@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,6 +11,8 @@ import { minTouchSize, radius, spacing } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { answerFeedback } from '@services/haptics';
+import { recordGame } from '@services/gameStatsService';
+import { useGamificationContext } from '@context/GamificationContext';
 import { NUMBER_ROUNDS, drawNumbers, isNumberAnswerCorrect } from '@utils/numberListening';
 import { numeralWord } from '@utils/numbers';
 import type { Colors } from '@design/colors';
@@ -35,6 +37,16 @@ export function NumberListeningScreen({ navigation }: QuizStackScreenProps<'Numb
   const [score, setScore] = useState(0);
 
   const done = round >= NUMBER_ROUNDS;
+  const { completeActivity } = useGamificationContext();
+
+  // Oyun bittiği anda bir kez: sayaç (başarım yolu "Oyun"), günün etkinliği, başarım kontrolü.
+  useEffect(() => {
+    if (!done) return;
+    recordGame(score, NUMBER_ROUNDS)
+      .then(() => completeActivity())
+      .catch((error) => console.warn('[game] sonuç kaydedilemedi:', error));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
   const current = numbers[Math.min(round, NUMBER_ROUNDS - 1)];
   const spoken = numeralWord(current, 'm');
 

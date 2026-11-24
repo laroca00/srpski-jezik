@@ -9,7 +9,7 @@
  */
 import type { Achievement } from '@/types/achievement';
 
-export type TrackId = 'quizzes' | 'known' | 'streak' | 'perfect' | 'categories' | 'lessons' | 'xp' | 'days' | 'saved';
+export type TrackId = 'quizzes' | 'known' | 'streak' | 'perfect' | 'categories' | 'lessons' | 'xp' | 'days' | 'saved' | 'games';
 export type TrackMetrics = Record<TrackId, number>;
 
 interface TierSpec {
@@ -164,10 +164,90 @@ export const TRACKS: TrackSpec[] = [
       tier('saved_100', 100, 'Arşivci', 'Archivist'),
     ],
   },
+  {
+    id: 'games',
+    icon: 'game-controller',
+    nameTr: 'Oyun',
+    nameEn: 'Games',
+    describeTr: (n) => `${n} mini oyun bitir (sayı, Č/Ć)`,
+    describeEn: (n) => `Finish ${n} mini ${n === 1 ? 'game' : 'games'} (numbers, Č/Ć)`,
+    tiers: [
+      tier('games_1', 1, 'İlk Oyun', 'First Game'),
+      tier('games_10', 10, 'Oyuncu', 'Player'),
+      tier('games_50', 50, 'Usta Oyuncu', 'Pro Player'),
+      tier('games_150', 150, 'Turnuva', 'Champion'),
+    ],
+  },
 ];
 
-/** Bütün aşamalar, düz liste: ACHIEVEMENTS kataloğu. */
+/**
+ * Gizli başarımlar: açılana kadar "???" görünür, koşulu bilinmez. Davranışı ödüllendirir
+ * (gece çalışmak, hafta sonu iki gün, Kiril'e geçmek), ölçüyü değil.
+ */
+export type HiddenId = 'night_owl' | 'early_bird' | 'weekend_warrior' | 'cyrillic_friend' | 'perfect_game';
+
+export interface HiddenSpec {
+  id: HiddenId;
+  icon: string;
+  titleTr: string;
+  titleEn: string;
+  descriptionTr: string;
+  descriptionEn: string;
+}
+
+export const HIDDEN: HiddenSpec[] = [
+  { id: 'night_owl', icon: 'moon', titleTr: 'Gece Kuşu', titleEn: 'Night Owl', descriptionTr: 'Gece yarısından sonra quiz çözdün', descriptionEn: 'You took a quiz after midnight' },
+  { id: 'early_bird', icon: 'sunny', titleTr: 'Erkenci', titleEn: 'Early Bird', descriptionTr: 'Sabah 7’den önce quiz çözdün', descriptionEn: 'You took a quiz before 7 a.m.' },
+  { id: 'weekend_warrior', icon: 'calendar-number', titleTr: 'Hafta Sonu Savaşçısı', titleEn: 'Weekend Warrior', descriptionTr: 'Aynı hafta sonu iki gün de çalıştın', descriptionEn: 'You studied on both days of a weekend' },
+  { id: 'cyrillic_friend', icon: 'text', titleTr: 'Kiril Dostu', titleEn: 'Cyrillic Friend', descriptionTr: 'Yazı tercihini Kiril yaptın', descriptionEn: 'You switched to Cyrillic script' },
+  { id: 'perfect_game', icon: 'medal', titleTr: 'Tam İsabet', titleEn: 'Bullseye', descriptionTr: 'Bir mini oyunu 10/10 bitirdin', descriptionEn: 'You finished a mini game 10/10' },
+];
+
+export interface HiddenInputs {
+  quizStarts: readonly Date[];
+  scriptPreference: string;
+  perfectGames: number;
+}
+
+function dayKey(date: Date): string {
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+}
+
+/** Saf: yerel saate göre. Cumartesi + ertesi pazar aynı hafta sonu sayılır. */
+export function evaluateHidden({ quizStarts, scriptPreference, perfectGames }: HiddenInputs): Record<HiddenId, boolean> {
+  const days = new Set(quizStarts.map(dayKey));
+  const weekend = quizStarts.some((start) => {
+    if (start.getDay() !== 6) return false;
+    const sunday = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+    return days.has(dayKey(sunday));
+  });
+  return {
+    night_owl: quizStarts.some((start) => start.getHours() < 4),
+    early_bird: quizStarts.some((start) => start.getHours() >= 5 && start.getHours() < 7),
+    weekend_warrior: weekend,
+    cyrillic_friend: scriptPreference === 'cyrillic',
+    perfect_game: perfectGames > 0,
+  };
+}
+
+/** Bütün aşamalar + gizliler, düz liste: ACHIEVEMENTS kataloğu. */
 export function buildAchievements(): Achievement[] {
+  const hidden: Achievement[] = HIDDEN.map((spec) => ({
+    id: spec.id,
+    track: 'hidden',
+    tier: 0,
+    threshold: 1,
+    hidden: true,
+    titleTr: spec.titleTr,
+    titleEn: spec.titleEn,
+    descriptionTr: spec.descriptionTr,
+    descriptionEn: spec.descriptionEn,
+    icon: spec.icon,
+  }));
+  return [...buildTierAchievements(), ...hidden];
+}
+
+function buildTierAchievements(): Achievement[] {
   return TRACKS.flatMap((track) =>
     track.tiers.map((spec, index) => ({
       id: spec.id,

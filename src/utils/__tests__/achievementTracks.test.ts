@@ -1,6 +1,6 @@
-import { TRACKS, buildAchievements, evaluateTiers, trackProgress, type TrackMetrics } from '@utils/achievementTracks';
+import { HIDDEN, TRACKS, buildAchievements, evaluateHidden, evaluateTiers, trackProgress, type TrackMetrics } from '@utils/achievementTracks';
 
-const zero: TrackMetrics = { quizzes: 0, known: 0, streak: 0, perfect: 0, categories: 0, lessons: 0, xp: 0, days: 0, saved: 0 };
+const zero: TrackMetrics = { quizzes: 0, known: 0, streak: 0, perfect: 0, categories: 0, lessons: 0, xp: 0, days: 0, saved: 0, games: 0 };
 
 describe('kademeli başarımlar', () => {
   it('ilk sürümün 6 kimliği korunur (kazanılmış kayıtlar geçerli kalsın)', () => {
@@ -41,5 +41,35 @@ describe('kademeli başarımlar', () => {
     expect(saved.reached).toBe(saved.tierCount);
     expect(saved.next).toBeUndefined();
     expect(saved.ratio).toBe(1);
+  });
+});
+
+describe('gizli başarımlar', () => {
+  const none = { quizStarts: [] as Date[], scriptPreference: 'latin', perfectGames: 0 };
+
+  it('katalogda gizli olarak işaretli', () => {
+    const hidden = buildAchievements().filter((a) => a.hidden);
+    expect(hidden.map((a) => a.id).sort()).toEqual(HIDDEN.map((h) => h.id).sort());
+  });
+
+  it('gece ve sabah saatleri, sınırlarda doğru', () => {
+    expect(evaluateHidden({ ...none, quizStarts: [new Date(2026, 10, 24, 3, 59)] }).night_owl).toBe(true);
+    expect(evaluateHidden({ ...none, quizStarts: [new Date(2026, 10, 24, 4, 0)] }).night_owl).toBe(false);
+    expect(evaluateHidden({ ...none, quizStarts: [new Date(2026, 10, 24, 6, 30)] }).early_bird).toBe(true);
+    expect(evaluateHidden({ ...none, quizStarts: [new Date(2026, 10, 24, 7, 0)] }).early_bird).toBe(false);
+  });
+
+  it('hafta sonu: cumartesi ve ertesi pazar; ayrı hafta sonları sayılmaz', () => {
+    const sat = new Date(2026, 10, 28, 12);
+    const sun = new Date(2026, 10, 29, 12);
+    const nextSun = new Date(2026, 11, 6, 12);
+    expect(evaluateHidden({ ...none, quizStarts: [sat, sun] }).weekend_warrior).toBe(true);
+    expect(evaluateHidden({ ...none, quizStarts: [sat, nextSun] }).weekend_warrior).toBe(false);
+  });
+
+  it('Kiril tercihi ve kusursuz oyun', () => {
+    expect(evaluateHidden({ ...none, scriptPreference: 'cyrillic' }).cyrillic_friend).toBe(true);
+    expect(evaluateHidden({ ...none, scriptPreference: 'both' }).cyrillic_friend).toBe(false);
+    expect(evaluateHidden({ ...none, perfectGames: 1 }).perfect_game).toBe(true);
   });
 });

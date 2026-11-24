@@ -25,6 +25,7 @@ import { LockedFeature } from '@components/premium/LockedFeature';
 import { WordDonut } from '@components/stats/WordDonut';
 import { StudyHeatmap } from '@components/stats/StudyHeatmap';
 import { AchievementTrackRow } from '@components/stats/AchievementTrackRow';
+import { HiddenAchievements } from '@components/stats/HiddenAchievements';
 import type { TrackProgress } from '@utils/achievementTracks';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { newWordCount } from '@utils/donut';
@@ -105,6 +106,9 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
             <AchievementTrackRow key={track.id} track={track} />
           ))}
         </View>
+
+        <Label style={styles.sectionTitle}>{copy.hiddenTitle}</Label>
+        <HiddenAchievements entries={achievements.filter((entry) => entry.achievement.hidden)} />
 
         {hasFullAccess && history.length > 0 && (
           <>
