@@ -35,6 +35,7 @@ import { PhrasebookScreen } from '@screens/PhrasebookScreen';
 import { SavedWordsScreen } from '@screens/SavedWordsScreen';
 import { TurkismsScreen } from '@screens/TurkismsScreen';
 import { IdiomsScreen } from '@screens/IdiomsScreen';
+import { CultureHubScreen } from '@screens/CultureHubScreen';
 import { DrillScreen } from '@screens/DrillScreen';
 import { WordDetailScreen } from '@screens/WordDetailScreen';
 import { fontFamily, fontSize } from '@design/typography';
@@ -96,6 +97,7 @@ export function LessonsStackNavigator() {
       <Stack.Screen name="SavedWords" component={SavedWordsScreen} options={{ title: t.nav.savedWords }} />
       <Stack.Screen name="Turkisms" component={TurkismsScreen} options={{ title: t.nav.turkisms }} />
       <Stack.Screen name="Idioms" component={IdiomsScreen} options={{ title: t.nav.idioms }} />
+      <Stack.Screen name="CultureHub" component={CultureHubScreen} options={{ title: t.nav.cultureHub }} />
       <Stack.Screen name="Drill" component={DrillScreen} options={{ headerShown: false }} />
       <Stack.Screen name="WordDetail" component={WordDetailScreen} options={{ title: t.nav.word }} />
     </Stack.Navigator>

@@ -64,28 +64,16 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
           />
           <ListRow icon="search-outline" title={copy.browseTitle} meta={copy.browseSubtitle} onPress={() => navigation.navigate('Browse')} />
           <ListRow
-            icon="chatbubbles-outline"
-            title={copy.phrasebookTitle}
-            meta={copy.phrasebookSubtitle}
-            onPress={() => navigation.navigate('Phrasebook')}
-          />
-          <ListRow
             icon="bookmark-outline"
             title={copy.savedTitle}
             meta={copy.savedSubtitle}
             onPress={() => navigation.navigate('SavedWords')}
           />
           <ListRow
-            icon="heart-outline"
-            title={copy.turkismsTitle}
-            meta={copy.turkismsSubtitle}
-            onPress={() => navigation.navigate('Turkisms')}
-          />
-          <ListRow
-            icon="sparkles-outline"
-            title={copy.idiomsTitle}
-            meta={copy.idiomsSubtitle}
-            onPress={() => navigation.navigate('Idioms')}
+            icon="globe-outline"
+            title={copy.cultureTitle}
+            meta={copy.cultureSubtitle}
+            onPress={() => navigation.navigate('CultureHub')}
           />
         </ListGroup>
 
