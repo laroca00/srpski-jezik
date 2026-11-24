@@ -1160,6 +1160,18 @@ export const tr = {
     optionA11y: (label: string) => `${label} yazımı`,
   },
 
+  cyrillicBuilder: {
+    title: 'Kiril’le yaz',
+    meta: 'Kelimeyi Kiril harf taşlarıyla kur',
+    prompt: 'Kiril harflerle yaz',
+    typedA11y: (typed: string) => `Yazılan: ${typed || 'boş'}`,
+    solution: (word: string) => `Doğrusu: ${word}`,
+    erase: 'Sil',
+    next: 'Devam',
+    score: (n: number, total: number) => `${total} kelimeden ${n}`,
+    again: 'Yeniden oyna',
+    close: 'Kapat',
+  },
   genderScreen: {
     intro: 'Sırpçada her ismin bir cinsiyeti vardır ve bu bir ezber işi değil — kelimenin son harfi neredeyse her zaman söyler. Cinsiyet ileride sıfat uyumunu ve geçmiş zamanı belirleyeceği için erken öğrenmeye değer.',
     ruleTitle: 'Kural',

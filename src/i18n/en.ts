@@ -1149,6 +1149,18 @@ export const en: Messages = {
     optionA11y: (label: string) => `${label} script`,
   },
 
+  cyrillicBuilder: {
+    title: 'Write it in Cyrillic',
+    meta: 'Build the word from Cyrillic letter tiles',
+    prompt: 'Write it in Cyrillic',
+    typedA11y: (typed: string) => `Typed: ${typed || 'nothing yet'}`,
+    solution: (word: string) => `It is: ${word}`,
+    erase: 'Delete',
+    next: 'Continue',
+    score: (n: number, total: number) => `${n} of ${total}`,
+    again: 'Play again',
+    close: 'Close',
+  },
   genderScreen: {
     intro: 'Every Serbian noun has a gender, and it isn’t something you have to memorise — the last letter almost always tells you. Gender later decides adjective agreement and the past tense, so it’s worth learning early.',
     ruleTitle: 'The rule',
