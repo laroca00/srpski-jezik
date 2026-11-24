@@ -95,6 +95,7 @@ export const en: Messages = {
     weekly: 'Weekly summary',
     stats: 'Statistics',
     unitLine: (order: number, title: string) => `Unit ${order}: ${title}`,
+    heroProgress: (done: number, total: number) => `${done}/${total} lessons in this unit`,
     startLesson: 'Start lesson',
     continueLesson: 'Continue',
     allDone: 'Every lesson is done',
