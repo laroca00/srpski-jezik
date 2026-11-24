@@ -107,6 +107,7 @@ export const tr = {
     weekly: 'Haftalık özet',
     stats: 'İstatistikler',
     unitLine: (order: number, title: string) => `${order}. ünite: ${title}`,
+    heroProgress: (done: number, total: number) => `Ünitede ${done}/${total} ders`,
     startLesson: 'Derse başla',
     continueLesson: 'Devam et',
     allDone: 'Bütün dersler bitti',
