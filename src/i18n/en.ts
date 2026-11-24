@@ -585,6 +585,7 @@ export const en: Messages = {
     savedWords: 'My words',
     turkisms: 'Familiar words',
     idioms: 'Idioms',
+    cultureHub: 'Culture and phrasebook',
     word: 'Word',
   },
 
@@ -855,6 +856,8 @@ export const en: Messages = {
     turkismsSubtitle: 'Words Serbian took from Turkish, and false friends',
     idiomsTitle: 'Idioms and proverbs',
     idiomsSubtitle: 'When grapes grow on a willow: when pigs fly',
+    cultureTitle: 'Culture and phrasebook',
+    cultureSubtitle: 'Ready phrases, words from Turkish, idioms',
     dictionaryTitle: 'Dictionary',
     dictionarySubtitle: (count: number) => `Search ${count} words in Serbian, English or Turkish`,
     dialogueMeta: (lines: number) => `${lines}-line dialogue`,
@@ -1160,6 +1163,10 @@ export const en: Messages = {
     score: (n: number, total: number) => `${n} of ${total}`,
     again: 'Play again',
     close: 'Close',
+  },
+  cultureHub: {
+    intro: 'Outside the lessons: ready material you will use in Serbia. Each has a short test.',
+    count: (n: number, subtitle: string) => `${n} items. ${subtitle}`,
   },
   genderScreen: {
     intro: 'Every Serbian noun has a gender, and it isn’t something you have to memorise — the last letter almost always tells you. Gender later decides adjective agreement and the past tense, so it’s worth learning early.',

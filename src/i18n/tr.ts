@@ -598,6 +598,7 @@ export const tr = {
     savedWords: 'Kelime defterim',
     turkisms: 'Tanıdık kelimeler',
     idioms: 'Deyimler',
+    cultureHub: 'Kültür ve kılavuz',
     word: 'Kelime',
   },
 
@@ -867,6 +868,8 @@ export const tr = {
     turkismsSubtitle: 'Türkçeden geçenler ve sahte dostlar',
     idiomsTitle: 'Deyimler ve atasözleri',
     idiomsSubtitle: 'Söğüt üzüm verince: balık kavağa çıkınca',
+    cultureTitle: 'Kültür ve kılavuz',
+    cultureSubtitle: 'Hazır cümleler, Türkçeden geçen kelimeler, deyimler',
     dictionaryTitle: 'Sözlük',
     dictionarySubtitle: (count: number) => `${count} kelimede Sırpça, Türkçe ya da İngilizce ara`,
     dialogueMeta: (lines: number) => `${lines} replikli diyalog`,
@@ -1171,6 +1174,10 @@ export const tr = {
     score: (n: number, total: number) => `${total} kelimeden ${n}`,
     again: 'Yeniden oyna',
     close: 'Kapat',
+  },
+  cultureHub: {
+    intro: 'Derslerin dışında, Sırbistan’da işine yarayacak hazır bilgiler. Her birinde kısa bir test var.',
+    count: (n: number, subtitle: string) => `${n} öğe. ${subtitle}`,
   },
   genderScreen: {
     intro: 'Sırpçada her ismin bir cinsiyeti vardır ve bu bir ezber işi değil — kelimenin son harfi neredeyse her zaman söyler. Cinsiyet ileride sıfat uyumunu ve geçmiş zamanı belirleyeceği için erken öğrenmeye değer.',

@@ -101,6 +101,7 @@ export type LessonsStackParamList = {
   SavedWords: undefined;
   Turkisms: undefined;
   Idioms: undefined;
+  CultureHub: undefined;
   Drill: { source: DrillSource };
   /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
   WordDetail: { wordId: string };
