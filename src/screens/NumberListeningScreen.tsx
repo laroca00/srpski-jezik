@@ -94,6 +94,9 @@ export function NumberListeningScreen({ navigation }: QuizStackScreenProps<'Numb
             <AudioButton key={round} wordId={`number_${current}`} text={spoken} size={96} autoPlay showReplay />
           </View>
           <TextInput
+            // Her tur yeniden kurulur: autoFocus yalnızca ilk kuruluşta çalışır, "Kontrol et"
+            // dokunuşu klavyeyi kapatınca öğrenci her turda kutuya ayrıca dokunmak zorunda kalıyordu.
+            key={round}
             value={input}
             onChangeText={setInput}
             editable={result === null}
