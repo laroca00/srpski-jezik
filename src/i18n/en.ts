@@ -1023,6 +1023,17 @@ export const en: Messages = {
     again: 'Play again',
     close: 'Close',
   },
+  soundPairs: {
+    title: 'Č or Ć?',
+    meta: 'Listen to a word and pick the letter you hear',
+    prompt: 'Which letter did you hear?',
+    maskedA11y: (masked: string) => `Word: ${masked.replace(/_/g, ' blank ')}`,
+    next: 'Continue',
+    score: (n: number, total: number) => `${n} of ${total}`,
+    tip: 'Č is the "ch" in church; Ć is lighter, with the tongue near the teeth. Dž is the "j" in jam; Đ is its softer version.',
+    again: 'Play again',
+    close: 'Close',
+  },
   timedMatch: {
     newRecord: 'New record!',
     timeUp: 'Time’s up',

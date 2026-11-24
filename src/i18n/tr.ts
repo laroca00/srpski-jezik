@@ -1034,6 +1034,17 @@ export const tr = {
     again: 'Yeniden oyna',
     close: 'Kapat',
   },
+  soundPairs: {
+    title: 'Č mi, Ć mi?',
+    meta: 'Kelimeyi dinle, duyduğun harfi seç',
+    prompt: 'Hangi harfi duydun?',
+    maskedA11y: (masked: string) => `Kelime: ${masked.replace(/_/g, ' boşluk ')}`,
+    next: 'Devam',
+    score: (n: number, total: number) => `${total} kelimeden ${n}`,
+    tip: 'Č Türkçedeki ç; Ć daha ince, dil ucu dişlere yakın. Dž Türkçedeki c; Đ onun ince hâli.',
+    again: 'Yeniden oyna',
+    close: 'Kapat',
+  },
   timedMatch: {
     newRecord: 'Yeni rekor!',
     timeUp: 'Süre doldu',

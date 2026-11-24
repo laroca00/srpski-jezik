@@ -4,6 +4,7 @@ import { QuizScreen } from '@screens/QuizScreen';
 import { QuizResultScreen } from '@screens/QuizResultScreen';
 import { ReviewAnswersScreen } from '@screens/ReviewAnswersScreen';
 import { TimedMatchScreen } from '@screens/TimedMatchScreen';
+import { SoundPairsScreen } from '@screens/SoundPairsScreen';
 import { NumberListeningScreen } from '@screens/NumberListeningScreen';
 import { fontFamily, fontSize } from '@design/typography';
 import { useThemeColors } from '@context/ThemeContext';
@@ -31,6 +32,7 @@ export function QuizStackNavigator() {
       />
       <Stack.Screen name="ReviewAnswers" component={ReviewAnswersScreen} options={{ headerShown: false }} />
       <Stack.Screen name="TimedMatch" component={TimedMatchScreen} options={{ headerShown: false, gestureEnabled: false }} />
+      <Stack.Screen name="SoundPairs" component={SoundPairsScreen} options={{ headerShown: false }} />
       <Stack.Screen name="NumberListening" component={NumberListeningScreen} options={{ headerShown: false }} />
     </Stack.Navigator>
   );
