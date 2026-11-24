@@ -1135,6 +1135,15 @@ export const en: Messages = {
     wordBody: (goal: number) => `Do you know what it means? Take a look, then carry on with your ${goal}-word goal.`,
   },
 
+  drill: {
+    start: 'Test yourself',
+    title: 'Quick test',
+    prompt: 'What does it mean?',
+    next: 'Continue',
+    score: (n: number, total: number) => `${n} of ${total}`,
+    again: 'Try again',
+    close: 'Close',
+  },
   script: {
     names: { latin: 'Latin', cyrillic: 'Cyrillic', both: 'Both' },
     optionA11y: (label: string) => `${label} script`,

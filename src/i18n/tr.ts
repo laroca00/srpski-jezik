@@ -1146,6 +1146,15 @@ export const tr = {
     wordBody: (goal: number) => `Ne demek, biliyor musun? Bak, sonra ${goal} kelimelik hedefine devam et.`,
   },
 
+  drill: {
+    start: 'Kendini dene',
+    title: 'Hızlı test',
+    prompt: 'Ne demek?',
+    next: 'Devam',
+    score: (n: number, total: number) => `${total} sorudan ${n}`,
+    again: 'Yeniden dene',
+    close: 'Kapat',
+  },
   script: {
     names: { latin: 'Latin', cyrillic: 'Kiril', both: 'İkisi birden' } as Record<ScriptPreference, string>,
     optionA11y: (label: string) => `${label} yazımı`,

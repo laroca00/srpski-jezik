@@ -2,6 +2,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { ListGroup, SectionHeader } from '@components/common/ListGroup';
+import { Button } from '@components/common/Button';
 import { ScriptText } from '@components/common/ScriptText';
 import { SerbianText } from '@components/SerbianText';
 import { AudioButton } from '@components/flashcard/AudioButton';
@@ -21,7 +22,7 @@ const TOTAL = TURKISMS.reduce((sum, section) => sum + section.words.length, 0);
  * Tanıdık kelimeler: Sırpçaya Türkçeden geçenler ve sahte dostlar. Başvuru ekranı,
  * XP yok. Veri ve seçim gerekçesi turkismsData'da.
  */
-export function TurkismsScreen(_props: LessonsStackScreenProps<'Turkisms'>) {
+export function TurkismsScreen({ navigation }: LessonsStackScreenProps<'Turkisms'>) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const tabBarHeight = useBottomTabBarHeight();
@@ -30,6 +31,7 @@ export function TurkismsScreen(_props: LessonsStackScreenProps<'Turkisms'>) {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}>
       <Text style={styles.intro}>{t.turkisms.intro(TOTAL)}</Text>
+      <Button label={t.drill.start} icon="flash-outline" onPress={() => navigation.navigate('Drill', { source: 'turkisms' })} />
       {TURKISMS.map((section, index) => (
         <View key={section.id} style={styles.section}>
           <SectionHeader
