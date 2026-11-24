@@ -1147,6 +1147,12 @@ export const en: Messages = {
     again: 'Try again',
     close: 'Close',
   },
+  familiarCard: {
+    label: 'Did you know?',
+    title: (count: number) => `Serbian took ${count} everyday words from Turkish`,
+    open: 'See them all',
+    dismiss: 'Dismiss card',
+  },
   script: {
     names: { latin: 'Latin', cyrillic: 'Cyrillic', both: 'Both' },
     optionA11y: (label: string) => `${label} script`,

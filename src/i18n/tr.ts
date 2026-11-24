@@ -1158,6 +1158,12 @@ export const tr = {
     again: 'Yeniden dene',
     close: 'Kapat',
   },
+  familiarCard: {
+    label: 'Biliyor muydun?',
+    title: (count: number) => `Bu ${count} Sırpça kelimeyi zaten biliyorsun`,
+    open: 'Hepsini gör',
+    dismiss: 'Kartı kapat',
+  },
   script: {
     names: { latin: 'Latin', cyrillic: 'Kiril', both: 'İkisi birden' } as Record<ScriptPreference, string>,
     optionA11y: (label: string) => `${label} yazımı`,
