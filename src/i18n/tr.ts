@@ -967,6 +967,7 @@ export const tr = {
   },
 
   reading: {
+    glossTitle: 'Bu cümledeki kelimeler',
     you: 'Sen',
     evidence: (serbian: string, meaning: string) => `Metinde: “${serbian}” — ${meaning}`,
     scene: 'SAHNE',
