@@ -83,6 +83,7 @@ export const en: Messages = {
   },
 
   home: {
+    wordOfDay: 'Word of the day',
     greetingWithName: (greeting: string, name: string) => `${greeting}, ${name}`,
     subtitle: 'Keep learning Serbian',
     dailyGoal: 'Daily goal',
