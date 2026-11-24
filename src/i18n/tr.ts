@@ -1132,6 +1132,15 @@ export const tr = {
     futureBody: (goal: number) => `Günlük hedefin ${goal} kelime — birkaç dakika yeter.`,
   },
 
+  drill: {
+    start: 'Kendini dene',
+    title: 'Hızlı test',
+    prompt: 'Ne demek?',
+    next: 'Devam',
+    score: (n: number, total: number) => `${total} sorudan ${n}`,
+    again: 'Yeniden dene',
+    close: 'Kapat',
+  },
   script: {
     names: { latin: 'Latin', cyrillic: 'Kiril', both: 'İkisi birden' } as Record<ScriptPreference, string>,
     optionA11y: (label: string) => `${label} yazımı`,

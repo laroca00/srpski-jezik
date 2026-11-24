@@ -3,6 +3,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { QuizAnswerRecord, QuizResultSummary } from '@/types/quiz';
 import type { FlashcardScreenParams } from '@/types/flashcard';
+import type { DrillSource } from '@data/drillSources';
 
 // ---------------------------------------------------------------------------
 // Home stack
@@ -100,6 +101,7 @@ export type LessonsStackParamList = {
   SavedWords: undefined;
   Turkisms: undefined;
   Idioms: undefined;
+  Drill: { source: DrillSource };
   /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
   WordDetail: { wordId: string };
 };

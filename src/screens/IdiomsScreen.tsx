@@ -2,6 +2,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { ListGroup } from '@components/common/ListGroup';
+import { Button } from '@components/common/Button';
 import { ScriptText } from '@components/common/ScriptText';
 import { SerbianText } from '@components/SerbianText';
 import { AudioButton } from '@components/flashcard/AudioButton';
@@ -15,7 +16,7 @@ import type { AppLanguage } from '@/types/profile';
 import type { Colors } from '@design/colors';
 
 /** Deyimler ve atasözleri: kelimesi kelimesine çeviri + karşılığı. Başvuru ekranı, XP yok. */
-export function IdiomsScreen(_props: LessonsStackScreenProps<'Idioms'>) {
+export function IdiomsScreen({ navigation }: LessonsStackScreenProps<'Idioms'>) {
   const styles = useThemedStyles(createStyles);
   const tabBarHeight = useBottomTabBarHeight();
   const { t, language } = useLocale();
@@ -23,6 +24,7 @@ export function IdiomsScreen(_props: LessonsStackScreenProps<'Idioms'>) {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}>
       <Text style={styles.intro}>{t.idioms.intro}</Text>
+      <Button label={t.drill.start} icon="flash-outline" onPress={() => navigation.navigate('Drill', { source: 'idioms' })} />
       <ListGroup>
         {IDIOMS.map((idiom) => (
           <IdiomRow key={idiom.id} idiom={idiom} styles={styles} language={language} copy={t.idioms} />
