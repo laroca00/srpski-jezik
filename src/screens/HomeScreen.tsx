@@ -16,6 +16,7 @@ import { AchievementBanner } from '@components/home/AchievementBanner';
 import { StreakCard } from '@components/home/StreakCard';
 import { WordOfDayCard } from '@components/home/WordOfDayCard';
 import { WeeklyChallengeCard } from '@components/home/WeeklyChallengeCard';
+import { FamiliarWordsCard } from '@components/home/FamiliarWordsCard';
 import { useVocabulary } from '@hooks/useVocabulary';
 import { useStatistics } from '@hooks/useStatistics';
 import { useDailyGoal } from '@hooks/useDailyGoal';
@@ -89,6 +90,8 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         <View style={styles.content}>
 
         <StreakCard onPress={() => navigation.navigate('Streak')} />
+
+        <FamiliarWordsCard onOpen={() => navigation.navigate('LessonsTab', { screen: 'Turkisms', initial: false })} />
 
         <WeeklyChallengeCard />
 
