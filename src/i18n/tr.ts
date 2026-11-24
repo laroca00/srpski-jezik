@@ -350,6 +350,7 @@ export const tr = {
   },
 
   quizHome: {
+    gamesLabel: 'Oyunlar',
     examMeta: '30 soru, her konudan: A1’e hazır mısın?',
     title: 'Quiz',
     subtitle: 'Bir kategori seç, 12 soruluk quiz başlasın. Her yanlış 1 can.',
