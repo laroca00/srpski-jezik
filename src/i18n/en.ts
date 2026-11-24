@@ -1004,6 +1004,22 @@ export const en: Messages = {
     correctAnswer: ' · Correct: ',
   },
 
+  numberListening: {
+    title: 'Hear the number',
+    meta: 'Listen to 10 numbers and type the digits',
+    prompt: 'Which number?',
+    placeholder: 'Type the digits',
+    round: (n: number, total: number) => `${n} / ${total}`,
+    check: 'Check',
+    next: 'Continue',
+    correct: 'Correct',
+    wrong: (n: number) => `It was ${n}`,
+    score: (n: number, total: number) => `${n} of ${total}`,
+    great: 'Your ear is used to numbers.',
+    keepGoing: 'Numbers are hard: listen again to pairs like dvanaest and dvadeset.',
+    again: 'Play again',
+    close: 'Close',
+  },
   timedMatch: {
     newRecord: 'New record!',
     timeUp: 'Time’s up',
