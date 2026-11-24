@@ -322,6 +322,7 @@ export const en: Messages = {
   },
 
   quizNames: {
+    exam: 'A1 practice exam',
     practice: 'Personal Practice',
     mistakes: 'Mistake practice',
     mistakeBook: 'Mistake notebook',
@@ -337,6 +338,7 @@ export const en: Messages = {
   },
 
   quizHome: {
+    examMeta: '30 questions across every topic: are you A1 ready?',
     title: 'Quiz',
     subtitle: 'Pick a category for a 12-question quiz. Each mistake costs a heart.',
     practiceA11y: (reward: number) => `Personal Practice, earns ${reward} ${reward === 1 ? 'heart' : 'hearts'} when finished`,
@@ -407,6 +409,8 @@ export const en: Messages = {
   },
 
   quizResult: {
+    examPassed: (pass: number) => `Passed: you are above the ${pass}% mark`,
+    examFailed: (pass: number) => `You need ${pass}% to pass; review the weak topics`,
     practiceDone: (reward: number) => `Practice done · +${reward} ${reward === 1 ? 'heart' : 'hearts'}`,
     quizResult: 'Quiz Result',
     correct: 'Correct',

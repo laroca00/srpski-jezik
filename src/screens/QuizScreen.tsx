@@ -18,6 +18,7 @@ import {
   getPracticeWordIds,
 } from '@services/practiceService';
 import { MISTAKE_BOOK_QUIZ_ID, getMistakeBookQuiz } from '@services/mistakeBookService';
+import { EXAM_QUIZ_ID, generateExam } from '@services/examService';
 import { Button } from '@components/common/Button';
 import type { QuizQuestionGroup } from '@/types/quiz';
 import { fontFamily, fontSize } from '@design/typography';
@@ -47,7 +48,10 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
   const isHeartPractice = categoryId === PRACTICE_QUIZ_ID;
   // İkisi de kişisel kelime listesiyle kurulur ve can harcamaz.
   const isBook = categoryId === MISTAKE_BOOK_QUIZ_ID;
-  const isPractice = isHeartPractice || categoryId === MISTAKES_QUIZ_ID || isBook;
+  // A1 deneme sınavı: sorular hazır gelir (examService), can harcamaz.
+  const isExam = categoryId === EXAM_QUIZ_ID;
+  const isPrebuilt = isBook || isExam;
+  const isPractice = isHeartPractice || categoryId === MISTAKES_QUIZ_ID || isPrebuilt;
   const { addHearts } = useGamificationContext();
   const { isPremium } = usePremium();
   const { gate, scriptPreference, audioEnabled } = useSessionPrerequisites(!isPractice && !isPremium);
@@ -57,7 +61,7 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
   // soru listesi yeniden kurulmamalı.
   const [practiceIds, setPracticeIds] = useState<string[] | null>(isPractice ? null : []);
   useEffect(() => {
-    if (!isPractice || isBook) return;
+    if (!isPractice || isPrebuilt) return;
     let cancelled = false;
     (isHeartPractice ? getPracticeWordIds() : getMistakeWordIds())
       .then((ids) => {
@@ -67,16 +71,16 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     return () => {
       cancelled = true;
     };
-  }, [isBook, isHeartPractice, isPractice]);
+  }, [isPrebuilt, isHeartPractice, isPractice]);
 
   // Defter soruları ses tercihi okunduktan sonra bir kez yüklenir (sesli sorular ona göre düşer).
   const [bookGroups, setBookGroups] = useState<QuizQuestionGroup[] | null>(null);
   const prerequisitesReady = gate !== 'loading';
   useEffect(() => {
     // Yalnızca bir kez: oturum sırasında defter değişse de sorular sabit kalmalı.
-    if (!isBook || !prerequisitesReady || bookGroups !== null) return;
+    if (!isPrebuilt || !prerequisitesReady || bookGroups !== null) return;
     let cancelled = false;
-    getMistakeBookQuiz(audioEnabled)
+    (isExam ? Promise.resolve(generateExam(language, audioEnabled)) : getMistakeBookQuiz(audioEnabled))
       .then((groups) => {
         if (!cancelled) setBookGroups(groups);
       })
@@ -87,7 +91,7 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     return () => {
       cancelled = true;
     };
-  }, [audioEnabled, bookGroups, isBook, prerequisitesReady]);
+  }, [audioEnabled, bookGroups, isExam, isPrebuilt, language, prerequisitesReady]);
 
   const isPresent = categoryId === PRESENT_QUIZ_ID;
   const { items: categoryWords, isLoading: isCategoryLoading } = useVocabulary({
@@ -106,8 +110,8 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     !isPracticeLoading &&
     practiceWords.length === practiceIds.length &&
     practiceWords.every((word, index) => word.id === practiceIds[index]);
-  const words = isBook ? [] : isPractice ? practiceWords : categoryWords;
-  const wordsReady = isBook ? bookGroups !== null : isPractice ? practiceReady && !isCategoryLoading : !isCategoryLoading;
+  const words = isPrebuilt ? [] : isPractice ? practiceWords : categoryWords;
+  const wordsReady = isPrebuilt ? bookGroups !== null : isPractice ? practiceReady && !isCategoryLoading : !isCategoryLoading;
 
   const handleFinish = useCallback(
     ({ summary, outcome }: SessionResult) => {
@@ -156,7 +160,7 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     <ExerciseSession
       categoryId={categoryId}
       words={words}
-      groups={isBook ? (bookGroups ?? undefined) : undefined}
+      groups={isPrebuilt ? (bookGroups ?? undefined) : undefined}
       options={buildQuizOptions(words, scriptPreference, {
         language,
         audioEnabled,

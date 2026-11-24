@@ -18,6 +18,7 @@ import {
   PRESENT_QUIZ_ID,
   specialQuizName,
 } from '@services/practiceService';
+import { EXAM_PASS_ACCURACY, EXAM_QUIZ_ID, examPassed } from '@services/examService';
 import { MISTAKE_BOOK_QUIZ_ID } from '@services/mistakeBookService';
 import { PRACTICE_HEART_REWARD } from '@utils/hearts';
 import { fontFamily, fontSize } from '@design/typography';
@@ -108,6 +109,9 @@ export function QuizResultScreen({ route, navigation }: QuizStackScreenProps<'Qu
           <View style={styles.heroBody}>
             <AnimatedIcon name={heroIcon} size={28} color={colors.text.onAccent} motion="pop" />
             <Text style={[textStyles.heading1, styles.heroTitle]}>{title}</Text>
+            {summary.categoryId === EXAM_QUIZ_ID ? (
+              <Text style={styles.examVerdict}>{examPassed(summary.accuracy) ? copy.examPassed(EXAM_PASS_ACCURACY) : copy.examFailed(EXAM_PASS_ACCURACY)}</Text>
+            ) : null}
             <Text style={styles.heroSubtitle}>{isPractice ? copy.practiceDone(PRACTICE_HEART_REWARD) : copy.quizResult}</Text>
           </View>
           <KilimBand height={28} tones={[colors.text.onAccent, colors.brand.secondary, colors.background.primary]} />
@@ -278,6 +282,7 @@ function createStyles(colors: Colors) {
     },
     heroBody: { alignItems: 'center' as const, padding: spacing.lg, gap: spacing.xs },
     heroTitle: { color: colors.text.onAccent, textAlign: 'center' as const },
+    examVerdict: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.onAccent, textAlign: 'center' as const, marginTop: spacing.xs },
     heroSubtitle: {
       fontFamily: fontFamily.regular,
       fontSize: fontSize.caption,

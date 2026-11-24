@@ -61,6 +61,7 @@ export function specialQuizName(t: Messages, categoryId: string): string | undef
   if (categoryId === MISTAKE_BOOK_QUIZ_ID) return t.quizNames.mistakeBook;
   if (categoryId === 'timed_match') return t.quizNames.timedMatch;
   if (categoryId === PRESENT_QUIZ_ID) return t.quizNames.present;
+  if (categoryId === 'a1_exam') return t.quizNames.exam;
   // 29 Eylül'deki ara sürümün kimliği; geçmiş kayıtlarda kalmış olabilir.
   if (categoryId === 'weak_words') return t.quizNames.weakWords;
   return undefined;

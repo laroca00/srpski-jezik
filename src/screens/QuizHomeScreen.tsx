@@ -102,6 +102,13 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
 
         <ListGroup style={styles.group}>
           <ListRow
+            title={t.quizNames.exam}
+            meta={t.quizHome.examMeta}
+            icon="school-outline"
+            badgeColor={colors.accent.slateBlue}
+            onPress={() => navigation.navigate('Quiz', { categoryId: 'a1_exam' })}
+          />
+          <ListRow
             title={t.quizNames.timedMatch}
             meta={copy.timedMatchMeta}
             icon="flash"
