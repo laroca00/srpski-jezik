@@ -597,6 +597,7 @@ export const tr = {
     phrasebook: 'Konuşma kılavuzu',
     savedWords: 'Kelime defterim',
     turkisms: 'Tanıdık kelimeler',
+    idioms: 'Deyimler',
     word: 'Kelime',
   },
 
@@ -864,6 +865,8 @@ export const tr = {
     savedSubtitle: 'Yer işaretine eklediğin kelimeler',
     turkismsTitle: 'Tanıdık kelimeler',
     turkismsSubtitle: 'Türkçeden geçenler ve sahte dostlar',
+    idiomsTitle: 'Deyimler ve atasözleri',
+    idiomsSubtitle: 'Söğüt üzüm verince: balık kavağa çıkınca',
     dictionaryTitle: 'Sözlük',
     dictionarySubtitle: (count: number) => `${count} kelimede Sırpça, Türkçe ya da İngilizce ara`,
     dialogueMeta: (lines: number) => `${lines} replikli diyalog`,
@@ -1072,6 +1075,12 @@ export const tr = {
   turkisms: {
     intro: (count: number) => `Sırpça yüzlerce kelimeyi Türkçeden almış. Buradaki ${count} kelimeyi zaten biliyorsun; sondakiler sahte dost: aynı kökten ama anlamı kaymış.`,
     falseFriendsHint: 'Aynı kökten, farklı anlam',
+  },
+  idioms: {
+    intro: 'Sırpça deyimler, kelimesi kelimesine çevirisi ve Türkçedeki karşılığıyla. Bazıları Türkçeyle birebir aynı.',
+    literally: (text: string) => `Kelimesi kelimesine: ${text}`,
+    equivalent: (text: string) => `Türkçede: ${text}`,
+    sameInTurkish: 'Türkçede de aynısı',
   },
   timedMatch: {
     newRecord: 'Yeni rekor!',

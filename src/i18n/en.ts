@@ -584,6 +584,7 @@ export const en: Messages = {
     phrasebook: 'Phrasebook',
     savedWords: 'My words',
     turkisms: 'Familiar words',
+    idioms: 'Idioms',
     word: 'Word',
   },
 
@@ -852,6 +853,8 @@ export const en: Messages = {
     savedSubtitle: 'Words you bookmarked',
     turkismsTitle: 'Familiar words',
     turkismsSubtitle: 'Words Serbian took from Turkish, and false friends',
+    idiomsTitle: 'Idioms and proverbs',
+    idiomsSubtitle: 'When grapes grow on a willow: when pigs fly',
     dictionaryTitle: 'Dictionary',
     dictionarySubtitle: (count: number) => `Search ${count} words in Serbian, English or Turkish`,
     dialogueMeta: (lines: number) => `${lines}-line dialogue`,
@@ -1061,6 +1064,12 @@ export const en: Messages = {
   turkisms: {
     intro: (count: number) => `Serbian took hundreds of words from Turkish in Ottoman times. Here are ${count} of them; the last ones are false friends, with the same root but a different meaning.`,
     falseFriendsHint: 'Same root, different meaning',
+  },
+  idioms: {
+    intro: 'Serbian idioms with a word-for-word translation and the English equivalent. Some are identical in Turkish.',
+    literally: (text: string) => `Literally: ${text}`,
+    equivalent: (text: string) => `In English: ${text}`,
+    sameInTurkish: 'Same in Turkish',
   },
   timedMatch: {
     newRecord: 'New record!',
