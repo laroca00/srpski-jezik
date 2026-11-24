@@ -19,7 +19,7 @@ const DATABASE_NAME = 'srpski.db';
  * `migrateIfNeeded` içine bir `if (version < N)` bloğu eklenir — bloklar
  * sırayla çalıştığı için eski bir kurulum aradaki tüm adımlardan geçer.
  */
-const CURRENT_USER_VERSION = 5;
+const CURRENT_USER_VERSION = 6;
 
 /**
  * SQLite'ta tarih ve boolean tipi yok. Tarihler epoch milisaniye (INTEGER),
@@ -183,6 +183,17 @@ CREATE TABLE IF NOT EXISTS mistake_book (
 );
 `;
 
+/**
+ * Sürüm 6 (24 Kasım): kelime defteri. Öğrencinin yer işaretine eklediği kelimeler;
+ * yalnızca kimlik + zaman (kelimenin kendisi bundle'dan okunur, DB'ye kopyalanmaz).
+ */
+const SCHEMA_V6_SQL = `
+CREATE TABLE IF NOT EXISTS saved_words (
+  word_id TEXT PRIMARY KEY NOT NULL,
+  saved_at INTEGER NOT NULL
+);
+`;
+
 let transactionQueue: Promise<void> = Promise.resolve();
 
 /**
@@ -214,6 +225,7 @@ const ALL_TABLES = [
   'word_confusions',
   'spoken_words',
   'mistake_book',
+  'saved_words',
 ];
 
 async function migrateIfNeeded(db: SQLiteDatabase): Promise<void> {
@@ -242,6 +254,10 @@ async function migrateIfNeeded(db: SQLiteDatabase): Promise<void> {
 
   if (version < 5) {
     await db.execAsync(SCHEMA_V5_SQL);
+  }
+
+  if (version < 6) {
+    await db.execAsync(SCHEMA_V6_SQL);
   }
 
   // Parametre bağlanamayan tek yer: PRAGMA yer tutucu kabul etmez. Değer

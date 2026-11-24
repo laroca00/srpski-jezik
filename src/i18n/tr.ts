@@ -584,6 +584,7 @@ export const tr = {
     listening: 'Dinleme',
     dictionary: 'Sözlük',
     phrasebook: 'Konuşma kılavuzu',
+    savedWords: 'Kelime defterim',
     word: 'Kelime',
   },
 
@@ -847,6 +848,8 @@ export const tr = {
     browseSubtitle: 'Kategoriler, okuma parçaları ve dilbilgisi',
     phrasebookTitle: 'Konuşma kılavuzu',
     phrasebookSubtitle: 'Kafede, yolda, otelde hazır cümleler',
+    savedTitle: 'Kelime defterim',
+    savedSubtitle: 'Yer işaretine eklediğin kelimeler',
     dictionaryTitle: 'Sözlük',
     dictionarySubtitle: (count: number) => `${count} kelimede Sırpça, Türkçe ya da İngilizce ara`,
     dialogueMeta: (lines: number) => `${lines} replikli diyalog`,
@@ -1044,6 +1047,12 @@ export const tr = {
     tip: 'Č Türkçedeki ç; Ć daha ince, dil ucu dişlere yakın. Dž Türkçedeki c; Đ onun ince hâli.',
     again: 'Yeniden oyna',
     close: 'Kapat',
+  },
+  savedWords: {
+    add: 'Kelime defterine ekle',
+    remove: 'Kelime defterinden çıkar',
+    emptyTitle: 'Defterin boş',
+    emptyBody: 'Bir kelimenin sayfasında yer işaretine dokun; burada toplanır.',
   },
   timedMatch: {
     newRecord: 'Yeni rekor!',

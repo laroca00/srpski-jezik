@@ -7,6 +7,7 @@ import type { LessonsStackScreenProps } from '@navigation/types';
 import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
 import { AudioButton } from '@components/flashcard/AudioButton';
+import { SaveWordButton } from '@components/lessons/SaveWordButton';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
 import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
@@ -113,6 +114,7 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
             <SerbianText style={styles.word}>{word.serbian}</SerbianText>
             {word.pronunciation ? <Text style={styles.ipa}>[{word.pronunciation}]</Text> : null}
           </View>
+          <SaveWordButton wordId={word.id} />
           <AudioButton wordId={word.id} audioUrl={word.audio_url} text={word.serbian} size={56} />
         </View>
 

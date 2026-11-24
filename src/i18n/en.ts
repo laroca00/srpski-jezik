@@ -571,6 +571,7 @@ export const en: Messages = {
     listening: 'Listening',
     dictionary: 'Dictionary',
     phrasebook: 'Phrasebook',
+    savedWords: 'My words',
     word: 'Word',
   },
 
@@ -835,6 +836,8 @@ export const en: Messages = {
     browseSubtitle: 'Categories, reading and grammar',
     phrasebookTitle: 'Phrasebook',
     phrasebookSubtitle: 'Ready phrases for cafés, travel and hotels',
+    savedTitle: 'My words',
+    savedSubtitle: 'Words you bookmarked',
     dictionaryTitle: 'Dictionary',
     dictionarySubtitle: (count: number) => `Search ${count} words in Serbian, English or Turkish`,
     dialogueMeta: (lines: number) => `${lines}-line dialogue`,
@@ -1033,6 +1036,12 @@ export const en: Messages = {
     tip: 'Č is the "ch" in church; Ć is lighter, with the tongue near the teeth. Dž is the "j" in jam; Đ is its softer version.',
     again: 'Play again',
     close: 'Close',
+  },
+  savedWords: {
+    add: 'Add to my words',
+    remove: 'Remove from my words',
+    emptyTitle: 'No words yet',
+    emptyBody: 'Tap the bookmark on a word page and it will appear here.',
   },
   timedMatch: {
     newRecord: 'New record!',
