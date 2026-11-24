@@ -93,6 +93,7 @@ import { exampleTranslationOf, localized, meaningOf, pick } from '@utils/localiz
 import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
 import { fromSqlBool, getDatabase, runInTransaction, toDate, toMillis, toSqlBool } from './databaseService';
 import { shuffle } from '@utils/randomizers';
+import { caseDistractors } from '@utils/caseDistractors';
 import { PERFECT_QUIZ_BONUS_XP } from '@utils/xpCalculator';
 import { QUESTIONS_PER_QUIZ, WORD_MATCH_BLOCK_SIZE, QUIZ_HISTORY_MAX_AGE_DAYS } from '@utils/constants';
 
@@ -492,6 +493,16 @@ export function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VE
   return null;
 }
 
+type NounInfo = NonNullable<ReturnType<typeof getNounGender>>;
+
+/** Aynı ismin beş hâldeki doğru biçimleri: hâl sorusunun en güçlü çeldiricileri. */
+export function otherCaseForms(word: VocabularyItem, noun: NounInfo): string[] {
+  const n = word.serbian;
+  return [toAccusative(n, noun), toLocative(n, noun), toGenitive(n, noun), toInstrumental(n, noun), toDative(n, noun)].map((form) =>
+    form.toLowerCase(),
+  );
+}
+
 function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
   const kind = accusativeKind(word);
   if (!kind) return null;
@@ -499,7 +510,15 @@ function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestio
   if (!noun) return null;
 
   const correctAnswer = toAccusative(word.serbian, noun).toLowerCase();
-  const distractors = accusativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const naive = accusativeDistractors(word.serbian, correctAnswer);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive,
+    // "-u her şeye" yanılgısı bilinçli tuzak olarak kalır (çoğul-only "vrata" → "vratu").
+    traps: naive.slice(0, 1),
+  });
   if (distractors.length < 2) return null;
 
   const verbs: readonly string[] = ACCUSATIVE_VERBS_BY_KIND[kind];
@@ -554,7 +573,12 @@ function buildLocativeQuestion(word: VocabularyItem, t: Messages, { topics = tru
   if (!noun) return null;
 
   const correctAnswer = toLocative(word.serbian, noun).toLowerCase();
-  const distractors = locativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: locativeDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   let frame: string;
@@ -631,7 +655,12 @@ function buildGenitiveQuestion(word: VocabularyItem, t: Messages): QuizQuestion 
   if (!noun) return null;
 
   const correctAnswer = toGenitive(word.serbian, noun).toLowerCase();
-  const distractors = genitiveDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: genitiveDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   const frames = genitiveFrames(word, kind);
@@ -695,7 +724,12 @@ function buildInstrumentalQuestion(word: VocabularyItem, t: Messages): QuizQuest
   if (!noun) return null;
 
   const correctAnswer = toInstrumental(word.serbian, noun).toLowerCase();
-  const distractors = instrumentalDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: instrumentalDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   const frames = instrumentalFrames(word, kind);
@@ -739,7 +773,12 @@ function buildDativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | 
   if (!noun) return null;
 
   const correctAnswer = toDative(word.serbian, noun).toLowerCase();
-  const distractors = dativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: dativeDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   const frames = dativeFrames(kind);
@@ -898,7 +937,12 @@ function buildVocativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion 
   const input = vocativeInput(word.id, noun);
 
   const correctAnswer = toVocative(word.serbian, input).toLowerCase();
-  const distractors = vocativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: vocativeDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   const frames = vocativeFrames(kind);
