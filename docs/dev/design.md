@@ -97,3 +97,13 @@ Kullanıcı isteğiyle tasarım Apple'ın Human Interface Guidelines'ına göre 
 - **İmza:** `KilimMark` (`utils/kilimMark.ts`), 7×7 kilim ızgarasında iç içe baklava; yanlışta ortadan dikey bölünmüş. İki durum şekille de ayrılır (renk körlüğü). Bir kez oynar: doğruda küçükten yerine oturur, yanlışta kısa yana sallanma; "hareketi azalt" açıksa oynamaz. Ekran okuyucudan gizli, anlamı başlık ve paneldeki tek özet etiket taşır.
 - Panelde Kiril çıkabilen her metin `ScriptText` (Kiril sorusunun "Добро јутро = Dobro jutro" çözümü Sofia Sans'la "jympo" çiziliyordu).
 - Doğru/yanlış sorusunun açıklaması "Doğrusu: …" ön ekini kaybetti: öğrenci doğru bildiğinde de gösteriliyor, "doğrusu" orada yanlış okunuyordu.
+
+## Uygulama ikonu (24 Kasım)
+
+Kilim baklavası ikonu (23 Kasım) sahibin isteğiyle bırakıldı. Yeni işaret: clay zemin üstünde kemik beyazı konuşma balonu, içinde mürekkep rengi "Ć" ve pirinç aksan. Balon "dil öğrenme"yi, Ć Latin Sırpçanın kendine özgü harfini taşır. `logo-designer` skill'iyle 6 yön → 5 birleşim → seçilen yönün rafinesi.
+
+- Tek kaynak `scripts/generate-brand-assets.js` (`BUBBLE` / `LETTER` / `ACCENT` path'leri, 512'lik tuval, `MARK_VIEWBOX`). Değişiklik orada yapılır, `node scripts/generate-brand-assets.js` bütün boyutları yeniden üretir.
+- Adaptive ön plan `scale 0.52`: en uzak nokta balon kuyruğunun ucu, merkeze 0.299 (güvenli alan yarıçapı 0.305). Kuyruk büyütülürse ölçek küçültülmeli.
+- Tematik (mono) ikonda harf ve aksan balondan maskeyle oyulur.
+- Splash zemini yeşil kaldı (`app.json` değişmedi, prebuild gerekmedi); işaret onun üstünde.
+- Kilim dili uygulama içinde (KilimBand, KilimMark) duruyor; yalnızca ikon ve mağaza görselinden çıktı.
