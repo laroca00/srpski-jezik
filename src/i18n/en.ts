@@ -1131,6 +1131,8 @@ export const en: Messages = {
     defaultTitle: 'Time for Serbian',
     defaultBody: (wordsLeft: string) => `${wordsLeft}. A few minutes is enough.`,
     futureBody: (goal: number) => `Your daily goal is ${goal} ${goal === 1 ? 'word' : 'words'} — a few minutes is enough.`,
+    wordTitle: (word: string) => `Word of the day: ${word}`,
+    wordBody: (goal: number) => `Do you know what it means? Take a look, then carry on with your ${goal}-word goal.`,
   },
 
   script: {

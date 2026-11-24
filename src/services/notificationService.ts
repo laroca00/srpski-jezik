@@ -5,6 +5,9 @@ import { getDailyGoal } from './goalService';
 import { getStudiedTodayCount } from './progressService';
 import { getCurrentStreak } from './gamificationService';
 import { DEFAULT_REMINDER_TIME, planReminders } from '@utils/reminder';
+import { wordOfDay } from '@utils/wordOfDay';
+import { toLocalDateKey } from '@utils/streak';
+import { INITIAL_VOCABULARY } from '@data/initialData';
 import { getProfile } from './profileService';
 import { getMessages } from '@/i18n';
 
@@ -105,7 +108,16 @@ async function doReschedule(now: Date): Promise<void> {
     getProfile(),
   ]);
   const t = getMessages(profile.language);
-  const plan = planReminders({ t, now, hour: settings.hour, minute: settings.minute, goal, studiedToday, streak });
+  const plan = planReminders({
+    t,
+    now,
+    hour: settings.hour,
+    minute: settings.minute,
+    goal,
+    studiedToday,
+    streak,
+    wordFor: (date) => wordOfDay(INITIAL_VOCABULARY, toLocalDateKey(date))?.serbian ?? null,
+  });
 
   for (const reminder of plan) {
     await Notifications.scheduleNotificationAsync({

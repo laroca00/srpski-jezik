@@ -63,3 +63,17 @@ describe('cümle kurma parçalayıcı', () => {
     expect(orderable.length).toBeGreaterThan(INITIAL_VOCABULARY.length / 2);
   });
 });
+
+describe('hatırlatmada günün kelimesi', () => {
+  it('ileriki günler o günün kelimesini sorar, bugünkü kişisel mesaj kalır', () => {
+    const plan = planReminders({ ...base, now: new Date(2026, 8, 29, 9, 0), wordFor: (date) => `kelime${date.getDate()}` });
+    expect(plan[0].body).toContain('Bugün 7 kelime kaldı');
+    expect(plan[1].title).toBe('Günün kelimesi: kelime30');
+    expect(plan[2].title).toBe('Günün kelimesi: kelime1');
+  });
+
+  it('kelime yoksa genel mesaja döner', () => {
+    const plan = planReminders({ ...base, now: new Date(2026, 8, 29, 9, 0), wordFor: () => null });
+    expect(plan[1].title).toBe(getMessages('tr').reminder.defaultTitle);
+  });
+});
