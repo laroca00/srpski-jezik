@@ -8,6 +8,7 @@ import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
 import { AudioButton } from '@components/flashcard/AudioButton';
 import { SaveWordButton } from '@components/lessons/SaveWordButton';
+import { RelatedWords } from '@components/lessons/RelatedWords';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
 import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
@@ -215,6 +216,9 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
             </ListGroup>
           </>
         )}
+
+        {/* push: geri tuşu bir önceki kelimeye döner. */}
+        <RelatedWords word={word} onOpenWord={(wordId) => navigation.push('WordDetail', { wordId })} />
 
         {category && (
           <Pressable
