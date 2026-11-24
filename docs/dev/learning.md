@@ -231,3 +231,7 @@ Eski hâl soruları eleme ile geçilebiliyordu: çeldiriciler yalın gövdeye sa
 - Ders akışında (öğretim anı) ve akuzatif testinde (önceki hâl yok) hâlin adı söylenir. Seviye testi `singleTopic` ile karışımsız: konunun kendisini ölçer.
 - **Üretim seviyesinde yazdırma** (`QuizQuestion.typed`, `LevelProfile.typeGrammar` seviye 4-5): karışık quizde hâl sorusu şıksız sorulur, `TypeExercise` çekim yazmanın düzeniyle (pill + boşluklu kalıp) gösterir. Puanlama `gradeConjugatedForm`: işaret eksikliği kabul, yazım hatası toleransı yok (majku ↔ majka tek harf). Yanlışta kural açıklaması not olarak görünür. Ayrı soru tipi değil: beceri, hata defteri ve konu eşlemesi hâlin kendi tipinden gelir. İki kelimelik cevap (sıfat + isim) yazdırılmaz.
 - Sıradaki adım (yol haritası): çerçeve bankası (her hâl ve tür için 10-15 tam cümle).
+
+## Sayı dinleme oyunu (24 Kasım)
+
+Quiz sekmesinde "Sayıyı duy, yaz": 10 tur, süre yok, can harcamaz. Zorluk artar: 4 tur 1-20, 2 tur onluklar, 4 tur bileşik 21-99 (`utils/numberListening.ts`). Sesi `AudioButton` çalar (ikinci dokunuş yavaş, cihaz sesi seçimi). Cevap rakamla; yanlışta sayının Sırpçası gösterilir. XP ve istatistik henüz yok.

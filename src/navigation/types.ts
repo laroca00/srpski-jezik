@@ -111,6 +111,7 @@ export type QuizStackParamList = {
   ReviewAnswers: { answers: QuizAnswerRecord[] };
   /** 60 saniyelik hızlı eşleştirme turu. */
   TimedMatch: undefined;
+  NumberListening: undefined;
 };
 
 // ---------------------------------------------------------------------------

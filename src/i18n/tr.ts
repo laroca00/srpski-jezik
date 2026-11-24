@@ -1014,6 +1014,22 @@ export const tr = {
     correctAnswer: ' · Doğrusu: ',
   },
 
+  numberListening: {
+    title: 'Sayıyı duy, yaz',
+    meta: '10 sayıyı dinle, rakamla yaz',
+    prompt: 'Hangi sayı?',
+    placeholder: 'Rakamla yaz',
+    round: (n: number, total: number) => `${n} / ${total}`,
+    check: 'Kontrol et',
+    next: 'Devam',
+    correct: 'Doğru',
+    wrong: (n: number) => `Doğrusu ${n}`,
+    score: (n: number, total: number) => `${total} sayıdan ${n}`,
+    great: 'Kulağın sayılara alışmış.',
+    keepGoing: 'Sayılar zordur: dvanaest ve dvadeset gibi çiftleri bir daha dinle.',
+    again: 'Yeniden oyna',
+    close: 'Kapat',
+  },
   timedMatch: {
     newRecord: 'Yeni rekor!',
     timeUp: 'Süre doldu',

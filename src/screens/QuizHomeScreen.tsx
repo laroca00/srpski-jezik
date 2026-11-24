@@ -108,6 +108,13 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
             badgeColor={colors.brand.secondary}
             onPress={() => navigation.navigate('TimedMatch')}
           />
+          <ListRow
+            title={t.numberListening.title}
+            meta={t.numberListening.meta}
+            icon="ear-outline"
+            badgeColor={colors.accent.slateBlue}
+            onPress={() => navigation.navigate('NumberListening')}
+          />
         </ListGroup>
 
         <Text style={styles.sectionLabel}>{copy.grammarLabel}</Text>
