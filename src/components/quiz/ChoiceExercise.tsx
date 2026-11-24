@@ -123,7 +123,9 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
       return (
         <View style={styles.prompt}>
           <ScriptText style={styles.instruction}>
-            {question.type === 'past_tense'
+            {question.hideCase
+              ? copy.caseBlind
+              : question.type === 'past_tense'
               ? copy.pastTense
               : question.type === 'accusative'
                 ? copy.accusative

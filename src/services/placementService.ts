@@ -74,7 +74,7 @@ function pickGrammarQuestion(band: PlacementBand, language: AppLanguage, used: S
   // Önce bu kuşakta henüz sorulmamış konu: iki dilbilgisi sorusu varsa iki ayrı konudan.
   const routes = [...shuffle(band.grammar.filter((route) => !usedRoutes.has(route))), ...shuffle([...band.grammar])];
   for (const route of routes) {
-    const found = generateQuizGroups([], { language, grammarQuiz: route })
+    const found = generateQuizGroups([], { language, grammarQuiz: route, singleTopic: true })
       .flatMap((group) => group.questions)
       .find((question) => PLACEMENT_TYPES.has(question.type) && !used.has(question.word.id));
     if (found) {

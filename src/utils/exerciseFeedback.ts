@@ -34,9 +34,9 @@ function praiseFor(t: Messages, questionId: string): string {
 }
 
 export function describeFeedback(t: Messages, question: QuizQuestion, answer: string): ExerciseFeedback {
-  if (question.type === 'typing' || question.type === 'dictation' || question.type === 'conjugation_typing') {
+  if (question.type === 'typing' || question.type === 'dictation' || question.type === 'conjugation_typing' || question.typed) {
     const grade =
-      question.type === 'conjugation_typing'
+      question.type === 'conjugation_typing' || question.typed
         ? gradeConjugatedForm(answer, question.correctAnswer)
         : gradeTypedAnswer(answer, question.correctAnswer);
     if (grade === 'exact') return { correct: true, title: praiseFor(t, question.id) };
@@ -46,7 +46,7 @@ export function describeFeedback(t: Messages, question: QuizQuestion, answer: st
     if (grade === 'typo') {
       return { correct: true, title: t.feedback.almost, solution: question.correctAnswer, note: t.feedback.typoNote };
     }
-    return { correct: false, title: t.feedback.wrong, solution: question.correctAnswer, given: givenAnswer(answer) };
+    return { correct: false, title: t.feedback.wrong, solution: question.correctAnswer, given: givenAnswer(answer), note: question.typed ? question.explanation : undefined };
   }
 
   const correct = answer === question.correctAnswer;

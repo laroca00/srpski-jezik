@@ -83,7 +83,7 @@ export function ExerciseSession({ categoryId, words, options, groups, heartsMode
 
   const locked = feedback !== null;
   const isMatch = item.group.type === 'word_match';
-  const isTyping = TYPE_TYPES.has(question.type);
+  const isTyping = TYPE_TYPES.has(question.type) || question.typed === true;
   const inputProps = { question, answer, onChange: setAnswer, locked };
 
   return (

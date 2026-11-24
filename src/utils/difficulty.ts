@@ -21,6 +21,8 @@ export interface LevelProfile {
   generalTypes: QuizQuestionType[];
   includeGrammar: boolean;
   includeWordMatch: boolean;
+  /** Hâl soruları şıksız: biçim klavyeyle yazılır (üretim seviyeleri). */
+  typeGrammar: boolean;
 }
 
 const PROFILES: Record<number, LevelProfile> = {
@@ -28,26 +30,31 @@ const PROFILES: Record<number, LevelProfile> = {
     generalTypes: ['multiple_choice', 'pronunciation', 'translate_choice', 'true_false'],
     includeGrammar: false,
     includeWordMatch: true,
+    typeGrammar: false,
   },
   2: {
     generalTypes: ['multiple_choice', 'pronunciation', 'fill_blank', 'sentence_order', 'translate_choice', 'true_false'],
     includeGrammar: true,
     includeWordMatch: true,
+    typeGrammar: false,
   },
   3: {
     generalTypes: ['fill_blank', 'translate_bank', 'reverse_bank', 'listen_order', 'pronunciation', 'true_false'],
     includeGrammar: true,
     includeWordMatch: true,
+    typeGrammar: false,
   },
   4: {
     generalTypes: ['typing', 'dictation', 'translate_bank', 'reverse_bank'],
     includeGrammar: true,
     includeWordMatch: false,
+    typeGrammar: true,
   },
   5: {
     generalTypes: ['typing', 'dictation', 'translate_bank', 'listen_order'],
     includeGrammar: true,
     includeWordMatch: false,
+    typeGrammar: true,
   },
 };
 

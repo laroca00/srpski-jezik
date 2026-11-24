@@ -93,6 +93,7 @@ import { exampleTranslationOf, localized, meaningOf, pick } from '@utils/localiz
 import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
 import { fromSqlBool, getDatabase, runInTransaction, toDate, toMillis, toSqlBool } from './databaseService';
 import { shuffle } from '@utils/randomizers';
+import { caseDistractors } from '@utils/caseDistractors';
 import { PERFECT_QUIZ_BONUS_XP } from '@utils/xpCalculator';
 import { QUESTIONS_PER_QUIZ, WORD_MATCH_BLOCK_SIZE, QUIZ_HISTORY_MAX_AGE_DAYS } from '@utils/constants';
 
@@ -492,6 +493,16 @@ export function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VE
   return null;
 }
 
+type NounInfo = NonNullable<ReturnType<typeof getNounGender>>;
+
+/** Aynı ismin beş hâldeki doğru biçimleri: hâl sorusunun en güçlü çeldiricileri. */
+export function otherCaseForms(word: VocabularyItem, noun: NounInfo): string[] {
+  const n = word.serbian;
+  return [toAccusative(n, noun), toLocative(n, noun), toGenitive(n, noun), toInstrumental(n, noun), toDative(n, noun)].map((form) =>
+    form.toLowerCase(),
+  );
+}
+
 function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
   const kind = accusativeKind(word);
   if (!kind) return null;
@@ -499,7 +510,15 @@ function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestio
   if (!noun) return null;
 
   const correctAnswer = toAccusative(word.serbian, noun).toLowerCase();
-  const distractors = accusativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const naive = accusativeDistractors(word.serbian, correctAnswer);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive,
+    // "-u her şeye" yanılgısı bilinçli tuzak olarak kalır (çoğul-only "vrata" → "vratu").
+    traps: naive.slice(0, 1),
+  });
   if (distractors.length < 2) return null;
 
   const verbs: readonly string[] = ACCUSATIVE_VERBS_BY_KIND[kind];
@@ -554,7 +573,12 @@ function buildLocativeQuestion(word: VocabularyItem, t: Messages, { topics = tru
   if (!noun) return null;
 
   const correctAnswer = toLocative(word.serbian, noun).toLowerCase();
-  const distractors = locativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: locativeDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   let frame: string;
@@ -631,7 +655,12 @@ function buildGenitiveQuestion(word: VocabularyItem, t: Messages): QuizQuestion 
   if (!noun) return null;
 
   const correctAnswer = toGenitive(word.serbian, noun).toLowerCase();
-  const distractors = genitiveDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: genitiveDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   const frames = genitiveFrames(word, kind);
@@ -695,7 +724,12 @@ function buildInstrumentalQuestion(word: VocabularyItem, t: Messages): QuizQuest
   if (!noun) return null;
 
   const correctAnswer = toInstrumental(word.serbian, noun).toLowerCase();
-  const distractors = instrumentalDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: instrumentalDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   const frames = instrumentalFrames(word, kind);
@@ -739,7 +773,12 @@ function buildDativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | 
   if (!noun) return null;
 
   const correctAnswer = toDative(word.serbian, noun).toLowerCase();
-  const distractors = dativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: dativeDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   const frames = dativeFrames(kind);
@@ -898,7 +937,12 @@ function buildVocativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion 
   const input = vocativeInput(word.id, noun);
 
   const correctAnswer = toVocative(word.serbian, input).toLowerCase();
-  const distractors = vocativeDistractors(word.serbian, correctAnswer).slice(0, 3);
+  const distractors = caseDistractors({
+    correct: correctAnswer,
+    nominative: word.serbian,
+    otherForms: otherCaseForms(word, noun),
+    naive: vocativeDistractors(word.serbian, correctAnswer),
+  });
   if (distractors.length < 2) return null;
 
   const frames = vocativeFrames(kind);
@@ -1419,6 +1463,10 @@ export interface QuizGenerationOptions {
    * (bkz. generateLessonFlow).
    */
   lessonFlow?: boolean;
+  /** Konu testinde önceki hâller karışmasın (seviye testi konunun kendisini ölçer). */
+  singleTopic?: boolean;
+  /** Hâl soruları şıksız sorulsun (seviye 4-5, bkz. utils/difficulty.ts). */
+  typeCases?: boolean;
   /** Dilbilgisi dersinin sonundaki konu testi (bkz. generateGrammarQuiz); verilirse kelime havuzu yok sayılır. */
   grammarQuiz?: GrammarRoute;
   /** Quiz sekmesindeki prezent quizi (bkz. generatePresentQuiz); verilirse kelime havuzu yok sayılır. */
@@ -1513,6 +1561,7 @@ export function buildQuizOptions(
     includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
     generalTypes: profile.generalTypes,
     includeWordMatch: profile.includeWordMatch,
+    typeCases: profile.typeGrammar,
     distractorPool,
   };
 }
@@ -1753,6 +1802,61 @@ function firstQuestions(words: VocabularyItem[], count: number, build: (word: Vo
  * sorar. Kelime havuzu dersin kelimeleri değil tüm liste — dilbilgisi dersinin
  * kendi kelimesi yok, kural her uygun kelimede sınanır.
  */
+/** Hâl modülleri müfredat sırasıyla (lessonData'daki grammarRoute sırası). */
+const CASE_ROUTES = ['Accusative', 'Locative', 'Genitive', 'Instrumental', 'Dative'] as const;
+type CaseRoute = (typeof CASE_ROUTES)[number];
+const CASE_QUESTION_TYPES: ReadonlySet<QuizQuestionType> = new Set<QuizQuestionType>([
+  'accusative',
+  'locative',
+  'genitive',
+  'instrumental',
+  'dative',
+  'vocative',
+]);
+/**
+ * Karışık quizdeki hâl sorusu: hâlin adı söylenmez; üretim seviyelerinde şık da
+ * yoktur, biçim yazılır. Boşluklu iki kelimelik cevap yazdırılmaz (sıfat da çekilir).
+ */
+function asMixedCase(question: QuizQuestion, typed: boolean): QuizQuestion {
+  if (typed && !question.correctAnswer.includes(' ')) return { ...question, hideCase: true, typed: true, options: [] };
+  return { ...question, hideCase: true };
+}
+
+/** Hâl modülü testinde önceki hâllerden gelen soru sayısı (12 sorudan). */
+export const GRAMMAR_QUIZ_EARLIER_CASES = 2;
+
+const EARLIER_CASE_BUILDERS: Record<CaseRoute, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
+  Accusative: buildAccusativeQuestion,
+  Locative: (word, t) => buildLocativeQuestion(word, t, { topics: false }),
+  Genitive: (word, t) => GRAMMAR_BUILDERS.genitive(word, t),
+  Instrumental: (word, t) => GRAMMAR_BUILDERS.instrumental(word, t),
+  Dative: (word, t) => GRAMMAR_BUILDERS.dative(word, t),
+};
+
+/**
+ * Tek hâlin testinde öğrenci o hâlin ekini ezberleyip geçebiliyordu. Lokativden
+ * itibaren son GRAMMAR_QUIZ_EARLIER_CASES soru önceki hâllerden gelir ve hiçbir
+ * soruda hâlin adı söylenmez: hangi hâlin gerektiğini cümleden çıkarmak gerekir.
+ */
+function mixEarlierCases(route: GrammarRoute, questions: QuizQuestion[], pool: VocabularyItem[], t: Messages): QuizQuestion[] {
+  const index = (CASE_ROUTES as readonly string[]).indexOf(route);
+  if (index <= 0) return questions;
+  const earlier = CASE_ROUTES.slice(0, index);
+  const used = new Set(questions.map((question) => question.word.id));
+  const extra: QuizQuestion[] = [];
+  for (const word of pool) {
+    if (extra.length >= GRAMMAR_QUIZ_EARLIER_CASES) break;
+    if (used.has(word.id)) continue;
+    const question = EARLIER_CASE_BUILDERS[earlier[extra.length % earlier.length]](word, t);
+    if (!question) continue;
+    extra.push(question);
+    used.add(word.id);
+  }
+  return [...questions.slice(0, questions.length - extra.length), ...extra].map((question) =>
+    CASE_QUESTION_TYPES.has(question.type) ? { ...question, hideCase: true } : question,
+  );
+}
+
 export function generateGrammarQuiz(route: GrammarRoute, options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
   const language = options.language ?? 'tr';
   const t = getMessages(language);
@@ -1896,6 +2000,7 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       break;
     }
   }
+  if (!options.singleTopic) questions = mixEarlierCases(route, questions, pool, t);
   if (route !== 'Alphabet') {
     questions = shuffle(questions).map((question, index) =>
       index < GRAMMAR_QUIZ_TRUE_FALSE ? (toTrueFalse(question, t) ?? question) : question,
@@ -2132,7 +2237,8 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
         if (questionByWord.has(word.id)) continue;
         const question = GRAMMAR_BUILDERS[type](word, t);
         if (question) {
-          questionByWord.set(word.id, question);
+          // Karışık quizde hâlin adı söylenmez; şıklarda öteki hâllerin biçimleri de var.
+          questionByWord.set(word.id, CASE_QUESTION_TYPES.has(question.type) ? asMixedCase(question, options.typeCases ?? false) : question);
           break;
         }
       }
@@ -2222,7 +2328,7 @@ export function outcomeFromAnswer(question: QuizQuestion, selectedAnswer: string
   if (question.type === 'typing' || question.type === 'dictation') {
     return isAcceptedGrade(gradeTypedAnswer(selectedAnswer, question.correctAnswer)) ? 'correct' : 'incorrect';
   }
-  if (question.type === 'conjugation_typing') {
+  if (question.type === 'conjugation_typing' || question.typed) {
     return isAcceptedGrade(gradeConjugatedForm(selectedAnswer, question.correctAnswer)) ? 'correct' : 'incorrect';
   }
   return selectedAnswer === question.correctAnswer ? 'correct' : 'incorrect';
