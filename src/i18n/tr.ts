@@ -583,6 +583,7 @@ export const tr = {
     roleplay: 'Rol Yapma',
     listening: 'Dinleme',
     dictionary: 'Sözlük',
+    phrasebook: 'Konuşma kılavuzu',
     word: 'Kelime',
   },
 
@@ -844,6 +845,8 @@ export const tr = {
     nextLesson: 'Sıradaki ders',
     browseTitle: 'Serbest çalışma',
     browseSubtitle: 'Kategoriler, okuma parçaları ve dilbilgisi',
+    phrasebookTitle: 'Konuşma kılavuzu',
+    phrasebookSubtitle: 'Kafede, yolda, otelde hazır cümleler',
     dictionaryTitle: 'Sözlük',
     dictionarySubtitle: (count: number) => `${count} kelimede Sırpça, Türkçe ya da İngilizce ara`,
     dialogueMeta: (lines: number) => `${lines} replikli diyalog`,

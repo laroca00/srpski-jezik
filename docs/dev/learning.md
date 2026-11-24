@@ -235,3 +235,7 @@ Eski hâl soruları eleme ile geçilebiliyordu: çeldiriciler yalın gövdeye sa
 ## Sayı dinleme oyunu (24 Kasım)
 
 Quiz sekmesinde "Sayıyı duy, yaz": 10 tur, süre yok, can harcamaz. Zorluk artar: 4 tur 1-20, 2 tur onluklar, 4 tur bileşik 21-99 (`utils/numberListening.ts`). Sesi `AudioButton` çalar (ikinci dokunuş yavaş, cihaz sesi seçimi). Cevap rakamla; yanlışta sayının Sırpçası gösterilir. XP ve istatistik henüz yok.
+
+## Konuşma kılavuzu (24 Kasım)
+
+Dersler > araçlar: "Konuşma kılavuzu", 6 durumda 34 hazır cümle (temel, kafe, alışveriş, yol, otel, acil). Başvuru, ders değil: XP yok. Cümleler bilerek cinsiyetsiz (`data/phrasebookData.ts` başındaki not). Ses kimliği `phrase_<id>`; Azure betiğine eklenince kayıtlı çalar.

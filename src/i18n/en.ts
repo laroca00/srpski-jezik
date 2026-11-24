@@ -570,6 +570,7 @@ export const en: Messages = {
     roleplay: 'Role-play',
     listening: 'Listening',
     dictionary: 'Dictionary',
+    phrasebook: 'Phrasebook',
     word: 'Word',
   },
 
@@ -832,6 +833,8 @@ export const en: Messages = {
     nextLesson: 'Next lesson',
     browseTitle: 'Free study',
     browseSubtitle: 'Categories, reading and grammar',
+    phrasebookTitle: 'Phrasebook',
+    phrasebookSubtitle: 'Ready phrases for cafés, travel and hotels',
     dictionaryTitle: 'Dictionary',
     dictionarySubtitle: (count: number) => `Search ${count} words in Serbian, English or Turkish`,
     dialogueMeta: (lines: number) => `${lines}-line dialogue`,

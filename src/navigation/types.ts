@@ -96,6 +96,7 @@ export type LessonsStackParamList = {
   Roleplay: { sceneId: string; lessonId?: string };
   /** Tüm kelimeler: arama, kategori filtresi, harfe göre liste. */
   Dictionary: undefined;
+  Phrasebook: undefined;
   /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
   WordDetail: { wordId: string };
 };
