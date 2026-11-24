@@ -338,6 +338,7 @@ export const en: Messages = {
   },
 
   quizHome: {
+    gamesLabel: 'Games',
     examMeta: '30 questions across every topic: are you A1 ready?',
     title: 'Quiz',
     subtitle: 'Pick a category for a 12-question quiz. Each mistake costs a heart.',

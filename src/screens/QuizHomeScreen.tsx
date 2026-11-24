@@ -11,6 +11,7 @@ import { fontFamily, fontSize } from '@design/typography';
 import { radius, spacing } from '@design/spacing';
 import { categoryTone } from '@design/identity';
 import { PRACTICE_QUIZ_ID, PRESENT_QUIZ_ID } from '@services/practiceService';
+import { EXAM_QUIZ_ID } from '@services/examService';
 import { useLocale } from '@context/LocaleContext';
 import { categoryNameOf } from '@utils/localize';
 import { useGamificationContext } from '@context/GamificationContext';
@@ -43,7 +44,7 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
   useEffect(() => {
     let cancelled = false;
     Promise.all(
-      [...CATEGORIES.map((category) => category.id), PRESENT_QUIZ_ID].map(async (id) => {
+      [...CATEGORIES.map((category) => category.id), PRESENT_QUIZ_ID, EXAM_QUIZ_ID].map(async (id) => {
         const results = await getQuizHistoryByCategory(id);
         return [id, results.length > 0 ? results[0] : null] as const;
       }),
@@ -103,11 +104,24 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
         <ListGroup style={styles.group}>
           <ListRow
             title={t.quizNames.exam}
-            meta={t.quizHome.examMeta}
+            meta={
+              t.quizHome.examMeta +
+              (lastEntries[EXAM_QUIZ_ID]
+                ? copy.lastResult(
+                    formatPercentage(t, lastEntries[EXAM_QUIZ_ID].accuracy),
+                    formatRelativeDate(t, lastEntries[EXAM_QUIZ_ID].timeStarted),
+                  )
+                : '')
+            }
             icon="school-outline"
             badgeColor={colors.accent.slateBlue}
-            onPress={() => navigation.navigate('Quiz', { categoryId: 'a1_exam' })}
+            onPress={() => navigation.navigate('Quiz', { categoryId: EXAM_QUIZ_ID })}
           />
+        </ListGroup>
+
+        {/* Oyunlar: can harcamayan kısa alıştırmalar; bitince başarım yolu "Oyun"a sayılır. */}
+        <Text style={styles.sectionLabel}>{copy.gamesLabel}</Text>
+        <ListGroup style={styles.categoryGroup}>
           <ListRow
             title={t.quizNames.timedMatch}
             meta={copy.timedMatchMeta}
