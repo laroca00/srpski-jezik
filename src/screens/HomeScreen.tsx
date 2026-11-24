@@ -1,4 +1,8 @@
-import { ScrollView, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ScrollView, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useIsFocused } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import type { HomeStackScreenProps } from '@navigation/types';
@@ -19,7 +23,7 @@ import { useReviewQueue } from '@hooks/useReviewQueue';
 import { useLessons } from '@hooks/useLessons';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { spacing } from '@design/spacing';
-import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useTheme, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { usePremium } from '@context/PremiumContext';
 import type { Colors } from '@design/colors';
@@ -33,6 +37,17 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const tabBarHeight = useBottomTabBarHeight();
+  const { scheme } = useTheme();
+  const isFocused = useIsFocused();
+  const insets = useSafeAreaInsets();
+  // Durum çubuğu hero'nun üstündeyken hero yazısıyla aynı renk (text.onAccent: açık temada
+  // beyaz, koyu temada lacivert); hero kaydırılınca temanın varsayılanına döner.
+  const [heroHeight, setHeroHeight] = useState(0);
+  const [overHero, setOverHero] = useState(true);
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const next = event.nativeEvent.contentOffset.y < heroHeight - 48;
+    if (next !== overHero) setOverHero(next);
+  };
   const { items: allWords } = useVocabulary();
   const { stats } = useStatistics();
   const { goal, studiedToday, ratio: goalRatio, isCompleted } = useDailyGoal();
@@ -53,14 +68,22 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   return (
     // Hero durum çubuğunun altına kadar uzanır: kap kenar boşluksuz, boşluk içerikte.
     <ScreenContainer edges={[]} padded={false}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: tabBarHeight + spacing.lg }}>
+      {isFocused ? <StatusBar style={overHero ? (scheme === 'dark' ? 'dark' : 'light') : scheme === 'dark' ? 'light' : 'dark'} /> : null}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: tabBarHeight + spacing.lg }}
+        onScroll={onScroll}
+        scrollEventThrottle={32}
+      >
         {lessonsLoading && !nextLesson ? null : (
+          <View onLayout={(event) => setHeroHeight(event.nativeEvent.layout.height)}>
           <HomeHero
             date={t.format.fullDate(now)}
             greeting={profile.name ? t.home.greetingWithName(greeting, profile.name) : greeting}
             next={nextLesson && nextUnit ? { unitState: nextUnit, lessonState: nextLesson } : undefined}
             onContinue={() => nextLesson && openLesson(nextLesson.lesson.id)}
           />
+          </View>
         )}
 
         <View style={styles.content}>
@@ -110,12 +133,15 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         <AchievementBanner />
         </View>
       </ScrollView>
+      {/* Hero kaydırılınca içerik saatin/pilin altından akmasın: durum çubuğu arkasına sayfa rengi. */}
+      {overHero ? null : <View pointerEvents="none" style={[styles.statusBackdrop, { height: insets.top }]} />}
     </ScreenContainer>
   );
 }
 
 function createStyles(colors: Colors) {
   return {
+    statusBackdrop: { position: 'absolute' as const, top: 0, left: 0, right: 0, backgroundColor: colors.background.primary },
     content: { gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.lg },
 
     goalCard: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
