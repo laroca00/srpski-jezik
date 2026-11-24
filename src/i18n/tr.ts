@@ -951,6 +951,7 @@ export const tr = {
   },
 
   wordDetail: {
+    related: 'Aynı konudan',
     notFound: 'Bu kelime bulunamadı.',
     example: 'Örnek cümle',
     grammar: 'Dilbilgisi',

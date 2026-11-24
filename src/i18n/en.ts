@@ -939,6 +939,7 @@ export const en: Messages = {
   },
 
   wordDetail: {
+    related: 'From the same topic',
     notFound: 'This word couldn’t be found.',
     example: 'Example sentence',
     grammar: 'Grammar',
