@@ -1042,6 +1042,7 @@ export const en: Messages = {
     remove: 'Remove from my words',
     emptyTitle: 'No words yet',
     emptyBody: 'Tap the bookmark on a word page and it will appear here.',
+    study: (count: number) => `Study ${count} words with cards`,
   },
   timedMatch: {
     newRecord: 'New record!',
