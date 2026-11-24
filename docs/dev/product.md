@@ -120,3 +120,7 @@ Doğrudan Play Faturalandırma, `expo-iap` (v6, OpenIAP). RevenueCat ve sunucu y
 - **Makbuz doğrulama yok** (sunucu yok): satın alım Play'in cihaza döndürdüğü listeye güvenir. Supabase gelince bir Edge Function ile `purchaseToken` Play Developer API'den doğrulanmalı.
 - **Test:** ürünler ancak uygulama bir kanala (dahili/kapalı test) yüklendikten sonra görünür; emülatörde yükleme öncesi `fetchProducts` boş döner ve paywall "Planlar alınamadı" der. Lisans test kullanıcılarıyla (Play Console > Ayarlar > Lisans testi) satın alma ücretsizdir, abonelik dakikalar içinde yenilenir.
 
+
+## Kademeli başarımlar (24 Kasım)
+
+9 yol, 40 başarım (`utils/achievementTracks.ts`): quiz, bilinen kelime, en uzun seri, kusursuz quiz, kategori ustalığı, ders, XP, çalışılan gün, kelime defteri. Her yolda 3-5 aşama (Bronz, Gümüş, Altın, Elmas, Efsane); her aşama ayrı kimlikle `unlocked_achievement` tablosuna yazılır, şema değişmedi. İlk sürümün 6 kimliği yolların aşaması olarak korundu. Güncelleme sonrası ilk senkron sessiz (`achievements.tiers.backfilled`): eski kullanıcı geçmişten onlarca aşamayı birden kutlamasın. İstatistik ekranı yol başına tek satır (rozet, aşama noktaları, sıradakine ilerleme). Kayıt tutulmayan etkinlikler (mini oyunlar, hata defterinden düzeltme) henüz yol değil; kayıt eklenince yol olur.

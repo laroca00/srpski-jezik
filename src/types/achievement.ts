@@ -1,10 +1,5 @@
-export type AchievementId =
-  | 'first_quiz'
-  | 'perfect_quiz'
-  | 'streak_3'
-  | 'words_known_50'
-  | 'category_master'
-  | 'quiz_marathon_10';
+/** Kademe kimliği (bkz. utils/achievementTracks); ilk sürümün 6 kimliği de aralarında. */
+export type AchievementId = string;
 
 export interface Achievement {
   id: AchievementId;
@@ -14,6 +9,10 @@ export interface Achievement {
   descriptionEn: string;
   /** @expo/vector-icons Ionicons ismi */
   icon: string;
+  /** Ait olduğu yol ve aşama (1 = bronz). */
+  track: string;
+  tier: number;
+  threshold: number;
 }
 
 export interface AchievementProgress {
