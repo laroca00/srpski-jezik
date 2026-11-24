@@ -489,6 +489,8 @@ export const tr = {
   },
 
   achievementUnlocked: 'Başarım açıldı',
+  achievementTierUnlocked: (tier: string) => `${tier} aşama açıldı`,
+  achievementHiddenFound: 'Gizli başarım bulundu',
 
   genderBadge: {
     plural: 'çoğul',

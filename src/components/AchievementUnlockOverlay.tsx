@@ -12,6 +12,7 @@ import { useGamificationContext } from '@context/GamificationContext';
 import type { Colors } from '@design/colors';
 import { useLocale } from '@context/LocaleContext';
 import { localized } from '@utils/localize';
+import { tierColor } from '@components/stats/AchievementTrackRow';
 
 /** Kutlama ekranda ne kadar kalır (kullanıcı dokunursa daha erken kapanır). */
 const VISIBLE_MS = 3600;
@@ -46,11 +47,23 @@ export function AchievementUnlockOverlay() {
       {pendingUnlock && (
         <Animated.View key={pendingUnlock.id} entering={FadeInUp.springify().damping(18)} exiting={FadeOutUp.duration(240)}>
           <Pressable style={[styles.card, shadows.strong]} onPress={dismissUnlock} accessibilityRole="button">
-            <View style={styles.iconWrapper}>
+            <View
+              style={[
+                styles.iconWrapper,
+                // Aşama rengi (bronz…efsane); gizli başarım mürdüm.
+                { backgroundColor: pendingUnlock.hidden ? colors.accent.wine : tierColor(colors, pendingUnlock.tier) },
+              ]}
+            >
               <AnimatedIcon name={pendingUnlock.icon as keyof typeof Ionicons.glyphMap} size={22} color={colors.text.onAccent} motion="pop" delay={150} />
             </View>
             <View style={styles.textBlock}>
-              <Label style={styles.eyebrow}>{t.achievementUnlocked}</Label>
+              <Label style={styles.eyebrow}>
+                {pendingUnlock.hidden
+                  ? t.achievementHiddenFound
+                  : pendingUnlock.tier > 0
+                    ? t.achievementTierUnlocked(t.stats.tierNames[pendingUnlock.tier - 1])
+                    : t.achievementUnlocked}
+              </Label>
               <Text style={styles.title}>{localized(pendingUnlock, 'title', language)}</Text>
               <Text style={styles.description}>{localized(pendingUnlock, 'description', language)}</Text>
             </View>

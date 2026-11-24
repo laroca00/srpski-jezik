@@ -476,6 +476,8 @@ export const en: Messages = {
   },
 
   achievementUnlocked: 'Achievement unlocked',
+  achievementTierUnlocked: (tier: string) => `${tier} tier unlocked`,
+  achievementHiddenFound: 'Hidden achievement found',
 
   genderBadge: {
     plural: 'plural',
