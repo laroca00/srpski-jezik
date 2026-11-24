@@ -47,6 +47,15 @@ Sahibin kararı (22 Kasım): sunucu olmadan yayın yok. Ayrıntı `server.md`.
 - Uyarlanan hız: dinleme başarısı düşükse varsayılan hız iner, ikinci dokunuş yavaş. S
 - Dinleme sorularında yalnız klibi olan cümleler (cihaz sesi yoksa). S
 
+**Başarımlar** (sahibin isteği, 24 Kasım: çok daha fazla başarım, aşama aşama)
+- Yapıldı (#42): 9 yol, 40 kademeli başarım (Bronz → Efsane), İstatistik'te yol başına ilerleme.
+- Kayıt tutulmayan etkinlikleri kaydedip yol yapmak: sayı oyunu, Č/Ć oyunu, hızlı eşleştirme rekoru, hata defterinden düzeltilen soru, dinlenen hikâye, rol yapma sahnesi. Her biri için küçük bir sayaç (settings ya da yeni tablo) + yol. M
+- Gizli / sürpriz başarımlar: gece yarısı çalışmak, bir günde 3 farklı etkinlik, Kiril yazı tercihine geçmek, bir haftada her gün tam puan. Kataloğa "gizli" bayrağı: açılana kadar "???" görünür. S
+- Konu başarımları: her dilbilgisi modülünün testini %100 bitirmek (akuzatif, lokativ… ayrı rozetler), A1 bitirme rozeti. S
+- Aşama kutlaması: açılma ekranında aşama rengi ve "Gümüş'e yükseldin" dili; aynı yolda iki aşama birden açılırsa tek kutlama. S
+- Başarım paylaşımı: rozet görselini paylaşma (görüntü üretimi native değil, view-shot gerekir: sahiple konuşulur). M
+- Lig (#7) geldiğinde haftalık başarımlar (ilk 3, lig yükselme). Sunucuya bağlı. M
+
 **Alışkanlık ve motivasyon**
 - Haftalık lig (#7), sunucu faz 1'e bağlı. L
 - Seri hatırlatıcısı daha akıllı: kullanıcının alıştığı saate göre. S
