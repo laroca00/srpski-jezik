@@ -334,6 +334,7 @@ export const tr = {
   },
 
   quizNames: {
+    exam: 'A1 deneme sınavı',
     practice: 'Kişisel Pratik',
     mistakes: 'Hata pratiği',
     mistakeBook: 'Hata defteri',
@@ -349,6 +350,7 @@ export const tr = {
   },
 
   quizHome: {
+    examMeta: '30 soru, her konudan: A1’e hazır mısın?',
     title: 'Quiz',
     subtitle: 'Bir kategori seç, 12 soruluk quiz başlasın. Her yanlış 1 can.',
     practiceA11y: (reward: number) => `Kişisel Pratik, bitirince ${reward} can`,
@@ -420,6 +422,8 @@ export const tr = {
   },
 
   quizResult: {
+    examPassed: (pass: number) => `Geçtin: %${pass} eşiğinin üstündesin`,
+    examFailed: (pass: number) => `Geçmek için %${pass} gerekiyor; zayıf konuları tekrar et`,
     practiceDone: (reward: number) => `Pratik tamam · +${reward} can`,
     quizResult: 'Quiz Sonucu',
     correct: 'Doğru',
