@@ -89,5 +89,6 @@ Bağlantı, şema sürümü ve tip sınırı dönüşümleri `src/services/datab
 3. **Çalma sırası** (`hooks/useAudio.ts`): gömülü klip → `audio_url` varsa indir + cache (`audioService`, ileride Supabase Storage için duruyor) → cihaz TTS'i.
 4. **Ses seçimi** (`utils/voicePick.ts`, `AudioProvider`): açılışta `Speech.getAvailableVoicesAsync()`; Sırpça → Hırvatça → Boşnakça, aynı dilde Enhanced ve Latin önce. Boş liste "bilinmiyor" sayılır (Android motoru geç hazırlanıyor, 3 sn sonra bir kez daha sorulur). Bütün `Speech.speak` çağrıları `ttsOptions`'ı kullanır. Durum Ayarlar > Ses'te yazar; ses yoksa nasıl kurulacağı söylenir.
 5. **Cache temizliği:** `AudioProvider` açılışta 30 günden eski indirilen dosyaları siler. Import `expo-file-system/legacy` olmalı (SDK 54+ kök export eski fonksiyonlarda exception fırlatıyor).
-6. **Tek ses kuralı:** `AudioProvider` aynı anda tek `AudioPlayer` çaldırır.
-7. **Boyut:** 2000 kelime ~8 MB; cümlelerle ~30 MB. Cümleler eklenmeden önce APK boyutu ölçülür.
+6. **Tekrar yavaş** (`utils/replayRate.ts`): aynı ses ikinci kez baştan çalınınca hız 0,75 katına iner (alt sınır 0,6). Öğrenci tekrar basıyorsa ilkinde kaçırmıştır; ayrı "yavaş" düğmesi yerine dokunuş uyarlanır. Duraklatıp sürdürmek yeni dinleme sayılmaz. Hikâye dinlemedeki "Yavaş" düğmesi ayrı (`utils/listening.ts`).
+7. **Tek ses kuralı:** `AudioProvider` aynı anda tek `AudioPlayer` çaldırır.
+8. **Boyut:** 2000 kelime ~8 MB; cümlelerle ~30 MB. Cümleler eklenmeden önce APK boyutu ölçülür.
