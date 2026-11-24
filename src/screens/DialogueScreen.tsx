@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { DialogueBubble } from '@components/reading/DialogueBubble';
+import { GlossChips } from '@components/reading/GlossChips';
 import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
@@ -129,6 +130,12 @@ export function DialogueScreen({ route, navigation }: LessonsStackScreenProps<'D
                 autoPlay={autoPlayEnabled && index === autoPlayIndex}
                 onPress={() => toggleLine(index)}
               />
+              {/* Dokunarak açılan replikte kelimeler (hikâyedeki gibi); "tümünü göster"de değil, kalabalık olurdu. */}
+              {openTranslations.includes(index) ? (
+                <View style={styles.gloss}>
+                  <GlossChips sentence={line.serbian} onOpenWord={(wordId) => navigation.navigate('WordDetail', { wordId })} />
+                </View>
+              ) : null}
             </Animated.View>
           ))}
         </View>
@@ -165,6 +172,7 @@ export function DialogueScreen({ route, navigation }: LessonsStackScreenProps<'D
 
 function createStyles(colors: Colors) {
   return {
+    gloss: { marginTop: spacing.sm, marginBottom: spacing.xs },
     container: { flex: 1, backgroundColor: colors.background.primary },
     center: { alignItems: 'center' as const, justifyContent: 'center' as const },
     missing: { fontFamily: fontFamily.regular, fontSize: fontSize.body, color: colors.text.secondary },
@@ -179,7 +187,7 @@ function createStyles(colors: Colors) {
       backgroundColor: colors.background.secondary,
     },
     sceneText: { flexShrink: 1, gap: 2 },
-    sceneLabel: { fontFamily: fontFamily.medium, fontSize: 10, letterSpacing: 0.8, color: colors.brand.secondary },
+    sceneLabel: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.brand.secondary },
     sceneBody: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 20, color: colors.text.primary },
 
     toolbar: {
