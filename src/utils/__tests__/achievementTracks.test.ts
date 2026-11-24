@@ -1,6 +1,7 @@
+import { UNITS } from '@data/lessonData';
 import { HIDDEN, TRACKS, buildAchievements, evaluateHidden, evaluateTiers, trackProgress, type TrackMetrics } from '@utils/achievementTracks';
 
-const zero: TrackMetrics = { quizzes: 0, known: 0, streak: 0, perfect: 0, categories: 0, lessons: 0, xp: 0, days: 0, saved: 0, games: 0 };
+const zero: TrackMetrics = { quizzes: 0, known: 0, streak: 0, perfect: 0, categories: 0, lessons: 0, xp: 0, days: 0, saved: 0, games: 0, grammar: 0 };
 
 describe('kademeli başarımlar', () => {
   it('ilk sürümün 6 kimliği korunur (kazanılmış kayıtlar geçerli kalsın)', () => {
@@ -71,5 +72,13 @@ describe('gizli başarımlar', () => {
     expect(evaluateHidden({ ...none, scriptPreference: 'cyrillic' }).cyrillic_friend).toBe(true);
     expect(evaluateHidden({ ...none, scriptPreference: 'both' }).cyrillic_friend).toBe(false);
     expect(evaluateHidden({ ...none, perfectGames: 1 }).perfect_game).toBe(true);
+  });
+});
+
+describe('dilbilgisi yolu', () => {
+  it('son aşama müfredattaki dilbilgisi dersi sayısını geçmez (yoksa hiç açılmazdı)', () => {
+    const total = UNITS.flatMap((unit) => unit.lessons).filter((lesson) => lesson.grammarRoute !== undefined).length;
+    const grammar = TRACKS.find((track) => track.id === 'grammar')!;
+    expect(grammar.tiers[grammar.tiers.length - 1].threshold).toBeLessThanOrEqual(total);
   });
 });
