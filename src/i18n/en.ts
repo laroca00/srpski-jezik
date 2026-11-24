@@ -478,6 +478,7 @@ export const en: Messages = {
     cyrillicA11y: (cyrillic: string) => `Cyrillic spelling: ${cyrillic}`,
     pastTense: 'Choose the past tense form that agrees with the subject',
     accusative: 'Choose the object form (accusative) of the noun',
+    caseBlind: 'Complete the sentence: which form of the noun?',
     locative: 'Choose the location form (locative) of the noun',
     genitive: 'Choose the genitive form of the noun',
     instrumental: 'Choose the instrumental form of the noun',

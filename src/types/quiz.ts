@@ -98,6 +98,11 @@ export interface QuizQuestion {
   explanation?: string;
   /** Sorudan ÖNCE gösterilen kısa kural kartı — ders akışında dilbilgisi aşamasının ilk sorusunda. */
   tip?: string;
+  /**
+   * Hâl sorusunda talimat hâlin adını söylemez ("Cümleyi tamamla"): karışık quizde ve
+   * önceki hâllerin karıştığı modül testinde öğrenci hâli edattan/fiilden çıkarmalı.
+   */
+  hideCase?: boolean;
   /** Okuma sorularında: diyalogun önceki replikleri ya da hikâyenin tamamı. */
   passage?: PassageLine[];
   /** Hikâye sorusunda cevabın geçtiği cümle (passage içindeki sıra) — cevaptan SONRA vurgulanır. */

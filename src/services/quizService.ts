@@ -1463,6 +1463,8 @@ export interface QuizGenerationOptions {
    * (bkz. generateLessonFlow).
    */
   lessonFlow?: boolean;
+  /** Konu testinde önceki hâller karışmasın (seviye testi konunun kendisini ölçer). */
+  singleTopic?: boolean;
   /** Dilbilgisi dersinin sonundaki konu testi (bkz. generateGrammarQuiz); verilirse kelime havuzu yok sayılır. */
   grammarQuiz?: GrammarRoute;
   /** Quiz sekmesindeki prezent quizi (bkz. generatePresentQuiz); verilirse kelime havuzu yok sayılır. */
@@ -1797,6 +1799,52 @@ function firstQuestions(words: VocabularyItem[], count: number, build: (word: Vo
  * sorar. Kelime havuzu dersin kelimeleri değil tüm liste — dilbilgisi dersinin
  * kendi kelimesi yok, kural her uygun kelimede sınanır.
  */
+/** Hâl modülleri müfredat sırasıyla (lessonData'daki grammarRoute sırası). */
+const CASE_ROUTES = ['Accusative', 'Locative', 'Genitive', 'Instrumental', 'Dative'] as const;
+type CaseRoute = (typeof CASE_ROUTES)[number];
+const CASE_QUESTION_TYPES: ReadonlySet<QuizQuestionType> = new Set<QuizQuestionType>([
+  'accusative',
+  'locative',
+  'genitive',
+  'instrumental',
+  'dative',
+  'vocative',
+]);
+/** Hâl modülü testinde önceki hâllerden gelen soru sayısı (12 sorudan). */
+export const GRAMMAR_QUIZ_EARLIER_CASES = 2;
+
+const EARLIER_CASE_BUILDERS: Record<CaseRoute, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
+  Accusative: buildAccusativeQuestion,
+  Locative: (word, t) => buildLocativeQuestion(word, t, { topics: false }),
+  Genitive: (word, t) => GRAMMAR_BUILDERS.genitive(word, t),
+  Instrumental: (word, t) => GRAMMAR_BUILDERS.instrumental(word, t),
+  Dative: (word, t) => GRAMMAR_BUILDERS.dative(word, t),
+};
+
+/**
+ * Tek hâlin testinde öğrenci o hâlin ekini ezberleyip geçebiliyordu. Lokativden
+ * itibaren son GRAMMAR_QUIZ_EARLIER_CASES soru önceki hâllerden gelir ve hiçbir
+ * soruda hâlin adı söylenmez: hangi hâlin gerektiğini cümleden çıkarmak gerekir.
+ */
+function mixEarlierCases(route: GrammarRoute, questions: QuizQuestion[], pool: VocabularyItem[], t: Messages): QuizQuestion[] {
+  const index = (CASE_ROUTES as readonly string[]).indexOf(route);
+  if (index <= 0) return questions;
+  const earlier = CASE_ROUTES.slice(0, index);
+  const used = new Set(questions.map((question) => question.word.id));
+  const extra: QuizQuestion[] = [];
+  for (const word of pool) {
+    if (extra.length >= GRAMMAR_QUIZ_EARLIER_CASES) break;
+    if (used.has(word.id)) continue;
+    const question = EARLIER_CASE_BUILDERS[earlier[extra.length % earlier.length]](word, t);
+    if (!question) continue;
+    extra.push(question);
+    used.add(word.id);
+  }
+  return [...questions.slice(0, questions.length - extra.length), ...extra].map((question) =>
+    CASE_QUESTION_TYPES.has(question.type) ? { ...question, hideCase: true } : question,
+  );
+}
+
 export function generateGrammarQuiz(route: GrammarRoute, options: QuizGenerationOptions = {}): QuizQuestionGroup[] {
   const language = options.language ?? 'tr';
   const t = getMessages(language);
@@ -1940,6 +1988,7 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       break;
     }
   }
+  if (!options.singleTopic) questions = mixEarlierCases(route, questions, pool, t);
   if (route !== 'Alphabet') {
     questions = shuffle(questions).map((question, index) =>
       index < GRAMMAR_QUIZ_TRUE_FALSE ? (toTrueFalse(question, t) ?? question) : question,
@@ -2176,7 +2225,8 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
         if (questionByWord.has(word.id)) continue;
         const question = GRAMMAR_BUILDERS[type](word, t);
         if (question) {
-          questionByWord.set(word.id, question);
+          // Karışık quizde hâlin adı söylenmez; şıklarda öteki hâllerin biçimleri de var.
+          questionByWord.set(word.id, CASE_QUESTION_TYPES.has(question.type) ? { ...question, hideCase: true } : question);
           break;
         }
       }

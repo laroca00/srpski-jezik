@@ -221,3 +221,12 @@ Serbest çalışmada "Dinleyerek anlama" bölümü: müfredattaki 19 hikâye, me
 - **34. ünite "Ovo Su Stolovi" (`u34_pl` + `u34_l1`), rol yapma ünitesinin ARDINDA.** Önüne konsaydı ders sırası kaydığı için u33'ü bitirmiş kullanıcıda u33'ün ilk dersi yeniden kilitlenirdi (kilit, bir önceki dersin tamamlanmasına bakıyor). Rol yapma sahneleri çoğul kullanmadığı için sıra öğretim açısından da sorun değil.
 - **Seviye testi u34'ü kapsamaz** (u33 gibi): kuşaklar u1-u32, toplam 20 soru sabit. Testten en yüksek sonuç "33. üniteden başla"; çoğul ünitesi herkes için açık kalır.
 - Kullanıcıya "A2" denmez; ünite başlığı ve alt başlık yalnızca konuyu söyler.
+
+## Hâl sorularında gerçekten ölçmek (24 Kasım)
+
+Eski hâl soruları eleme ile geçilebiliyordu: çeldiriciler yalın gövdeye sabit sırayla ek yapıştırıyordu, yalın hâl hep şıktaydı (soru kökünde zaten görünüyor), gövdesi değişen kelimede (otac → oca) doğru cevap tek farklı gövdeli şıktı, talimat da hâlin adını söylüyordu.
+
+- **Çeldiriciler** (`utils/caseDistractors.ts`): aynı kelimenin öteki hâllerdeki gerçek biçimleri + doğru cevabın kendi gövdesine başka ekler + yedekte eski naif adaylar, karıştırılmış. Yalın hâl yalnızca doğru cevapsa şıkta. Akuzatifin "-u" tuzağı (`traps`) bilinçli olarak korunur.
+- **Hâlin adı söylenmez** (`QuizQuestion.hideCase`, talimat "Cümleyi tamamla: ismin hangi biçimi?"): karışık quizde her zaman; lokativ, genitiv, instrumental, datif konu testlerinde de. Bu testlerde 12 sorunun `GRAMMAR_QUIZ_EARLIER_CASES` (2) tanesi önceki hâllerden gelir. 2, çünkü datif ve instrumental testleri kalıp başına 10 soruyu garanti ediyor.
+- Ders akışında (öğretim anı) ve akuzatif testinde (önceki hâl yok) hâlin adı söylenir. Seviye testi `singleTopic` ile karışımsız: konunun kendisini ölçer.
+- Sıradaki adım (yol haritası): çerçeve bankası (her hâl ve tür için 10-15 tam cümle) ve seviye 4-5'te hâli yazdırma.

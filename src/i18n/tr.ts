@@ -491,6 +491,7 @@ export const tr = {
     cyrillicA11y: (cyrillic: string) => `Kiril yazımı: ${cyrillic}`,
     pastTense: 'Özneye uyan geçmiş zaman biçimini seç',
     accusative: 'İsmin nesne hâlini (akuzatif) seç',
+    caseBlind: 'Cümleyi tamamla: ismin hangi biçimi?',
     locative: 'İsmin bulunma hâlini (lokativ) seç',
     genitive: 'İsmin genitif hâlini seç',
     instrumental: 'İsmin instrumental hâlini seç',
