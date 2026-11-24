@@ -572,6 +572,7 @@ export const en: Messages = {
     dictionary: 'Dictionary',
     phrasebook: 'Phrasebook',
     savedWords: 'My words',
+    turkisms: 'Familiar words',
     word: 'Word',
   },
 
@@ -838,6 +839,8 @@ export const en: Messages = {
     phrasebookSubtitle: 'Ready phrases for cafés, travel and hotels',
     savedTitle: 'My words',
     savedSubtitle: 'Words you bookmarked',
+    turkismsTitle: 'Familiar words',
+    turkismsSubtitle: 'Words Serbian took from Turkish, and false friends',
     dictionaryTitle: 'Dictionary',
     dictionarySubtitle: (count: number) => `Search ${count} words in Serbian, English or Turkish`,
     dialogueMeta: (lines: number) => `${lines}-line dialogue`,
@@ -1043,6 +1046,10 @@ export const en: Messages = {
     emptyTitle: 'No words yet',
     emptyBody: 'Tap the bookmark on a word page and it will appear here.',
     study: (count: number) => `Study ${count} words with cards`,
+  },
+  turkisms: {
+    intro: (count: number) => `Serbian took hundreds of words from Turkish in Ottoman times. Here are ${count} of them; the last ones are false friends, with the same root but a different meaning.`,
+    falseFriendsHint: 'Same root, different meaning',
   },
   timedMatch: {
     newRecord: 'New record!',

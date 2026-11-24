@@ -75,6 +75,12 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
             meta={copy.savedSubtitle}
             onPress={() => navigation.navigate('SavedWords')}
           />
+          <ListRow
+            icon="heart-outline"
+            title={copy.turkismsTitle}
+            meta={copy.turkismsSubtitle}
+            onPress={() => navigation.navigate('Turkisms')}
+          />
         </ListGroup>
 
         <ListGroup style={styles.units}>

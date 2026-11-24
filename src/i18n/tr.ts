@@ -585,6 +585,7 @@ export const tr = {
     dictionary: 'Sözlük',
     phrasebook: 'Konuşma kılavuzu',
     savedWords: 'Kelime defterim',
+    turkisms: 'Tanıdık kelimeler',
     word: 'Kelime',
   },
 
@@ -850,6 +851,8 @@ export const tr = {
     phrasebookSubtitle: 'Kafede, yolda, otelde hazır cümleler',
     savedTitle: 'Kelime defterim',
     savedSubtitle: 'Yer işaretine eklediğin kelimeler',
+    turkismsTitle: 'Tanıdık kelimeler',
+    turkismsSubtitle: 'Türkçeden geçenler ve sahte dostlar',
     dictionaryTitle: 'Sözlük',
     dictionarySubtitle: (count: number) => `${count} kelimede Sırpça, Türkçe ya da İngilizce ara`,
     dialogueMeta: (lines: number) => `${lines} replikli diyalog`,
@@ -1054,6 +1057,10 @@ export const tr = {
     emptyTitle: 'Defterin boş',
     emptyBody: 'Bir kelimenin sayfasında yer işaretine dokun; burada toplanır.',
     study: (count: number) => `${count} kelimeyi kartlarla çalış`,
+  },
+  turkisms: {
+    intro: (count: number) => `Sırpça yüzlerce kelimeyi Türkçeden almış. Buradaki ${count} kelimeyi zaten biliyorsun; sondakiler sahte dost: aynı kökten ama anlamı kaymış.`,
+    falseFriendsHint: 'Aynı kökten, farklı anlam',
   },
   timedMatch: {
     newRecord: 'Yeni rekor!',
