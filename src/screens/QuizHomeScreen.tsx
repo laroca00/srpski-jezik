@@ -116,6 +116,13 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
             onPress={() => navigation.navigate('SoundPairs')}
           />
           <ListRow
+            title={t.cyrillicBuilder.title}
+            meta={t.cyrillicBuilder.meta}
+            icon="text-outline"
+            badgeColor={colors.accent.wine}
+            onPress={() => navigation.navigate('CyrillicBuilder')}
+          />
+          <ListRow
             title={t.numberListening.title}
             meta={t.numberListening.meta}
             icon="ear-outline"
