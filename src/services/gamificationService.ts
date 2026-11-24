@@ -88,6 +88,13 @@ export async function getDailyActivity(fromKey: string, toKey: string): Promise<
   return Object.fromEntries(rows.map((row) => [row.day, row.status]));
 }
 
+/** Toplam çalışılan gün (daily_activity 'active'): kademeli başarımlar için. */
+export async function getActiveDayCount(): Promise<number> {
+  const db = await getDatabase();
+  const row = await db.getFirstAsync<{ count: number }>("SELECT COUNT(*) AS count FROM daily_activity WHERE status = 'active'");
+  return row?.count ?? 0;
+}
+
 export async function getCurrentStreak(): Promise<number> {
   return Number((await getSetting(KEY_CURRENT_STREAK)) ?? '0');
 }

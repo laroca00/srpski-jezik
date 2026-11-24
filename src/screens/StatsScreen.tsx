@@ -8,22 +8,24 @@ import { useStatistics } from '@hooks/useStatistics';
 import { useQuizHistory } from '@hooks/useQuizHistory';
 import { useGamificationContext } from '@context/GamificationContext';
 import { getLongestStreak } from '@services/gamificationService';
-import { getAchievementProgress } from '@services/achievementService';
+import { getAchievementProgress, getAchievementTracks } from '@services/achievementService';
 import { getCategoryById } from '@data/categoriesData';
 import { specialQuizName } from '@services/practiceService';
 import { formatPercentage, formatRelativeDate } from '@utils/formatters';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius } from '@design/spacing';
 import { ledgeOf } from '@design/identity';
-import { useDesignTokens, useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 import type { AchievementProgress } from '@/types/achievement';
 import { useLocale } from '@context/LocaleContext';
-import { categoryNameOf, localized } from '@utils/localize';
+import { categoryNameOf } from '@utils/localize';
 import { usePremium } from '@context/PremiumContext';
 import { LockedFeature } from '@components/premium/LockedFeature';
 import { WordDonut } from '@components/stats/WordDonut';
 import { StudyHeatmap } from '@components/stats/StudyHeatmap';
+import { AchievementTrackRow } from '@components/stats/AchievementTrackRow';
+import type { TrackProgress } from '@utils/achievementTracks';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { newWordCount } from '@utils/donut';
 
@@ -45,6 +47,7 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
 
   const [longestStreak, setLongestStreak] = useState(0);
   const [achievements, setAchievements] = useState<AchievementProgress[]>([]);
+  const [tracks, setTracks] = useState<TrackProgress[]>([]);
 
   useEffect(() => {
     getLongestStreak()
@@ -53,6 +56,9 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
     getAchievementProgress()
       .then(setAchievements)
       .catch((error) => console.warn('[StatsScreen] Başarımlar okunamadı:', error));
+    getAchievementTracks()
+      .then(setTracks)
+      .catch((error) => console.warn('[StatsScreen] Başarım yolları okunamadı:', error));
   }, [dataVersion]);
 
   const unlockedCount = achievements.filter((entry) => entry.isUnlocked).length;
@@ -95,8 +101,8 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
 
         <Label style={styles.sectionTitle}>{copy.achievements(unlockedCount, achievements.length)}</Label>
         <View style={styles.achievementList}>
-          {achievements.map((entry) => (
-            <AchievementRow key={entry.achievement.id} entry={entry} />
+          {tracks.map((track) => (
+            <AchievementTrackRow key={track.id} track={track} />
           ))}
         </View>
 
@@ -151,35 +157,6 @@ function StatTile({ value, label }: { value: number | string; label: string }) {
   );
 }
 
-function AchievementRow({ entry }: { entry: AchievementProgress }) {
-  const colors = useThemeColors();
-  const { cardBase } = useDesignTokens();
-  const styles = useThemedStyles(createStyles);
-  const { achievement, isUnlocked, unlockedAt } = entry;
-  const { t, language } = useLocale();
-
-  return (
-    <View style={[cardBase, styles.achievementRow, !isUnlocked && styles.achievementRowLocked]}>
-      <View style={[styles.achievementIcon, !isUnlocked && styles.achievementIconLocked]}>
-        <Ionicons
-          name={(isUnlocked ? achievement.icon : 'lock-closed') as keyof typeof Ionicons.glyphMap}
-          size={18}
-          color={isUnlocked ? colors.text.onAccent : colors.text.placeholder}
-        />
-      </View>
-      <View style={styles.achievementTextBlock}>
-        <Text style={[styles.achievementTitle, !isUnlocked && styles.lockedText]}>
-          {localized(achievement, 'title', language)}
-        </Text>
-        <Text style={styles.achievementDescription}>
-          {isUnlocked && unlockedAt
-            ? t.stats.unlocked(formatRelativeDate(t, unlockedAt))
-            : localized(achievement, 'description', language)}
-        </Text>
-      </View>
-    </View>
-  );
-}
 
 function createStyles(colors: Colors) {
   return {
@@ -254,26 +231,6 @@ function createStyles(colors: Colors) {
     },
 
     achievementList: { gap: spacing.sm },
-    achievementRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md, padding: spacing.md },
-    achievementRowLocked: { opacity: 0.75 },
-    achievementIcon: {
-      width: 36,
-      height: 36,
-      borderRadius: radius.md,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
-      backgroundColor: colors.brand.primary,
-    },
-    achievementIconLocked: { backgroundColor: colors.background.secondary },
-    achievementTextBlock: { flex: 1 },
-    achievementTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
-    lockedText: { color: colors.text.secondary },
-    achievementDescription: {
-      fontFamily: fontFamily.regular,
-      fontSize: fontSize.caption,
-      color: colors.text.secondary,
-      marginTop: 2,
-    },
 
     historyList: { gap: spacing.xs },
     historyRow: {
