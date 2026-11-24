@@ -41,6 +41,9 @@ Sahibin isteği: kelime açığını kapat (verdiği listedeki kelimeler + türe
 
 Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşluklarına, ~526 kelime A2'nin ilk bloğuna. Yol haritası: `docs/dev/roadmap.md`. Her madde bir tur; madde 50 kelimeden büyükse iki tura bölünebilir (`- [~]` + not).
 
+**Önce (sahibin 24 Kasım isteği: "örnek testleri çoğalt"):**
+- [ ] **Hâl kalıp bankası** — her hâl ve tür için 10-15 tam cümlelik çerçeve (bugün "Imam ___", "Idem kod ___" gibi tek kalıp). Örnek: "Posle posla idem kod ___ na kafu.", "Ovaj poklon je za ___." değil (za + akuzatif, datif değil!). `accusativeKind` / `locativeKind` / `genitiveKind` / `instrumentalKind` / `dativeKind` türlerine göre dosyalarına (`caseRolesData`, `locativeData`, `genitiveData`, `instrumentalData`, `dativeData`); cümle yalnızca öğretilmiş zamanla (gelecek zaman 29. üniteden sonra), Latin, tek boşluk. quizService kalıbı türe göre rastgele seçer (mevcut `frames[Math.floor(...)]` yeri). Test: her kalıpta tam bir `___`, her türde ≥10 kalıp, kalıptaki edat hâlle uyumlu (u/na + lokativ kalıbı akuzatif kalıbına karışmaz: "Idem u ___" akuzatif, "Ja sam u ___" lokativ). Mevcut "soru kökü fiil + boşluk" testi (`/^\S+ ___$/`) bilerek güncellenir. Şüpheli cümleler PR'da "Language review".
+
 **Kelime başına akış** (eksik adımı test yakalar):
 1. `vocabularyData.json`'a girdi: id `<kategori>_NNN` (sıradaki numara, var olan id değişmez), ekavski Latin, `pronunciation` IPA, `exampleSerbianFull/Turkish/English` (cümle tekrarı yok, Latin, gelecek zaman yok), `difficulty`, `tags`.
 2. Kategori yeni ise hem JSON `categories` hem `categoriesData.ts`; `wordCount` iki yerde.
@@ -73,6 +76,14 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - [ ] `numeralWord` 100'ün üstü (fiyatlar 101-9999) + `count` fiyat kalıpları; bağımsız tablo testi.
 - [ ] Sözlükte kısa zamir araması: "ga / mu / je / joj / im" → on / ona / oni.
 - [ ] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt).
+
+## Sonraki fikirler (24 Kasım, roadmap.md'den; kelime partilerinden sonra)
+
+- [ ] **Karışık quiz'e eksik tipler** — zamir, sayı, olumsuzluk, sıfat + isim öbekleri karışık quizde ve tekrarda yok (yalnızca kendi konu testlerinde). `GRAMMAR_BUILDERS`'a eklenir, `buildQuizOptions`'ta uygun kelime varsa açılır; kota mantığı (`GRAMMAR_QUOTA_PER_TYPE`) aynen. Seviye testine de bir kuşak.
+- [ ] **Sözlükte iki hâl** — aynı biçim iki hâle uyuyorsa (majci: datif + lokativ; brata: akuzatif + genitiv) satır yalnızca ilkini söylüyor; ikisini de göster (`utils/dictionary.ts`). Test: bilinen çakışmaların tablosu.
+- [ ] **Roleplay XP ve beceri** — sahne sonunda XP (tamamlanan replik başına) ve konuşma becerisine kayıt; learning.md'deki "bilinçli olarak yok" notu güncellenir.
+- [ ] **Sıra sayıları sıfat kuralı** — prvi/druga/treće… sıfat uyum tablolarına (`adjectiveData`), "Na drugom spratu" gibi lokativ kalıpları.
+- [ ] **Hâl karışıklık çiftleri** — hata defteri bir hâl sorusunda yanlış seçilen biçimin hangi hâl olduğunu kaydeder (datif ↔ lokativ, akuzatif ↔ genitiv); İlerleme'deki karışıklık kartında kelime çiftleri yanında hâl çiftleri de görünür. Saf kural `utils/` altında, testli.
 
 ## Elle yapılacaklar (gece turu almaz)
 
