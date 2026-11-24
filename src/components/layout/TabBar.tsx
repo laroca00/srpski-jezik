@@ -42,7 +42,7 @@ const TAB_ICONS: Record<keyof MainTabParamList, { active: IoniconName; inactive:
  * / geri bildirim paneli var; sekme çubuğu onu örtüyordu. Oturum ortasında başka
  * sekmeye geçmek de istenmeyen bir çıkış (Duolingo'da da çubuk gizlidir).
  */
-const FULLSCREEN_ROUTES = new Set(['Quiz', 'LessonQuiz', 'TimedMatch', 'NumberListening', 'SettingsPlacement']);
+const FULLSCREEN_ROUTES = new Set(['Quiz', 'LessonQuiz', 'TimedMatch', 'SoundPairs', 'NumberListening', 'SettingsPlacement']);
 
 /** Gösterge: üst kenardaki çizginin genişliği ve ortasındaki baklavanın hücre boyu. */
 const INDICATOR_WIDTH = 40;
