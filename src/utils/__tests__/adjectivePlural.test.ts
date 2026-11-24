@@ -12,7 +12,7 @@ import {
 } from '@services/quizService';
 
 /**
- * BAĞIMSIZ doğruluk tablosu: 73 sıfatın eril yalın çoğulu ("Ovo su ___
+ * BAĞIMSIZ doğruluk tablosu: 123 sıfatın eril yalın çoğulu ("Ovo su ___
  * stolovi" diye düşünülerek), dil bilgisinden yazıldı; kuraldan ya da
  * tekil tablodan türetilmedi.
  */
@@ -29,6 +29,15 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Mek: 'meki', Tvrd: 'tvrdi', Sladak: 'slatki', Kiseo: 'kiseli', Gorak: 'gorki', Slan: 'slani', Svež: 'sveži',
   Isti: 'isti', Drugačiji: 'drugačiji', Moderan: 'moderni', Poznat: 'poznati', Žut: 'žuti', Siv: 'sivi',
   Taman: 'tamni', Svetao: 'svetli', Mokar: 'mokri',
+  Uspešan: 'uspešni', Zavisan: 'zavisni', Udoban: 'udobni', Prostran: 'prostrani', Mračan: 'mračni', Uredan: 'uredni',
+  Neuredan: 'neuredni', Drven: 'drveni', Staklen: 'stakleni', Siguran: 'sigurni', Spreman: 'spremni', Zadovoljan: 'zadovoljni',
+  Nervozan: 'nervozni', Ponosan: 'ponosni', Zaljubljen: 'zaljubljeni', Usamljen: 'usamljeni', Zaposlen: 'zaposleni', Poseban: 'posebni',
+  Običan: 'obični', Jednostavan: 'jednostavni', Šaren: 'šareni', Tačan: 'tačni', Pogrešan: 'pogrešni', Prijatan: 'prijatni',
+  Opasan: 'opasni', Bezbedan: 'bezbedni', Jeftin: 'jeftini', Skup: 'skupi', Svilen: 'svileni', Vunen: 'vuneni',
+  Poslednji: 'poslednji', Sledeći: 'sledeći', Prošli: 'prošli', Praznični: 'praznični', Dečji: 'dečji', Kućni: 'kućni',
+  Odrastao: 'odrasli', Veseo: 'veseli', Divan: 'divni', Strašan: 'strašni', Čudan: 'čudni', Slavan: 'slavni',
+  Radostan: 'radosni', Suv: 'suvi', Oštar: 'oštri', Okrugao: 'okrugli', Ceo: 'celi', Ukusan: 'ukusni',
+  Koristan: 'korisni', Lenj: 'lenji',
 };
 
 /**

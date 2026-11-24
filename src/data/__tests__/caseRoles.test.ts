@@ -29,7 +29,7 @@ import type { VocabularyItem } from '@/types/vocabulary';
  * seçimi ve edat sınanır. Beklenen cümleler elle yazıldı.
  */
 
-const NEW_CATEGORIES = ['schoolwork', 'wellbeing', 'kitchen', 'clothing', 'technology', 'journeys'];
+const NEW_CATEGORIES = ['schoolwork', 'wellbeing', 'kitchen', 'clothing', 'technology', 'journeys', 'furniture', 'household', 'life'];
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
 const word = (id: string): VocabularyItem => byId.get(id)!;
 const noun = (id: string) => getNounGender(id, word(id).serbian, word(id).category)!;
@@ -65,9 +65,27 @@ const PREPOSITIONS: Record<string, 'u' | 'na'> = {
   journeys_026: 'u', // u luci
   journeys_034: 'u', // u pećini
   journeys_036: 'u', // u dolini
+  furniture_003: 'u', // u trpezariji
+  furniture_004: 'u', // u predsoblju
+  furniture_043: 'na', // na spratu
+  furniture_044: 'u', // u prizemlju
 };
 
 describe('22-27. ünitelerin hâl rolleri', () => {
+  it('37-39. ünitelerin kelimeleri doğal kalıplarla hâl sorusuna girer (elle yazılmış biçimler)', () => {
+    // Kişi: Pomažem tetki, Pričam sa gostom, Idem kod ujaka; eşya: Kupujem jorgan; konu: o selidbi; yer: na spratu.
+    expect([toDative(word('life_030').serbian, noun('life_030')), toInstrumental(word('household_047').serbian, noun('household_047')), toGenitive(word('life_031').serbian, noun('life_031'))].map((form) => form.toLowerCase())).toEqual(['tetki', 'gostom', 'ujaka']);
+    expect([dativeKind(word('life_030')), instrumentalKind(word('household_047')), genitiveKind(word('life_031'))]).toEqual(['person', 'person', 'person']);
+    expect(accusativeKind(word('furniture_032'))).toBe('thing');
+    expect([locativeKind(word('furniture_048')), toLocative(word('furniture_048').serbian, noun('furniture_048')).toLowerCase()]).toEqual(['topic', 'selidbi']);
+    expect([locativeKind(word('furniture_043')), locativePreposition('furniture_043'), toLocative(word('furniture_043').serbian, noun('furniture_043')).toLowerCase()]).toEqual(['place', 'na', 'spratu']);
+    // Yapı parçaları, maddeler ve eylem isimleri dışarıda: "Kupujem pod", "Imam plin" kurulmaz.
+    for (const id of ['furniture_017', 'household_006', 'household_036', 'life_005']) {
+      expect([id, accusativeKind(word(id)), locativeKind(word(id))]).toEqual([id, null, null]);
+    }
+  });
+
+
   it('bütün kimlikler tek kelimelik birer isim', () => {
     for (const id of [...NEW_PERSON_IDS, ...NEW_THING_IDS, ...NEW_TOPIC_IDS, ...NEW_PLACE_IDS]) {
       expect([id, byId.has(id)]).toEqual([id, true]);

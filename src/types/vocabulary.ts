@@ -33,7 +33,13 @@ export type VocabularyCategoryId =
   | 'kitchen'
   | 'clothing'
   | 'technology'
-  | 'journeys';
+  | 'journeys'
+  | 'furniture'
+  | 'household'
+  | 'life'
+  | 'whereandhow'
+  | 'moreverbs'
+  | 'descriptions';
 
 export type VocabularyLevel = 'A1';
 

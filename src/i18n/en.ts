@@ -281,6 +281,20 @@ export const en: Messages = {
       oblique: (phrase: string) => `In the dative, locative and instrumental plural the adjective takes -im in all three genders: ${phrase}. The -ima stays on the noun.`,
       palatal: (singular: string, plural: string) => `The singular is ${singular}, but the neuter plural is always -a: ${plural}.`,
     },
+    caseAgreement: {
+      caseName: { accusative: 'Accusative', genitive: 'Genitive', dative: 'Dative', locative: 'Locative', instrumental: 'Instrumental' },
+      ending: {
+        accusative: { mn: 'masculine and neuter adjectives stay as in the nominative, but with a living masculine noun they take -og / -eg like the genitive', f: 'feminine adjectives take -u like the noun' },
+        genitive: { mn: 'masculine and neuter -og (-eg after a palatal)', f: 'feminine -e' },
+        dative: { mn: 'masculine and neuter -om (-em after a palatal)', f: 'feminine -oj' },
+        locative: { mn: 'masculine and neuter -om (-em after a palatal)', f: 'feminine -oj' },
+        instrumental: { mn: 'masculine and neuter -im', f: 'feminine -om' },
+      },
+      animate: 'Living masculine noun (a person or animal): the adjective is as in the genitive.',
+      inanimate: 'Non-living masculine noun: the adjective is as in the nominative.',
+      explain: (caseName: string, nominative: string, answer: string, ending: string) =>
+        `${caseName}: ${nominative} → ${answer}. Adjectives and pronouns decline with the noun; ${ending}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) is ${gender}${exception ? ' — ignore the ending, it is an exception' : ''}: ${phrase}.`,
@@ -533,6 +547,7 @@ export const en: Messages = {
     plural: 'Plural',
     pluralCases: 'Plural Cases',
     adjectivePlural: 'Plural Adjectives',
+    caseAgreement: 'Adjectives and Pronouns in Cases',
     negation: 'Negation and Questions',
     adjective: 'Adjective Agreement',
     streak: 'Streak',
@@ -849,6 +864,7 @@ export const en: Messages = {
       Plural: 'stolovi · žene · Vidim stolove',
       PluralCases: 'u gradovima · sa prijateljima · deci',
       AdjectivePlural: 'novi stolovi · nove knjige · u velikim gradovima',
+      CaseAgreement: 'u novom stanu, kod mog brata, sa mojom sestrom',
       Negation: 'nisam · ne znam · Govoriš li?',
       PastTense: 'Participle + subject agreement',
       Adjective: 'nov · nova · novo',
@@ -1247,6 +1263,47 @@ export const en: Messages = {
     sentencesDescription: 'To whom (dative), about / where (locative), with whom (instrumental): the same -ima / -ama.',
     pluralLabel: 'plural',
     obliqueLabel: 'dative · locative · instrumental',
+  },
+
+  caseAgreementScreen: {
+    intro: 'A case does not only change the noun: the adjective, demonstrative and possessive in front of it go into the same case. nov stan → u novom stanu, moja sestra → sa mojom sestrom. The adjective ending follows the noun’s gender and can differ from the noun’s own ending: in the feminine instrumental both take -om, in the masculine locative the adjective takes -om and the noun -u.',
+    nominative: 'Nominative',
+    tableDescription: {
+      m: 'Non-living masculine: the accusative is the same as the nominative. Genitive -og, dative and locative -om, instrumental -im.',
+      animate: 'Living masculine: the accusative is the same as the genitive (Vidim dobrog prijatelja). The other cases are as for non-living nouns.',
+      f: 'Feminine: -u, -e, -oj, -om. In the locative the adjective takes -oj and the noun -i: u novoj kući.',
+      n: 'Neuter: the nominative and accusative are the same, the other cases are as in the masculine: iz velikog sela, u velikom selu.',
+    },
+    determinerDescription: {
+      ovaj: 'Demonstratives (ovaj, taj, onaj) shorten the stem: ovaj → ovog, ovom, ovim; feminine ova → ovu, ove, ovoj, ovom.',
+      moj: 'moj, tvoj and svoj take short forms: mog, mom (mojeg, mojem are old and rare). The instrumental keeps the full stem: mojim, mojom.',
+      regular: 'naš, vaš, njegov, njen and njihov decline exactly like adjectives: našeg, našem, našim; -eg / -em after a palatal.',
+    },
+    pronounsTitle: 'Personal pronouns in five cases',
+    pronounsDescription: 'Long forms. After a preposition the long form is always used (kod mene, sa tobom, o njemu); the short forms (me, mi, te, ti, ga, mu, je, joj) go in second position in the sentence.',
+    pronounOrder: 'accusative / genitive / dative / instrumental / locative',
+  },
+
+  caseAgreementSection: {
+    adjectiveTitle: 'With an adjective',
+    adjectiveDescription: {
+      accusative: 'Feminine -u: nova kuća → novu kuću. Neuter and non-living masculine stay the same (nov stan, veliko selo). With a living masculine noun the adjective takes -og like the genitive: Vidim dobrog prijatelja.',
+      genitive: 'Masculine and neuter -og (-eg after a palatal: svežeg hleba), feminine -e: iz velikog grada, nema tople vode.',
+      dative: 'Masculine and neuter -om (-em after a palatal), feminine -oj. A masculine noun ending in -a still takes a masculine adjective: Pomažem starom komšiji.',
+      locative: 'The same endings as the dative: masculine and neuter -om (-em), feminine -oj: u novom stanu, u mojoj torbi, na poslednjem spratu.',
+      instrumental: 'Masculine and neuter -im, feminine -om: novim autom, sa mojom devojkom. In the feminine both adjective and noun take -om.',
+    },
+    animate: 'living',
+    determinersTitle: 'This, that, my, our',
+    determinersDescription: 'Demonstratives and possessives decline like adjectives; the order is masculine / feminine / neuter. moj and tvoj take short forms (mog, mom), ovaj and taj shorten their stem (ovog, tog).',
+    pronounsTitle: 'Personal pronouns',
+    pronounsDescription: {
+      accusative: 'Whom? The short form goes in second position (Vidim te, Volim ga); the long form is used for emphasis and after a preposition (Tebe volim, za njega).',
+      genitive: 'Whose, at whose place, without whom? After a preposition the long form: kod mene, od tebe, bez njega. The short form only with a verb: Nema ga.',
+      dative: 'To whom? The short form is very common: Daj mi, Sviđa mi se, Nedostaješ mi. The long form for emphasis and with a preposition: Meni se sviđa, prema njoj.',
+      locative: 'The locative always comes with a preposition, so there is only the long form: o meni, o tebi, o njemu, o njoj.',
+      instrumental: 'With whom? Only the long form: sa mnom, sa tobom, sa njim, sa njom, sa nama.',
+    },
   },
 
   adjectivePluralScreen: {

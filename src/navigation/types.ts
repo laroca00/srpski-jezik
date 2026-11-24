@@ -82,6 +82,7 @@ export type LessonsStackParamList = {
   Plural: undefined;
   PluralCases: undefined;
   AdjectivePlural: undefined;
+  CaseAgreement: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
   /** Durum diyaloğu: replik replik okuma, sonunda alıştırma. Ders kimliği diyalogdan çözülür. */

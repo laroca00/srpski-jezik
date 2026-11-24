@@ -24,6 +24,56 @@
 - [x] **Eşleştirmede dokunarak seçim** — 23 Kasım: `QuestionWordMatch`'e dokun-seç-dokun-eşle (sürükleme aynen duruyor; deneme ikisinde de aynı `attempt` yolundan, yanlışta seçim kalır), saf karar `utils/wordMatch.ts` (5 test, 5 mutasyon), seçili görünüm, `activate` erişilebilirlik eylemi, sağ kutular `Pressable`, iki dilde etiket/ipucu, doğru/yanlış titreşimi. Cihazda görülmedi: TalkBack/VoiceOver ile çözüm ve dokunuş-sürükleme ayrımı sabah denenmeli.
 - [x] **Kelime halkası küçük değerlerde** — 23 Kasım: küçük dilim varsa bütün halka düz uçla (`ringCap`, en küçük dilim 8px + boşluk, nokta yok), yalnızca bir dilime sayı sığıyorsa hiç dilim etiketi yok (tek "962" halkanın dibinde kalmasın). 5 / 15 / 962 ekran geometrisiyle test, 5 mutasyon (eşik mutasyonu önce sağ kaldı, sınır testi eklendi; commit mesajında yanlışlıkla "six" yazıyor). Cihazda görülmedi: mağaza görüntüsü için sabah bakılmalı.
 
+## İçerik genişlemesi (23 Kasım, elle, `content/vocab-grammar-expansion`)
+
+Sahibin isteği: kelime açığını kapat (verdiği listedeki kelimeler + türevleri + çok daha fazlası), hâl derslerini isimle sınırlı bırakma (sıfat + isim, şahıs zamirleri, iyelik/işaret zamirleri her hâlde; ayrıntılı anlatım + quiz), yeni kelimelerle yeni dersler.
+
+- [x] **190 kelime** — 23 Kasım: `furniture`, `household`, `life` (150 isim, beş hâl tablosunda elle), `whereandhow` (40 zarf); 37-40. üniteler (32 ders).
+- [x] **50 fiil** — 23 Kasım: `moreverbs` (zavisiti, poželeti, odlučiti, uspeti, seliti se, peglati, sviđati se, nedostajati…), 840 biçimlik çekim tablosu (7 gövde değiştiren notlu), geçmiş ve gelecek tablolarında; kurallar yeni istisna istemedi. 41. ünite.
+- [x] **50 sıfat** — 23 Kasım: `descriptions` (udoban, prostran, uspešan, praznični, dečji, poslednji…), 7 gerçek istisna (prostrana, radosna, korisna, cela, vesela, okrugla, odrasla), tekil + eril çoğul tablolarında. 42. ünite.
+- [x] **Hâllerde sıfat + isim (tekil)** — 23 Kasım: `declineAdjective` kuralı, 37 öbeklik soru, `CaseAgreementScreen` + her hâl ekranında bölüm, 43. ünite.
+- [x] **Hâllerde şahıs zamirleri** — 23 Kasım: her hâl ekranında zamir bölümü (uzun / kısa, hâle özgü not), CaseAgreement ekranında beş hâllik tablo.
+- [x] **İyelik ve işaret zamirleri hâllerde** — 23 Kasım: 10 zamirin elle tablosu, öbek sorularında moj / naš / ovaj / taj / njen.
+- [x] **Yeni kategorileri hâl kalıplarına bağlamak** — 23 Kasım: caseRolesData'ya kişi (akrabalar, gost, majstor), eşya (mobilya, yatak takımı, alet), konu (selidba, slava, odluka), locativeData'ya yer (u trpezariji, na spratu); yapı parçaları, maddeler, çoğul-only ve iki kelimeli odalar bilinçli dışarıda.
+- [x] **Yeni kelimelerle okuma metinleri** — 23 Kasım: s_moving (u37), s_heater (u38), s_slava (u39), 4'er anlama sorusu; dinleme modunda da var (22 hikâye).
+
+## 2000 kelime (24 Kasım, gece kuyruğu)
+
+Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşluklarına, ~526 kelime A2'nin ilk bloğuna. Yol haritası: `docs/dev/roadmap.md`. Her madde bir tur; madde 50 kelimeden büyükse iki tura bölünebilir (`- [~]` + not).
+
+**Kelime başına akış** (eksik adımı test yakalar):
+1. `vocabularyData.json`'a girdi: id `<kategori>_NNN` (sıradaki numara, var olan id değişmez), ekavski Latin, `pronunciation` IPA, `exampleSerbianFull/Turkish/English` (cümle tekrarı yok, Latin, gelecek zaman yok), `difficulty`, `tags`.
+2. Kategori yeni ise hem JSON `categories` hem `categoriesData.ts`; `wordCount` iki yerde.
+3. `lessonData.ts`'te `range()` ile bir derse bağla (yeni kategori = yeni ünite; 5-6 kelimelik dersler + tekrar dersi, mevcut ünite kalıbına bak).
+4. İsimse `nounData` doğruluk tablosu (+ gerekirse istisna / override, wordId ile). Hâl kalıplarına uyanlar `caseRolesData` / `locativeData` kümelerine.
+5. Fiilse çekim + geçmiş + gelecek tabloları (41. ünitedeki `moreverbs` kalıbı). Sıfatsa tekil + çoğul uyum tabloları (42. ünite kalıbı).
+6. `lessonData.test.ts` sayaçları (kelime, ünite, ders).
+- Doğruluk tabloları kuraldan türetilmez. Şüpheli kelime/biçim PR gövdesinde "Language review" bölümüne yazılır (09:00 denetimi bakar).
+
+**A1 boşlukları** (`level: 'A1'`, 33. üniteden sonra değil, yeni A1 üniteleri olarak 43'ün ardına):
+- [ ] **`errands` — resmi işler, 50 kelime**: pošta, banka, apoteka, opština, šalter, red, formular, potpis, lična karta, pasoš, uplatnica, kartica, kusur, račun (fatura)… + fiiller (platiti, potpisati, popuniti, poslati).
+- [ ] **`feelings` — duygular ve durumlar, 50 kelime**: srećan, tužan, ljut, umoran, zabrinut, iznenađen, ponosan, strah, radost, ljubav, briga… (sıfatlar uyum tablolarına).
+- [ ] **`directions` — yol tarifi ve şehir içi ulaşım, 50 kelime**: levo, desno, pravo, skrenuti, raskrsnica, semafor, pešački prelaz, stanica, presedanje, karta, gužva…
+- [ ] **`routine` — gün düzeni ve saat, 50 kelime**: buditi se, tuširati se, doručkovati, ručati, večerati, pola, četvrt, rano, kasno, obično, ponekad, nikad…
+
+**A2 bloğu** (önce iskelet, sonra kategoriler; her kategori bir ünite):
+- [ ] **A2 iskeleti + `work` (iş ve ofis, 50 kelime)**: `VocabularyLevel = 'A1' | 'A2'`; ünite listesinde A1/A2 bölüm başlığı, ilerleme panelinde A2 satırı (kullanıcıya artık "A2" denir; lessonData'daki "A2 denmez" notu güncellenir); 44+ üniteler A2. Kelimeler: sastanak, kolega, šef, plata, ugovor, prijava, posao, smena, odmor, otkaz, intervju…
+- [ ] **`education` — okul ve üniversite, 50 kelime**
+- [ ] **`media` — medya ve iletişim, 50 kelime** (vesti, poruka, mreža, emisija, pretplata…)
+- [ ] **`relationships` — ilişkiler ve insanlar, 50 kelime** (venčanje, razvod, komšija, poznanik, svađa, pomiriti se…)
+- [ ] **`sport` — spor ve sağlıklı yaşam, 50 kelime**
+- [ ] **`environment` — çevre, iklim, doğa 2, 50 kelime**
+- [ ] **`celebrations` — bayram ve gelenek, 50 kelime** (Božić, Uskrs, krsna slava zaten var mı kontrol, rođendan, poklon, čestitka…)
+- [ ] **`aspect` — fiil görünüş çiftleri, 25 çift = 50 fiil** (pisati/napisati, čitati/pročitati, kupovati/kupiti…): çekim tablolarında; kelime kartı çiftin öbür üyesini gösterir (`tags: ['aspect:<çift-id>']`). Görünüş dilbilgisi modülü bu maddede değil.
+- [ ] **`motion` — önekli hareket fiilleri, 40 fiil** (ući, izaći, prići, otići, doći, preći, obići…).
+- [ ] **`abstract` — soyut kavramlar, 50 kelime** (ideja, problem, rešenje, mogućnost, iskustvo…).
+- [ ] **`degree` — sıklık ve derece zarfları, 36 kelime** (skoro, prilično, sasvim, jedva, uglavnom, retko…). Bu maddeyle toplam 2000 olmalı; değilse son maddede tamamlanır.
+
+**Küçük artıklar** (kelime partileri bitince):
+- [ ] `numeralWord` 100'ün üstü (fiyatlar 101-9999) + `count` fiyat kalıpları; bağımsız tablo testi.
+- [ ] Sözlükte kısa zamir araması: "ga / mu / je / joj / im" → on / ona / oni.
+- [ ] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt).
+
 ## Elle yapılacaklar (gece turu almaz)
 
 - Quiz cevap ekranının yeniden tasarımı (sahibiyle, cihazda bakarak).

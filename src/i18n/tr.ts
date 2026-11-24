@@ -293,6 +293,20 @@ export const tr = {
       oblique: (phrase: string) => `Datif, lokativ ve instrumental çoğulda sıfat üç cinste de -im alır: ${phrase}. -ima isimde kalır, sıfata geçmez.`,
       palatal: (singular: string, plural: string) => `Tekilde ${singular} olsa da nötr çoğul hep -a: ${plural}.`,
     },
+    caseAgreement: {
+      caseName: { accusative: 'Akuzatif', genitive: 'Genitiv', dative: 'Datif', locative: 'Lokativ', instrumental: 'İnstrumental' },
+      ending: {
+        accusative: { mn: 'eril ve nötrde sıfat yalın kalır, canlı erilde genitif gibi -og / -eg alır', f: 'dişilde sıfat da isim gibi -u alır' },
+        genitive: { mn: 'eril ve nötrde -og (palatalden sonra -eg)', f: 'dişilde -e' },
+        dative: { mn: 'eril ve nötrde -om (palatalden sonra -em)', f: 'dişilde -oj' },
+        locative: { mn: 'eril ve nötrde -om (palatalden sonra -em)', f: 'dişilde -oj' },
+        instrumental: { mn: 'eril ve nötrde -im', f: 'dişilde -om' },
+      },
+      animate: 'Canlı eril isim (kişi, hayvan): sıfat genitifteki gibi.',
+      inanimate: 'Cansız eril isim: sıfat yalınla aynı.',
+      explain: (caseName: string, nominative: string, answer: string, ending: string) =>
+        `${caseName}: ${nominative} → ${answer}. Sıfat ve zamir isimle birlikte çekilir; ${ending}.`,
+    },
     adjective: {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) ${gender}${exception ? ' — sonuna bakma, istisna' : ''}: ${phrase}.`,
@@ -546,6 +560,7 @@ export const tr = {
     plural: 'Çoğul',
     pluralCases: 'Çoğulda Hâller',
     adjectivePlural: 'Çoğulda Sıfat',
+    caseAgreement: 'Hâllerde Sıfat ve Zamir',
     negation: 'Olumsuzluk ve Soru',
     adjective: 'Sıfat Uyumu',
     streak: 'Seri',
@@ -861,6 +876,7 @@ export const tr = {
       Plural: 'stolovi · žene · Vidim stolove',
       PluralCases: 'u gradovima · sa prijateljima · deci',
       AdjectivePlural: 'novi stolovi · nove knjige · u velikim gradovima',
+      CaseAgreement: 'u novom stanu, kod mog brata, sa mojom sestrom',
       Negation: 'nisam · ne znam · Govoriš li?',
       PastTense: 'Ortaç + özne uyumu',
       Adjective: 'nov · nova · novo',
@@ -1259,6 +1275,47 @@ export const tr = {
     sentencesDescription: 'Kime (datif), kimden / nerede (lokativ), kiminle (instrumental): aynı -ima / -ama.',
     pluralLabel: 'çoğul',
     obliqueLabel: 'datif · lokativ · instrumental',
+  },
+
+  caseAgreementScreen: {
+    intro: 'Hâl yalnızca ismi değiştirmez: önündeki sıfat, işaret ve iyelik zamiri de aynı hâle girer. nov stan → u novom stanu, moja sestra → sa mojom sestrom. Sıfatın eki ismin cinsine göre seçilir, isminkinden farklı olabilir: dişil instrumentalde ikisi de -om, eril lokativde sıfat -om, isim -u.',
+    nominative: 'Yalın',
+    tableDescription: {
+      m: 'Cansız eril: akuzatif yalınla aynı. Genitiv -og, datif ve lokativ -om, instrumental -im.',
+      animate: 'Canlı eril: akuzatif genitifle aynı (Vidim dobrog prijatelja). Öteki hâller cansızdaki gibi.',
+      f: 'Dişil: -u, -e, -oj, -om. Lokativde sıfat -oj, isim -i: u novoj kući.',
+      n: 'Nötr: yalın ve akuzatif aynı, öteki hâller erille aynı: iz velikog sela, u velikom selu.',
+    },
+    determinerDescription: {
+      ovaj: 'İşaret zamirleri (ovaj, taj, onaj) gövdeyi kısaltır: ovaj → ovog, ovom, ovim; dişil ova → ovu, ove, ovoj, ovom.',
+      moj: 'moj, tvoj, svoj kısa biçim alır: mog, mom (mojeg, mojem eski ve seyrek). Instrumental tam gövdeyle: mojim, mojom.',
+      regular: 'naš, vaš, njegov, njen, njihov tam bir sıfat gibi çekilir: našeg, našem, našim; palatalden sonra -eg / -em.',
+    },
+    pronounsTitle: 'Şahıs zamirleri, beş hâl',
+    pronounsDescription: 'Uzun biçimler. Edattan sonra her zaman uzun biçim gelir (kod mene, sa tobom, o njemu); kısa biçimler (me, mi, te, ti, ga, mu, je, joj) cümlenin ikinci yerine gider.',
+    pronounOrder: 'akuzatif / genitiv / datif / instrumental / lokativ',
+  },
+
+  caseAgreementSection: {
+    adjectiveTitle: 'Sıfatla birlikte',
+    adjectiveDescription: {
+      accusative: 'Dişil -u: nova kuća → novu kuću. Nötr ve cansız eril değişmez (nov stan, veliko selo). Canlı erilde sıfat genitif gibi -og alır: Vidim dobrog prijatelja.',
+      genitive: 'Eril ve nötr -og (palatalden sonra -eg: svežeg hleba), dişil -e: iz velikog grada, nema tople vode.',
+      dative: 'Eril ve nötr -om (palatalden sonra -em), dişil -oj. -a ile biten eril isimde sıfat yine eril: Pomažem starom komšiji.',
+      locative: 'Datifle aynı ekler: eril ve nötr -om (-em), dişil -oj: u novom stanu, u mojoj torbi, na poslednjem spratu.',
+      instrumental: 'Eril ve nötr -im, dişil -om: novim autom, sa mojom devojkom. Dişilde sıfat da isim de -om alır.',
+    },
+    animate: 'canlı',
+    determinersTitle: 'Bu, şu, benim, bizim',
+    determinersDescription: 'İşaret ve iyelik zamirleri sıfat gibi çekilir; sıra eril / dişil / nötr. moj ve tvoj kısa biçim alır (mog, mom), ovaj ve taj gövdesini kısaltır (ovog, tog).',
+    pronounsTitle: 'Şahıs zamirleri',
+    pronounsDescription: {
+      accusative: 'Kimi? Kısa biçim cümlenin ikinci yerinde (Vidim te, Volim ga), uzun biçim vurguda ve edattan sonra (Tebe volim, za njega).',
+      genitive: 'Kimin, kimde, kimsiz? Edattan sonra uzun biçim: kod mene, od tebe, bez njega. Kısa biçim yalnızca fiille: Nema ga.',
+      dative: 'Kime? Kısa biçim çok sık: Daj mi, Sviđa mi se, Nedostaješ mi. Uzun biçim vurguda ve edatla: Meni se sviđa, prema njoj.',
+      locative: 'Lokativ hep edatla gelir, bu yüzden yalnızca uzun biçim var: o meni, o tebi, o njemu, o njoj.',
+      instrumental: 'Kiminle? Yalnızca uzun biçim: sa mnom, sa tobom, sa njim, sa njom, sa nama.',
+    },
   },
 
   adjectivePluralScreen: {

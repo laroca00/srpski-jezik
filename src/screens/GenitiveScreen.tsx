@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { CaseAgreementSection } from '@components/grammar/CaseAgreementSection';
 import { CaseFormRow, CaseSection, CaseSentenceRow, exampleFor, examplesFor, type NounExample } from '@components/grammar/CaseParts';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
@@ -100,6 +101,8 @@ export function GenitiveScreen(_props: LessonsStackScreenProps<'Genitive'>) {
         <CaseSection icon="warning-outline" iconColor={colors.feedback.error} title={copy.irregularTitle} description={copy.irregularDescription}>
           {formRows(IRREGULAR_IDS, true)}
         </CaseSection>
+
+        <CaseAgreementSection singularCase="genitive" />
 
         <GrammarTestButton route="Genitive" />
 

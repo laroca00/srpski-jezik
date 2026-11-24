@@ -43,7 +43,7 @@ describe('alfabe harf soruları', () => {
 });
 
 describe('dilbilgisi konu testi', () => {
-  const ROUTES: GrammarRoute[] = ['Alphabet', 'Conjugation', 'Gender', 'PastTense', 'Accusative', 'Adjective', 'Locative', 'Genitive', 'Instrumental', 'Dative', 'Vocative', 'Future', 'Pronouns', 'Numbers', 'Negation', 'Plural', 'PluralCases', 'AdjectivePlural'];
+  const ROUTES: GrammarRoute[] = ['Alphabet', 'Conjugation', 'Gender', 'PastTense', 'Accusative', 'Adjective', 'Locative', 'Genitive', 'Instrumental', 'Dative', 'Vocative', 'Future', 'Pronouns', 'Numbers', 'Negation', 'Plural', 'PluralCases', 'AdjectivePlural', 'CaseAgreement'];
   const EXPECTED_TYPES: Record<GrammarRoute, string[]> = {
     Alphabet: ['letter_to_latin', 'letter_to_cyrillic', 'script_match'],
     Conjugation: ['conjugation', 'true_false'],
@@ -63,6 +63,7 @@ describe('dilbilgisi konu testi', () => {
     Plural: ['plural', 'true_false'],
     PluralCases: ['plural', 'true_false'],
     AdjectivePlural: ['adjective', 'true_false'],
+    CaseAgreement: ['adjective', 'true_false'],
   };
 
   it.each(['Conjugation', 'Gender', 'PastTense', 'Accusative', 'Adjective', 'Locative', 'Genitive', 'Instrumental', 'Dative', 'Vocative', 'Future', 'Pronouns', 'Numbers', 'Negation', 'Plural'] as GrammarRoute[])(

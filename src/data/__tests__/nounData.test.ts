@@ -174,6 +174,36 @@ const TRUTH: Record<string, Gender> = {
   journeys_036: 'f', journeys_037: 'm', journeys_038: 'm', journeys_039: 'f', journeys_040: 'm',
   journeys_041: 'm', journeys_042: 'f', journeys_043: 'm', journeys_044: 'f', journeys_045: 'm',
   journeys_046: 'f', journeys_047: 'n', journeys_048: 'f', journeys_049: 'm', journeys_050: 'f',
+  furniture_001: 'f', furniture_002: 'f', furniture_003: 'f', furniture_004: 'n', furniture_005: 'm',
+  furniture_006: 'm', furniture_007: 'm', furniture_008: 'm', furniture_009: 'f', furniture_010: 'm',
+  furniture_011: 'm', furniture_012: 'f', furniture_013: 'f', furniture_014: 'm', furniture_015: 'm',
+  furniture_016: 'm', furniture_017: 'm', furniture_018: 'm', furniture_019: 'f', furniture_020: 'f',
+  furniture_021: 'm', furniture_022: 'm', furniture_023: 'm', furniture_024: 'f', furniture_025: 'f',
+  furniture_026: 'm', furniture_027: 'f', furniture_028: 'f', furniture_029: 'f', furniture_030: 'm',
+  furniture_031: 'f', furniture_032: 'm', furniture_033: 'f', furniture_034: 'm', furniture_035: 'f',
+  furniture_036: 'm', furniture_037: 'm', furniture_038: 'f', furniture_039: 'f', furniture_040: 'f',
+  furniture_041: 'f', furniture_042: 'm', furniture_043: 'm', furniture_044: 'n', furniture_045: 'm',
+  furniture_046: 'm', furniture_047: 'f', furniture_048: 'f', furniture_049: 'm', furniture_050: 'n',
+  household_001: 'm', household_002: 'f', household_003: 'f', household_004: 'm', household_005: 'f',
+  household_006: 'm', household_007: 'm', household_008: 'n', household_009: 'f', household_010: 'm',
+  household_011: 'm', household_012: 'm', household_013: 'f', household_014: 'f', household_015: 'n',
+  household_016: 'm', household_017: 'f', household_018: 'm', household_019: 'f', household_020: 'm',
+  household_021: 'f', household_022: 'm', household_023: 'm', household_024: 'm', household_025: 'f',
+  household_026: 'f', household_027: 'm', household_028: 'm', household_029: 'm', household_030: 'm',
+  household_031: 'm', household_032: 'm', household_033: 'f', household_034: 'f', household_035: 'n',
+  household_036: 'n', household_037: 'n', household_038: 'n', household_039: 'n', household_040: 'm',
+  household_041: 'm', household_042: 'm', household_043: 'm', household_044: 'f', household_045: 'f',
+  household_046: 'm', household_047: 'm', household_048: 'f', household_049: 'f', household_050: 'n',
+  life_001: 'm', life_002: 'm', life_003: 'm', life_004: 'm', life_005: 'm',
+  life_006: 'n', life_007: 'f', life_008: 'f', life_009: 'f', life_010: 'f',
+  life_011: 'm', life_012: 'n', life_013: 'n', life_014: 'f', life_015: 'n',
+  life_016: 'f', life_017: 'm', life_018: 'm', life_019: 'f', life_020: 'f',
+  life_021: 'm', life_022: 'f', life_023: 'f', life_024: 'f', life_025: 'f',
+  life_026: 'm', life_027: 'f', life_028: 'm', life_029: 'm', life_030: 'f',
+  life_031: 'm', life_032: 'm', life_033: 'm', life_034: 'f', life_035: 'f',
+  life_036: 'm', life_037: 'm', life_038: 'f', life_039: 'm', life_040: 'm',
+  life_041: 'f', life_042: 'f', life_043: 'm', life_044: 'n', life_045: 'f',
+  life_046: 'm', life_047: 'm', life_048: 'f', life_049: 'm', life_050: 'n',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -207,7 +237,7 @@ describe('isim cinsiyeti (rod)', () => {
 
   describe('doğruluk tablosu', () => {
     it('640 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(640);
+      expect(Object.keys(TRUTH)).toHaveLength(790);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -221,14 +251,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(621);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(19);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(762);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(28);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 19 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(19);
+    it('tam olarak 28 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(28);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

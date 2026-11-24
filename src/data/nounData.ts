@@ -34,6 +34,9 @@ const NOUN_CATEGORIES = [
   'clothing',
   'technology',
   'journeys',
+  'furniture',
+  'household',
+  'life',
 ] as const;
 
 /** Hava kategorisi çoğunlukla kalıp ve zarf ("Pada kiša", "sunčano"); yalnızca gerçek isimler alınır. */
@@ -190,6 +193,55 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -st ile biten soyut isimler (radost, bolest) hep dişildir.',
     noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -st (radost, bolest) are always feminine.',
   },
+  furniture_019: {
+    gender: 'f',
+    pluralOnly: true,
+    noteTr: 'Çoğul-only: tekili yok. -e ile bittiği için nötr sanılır ama DİŞİL çoğuldur (naočare, makaze gibi): idemo stepenicama.',
+    noteEn: 'Plural-only: there is no singular. It ends in -e so it looks neuter, but it is FEMININE plural (like naočare and makaze): idemo stepenicama.',
+  },
+  furniture_042: {
+    gender: 'm',
+    noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: ugao, ugla (köşenin), u uglu. Posao gibi.',
+    noteEn: 'Ends in -o but is MASCULINE. The final -o is really an -l: ugao, ugla (of the corner), u uglu. Like posao.',
+  },
+  household_008: {
+    gender: 'n',
+    pluralOnly: true,
+    noteTr: 'Odun anlamında yalnızca çoğul: drvo (ağaç, tahta) kelimesinin çoğulu. -a ile bittiği için dişil sanılır ama NÖTR çoğuldur (vrata gibi).',
+    noteEn: 'Plural only in the sense of firewood: the plural of drvo (tree, wood). It ends in -a so it looks feminine, but it is NEUTER plural (like vrata).',
+  },
+  household_019: {
+    gender: 'f',
+    pluralOnly: true,
+    noteTr: 'Çoğul-only: tekili yok, tek bir makas da "makaze". -e ile biter ama DİŞİL çoğuldur (naočare gibi).',
+    noteEn: 'Plural-only: there is no singular, one pair is still "makaze". It ends in -e but is FEMININE plural (like naočare).',
+  },
+  household_021: {
+    gender: 'f',
+    pluralOnly: true,
+    noteTr: 'Çoğul-only: tekili yok. -e ile biter ama DİŞİL çoğuldur (stepenice gibi).',
+    noteEn: 'Plural-only: there is no singular. It ends in -e but is FEMININE plural (like stepenice).',
+  },
+  life_007: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, starost): moja mladost.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, starost): moja mladost.',
+  },
+  life_008: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (mladost, radost).',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (mladost, radost).',
+  },
+  life_023: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir: bolja budućnost (daha iyi bir gelecek).',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine: bolja budućnost (a better future).',
+  },
+  life_024: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (budućnost gibi).',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (like budućnost).',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -220,6 +272,10 @@ const ANIMATE_IDS = new Set([
   // 3. madde, 3. parti: okul ve iş kişileri, hasta
   ...['001', '029', '030', '040', '041', '042', '043', '044', '045', '046', '047', '049'].map((n) => `schoolwork_${n}`),
   'wellbeing_011', // Pacijent
+  // Ev, ev işleri ve hayat kişileri (23 Kasım)
+  ...['045', '046'].map((n) => `furniture_${n}`), // stanar, stanodavac
+  ...['043', '046', '047'].map((n) => `household_${n}`), // majstor, domaćin, gost
+  ...['026', '028', '029', '031', '032', '033', '036'].map((n) => `life_${n}`), // mladić, momak, rođak, ujak, stric, unuk, suprug
 ]);
 
 /**
@@ -237,6 +293,12 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   countries_020: 'stranca', // kayan a
   schoolwork_047: 'pisca', // kayan a
   schoolwork_049: 'kupca', // kayan a
+  // 23 Kasım: ev, ev işleri, hayat
+  furniture_001: 'dnevnu sobu', // sıfat da çekilir
+  furniture_002: 'spavaću sobu', // sıfat da çekilir
+  furniture_046: 'stanodavca', // kayan a
+  life_019: 'Novu godinu', // sıfat da çekilir
+  life_028: 'momka', // kayan a
 };
 
 /**
@@ -299,6 +361,20 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   technology_029: 'četki', // -tk-: ses değişimi yok (*četci)
   journeys_017: 'polasku', // kayan a
   journeys_018: 'dolasku', // kayan a
+  // 23 Kasım: ev, ev işleri, hayat
+  furniture_001: 'dnevnoj sobi', // sıfat da çekilir
+  furniture_002: 'spavaćoj sobi',
+  furniture_038: 'igrački', // -čk-: ses değişimi yok (mački gibi)
+  furniture_039: 'lutki', // -tk-: ses değişimi yok (četki gibi)
+  furniture_042: 'uglu', // -ao → -l- (posao gibi)
+  household_012: 'prašku', // kayan a
+  household_015: 'đubretu', // -et genişlemesi
+  household_024: 'uglju', // kayan a
+  life_005: 'nastavku', // kayan a
+  life_019: 'Novoj godini', // sıfat da çekilir
+  life_028: 'momku', // kayan a
+  life_030: 'tetki', // -tk-: ses değişimi yok
+  life_049: 'početku', // kayan a
 };
 
 /**
@@ -348,6 +424,17 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   clothing_019: 'dugmeta', // -et genişlemesi
   journeys_017: 'polaska', // kayan a
   journeys_018: 'dolaska', // kayan a
+  // 23 Kasım: ev, ev işleri, hayat
+  furniture_001: 'dnevne sobe', // sıfat da çekilir
+  furniture_002: 'spavaće sobe',
+  furniture_042: 'ugla', // -ao → -l-
+  household_012: 'praška', // kayan a
+  household_015: 'đubreta', // -et genişlemesi
+  household_024: 'uglja', // kayan a
+  life_005: 'nastavka', // kayan a
+  life_019: 'Nove godine', // sıfat da çekilir
+  life_028: 'momka', // kayan a
+  life_049: 'početka', // kayan a
 };
 
 /**
@@ -404,6 +491,17 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   // ders kitaplarının verdiği biçim bu. -st gövdeliler (radost, bolest) -i'de kalır.
   schoolwork_012: 'rečju',
   wellbeing_030: 'ljubavlju',
+  // 23 Kasım: ev, ev işleri, hayat
+  furniture_001: 'dnevnom sobom', // sıfat da çekilir
+  furniture_002: 'spavaćom sobom',
+  furniture_042: 'uglom', // -ao → -l-
+  household_012: 'praškom', // kayan a
+  household_015: 'đubretom', // -et genişlemesi
+  household_024: 'ugljem', // kayan a
+  life_005: 'nastavkom', // kayan a
+  life_019: 'Novom godinom', // sıfat da çekilir
+  life_028: 'momkom', // kayan a
+  life_049: 'početkom', // kayan a
 };
 
 function isNoun(wordId: string, category: string): boolean {

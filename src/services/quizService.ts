@@ -23,6 +23,8 @@ import {
 } from '@data/adjectiveData';
 import { adjectivePhrase } from '@utils/adjective';
 import { solveAdjectivePlural } from '@utils/adjectivePlural';
+import { solveAgreement } from '@utils/caseAgreement';
+import { AGREEMENT_ITEMS, type AgreementCase, type AgreementItem } from '@data/caseAgreementData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { ALPHABET_GROUPS, ALPHABET_LETTERS } from '@data/alphabetData';
 import { buildLetterQuestionSpec, letterAsWord, type LetterQuestionSpec } from '@utils/alphabetQuiz';
@@ -1260,6 +1262,46 @@ function adjectivePluralQuestions(t: Messages): QuizQuestion[] {
   return shuffle(questions);
 }
 
+/**
+ * Hâllerde sıfat + isim sorusu: "Živim u ___. (nov stan)" → novom stanu.
+ * İsim öteki modüllerin kuralından, niteleyen sıfat kuralından ya da elle
+ * yazılmış zamir tablosundan; öbek ve kalıp elle (caseAgreementData).
+ * Şıklarda isim hep doğru, yalnızca niteleyenin eki yanlış: öğretilen şey
+ * sıfatın isme uyması.
+ */
+export function buildAgreementQuestion(item: AgreementItem, t: Messages): QuizQuestion | null {
+  const solved = solveAgreement(item);
+  if (!solved || solved.distractors.length < 2) return null;
+  const copy = t.grammar.caseAgreement;
+  const ending = copy.ending[item.case][solved.gender === 'f' ? 'f' : 'mn'];
+  const animateNote = item.case === 'accusative' && solved.gender === 'm' ? ` ${solved.animate ? copy.animate : copy.inanimate}` : '';
+  return {
+    id: nextQuestionId('agr'),
+    type: 'adjective',
+    word: solved.noun,
+    options: shuffle([solved.answer, ...shuffle(solved.distractors).slice(0, 3)]),
+    correctAnswer: solved.answer,
+    contextSentence: `${solved.template} (${solved.nominative})`,
+    explanation: copy.explain(copy.caseName[item.case], solved.nominative, solved.answer, ending) + animateNote,
+  };
+}
+
+/** Hâllerde sıfat konu testinde her hâlden en az kaç soru. */
+export const CASE_AGREEMENT_QUIZ_MIN_PER_CASE = 2;
+
+/** Her hâlden CASE_AGREEMENT_QUIZ_MIN_PER_CASE öbek, kalanı rastgele; aynı öbek iki kez gelmez. */
+export function pickAgreementItems(): AgreementItem[] {
+  const items = shuffle(AGREEMENT_ITEMS);
+  const cases: AgreementCase[] = ['accusative', 'genitive', 'dative', 'locative', 'instrumental'];
+  const chosen = cases.flatMap((agreementCase) => items.filter((item) => item.case === agreementCase).slice(0, CASE_AGREEMENT_QUIZ_MIN_PER_CASE));
+  const rest = items.filter((item) => !chosen.includes(item)).slice(0, GRAMMAR_QUIZ_LENGTH - chosen.length);
+  return [...chosen, ...rest];
+}
+
+function caseAgreementQuestions(t: Messages): QuizQuestion[] {
+  return pickAgreementItems().flatMap((item) => buildAgreementQuestion(item, t) ?? []);
+}
+
 /** Zamir konu testinde her türden kaç soru (toplam GRAMMAR_QUIZ_LENGTH). */
 export const PRONOUN_QUIZ_MIX: Record<PronounKind, number> = { short: 5, long: 5, order: 2 };
 
@@ -1836,6 +1878,9 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       break;
     case 'AdjectivePlural':
       questions = adjectivePluralQuestions(t);
+      break;
+    case 'CaseAgreement':
+      questions = caseAgreementQuestions(t);
       break;
     case 'Dative': {
       // Kişi ve yön yarı yarıya: yalnızca "Pomažem ___" sormak "prema"yı hiç göstermezdi.
