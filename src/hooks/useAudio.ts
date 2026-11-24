@@ -3,6 +3,7 @@ import { createAudioPlayer, type AudioPlayer, type AudioStatus } from 'expo-audi
 import * as Speech from 'expo-speech';
 import { resolveAudioUri } from '@services/audioService';
 import { AUDIO_CLIPS } from '@data/audioManifest';
+import { replayRate } from '@utils/replayRate';
 import { useAudioSettings } from '@context/AudioContext';
 
 interface UseAudioParams {
@@ -43,6 +44,9 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
   const playerRef = useRef<AudioPlayer | null>(null);
   const isMountedRef = useRef(true);
   const usingTtsRef = useRef(false);
+  /** Bu ses kaç kez baştan çalındı: ikinciden itibaren yavaş (bkz. utils/replayRate). */
+  const startsRef = useRef(0);
+  const nextRate = useCallback(() => replayRate(playbackRate, startsRef.current++), [playbackRate]);
 
   useEffect(
     () => () => {
@@ -83,7 +87,7 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
           return;
         }
 
-        player.setPlaybackRate(playbackRate);
+        player.setPlaybackRate(nextRate());
         playerRef.current = player;
         usingTtsRef.current = false;
         registerActivePlayer(player);
@@ -101,7 +105,7 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
         if (isMountedRef.current) setIsLoading(false);
       }
     },
-    [playbackRate, registerActivePlayer, resetPlaybackState],
+    [nextRate, registerActivePlayer, resetPlaybackState],
   );
 
   const playTts = useCallback(
@@ -112,13 +116,13 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
       setIsPaused(false);
       Speech.speak(text, {
         ...ttsOptions,
-        rate: 0.85 * playbackRate,
+        rate: 0.85 * nextRate(),
         onDone: resetPlaybackState,
         onStopped: resetPlaybackState,
         onError: resetPlaybackState,
       });
     },
-    [playbackRate, registerActivePlayer, resetPlaybackState, ttsOptions],
+    [nextRate, registerActivePlayer, resetPlaybackState, ttsOptions],
   );
 
   const play = useCallback(async () => {
@@ -164,6 +168,7 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
       return;
     }
     if (playerRef.current) {
+      playerRef.current.setPlaybackRate(nextRate());
       playerRef.current.seekTo(0);
       playerRef.current.play();
       setIsPlaying(true);
@@ -171,7 +176,7 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
     } else {
       await play();
     }
-  }, [fallbackText, play, playTts]);
+  }, [fallbackText, nextRate, play, playTts]);
 
   return { play, pause, replay, isLoading, isPlaying, isPaused };
 }
