@@ -423,6 +423,9 @@ export const en: Messages = {
   },
 
   stats: {
+    heatmapTitle: (days: number, weeks: number) => `${days} study days in the last ${weeks} weeks`,
+    heatmapActive: 'Studied',
+    heatmapFrozen: 'Streak freeze',
     level: (level: number) => `Level ${level}`,
     toNextLevel: (xp: number) => `${xp} XP to the next level`,
     currentStreak: 'Current streak',

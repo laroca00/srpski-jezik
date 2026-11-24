@@ -23,6 +23,7 @@ import { categoryNameOf, localized } from '@utils/localize';
 import { usePremium } from '@context/PremiumContext';
 import { LockedFeature } from '@components/premium/LockedFeature';
 import { WordDonut } from '@components/stats/WordDonut';
+import { StudyHeatmap } from '@components/stats/StudyHeatmap';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { newWordCount } from '@utils/donut';
 
@@ -74,6 +75,8 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
           <StreakTile icon="flame" value={streak} label={copy.currentStreak} />
           <StreakTile icon="trophy-outline" value={longestStreak} label={copy.longestStreak} />
         </View>
+
+        <StudyHeatmap />
 
         <Label style={styles.sectionTitle}>{copy.study}</Label>
         <WordDonut
