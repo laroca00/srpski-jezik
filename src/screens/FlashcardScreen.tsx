@@ -28,7 +28,8 @@ export function FlashcardScreen({ route, navigation }: LessonsStackScreenProps<'
   const styles = useThemedStyles(createStyles);
   const tabBarHeight = useBottomTabBarHeight();
   const { lessonId, wordIds: lessonWordIds, flow = false } = route.params;
-  const isLessonMode = lessonId !== undefined;
+  // Deste modu: ders ya da verilen kelime listesi (kelime defteri). Ders tamamlama ayrıca lessonId ister.
+  const isLessonMode = lessonId !== undefined || lessonWordIds !== undefined;
   const [activeCategoryId, setActiveCategoryId] = useState(route.params.categoryId);
   const [currentIndex, setCurrentIndex] = useState(0);
   // Konfetinin gösterilip bittiği deste; gösterim durumu bundan türetilir.

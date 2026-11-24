@@ -1053,6 +1053,7 @@ export const tr = {
     remove: 'Kelime defterinden çıkar',
     emptyTitle: 'Defterin boş',
     emptyBody: 'Bir kelimenin sayfasında yer işaretine dokun; burada toplanır.',
+    study: (count: number) => `${count} kelimeyi kartlarla çalış`,
   },
   timedMatch: {
     newRecord: 'Yeni rekor!',
