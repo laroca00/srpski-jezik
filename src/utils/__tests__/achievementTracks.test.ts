@@ -1,7 +1,8 @@
 import { UNITS } from '@data/lessonData';
+import { EXAM_PASS_ACCURACY } from '@services/examService';
 import { HIDDEN, TRACKS, buildAchievements, evaluateHidden, evaluateTiers, trackProgress, type TrackMetrics } from '@utils/achievementTracks';
 
-const zero: TrackMetrics = { quizzes: 0, known: 0, streak: 0, perfect: 0, categories: 0, lessons: 0, xp: 0, days: 0, saved: 0, games: 0, grammar: 0 };
+const zero: TrackMetrics = { quizzes: 0, known: 0, streak: 0, perfect: 0, categories: 0, lessons: 0, xp: 0, days: 0, saved: 0, games: 0, grammar: 0, exam: 0 };
 
 describe('kademeli başarımlar', () => {
   it('ilk sürümün 6 kimliği korunur (kazanılmış kayıtlar geçerli kalsın)', () => {
@@ -80,5 +81,15 @@ describe('dilbilgisi yolu', () => {
     const total = UNITS.flatMap((unit) => unit.lessons).filter((lesson) => lesson.grammarRoute !== undefined).length;
     const grammar = TRACKS.find((track) => track.id === 'grammar')!;
     expect(grammar.tiers[grammar.tiers.length - 1].threshold).toBeLessThanOrEqual(total);
+  });
+});
+
+describe('sınav yolu', () => {
+  it('eşik sınavın geçme puanıyla aynı: %70 açar, %69 açmaz', () => {
+    const zeroMetrics = { quizzes: 0, known: 0, streak: 0, perfect: 0, categories: 0, lessons: 0, xp: 0, days: 0, saved: 0, games: 0, grammar: 0, exam: 0 };
+    expect(evaluateTiers({ ...zeroMetrics, exam: 70 }).exam_70).toBe(true);
+    expect(evaluateTiers({ ...zeroMetrics, exam: 69 }).exam_70).toBe(false);
+    expect(evaluateTiers({ ...zeroMetrics, exam: 100 }).exam_100).toBe(true);
+    expect(TRACKS.find((track) => track.id === 'exam')!.tiers[0].threshold).toBe(EXAM_PASS_ACCURACY);
   });
 });

@@ -9,7 +9,7 @@
  */
 import type { Achievement } from '@/types/achievement';
 
-export type TrackId = 'quizzes' | 'known' | 'streak' | 'perfect' | 'categories' | 'lessons' | 'xp' | 'days' | 'saved' | 'games' | 'grammar';
+export type TrackId = 'quizzes' | 'known' | 'streak' | 'perfect' | 'categories' | 'lessons' | 'xp' | 'days' | 'saved' | 'games' | 'grammar' | 'exam';
 export type TrackMetrics = Record<TrackId, number>;
 
 interface TierSpec {
@@ -192,6 +192,20 @@ export const TRACKS: TrackSpec[] = [
       tier('grammar_5', 5, 'Hâl Bilgini', 'Case Scholar'),
       tier('grammar_10', 10, 'Dilbilgisi Kurdu', 'Grammar Buff'),
       tier('grammar_19', 19, 'Gramatika Majstor', 'Gramatika Majstor'),
+    ],
+  },
+  {
+    // A1 deneme sınavındaki en iyi puan (yüzde); geçme eşiği 70 (services/examService).
+    id: 'exam',
+    icon: 'ribbon-outline',
+    nameTr: 'A1 sınavı',
+    nameEn: 'A1 exam',
+    describeTr: (n) => `A1 deneme sınavında %${n} al`,
+    describeEn: (n) => `Score ${n}% on the A1 practice exam`,
+    tiers: [
+      tier('exam_70', 70, 'A1 Hazır', 'A1 Ready'),
+      tier('exam_85', 85, 'A1 Güçlü', 'A1 Strong'),
+      tier('exam_100', 100, 'A1 Kusursuz', 'A1 Flawless'),
     ],
   },
 ];

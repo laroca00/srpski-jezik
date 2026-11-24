@@ -83,6 +83,8 @@ async function computeSnapshot(): Promise<Snapshot> {
     saved: saved.length,
     games: games.played,
     // Dilbilgisi dersi hatasız: konu testinin en iyi doğruluğu 100.
+    // A1 deneme sınavında en iyi doğruluk (yüzde).
+    exam: history.filter((entry) => entry.categoryId === 'a1_exam').reduce((best, entry) => Math.max(best, entry.accuracy), 0),
     grammar: lessons.filter((entry) => entry.bestAccuracy >= 100 && getLessonById(entry.lessonId)?.grammarRoute !== undefined).length,
   };
   const hidden = evaluateHidden({
