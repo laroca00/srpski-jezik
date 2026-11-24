@@ -7,6 +7,7 @@ import { getSavedWordIds } from './savedWordsService';
 import { getGameStats } from './gameStatsService';
 import { SCRIPT_PREFERENCE_KEY } from './scriptService';
 import { getSetting, saveSetting } from './settingsService';
+import { getLessonById } from '@data/lessonData';
 import { buildAchievements, evaluateHidden, evaluateTiers, trackProgress, type TrackMetrics, type TrackProgress } from '@utils/achievementTracks';
 import type { Achievement, AchievementId, AchievementProgress } from '@/types/achievement';
 
@@ -81,6 +82,8 @@ async function computeSnapshot(): Promise<Snapshot> {
     days,
     saved: saved.length,
     games: games.played,
+    // Dilbilgisi dersi hatasız: konu testinin en iyi doğruluğu 100.
+    grammar: lessons.filter((entry) => entry.bestAccuracy >= 100 && getLessonById(entry.lessonId)?.grammarRoute !== undefined).length,
   };
   const hidden = evaluateHidden({
     quizStarts: history.map((entry) => entry.timeStarted),

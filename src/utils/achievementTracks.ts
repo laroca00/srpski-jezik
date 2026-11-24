@@ -9,7 +9,7 @@
  */
 import type { Achievement } from '@/types/achievement';
 
-export type TrackId = 'quizzes' | 'known' | 'streak' | 'perfect' | 'categories' | 'lessons' | 'xp' | 'days' | 'saved' | 'games';
+export type TrackId = 'quizzes' | 'known' | 'streak' | 'perfect' | 'categories' | 'lessons' | 'xp' | 'days' | 'saved' | 'games' | 'grammar';
 export type TrackMetrics = Record<TrackId, number>;
 
 interface TierSpec {
@@ -176,6 +176,22 @@ export const TRACKS: TrackSpec[] = [
       tier('games_10', 10, 'Oyuncu', 'Player'),
       tier('games_50', 50, 'Usta Oyuncu', 'Pro Player'),
       tier('games_150', 150, 'Turnuva', 'Champion'),
+    ],
+  },
+  {
+    // Konu testi hatasız (ders ilerlemesinde bestAccuracy 100). Son aşama müfredattaki
+    // bütün dilbilgisi dersleri: GRAMMAR_LESSON_TOTAL ile test sabitler.
+    id: 'grammar',
+    icon: 'school-outline',
+    nameTr: 'Dilbilgisi',
+    nameEn: 'Grammar',
+    describeTr: (n) => `${n} dilbilgisi konusunun testini hatasız bitir`,
+    describeEn: (n) => `Finish ${n} grammar ${n === 1 ? 'test' : 'tests'} without a mistake`,
+    tiers: [
+      tier('grammar_1', 1, 'Kuralı Kaptın', 'Got the Rule'),
+      tier('grammar_5', 5, 'Hâl Bilgini', 'Case Scholar'),
+      tier('grammar_10', 10, 'Dilbilgisi Kurdu', 'Grammar Buff'),
+      tier('grammar_19', 19, 'Gramatika Majstor', 'Gramatika Majstor'),
     ],
   },
 ];
