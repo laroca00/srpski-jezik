@@ -436,6 +436,9 @@ export const tr = {
   },
 
   stats: {
+    hiddenTitle: 'Gizli başarımlar',
+    hiddenLocked: '???',
+    hiddenHint: 'Ne yapınca açıldıklarını bulmak sana kalmış.',
     heatmapTitle: (days: number, weeks: number) => `Son ${weeks} haftada ${days} gün çalıştın`,
     heatmapActive: 'Çalışılan gün',
     heatmapFrozen: 'Seri koruması',

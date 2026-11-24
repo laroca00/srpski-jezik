@@ -4,8 +4,10 @@ import { getAllQuizHistory } from './quizService';
 import { getActiveDayCount, getCurrentStreak, getLongestStreak, getTotalXp } from './gamificationService';
 import { getAllLessonProgress } from './lessonService';
 import { getSavedWordIds } from './savedWordsService';
+import { getGameStats } from './gameStatsService';
+import { SCRIPT_PREFERENCE_KEY } from './scriptService';
 import { getSetting, saveSetting } from './settingsService';
-import { buildAchievements, evaluateTiers, trackProgress, type TrackMetrics, type TrackProgress } from '@utils/achievementTracks';
+import { buildAchievements, evaluateHidden, evaluateTiers, trackProgress, type TrackMetrics, type TrackProgress } from '@utils/achievementTracks';
 import type { Achievement, AchievementId, AchievementProgress } from '@/types/achievement';
 
 /**
@@ -34,8 +36,14 @@ const KEY_TIERS_BACKFILLED = 'achievements.tiers.backfilled';
  */
 export const ACHIEVEMENTS: Achievement[] = buildAchievements();
 
-async function computeMetrics(): Promise<TrackMetrics> {
-  const [history, progressResults, streak, longest, vocabResults, lessons, xp, days, saved] = await Promise.all([
+interface Snapshot {
+  metrics: TrackMetrics;
+  /** Yol aşamaları + gizliler: id -> şu an hak ediliyor mu. */
+  conditions: Record<string, boolean>;
+}
+
+async function computeSnapshot(): Promise<Snapshot> {
+  const [history, progressResults, streak, longest, vocabResults, lessons, xp, days, saved, games, script] = await Promise.all([
     getAllQuizHistory(),
     getAllProgress(),
     getCurrentStreak(),
@@ -45,6 +53,8 @@ async function computeMetrics(): Promise<TrackMetrics> {
     getTotalXp(),
     getActiveDayCount(),
     getSavedWordIds(),
+    getGameStats(),
+    getSetting(SCRIPT_PREFERENCE_KEY),
   ]);
 
   const progressByWordId = new Map(progressResults.map((p) => [p.wordId, p.status]));
@@ -60,7 +70,7 @@ async function computeMetrics(): Promise<TrackMetrics> {
     ([categoryId, total]) => total > 0 && (knownByCategory.get(categoryId) ?? 0) === total,
   ).length;
 
-  return {
+  const metrics: TrackMetrics = {
     quizzes: history.length,
     known: progressResults.filter((p) => p.status === 'known').length,
     streak: Math.max(streak, longest),
@@ -70,7 +80,14 @@ async function computeMetrics(): Promise<TrackMetrics> {
     xp,
     days,
     saved: saved.length,
+    games: games.played,
   };
+  const hidden = evaluateHidden({
+    quizStarts: history.map((entry) => entry.timeStarted),
+    scriptPreference: script ?? 'latin',
+    perfectGames: games.perfect,
+  });
+  return { metrics, conditions: { ...evaluateTiers(metrics), ...hidden } };
 }
 
 /** Kalıcı kayıttaki açılma tarihleri (id -> unlockedAt). */
@@ -90,13 +107,12 @@ async function getUnlockedRecords(): Promise<Map<AchievementId, Date>> {
  * ve flashcard işaretleme (useProgress.markWord) sonrasında çağrılır.
  */
 export async function syncAchievements(): Promise<Achievement[]> {
-  const [metrics, alreadyUnlocked, backfilled, tiersBackfilled] = await Promise.all([
-    computeMetrics(),
+  const [{ conditions }, alreadyUnlocked, backfilled, tiersBackfilled] = await Promise.all([
+    computeSnapshot(),
     getUnlockedRecords(),
     getSetting(KEY_ACHIEVEMENTS_BACKFILLED),
     getSetting(KEY_TIERS_BACKFILLED),
   ]);
-  const conditions = evaluateTiers(metrics);
   const isFirstSync = backfilled !== 'true' || tiersBackfilled !== 'true';
 
   const newlyUnlocked = ACHIEVEMENTS.filter((achievement) => conditions[achievement.id] && !alreadyUnlocked.has(achievement.id));
@@ -129,8 +145,7 @@ export async function syncAchievements(): Promise<Achievement[]> {
  * yokken koşulu sağlayanlar da açık sayılır (henüz sync çalışmamış olabilir).
  */
 export async function getAchievementProgress(): Promise<AchievementProgress[]> {
-  const [metrics, unlockedRecords] = await Promise.all([computeMetrics(), getUnlockedRecords()]);
-  const conditions = evaluateTiers(metrics);
+  const [{ conditions }, unlockedRecords] = await Promise.all([computeSnapshot(), getUnlockedRecords()]);
 
   return ACHIEVEMENTS.map((achievement) => ({
     achievement,
@@ -141,7 +156,7 @@ export async function getAchievementProgress(): Promise<AchievementProgress[]> {
 
 /** İstatistikler ekranı: yol başına ulaşılan aşama ve sıradakine ilerleme. */
 export async function getAchievementTracks(): Promise<TrackProgress[]> {
-  const [metrics, unlockedRecords] = await Promise.all([computeMetrics(), getUnlockedRecords()]);
+  const [{ metrics }, unlockedRecords] = await Promise.all([computeSnapshot(), getUnlockedRecords()]);
   return trackProgress(metrics, new Set(unlockedRecords.keys()));
 }
 

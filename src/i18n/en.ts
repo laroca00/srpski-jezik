@@ -423,6 +423,9 @@ export const en: Messages = {
   },
 
   stats: {
+    hiddenTitle: 'Hidden achievements',
+    hiddenLocked: '???',
+    hiddenHint: 'Finding out what unlocks them is up to you.',
     heatmapTitle: (days: number, weeks: number) => `${days} study days in the last ${weeks} weeks`,
     heatmapActive: 'Studied',
     heatmapFrozen: 'Streak freeze',

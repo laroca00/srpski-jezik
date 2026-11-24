@@ -13,6 +13,8 @@ export interface Achievement {
   track: string;
   tier: number;
   threshold: number;
+  /** Gizli başarım: açılana kadar başlık ve koşul gösterilmez. */
+  hidden?: boolean;
 }
 
 export interface AchievementProgress {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,6 +14,8 @@ import { ledgeOf } from '@design/identity';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { answerFeedback } from '@services/haptics';
+import { recordGame } from '@services/gameStatsService';
+import { useGamificationContext } from '@context/GamificationContext';
 import { SOUND_ROUNDS, drawSoundRounds } from '@utils/soundPairs';
 import { meaningOf } from '@utils/localize';
 import type { Colors } from '@design/colors';
@@ -36,6 +38,16 @@ export function SoundPairsScreen({ navigation }: QuizStackScreenProps<'SoundPair
   const [score, setScore] = useState(0);
 
   const done = index >= rounds.length;
+  const { completeActivity } = useGamificationContext();
+
+  // Oyun bittiği anda bir kez: sayaç (başarım yolu "Oyun"), günün etkinliği, başarım kontrolü.
+  useEffect(() => {
+    if (!done) return;
+    recordGame(score, rounds.length)
+      .then(() => completeActivity())
+      .catch((error) => console.warn('[game] sonuç kaydedilemedi:', error));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
   const round = rounds[Math.min(index, rounds.length - 1)];
 
   const pick = (letter: string) => {
