@@ -82,9 +82,12 @@ Bağlantı, şema sürümü ve tip sınırı dönüşümleri `src/services/datab
 
 ## Ses Stratejisi
 
-1. **Üretim (offline, elle çalıştırılır):** `scripts/generate-audio.js` Google Cloud TTS ile her A1 kelimesi için bir MP3 üretir (22kHz, mono). Kendi GCP API anahtarınla `.env`'e `GOOGLE_TTS_API_KEY` koyup çalıştırman gerekir.
-2. **Dağıtım:** 130 dosya (~30-40MB) uygulamaya bundle edilmiyor — bir cloud storage bucket'ına (Firebase Storage / GCS / S3) yüklenip `scripts/apply-audio-urls.js` ile `vocabularyData.json`'daki `audio_url` alanları dolduruluyor.
-3. **İndirme + cache:** `audioService.ts`, bir kelime ilk çalındığında `audio_url`'i `expo-file-system` ile cihazın documents dizinine indirip cache'liyor; sonraki çalmalar ağ isteği yapmıyor (tam offline). **Import `expo-file-system/legacy` olmalı** — SDK 54+ ile kök export File/Directory API'sine geçti ve `getInfoAsync`/`downloadAsync` gibi eski fonksiyonlar çağrıldıklarında exception fırlatıyor (28 Eylül'de cihazda bu hatayla karşılaşıldı, cache temizliği çöküyordu). Kalıcı çözüm File/Directory API'sine taşımak — ayrı bir görev.
-4. **Cache temizliği:** `context/AudioContext.tsx`'teki `AudioProvider` açılışta 30 günden eski cache dosyalarını temizliyor (`audioService.cleanOldCache`).
-5. **Fallback:** `audio_url` yoksa veya indirme başarısız olursa `expo-speech` ile cihaz üstü TTS (`sr-RS`) devreye giriyor — kullanıcı asla sessiz kalmıyor.
-6. **Tek ses kuralı:** `AudioProvider`, aynı anda yalnızca bir `AudioPlayer`'ın (expo-audio) çalmasını garanti eder (yeni bir ses başlarken önceki serbest bırakılır).
+**Hibrit (24 Kasım, sahibin kararı):** kayıt uygulamaya gömülür, cihaz TTS'i akıllı yedektir. Önceki plan (bulut bucket + indirme) hiç çalıştırılmamıştı; ses %100 `sr-RS` TTS'ti ve telefonda Sırpça ses yoksa uygulama susuyor ya da yanlış dilde okuyordu.
+
+1. **Üretim (elle):** `scripts/generate-audio.js` Azure nöral TTS ile (`sr-Latn-RS` Nicholas / Sophie, kimliğe göre dönüşümlü) kelime ve `--sentences` ile örnek cümle klipleri üretir: `src/assets/audio/<ses-kimliği>.mp3`, 16 kHz / 32 kbps mono (~4 KB kelime). Anahtar `.env`'de (`AZURE_TTS_KEY`, `AZURE_TTS_REGION`, bkz. `.env.example`); F0 ücretsiz katman yeter. Yalnızca eksik ya da metni değişmiş klipler üretilir (metin hash'i `scripts/audio-state.json`).
+2. **Manifest:** betik `src/data/audioManifest.ts`'i (`AUDIO_CLIPS`: ses kimliği → `require`) yazar; elle düzenlenmez. Ses kimliği `AudioButton`'daki `wordId`: kelime `word.id`, örnek cümle `${word.id}_sentence`. Expo Go'da çalışır, native modül yok.
+3. **Çalma sırası** (`hooks/useAudio.ts`): gömülü klip → `audio_url` varsa indir + cache (`audioService`, ileride Supabase Storage için duruyor) → cihaz TTS'i.
+4. **Ses seçimi** (`utils/voicePick.ts`, `AudioProvider`): açılışta `Speech.getAvailableVoicesAsync()`; Sırpça → Hırvatça → Boşnakça, aynı dilde Enhanced ve Latin önce. Boş liste "bilinmiyor" sayılır (Android motoru geç hazırlanıyor, 3 sn sonra bir kez daha sorulur). Bütün `Speech.speak` çağrıları `ttsOptions`'ı kullanır. Durum Ayarlar > Ses'te yazar; ses yoksa nasıl kurulacağı söylenir.
+5. **Cache temizliği:** `AudioProvider` açılışta 30 günden eski indirilen dosyaları siler. Import `expo-file-system/legacy` olmalı (SDK 54+ kök export eski fonksiyonlarda exception fırlatıyor).
+6. **Tek ses kuralı:** `AudioProvider` aynı anda tek `AudioPlayer` çaldırır.
+7. **Boyut:** 2000 kelime ~8 MB; cümlelerle ~30 MB. Cümleler eklenmeden önce APK boyutu ölçülür.

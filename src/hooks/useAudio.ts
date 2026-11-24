@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createAudioPlayer, type AudioPlayer, type AudioStatus } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { resolveAudioUri } from '@services/audioService';
+import { AUDIO_CLIPS } from '@data/audioManifest';
 import { useAudioSettings } from '@context/AudioContext';
 
 interface UseAudioParams {
@@ -33,7 +34,7 @@ interface UseAudioResult {
  * indirme SONRASI belli oluyor).
  */
 export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): UseAudioResult {
-  const { playbackRate, registerActivePlayer } = useAudioSettings();
+  const { playbackRate, registerActivePlayer, ttsOptions } = useAudioSettings();
 
   const [isLoading, setIsLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -63,7 +64,8 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
   }, []);
 
   const playRecording = useCallback(
-    async (uri: string) => {
+    // Gömülü klip modül numarasıdır (require), indirilen dosya URI'dir.
+    async (source: number | string) => {
       setIsLoading(true);
       try {
         if (playerRef.current) {
@@ -75,7 +77,7 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
           playerRef.current = null;
         }
 
-        const player = createAudioPlayer({ uri });
+        const player = createAudioPlayer(typeof source === 'number' ? source : { uri: source });
         if (!isMountedRef.current) {
           player.remove();
           return;
@@ -109,14 +111,14 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
       setIsPlaying(true);
       setIsPaused(false);
       Speech.speak(text, {
-        language: 'sr-RS',
+        ...ttsOptions,
         rate: 0.85 * playbackRate,
         onDone: resetPlaybackState,
         onStopped: resetPlaybackState,
         onError: resetPlaybackState,
       });
     },
-    [playbackRate, registerActivePlayer, resetPlaybackState],
+    [playbackRate, registerActivePlayer, resetPlaybackState, ttsOptions],
   );
 
   const play = useCallback(async () => {
@@ -129,6 +131,11 @@ export function useAudio({ wordId, audioUrl, fallbackText }: UseAudioParams): Us
       return;
     }
 
+    const bundled = AUDIO_CLIPS[wordId];
+    if (bundled !== undefined) {
+      await playRecording(bundled);
+      return;
+    }
     const uri = await resolveAudioUri(wordId, audioUrl);
     if (uri) {
       await playRecording(uri);

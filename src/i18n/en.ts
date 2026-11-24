@@ -142,6 +142,12 @@ export const en: Messages = {
       section: 'Audio',
       autoPlay: 'Autoplay',
       autoPlayDescription: 'Play the pronunciation when a word card opens',
+      deviceVoice: 'Phone reading voice',
+      voiceUnknown: 'Checking…',
+      voiceSerbian: 'Using a Serbian voice.',
+      voiceFallback: (language: 'hr' | 'bs') => `No Serbian voice on this phone; using ${language === 'hr' ? 'Croatian' : 'Bosnian'}. A1 words sound the same.`,
+      voiceNone: (hasClips: boolean) =>
+        `No Serbian voice on this phone. ${hasClips ? 'Recorded words still play; for sentences and stories,' : 'To hear audio,'} install Serbian under Text-to-speech > Install voice data in your phone settings.`,
       rate: 'Playback speed',
     },
     data: {
