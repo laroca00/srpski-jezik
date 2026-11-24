@@ -1130,6 +1130,8 @@ export const tr = {
     defaultTitle: 'Sırpça zamanı',
     defaultBody: (wordsLeft: string) => `${wordsLeft}. Birkaç dakika yeter.`,
     futureBody: (goal: number) => `Günlük hedefin ${goal} kelime — birkaç dakika yeter.`,
+    wordTitle: (word: string) => `Günün kelimesi: ${word}`,
+    wordBody: (goal: number) => `Ne demek, biliyor musun? Bak, sonra ${goal} kelimelik hedefine devam et.`,
   },
 
   script: {

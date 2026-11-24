@@ -33,6 +33,11 @@ export interface ReminderPlanInput {
   goal: number;
   studiedToday: number;
   streak: number;
+  /**
+   * O günün kelimesi (Ana Sayfa'daki "Günün kelimesi" ile aynı, bkz. utils/wordOfDay).
+   * Verilirse ileriki günlerin genel mesajı yerine merak uyandıran soru gelir.
+   */
+  wordFor?: (date: Date) => string | null;
 }
 
 export interface PlannedReminder {
@@ -62,11 +67,12 @@ function todayMessage(t: Messages, goal: number, studiedToday: number, streak: n
  * değişmiş olabilir (bugün girmezse kırılır) ve yanlış sayı söylemek hiç
  * söylememekten kötü.
  */
-function futureMessage(t: Messages, goal: number): Pick<PlannedReminder, 'title' | 'body'> {
+function futureMessage(t: Messages, goal: number, word: string | null): Pick<PlannedReminder, 'title' | 'body'> {
+  if (word) return { title: t.reminder.wordTitle(word), body: t.reminder.wordBody(goal) };
   return { title: t.reminder.defaultTitle, body: t.reminder.futureBody(goal) };
 }
 
-export function planReminders({ t, now, hour, minute, goal, studiedToday, streak }: ReminderPlanInput): PlannedReminder[] {
+export function planReminders({ t, now, hour, minute, goal, studiedToday, streak, wordFor }: ReminderPlanInput): PlannedReminder[] {
   const plan: PlannedReminder[] = [];
   const todayAt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute);
 
@@ -77,7 +83,7 @@ export function planReminders({ t, now, hour, minute, goal, studiedToday, streak
   for (let offset = 1; offset <= REMINDER_DAYS_AHEAD; offset++) {
     // Tarih bileşenleriyle kurulur (ms eklemeyle değil) — DST geçişinde saat kaymasın.
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hour, minute);
-    plan.push({ date, ...futureMessage(t, goal) });
+    plan.push({ date, ...futureMessage(t, goal, wordFor ? wordFor(date) : null) });
   }
   return plan;
 }
