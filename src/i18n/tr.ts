@@ -436,6 +436,9 @@ export const tr = {
   },
 
   stats: {
+    heatmapTitle: (days: number, weeks: number) => `Son ${weeks} haftada ${days} gün çalıştın`,
+    heatmapActive: 'Çalışılan gün',
+    heatmapFrozen: 'Seri koruması',
     level: (level: number) => `Seviye ${level}`,
     toNextLevel: (xp: number) => `Sonraki seviyeye ${xp} XP`,
     currentStreak: 'Güncel seri',
