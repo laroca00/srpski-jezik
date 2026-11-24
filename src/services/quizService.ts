@@ -893,6 +893,28 @@ function buildSpeakQuestion(word: VocabularyItem): QuizQuestion | null {
   };
 }
 
+/**
+ * Eşleştirme bloğu için sıralama: ilk WORD_MATCH_BLOCK_SIZE kelimenin anlamı (arayüz
+ * dilinde) birbirinden farklı olsun. Sözlükte aynı anlamlı çiftler var (Yüz: Sto / Lice,
+ * Tatlı: Dezert / Sladak); ikisi aynı bloğa düşünce sağ sütunda iki "Yüz" çıkıyor ve hangisinin
+ * hangisi olduğu bilinemiyordu. Aynı anlamlı ikinci kelime atılmaz, sıranın gerisine kayar.
+ */
+export function orderForWordMatch(words: VocabularyItem[], language: AppLanguage): VocabularyItem[] {
+  const block: VocabularyItem[] = [];
+  const rest: VocabularyItem[] = [];
+  const meanings = new Set<string>();
+  for (const word of words) {
+    const meaning = meaningOf(word, language);
+    if (block.length < WORD_MATCH_BLOCK_SIZE && !meanings.has(meaning)) {
+      block.push(word);
+      meanings.add(meaning);
+    } else {
+      rest.push(word);
+    }
+  }
+  return [...block, ...rest];
+}
+
 function buildWordMatchGroup(blockWords: VocabularyItem[], language: AppLanguage): QuizQuestionGroup {
   const translations = blockWords.map((w) => meaningOf(w, language));
   const questions: QuizQuestion[] = blockWords.map((word) => ({
@@ -1706,7 +1728,7 @@ export function generateLessonFlow(words: VocabularyItem[], options: QuizGenerat
 
   if (audio && options.speakingEnabled !== false) push('speaking', firstFitting(buildSpeakQuestion));
 
-  const quizWords = shuffle(words);
+  const quizWords = orderForWordMatch(shuffle(words), language);
   if (quizWords.length >= WORD_MATCH_BLOCK_SIZE) {
     groups.push({ ...buildWordMatchGroup(quizWords.slice(0, WORD_MATCH_BLOCK_SIZE), language), stage: 'quiz' });
   }
@@ -2191,9 +2213,9 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
   }
   if (options.lessonFlow) return generateLessonFlow(words, options);
   const drawCount = Math.min(QUESTIONS_PER_QUIZ, words.length);
-  const drawn = shuffle(words).slice(0, drawCount);
-
   const language = options.language ?? 'tr';
+  const drawn = orderForWordMatch(shuffle(words), language).slice(0, drawCount);
+
   const t = getMessages(language);
   const wantsWordMatch = options.includeWordMatch ?? true;
   const wordMatchWords = wantsWordMatch ? drawn.slice(0, Math.min(WORD_MATCH_BLOCK_SIZE, drawn.length)) : [];
