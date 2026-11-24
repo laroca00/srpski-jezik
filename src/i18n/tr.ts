@@ -976,7 +976,7 @@ export const tr = {
     glossTitle: 'Bu cümledeki kelimeler',
     you: 'Sen',
     evidence: (serbian: string, meaning: string) => `Metinde: “${serbian}” — ${meaning}`,
-    scene: 'SAHNE',
+    scene: 'Sahne',
     showTranslations: 'Çevirileri göster',
     hideTranslations: 'Çevirileri gizle',
     next: 'Devam',

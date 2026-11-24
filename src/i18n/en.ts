@@ -964,7 +964,7 @@ export const en: Messages = {
     glossTitle: 'Words in this sentence',
     you: 'You',
     evidence: (serbian: string, meaning: string) => `In the text: “${serbian}” — ${meaning}`,
-    scene: 'SCENE',
+    scene: 'Scene',
     showTranslations: 'Show translations',
     hideTranslations: 'Hide translations',
     next: 'Continue',
