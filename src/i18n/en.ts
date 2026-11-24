@@ -1179,6 +1179,11 @@ export const en: Messages = {
     intro: 'Outside the lessons: ready material you will use in Serbia. Each has a short test.',
     count: (n: number, subtitle: string) => `${n} items. ${subtitle}`,
   },
+  spellGame: {
+    title: 'Spell it',
+    meta: 'Write the word from its meaning and sound',
+    prompt: 'Write this word',
+  },
   genderScreen: {
     intro: 'Every Serbian noun has a gender, and it isn’t something you have to memorise — the last letter almost always tells you. Gender later decides adjective agreement and the past tense, so it’s worth learning early.',
     ruleTitle: 'The rule',

@@ -39,6 +39,46 @@ const LOOKALIKES: Record<string, readonly string[]> = {
 };
 const FALLBACK = ['б', 'д', 'ж', 'ш', 'ћ', 'ђ', 'љ', 'њ'];
 
+/**
+ * "Hecele" (Latin) modu: kelime gösterilmez, anlamı ve sesi verilir; Latin taşlarla yazılır.
+ * Tuzaklar Türk öğrencinin karıştırdığı işaretli harfler. lj, nj, dž tek harf (tek taş).
+ */
+export type BuildScript = 'cyrillic' | 'latin';
+const LATIN_LOOKALIKES: Record<string, readonly string[]> = {
+  č: ['ć', 'c'],
+  ć: ['č', 'c'],
+  c: ['č', 'ć'],
+  š: ['s'],
+  s: ['š'],
+  ž: ['z'],
+  z: ['ž'],
+  đ: ['dž', 'd'],
+  dž: ['đ', 'ž'],
+  d: ['đ'],
+  lj: ['l'],
+  l: ['lj'],
+  nj: ['n'],
+  n: ['nj'],
+};
+const LATIN_FALLBACK = ['č', 'ć', 'š', 'ž', 'đ', 'lj', 'nj'];
+const DIGRAPHS = ['lj', 'nj', 'dž'];
+
+/** Latin harfler, digraflar tek birim: "Ljubav" → lj u b a v. */
+export function latinLetters(latin: string): string[] {
+  const lower = latin.toLowerCase();
+  const letters: string[] = [];
+  for (let i = 0; i < lower.length; i++) {
+    const pair = lower.slice(i, i + 2);
+    if (DIGRAPHS.includes(pair)) {
+      letters.push(pair);
+      i++;
+    } else {
+      letters.push(lower[i]);
+    }
+  }
+  return letters;
+}
+
 export interface CyrillicRound {
   word: VocabularyItem;
   /** Hedef harfler, sırasıyla (küçük harf). */
@@ -68,17 +108,24 @@ export function isBuildable(word: VocabularyItem): boolean {
   return letters.length >= 3 && letters.length <= MAX_LETTERS && letters.every((l) => /[Ѐ-ӿ]/.test(l));
 }
 
-export function buildRound(word: VocabularyItem, random: Random = Math.random): CyrillicRound {
-  const target = cyrillicLetters(word.serbian);
+export function buildRound(word: VocabularyItem, random: Random = Math.random, script: BuildScript = 'cyrillic'): CyrillicRound {
+  const latin = script === 'latin';
+  const target = latin ? latinLetters(word.serbian) : cyrillicLetters(word.serbian);
+  const lookalikes = latin ? LATIN_LOOKALIKES : LOOKALIKES;
+  const fallback = latin ? LATIN_FALLBACK : FALLBACK;
   const pool = shuffled(
-    [...new Set(target.flatMap((letter) => LOOKALIKES[letter] ?? []).concat(FALLBACK))].filter((l) => !target.includes(l)),
+    [...new Set(target.flatMap((letter) => lookalikes[letter] ?? []).concat(fallback))].filter((l) => !target.includes(l)),
     random,
   );
   return { word, target, tiles: shuffled([...target, ...pool.slice(0, DISTRACTOR_COUNT)], random) };
 }
 
-export function drawCyrillicRounds(words: readonly VocabularyItem[], random: Random = Math.random): CyrillicRound[] {
+export function drawRounds(words: readonly VocabularyItem[], script: BuildScript, random: Random = Math.random): CyrillicRound[] {
   return shuffled(words.filter(isBuildable), random)
     .slice(0, CYRILLIC_ROUNDS)
-    .map((word) => buildRound(word, random));
+    .map((word) => buildRound(word, random, script));
+}
+
+export function drawCyrillicRounds(words: readonly VocabularyItem[], random: Random = Math.random): CyrillicRound[] {
+  return drawRounds(words, 'cyrillic', random);
 }

@@ -15,7 +15,7 @@ import { useLocale } from '@context/LocaleContext';
 import { useGamificationContext } from '@context/GamificationContext';
 import { answerFeedback, tapFeedback } from '@services/haptics';
 import { recordGame } from '@services/gameStatsService';
-import { drawCyrillicRounds } from '@utils/cyrillicBuilder';
+import { drawRounds } from '@utils/cyrillicBuilder';
 import { meaningOf } from '@utils/localize';
 import type { Colors } from '@design/colors';
 
@@ -26,14 +26,17 @@ type Result = 'correct' | 'wrong' | null;
  * kendiliğinden denetlenir; yanlışta doğrusu gösterilir. 10 tur, can yok, mini oyun
  * sayılır. Kurallar utils/cyrillicBuilder.
  */
-export function CyrillicBuilderScreen({ navigation }: QuizStackScreenProps<'CyrillicBuilder'>) {
+export function CyrillicBuilderScreen({ navigation, route }: QuizStackScreenProps<'CyrillicBuilder'>) {
+  // Latin modunda ("Hecele") kelime gösterilmez: anlam ve sesten yazılır.
+  const script = route.params?.script ?? 'cyrillic';
+  const spelling = script === 'latin';
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const { t, language } = useLocale();
-  const copy = t.cyrillicBuilder;
+  const copy = spelling ? { ...t.cyrillicBuilder, ...t.spellGame } : t.cyrillicBuilder;
   const { completeActivity } = useGamificationContext();
 
-  const [rounds, setRounds] = useState(() => drawCyrillicRounds(INITIAL_VOCABULARY));
+  const [rounds, setRounds] = useState(() => drawRounds(INITIAL_VOCABULARY, script));
   const [index, setIndex] = useState(0);
   /** Seçilen taşların konumları (aynı harf iki taşta olabilir). */
   const [used, setUsed] = useState<number[]>([]);
@@ -77,7 +80,7 @@ export function CyrillicBuilderScreen({ navigation }: QuizStackScreenProps<'Cyri
   };
 
   const restart = () => {
-    setRounds(drawCyrillicRounds(INITIAL_VOCABULARY));
+    setRounds(drawRounds(INITIAL_VOCABULARY, script));
     setIndex(0);
     setScore(0);
     setUsed([]);
@@ -106,8 +109,14 @@ export function CyrillicBuilderScreen({ navigation }: QuizStackScreenProps<'Cyri
           <Text style={styles.prompt}>{copy.prompt}</Text>
           <View style={styles.wordLine}>
             <View style={styles.wordText}>
-              <Text style={styles.latin}>{round.word.serbian}</Text>
-              <ScriptText style={styles.meaning}>{meaningOf(round.word, language)}</ScriptText>
+              {spelling ? (
+                <ScriptText style={styles.latin}>{meaningOf(round.word, language)}</ScriptText>
+              ) : (
+                <>
+                  <Text style={styles.latin}>{round.word.serbian}</Text>
+                  <ScriptText style={styles.meaning}>{meaningOf(round.word, language)}</ScriptText>
+                </>
+              )}
             </View>
             <AudioButton key={round.word.id} wordId={round.word.id} audioUrl={round.word.audio_url} text={round.word.serbian} size={48} />
           </View>
