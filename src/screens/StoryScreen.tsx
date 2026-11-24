@@ -8,6 +8,7 @@ import type { LessonsStackScreenProps } from '@navigation/types';
 import { StoryPassage } from '@components/reading/StoryPassage';
 import { SerbianText } from '@components/SerbianText';
 import { AudioButton } from '@components/flashcard/AudioButton';
+import { GlossChips } from '@components/reading/GlossChips';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
 import { buttonBase } from '@design/components';
@@ -85,6 +86,9 @@ export function StoryScreen({ route, navigation }: LessonsStackScreenProps<'Stor
             <AudioButton wordId={storySentenceId(story.id, selected)} text={sentence.serbian} size={44} autoPlay />
           </Animated.View>
         )}
+        {sentence && selected !== null ? (
+          <GlossChips key={`gloss_${selected}`} sentence={sentence.serbian} onOpenWord={(wordId) => navigation.navigate('WordDetail', { wordId })} />
+        ) : null}
 
         <Pressable
           style={styles.fullToggle}
