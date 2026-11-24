@@ -11,6 +11,7 @@ import { ProgressRing } from '@components/home/ProgressRing';
 import { AchievementBanner } from '@components/home/AchievementBanner';
 import { StreakCard } from '@components/home/StreakCard';
 import { WordOfDayCard } from '@components/home/WordOfDayCard';
+import { WeeklyChallengeCard } from '@components/home/WeeklyChallengeCard';
 import { useVocabulary } from '@hooks/useVocabulary';
 import { useStatistics } from '@hooks/useStatistics';
 import { useDailyGoal } from '@hooks/useDailyGoal';
@@ -65,6 +66,8 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         <View style={styles.content}>
 
         <StreakCard onPress={() => navigation.navigate('Streak')} />
+
+        <WeeklyChallengeCard />
 
         <WordOfDayCard words={allWords} />
 

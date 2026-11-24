@@ -1082,6 +1082,18 @@ export const tr = {
     equivalent: (text: string) => `Türkçede: ${text}`,
     sameInTurkish: 'Türkçede de aynısı',
   },
+  weeklyChallenge: {
+    title: 'Bu haftanın hedefleri',
+    doneCount: (done: number, total: number) => `${total} hedeften ${done}`,
+    resets: 'Hedefler her pazartesi yenilenir.',
+    goal: {
+      days: (n: number) => `${n} gün çalış`,
+      quizzes: (n: number) => `${n} quiz bitir`,
+      perfect: (n: number) => `${n} quizi hatasız bitir`,
+      xp: (n: number) => `${n} XP kazan`,
+      correct: (n: number) => `${n} soruyu doğru cevapla`,
+    },
+  },
   timedMatch: {
     newRecord: 'Yeni rekor!',
     timeUp: 'Süre doldu',

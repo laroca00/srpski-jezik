@@ -1071,6 +1071,18 @@ export const en: Messages = {
     equivalent: (text: string) => `In English: ${text}`,
     sameInTurkish: 'Same in Turkish',
   },
+  weeklyChallenge: {
+    title: 'This week’s goals',
+    doneCount: (done: number, total: number) => `${done} of ${total} done`,
+    resets: 'Goals reset every Monday.',
+    goal: {
+      days: (n: number) => `Study on ${n} days`,
+      quizzes: (n: number) => `Finish ${n} quizzes`,
+      perfect: (n: number) => `Finish ${n} quizzes without a mistake`,
+      xp: (n: number) => `Earn ${n} XP`,
+      correct: (n: number) => `Answer ${n} questions correctly`,
+    },
+  },
   timedMatch: {
     newRecord: 'New record!',
     timeUp: 'Time’s up',
