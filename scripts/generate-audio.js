@@ -1,147 +1,145 @@
 #!/usr/bin/env node
 /**
- * Google Cloud Text-to-Speech ile A1 kelime dağarcığındaki her Sırpça kelime
- * için bir MP3 dosyası üretir.
+ * Kelime (ve isteğe bağlı örnek cümle) seslerini Azure nöral TTS ile üretir, uygulamaya
+ * gömer ve src/data/audioManifest.ts'i yazar. Karar ve gerekçe: docs/dev/architecture.md
+ * "Ses Stratejisi" (24 Kasım: hibrit; gömülü klip önce, cihaz TTS'i yedek).
  *
- * BU SCRIPT'İ KİMSE OTOMATİK ÇALIŞTIRMAZ — kendi Google Cloud API anahtarınla
- * elle çalıştırman gerekir:
+ * Elle çalıştırılır, kendi Azure anahtarınla:
+ *   1. Azure Portal'da "Speech" kaynağı aç (F0 ücretsiz katman: ayda 500 bin karakter
+ *      nöral; 2000 kelime + 2000 cümle ≈ 100 bin karakter).
+ *   2. .env'e ekle (git'e girmez):  AZURE_TTS_KEY=...  AZURE_TTS_REGION=westeurope
+ *   3. node scripts/generate-audio.js              (yalnızca kelimeler)
+ *      node scripts/generate-audio.js --sentences  (örnek cümleler de)
+ *      node scripts/generate-audio.js --limit 20   (deneme: ilk 20 eksik klip)
+ *      node scripts/generate-audio.js --manifest   (API'ye gitmeden manifesti yeniden yaz)
  *
- *   1. Google Cloud Console'da bir proje aç, "Cloud Text-to-Speech API"yi
- *      etkinleştir, bir API anahtarı oluştur (Faturalandırma açık olmalı —
- *      TTS ücretsiz kotanın üzerinde ücretli bir API'dir).
- *   2. Proje köküne bir .env dosyası oluştur (bkz. .env.example) ve
- *      GOOGLE_TTS_API_KEY=<senin-anahtarın> satırını ekle. .env dosyasını
- *      ASLA git'e commitleme (.gitignore'da zaten hariç tutuluyor).
- *   3. Node 18+ ile çalıştır:  node scripts/generate-audio.js
- *
- * NOT: Google Cloud TTS'in sr-RS (Sırpça) için native bir sesi olmayabilir —
- * script önce mevcut sesleri sorgular, hiç yoksa açıkça uyarıp durur (yanlış
- * bir dilde/aksanla ses üretmez). Bulursa ilk uygun sesi kullanır; çıktıyı
- * MUTLAKA dinleyip kalitesini kendin doğrula.
+ * Yalnızca eksik ya da metni değişmiş klipler üretilir (metin hash'i scripts/audio-state.json).
+ * Çıktıyı dinleyip doğrula: nöral ses de yanlış vurgu yapabilir.
  */
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
-const PROJECT_ROOT = path.resolve(__dirname, '..');
-const VOCAB_PATH = path.join(PROJECT_ROOT, 'src', 'data', 'vocabularyData.json');
-const OUTPUT_DIR = path.join(PROJECT_ROOT, 'assets', 'audio');
-const LANGUAGE_CODE = 'sr-RS';
-const SAMPLE_RATE_HERTZ = 22050;
-const REQUEST_DELAY_MS = 120;
+const ROOT = path.resolve(__dirname, '..');
+const VOCAB_PATH = path.join(ROOT, 'src', 'data', 'vocabularyData.json');
+const OUT_DIR = path.join(ROOT, 'src', 'assets', 'audio');
+const STATE_PATH = path.join(__dirname, 'audio-state.json');
+const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'audioManifest.ts');
+// Veri Latin yazımlı: Latin Sırpça sesler. İki ses dönüşümlü, kulak tek sese alışmasın.
+const VOICES = ['sr-Latn-RS-NicholasNeural', 'sr-Latn-RS-SophieNeural'];
+// 16 kHz / 32 kbps mono: kelime başına ~4 KB, 2000 kelime ~8 MB.
+const OUTPUT_FORMAT = 'audio-16khz-32kbitrate-mono-mp3';
+const REQUEST_DELAY_MS = 150;
 
-function loadEnvFile() {
-  const envPath = path.join(PROJECT_ROOT, '.env');
+function loadEnv() {
+  const envPath = path.join(ROOT, '.env');
   if (!fs.existsSync(envPath)) return;
-  const content = fs.readFileSync(envPath, 'utf8');
-  for (const line of content.split('\n')) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#')) continue;
-    const eqIndex = trimmed.indexOf('=');
-    if (eqIndex === -1) continue;
-    const key = trimmed.slice(0, eqIndex).trim();
-    const value = trimmed.slice(eqIndex + 1).trim().replace(/^["']|["']$/g, '');
-    if (!process.env[key]) process.env[key] = value;
+  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const match = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    if (match && !process.env[match[1]]) process.env[match[1]] = match[2].replace(/^["']|["']$/g, '');
   }
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+const hash = (text) => crypto.createHash('sha1').update(text).digest('hex').slice(0, 12);
+const voiceFor = (id) => VOICES[parseInt(hash(id).slice(0, 2), 16) % VOICES.length];
+const escapeXml = (text) => text.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]);
+
+/** Üretilecek klipler: kimlik AudioButton'daki ses kimliğiyle aynı. */
+function clipList(withSentences) {
+  const { vocabulary } = JSON.parse(fs.readFileSync(VOCAB_PATH, 'utf8'));
+  const clips = vocabulary.map((word) => ({ id: word.id, text: word.serbian, rate: '-10%' }));
+  if (withSentences) {
+    clips.push(...vocabulary.map((word) => ({ id: `${word.id}_sentence`, text: word.exampleSerbianFull, rate: '-5%' })));
+  }
+  return clips;
 }
 
-async function pickVoice(apiKey) {
-  const url = `https://texttospeech.googleapis.com/v1/voices?languageCode=${LANGUAGE_CODE}&key=${apiKey}`;
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Ses listesi alınamadı: ${response.status} ${await response.text()}`);
-  }
-  const data = await response.json();
-  const voices = data.voices ?? [];
-  if (voices.length === 0) {
-    throw new Error(
-      `Google Cloud TTS'te "${LANGUAGE_CODE}" için hiç ses bulunamadı. ` +
-        'Google Cloud desteklenen diller listesini kontrol et (https://cloud.google.com/text-to-speech/docs/voices) ' +
-        've gerekirse farklı bir dil kodu / sağlayıcı (ör. Azure, ElevenLabs) değerlendir.',
-    );
-  }
-  // Prefer bir Wavenet/Neural2 ses varsa (daha doğal), yoksa ilk sesi al.
-  const preferred = voices.find((v) => /wavenet|neural/i.test(v.name)) ?? voices[0];
-  return preferred.name;
-}
-
-async function synthesize(apiKey, voiceName, text) {
-  const url = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${apiKey}`;
-  const response = await fetch(url, {
+async function synthesize(clip, key, region) {
+  const voice = voiceFor(clip.id);
+  const ssml =
+    `<speak version="1.0" xml:lang="sr-Latn-RS"><voice name="${voice}">` +
+    `<prosody rate="${clip.rate}">${escapeXml(clip.text)}</prosody></voice></speak>`;
+  const response = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      input: { text },
-      voice: { languageCode: LANGUAGE_CODE, name: voiceName },
-      audioConfig: { audioEncoding: 'MP3', sampleRateHertz: SAMPLE_RATE_HERTZ },
-    }),
+    headers: {
+      'Ocp-Apim-Subscription-Key': key,
+      'Content-Type': 'application/ssml+xml',
+      'X-Microsoft-OutputFormat': OUTPUT_FORMAT,
+      'User-Agent': 'srpski-audio-script',
+    },
+    body: ssml,
   });
-  if (!response.ok) {
-    throw new Error(`Sentezleme başarısız: ${response.status} ${await response.text()}`);
-  }
-  const data = await response.json();
-  return Buffer.from(data.audioContent, 'base64');
+  if (!response.ok) throw new Error(`${clip.id}: HTTP ${response.status} ${await response.text()}`);
+  return Buffer.from(await response.arrayBuffer());
+}
+
+function writeManifest(state) {
+  const ids = Object.keys(state)
+    .filter((id) => fs.existsSync(path.join(OUT_DIR, `${id}.mp3`)))
+    .sort();
+  const lines = ids.map((id) => `  ${JSON.stringify(id)}: require('../assets/audio/${id}.mp3'),`);
+  fs.writeFileSync(
+    MANIFEST_PATH,
+    [
+      '// Bu dosyayı scripts/generate-audio.js üretir; elle düzenlenmez.',
+      "// Anahtar AudioButton'daki ses kimliği: kelime için `word.id`, örnek cümle için `${word.id}_sentence`.",
+      "// Klibi olan ses uygulamaya gömülü dosyadan çalar (çevrimdışı, nöral ses); olmayan cihaz TTS'ine düşer.",
+      '',
+      ids.length ? 'export const AUDIO_CLIPS: Readonly<Record<string, number>> = {' : 'export const AUDIO_CLIPS: Readonly<Record<string, number>> = {};',
+      ...(ids.length ? [...lines, '};'] : []),
+      '',
+    ].join('\n'),
+  );
+  console.log(`Manifest: ${ids.length} klip → ${path.relative(ROOT, MANIFEST_PATH)}`);
 }
 
 async function main() {
-  loadEnvFile();
-  const apiKey = process.env.GOOGLE_TTS_API_KEY;
-  if (!apiKey) {
-    console.error('HATA: GOOGLE_TTS_API_KEY tanımlı değil. .env dosyanı kontrol et (bkz. .env.example).');
+  loadEnv();
+  const args = process.argv.slice(2);
+  const withSentences = args.includes('--sentences');
+  const limitIndex = args.indexOf('--limit');
+  const limit = limitIndex >= 0 ? Number(args[limitIndex + 1]) : Infinity;
+  const state = fs.existsSync(STATE_PATH) ? JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')) : {};
+
+  if (args.includes('--manifest')) return writeManifest(state);
+
+  const key = process.env.AZURE_TTS_KEY;
+  const region = process.env.AZURE_TTS_REGION;
+  if (!key || !region) {
+    console.error('AZURE_TTS_KEY ve AZURE_TTS_REGION .env içinde olmalı (bkz. dosya başı).');
     process.exit(1);
   }
 
-  if (!fs.existsSync(VOCAB_PATH)) {
-    console.error(`HATA: ${VOCAB_PATH} bulunamadı.`);
-    process.exit(1);
-  }
-  const vocabData = JSON.parse(fs.readFileSync(VOCAB_PATH, 'utf8'));
-  const words = vocabData.vocabulary ?? [];
-
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-
-  console.log(`"${LANGUAGE_CODE}" için uygun ses aranıyor...`);
-  const voiceName = await pickVoice(apiKey);
-  console.log(`Kullanılacak ses: ${voiceName}`);
-
-  let generated = 0;
-  let skipped = 0;
-  let failed = 0;
-
-  for (const [index, word] of words.entries()) {
-    const outPath = path.join(OUTPUT_DIR, `${word.id}.mp3`);
-    if (fs.existsSync(outPath)) {
-      skipped += 1;
-      continue;
-    }
-
-    try {
-      const audioBuffer = await synthesize(apiKey, voiceName, word.serbian);
-      fs.writeFileSync(outPath, audioBuffer);
-      generated += 1;
-      console.log(`[${index + 1}/${words.length}] OK  ${word.id} ("${word.serbian}")`);
-    } catch (error) {
-      failed += 1;
-      console.error(`[${index + 1}/${words.length}] HATA ${word.id} ("${word.serbian}"): ${error.message}`);
-    }
-
-    await sleep(REQUEST_DELAY_MS);
-  }
-
-  console.log('\n--- Özet ---');
-  console.log(`Üretilen: ${generated}, Atlanan (zaten vardı): ${skipped}, Hatalı: ${failed}`);
-  console.log(`Dosyalar: ${OUTPUT_DIR}`);
-  console.log(
-    '\nSonraki adım: bu dosyaları bir cloud storage bucket\'ına (Firebase Storage / GCS / S3) yükle, ' +
-      'sonra "node scripts/apply-audio-urls.js --base-url https://.../audio" ile vocabularyData.json\'a audio_url\'leri işle.',
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const pending = clipList(withSentences).filter(
+    (clip) => state[clip.id] !== hash(clip.text) || !fs.existsSync(path.join(OUT_DIR, `${clip.id}.mp3`)),
   );
+  const batch = pending.slice(0, limit);
+  console.log(`${pending.length} klip eksik ya da değişmiş; ${batch.length} üretilecek.`);
+
+  let done = 0;
+  for (const clip of batch) {
+    try {
+      fs.writeFileSync(path.join(OUT_DIR, `${clip.id}.mp3`), await synthesize(clip, key, region));
+      state[clip.id] = hash(clip.text);
+      done++;
+      if (done % 50 === 0) {
+        fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 1));
+        console.log(`  ${done}/${batch.length}`);
+      }
+    } catch (error) {
+      console.error('  ✗', error.message);
+      if (/HTTP 40[13]/.test(error.message)) break; // anahtar/bölge yanlış: devam etmenin anlamı yok
+    }
+    await new Promise((resolve) => setTimeout(resolve, REQUEST_DELAY_MS));
+  }
+  fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 1));
+  console.log(`${done} klip üretildi.`);
+  writeManifest(state);
 }
 
 main().catch((error) => {
-  console.error('Beklenmeyen hata:', error);
+  console.error(error);
   process.exit(1);
 });

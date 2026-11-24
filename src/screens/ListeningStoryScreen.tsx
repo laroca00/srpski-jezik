@@ -39,7 +39,7 @@ export function ListeningStoryScreen({ route, navigation }: LessonsStackScreenPr
   const textStyles = useTextStyles();
   const colors = useThemeColors();
   const tabBarHeight = useBottomTabBarHeight();
-  const { playbackRate, registerActivePlayer } = useAudioSettings();
+  const { playbackRate, registerActivePlayer, ttsOptions } = useAudioSettings();
   const { t, language } = useLocale();
   const copy = t.listening;
 
@@ -93,7 +93,7 @@ export function ListeningStoryScreen({ route, navigation }: LessonsStackScreenPr
       }, LISTENING_GAP_MS);
     };
     Speech.speak(story.sentences[index].serbian, {
-      language: 'sr-RS',
+      ...ttsOptions,
       rate: listeningRate(playbackRate, slowRef.current),
       onDone: finish,
       onStopped: () => {

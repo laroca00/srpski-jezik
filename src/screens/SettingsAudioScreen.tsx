@@ -7,14 +7,25 @@ import { PLAYBACK_RATES, useAudioSettings } from '@context/AudioContext';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useT } from '@context/LocaleContext';
 import type { SettingsStackScreenProps } from '@navigation/types';
+import { AUDIO_CLIPS } from '@data/audioManifest';
 
-/** Ses: kart açılınca otomatik okuma ve okuma hızı. */
+const HAS_CLIPS = Object.keys(AUDIO_CLIPS).length > 0;
+
+/** Ses: kart açılınca otomatik okuma, okuma hızı ve telefonun okuma sesinin durumu. */
 export function SettingsAudioScreen(_props: SettingsStackScreenProps<'SettingsAudio'>) {
   const styles = useThemedStyles(createSettingsStyles);
   const colors = useThemeColors();
-  const { autoPlayEnabled, setAutoPlayEnabled, playbackRate, setPlaybackRate } = useAudioSettings();
+  const { autoPlayEnabled, setAutoPlayEnabled, playbackRate, setPlaybackRate, voice } = useAudioSettings();
   const t = useT();
   const copy = t.settings.audio;
+  const voiceText =
+    voice.kind === 'unknown'
+      ? copy.voiceUnknown
+      : voice.kind === 'none'
+        ? copy.voiceNone(HAS_CLIPS)
+        : voice.voice.family === 'sr'
+          ? copy.voiceSerbian
+          : copy.voiceFallback(voice.voice.family);
 
   return (
     <SettingsPage>
@@ -40,6 +51,13 @@ export function SettingsAudioScreen(_props: SettingsStackScreenProps<'SettingsAu
           {PLAYBACK_RATES.map((rate) => (
             <SegmentOption key={rate} label={`${rate}x`} isActive={rate === playbackRate} onPress={() => setPlaybackRate(rate)} />
           ))}
+        </View>
+      </Card>
+
+      <Card style={styles.card}>
+        <View style={styles.rowTextBlock} accessible accessibilityLabel={`${copy.deviceVoice}. ${voiceText}`}>
+          <ScriptText style={styles.rowTitle}>{copy.deviceVoice}</ScriptText>
+          <ScriptText style={styles.rowSubtitle}>{voiceText}</ScriptText>
         </View>
       </Card>
     </SettingsPage>

@@ -154,6 +154,12 @@ export const tr = {
       section: 'Ses',
       autoPlay: 'Otomatik oynatma',
       autoPlayDescription: 'Kelime kartı açıldığında telaffuzu otomatik çal',
+      deviceVoice: 'Telefonun okuma sesi',
+      voiceUnknown: 'Kontrol ediliyor…',
+      voiceSerbian: 'Sırpça ses kullanılıyor.',
+      voiceFallback: (language: 'hr' | 'bs') => `Telefonda Sırpça ses yok; ${language === 'hr' ? 'Hırvatça' : 'Boşnakça'} ses kullanılıyor. A1 kelimelerinde okunuş aynı.`,
+      voiceNone: (hasClips: boolean) =>
+        `Telefonda Sırpça ses yok. ${hasClips ? 'Kayıtlı kelimeler yine çalar; cümleler ve hikâyeler için' : 'Sesleri duymak için'} telefon ayarlarında Metin okuma > Ses verisi yükle > Sırpça.`,
       rate: 'Oynatma hızı',
     },
     data: {
