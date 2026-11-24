@@ -1,4 +1,4 @@
-import { buildRound, cyrillicLetters, drawCyrillicRounds, isBuildable, CYRILLIC_ROUNDS } from '@utils/cyrillicBuilder';
+import { buildRound, cyrillicLetters, drawCyrillicRounds, drawRounds, isBuildable, latinLetters, CYRILLIC_ROUNDS } from '@utils/cyrillicBuilder';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { ALPHABET_LETTERS } from '@data/alphabetData';
 import type { VocabularyItem } from '@/types/vocabulary';
@@ -44,4 +44,22 @@ it('taşlar yalnızca Sırpça alfabenin harfleri (Rusça й, щ, ь yok)', () =
       expect(round.tiles.filter((l) => !serbian.has(l))).toEqual([]);
     }
   }
+});
+
+describe('Hecele (Latin taşlar)', () => {
+  it('digraflar tek taş, birleşince kelimenin kendisi', () => {
+    expect(latinLetters('Ljubav')).toEqual(['lj', 'u', 'b', 'a', 'v']);
+    expect(latinLetters('Džep')).toEqual(['dž', 'e', 'p']);
+    expect(latinLetters('Konj')).toEqual(['k', 'o', 'nj']);
+    for (const round of drawRounds(INITIAL_VOCABULARY, 'latin')) {
+      expect(round.target.join('')).toBe(round.word.serbian.toLowerCase());
+    }
+  });
+
+  it('tuzaklar işaretli harf karışıklıklarından (č için ć ya da c)', () => {
+    const seen = new Set<string>();
+    for (let run = 0; run < 40; run++) buildRound(word('Čaj'), Math.random, 'latin').tiles.forEach((l) => seen.add(l));
+    expect(seen.has('ć') || seen.has('c')).toBe(true);
+    expect([...seen].every((l) => /^[a-zčćžšđ]+$/.test(l))).toBe(true);
+  });
 });

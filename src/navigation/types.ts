@@ -119,7 +119,7 @@ export type QuizStackParamList = {
   /** 60 saniyelik hızlı eşleştirme turu. */
   TimedMatch: undefined;
   SoundPairs: undefined;
-  CyrillicBuilder: undefined;
+  CyrillicBuilder: { script?: 'cyrillic' | 'latin' } | undefined;
   NumberListening: undefined;
 };
 

@@ -1190,6 +1190,11 @@ export const tr = {
     intro: 'Derslerin dışında, Sırbistan’da işine yarayacak hazır bilgiler. Her birinde kısa bir test var.',
     count: (n: number, subtitle: string) => `${n} öğe. ${subtitle}`,
   },
+  spellGame: {
+    title: 'Hecele',
+    meta: 'Anlamı ve sesi verilen kelimeyi harf taşlarıyla yaz',
+    prompt: 'Bu kelimeyi yaz',
+  },
   genderScreen: {
     intro: 'Sırpçada her ismin bir cinsiyeti vardır ve bu bir ezber işi değil — kelimenin son harfi neredeyse her zaman söyler. Cinsiyet ileride sıfat uyumunu ve geçmiş zamanı belirleyeceği için erken öğrenmeye değer.',
     ruleTitle: 'Kural',
