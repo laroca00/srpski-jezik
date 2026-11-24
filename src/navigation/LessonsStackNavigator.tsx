@@ -32,6 +32,7 @@ import { RoleplayScreen } from '@screens/RoleplayScreen';
 import { ListeningStoryScreen } from '@screens/ListeningStoryScreen';
 import { DictionaryScreen } from '@screens/DictionaryScreen';
 import { PhrasebookScreen } from '@screens/PhrasebookScreen';
+import { SavedWordsScreen } from '@screens/SavedWordsScreen';
 import { WordDetailScreen } from '@screens/WordDetailScreen';
 import { fontFamily, fontSize } from '@design/typography';
 import { useThemeColors } from '@context/ThemeContext';
@@ -89,6 +90,7 @@ export function LessonsStackNavigator() {
       <Stack.Screen name="ListeningStory" component={ListeningStoryScreen} options={{ title: t.nav.listening }} />
       <Stack.Screen name="Dictionary" component={DictionaryScreen} options={{ title: t.nav.dictionary }} />
       <Stack.Screen name="Phrasebook" component={PhrasebookScreen} options={{ title: t.nav.phrasebook }} />
+      <Stack.Screen name="SavedWords" component={SavedWordsScreen} options={{ title: t.nav.savedWords }} />
       <Stack.Screen name="WordDetail" component={WordDetailScreen} options={{ title: t.nav.word }} />
     </Stack.Navigator>
   );

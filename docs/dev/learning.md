@@ -239,3 +239,7 @@ Quiz sekmesinde "Sayıyı duy, yaz": 10 tur, süre yok, can harcamaz. Zorluk art
 ## Konuşma kılavuzu (24 Kasım)
 
 Dersler > araçlar: "Konuşma kılavuzu", 6 durumda 34 hazır cümle (temel, kafe, alışveriş, yol, otel, acil). Başvuru, ders değil: XP yok. Cümleler bilerek cinsiyetsiz (`data/phrasebookData.ts` başındaki not). Ses kimliği `phrase_<id>`; Azure betiğine eklenince kayıtlı çalar.
+
+## Kelime defteri (24 Kasım)
+
+Kelime sayfasında yer işareti (`SaveWordButton`), Dersler > araçlar > "Kelime defterim" listesi (en son eklenen önce). Şema v6 `saved_words` (yalnızca kimlik + zaman). Sonraki adım: defterdeki kelimelerle quiz / kart.

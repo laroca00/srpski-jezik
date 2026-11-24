@@ -97,6 +97,7 @@ export type LessonsStackParamList = {
   /** Tüm kelimeler: arama, kategori filtresi, harfe göre liste. */
   Dictionary: undefined;
   Phrasebook: undefined;
+  SavedWords: undefined;
   /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
   WordDetail: { wordId: string };
 };
