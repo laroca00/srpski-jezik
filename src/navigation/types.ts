@@ -99,6 +99,7 @@ export type LessonsStackParamList = {
   Phrasebook: undefined;
   SavedWords: undefined;
   Turkisms: undefined;
+  Idioms: undefined;
   /** Tek kelimenin sözlük sayfası: telaffuz, dilbilgisi, örnek, ilerleme. */
   WordDetail: { wordId: string };
 };
