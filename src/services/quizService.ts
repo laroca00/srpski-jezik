@@ -1465,6 +1465,8 @@ export interface QuizGenerationOptions {
   lessonFlow?: boolean;
   /** Konu testinde önceki hâller karışmasın (seviye testi konunun kendisini ölçer). */
   singleTopic?: boolean;
+  /** Hâl soruları şıksız sorulsun (seviye 4-5, bkz. utils/difficulty.ts). */
+  typeCases?: boolean;
   /** Dilbilgisi dersinin sonundaki konu testi (bkz. generateGrammarQuiz); verilirse kelime havuzu yok sayılır. */
   grammarQuiz?: GrammarRoute;
   /** Quiz sekmesindeki prezent quizi (bkz. generatePresentQuiz); verilirse kelime havuzu yok sayılır. */
@@ -1559,6 +1561,7 @@ export function buildQuizOptions(
     includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
     generalTypes: profile.generalTypes,
     includeWordMatch: profile.includeWordMatch,
+    typeCases: profile.typeGrammar,
     distractorPool,
   };
 }
@@ -1810,6 +1813,15 @@ const CASE_QUESTION_TYPES: ReadonlySet<QuizQuestionType> = new Set<QuizQuestionT
   'dative',
   'vocative',
 ]);
+/**
+ * Karışık quizdeki hâl sorusu: hâlin adı söylenmez; üretim seviyelerinde şık da
+ * yoktur, biçim yazılır. Boşluklu iki kelimelik cevap yazdırılmaz (sıfat da çekilir).
+ */
+function asMixedCase(question: QuizQuestion, typed: boolean): QuizQuestion {
+  if (typed && !question.correctAnswer.includes(' ')) return { ...question, hideCase: true, typed: true, options: [] };
+  return { ...question, hideCase: true };
+}
+
 /** Hâl modülü testinde önceki hâllerden gelen soru sayısı (12 sorudan). */
 export const GRAMMAR_QUIZ_EARLIER_CASES = 2;
 
@@ -2226,7 +2238,7 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
         const question = GRAMMAR_BUILDERS[type](word, t);
         if (question) {
           // Karışık quizde hâlin adı söylenmez; şıklarda öteki hâllerin biçimleri de var.
-          questionByWord.set(word.id, CASE_QUESTION_TYPES.has(question.type) ? { ...question, hideCase: true } : question);
+          questionByWord.set(word.id, CASE_QUESTION_TYPES.has(question.type) ? asMixedCase(question, options.typeCases ?? false) : question);
           break;
         }
       }
@@ -2316,7 +2328,7 @@ export function outcomeFromAnswer(question: QuizQuestion, selectedAnswer: string
   if (question.type === 'typing' || question.type === 'dictation') {
     return isAcceptedGrade(gradeTypedAnswer(selectedAnswer, question.correctAnswer)) ? 'correct' : 'incorrect';
   }
-  if (question.type === 'conjugation_typing') {
+  if (question.type === 'conjugation_typing' || question.typed) {
     return isAcceptedGrade(gradeConjugatedForm(selectedAnswer, question.correctAnswer)) ? 'correct' : 'incorrect';
   }
   return selectedAnswer === question.correctAnswer ? 'correct' : 'incorrect';

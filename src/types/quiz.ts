@@ -103,6 +103,8 @@ export interface QuizQuestion {
    * önceki hâllerin karıştığı modül testinde öğrenci hâli edattan/fiilden çıkarmalı.
    */
   hideCase?: boolean;
+  /** Hâl sorusunun üretim hâli: şık yok, biçim yazılır (puanlama gradeConjugatedForm). Seviye 4-5. */
+  typed?: boolean;
   /** Okuma sorularında: diyalogun önceki replikleri ya da hikâyenin tamamı. */
   passage?: PassageLine[];
   /** Hikâye sorusunda cevabın geçtiği cümle (passage içindeki sıra) — cevaptan SONRA vurgulanır. */

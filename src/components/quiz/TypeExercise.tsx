@@ -44,8 +44,16 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
   };
 
   const isDictation = question.type === 'dictation';
-  const isConjugation = question.type === 'conjugation_typing';
-  const instruction = isDictation ? t.exercise.dictation : isConjugation ? t.exercise.conjugationTyping : t.exercise.typing;
+  const isCase = question.typed === true;
+  // Hâl yazma da çekim yazmayla aynı düzende: kelime pill'i + boşluklu cümle.
+  const isConjugation = question.type === 'conjugation_typing' || isCase;
+  const instruction = isDictation
+    ? t.exercise.dictation
+    : isCase
+      ? t.exercise.caseTyping
+      : isConjugation
+        ? t.exercise.conjugationTyping
+        : t.exercise.typing;
 
   return (
     // Klavye ekranın alt yarısını kaplar; içerik ortalanırsa giriş alanı
@@ -97,7 +105,9 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
           isDictation
             ? t.exercise.dictationA11y
             : isConjugation
-              ? t.exercise.conjugationTypingA11y(question.word.serbian, question.contextSentence ?? '')
+              ? isCase
+                ? t.exercise.caseTypingA11y(question.word.serbian, question.contextSentence ?? '')
+                : t.exercise.conjugationTypingA11y(question.word.serbian, question.contextSentence ?? '')
               : t.exercise.typingA11y(meaning(question.word))
         }
       />

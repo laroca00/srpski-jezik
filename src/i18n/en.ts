@@ -511,6 +511,8 @@ export const en: Messages = {
     dictationA11y: 'The word you heard',
     typingA11y: (meaning: string) => `Serbian for ${meaning}`,
     conjugationTyping: 'Conjugate the verb for the subject',
+    caseTyping: 'Type the right form of the noun',
+    caseTypingA11y: (noun: string, prompt: string) => `Type the right form of ${noun}: ${prompt.replace('___', 'blank')}`,
     conjugationTypingA11y: (verb: string, prompt: string) => `Conjugate ${verb}: ${prompt.replace('___', 'blank')}`,
     insertLetter: (letter: string) => `Insert the letter ${letter}`,
     match: 'Match the words with their English meanings',

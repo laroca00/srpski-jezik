@@ -1,4 +1,7 @@
-import { generateGrammarQuiz, generateQuizGroups, GRAMMAR_QUIZ_EARLIER_CASES } from '@services/quizService';
+import { buildQuizOptions, generateGrammarQuiz, generateQuizGroups, GRAMMAR_QUIZ_EARLIER_CASES, outcomeFromAnswer } from '@services/quizService';
+import { levelProfile } from '@utils/difficulty';
+import { describeFeedback } from '@utils/exerciseFeedback';
+import { getMessages } from '@/i18n';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import type { QuizQuestion } from '@/types/quiz';
 
@@ -55,5 +58,41 @@ describe('karışık quizde hâl soruları', () => {
       asked += cases.length;
     }
     expect(asked).toBeGreaterThan(0);
+  });
+});
+
+describe('üretim seviyesinde hâl yazdırılır', () => {
+  const words = INITIAL_VOCABULARY.filter((w) => w.category === 'family' || w.category === 'places');
+  const typedCases = () =>
+    Array.from({ length: 20 }, () =>
+      flat(generateQuizGroups(words, buildQuizOptions(words, 'latin', { language: 'tr', level: 4, audioEnabled: false }))),
+    )
+      .flat()
+      .filter((q) => CASE_TYPES.includes(q.type));
+
+  it('seviye 4-5 yazdırır, 1-3 yazdırmaz', () => {
+    expect([1, 2, 3, 4, 5].map((level) => levelProfile(level, true).typeGrammar)).toEqual([false, false, false, true, true]);
+  });
+
+  it('seviye 4 quizinde tek kelimelik hâl cevapları şıksız ve yazılır', () => {
+    const cases = typedCases();
+    expect(cases.length).toBeGreaterThan(0);
+    for (const q of cases) {
+      expect(q.hideCase).toBe(true);
+      if (q.correctAnswer.includes(' ')) continue;
+      expect(q.typed).toBe(true);
+      expect(q.options).toEqual([]);
+    }
+  });
+
+  it('yazılan biçim işaret eksikliğini kabul eder, başka hâli reddeder ve yanlışta kuralı gösterir', () => {
+    const q = typedCases().find((item) => item.typed && /[čćšžđ]/.test(item.correctAnswer)) ?? typedCases().find((item) => item.typed)!;
+    const plain = q.correctAnswer.replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'dj');
+    expect(outcomeFromAnswer(q, q.correctAnswer)).toBe('correct');
+    expect(outcomeFromAnswer(q, plain)).toBe('correct');
+    expect(outcomeFromAnswer(q, q.word.serbian.toLowerCase() === q.correctAnswer ? 'xxxxx' : q.word.serbian)).toBe('incorrect');
+    const wrong = describeFeedback(getMessages('tr'), q, 'xxxxx');
+    expect(wrong.correct).toBe(false);
+    expect(wrong.note).toBe(q.explanation);
   });
 });
