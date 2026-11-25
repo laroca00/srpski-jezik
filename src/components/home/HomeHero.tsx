@@ -12,6 +12,7 @@ import type { LessonState, UnitState } from '@/types/lesson';
 import type { Colors } from '@design/colors';
 
 interface HomeHeroProps {
+  date: string;
   greeting: string;
   /** Sıradaki ders yoksa (hepsi bitti) hero yalnızca selam + kutlama metni gösterir. */
   next?: { unitState: UnitState; lessonState: LessonState };
@@ -25,14 +26,13 @@ const MAX_SEGMENTS = 12;
  * Ana Sayfa'nın tepesi: ekranın tek dolu renkli bloğu, kenardan kenara ve durum
  * çubuğunun altına kadar. Zemin sıradaki ünitenin kilim rengi.
  *
- * 25 Kasım revizyonu: tarih + büyük selam + "Sıradaki ders" etiketi + başlık
- * yedi satırlık bir yığın yapıyordu; selam küçük tek satıra indi, ünite satırı
- * başlığın üstüne geçti, etiket düştü (düğme zaten "Derse başla" diyor). Ünitenin
+ * 25 Kasım revizyonu: büyük selam başlıkla yarışıyordu; selam, tarih ve
+ * "Sıradaki ders" etiketi küçük soluk satırlar, tek iri yazı ders başlığı. Ünitenin
  * harfi köşeden kesik taşıyor ve düğmenin arkasına giriyordu, kırık bir şekil gibi
  * okunuyordu: artık sağ üstte bütün duruyor. İlerleme ders sayısı kadar parça.
  * Düğme boydan boya kalas değil, içeriği kadar.
  */
-export function HomeHero({ greeting, next, onContinue }: HomeHeroProps) {
+export function HomeHero({ date, greeting, next, onContinue }: HomeHeroProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const insets = useSafeAreaInsets();
@@ -49,6 +49,7 @@ export function HomeHero({ greeting, next, onContinue }: HomeHeroProps) {
       >
         {identityGlyph(order - 1)}
       </Text>
+      <Text style={styles.meta}>{date}</Text>
       <Text style={styles.greeting} numberOfLines={1}>
         {greeting}
       </Text>
@@ -94,11 +95,12 @@ function NextLesson({
 
   return (
     <View style={styles.block}>
-      <Text style={styles.meta} numberOfLines={1}>
-        {t.home.unitLine(unitState.unit.order, unitTitle)}
-      </Text>
+      <Text style={styles.meta}>{t.units.nextLesson}</Text>
       <Text style={styles.title} numberOfLines={2} accessibilityRole="header">
         {title}
+      </Text>
+      <Text style={styles.unitLine} numberOfLines={1}>
+        {t.home.unitLine(unitState.unit.order, unitTitle)}
       </Text>
 
       <View
@@ -174,6 +176,7 @@ function createStyles(colors: Colors) {
       maxWidth: '88%' as const,
     },
     meta: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, lineHeight: lineHeight.caption, color: onAccent, opacity: 0.85 },
+    unitLine: { fontFamily: fontFamily.regular, fontSize: fontSize.body, lineHeight: lineHeight.body, color: onAccent, opacity: 0.9 },
     progressRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md, marginTop: spacing.md },
     segments: { flexDirection: 'row' as const, flexGrow: 1, flexShrink: 1, gap: spacing.xs },
     segment: { flexGrow: 1, flexShrink: 1, flexBasis: 0, height: 6, borderRadius: 3, backgroundColor: `${onAccent}33` },

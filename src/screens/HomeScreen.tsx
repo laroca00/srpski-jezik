@@ -81,6 +81,7 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         {lessonsLoading && !nextLesson ? null : (
           <View onLayout={(event) => setHeroHeight(event.nativeEvent.layout.height)}>
           <HomeHero
+            date={t.format.fullDate(now)}
             greeting={profile.name ? t.home.greetingWithName(greeting, profile.name) : greeting}
             next={nextLesson && nextUnit ? { unitState: nextUnit, lessonState: nextLesson } : undefined}
             onContinue={() => nextLesson && openLesson(nextLesson.lesson.id)}
