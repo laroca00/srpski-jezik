@@ -138,6 +138,18 @@ Yardımcı fiil ayrıca tanımlanmaz — `conjugationData`'daki `Biti` çekimind
 - Kelime sayfası "prema X" kalıbıyla gösterir. Sözlükte datif ayrı satır olmaz (biçim lokativle aynı); lokativ satırının açıklaması "lokativ ya da datif" der.
 - Mutasyonla sınandı: lokativ istisnalarını datife geçirmemek, -a'lı eril isme -u vermek (*dedu), ses değişimini kaldırmak ve baki override'ını silmek testi kırıyor.
 
+## Hâl kalıp bankası (25 Kasım)
+
+Hâl soruları eskiden tür başına 1-3 kısa kökle soruluyordu ("Imam ___", "Idem kod ___"); öğrenci kalıbı ezberleyip eki tanıyordu. Şimdi her hâl ve tür için 10-11 tam cümle var, cümle türe göre rastgele seçilir. Kalıplar kendi veri dosyalarında: akuzatif `caseRolesData.ts`, lokativ `locativeData.ts`, genitiv `genitiveData.ts`, instrumental `instrumentalData.ts`, datif `dativeData.ts`.
+
+- **Biçim:** tam cümle, tek `___`, nokta ya da soru işaretiyle biter. Boşluk cümle ortasında olabilir ("Pokazujem ___ grad.", "Posle ___ imam vremena."); `ChoiceExercise` boşluktan böler. `{p}` yerin edatıdır: akuzatif ve lokativde u / na (`locativePreposition`), genitivde iz / sa (`originPreposition`).
+- **Yön ve durum ayrı:** akuzatif yer kalıplarının hepsinde hareket fiili var ("Idem u ___", "Žurim na ___", "Vodim brata u ___") ya da "Tražim ___"; lokativ yer kalıplarının hiçbirinde yok ("Ja sam u ___", "Vidimo se na ___"). Test iki listeyi fiile göre ayırır.
+- **Yalnızca şimdiki zaman**, gelecek zaman yok (29. ünite öncesinde de sorulabilsin diye). "Sutra" gibi zarf + şimdiki zaman serbest.
+- **Kalıp her kelimeye uymalı:** ulaşım kalıplarında varış yeri yok ("Idem u školu avionom" saçma olurdu), genitiv kişi kalıpları her kişiye uyanlarla sınırlı ("Ključ je kod ___", "Poklon je od ___"; "Spavam kod ___" konobarla tuhaf olduğu için alınmadı). "Mislim o ___" yerine "Šta misliš o ___?": "misliti o" görüş sorar, düz cümlede "mislim na" daha doğal.
+- **Kelimeye bağlı kalıplar bankada değil:** instrumental araç / eşlik / konum (`TOOL_FRAMES` vb.) kelime başına tek cümle olarak kaldı; fiil kelimeyle seçiliyor.
+- İçecekte ölçü kalıbı ("Šolja ___.") bankayla eşit ağırlıkta, soruların yarısı.
+- Test `data/__tests__/caseFrames.test.ts`: tür başına ≥10, tek boşluk, Latin, gelecek yok, edat hâle uygun, `{p}` doluyor. Altı mutasyonla sınandı.
+
 ## Yeni kategorilerin hâl soruları (22-27. üniteler)
 
 20 Kasım'da eklenen altı isim kategorisi (schoolwork, wellbeing, kitchen, clothing, technology, journeys) önce yalnızca cinsiyetle soruluyordu; biçimleri altı tabloda sınanmış olsa da hiçbir hâl kalıbı onları seçmiyordu (kalıp seçimi kategori adına bağlı). Şimdi:

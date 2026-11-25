@@ -147,7 +147,7 @@ describe('22-27. ünitelerin hâl rolleri', () => {
     ])('genitiv kişi: %s → %s', (id, sentence) => {
       const frames = genitiveFrames(word(id), 'person');
       const form = toGenitive(word(id).serbian, noun(id)).toLowerCase();
-      expect(frames.map((frame) => `${frame} ${form}`)).toContain(sentence);
+      expect(frames.map((frame) => frame.replace('___', form))).toContain(`${sentence}.`);
     });
 
     it.each([
@@ -157,7 +157,7 @@ describe('22-27. ünitelerin hâl rolleri', () => {
       ['journeys_026', 'iz luke'],
     ])('genitiv köken: %s → %s', (id, phrase) => {
       expect(`${originPreposition(id)} ${toGenitive(word(id).serbian, noun(id)).toLowerCase()}`).toBe(phrase);
-      expect(genitiveFrames(word(id), 'place')).toContain(`Dolazim ${originPreposition(id)}`);
+      expect(genitiveFrames(word(id), 'place')).toContain(`Dolazim ${originPreposition(id)} ___.`);
     });
 
     it.each([
@@ -166,7 +166,7 @@ describe('22-27. ünitelerin hâl rolleri', () => {
       ['kitchen_036', 'Nema kajmaka'],
     ])('genitiv yokluk: %s → %s', (id, sentence) => {
       const form = toGenitive(word(id).serbian, noun(id)).toLowerCase();
-      expect(genitiveFrames(word(id), 'thing').map((frame) => `${frame} ${form}`)).toContain(sentence);
+      expect(genitiveFrames(word(id), 'thing').map((frame) => frame.replace('___', form))).toContain(`${sentence}.`);
     });
 
     it.each([
@@ -179,7 +179,7 @@ describe('22-27. ünitelerin hâl rolleri', () => {
     ])('instrumental: %s → %s', (id, sentence) => {
       const kind = instrumentalKind(word(id))!;
       const form = toInstrumental(word(id).serbian, noun(id)).toLowerCase();
-      expect(instrumentalFrames(word(id), kind).map((frame) => `${frame} ${form}`)).toContain(sentence);
+      expect(instrumentalFrames(word(id), kind).map((frame) => frame.replace('___', form))).toContain(`${sentence}.`);
     });
 
     it.each([
@@ -194,7 +194,7 @@ describe('22-27. ünitelerin hâl rolleri', () => {
     ])('datif: %s → %s', (id, sentence) => {
       const kind = dativeKind(word(id))!;
       const form = toDative(word(id).serbian, noun(id)).toLowerCase();
-      expect(dativeFrames(kind).map((frame) => `${frame} ${form}`)).toContain(sentence);
+      expect(dativeFrames(kind).map((frame) => frame.replace('___', form))).toContain(`${sentence}.`);
     });
 
     it.each([

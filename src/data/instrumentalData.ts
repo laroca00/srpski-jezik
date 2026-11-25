@@ -58,3 +58,35 @@ export const POSITION_FRAMES: Record<string, string> = {
   places_008: 'Čekam te pred', // Pošta
   places_010: 'Čekam te pred', // Bioskop
 };
+
+/**
+ * İnstrumental kalıp bankası (25 Kasım): kişi (sa) ve ulaşım (edatsız).
+ * Ulaşım kalıplarında varış yeri yok: "Idem u školu avionom" saçma olurdu.
+ * Araç, eşlik ve konum kalıpları kelimeye bağlı (yukarıdaki tablolar).
+ */
+export const INSTRUMENTAL_FRAMES_BY_KIND = {
+  person: [
+    'Idem sa ___.',
+    'Pričam sa ___.',
+    'Živim sa ___.',
+    'Ručam sa ___.',
+    'Ana je sa ___.',
+    'Putujem sa ___.',
+    'Danas radim sa ___.',
+    'Šetam sa ___.',
+    'Pijem kafu sa ___.',
+    'Idemo u bioskop sa ___.',
+  ],
+  transport: [
+    'Idem ___.',
+    'Putujem ___.',
+    'Putujemo ___.',
+    'Uvek putujem ___.',
+    'Ana dolazi ___.',
+    'Danas idemo ___.',
+    'Vraćam se ___.',
+    'Brže je ___.',
+    'Mama putuje ___.',
+    'Volim da putujem ___.',
+  ],
+} as const;

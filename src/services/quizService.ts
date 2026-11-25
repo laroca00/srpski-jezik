@@ -34,15 +34,15 @@ import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
 import { dialogueLineId, readingLineAsWord, storySentenceId } from '@utils/reading';
 import { buildPastTenseTable, getParticiple } from '@utils/pastTense';
-import { ACCUSATIVE_FRAMES, accusativeDistractors, explainAccusative, toAccusative } from '@utils/accusative';
+import { accusativeDistractors, explainAccusative, toAccusative } from '@utils/accusative';
 import { explainLocative, locativeDistractors, toLocative } from '@utils/locative';
 import { explainGenitive, genitiveDistractors, toGenitive } from '@utils/genitive';
-import { DRINK_MEASURES, WEEKDAY_IDS, originPreposition } from '@data/genitiveData';
+import { DRINK_MEASURES, GENITIVE_FRAMES_BY_KIND, WEEKDAY_IDS, originPreposition } from '@data/genitiveData';
 import { explainInstrumental, instrumentalDistractors, toInstrumental } from '@utils/instrumental';
-import { PAIRING_FRAMES, POSITION_FRAMES, TOOL_FRAMES, TRANSPORT_IDS } from '@data/instrumentalData';
+import { INSTRUMENTAL_FRAMES_BY_KIND, PAIRING_FRAMES, POSITION_FRAMES, TOOL_FRAMES, TRANSPORT_IDS } from '@data/instrumentalData';
 import { dativeDistractors, explainDative, toDative } from '@utils/dative';
-import { EXTRA_PERSON_IDS, PERSON_FRAMES, TOWARD_PLACE_IDS } from '@data/dativeData';
-import { NEW_PERSON_IDS, NEW_THING_IDS, NEW_TOPIC_IDS } from '@data/caseRolesData';
+import { EXTRA_PERSON_IDS, PERSON_FRAMES, TOWARD_FRAMES, TOWARD_PLACE_IDS } from '@data/dativeData';
+import { ACCUSATIVE_FRAMES_BY_KIND, NEW_PERSON_IDS, NEW_THING_IDS, NEW_TOPIC_IDS, type AccusativeKind } from '@data/caseRolesData';
 import { explainVocative, toVocative, vocativeDistractors } from '@utils/vocative';
 import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
 import { countDistractors, countNounFor, countForm, countedNoun, explainCount, fillCountFrame, type CountForm } from '@utils/numbers';
@@ -83,7 +83,7 @@ import {
   isAskableVocative,
   vocativeInput,
 } from '@data/vocativeData';
-import { SITUATION_PLACE_IDS, locativePreposition, workersAt } from '@data/locativeData';
+import { LOCATIVE_PLACE_FRAMES, LOCATIVE_TOPIC_FRAMES, SITUATION_PLACE_IDS, locativePreposition, workersAt } from '@data/locativeData';
 import { gradeConjugatedForm, gradeTypedAnswer, isAcceptedGrade } from '@utils/answerMatch';
 import { isOrderableSentence, joinTokens, tokenizeSentence } from '@utils/sentenceOrder';
 import type { ScriptPreference } from '@/types/alphabet';
@@ -476,13 +476,17 @@ function buildFillBlankQuestion(word: VocabularyItem, pool: VocabularyItem[], la
  * "Kupujem brata" saçma. Vücut bölümleri, zaman isimleri (ponoć, jesen) ve
  * soyut kelimeler hiç sorulmaz — "Imam ponoć" gibi anlamsız cümle kurarlar.
  */
-const ACCUSATIVE_VERBS_BY_KIND = {
-  thing: ['Imam', 'Vidim', 'Tražim', 'Kupujem'],
-  person: ['Imam', 'Vidim', 'Tražim'],
-  place: ['Tražim'],
-} as const;
+/** Kalıptaki `{p}` yerine yerin edatı gelir (u / na, iz / sa). Edatsız kalıpta etkisiz. */
+function withPreposition(frame: string, preposition: string): string {
+  return frame.replace('{p}', preposition);
+}
 
-export function accusativeKind(word: VocabularyItem): keyof typeof ACCUSATIVE_VERBS_BY_KIND | null {
+/** Sorunun bütün olası cümleleri (tek `___`); seçim rastgele olduğu için test buradan doğrular. */
+export function accusativeFrames(word: VocabularyItem, kind: AccusativeKind): string[] {
+  return ACCUSATIVE_FRAMES_BY_KIND[kind].map((frame) => withPreposition(frame, locativePreposition(word.id)));
+}
+
+export function accusativeKind(word: VocabularyItem): AccusativeKind | null {
   if (NEW_THING_IDS.has(word.id)) return 'thing';
   if (NEW_PERSON_IDS.has(word.id)) return 'person';
   if (word.category === 'food' || word.category === 'objects' || word.category === 'produce') return 'thing';
@@ -521,8 +525,7 @@ function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestio
   });
   if (distractors.length < 2) return null;
 
-  const verbs: readonly string[] = ACCUSATIVE_VERBS_BY_KIND[kind];
-  const frames = ACCUSATIVE_FRAMES.filter((frame) => verbs.includes(frame.verb));
+  const frames = accusativeFrames(word, kind);
   const frame = frames[Math.floor(Math.random() * frames.length)];
   return {
     id: nextQuestionId('acc'),
@@ -530,7 +533,7 @@ function buildAccusativeQuestion(word: VocabularyItem, t: Messages): QuizQuestio
     word,
     options: shuffle([correctAnswer, ...distractors]),
     correctAnswer,
-    contextSentence: `${frame.verb} ___`,
+    contextSentence: frame,
     explanation: explainAccusative(t, word.serbian, noun),
   };
 }
@@ -551,17 +554,16 @@ export function locativeKind(word: VocabularyItem): 'place' | 'topic' | null {
   return null;
 }
 
-const LOCATIVE_PLACE_FRAMES = ['Ja sam', 'Sada smo', 'Čekam te'] as const;
-const LOCATIVE_TOPIC_FRAMES = ['Pričamo o', 'Mislim o', 'Govorimo o'] as const;
-
 /**
- * Yer isminin önündeki özneler: sabit kalıplar + orada çalışan meslekler
- * ("Pekar radi u pekari"). Ayrı ve dışa açık, çünkü seçim rastgele; test
- * meslek öznesinin varlığını üretimden örnekleyerek değil buradan doğrular.
+ * Lokativ sorusunun bütün olası cümleleri: yer için kalıp bankası + orada
+ * çalışan meslekler ("Pekar radi u ___."), konu için "o ___" kalıpları. Ayrı ve
+ * dışa açık, çünkü seçim rastgele; test buradan doğrular.
  */
-export function locativePlaceSubjects(wordId: string): string[] {
-  const workers = INITIAL_VOCABULARY.filter((item) => workersAt(wordId).includes(item.id));
-  return [...LOCATIVE_PLACE_FRAMES, ...workers.map((worker) => `${worker.serbian} radi`)];
+export function locativeFrames(word: VocabularyItem, kind: 'place' | 'topic'): string[] {
+  if (kind === 'topic') return [...LOCATIVE_TOPIC_FRAMES];
+  const preposition = locativePreposition(word.id);
+  const workers = INITIAL_VOCABULARY.filter((item) => workersAt(word.id).includes(item.id)).map((worker) => `${worker.serbian} radi {p} ___.`);
+  return [...LOCATIVE_PLACE_FRAMES, ...workers].map((frame) => withPreposition(frame, preposition));
 }
 
 function buildLocativeQuestion(word: VocabularyItem, t: Messages, { topics = true }: { topics?: boolean } = {}): QuizQuestion | null {
@@ -581,20 +583,15 @@ function buildLocativeQuestion(word: VocabularyItem, t: Messages, { topics = tru
   });
   if (distractors.length < 2) return null;
 
-  let frame: string;
-  if (kind === 'place') {
-    const subjects = locativePlaceSubjects(word.id);
-    frame = `${subjects[Math.floor(Math.random() * subjects.length)]} ${locativePreposition(word.id)}`;
-  } else {
-    frame = LOCATIVE_TOPIC_FRAMES[Math.floor(Math.random() * LOCATIVE_TOPIC_FRAMES.length)];
-  }
+  const frames = locativeFrames(word, kind);
+  const frame = frames[Math.floor(Math.random() * frames.length)];
   return {
     id: nextQuestionId('loc'),
     type: 'locative',
     word,
     options: shuffle([correctAnswer, ...distractors]),
     correctAnswer,
-    contextSentence: `${frame} ___`,
+    contextSentence: frame,
     explanation: explainLocative(t, word.serbian, noun),
   };
 }
@@ -625,20 +622,14 @@ export function genitiveKind(word: VocabularyItem): GenitiveKind | null {
  * rastgele; test her kalıbı üretimden örneklemeden buradan doğrular.
  */
 export function genitiveFrames(word: VocabularyItem, kind: GenitiveKind): string[] {
-  switch (kind) {
-    case 'thing': {
-      const measure = DRINK_MEASURES[word.id];
-      return measure ? [measure, 'Nema'] : ['Nema', 'Nema više'];
-    }
-    case 'place': {
-      const preposition = originPreposition(word.id);
-      return [`Dolazim ${preposition}`, `Vraćam se ${preposition}`];
-    }
-    case 'person':
-      return ['Idem kod', 'Ja sam kod'];
-    case 'day':
-      return ['Radim do', 'Čekam do'];
+  if (kind === 'thing') {
+    // İçecekte ölçü kalıbı ("Čaša ___.") bankanın yanında, yarı yarıya gelsin diye bankayla eşit ağırlıkta.
+    const measure = DRINK_MEASURES[word.id];
+    const bank = [...GENITIVE_FRAMES_BY_KIND.thing];
+    return measure ? [...bank, ...bank.map(() => `${measure} ___.`)] : bank;
   }
+  const preposition = kind === 'place' ? originPreposition(word.id) : '';
+  return GENITIVE_FRAMES_BY_KIND[kind].map((frame) => withPreposition(frame, preposition));
 }
 
 /** Karışık quizde sorulan genitiv kalıpları: köken, kişi, gün. Yokluk yalnızca konu testinde. */
@@ -671,7 +662,7 @@ function buildGenitiveQuestion(word: VocabularyItem, t: Messages): QuizQuestion 
     word,
     options: shuffle([correctAnswer, ...distractors]),
     correctAnswer,
-    contextSentence: `${frame} ___`,
+    contextSentence: frame,
     explanation: explainGenitive(t, word.serbian, noun),
   };
 }
@@ -699,15 +690,14 @@ export function instrumentalKind(word: VocabularyItem): InstrumentalKind | null 
 export function instrumentalFrames(word: VocabularyItem, kind: InstrumentalKind): string[] {
   switch (kind) {
     case 'person':
-      return ['Idem sa', 'Pričam sa'];
     case 'transport':
-      return ['Idem', 'Putujem'];
+      return [...INSTRUMENTAL_FRAMES_BY_KIND[kind]];
     case 'tool':
-      return [TOOL_FRAMES[word.id]];
+      return [`${TOOL_FRAMES[word.id]} ___.`];
     case 'pairing':
-      return [PAIRING_FRAMES[word.id]];
+      return [`${PAIRING_FRAMES[word.id]} ___.`];
     case 'position':
-      return [POSITION_FRAMES[word.id]];
+      return [`${POSITION_FRAMES[word.id]} ___.`];
   }
 }
 
@@ -740,7 +730,7 @@ function buildInstrumentalQuestion(word: VocabularyItem, t: Messages): QuizQuest
     word,
     options: shuffle([correctAnswer, ...distractors]),
     correctAnswer,
-    contextSentence: `${frame} ___`,
+    contextSentence: frame,
     explanation: explainInstrumental(t, word.serbian, noun),
   };
 }
@@ -762,7 +752,7 @@ export function dativeKind(word: VocabularyItem): DativeKind | null {
 
 /** Sorunun kalıbı: boşluktan önceki kısım. */
 export function dativeFrames(kind: DativeKind): string[] {
-  return kind === 'person' ? [...PERSON_FRAMES] : ['Idem prema'];
+  return kind === 'person' ? [...PERSON_FRAMES] : [...TOWARD_FRAMES];
 }
 
 function buildDativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
@@ -789,7 +779,7 @@ function buildDativeQuestion(word: VocabularyItem, t: Messages): QuizQuestion | 
     word,
     options: shuffle([correctAnswer, ...distractors]),
     correctAnswer,
-    contextSentence: `${frame} ___`,
+    contextSentence: frame,
     explanation: explainDative(t, word.serbian, noun),
   };
 }

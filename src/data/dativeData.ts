@@ -8,8 +8,35 @@
  * belirsiz cümleler kurulmasın.
  */
 
-/** Kişiye yönelen fiil kalıpları: verme, yardım, yazma. Boşluk kalıbın sonuna gelir. */
-export const PERSON_FRAMES = ['Dajem poklon', 'Pomažem', 'Pišem pismo'] as const;
+/**
+ * Datif kalıp bankası (25 Kasım). Kişi: verme, yardım, yazma, gösterme,
+ * teşekkür (boşluk bazen cümle ortasında: "Pokazujem ___ grad."). Yön: prema.
+ */
+export const PERSON_FRAMES = [
+  'Dajem poklon ___.',
+  'Pomažem ___.',
+  'Pišem pismo ___.',
+  'Šaljem poruku ___.',
+  'Kupujem cveće ___.',
+  'Dajem knjigu ___.',
+  'Zahvaljujem ___.',
+  'Verujem ___.',
+  'Pokazujem ___ grad.',
+  'Nosim ___ kafu.',
+] as const;
+
+export const TOWARD_FRAMES = [
+  'Idem prema ___.',
+  'Idemo prema ___.',
+  'Ana ide prema ___.',
+  'Autobus ide prema ___.',
+  'Hodam prema ___.',
+  'Trčim prema ___.',
+  'Polako idemo prema ___.',
+  'Deca trče prema ___.',
+  'Put vodi prema ___.',
+  'Gledam prema ___.',
+] as const;
 
 /** Kişi kategorisi dışında kalan kişi isimleri. */
 export const EXTRA_PERSON_IDS = new Set([
