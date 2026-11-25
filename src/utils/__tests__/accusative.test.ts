@@ -275,6 +275,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   errands_025: 'policiju', errands_026: 'proviziju', errands_027: 'kopiju', errands_028: 'stranku',
   errands_029: 'čekaonicu', errands_030: 'kaznu', errands_031: 'porez', errands_032: 'overu',
   errands_033: 'zakon',
+  // 26 Kasım: feelings (duygular), 45. ünite. Elle yazıldı, kuraldan türetilmedi.
+  feelings_001: 'bes', feelings_002: 'osećanje', feelings_003: 'dosadu', feelings_004: 'želju',
+  feelings_005: 'smeh', feelings_006: 'plač', feelings_007: 'poljubac', feelings_008: 'zagrljaj',
+  feelings_009: 'mržnju', feelings_010: 'zavist', feelings_011: 'ponos', feelings_012: 'sramotu',
+  feelings_013: 'stid', feelings_014: 'hrabrost', feelings_015: 'strpljenje', feelings_016: 'šalu',
+  feelings_017: 'vic', feelings_018: 'zabavu', feelings_019: 'uzbuđenje', feelings_020: 'iznenađenje',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

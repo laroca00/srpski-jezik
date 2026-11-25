@@ -225,6 +225,12 @@ const TRUTH: Record<string, string> = {
   errands_025: 'policiji', errands_026: 'proviziji', errands_027: 'kopiji', errands_028: 'stranci',
   errands_029: 'čekaonici', errands_030: 'kazni', errands_031: 'porezu', errands_032: 'overi',
   errands_033: 'zakonu',
+  // 26 Kasım: feelings (duygular), 45. ünite. Elle yazıldı, kuraldan türetilmedi.
+  feelings_001: 'besu', feelings_002: 'osećanju', feelings_003: 'dosadi', feelings_004: 'želji',
+  feelings_005: 'smehu', feelings_006: 'plaču', feelings_007: 'poljupcu', feelings_008: 'zagrljaju',
+  feelings_009: 'mržnji', feelings_010: 'zavisti', feelings_011: 'ponosu', feelings_012: 'sramoti',
+  feelings_013: 'stidu', feelings_014: 'hrabrosti', feelings_015: 'strpljenju', feelings_016: 'šali',
+  feelings_017: 'vicu', feelings_018: 'zabavi', feelings_019: 'uzbuđenju', feelings_020: 'iznenađenju',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -256,7 +262,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(67);
+    expect(overridden).toHaveLength(68);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

@@ -40,7 +40,8 @@ export type VocabularyCategoryId =
   | 'whereandhow'
   | 'moreverbs'
   | 'descriptions'
-  | 'errands';
+  | 'errands'
+  | 'feelings';
 
 export type VocabularyLevel = 'A1';
 

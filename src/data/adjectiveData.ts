@@ -294,6 +294,38 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   errands_047: { kind: 'thing' }, // Lični
   errands_048: { kind: 'thing' }, // Važeći
   errands_049: { kind: 'thing' }, // Besplatan
+  // 26 Kasım: feelings sıfatları (hepsi insan niteler).
+  feelings_021: { kind: 'person' }, // Zabrinut
+  feelings_022: { kind: 'person' }, // Iznenađen
+  feelings_023: { kind: 'person' }, // Uplašen
+  feelings_024: {
+    kind: 'person',
+    irregular: {
+      f: 'razočarana',
+      n: 'razočarano',
+      noteTr: 'Sıfat-fiil (razočarati → razočaran): a düşmez, razočarana, razočarano. -an ile biten sıfatların çoğundan farklı (srdačan → srdačna).',
+      noteEn: 'A participle (razočarati → razočaran): the a stays, razočarana, razočarano. Unlike most adjectives in -an (srdačan → srdačna).',
+    },
+  }, // Razočaran
+  feelings_025: { kind: 'person' }, // Zbunjen
+  feelings_026: { kind: 'person' }, // Opušten
+  feelings_027: { kind: 'person' }, // Uzbuđen
+  feelings_028: { kind: 'person' }, // Ljubomoran
+  feelings_029: { kind: 'person' }, // Stidljiv
+  feelings_030: { kind: 'person' }, // Nestrpljiv
+  feelings_031: { kind: 'person' }, // Smiren
+  feelings_032: {
+    kind: 'person',
+    irregular: {
+      f: 'pospana',
+      n: 'pospano',
+      noteTr: 'a düşmez: pospan, pospana, pospano (prostran gibi). Ozbiljan → ozbiljna ile karıştırma.',
+      noteEn: 'The a stays: pospan, pospana, pospano (like prostran). Do not mix it up with ozbiljan → ozbiljna.',
+    },
+  }, // Pospan
+  feelings_033: { kind: 'person' }, // Srdačan
+  feelings_034: { kind: 'person' }, // Iskren
+  feelings_035: { kind: 'person' }, // Ozbiljan
 };
 
 export function isAdjective(wordId: string): boolean {

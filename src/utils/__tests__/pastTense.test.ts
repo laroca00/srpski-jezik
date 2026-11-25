@@ -165,6 +165,19 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   errands_043: { mSg: 'štampao', fSg: 'štampala' },
   errands_044: { mSg: 'kopirao', fSg: 'kopirala' },
   errands_045: { mSg: 'proverio', fSg: 'proverila' },
+  // 26 Kasım: feelings fiilleri.
+  feelings_036: { mSg: 'radovao se', fSg: 'radovala se' },
+  feelings_037: { mSg: 'mrzeo', fSg: 'mrzela' },
+  feelings_038: { mSg: 'grlio', fSg: 'grlila' },
+  feelings_039: { mSg: 'ljubio', fSg: 'ljubila' },
+  feelings_040: { mSg: 'smirio se', fSg: 'smirila se' },
+  feelings_041: { mSg: 'iznenadio', fSg: 'iznenadila' },
+  feelings_042: { mSg: 'oprostio', fSg: 'oprostila' },
+  feelings_043: { mSg: 'izvinio se', fSg: 'izvinila se' },
+  feelings_044: { mSg: 'obradovao', fSg: 'obradovala' },
+  feelings_045: { mSg: 'plašio se', fSg: 'plašila se' },
+  feelings_046: { mSg: 'stideo se', fSg: 'stidela se' },
+  feelings_047: { mSg: 'tešio', fSg: 'tešila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
