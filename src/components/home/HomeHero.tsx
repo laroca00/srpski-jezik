@@ -7,11 +7,11 @@ import { LedgePressable } from '@components/common/LedgePressable';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { radius, spacing } from '@design/spacing';
 import { identityGlyph, ledgeOf } from '@design/identity';
-import { darkColors } from '@design/colors';
-import { useThemedStyles } from '@context/ThemeContext';
+import { darkColors, type Colors } from '@design/colors';
+import { useTheme, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { localized } from '@utils/localize';
-import { mixHex } from '@utils/color';
+import { easedFade, mixHex } from '@utils/color';
 import { landmarkForUnit } from '@data/landmarks';
 import type { LessonState, UnitState } from '@/types/lesson';
 
@@ -29,11 +29,64 @@ const PHOTO_ASPECT = 0.78;
 const GLYPH = 112;
 
 /**
- * Kart her iki temada da koyu: referans görsel koyu bir yüzey, fotoğraf gece/gök
- * tonlarında. Bu yüzden metin renkleri temadan değil koyu temanın token'larından
- * gelir (statik `darkColors`, bilinçli istisna).
+ * Kartın renkleri. Koyu temada koyu yüzeyin ünite tonlu hali (referans görsel),
+ * vurgular ünite renginde. Açık temada kart ünite renginin kendisi, yazı ve
+ * vurgular onun üstünde `text.onAccent` (beyaz), düğme beyaz yüzlü. Açık temada
+ * önce de koyu kart (sert durdu), sonra beyaz tonlu kart denendi (sol yarı bomboş
+ * beyaz kaldı); ikisi de sahibin geri bildirimiyle bırakıldı.
+ * `card` opak olmalı: fotoğrafın üstündeki geçiş katmanı bu renge birebir erir.
  */
-const ON_CARD = darkColors.text;
+interface HeroLook {
+  card: string;
+  border: string;
+  text: string;
+  muted: string;
+  /** Harf, dalga, ilerleme dolgusu, "sıradaki" noktası. */
+  accent: string;
+  track: string;
+  buttonFace: string;
+  buttonText: string;
+  /** Fotoğrafın üstündeki renk katmanları: ton ve kart rengi, alfa hex. */
+  photoTone: string;
+  photoWash: string;
+  /** Sol geçişin bittiği yer (fotoğraf alanının genişliğine oranla). */
+  fadeEnd: number;
+}
+
+function heroLook(isDark: boolean, tone: string, colors: Colors): HeroLook {
+  if (isDark) {
+    return {
+      card: mixHex(darkColors.background.surface, tone, 0.16),
+      border: `${tone}55`,
+      text: colors.text.primary,
+      muted: colors.text.secondary,
+      accent: tone,
+      track: `${colors.text.primary}1F`,
+      buttonFace: tone,
+      buttonText: colors.text.onAccent,
+      // Gece fotoğrafının göğü kart renginden koyu: geçiş kartın renginden daha karanlık
+      // bir banda iniyor, gölge gibi okunuyordu. Yıkama fotoğrafı kart rengine yaklaştırır,
+      // daha uzun geçiş kalan farkı yayar.
+      photoTone: '26',
+      photoWash: '66',
+      fadeEnd: 0.8,
+    };
+  }
+  const onTone = colors.text.onAccent;
+  return {
+    card: tone,
+    border: tone,
+    text: onTone,
+    muted: `${onTone}D9`,
+    accent: onTone,
+    track: `${onTone}40`,
+    buttonFace: onTone,
+    buttonText: tone,
+    photoTone: '00',
+    photoWash: '59',
+    fadeEnd: 0.62,
+  };
+}
 
 /**
  * Ana Sayfa'nın öne çıkan kartı (25 Kasım, sahibin referans görselinden, parlama
@@ -45,19 +98,27 @@ const ON_CARD = darkColors.text;
  * ünite, ilerleme ve hap biçimli düğme.
  *
  * Degrade burada bilinçli bir istisna (design.md "degrade yok"): fotoğrafın kartın
- * zeminine erimesi için gerekli; dekor değil, fotoğrafın kenarı.
+ * zeminine erimesi için gerekli; dekor değil, fotoğrafın kenarı. Geçişler kosinüs
+ * eğrili çok duraklı (utils/color.easedFade): iki duraklı doğrusal geçişte kenar
+ * görünüyordu. Fotoğrafın üstünde ünite renginde hafif bir ton, iki renk dünyasını bağlar.
  */
 export function HomeHero({ tone, next, onContinue }: HomeHeroProps) {
   const styles = useThemedStyles(createStyles);
+  const colors = useThemeColors();
+  const { scheme } = useTheme();
   const { t, language } = useLocale();
   const unitIndex = (next ? next.unitState.unit.order : 1) - 1;
   const landmark = landmarkForUnit(unitIndex);
-  const cardColor = mixHex(darkColors.background.surface, tone, 0.16);
+  const isDark = scheme === 'dark';
+  const look = heroLook(isDark, tone, colors);
+  const cardColor = look.card;
+  const sideFade = easedFade(cardColor, 14);
+  const bottomFade = easedFade(cardColor, 8);
   const [size, setSize] = useState({ width: 0, height: 0 });
 
   return (
     <View style={styles.wrapper} onLayout={(event) => setSize(event.nativeEvent.layout)}>
-      <View style={[styles.cardBackground, { backgroundColor: cardColor, borderColor: `${tone}55` }]} />
+      <View style={[styles.cardBackground, { backgroundColor: cardColor, borderColor: look.border }]} />
 
       <View style={styles.photo} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {/* Sağ kenara yaslı, kart yüksekliğinde; taşan sol parça kırpılır (yapı fotoğrafın sağ-ortasında). */}
@@ -66,30 +127,43 @@ export function HomeHero({ tone, next, onContinue }: HomeHeroProps) {
           style={[styles.photoImage, { width: size.height * PHOTO_ASPECT, height: size.height }]}
           resizeMode="cover"
         />
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: `${cardColor}40` }]} />
-        <LinearGradient colors={[cardColor, `${cardColor}00`]} start={{ x: 0, y: 0.5 }} end={{ x: 0.3, y: 0.5 }} style={StyleSheet.absoluteFill} />
-        <LinearGradient colors={[`${cardColor}00`, cardColor]} start={{ x: 0.5, y: 0.86 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: `${tone}${look.photoTone}` }]} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: `${cardColor}${look.photoWash}` }]} />
+        <LinearGradient
+          colors={sideFade.colors as [string, string, ...string[]]}
+          locations={sideFade.locations as [number, number, ...number[]]}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: look.fadeEnd, y: 0.5 }}
+          style={StyleSheet.absoluteFill}
+        />
+        <LinearGradient
+          colors={bottomFade.colors as [string, string, ...string[]]}
+          locations={bottomFade.locations as [number, number, ...number[]]}
+          start={{ x: 0.5, y: 1 }}
+          end={{ x: 0.5, y: 0.7 }}
+          style={StyleSheet.absoluteFill}
+        />
       </View>
 
       <View style={styles.waveLayer} pointerEvents="none">
         <Svg width={size.width} height={size.height}>
-          <Path d={wavePath(size.width, size.height, 0)} stroke={tone} strokeWidth={2} fill="none" strokeOpacity={0.9} />
-          <Path d={wavePath(size.width, size.height, 14)} stroke={tone} strokeWidth={1.5} fill="none" strokeOpacity={0.45} />
+          <Path d={wavePath(size.width, size.height, 0)} stroke={look.accent} strokeWidth={2} fill="none" strokeOpacity={0.9} />
+          <Path d={wavePath(size.width, size.height, 14)} stroke={look.accent} strokeWidth={1.5} fill="none" strokeOpacity={0.45} />
         </Svg>
       </View>
 
-      <Text style={[styles.glyph, { color: tone }]} accessibilityElementsHidden importantForAccessibility="no">
+      <Text style={[styles.glyph, { color: look.accent }]} accessibilityElementsHidden importantForAccessibility="no">
         {identityGlyph(unitIndex)}
       </Text>
 
       {next ? (
-        <NextLesson tone={tone} next={next} onContinue={onContinue} styles={styles} t={t} language={language} />
+        <NextLesson look={look} next={next} onContinue={onContinue} styles={styles} t={t} language={language} />
       ) : (
         <View style={styles.body}>
-          <Text style={styles.title} accessibilityRole="header">
+          <Text style={[styles.title, { color: look.text }]} accessibilityRole="header">
             {t.home.allDone}
           </Text>
-          <Text style={styles.unitText}>{t.home.allDoneBody}</Text>
+          <Text style={[styles.unitText, { color: look.muted }]}>{t.home.allDoneBody}</Text>
         </View>
       )}
     </View>
@@ -107,14 +181,14 @@ function wavePath(width: number, height: number, offset: number): string {
 type Styles = ReturnType<typeof createStyles>;
 
 function NextLesson({
-  tone,
+  look,
   next,
   onContinue,
   styles,
   t,
   language,
 }: {
-  tone: string;
+  look: HeroLook;
   next: NonNullable<HomeHeroProps['next']>;
   onContinue: () => void;
   styles: Styles;
@@ -129,17 +203,17 @@ function NextLesson({
   return (
     <View style={styles.body}>
       <View style={styles.pill}>
-        <View style={[styles.dot, { backgroundColor: darkColors.feedback.success }]} />
-        <Text style={styles.pillText}>{t.units.nextLesson}</Text>
+        <View style={[styles.dot, { backgroundColor: look.accent }]} />
+        <Text style={[styles.pillText, { color: look.text }]}>{t.units.nextLesson}</Text>
       </View>
 
-      <Text style={styles.title} numberOfLines={3} accessibilityRole="header">
+      <Text style={[styles.title, { color: look.text }]} numberOfLines={3} accessibilityRole="header">
         {title}
       </Text>
 
       <View style={styles.unitRow}>
-        <Ionicons name="book-outline" size={18} color={ON_CARD.secondary} />
-        <Text style={styles.unitText} numberOfLines={1}>
+        <Ionicons name="book-outline" size={18} color={look.muted} />
+        <Text style={[styles.unitText, { color: look.muted }]} numberOfLines={1}>
           {t.home.unitLine(unitState.unit.order, unitTitle)}
         </Text>
       </View>
@@ -149,16 +223,16 @@ function NextLesson({
         accessible
         accessibilityLabel={t.home.heroProgress(unitState.completedCount, unitState.totalCount)}
       >
-        <Text style={styles.progressText}>{t.home.heroProgress(unitState.completedCount, unitState.totalCount)}</Text>
-        <View style={styles.track}>
-          <View style={[styles.fill, { backgroundColor: tone, width: `${Math.round(unitState.ratio * 100)}%` }]} />
+        <Text style={[styles.progressText, { color: look.text }]}>{t.home.heroProgress(unitState.completedCount, unitState.totalCount)}</Text>
+        <View style={[styles.track, { backgroundColor: look.track }]}>
+          <View style={[styles.fill, { backgroundColor: look.accent, width: `${Math.round(unitState.ratio * 100)}%` }]} />
         </View>
       </View>
 
       <LedgePressable
         onPress={onContinue}
-        faceColor={tone}
-        ledgeColor={ledgeOf(tone)}
+        faceColor={look.buttonFace}
+        ledgeColor={ledgeOf(look.buttonFace)}
         borderRadius={radius.full}
         depth={4}
         style={styles.button}
@@ -166,15 +240,15 @@ function NextLesson({
         accessibilityRole="button"
         accessibilityLabel={t.units.nextLessonA11y(title)}
       >
-        <Ionicons name="play" size={18} color={darkColors.text.onAccent} />
-        <Text style={styles.buttonText}>{action}</Text>
-        <Ionicons name="arrow-forward" size={18} color={darkColors.text.onAccent} />
+        <Ionicons name="play" size={18} color={look.buttonText} />
+        <Text style={[styles.buttonText, { color: look.buttonText }]}>{action}</Text>
+        <Ionicons name="arrow-forward" size={18} color={look.buttonText} />
       </LedgePressable>
     </View>
   );
 }
 
-function createStyles() {
+function createStyles(colors: Colors) {
   return {
     wrapper: {},
     cardBackground: {
@@ -187,15 +261,16 @@ function createStyles() {
       borderWidth: 1,
     },
     // Fotoğraf sağ yarıda; sağ köşeler kartla aynı yuvarlaklıkta.
+    // Çerçevenin 1 px içinde: fotoğraf kartın kenar çizgisini örtmesin.
     photo: {
       position: 'absolute' as const,
-      top: 0,
-      right: 0,
-      bottom: 0,
-      width: '60%' as const,
+      top: 1,
+      right: 1,
+      bottom: 1,
+      width: '66%' as const,
       overflow: 'hidden' as const,
-      borderTopRightRadius: CARD_RADIUS,
-      borderBottomRightRadius: CARD_RADIUS,
+      borderTopRightRadius: CARD_RADIUS - 1,
+      borderBottomRightRadius: CARD_RADIUS - 1,
     },
     photoImage: { position: 'absolute' as const, top: 0, right: 0 },
     waveLayer: {
@@ -218,26 +293,26 @@ function createStyles() {
     body: { gap: spacing.md, padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.xl },
     pill: { alignSelf: 'flex-start' as const, flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
     dot: { width: 8, height: 8, borderRadius: 4 },
-    pillText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: ON_CARD.primary },
+    pillText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
     title: {
       fontFamily: fontFamily.display,
       fontSize: fontSize.display,
       lineHeight: lineHeight.display,
-      color: ON_CARD.primary,
+      color: colors.text.primary,
       maxWidth: '60%' as const,
     },
     unitRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
-    unitText: { flexShrink: 1, fontFamily: fontFamily.regular, fontSize: fontSize.body, lineHeight: lineHeight.body, color: ON_CARD.secondary },
+    unitText: { flexShrink: 1, fontFamily: fontFamily.regular, fontSize: fontSize.body, lineHeight: lineHeight.body, color: colors.text.secondary },
     // Sayaç çubuğun üstünde, ikisi de kartın sol yarısında: fotoğrafın aydınlık cephesine binmesin.
     progressRow: { gap: spacing.xs, marginTop: spacing.xs, maxWidth: '56%' as const },
     track: {
       height: 8,
       borderRadius: 4,
-      backgroundColor: `${ON_CARD.primary}1F`,
+      backgroundColor: `${colors.text.primary}1F`,
       overflow: 'hidden' as const,
     },
     fill: { height: 8, borderRadius: 4 },
-    progressText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: ON_CARD.primary, fontVariant: ['tabular-nums' as const] },
+    progressText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary, fontVariant: ['tabular-nums' as const] },
     buttonWrap: { alignSelf: 'flex-start' as const, marginTop: spacing.xs },
     button: {
       minHeight: 52,
@@ -247,6 +322,6 @@ function createStyles() {
       gap: spacing.sm,
       paddingHorizontal: spacing.xl,
     },
-    buttonText: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: darkColors.text.onAccent },
+    buttonText: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.text.onAccent },
   };
 }
