@@ -19,12 +19,18 @@ interface HomeHeroProps {
   onContinue: () => void;
 }
 
+/** Bundan fazla dersi olan ünitede parçalar okunmayacak kadar incelir; düz çubuğa dönülür. */
+const MAX_SEGMENTS = 12;
+
 /**
  * Ana Sayfa'nın tepesi: ekranın tek dolu renkli bloğu, kenardan kenara ve durum
- * çubuğunun altına kadar. Zemin sıradaki ünitenin kilim rengi, köşeden ünitenin
- * harfi taşar. Blok bilgi taşır (selam, ders, ünite ilerlemesi); basılan tek şey
- * eşikli "Devam et" düğmesi. Eskiden bütün kart basılıyordu ve selam kartın
- * dışında, düz zeminde kalıyordu: ekranın ilk bakışı iki ayrı parçaya bölünüyordu.
+ * çubuğunun altına kadar. Zemin sıradaki ünitenin kilim rengi.
+ *
+ * 25 Kasım revizyonu: büyük selam başlıkla yarışıyordu; selam, tarih ve
+ * "Sıradaki ders" etiketi küçük soluk satırlar, tek iri yazı ders başlığı. Ünitenin
+ * harfi köşeden kesik taşıyor ve düğmenin arkasına giriyordu, kırık bir şekil gibi
+ * okunuyordu: artık sağ üstte bütün duruyor. İlerleme ders sayısı kadar parça.
+ * Düğme boydan boya kalas değil, içeriği kadar.
  */
 export function HomeHero({ date, greeting, next, onContinue }: HomeHeroProps) {
   const colors = useThemeColors();
@@ -36,11 +42,15 @@ export function HomeHero({ date, greeting, next, onContinue }: HomeHeroProps) {
 
   return (
     <View style={[styles.hero, { backgroundColor: tone, paddingTop: insets.top + spacing.lg }]}>
-      <Text style={styles.glyph} accessibilityElementsHidden importantForAccessibility="no">
+      <Text
+        style={[styles.glyph, { top: insets.top + spacing.xs }]}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      >
         {identityGlyph(order - 1)}
       </Text>
-      <Text style={styles.date}>{date}</Text>
-      <Text style={styles.greeting} accessibilityRole="header">
+      <Text style={styles.meta}>{date}</Text>
+      <Text style={styles.greeting} numberOfLines={1}>
         {greeting}
       </Text>
 
@@ -48,7 +58,9 @@ export function HomeHero({ date, greeting, next, onContinue }: HomeHeroProps) {
         <NextLesson tone={tone} next={next} onContinue={onContinue} styles={styles} t={t} language={language} />
       ) : (
         <View style={styles.block}>
-          <Text style={styles.title}>{t.home.allDone}</Text>
+          <Text style={styles.title} accessibilityRole="header">
+            {t.home.allDone}
+          </Text>
           <Text style={styles.meta}>{t.home.allDoneBody}</Text>
         </View>
       )}
@@ -78,26 +90,36 @@ function NextLesson({
   const title = localized(lessonState.lesson, 'title', language);
   const unitTitle = localized(unitState.unit, 'title', language);
   const action = lessonState.level > 0 ? t.home.continueLesson : t.home.startLesson;
+  const total = unitState.totalCount;
+  const segmented = total > 0 && total <= MAX_SEGMENTS;
 
   return (
     <View style={styles.block}>
-      <Text style={styles.label}>{t.units.nextLesson}</Text>
-      <Text style={styles.title} numberOfLines={2}>
+      <Text style={styles.meta}>{t.units.nextLesson}</Text>
+      <Text style={styles.title} numberOfLines={2} accessibilityRole="header">
         {title}
       </Text>
-      <Text style={styles.meta} numberOfLines={1}>
+      <Text style={styles.unitLine} numberOfLines={1}>
         {t.home.unitLine(unitState.unit.order, unitTitle)}
       </Text>
 
       <View
         style={styles.progressRow}
         accessible
-        accessibilityLabel={t.home.heroProgress(unitState.completedCount, unitState.totalCount)}
+        accessibilityLabel={t.home.heroProgress(unitState.completedCount, total)}
       >
-        <View style={styles.track}>
-          <View style={[styles.fill, { width: `${Math.round(unitState.ratio * 100)}%` }]} />
-        </View>
-        <Text style={styles.progressText}>{t.home.heroProgress(unitState.completedCount, unitState.totalCount)}</Text>
+        {segmented ? (
+          <View style={styles.segments}>
+            {Array.from({ length: total }, (_, index) => (
+              <View key={index} style={[styles.segment, index < unitState.completedCount && styles.segmentDone]} />
+            ))}
+          </View>
+        ) : (
+          <View style={styles.track}>
+            <View style={[styles.fill, { width: `${Math.round(unitState.ratio * 100)}%` }]} />
+          </View>
+        )}
+        <Text style={styles.progressText}>{t.home.heroProgress(unitState.completedCount, total)}</Text>
       </View>
 
       <LedgePressable
@@ -127,22 +149,25 @@ function createStyles(colors: Colors) {
       borderBottomLeftRadius: radius.xl,
       borderBottomRightRadius: radius.xl,
       overflow: 'hidden' as const,
-      gap: spacing.xs,
     },
     glyph: {
       position: 'absolute' as const,
-      right: -spacing.lg,
-      bottom: -spacing['2xl'],
+      right: spacing.lg,
       fontFamily: fontFamily.display,
-      fontSize: 240,
-      lineHeight: 260,
+      fontSize: 148,
+      lineHeight: 168,
       color: onAccent,
-      opacity: 0.12,
+      opacity: 0.14,
     },
-    date: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, lineHeight: lineHeight.caption, color: onAccent, opacity: 0.85 },
-    greeting: { fontFamily: fontFamily.display, fontSize: fontSize.heading2, lineHeight: lineHeight.heading2, color: onAccent },
-    block: { marginTop: spacing.lg, gap: spacing.xs },
-    label: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, lineHeight: lineHeight.caption, color: onAccent, opacity: 0.85 },
+    greeting: {
+      fontFamily: fontFamily.semiBold,
+      fontSize: fontSize.body,
+      lineHeight: lineHeight.body,
+      color: onAccent,
+      opacity: 0.85,
+      maxWidth: '62%' as const,
+    },
+    block: { marginTop: spacing.xl, gap: spacing.xs },
     title: {
       fontFamily: fontFamily.display,
       fontSize: fontSize.display,
@@ -150,19 +175,23 @@ function createStyles(colors: Colors) {
       color: onAccent,
       maxWidth: '88%' as const,
     },
-    meta: { fontFamily: fontFamily.regular, fontSize: fontSize.body, lineHeight: lineHeight.body, color: onAccent, opacity: 0.9 },
-    progressRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm, marginTop: spacing.md },
-    track: { flexShrink: 1, flexGrow: 1, height: 6, borderRadius: 3, backgroundColor: `${onAccent}40`, overflow: 'hidden' as const },
+    meta: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, lineHeight: lineHeight.caption, color: onAccent, opacity: 0.85 },
+    unitLine: { fontFamily: fontFamily.regular, fontSize: fontSize.body, lineHeight: lineHeight.body, color: onAccent, opacity: 0.9 },
+    progressRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md, marginTop: spacing.md },
+    segments: { flexDirection: 'row' as const, flexGrow: 1, flexShrink: 1, gap: spacing.xs },
+    segment: { flexGrow: 1, flexShrink: 1, flexBasis: 0, height: 6, borderRadius: 3, backgroundColor: `${onAccent}33` },
+    segmentDone: { backgroundColor: onAccent },
+    track: { flexShrink: 1, flexGrow: 1, height: 6, borderRadius: 3, backgroundColor: `${onAccent}33`, overflow: 'hidden' as const },
     fill: { height: 6, borderRadius: 3, backgroundColor: onAccent },
     progressText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: onAccent, fontVariant: ['tabular-nums' as const] },
-    buttonWrap: { marginTop: spacing.lg },
+    buttonWrap: { marginTop: spacing.lg, alignSelf: 'flex-start' as const },
     button: {
       minHeight: 52,
       flexDirection: 'row' as const,
       alignItems: 'center' as const,
       justifyContent: 'center' as const,
       gap: spacing.sm,
-      paddingHorizontal: spacing.lg,
+      paddingHorizontal: spacing.xl,
     },
     buttonText: { fontFamily: fontFamily.bold, fontSize: fontSize.body },
   };
