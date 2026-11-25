@@ -126,3 +126,13 @@ Doğrudan Play Faturalandırma, `expo-iap` (v6, OpenIAP). RevenueCat ve sunucu y
 9 yol, 40 başarım (`utils/achievementTracks.ts`): quiz, bilinen kelime, en uzun seri, kusursuz quiz, kategori ustalığı, ders, XP, çalışılan gün, kelime defteri. Her yolda 3-5 aşama (Bronz, Gümüş, Altın, Elmas, Efsane); her aşama ayrı kimlikle `unlocked_achievement` tablosuna yazılır, şema değişmedi. İlk sürümün 6 kimliği yolların aşaması olarak korundu. Güncelleme sonrası ilk senkron sessiz (`achievements.tiers.backfilled`): eski kullanıcı geçmişten onlarca aşamayı birden kutlamasın. İstatistik ekranı yol başına tek satır (rozet, aşama noktaları, sıradakine ilerleme). Kayıt tutulmayan etkinlikler (mini oyunlar, hata defterinden düzeltme) henüz yol değil; kayıt eklenince yol olur.
 
 Ekleme (24 Kasım, ikinci adım): 10. yol "Oyun" (mini oyun sayısı; `gameStatsService` sayaçları settings'te, quiz geçmişine yazılmaz) ve 5 gizli başarım (`HIDDEN`: gece kuşu 00-04, erkenci 05-07, hafta sonu cumartesi + ertesi pazar, Kiril tercihi, 10/10 oyun). Gizliler İstatistik'te "???" olarak durur, koşul söylenmez. Mini oyun bitince `completeActivity()` çağrılır: gün seriye sayılır ve başarımlar kontrol edilir.
+
+## Bildirim kutusu (25 Kasım)
+
+Ana Sayfa'daki zil bildirim kutusunu açar (`components/home/InboxSheet.tsx`, alt sayfa). Sahibin isteği: zil doğrudan bir ayara gitmesin, uygulamadaki her şeyin bildirimi tek kutuya düşsün, bugünün hatırlatıcıları da orada görünsün.
+
+- **Yeni tablo yok:** kutu her açılışta mevcut veriden kurulur (`utils/inbox.buildInbox`, saf ve testli; `services/inboxService.getInbox`). Kalıcı olan tek şey `inbox.lastSeen` ayarı: okunmamış sayısı ve zildeki nokta buna göre.
+- **İçerik:** bugünün hatırlatıcısı (bildirimi kuran `planReminders` ile aynı metin; saati gelmediyse "Bugün 20:00'da hatırlatacağım", geçtiyse "20:00'da gönderildi"), hedef tamam / seri bugün bekliyor (birbirini dışlar), tekrar bekleyen kelimeler, haftalık özet (pazar ve pazartesi), son 14 günde açılan başarımlar.
+- Gün başına tarihlenen durum satırları (tekrar, seri, hedef, haftalık) her yeni gün bir kez okunmamış sayılır.
+- Satıra basınca ilgili ekran açılır; en altta Hatırlatıcı ayarları satırı (kapalıysa "Hatırlatıcı kapalı" diye çağırır).
+- Bilinçli olarak yok: gerçek push geçmişi (expo-notifications teslim edilen bildirimleri uygulama kapalıyken kaydetmez), sunucudan gelen duyurular (Supabase sonrası).

@@ -165,6 +165,18 @@ export async function getAchievementTracks(): Promise<TrackProgress[]> {
   return trackProgress(metrics, new Set(unlockedRecords.keys()));
 }
 
+/**
+ * Kalıcı olarak açılmış başarımlar ve açılma tarihleri; koşulları yeniden
+ * hesaplamaz (bildirim kutusu her odakta okur, snapshot pahalı).
+ */
+export async function getUnlockedAchievements(): Promise<{ achievement: Achievement; unlockedAt: Date }[]> {
+  const records = await getUnlockedRecords();
+  return ACHIEVEMENTS.flatMap((achievement) => {
+    const unlockedAt = records.get(achievement.id);
+    return unlockedAt ? [{ achievement, unlockedAt }] : [];
+  });
+}
+
 /** Ana sayfadaki banner için: EN SON açılmış başarım (tarihi olanlar arasında en yeni). */
 export async function getFeaturedUnlockedAchievement(): Promise<Achievement | null> {
   const progress = await getAchievementProgress();

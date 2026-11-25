@@ -10,15 +10,18 @@ import type { Colors } from '@design/colors';
 interface HomeHeaderProps {
   date: string;
   greeting: string;
-  onReminders: () => void;
+  /** Okunmamış bildirim sayısı: >0 ise zilin üstünde nokta. */
+  unread: number;
+  onOpenInbox: () => void;
 }
 
 /**
  * Ana Sayfa'nın en üst satırı, hero kartının dışında düz zeminde: tarih + selam,
- * sağda hatırlatıcı ayarına giden zil. Ünite harfi karosu sahibin isteğiyle kalktı. Zil süs değil,
- * Ayarlar > Hatırlatıcı'yı açar.
+ * sağda zil. Ünite harfi karosu sahibin isteğiyle kalktı. Zil bildirim kutusunu
+ * açar (InboxSheet); 25 Kasım'a kadar doğrudan Ayarlar > Hatırlatıcı'ya gidiyordu,
+ * sahip her şeyin bildiriminin tek kutuda toplanmasını istedi.
  */
-export function HomeHeader({ date, greeting, onReminders }: HomeHeaderProps) {
+export function HomeHeader({ date, greeting, unread, onOpenInbox }: HomeHeaderProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const { t } = useLocale();
@@ -36,14 +39,15 @@ export function HomeHeader({ date, greeting, onReminders }: HomeHeaderProps) {
       <Pressable
         onPress={() => {
           tapFeedback();
-          onReminders();
+          onOpenInbox();
         }}
         style={({ pressed }) => [styles.bell, pressed && styles.bellPressed]}
         hitSlop={4}
         accessibilityRole="button"
-        accessibilityLabel={t.home.remindersA11y}
+        accessibilityLabel={t.inbox.bellA11y(unread)}
       >
         <Ionicons name="notifications-outline" size={22} color={colors.text.primary} />
+        {unread > 0 ? <View style={styles.dot} /> : null}
       </Pressable>
     </View>
   );
@@ -68,5 +72,17 @@ function createStyles(colors: Colors) {
       justifyContent: 'center' as const,
     },
     bellPressed: { opacity: 0.7 },
+    // Okunmamış noktası: zilin sağ üstünde, zemin rengiyle çerçeveli (zilin çizgisinden ayrılsın).
+    dot: {
+      position: 'absolute' as const,
+      top: 10,
+      right: 11,
+      width: 10,
+      height: 10,
+      borderRadius: 5,
+      backgroundColor: colors.brand.primary,
+      borderWidth: 2,
+      borderColor: colors.background.surface,
+    },
   };
 }

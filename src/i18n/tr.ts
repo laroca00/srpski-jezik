@@ -97,7 +97,6 @@ export const tr = {
   home: {
     wordOfDay: 'Günün kelimesi',
     greetingWithName: (greeting: string, name: string) => `${greeting}, ${name}`,
-    remindersA11y: 'Hatırlatıcılar',
     subtitle: 'Sırpça öğrenmeye devam et',
     dailyGoal: 'Günlük hedef',
     dailyGoalDone: 'Günlük hedef tamam',
@@ -739,6 +738,29 @@ export const tr = {
         expired: 'Bu kodun süresi dolmuş.',
       },
     },
+  },
+
+  inbox: {
+    title: 'Bildirimler',
+    bellA11y: (unread: number) => (unread > 0 ? `Bildirimler, ${unread} yeni` : 'Bildirimler'),
+    close: 'Kapat',
+    today: 'Bugün',
+    earlier: 'Daha önce',
+    empty: 'Şimdilik yeni bir şey yok. Hatırlatıcıların, başarımların ve tekrar zamanın burada görünür.',
+    reminderUpcoming: (time: string) => `Bugün ${time}'da hatırlatacağım.`,
+    reminderSent: (time: string) => `${time}'da gönderildi.`,
+    reminderOffTitle: 'Hatırlatıcı kapalı',
+    reminderOffBody: 'Her gün seçtiğin saatte kalan kelimeleri hatırlatayım mı?',
+    reminderSettings: 'Hatırlatıcı ayarları',
+    goalDoneTitle: 'Günlük hedef tamam',
+    goalDoneBody: (goal: number) => `Bugün ${goal} kelimeyi bitirdin. Yarın görüşürüz.`,
+    streakRiskTitle: (streak: number) => `${streak} günlük serin bugün bekliyor`,
+    streakRiskBody: 'Bugün bir ders ya da tekrar yaparsan seri devam eder.',
+    reviewTitle: (count: number) => `${count} kelime tekrar bekliyor`,
+    reviewBody: 'Unutmadan önce birkaç dakikalık tekrar.',
+    weeklyTitle: 'Haftalık özetin hazır',
+    weeklyBody: 'Bu hafta neler öğrendiğine bak.',
+    achievementTitle: (title: string) => `Başarım açıldı: ${title}`,
   },
 
   progress: {
