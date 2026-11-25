@@ -82,6 +82,12 @@ const NOUN_IDS_IN_NUMBERS = new Set([
   'numbers_030', // Trenutak
 ]);
 
+/**
+ * errands (resmî işler, 25 Kasım) karışık kategori: 33 isim, 12 fiil, 4 sıfat, 1 zarf.
+ * Yalnızca isimler (errands_001-033) alınır.
+ */
+const NOUN_IDS_IN_ERRANDS = new Set(Array.from({ length: 33 }, (_, index) => `errands_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -276,6 +282,8 @@ const ANIMATE_IDS = new Set([
   ...['045', '046'].map((n) => `furniture_${n}`), // stanar, stanodavac
   ...['043', '046', '047'].map((n) => `household_${n}`), // majstor, domaćin, gost
   ...['026', '028', '029', '031', '032', '033', '036'].map((n) => `life_${n}`), // mladić, momak, rođak, ujak, stric, unuk, suprug
+  'errands_013', // Službenik
+  'errands_022', // Kurir
 ]);
 
 /**
@@ -299,6 +307,8 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   furniture_046: 'stanodavca', // kayan a
   life_019: 'Novu godinu', // sıfat da çekilir
   life_028: 'momka', // kayan a
+  // 25 Kasım: resmî işler
+  errands_005: 'ličnu kartu', // sıfat da çekilir
 };
 
 /**
@@ -375,6 +385,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   life_028: 'momku', // kayan a
   life_030: 'tetki', // -tk-: ses değişimi yok
   life_049: 'početku', // kayan a
+  errands_005: 'ličnoj karti', // sıfat da çekilir
 };
 
 /**
@@ -435,6 +446,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   life_019: 'Nove godine', // sıfat da çekilir
   life_028: 'momka', // kayan a
   life_049: 'početka', // kayan a
+  errands_005: 'lične karte', // sıfat da çekilir
 };
 
 /**
@@ -502,6 +514,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   life_019: 'Novom godinom', // sıfat da çekilir
   life_028: 'momkom', // kayan a
   life_049: 'početkom', // kayan a
+  errands_005: 'ličnom kartom', // sıfat da çekilir
 };
 
 function isNoun(wordId: string, category: string): boolean {
@@ -510,7 +523,8 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_NUMBERS.has(wordId) ||
     NOUN_IDS_IN_ADJECTIVES.has(wordId) ||
     NOUN_IDS_IN_SITUATIONS.has(wordId) ||
-    NOUN_IDS_IN_WEATHER.has(wordId)
+    NOUN_IDS_IN_WEATHER.has(wordId) ||
+    NOUN_IDS_IN_ERRANDS.has(wordId)
   );
 }
 

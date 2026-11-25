@@ -223,6 +223,16 @@ const TRUTH: Record<string, string> = {
   life_041: 'šanse', life_042: 'prilike', life_043: 'problema', life_044: 'rešenja',
   life_045: 'greške', life_046: 'izbora', life_047: 'razloga', life_048: 'promene',
   life_049: 'početka', life_050: 'sećanja',
+  // 25 Kasım: errands (resmî işler), 44. ünite. Elle yazıldı, kuraldan türetilmedi.
+  errands_001: 'opštine', errands_002: 'šaltera', errands_003: 'formulara', errands_004: 'potpisa',
+  errands_005: 'lične karte', errands_006: 'uplatnice', errands_007: 'pisma', errands_008: 'koverte',
+  errands_009: 'blagajne', errands_010: 'dokumenta', errands_011: 'zahteva', errands_012: 'pečata',
+  errands_013: 'službenika', errands_014: 'službenice', errands_015: 'kredita', errands_016: 'takse',
+  errands_017: 'roka', errands_018: 'ambasade', errands_019: 'dozvole', errands_020: 'osiguranja',
+  errands_021: 'pošiljke', errands_022: 'kurira', errands_023: 'potvrde', errands_024: 'iznosa',
+  errands_025: 'policije', errands_026: 'provizije', errands_027: 'kopije', errands_028: 'stranke',
+  errands_029: 'čekaonice', errands_030: 'kazne', errands_031: 'poreza', errands_032: 'overe',
+  errands_033: 'zakona',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

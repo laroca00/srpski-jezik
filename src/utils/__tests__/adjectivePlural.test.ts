@@ -38,6 +38,7 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Odrastao: 'odrasli', Veseo: 'veseli', Divan: 'divni', Strašan: 'strašni', Čudan: 'čudni', Slavan: 'slavni',
   Radostan: 'radosni', Suv: 'suvi', Oštar: 'oštri', Okrugao: 'okrugli', Ceo: 'celi', Ukusan: 'ukusni',
   Koristan: 'korisni', Lenj: 'lenji',
+  Hitan: 'hitni', Lični: 'lični', Važeći: 'važeći', Besplatan: 'besplatni',
 };
 
 /**

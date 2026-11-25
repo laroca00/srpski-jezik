@@ -38,6 +38,8 @@ const FUSED_JA: Record<string, string> = {
   Ponoviti: 'ponoviću', Probati: 'probaću', Pokušati: 'pokušaću', 'Desiti se': 'desiću se', Trebati: 'trebaću',
   'Sviđati se': 'sviđaću se', 'Dopadati se': 'dopadaću se', Nedostajati: 'nedostajaću', Kasniti: 'kasniću', Žuriti: 'žuriću',
   'Bojati se': 'bojaću se', Brinuti: 'brinuću', 'Ljutiti se': 'ljutiću se', Zvoniti: 'zvoniću', Kucati: 'kucaću',
+  Platiti: 'platiću', Potpisati: 'potpisaću', Popuniti: 'popuniću', Predati: 'predaću', Vratiti: 'vratiću', Zakazati: 'zakazaću',
+  Overiti: 'overiću', Primiti: 'primiću', Uplatiti: 'uplatiću', Štampati: 'štampaću', Kopirati: 'kopiraću', Proveriti: 'proveriću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

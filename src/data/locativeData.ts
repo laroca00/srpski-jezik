@@ -34,6 +34,9 @@ export const NA_PLACE_IDS = new Set([
   'technology_035', // Tavan
   'technology_036', // Balkon
   'furniture_043', // Sprat: na spratu (23 Kasım)
+  // 44. ünite: gişeler "na" alır (na šalteru, na blagajni).
+  'errands_002', // Šalter
+  'errands_009', // Blagajna
 ]);
 
 export type LocativePreposition = 'u' | 'na';
@@ -63,6 +66,8 @@ export const SITUATION_PLACE_IDS = new Set([
   // 37. ünite: odalar ve katlar (u trpezariji, u predsoblju, na spratu, u prizemlju). Dnevna / spavaća
   // soba iki kelimelik, hâl sorularına girmez (şıklar tek kelime varsayıyor); biçimleri nounData'da.
   ...['003', '004', '043', '044'].map((n) => `furniture_${n}`),
+  // 44. ünite (25 Kasım): opština, šalter, blagajna, ambasada, policija, čekaonica.
+  ...['001', '002', '009', '018', '025', '029'].map((n) => `errands_${n}`),
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */

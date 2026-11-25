@@ -26,6 +26,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('furniture', ['045', '046']),
   ...ids('household', ['043', '045', '046', '047']),
   ...ids('life', ['026', '027', '028', '029', '030', '031', '032', '033', '034', '035', '036']),
+  // 44. ünite (25 Kasım): memur, memure, kurye, başvuru sahibi.
+  ...ids('errands', ['013', '014', '022', '028']),
 ]);
 
 /**
@@ -54,6 +56,9 @@ export const NEW_THING_IDS = new Set([
   ...ids('furniture', ['032', '033', '034', '035', '036', '037', '038', '039', '040']),
   ...ids('household', ['002', '003', '004', '009', '010', '011', '012', '017', '018', '020', '025', '026']),
   ...ids('household', ['027', '028', '029', '030', '032', '033', '034']),
+  // 44. ünite: yalnızca satın alınabilenler (koverta, uplatnica). Öteki belgeler konu:
+  // "Kupujem dokument / potvrdu" saçma olurdu.
+  ...ids('errands', ['006', '008']),
 ]);
 
 /**
@@ -70,6 +75,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('furniture', ['047', '048']),
   'household_048', // Obaveza
   ...ids('life', ['001', '002', '006', '009', '010', '011', '013', '014', '016', '020', '022', '023', '024', '037', '039', '040', '043', '048']),
+  // 44. ünite: formular, pismo, dokument, kredit, potvrda, kopija, kazna, porez, zakon, osiguranje, pošiljka.
+  ...ids('errands', ['003', '007', '010', '015', '020', '021', '023', '027', '030', '031', '033']),
 ]);
 
 /**

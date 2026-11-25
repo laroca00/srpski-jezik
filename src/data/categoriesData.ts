@@ -460,6 +460,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Başarılı, rahat, hazır, gururlu, özel, tehlikeli, kullanışlı',
     description_en: 'Successful, comfortable, ready, proud, special, dangerous, useful',
   },
+  {
+    // 25 Kasım (2000 kelime planı, 1. A1 partisi): belediye, banka, postane işleri.
+    id: 'errands',
+    name_sr: 'Šalteri i papiri',
+    name_tr: 'Resmî İşler',
+    name_en: 'Errands and Paperwork',
+    icon: 'document-text-outline',
+    color: '#4E6A7A',
+    wordCount: 50,
+    description_tr: 'Belediye, banka, postane: form, imza, ödeme, randevu',
+    description_en: 'Town hall, bank, post office: forms, signatures, payments, appointments',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

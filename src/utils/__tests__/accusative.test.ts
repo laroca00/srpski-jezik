@@ -265,6 +265,16 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   life_041: 'šansu', life_042: 'priliku', life_043: 'problem', life_044: 'rešenje',
   life_045: 'grešku', life_046: 'izbor', life_047: 'razlog', life_048: 'promenu',
   life_049: 'početak', life_050: 'sećanje',
+  // 25 Kasım: errands (resmî işler), 44. ünite. Elle yazıldı, kuraldan türetilmedi.
+  errands_001: 'opštinu', errands_002: 'šalter', errands_003: 'formular', errands_004: 'potpis',
+  errands_005: 'ličnu kartu', errands_006: 'uplatnicu', errands_007: 'pismo', errands_008: 'kovertu',
+  errands_009: 'blagajnu', errands_010: 'dokument', errands_011: 'zahtev', errands_012: 'pečat',
+  errands_013: 'službenika', errands_014: 'službenicu', errands_015: 'kredit', errands_016: 'taksu',
+  errands_017: 'rok', errands_018: 'ambasadu', errands_019: 'dozvolu', errands_020: 'osiguranje',
+  errands_021: 'pošiljku', errands_022: 'kurira', errands_023: 'potvrdu', errands_024: 'iznos',
+  errands_025: 'policiju', errands_026: 'proviziju', errands_027: 'kopiju', errands_028: 'stranku',
+  errands_029: 'čekaonicu', errands_030: 'kaznu', errands_031: 'porez', errands_032: 'overu',
+  errands_033: 'zakon',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

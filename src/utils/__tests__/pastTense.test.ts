@@ -152,6 +152,19 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   moreverbs_048: { mSg: 'ljutio se', fSg: 'ljutila se' },
   moreverbs_049: { mSg: 'zvonio', fSg: 'zvonila' },
   moreverbs_050: { mSg: 'kucao', fSg: 'kucala' },
+  // 25 Kasım: errands fiilleri.
+  errands_034: { mSg: 'platio', fSg: 'platila' },
+  errands_035: { mSg: 'potpisao', fSg: 'potpisala' },
+  errands_036: { mSg: 'popunio', fSg: 'popunila' },
+  errands_037: { mSg: 'predao', fSg: 'predala' },
+  errands_038: { mSg: 'vratio', fSg: 'vratila' },
+  errands_039: { mSg: 'zakazao', fSg: 'zakazala' },
+  errands_040: { mSg: 'overio', fSg: 'overila' },
+  errands_041: { mSg: 'primio', fSg: 'primila' },
+  errands_042: { mSg: 'uplatio', fSg: 'uplatila' },
+  errands_043: { mSg: 'štampao', fSg: 'štampala' },
+  errands_044: { mSg: 'kopirao', fSg: 'kopirala' },
+  errands_045: { mSg: 'proverio', fSg: 'proverila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
