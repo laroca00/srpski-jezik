@@ -23,7 +23,7 @@ import { useLessons } from '@hooks/useLessons';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { spacing } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
-import { identityGlyph, identityTone } from '@design/identity';
+import { identityTone } from '@design/identity';
 import { useLocale } from '@context/LocaleContext';
 import { usePremium } from '@context/PremiumContext';
 import type { Colors } from '@design/colors';
@@ -69,8 +69,6 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         <HomeHeader
           date={t.format.fullDate(now)}
           greeting={profile.name ? t.home.greetingWithName(greeting, profile.name) : greeting}
-          glyph={identityGlyph(unitIndex)}
-          tone={tone}
           onReminders={() => navigation.navigate('SettingsTab', { screen: 'SettingsReminder', initial: false })}
         />
 
