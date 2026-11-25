@@ -332,7 +332,8 @@ describe('datif', () => {
       expect(dativeKind(word('restaurant_001'))).toBe('person');
       expect(dativeKind(word('places_003'))).toBe('toward');
       expect(dativeFrames('person')).toEqual([...PERSON_FRAMES]);
-      expect(dativeFrames('toward')).toEqual(['Idem prema']);
+      expect(dativeFrames('toward')).toContain('Idem prema ___.');
+      expect(dativeFrames('toward').every((frame) => frame.includes('prema ___'))).toBe(true);
       // İş yeri, aile topluluğu, eşya sorulmaz.
       expect(dativeKind(word('jobs_015'))).toBeNull();
       expect(dativeKind(word('family_001'))).toBeNull();

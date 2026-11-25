@@ -336,11 +336,11 @@ describe('instrumental', () => {
     it('kalıp ismin türüne uyar', () => {
       const word = (id: string) => byId(id).word;
       expect(instrumentalKind(word('family_005'))).toBe('person');
-      expect(instrumentalFrames(word('family_005'), 'person')).toEqual(['Idem sa', 'Pričam sa']);
-      expect(instrumentalFrames(word('travel_001'), 'transport')).toEqual(['Idem', 'Putujem']);
-      expect(instrumentalFrames(word('objects_015'), 'tool')).toEqual(['Pišem']);
-      expect(instrumentalFrames(word('food_005'), 'pairing')).toEqual(['Kafa sa']);
-      expect(instrumentalFrames(word('objects_006'), 'position')).toEqual(['Sedimo za']);
+      expect(instrumentalFrames(word('family_005'), 'person')).toEqual(expect.arrayContaining(['Idem sa ___.', 'Pričam sa ___.']));
+      expect(instrumentalFrames(word('travel_001'), 'transport')).toEqual(expect.arrayContaining(['Idem ___.', 'Putujem ___.']));
+      expect(instrumentalFrames(word('objects_015'), 'tool')).toEqual(['Pišem ___.']);
+      expect(instrumentalFrames(word('food_005'), 'pairing')).toEqual(['Kafa sa ___.']);
+      expect(instrumentalFrames(word('objects_006'), 'position')).toEqual(['Sedimo za ___.']);
       expect(instrumentalKind(word('body_001'))).toBeNull();
       expect(instrumentalKind(word('places_001'))).toBeNull();
     });

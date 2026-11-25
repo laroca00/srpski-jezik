@@ -71,3 +71,51 @@ export const NEW_TOPIC_IDS = new Set([
   'household_048', // Obaveza
   ...ids('life', ['001', '002', '006', '009', '010', '011', '013', '014', '016', '020', '022', '023', '024', '037', '039', '040', '043', '048']),
 ]);
+
+/**
+ * Akuzatif kalıp bankası (25 Kasım): türe göre tam cümleler, tek `___`.
+ * Yalnızca şimdiki zaman; `{p}` yerin edatıdır (u / na, lokativle aynı liste:
+ * "Idem u školu" / "Idem na posao"). Yer kalıpları yönü sorar ("Idem u ___"),
+ * lokativin "Ja sam u ___" kalıbıyla karışmasın diye hepsinde hareket fiili var.
+ */
+export const ACCUSATIVE_FRAMES_BY_KIND = {
+  thing: [
+    'Imam ___.',
+    'Vidim ___.',
+    'Tražim ___.',
+    'Kupujem ___.',
+    'Kupujem ___ u prodavnici.',
+    'Danas kupujemo ___.',
+    'Mama kupuje ___.',
+    'Brat ima ___.',
+    'Imamo ___ kod kuće.',
+    'Ana traži ___.',
+    'Sestra vidi ___.',
+  ],
+  person: [
+    'Imam ___.',
+    'Vidim ___.',
+    'Tražim ___.',
+    'Čekam ___.',
+    'Zovem ___.',
+    'Pitam ___.',
+    'Slušam ___.',
+    'Poznajem ___.',
+    'Ana čeka ___.',
+    'Danas vidim ___.',
+  ],
+  place: [
+    'Tražim ___.',
+    'Idem {p} ___.',
+    'Danas idemo {p} ___.',
+    'Svaki dan idem {p} ___.',
+    'Ana ide {p} ___.',
+    'Uveče idemo {p} ___.',
+    'Žurim {p} ___.',
+    'Vodim brata {p} ___.',
+    'Sada dolazim {p} ___.',
+    'Deca idu {p} ___.',
+  ],
+} as const;
+
+export type AccusativeKind = keyof typeof ACCUSATIVE_FRAMES_BY_KIND;

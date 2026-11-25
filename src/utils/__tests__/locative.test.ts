@@ -4,7 +4,7 @@ import { getNounGender } from '@data/nounData';
 import { SITUATION_PLACE_IDS, WORKPLACES, locativePreposition, workersAt } from '@data/locativeData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { UNITS } from '@data/lessonData';
-import { LOCATIVE_QUIZ_MIN_PLACES, generateGrammarQuiz, generateLessonFlow, locativePlaceSubjects } from '@services/quizService';
+import { LOCATIVE_QUIZ_MIN_PLACES, generateGrammarQuiz, generateLessonFlow, locativeFrames } from '@services/quizService';
 import { getMessages } from '@/i18n';
 
 /**
@@ -382,8 +382,9 @@ describe('lokativ', () => {
 
     it('yer ismi kendi edatıyla, öteki isimler "o" ile sorulur', () => {
       for (const question of questions) {
-        const frame = (question.contextSentence ?? '').replace(' ___', '').split(' ');
-        const preposition = frame[frame.length - 1];
+        // Boşluktan hemen önceki kelime edattır ("Gde si? Ja sam u ___.").
+        const before = (question.contextSentence ?? '').split(' ___')[0].split(' ');
+        const preposition = before[before.length - 1];
         const isPlace = question.word.category === 'places' || SITUATION_PLACE_IDS.has(question.word.id) || question.word.tags.includes('place');
         expect([question.word.serbian, preposition]).toEqual([question.word.serbian, isPlace ? locativePreposition(question.word.id) : 'o']);
       }
@@ -397,9 +398,10 @@ describe('lokativ', () => {
 
     it('iş yeri sorusunda orada çalışan meslek özne olabilir ("Pekar radi u ___")', () => {
       // Üretimden örneklemek kararsızdı (40 quizde fırın bu çerçeveyle gelmeyebiliyordu, ~%20).
-      expect(locativePlaceSubjects('jobs_015')).toContain('Pekar radi');
+      const bakeryWord = INITIAL_VOCABULARY.find((item) => item.id === 'jobs_015')!;
+      const allowed = locativeFrames(bakeryWord, 'place');
+      expect(allowed).toContain('Pekar radi u ___.');
       const bakery = questions.filter((question) => question.word.id === 'jobs_015').map((question) => question.contextSentence);
-      const allowed = locativePlaceSubjects('jobs_015').map((subject) => `${subject} u ___`);
       for (const sentence of bakery) expect(allowed).toContain(sentence);
     });
 

@@ -86,3 +86,34 @@ export const WORKPLACES: Record<string, string> = {
 export function workersAt(placeId: string): string[] {
   return Object.keys(WORKPLACES).filter((jobId) => WORKPLACES[jobId] === placeId);
 }
+
+/**
+ * Lokativ kalıp bankası (25 Kasım). Yer kalıpları durmayı anlatır (biti,
+ * čekati, videti se), hiçbiri hareket fiili değil: "Idem u ___" akuzatiftir.
+ * `{p}` yerin edatı (u / na). Konu kalıpları "o + lokativ".
+ */
+export const LOCATIVE_PLACE_FRAMES = [
+  'Ja sam {p} ___.',
+  'Sada smo {p} ___.',
+  'Čekam te {p} ___.',
+  'Mama je {p} ___.',
+  'Ana je sada {p} ___.',
+  'Deca su {p} ___.',
+  'Danas smo {p} ___.',
+  'Vidimo se {p} ___.',
+  'Gde si? Ja sam {p} ___.',
+  'Ceo dan sam {p} ___.',
+] as const;
+
+export const LOCATIVE_TOPIC_FRAMES = [
+  'Pričamo o ___.',
+  'Govorimo o ___.',
+  'Šta misliš o ___?',
+  'Šta znaš o ___?',
+  'Razmišljam o ___.',
+  'Ana priča o ___.',
+  'Mama priča o ___.',
+  'Svi pričaju o ___.',
+  'Čitam o ___.',
+  'Uvek pričaš o ___.',
+] as const;

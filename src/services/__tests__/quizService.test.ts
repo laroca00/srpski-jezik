@@ -375,8 +375,9 @@ describe('quiz soru üretimi', () => {
       }
     });
 
-    it('soru kökü fiil + boşluk, ardından açıklama gelir', () => {
-      expect(questions.every((q) => /^\S+ ___$/.test(q.contextSentence ?? ''))).toBe(true);
+    it('soru kökü tam cümle, tek boşluk; ardından açıklama gelir', () => {
+      // 25 Kasım: tek fiilli "Imam ___" kökü kalıp bankasına döndü; kalıp artık tam cümle.
+      expect(questions.every((q) => (q.contextSentence ?? '').split('___').length === 2 && /[.?]$/.test(q.contextSentence ?? ''))).toBe(true);
       expect(questions.every((q) => (q.explanation ?? '').includes(q.correctAnswer))).toBe(true);
     });
   });
@@ -753,16 +754,19 @@ describe('8-10. ünite kelimeleri', () => {
       const words = INITIAL_VOCABULARY.filter((word) => word.category === category && keep(word));
       const verbs = new Set<string>();
       for (const q of collectQuestions(words, buildQuizOptions(words, 'latin', { language: 'tr' }), 150)) {
-        if (q.type === 'accusative') verbs.add((q.contextSentence ?? '').split(' ')[0]);
+        if (q.type === 'accusative') verbs.add(q.contextSentence ?? '');
       }
-      return [...verbs].sort();
+      return [...verbs];
     };
-    expect(verbsOf('family')).toEqual(['Imam', 'Tražim', 'Vidim']);
-    expect(verbsOf('places')).toEqual(['Tražim']);
-    expect(verbsOf('produce')).toEqual(['Imam', 'Kupujem', 'Tražim', 'Vidim']);
-    expect(verbsOf('jobs', (word) => word.tags.includes('person'))).toEqual(['Imam', 'Tražim', 'Vidim']);
-    expect(verbsOf('jobs', (word) => word.tags.includes('place'))).toEqual(['Tražim']);
-    expect(verbsOf('body', (word) => word.tags.includes('clothes'))).toEqual(['Imam', 'Kupujem', 'Tražim', 'Vidim']);
+    // Kişiye "kupujem", yere "imam / kupujem" denmez; yer kalıpları yön ya da arama.
+    const buys = (sentences: string[]) => sentences.some((sentence) => /\bkupuje(m|mo)?\b/i.test(sentence));
+    expect(buys(verbsOf('family'))).toBe(false);
+    expect(buys(verbsOf('jobs', (word) => word.tags.includes('person')))).toBe(false);
+    expect(buys(verbsOf('produce'))).toBe(true);
+    expect(buys(verbsOf('body', (word) => word.tags.includes('clothes')))).toBe(true);
+    for (const sentence of [...verbsOf('places'), ...verbsOf('jobs', (word) => word.tags.includes('place'))]) {
+      expect([sentence, /^(Tražim ___\.|(.* )?(idem|idemo|ide|idu|žurim|dolazim|vodim brata) (u|na) ___\.)$/i.test(sentence)]).toEqual([sentence, true]);
+    }
   });
 
   it('vücut bölümü ve takvim ismine akuzatif sorulmaz', () => {

@@ -350,10 +350,12 @@ describe('genitiv', () => {
 
     it('kalıp ismin türüne uyar: yokluk, köken, kişi, gün', () => {
       const word = (id: string) => byId(id).word;
-      expect(genitiveFrames(word('food_001'), 'thing')).toEqual(['Nema', 'Nema više']);
-      expect(genitiveFrames(word('food_003'), 'thing')).toContain('Šolja');
-      expect(genitiveFrames(word('places_003'), 'place')).toEqual(['Dolazim iz', 'Vraćam se iz']);
-      expect(genitiveFrames(word('places_004'), 'place')).toEqual(['Dolazim sa', 'Vraćam se sa']);
+      expect(genitiveFrames(word('food_001'), 'thing')).toEqual(expect.arrayContaining(['Nema ___.', 'Nema više ___.']));
+      expect(genitiveFrames(word('food_001'), 'thing').some((frame) => frame.startsWith('Šolja') || frame.startsWith('Čaša'))).toBe(false);
+      expect(genitiveFrames(word('food_003'), 'thing')).toContain('Šolja ___.');
+      expect(genitiveFrames(word('places_003'), 'place')).toEqual(expect.arrayContaining(['Dolazim iz ___.', 'Vraćam se iz ___.']));
+      expect(genitiveFrames(word('places_004'), 'place')).toEqual(expect.arrayContaining(['Dolazim sa ___.', 'Vraćam se sa ___.']));
+      expect(genitiveFrames(word('places_004'), 'place').some((frame) => frame.includes(' iz '))).toBe(false);
       expect(genitiveKind(word('health_001'))).toBe('person');
       expect(genitiveKind(word('calendar_005'))).toBe('day');
       expect(Object.keys(DRINK_MEASURES).every((id) => genitiveKind(word(id)) === 'thing')).toBe(true);
