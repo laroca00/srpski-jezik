@@ -152,7 +152,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Adın ne, nerelisin, nasılsın.',
         descriptionEn: 'What’s your name, where are you from, how are you.',
         kind: 'vocabulary',
-        wordIds: range('greetings', 15, 20),
+        // 26 Kasım (D1): drago mi je, zovem se, kako se zovete eklendi.
+        wordIds: [...range('greetings', 15, 20), ...range('greetings', 24, 26)],
       },
       {
         id: 'u2_l2',
@@ -181,7 +182,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Tanışma kalıpları ve ilk fiiller.',
         descriptionEn: 'Introductions and your first verbs.',
         kind: 'review',
-        wordIds: [...range('greetings', 15, 20), ...range('verbs', 1, 8)],
+        wordIds: [...range('greetings', 15, 20), ...range('greetings', 24, 26), ...range('verbs', 1, 8)],
       },
     ],
   },

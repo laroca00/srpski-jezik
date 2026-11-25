@@ -11,10 +11,10 @@ import type { Lesson } from '@/types/lesson';
  * olan ünitelere uygulanır, madde bitince son üniteye çekilir (geçici izin
  * listesi yerine tek sınır).
  */
-const D1_DONE_THROUGH_UNIT = 1;
+const D1_DONE_THROUGH_UNIT = 2;
 
-/** Ders dışı ama diyalogda kaçınılmaz küçük sözcükler: bağlaç ve özne zamirleri. */
-const FUNCTION_WORDS = new Set(['a', 'i', 'ja', 'ti']);
+/** Ders dışı ama diyalogda kaçınılmaz küçük sözcükler: bağlaçlar (a, i) ve özne zamirleri (u2 çekim dersinde tablo hâlinde). */
+const FUNCTION_WORDS = new Set(['a', 'i', 'ja', 'ti', 'on', 'ona', 'ono', 'mi', 'vi', 'oni', 'one']);
 /** Diyalog kişileri. */
 const NAMES = new Set(['ana', 'marko']);
 
@@ -108,7 +108,13 @@ describe('ders girişi ve mini diyalog (D1)', () => {
   it('diyalog dersin kendi kelimelerinden en az ikisini kullanır', () => {
     for (const lesson of lessons) {
       const text = getLessonIntro(lesson.id)!.dialogue.map((line) => line.serbian.toLowerCase()).join(' ');
-      const used = lesson.wordIds.filter((id) => text.includes(byId.get(id)!.serbian.toLowerCase().replace(/[?.]+$/, '')));
+      const textTokens = new Set(tokens(text));
+      // Kelime ya sözlük biçimiyle (öbekse metinde aynen) ya da çekimli bir biçimiyle geçer.
+      const used = lesson.wordIds.filter((id) => {
+        const word = byId.get(id)!;
+        const headword = tokens(word.serbian).join(' ');
+        return ` ${tokens(text).join(' ')} `.includes(` ${headword} `) || inflectedForms(word).some((form) => textTokens.has(form.form));
+      });
       expect({ lesson: lesson.id, enough: used.length >= 2 }).toEqual({ lesson: lesson.id, enough: true });
     }
   });

@@ -7,7 +7,7 @@
       "name_en": "Greetings",
       "icon": "hand-left-outline",
       "color": "#1C4B3A",
-      "wordCount": 23,
+      "wordCount": 26,
       "description_tr": "Günlük selamlaşma ve kibarlık ifadeleri",
       "description_en": "Everyday greetings and polite phrases"
     },
@@ -498,6 +498,9 @@
     { "id": "greetings_021", "serbian": "Izvini", "turkish": "Pardon, kusura bakma", "english": "Sorry (informal)", "pronunciation": "ˈizʋini", "exampleSerbianFull": "Izvini, ne razumem.", "exampleTurkishFull": "Pardon, anlamıyorum.", "exampleEnglishFull": "Sorry, I don't understand.", "category": "greetings", "level": "A1", "difficulty": 1, "tags": ["greeting", "politeness", "casual"] },
     { "id": "greetings_022", "serbian": "Nema na čemu", "turkish": "Bir şey değil", "english": "Don't mention it", "pronunciation": "ˈnɛma na ˈtʃɛmu", "exampleSerbianFull": "Hvala ti. — Nema na čemu.", "exampleTurkishFull": "Teşekkür ederim. — Bir şey değil.", "exampleEnglishFull": "Thank you. — Don't mention it.", "category": "greetings", "level": "A1", "difficulty": 1, "tags": ["greeting", "politeness"] },
     { "id": "greetings_023", "serbian": "Izvolite", "turkish": "Buyurun", "english": "Here you are", "pronunciation": "izˈʋɔlitɛ", "exampleSerbianFull": "Izvolite, vaša kafa.", "exampleTurkishFull": "Buyurun, kahveniz.", "exampleEnglishFull": "Here you are, your coffee.", "category": "greetings", "level": "A1", "difficulty": 1, "tags": ["greeting", "politeness", "formal"] },
+    { "id": "greetings_024", "serbian": "Drago mi je", "turkish": "Memnun oldum", "english": "Nice to meet you", "pronunciation": "ˈdraɡɔ mi jɛ", "exampleSerbianFull": "Drago mi je, ja sam Marko.", "exampleTurkishFull": "Memnun oldum, ben Marko.", "exampleEnglishFull": "Nice to meet you, I'm Marko.", "category": "greetings", "level": "A1", "difficulty": 1, "tags": ["greeting", "introduction"] },
+    { "id": "greetings_025", "serbian": "Zovem se...", "turkish": "Benim adım...", "english": "My name is...", "pronunciation": "ˈzɔʋɛm sɛ", "exampleSerbianFull": "Zovem se Ana.", "exampleTurkishFull": "Benim adım Ana.", "exampleEnglishFull": "My name is Ana.", "category": "greetings", "level": "A1", "difficulty": 1, "tags": ["greeting", "introduction"] },
+    { "id": "greetings_026", "serbian": "Kako se zovete?", "turkish": "Adınız ne?", "english": "What is your name? (formal)", "pronunciation": "ˈkakɔ sɛ ˈzɔʋɛtɛ", "exampleSerbianFull": "Izvinite, kako se zovete?", "exampleTurkishFull": "Affedersiniz, adınız ne?", "exampleEnglishFull": "Excuse me, what is your name?", "category": "greetings", "level": "A1", "difficulty": 2, "tags": ["greeting", "question", "introduction", "formal"] },
 
     { "id": "verbs_001", "serbian": "Biti", "turkish": "Olmak", "english": "To be", "pronunciation": "ˈbɪti", "exampleSerbianFull": "Ja želim biti lekar.", "exampleTurkishFull": "Ben doktor olmak istiyorum.", "exampleEnglishFull": "I want to be a doctor.", "category": "verbs", "level": "A1", "difficulty": 1, "tags": ["verb", "irregular"] },
     { "id": "verbs_002", "serbian": "Imati", "turkish": "Sahip olmak", "english": "To have", "pronunciation": "ˈɪmati", "exampleSerbianFull": "Ja imam brata.", "exampleTurkishFull": "Benim bir erkek kardeşim var.", "exampleEnglishFull": "I have a brother.", "category": "verbs", "level": "A1", "difficulty": 1, "tags": ["verb", "basic"] },
