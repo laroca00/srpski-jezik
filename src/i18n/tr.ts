@@ -97,6 +97,7 @@ export const tr = {
   home: {
     wordOfDay: 'Günün kelimesi',
     greetingWithName: (greeting: string, name: string) => `${greeting}, ${name}`,
+    remindersA11y: 'Hatırlatıcılar',
     subtitle: 'Sırpça öğrenmeye devam et',
     dailyGoal: 'Günlük hedef',
     dailyGoalDone: 'Günlük hedef tamam',

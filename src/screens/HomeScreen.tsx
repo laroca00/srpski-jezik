@@ -1,7 +1,4 @@
-import { useState } from 'react';
-import { ScrollView, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
-import { useIsFocused } from '@react-navigation/native';
+import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,6 +7,7 @@ import { ScreenContainer } from '@components/layout/ScreenContainer';
 import { Card } from '@components/common/Card';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
 import { HomeHero } from '@components/home/HomeHero';
+import { HomeHeader } from '@components/home/HomeHeader';
 import { ProgressSummaryCard } from '@components/home/ProgressSummaryCard';
 import { ProgressRing } from '@components/home/ProgressRing';
 import { AchievementBanner } from '@components/home/AchievementBanner';
@@ -24,13 +22,15 @@ import { useReviewQueue } from '@hooks/useReviewQueue';
 import { useLessons } from '@hooks/useLessons';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { spacing } from '@design/spacing';
-import { useTheme, useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { identityGlyph, identityTone } from '@design/identity';
 import { useLocale } from '@context/LocaleContext';
 import { usePremium } from '@context/PremiumContext';
 import type { Colors } from '@design/colors';
 
 /**
- * Ekranın tek odağı tepedeki hero (dolu renkli blok: selam + sıradaki ders). Geri kalan her şey düz:
+ * Tepede selam satırı (HomeHeader), altında ekranın tek odağı olan sıradaki ders kartı (HomeHero,
+ * 25 Kasım referans görselinden; eskiden durum çubuğunun altına uzanan dolu blok). Geri kalan her şey düz:
  * seri ve günlük hedef bilgi kartı, tekrar/özet/istatistik tek bir liste grubu.
  * Bölümler sırayla kayarak girmez; hareket yalnızca basmaya cevap verir.
  */
@@ -38,19 +38,7 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const tabBarHeight = useBottomTabBarHeight();
-  const { scheme } = useTheme();
-  const isFocused = useIsFocused();
   const insets = useSafeAreaInsets();
-  // Durum çubuğu hero'nun üstündeyken hero yazısıyla aynı renk (text.onAccent: açık temada
-  // beyaz, koyu temada lacivert); hero kaydırılınca temanın varsayılanına döner.
-  const [heroHeight, setHeroHeight] = useState(0);
-  const [overHero, setOverHero] = useState(true);
-  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    // Hero ölçülmeden gelen ilk olay (içerik yerleşirken) "hero'nun dışındayız" saymasın:
-    // yoksa açılışta hero'nun tepesine sayfa renginde bir bant biniyordu.
-    const next = heroHeight === 0 || event.nativeEvent.contentOffset.y < heroHeight - 48;
-    if (next !== overHero) setOverHero(next);
-  };
   const { items: allWords } = useVocabulary();
   const { stats } = useStatistics();
   const { goal, studiedToday, ratio: goalRatio, isCompleted } = useDailyGoal();
@@ -64,32 +52,35 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   // Pazar ve pazartesi özet "hazır" diye çağrılır; diğer günlerde sade bağlantı.
   const isWeekEnd = now.getDay() === 0 || now.getDay() === 1;
   const nextUnit = nextLesson ? units.find((state) => state.lessons.includes(nextLesson)) : undefined;
+  const unitIndex = (nextUnit ? nextUnit.unit.order : 1) - 1;
+  const tone = nextUnit ? identityTone(colors, unitIndex) : colors.brand.primary;
 
   const openLesson = (lessonId: string) =>
     navigation.navigate('LessonsTab', { screen: 'LessonDetail', params: { lessonId }, initial: false });
 
   return (
-    // Hero durum çubuğunun altına kadar uzanır: kap kenar boşluksuz, boşluk içerikte.
+    // İçerik kaydırılınca saatin/pilin altından akmasın: kap kenar boşluksuz, üst boşluk içerikte, durum çubuğu arkası sayfa rengi.
     <ScreenContainer edges={[]} padded={false}>
-      {isFocused ? <StatusBar style={overHero ? (scheme === 'dark' ? 'dark' : 'light') : scheme === 'dark' ? 'light' : 'dark'} /> : null}
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: tabBarHeight + spacing.lg }}
-        onScroll={onScroll}
-        scrollEventThrottle={32}
+        contentContainerStyle={{ paddingTop: insets.top + spacing.md, paddingBottom: tabBarHeight + spacing.lg }}
       >
+        <View style={styles.content}>
+        <HomeHeader
+          date={t.format.fullDate(now)}
+          greeting={profile.name ? t.home.greetingWithName(greeting, profile.name) : greeting}
+          glyph={identityGlyph(unitIndex)}
+          tone={tone}
+          onReminders={() => navigation.navigate('SettingsTab', { screen: 'SettingsReminder', initial: false })}
+        />
+
         {lessonsLoading && !nextLesson ? null : (
-          <View onLayout={(event) => setHeroHeight(event.nativeEvent.layout.height)}>
           <HomeHero
-            date={t.format.fullDate(now)}
-            greeting={profile.name ? t.home.greetingWithName(greeting, profile.name) : greeting}
+            tone={tone}
             next={nextLesson && nextUnit ? { unitState: nextUnit, lessonState: nextLesson } : undefined}
             onContinue={() => nextLesson && openLesson(nextLesson.lesson.id)}
           />
-          </View>
         )}
-
-        <View style={styles.content}>
 
         <StreakCard onPress={() => navigation.navigate('Streak')} />
 
@@ -138,8 +129,7 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         <AchievementBanner />
         </View>
       </ScrollView>
-      {/* Hero kaydırılınca içerik saatin/pilin altından akmasın: durum çubuğu arkasına sayfa rengi. */}
-      {overHero ? null : <View pointerEvents="none" style={[styles.statusBackdrop, { height: insets.top }]} />}
+      <View pointerEvents="none" style={[styles.statusBackdrop, { height: insets.top }]} />
     </ScreenContainer>
   );
 }
@@ -147,7 +137,7 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
 function createStyles(colors: Colors) {
   return {
     statusBackdrop: { position: 'absolute' as const, top: 0, left: 0, right: 0, backgroundColor: colors.background.primary },
-    content: { gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.lg },
+    content: { gap: spacing.md, paddingHorizontal: spacing.lg },
 
     goalCard: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
     ringValue: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, color: colors.text.primary, fontVariant: ['tabular-nums' as const] },
