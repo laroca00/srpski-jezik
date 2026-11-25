@@ -122,7 +122,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Teşekkür, özür ve evet/hayır.',
         descriptionEn: 'Thank you, sorry, and yes/no.',
         kind: 'vocabulary',
-        wordIds: range('greetings', 9, 14),
+        // 26 Kasım (D1): izvini, nema na čemu, izvolite eklendi (ders 8-12 kelime; sıra sonda, id'ler sıradaki numara).
+        wordIds: [...range('greetings', 9, 14), ...range('greetings', 21, 23)],
       },
       {
         id: 'u1_l4',
@@ -131,7 +132,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Öğrendiklerini karışık sorularla pekiştir.',
         descriptionEn: 'Lock in what you learned with mixed questions.',
         kind: 'review',
-        wordIds: range('greetings', 1, 14),
+        wordIds: [...range('greetings', 1, 14), ...range('greetings', 21, 23)],
       },
     ],
   },

@@ -392,6 +392,10 @@ export const en: Messages = {
   },
 
   lessonDetail: {
+    introTitle: 'About this lesson',
+    examplesTitle: 'Example sentences',
+    dialogueTitle: 'Mini dialogue',
+    dialogueHint: 'The lesson\'s words in a conversation: read it yourself first, then check the translation.',
     notFound: 'This lesson couldn’t be found.',
     completed: 'Completed',
     reviewNote: 'This lesson is a review quiz. Questions you miss come back at the end; the lesson is complete once you get them all right. Each mistake costs 1 heart.',

@@ -259,6 +259,14 @@ Bilinçli olarak yapılmadı: kelime tiplerine (anlam seçme, çeviri seçme) a�
 
 Yeni soru üreticisi eklenince: tipi `NEEDS_EXPLANATION` / `NEEDS_BLANK` kümelerine eklenir ve üretici `collect()`'e bağlanır.
 
+## Ders girişi ve mini diyalog (26 Kasım, D1 başladı)
+
+Sahibin geri bildirimi: kelime dersi konusunu eksiksiz öğretmeli, 7-8 kelimelik "bomboş" ders olmasın. Kararlar:
+- Veri `data/lessonIntroData.ts`, ders kimliğiyle: giriş (TR/EN, 2-3 cümle), 3 örnek cümle, 4-6 replikli mini diyalog (konuşmacı etiketi iki dilde). Ders ve kelime kimlikleri değişmez; eksik kelime yeni id ile eklenir ve dersin `wordIds` listesinin sonuna girer.
+- Gösterim `LessonDetailScreen`'de: giriş ve örnekler kelime listesinin üstünde, mini diyalog altında. Ders akışının (kartlar + alıştırma) içine konmadı: akış motoruna yeni aşama eklemek ayrı iş, önce içeriğin kendisi. Diyalog çevirisiyle birlikte görünür; "önce kendin oku" notu var. Ses yok (kayıtlı ses kimliği gerekmez, TTS istenirse sonra).
+- Denetim `data/__tests__/lessonIntro.test.ts`: 8-12 kelime, giriş/örnek/diyalog sayıları, konuşmacı sırası, Kiril yok; Sırpça her sözcük o derse kadar (müfredat sırasıyla) öğretilmiş bir kelimenin sözlük ya da çekimli biçimi (`inflectedForms`), küçük işlev listesi (a, i, ja, ti) ya da kişi adı (Ana, Marko). Üniteler sırayla bitiyor; kural `D1_DONE_THROUGH_UNIT` sabitine kadarki ünitelere uygulanır, her tur sabiti ilerletir.
+- u1: "Nezaket Sözleri" 6 kelimeydi; izvini, nema na čemu, izvolite eklendi (greetings_021-023, 1377 kelime). Molim "rica ederim" anlamını taşıdığı için nema na čemu İngilizcede "Don't mention it" (aynı anlamlı iki şık olmasın).
+
 ## Anlama soruları cevabı ele vermesin (26 Kasım, D2a, sürüyor)
 
 Ölçüm (`utils/reading.isComprehensionGiveaway`): doğru şık hikâyenin arayüz dilindeki çevirisinde birebir geçiyor ve hiçbir çeldirici geçmiyorsa soru "ele veriyor" sayılır. Öğrenci okuma aşamasında cümleye dokunup çeviriyi görüyor; soru ekranında metin Sırpça ve dokunulamaz (`ChoiceExercise` → `StoryPassage` onPress almıyor), ama şıklar az önce okunan çeviriyle kelimesi kelimesine eşleşince metni anlamadan cevaplanıyor. 26 Kasım ölçümü: 176 soru-dil çiftinin 111'i (tr 54, en 57).
