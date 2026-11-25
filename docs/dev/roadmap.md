@@ -12,6 +12,26 @@
 | Yeni ikon (balon + Ć) | kilim elması beğenilmedi | #26 merge | S |
 | Hibrit ses | kayıt yok; Sırpça sesi olmayan telefonda sessizlik | Azure TTS anahtarı (dosyalar için) | M |
 
+## Sonraki güncellemeler planı (26 Kasım)
+
+Sahibin isteği: gece otomasyonu için önümüzdeki haftaların planı. Sıra öncelik sırası; "gece" işaretliler kuyruğa alınabilir, "elle" işaretliler sahiple ya da cihazda yapılır.
+
+| # | İş | Neden | Kim | Boyut |
+|---|---|---|---|---|
+| 0 | Soru kalitesi denetimi (backlog Ö0) ve kalite ilkeleri | Sahibin isteği: soruya boğmasın, her soru öğretsin; tuhaf eşleşme ve belirsiz şık temizlenmeli | gece | M |
+| 1 | Ölçme sınavları (backlog Ö1-Ö7): konu sınavı 20 soru, ünite sınavı 15 | Konu testleri 12 soruluk alıştırma; öğrenme ölçülmüyor | gece | L |
+| 2 | 2300 kelime (backlog) | A2'ye geçecek kullanıcıya içerik | gece | L |
+| 3 | Her yeni üniteye bir diyalog ve bir okuma metni (u44, u45 ve sonrası) | Yeni kelimeler bağlamda görülmüyor | gece | S/ünite |
+| 4 | Haftalık kontrol sınavı: haftanın kelimelerinden 15 soru, bildirim kutusuna düşer | Seriyi ölçmeye bağlar | gece | S |
+| 5 | Gölgeleme (shadowing) alıştırması: dinle, tekrar et, kendini değerlendir (konuşma tanıma yok, native modül yok) | Konuşma becerisi hiç çalışılmıyor | gece | M |
+| 6 | Yönlendirmeli yazma: Sırpça form doldurma, kısa mesaj yazma (errands ile) | Üretim yalnızca tek kelime | gece | M |
+| 7 | Kiril okuma turu: aynı metni Kiril'de okuma ve anlama soruları | Kiril yalnızca harf düzeyinde | gece | S |
+| 8 | Sözlük ve arama performansı 2300 kelimede (ölçüm + gerekirse önbellek) | Liste büyüyor | gece | S |
+| 9 | Erişilebilirlik turu: TalkBack ile her ekran, dinamik yazı boyutu | Mağaza ve kullanıcı | elle | S |
+| 10 | Ses klipleri (Azure anahtarı gelince) | Telefonda Sırpça ses yoksa sessizlik | elle | M |
+| 11 | Supabase faz 1-3 (hesap, canlar, senkron) ve Play iç test | Yayının ön koşulu | elle | L |
+| 12 | Öğretmen modu: Pro kodlu öğretmenin sınıf kodu, öğrenci ilerlemesi | Aktivasyon kodlarının doğal devamı; sunucuya bağlı | elle | L |
+
 ## Yayına kadar
 
 Sahibin kararı (22 Kasım): sunucu olmadan yayın yok. Ayrıntı `server.md`.

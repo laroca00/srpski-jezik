@@ -10,6 +10,16 @@
 - Push'tan önce type-check + test + lint yeşil. Yeni kural mutasyonla sınanır. Cihaz yok: PR'da "Not run on a device".
 - Ekran işi (yeni ekran ya da bileşen) yapan tur, design.md'deki Ćilim kurallarına uyar; görüntü sabah elle alınır.
 - Kuyruk boşsa yeni büyük iş açılmaz; tur yalnızca dalı doğrular.
+- **Gece başına iki iş (26 Kasım, sahibin isteği):** gece 8 tur çalışır (01:00-08:00). İlk 6 tur sıradaki açık **ölçme** maddesini (Ö0, Ö1…) alır; son 2 tur (07:00 ve 08:00) sıradaki açık **kelime partisini** alır. Ölçme maddeleri bitince bütün turlar kelimeye geçer. İkisi de aynı gece dalında, aynı PR'da.
+- **Kelime eklemeden önce çakışma denetimi:** adayların Latin yazımı mevcut 1374+ kelimeyle karşılaştırılır (`vocabularyData.json`, büyük/küçük harf duyarsız); var olan atlanır, yerine aynı konudan yenisi seçilir. Atlananlar madde notuna yazılır. (25 Kasım'da `errands` ve `feelings` partilerinde adayların yarısı zaten vardı; `degree` adaylarından skoro ve baš da var.)
+- **Kalite ilkeleri (26 Kasım, sahibin isteği: "dandirik soruya boğmasın, gerçekten kolay öğretsin") — her içerik ve soru işinde bağlayıcı:**
+  1. *Her soru bir şey öğretir.* Yanlış cevapta kısa bir "neden" açıklaması vardır (kural + doğru biçim); açıklamasız soru tipi eklenmez.
+  2. *Doğal dil.* Cümle ve öbek gerçek bir Sırp'ın söyleyeceği şeydir; kelime-kalıp eşleşmeleri elle seçilmiş izin listesinden gelir (bkz. `caseRolesData`), rastgele eşleştirme yok ("hitna olovka", "Kupujem dokument" gibi saçmalık çıkamaz).
+  3. *Tek doğru cevap.* Aynı anlamlı iki kelime, iki doğru biçim (majci datif + lokativ) aynı soruda şık olmaz; belirsizse soru üretilmez.
+  4. *Kademeli zorluk.* Önce tanıma, sonra bağlam, sonra üretim; yeni öğrenilen kelime önce kolay tiple gelir.
+  5. *Az ama yerinde.* Soru sayısını şişirmek yasak: oturum 10-12, konu sınavı 20, ünite sınavı 15 soruyu geçmez. Öğrenci bir konuyu bildiğini gösterdiyse aynı şeyi tekrar tekrar sorma.
+  6. *Ölçülebilir kalite.* Her yeni üretici için test: 200 örnek üretimde boş şık, tekrarlanan şık, cevapla aynı iki şık, açıklamasız soru yok. PR gövdesinde "Quality check" başlığıyla 5 örnek soru (soru + şıklar + açıklama) yazılır ki sabah okunabilsin.
+- **Ölçme işinde ölçüt:** soru sayısını şişirmek değil, aynı konuyu farklı becerilerle sınamak (tanıma, üretim, bağlam, hata bulma). Her yeni soru üreticisi bağımsız tabloyla ve mutasyonla sınanır; şıklar tek dilde (`profile.language`).
 
 ## Kuyruk
 
@@ -36,6 +46,20 @@ Sahibin isteği: kelime açığını kapat (verdiği listedeki kelimeler + türe
 - [x] **İyelik ve işaret zamirleri hâllerde** — 23 Kasım: 10 zamirin elle tablosu, öbek sorularında moj / naš / ovaj / taj / njen.
 - [x] **Yeni kategorileri hâl kalıplarına bağlamak** — 23 Kasım: caseRolesData'ya kişi (akrabalar, gost, majstor), eşya (mobilya, yatak takımı, alet), konu (selidba, slava, odluka), locativeData'ya yer (u trpezariji, na spratu); yapı parçaları, maddeler, çoğul-only ve iki kelimeli odalar bilinçli dışarıda.
 - [x] **Yeni kelimelerle okuma metinleri** — 23 Kasım: s_moving (u37), s_heater (u38), s_slava (u39), 4'er anlama sorusu; dinleme modunda da var (22 hikâye).
+
+## Ölçme sınavları (26 Kasım, sahibin isteği: "practice makes perfect")
+
+Bugün her dilbilgisi konusunun testi 12 soru ve çoğunlukla tek soru tipi (`GRAMMAR_QUIZ_LENGTH`, `generateGrammarQuiz`). Hedef: her konu için ciddi bir **konu sınavı**, aynı konuyu her daldan soran, tekrar tekrar alınabilen, sonucu ölçülüp saklanan. Mevcut 12 soruluk konu testi alıştırma olarak kalır; sınav ayrı bir giriş.
+
+- [ ] **Ö0 — Kalite denetimi (önce temizlik, sonra yeni içerik).** Bütün soru üreticilerinden (karışık quiz, 19 konu testi, mini oyunlar, A1 deneme sınavı) tohumlu 200'er örnek üreten bir denetim testi `services/__tests__/questionQuality.test.ts`: boş/tekrarlanan şık, doğru cevabın şıklarda tam bir kez geçmesi, aynı anlamlı iki şık (`pickDistractors` kuralı), açıklama alanı dolu (açıklaması olması gereken tiplerde), cümlede tam bir `___`, İngilizce/Türkçe arayüzde karşı dilden metin sızmaması. Bulunan her sorunun kaynağı düzeltilir (ör. sıfat sorularında `kind: 'thing'` sıfatlarına anlamlı isim izin listesi: "hitna olovka" çıkmasın). Ayrıca örnek cümle denetimi: aynı kelimenin örneği kelimenin kendisini içerir mi, Türkçe/İngilizce çeviri aynı şeyi mi söylüyor (tartışmalılar PR'da "Language review"). Bulgular learning.md'ye "Soru kalitesi" bölümü olarak.
+- [ ] **Ö1 — Konu sınavı altyapısı + akuzatif, lokativ, genitiv.** Saf kurgu `utils/topicExam.ts`: `buildTopicExam(route, …)` 20 soru (sahibin isteği: soruya boğmasın), plana göre: tanıma (şıklı) 6, bağlam (hâl kalıp bankasından tam cümle) 5, üretim (yazdırma, `typed`) 5, doğru/yanlış önermesi 2, hata bulma 2. Sınav sırasında geri bildirim yok (ölçüm bozulmasın); sonda her yanlış doğrusu, kuralı ve kısa neden açıklamasıyla listelenir ("bunları tekrar et"). Kolaydan zora sıralı (tanıma → bağlam → üretim → hata bulma), aynı kelime iki kez sorulmaz, her denemede yeni seçim. Yeni soru tipi `error_spot`: dört cümleden biçimi yanlış olanı bul (yanlış biçim aynı ismin başka hâlinden; açıklamada doğrusu). Sonuç alt beceri başına yüzde; geçme %80. Kayıt: şema `if (version < N)` ile `topic_exam_result (route, taken_at, correct, total, breakdown_json)`. Ekran: dilbilgisi ekranının sonunda "Konu sınavı (20 soru)" girişi, en iyi ve son sonuç; sınav ekranı A1 deneme sınavının (#58) akışını kullanır (can harcamaz, ders hakkı yemez, ara geri bildirim yok, sonda döküm). Test: plan sayıları, en az 4 farklı tip, kelime tekrarı yok, tohumlu üretimde tekrarlanabilirlik, `error_spot`'ta tam bir yanlış cümle; mutasyon.
+- [ ] **Ö2 — İnstrumental, datif, vokativ, hâllerde sıfat + zamir (CaseAgreement).** Ö1 planıyla; vokativ için bağlam = hitap cümleleri, CaseAgreement için öbek (sıfat + isim) üretimi.
+- [ ] **Ö3 — Fiiller: şimdiki zaman çekimi, geçmiş zaman, gelecek zaman, olumsuzluk ve soru.** Bağlam: özneli tam cümle ("Sutra ___ (raditi) ceo dan"); üretim: çekimli biçimi yaz; dönüştürme alt becerisi (şimdiki → geçmiş / gelecek, olumlu → olumsuz) yeni tip `transform` olarak; hata bulma: yanlış kişi eki ya da *neznam / *ne sam tuzakları.
+- [ ] **Ö4 — İsim ve sıfat biçimi: cinsiyet, sıfat uyumu, çoğul sıfat, çoğul, çoğulda hâller.**
+- [ ] **Ö5 — Şahıs zamirleri (uzun/kısa, klitik sırası), sayı + isim (fiyatlar dâhil), Kiril alfabesi (okuma ve yazma).** Klitik sırası için cümle kurma (`sentence_order`) bu konuda tek doğru sıraya izin veren kalıplarla.
+- [ ] **Ö6 — Ünite sonu sınavı.** Her ünitenin tekrar dersinin ardından 15 soruluk karma sınav: ünitenin kelimeleri + o üniteye kadar öğretilmiş dilbilgisi, bütün tipler. Sonuç ünite satırında (en iyi puan); %80 altıysa "tekrar et" önerisi. Test: her sınav yalnızca o üniteye kadar öğretilen konulardan soru içerir.
+- [ ] **Ö7 — Ustalık ve tekrar döngüsü.** İlerleme ekranında konu başına en iyi sınav puanı ("padež ustalığı" satırı); %80 altı konular için "Zayıf konular" kartı; sınav yanlışları hata defterine konu etiketiyle; zayıf alt beceriden (ör. üretim) 10 soruluk hedefli alıştırma. Yol haritasındaki "biçim düzeyinde zayıflık" maddesi buna bağlanır.
+- Not: "Karışık quiz'e eksik tipler" (Sonraki fikirler) Ö3-Ö5'teki üreticilerle birlikte yapılabilir; yapan tur iki maddeyi birden işaretler.
 
 ## 2000 kelime (24 Kasım, gece kuyruğu)
 
@@ -70,12 +94,23 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - [ ] **`aspect` — fiil görünüş çiftleri, 25 çift = 50 fiil** (pisati/napisati, čitati/pročitati, kupovati/kupiti…): çekim tablolarında; kelime kartı çiftin öbür üyesini gösterir (`tags: ['aspect:<çift-id>']`). Görünüş dilbilgisi modülü bu maddede değil.
 - [ ] **`motion` — önekli hareket fiilleri, 40 fiil** (ući, izaći, prići, otići, doći, preći, obići…).
 - [ ] **`abstract` — soyut kavramlar, 50 kelime** (ideja, problem, rešenje, mogućnost, iskustvo…).
-- [ ] **`degree` — sıklık ve derece zarfları, 36 kelime** (skoro, prilično, sasvim, jedva, uglavnom, retko…). Bu maddeyle toplam 2000 olmalı; değilse son maddede tamamlanır.
+- [ ] **`degree` — sıklık ve derece zarfları, 36 kelime** (skoro, prilično, sasvim, jedva, uglavnom, retko…). Bu maddeyle toplam 2000 olmalı; değilse son maddede tamamlanır. (Ardından 2300 bölümü.)
 
 **Küçük artıklar** (kelime partileri bitince):
 - [ ] `numeralWord` 100'ün üstü (fiyatlar 101-9999) + `count` fiyat kalıpları; bağımsız tablo testi.
 - [ ] Sözlükte kısa zamir araması: "ga / mu / je / joj / im" → on / ona / oni.
 - [ ] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt).
+
+## 2300 kelime (26 Kasım, sahibin kararı: hedef 2000 → 2300)
+
+`degree` maddesiyle 2000'e ulaşıldıktan sonra altı A2 partisi daha (her biri 50, A2 iskeleti hazır olmalı). Çakışma denetimi kuralı geçerli; her parti kendi ünitesi.
+
+- [ ] **`cooking` — yemek pişirme, 50 kelime**: kuvati, peći, pržiti, seckati, mešati, sipati, recept (yemek tarifi; ilaç reçetesiyle aynı yazım, ayrı id), sastojak, šerpa, rerna var mı kontrol…
+- [ ] **`shopping2` — alışveriş 2, 50 kelime**: popust, rasprodaja, reklamacija, garancija, veličina, kabina var mı kontrol, zameniti, vratiti var (errands_038)…
+- [ ] **`internet` — internet ve telefon, 50 kelime**: aplikacija, preuzeti, sačuvati, obrisati, poslati var, lozinka (šifra var), prijaviti se, nalog, profil, veza…
+- [ ] **`culture` — kültür ve sanat, 50 kelime**: izložba, predstava, umetnik, slikar, pesma, pevač, galerija, ulaznica, publika…
+- [ ] **`health2` — sağlık 2, 50 kelime**: simptom, alergija, pritisak, vakcina, uput, nalaz, prehlada var mı kontrol…
+- [ ] **`travel2` — seyahat 2, 50 kelime**: smeštaj, prtljag, carina var (journeys), presedanje, kašnjenje var, osiguranje var (errands)… Bu maddeyle toplam 2300 olmalı; değilse son maddede tamamlanır.
 
 ## Sonraki fikirler (24 Kasım, roadmap.md'den; kelime partilerinden sonra)
 
