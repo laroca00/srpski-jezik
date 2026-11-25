@@ -258,3 +258,11 @@ Bulgular ve düzeltmeler:
 Bilinçli olarak yapılmadı: kelime tiplerine (anlam seçme, çeviri seçme) açıklama eklenmedi; "neden"leri doğru karşılığın kendisi, panelde zaten gösteriliyor. Örnek cümleyi panele koymak Kiril tercihinde `ScriptText` ister, ekran işi; D2 ile birlikte bakılır.
 
 Yeni soru üreticisi eklenince: tipi `NEEDS_EXPLANATION` / `NEEDS_BLANK` kümelerine eklenir ve üretici `collect()`'e bağlanır.
+
+## Anlama soruları cevabı ele vermesin (26 Kasım, D2a, sürüyor)
+
+Ölçüm (`utils/reading.isComprehensionGiveaway`): doğru şık hikâyenin arayüz dilindeki çevirisinde birebir geçiyor ve hiçbir çeldirici geçmiyorsa soru "ele veriyor" sayılır. Öğrenci okuma aşamasında cümleye dokunup çeviriyi görüyor; soru ekranında metin Sırpça ve dokunulamaz (`ChoiceExercise` → `StoryPassage` onPress almıyor), ama şıklar az önce okunan çeviriyle kelimesi kelimesine eşleşince metni anlamadan cevaplanıyor. 26 Kasım ölçümü: 176 soru-dil çiftinin 111'i (tr 54, en 57).
+
+Düzeltme kuralı (backlog D2): ya doğru şık başka sözle / çıkarımla yazılır ("Saat dokuza kadar", "They watched a movie") ya da en az bir çeldirici de metinde geçer ama yanlıştır (Ana nerede çalışıyor? → "Novi Sad’da": metinde var, Marko'nun yaşadığı yer). Çeldiriciyi metinden alırken tek doğru cevap ilkesi korunur: "Belgrad’da" Ana'nın çalıştığı yer için de doğru olabileceğinden şık yapılmadı.
+
+Test (`utils/__tests__/comprehensionGiveaway.test.ts`): gözden geçirilen hikâyelerde (`REVIEWED_STORIES`: s_ana, s_marko_day, s_grandma, s_key, s_lake_house) iki dilde de sıfır; kalanların sayısı yalnızca azalabilen bir eşikte (tr 45, en 48). Gün / renk / tek yer adı gibi metinde tek seçeneği olan sorular (s_sunday "Bugün hangi gün?", s_new_city "Mila nereye gidiyor?") soru değiştirilerek düzeltilir; s_grandma'da "Bugün hangi gün?" → "Anlatıcı bugün nerede?" yapıldı.

@@ -48,8 +48,8 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Ana nerede çalışıyor?',
         promptEn: 'Where does Ana work?',
-        optionsTr: ['Bankada', 'Okulda', 'Hastanede'],
-        optionsEn: ['At a bank', 'At a school', 'At a hospital'],
+        optionsTr: ['Bankada', 'Novi Sad’da', 'Okulda'],
+        optionsEn: ['At a bank', 'In Novi Sad', 'At a school'],
         evidence: 2,
       },
       {
@@ -94,8 +94,8 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Marko saat kaçta kalkıyor?',
         promptEn: 'What time does Marko get up?',
-        optionsTr: ['Altıda', 'Sekizde', 'Dokuzda'],
-        optionsEn: ['At six', 'At eight', 'At nine'],
+        optionsTr: ['Altıda', 'Sekizde', 'Öğlen'],
+        optionsEn: ['At six', 'At eight', 'At noon'],
         evidence: 0,
       },
       {
@@ -108,8 +108,8 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Marko akşamları ne yapıyor?',
         promptEn: 'What does Marko do in the evening?',
-        optionsTr: ['Televizyon izliyor', 'Kitap okuyor', 'Uyuyor'],
-        optionsEn: ['He watches TV', 'He reads a book', 'He sleeps'],
+        optionsTr: ['Televizyon izliyor', 'Kitap okuyor', 'Kahve içiyor'],
+        optionsEn: ['He watches TV', 'He reads a book', 'He drinks coffee'],
         evidence: 4,
       },
       {
@@ -157,10 +157,10 @@ export const STORIES: Story[] = [
     ],
     questions: [
       {
-        promptTr: 'Bugün hangi gün?',
-        promptEn: 'What day is it today?',
-        optionsTr: ['Cumartesi', 'Pazar', 'Cuma'],
-        optionsEn: ['Saturday', 'Sunday', 'Friday'],
+        promptTr: 'Anlatıcı bugün nerede?',
+        promptEn: 'Where is the narrator today?',
+        optionsTr: ['Büyükannesinde', 'İşte', 'Okulda'],
+        optionsEn: ['At grandma’s', 'At work', 'At school'],
         evidence: 0,
       },
       {
@@ -220,15 +220,15 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Ana neden acele ediyor?',
         promptEn: 'Why is Ana in a hurry?',
-        optionsTr: ['İşe geç kalıyor', 'Otobüs geliyor', 'Hasta'],
+        optionsTr: ['İşe geç kaldığı için', 'Otobüs geldiği için', 'Hasta olduğu için'],
         optionsEn: ['She’s late for work', 'The bus is coming', 'She’s sick'],
         evidence: 0,
       },
       {
         promptTr: 'Ana ne arıyor?',
         promptEn: 'What is Ana looking for?',
-        optionsTr: ['Anahtarını', 'Telefonunu', 'Cüzdanını'],
-        optionsEn: ['Her key', 'Her phone', 'Her wallet'],
+        optionsTr: ['Anahtarını', 'Telefonu', 'Çantasını'],
+        optionsEn: ['Her key', 'The phone', 'Her bag'],
         evidence: 1,
       },
       {
@@ -277,8 +277,8 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Marko saat kaça kadar uyudu?',
         promptEn: 'Until what time did Marko sleep?',
-        optionsTr: ['Dokuza kadar', 'Sekize kadar', 'Öğlene kadar'],
-        optionsEn: ['Until nine', 'Until eight', 'Until noon'],
+        optionsTr: ['Saat dokuza kadar', 'Saat sekize kadar', 'Öğlene kadar'],
+        optionsEn: ['Until nine o’clock', 'Until eight o’clock', 'Until noon'],
         evidence: 1,
       },
       {
@@ -298,8 +298,8 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Akşam ne yaptılar?',
         promptEn: 'What did they do in the evening?',
-        optionsTr: ['Film izlediler', 'Kitap okudular', 'Yemek yaptılar'],
-        optionsEn: ['They watched a film', 'They read books', 'They cooked'],
+        optionsTr: ['Bir film izlediler', 'Kitap okudular', 'Yemek yaptılar'],
+        optionsEn: ['They watched a movie', 'They read books', 'They cooked'],
         evidence: 5,
       },
     ],
@@ -400,8 +400,8 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Mila nerede çalışıyor?',
         promptEn: 'Where does Mila work?',
-        optionsTr: ['Bankada', 'Postanede', 'Okulda'],
-        optionsEn: ['At a bank', 'At the post office', 'At a school'],
+        optionsTr: ['Bankada', 'Kafede', 'Postanede'],
+        optionsEn: ['At a bank', 'In a cafe', 'At the post office'],
         evidence: 1,
       },
       {
@@ -439,8 +439,8 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Ev nerede?',
         promptEn: 'Where is the house?',
-        optionsTr: ['Gölün yakınında', 'Ormanın içinde', 'Denizin kıyısında'],
-        optionsEn: ['Near the lake', 'In the forest', 'By the sea'],
+        optionsTr: ['Gölün yakınında', 'Dağda', 'Denizin kıyısında'],
+        optionsEn: ['Near the lake', 'In the mountains', 'By the sea'],
         evidence: 0,
       },
       {
@@ -460,8 +460,8 @@ export const STORIES: Story[] = [
       {
         promptTr: 'Komşunun evi nerede?',
         promptEn: 'Where is the neighbour’s house?',
-        optionsTr: ['Dağda', 'Gölün yanında', 'Şehirde'],
-        optionsEn: ['In the mountains', 'Next to the lake', 'In the city'],
+        optionsTr: ['Dağda', 'Gölün yakınında', 'Şehirde'],
+        optionsEn: ['In the mountains', 'Near the lake', 'In the city'],
         evidence: 6,
       },
     ],
