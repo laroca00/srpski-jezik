@@ -831,6 +831,8 @@ export const tr = {
     exportData: 'Verilerimi dışa aktar',
     exportDescription: 'Cihazdaki tüm öğrenme verin JSON olarak paylaşılır',
     exportFailed: 'Veriler dışa aktarılamadı.',
+    photoCredits: 'Fotoğraf kaynakları (Wikimedia Commons)',
+    photoCreditA11y: (name: string, author: string, license: string) => `${name}, fotoğraf: ${author}, ${license}. Kaynağı aç`,
     accountTitle: 'Hesap ve veri silme',
     accountBody:
       'Hesap sistemi henüz yok; tüm verilerin yalnızca bu cihazda tutulur ve hiçbir sunucuya gönderilmez. Aşağıdaki "Tüm verileri sıfırla" hepsini kalıcı olarak siler, uygulamayı kaldırmak da aynı sonucu verir.',
