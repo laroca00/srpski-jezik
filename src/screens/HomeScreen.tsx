@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { CardMark } from '@components/common/CardIcon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +10,7 @@ import { Card } from '@components/common/Card';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
 import { HomeHero } from '@components/home/HomeHero';
 import { HomeHeader } from '@components/home/HomeHeader';
+import { InboxSheet } from '@components/home/InboxSheet';
 import { ProgressSummaryCard } from '@components/home/ProgressSummaryCard';
 import { ProgressRing } from '@components/home/ProgressRing';
 import { AchievementBanner } from '@components/home/AchievementBanner';
@@ -21,6 +23,8 @@ import { useStatistics } from '@hooks/useStatistics';
 import { useDailyGoal } from '@hooks/useDailyGoal';
 import { useReviewQueue } from '@hooks/useReviewQueue';
 import { useLessons } from '@hooks/useLessons';
+import { useInbox } from '@hooks/useInbox';
+import type { InboxTarget } from '@utils/inbox';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { spacing } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -47,6 +51,9 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   const { units, nextLesson, isLoading: lessonsLoading } = useLessons();
   const { profile, t } = useLocale();
   const { hasFullAccess, openPaywall } = usePremium();
+  const inbox = useInbox();
+  // Kutunun açılış anı: "bugün / daha önce" ayrımı buna göre; saat render'da değil basınca okunur.
+  const [inboxOpenedAt, setInboxOpenedAt] = useState<Date | null>(null);
 
   const now = new Date();
   const greeting = t.format.greeting(now.getHours());
@@ -55,6 +62,31 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   const nextUnit = nextLesson ? units.find((state) => state.lessons.includes(nextLesson)) : undefined;
   const unitIndex = (nextUnit ? nextUnit.unit.order : 1) - 1;
   const tone = nextUnit ? identityTone(colors, unitIndex) : colors.brand.primary;
+
+  const openInboxTarget = (target: InboxTarget) => {
+    setInboxOpenedAt(null);
+    switch (target) {
+      case 'lesson':
+        if (nextLesson) openLesson(nextLesson.lesson.id);
+        else navigation.navigate('LessonsTab');
+        return;
+      case 'review':
+        navigation.navigate('Review');
+        return;
+      case 'streak':
+        navigation.navigate('Streak');
+        return;
+      case 'stats':
+        navigation.navigate('Stats');
+        return;
+      case 'weekly':
+        if (hasFullAccess) navigation.navigate('WeeklySummary');
+        else openPaywall('stats');
+        return;
+      case 'reminderSettings':
+        navigation.navigate('SettingsTab', { screen: 'SettingsReminder', initial: false });
+    }
+  };
 
   const openLesson = (lessonId: string) =>
     navigation.navigate('LessonsTab', { screen: 'LessonDetail', params: { lessonId }, initial: false });
@@ -70,7 +102,11 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         <HomeHeader
           date={t.format.fullDate(now)}
           greeting={profile.name ? t.home.greetingWithName(greeting, profile.name) : greeting}
-          onReminders={() => navigation.navigate('SettingsTab', { screen: 'SettingsReminder', initial: false })}
+          unread={inbox.unread}
+          onOpenInbox={() => {
+            setInboxOpenedAt(new Date());
+            inbox.markSeen();
+          }}
         />
 
         {lessonsLoading && !nextLesson ? null : (
@@ -130,6 +166,14 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         </View>
       </ScrollView>
       <View pointerEvents="none" style={[styles.statusBackdrop, { height: insets.top }]} />
+      <InboxSheet
+        visible={inboxOpenedAt !== null}
+        openedAt={inboxOpenedAt ?? new Date(0)}
+        items={inbox.items}
+        reminderEnabled={inbox.reminderEnabled}
+        onClose={() => setInboxOpenedAt(null)}
+        onOpenTarget={openInboxTarget}
+      />
     </ScreenContainer>
   );
 }

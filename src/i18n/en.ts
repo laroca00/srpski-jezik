@@ -85,7 +85,6 @@ export const en: Messages = {
   home: {
     wordOfDay: 'Word of the day',
     greetingWithName: (greeting: string, name: string) => `${greeting}, ${name}`,
-    remindersA11y: 'Reminders',
     subtitle: 'Keep learning Serbian',
     dailyGoal: 'Daily goal',
     dailyGoalDone: 'Daily goal reached',
@@ -726,6 +725,29 @@ export const en: Messages = {
         expired: 'This code has expired.',
       },
     },
+  },
+
+  inbox: {
+    title: 'Notifications',
+    bellA11y: (unread: number) => (unread > 0 ? `Notifications, ${unread} new` : 'Notifications'),
+    close: 'Close',
+    today: 'Today',
+    earlier: 'Earlier',
+    empty: 'Nothing new for now. Your reminders, achievements and reviews show up here.',
+    reminderUpcoming: (time: string) => `I'll remind you today at ${time}.`,
+    reminderSent: (time: string) => `Sent at ${time}.`,
+    reminderOffTitle: 'Reminder is off',
+    reminderOffBody: 'Want a daily nudge with the words you have left?',
+    reminderSettings: 'Reminder settings',
+    goalDoneTitle: 'Daily goal done',
+    goalDoneBody: (goal: number) => `You finished ${goal} words today. See you tomorrow.`,
+    streakRiskTitle: (streak: number) => `Your ${streak}-day streak is waiting`,
+    streakRiskBody: 'One lesson or review today keeps it going.',
+    reviewTitle: (count: number) => `${count} words due for review`,
+    reviewBody: 'A few minutes of review before they fade.',
+    weeklyTitle: 'Your weekly summary is ready',
+    weeklyBody: 'See what you learned this week.',
+    achievementTitle: (title: string) => `Achievement unlocked: ${title}`,
   },
 
   progress: {
