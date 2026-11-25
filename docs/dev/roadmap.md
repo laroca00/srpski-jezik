@@ -19,6 +19,7 @@ Sahibin isteği: gece otomasyonu için önümüzdeki haftaların planı. Sıra �
 | # | İş | Neden | Kim | Boyut |
 |---|---|---|---|---|
 | 0 | Soru kalitesi denetimi (backlog Ö0) ve kalite ilkeleri | Sahibin isteği: soruya boğmasın, her soru öğretsin; tuhaf eşleşme ve belirsiz şık temizlenmeli | gece | M |
+| 0b | Ders içeriğini tamamlama (D1) ve anlama/işaretleme düzeltmesi (D2) | Sahibin geri bildirimi: ev odaları dersi 7-8 kelime; anlama sorusu cevabı söylüyor; şık işaretleme kötü | gece | L |
 | 1 | Ölçme sınavları (backlog Ö1-Ö7): konu sınavı 20 soru, ünite sınavı 15 | Konu testleri 12 soruluk alıştırma; öğrenme ölçülmüyor | gece | L |
 | 2 | 2300 kelime (backlog) | A2'ye geçecek kullanıcıya içerik | gece | L |
 | 3 | Her yeni üniteye bir diyalog ve bir okuma metni (u44, u45 ve sonrası) | Yeni kelimeler bağlamda görülmüyor | gece | S/ünite |
