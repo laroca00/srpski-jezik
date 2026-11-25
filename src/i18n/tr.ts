@@ -744,8 +744,6 @@ export const tr = {
     title: 'Bildirimler',
     bellA11y: (unread: number) => (unread > 0 ? `Bildirimler, ${unread} yeni` : 'Bildirimler'),
     close: 'Kapat',
-    today: 'Bugün',
-    earlier: 'Daha önce',
     empty: 'Şimdilik yeni bir şey yok. Hatırlatıcıların, başarımların ve tekrar zamanın burada görünür.',
     reminderUpcoming: (time: string) => `Bugün ${time}'da hatırlatacağım.`,
     reminderSent: (time: string) => `${time}'da gönderildi.`,

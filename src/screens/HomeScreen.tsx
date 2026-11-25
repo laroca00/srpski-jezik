@@ -10,7 +10,7 @@ import { Card } from '@components/common/Card';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
 import { HomeHero } from '@components/home/HomeHero';
 import { HomeHeader } from '@components/home/HomeHeader';
-import { InboxSheet } from '@components/home/InboxSheet';
+import { InboxPopover, type AnchorRect } from '@components/home/InboxPopover';
 import { ProgressSummaryCard } from '@components/home/ProgressSummaryCard';
 import { ProgressRing } from '@components/home/ProgressRing';
 import { AchievementBanner } from '@components/home/AchievementBanner';
@@ -52,8 +52,8 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   const { profile, t } = useLocale();
   const { hasFullAccess, openPaywall } = usePremium();
   const inbox = useInbox();
-  // Kutunun açılış anı: "bugün / daha önce" ayrımı buna göre; saat render'da değil basınca okunur.
-  const [inboxOpenedAt, setInboxOpenedAt] = useState<Date | null>(null);
+  // Balon açıkken: zilin konumu ve açılış anı (saat render'da değil basınca okunur).
+  const [inboxOpen, setInboxOpen] = useState<{ anchor: AnchorRect; at: Date } | null>(null);
 
   const now = new Date();
   const greeting = t.format.greeting(now.getHours());
@@ -64,7 +64,7 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   const tone = nextUnit ? identityTone(colors, unitIndex) : colors.brand.primary;
 
   const openInboxTarget = (target: InboxTarget) => {
-    setInboxOpenedAt(null);
+    setInboxOpen(null);
     switch (target) {
       case 'lesson':
         if (nextLesson) openLesson(nextLesson.lesson.id);
@@ -103,8 +103,8 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
           date={t.format.fullDate(now)}
           greeting={profile.name ? t.home.greetingWithName(greeting, profile.name) : greeting}
           unread={inbox.unread}
-          onOpenInbox={() => {
-            setInboxOpenedAt(new Date());
+          onOpenInbox={(anchor) => {
+            setInboxOpen({ anchor, at: new Date() });
             inbox.markSeen();
           }}
         />
@@ -166,12 +166,12 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         </View>
       </ScrollView>
       <View pointerEvents="none" style={[styles.statusBackdrop, { height: insets.top }]} />
-      <InboxSheet
-        visible={inboxOpenedAt !== null}
-        openedAt={inboxOpenedAt ?? new Date(0)}
+      <InboxPopover
+        anchor={inboxOpen?.anchor ?? null}
+        openedAt={inboxOpen?.at ?? new Date(0)}
         items={inbox.items}
         reminderEnabled={inbox.reminderEnabled}
-        onClose={() => setInboxOpenedAt(null)}
+        onClose={() => setInboxOpen(null)}
         onOpenTarget={openInboxTarget}
       />
     </ScreenContainer>

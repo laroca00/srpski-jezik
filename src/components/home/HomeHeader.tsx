@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
@@ -6,25 +7,28 @@ import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { tapFeedback } from '@services/haptics';
 import type { Colors } from '@design/colors';
+import type { AnchorRect } from '@components/home/InboxPopover';
 
 interface HomeHeaderProps {
   date: string;
   greeting: string;
   /** Okunmamış bildirim sayısı: >0 ise zilin üstünde nokta. */
   unread: number;
-  onOpenInbox: () => void;
+  /** Zilin pencere konumu verilir: balon onun altında açılır. */
+  onOpenInbox: (anchor: AnchorRect) => void;
 }
 
 /**
  * Ana Sayfa'nın en üst satırı, hero kartının dışında düz zeminde: tarih + selam,
  * sağda zil. Ünite harfi karosu sahibin isteğiyle kalktı. Zil bildirim kutusunu
- * açar (InboxSheet); 25 Kasım'a kadar doğrudan Ayarlar > Hatırlatıcı'ya gidiyordu,
+ * açar (InboxPopover, zilin altında küçük balon); 25 Kasım'a kadar doğrudan Ayarlar > Hatırlatıcı'ya gidiyordu,
  * sahip her şeyin bildiriminin tek kutuda toplanmasını istedi.
  */
 export function HomeHeader({ date, greeting, unread, onOpenInbox }: HomeHeaderProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const { t } = useLocale();
+  const bellRef = useRef<View>(null);
 
   return (
     <View style={styles.row}>
@@ -37,9 +41,10 @@ export function HomeHeader({ date, greeting, unread, onOpenInbox }: HomeHeaderPr
         </Text>
       </View>
       <Pressable
+        ref={bellRef}
         onPress={() => {
           tapFeedback();
-          onOpenInbox();
+          bellRef.current?.measureInWindow((x, y, width, height) => onOpenInbox({ x, y, width, height }));
         }}
         style={({ pressed }) => [styles.bell, pressed && styles.bellPressed]}
         hitSlop={4}
