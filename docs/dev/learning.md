@@ -243,3 +243,18 @@ Dersler > araçlar: "Konuşma kılavuzu", 6 durumda 34 hazır cümle (temel, kaf
 ## Kelime defteri (24 Kasım)
 
 Kelime sayfasında yer işareti (`SaveWordButton`), Dersler > araçlar > "Kelime defterim" listesi (en son eklenen önce). Şema v6 `saved_words` (yalnızca kimlik + zaman). Sonraki adım: defterdeki kelimelerle quiz / kart.
+
+## Soru kalitesi (26 Kasım, Ö0)
+
+Denetim testi: `services/__tests__/questionQuality.test.ts`. Bütün üreticilerden tohumlu (sabit `Math.random`) örnek üretir: 19 konu testi × 200 × iki dil, karışık quiz ve ders akışı (her örnekte sıradaki ünitenin kelimeleri, seviye 1-5), A1 deneme sınavı ve prezent quizi (50'şer), bütün diyalog / hikâye / dinleme alıştırmaları, "Č mi, Ć mi?" turları. Sınanan kurallar: boş ya da tekrarlanan şık yok, doğru cevap şıklarda tam bir kez, Sırpça şıklarda aynı anlamlı iki kelime yok (eşanlamlı çiftlerle dolu ayrı havuzla da: Skup/Skupo, Muž/Suprug, Kapa/Šešir…), kural öğreten tiplerde açıklama dolu, yanlış önermeli Doğru/Yanlış doğrusunu söyler, boşluklu cümlede tam bir `___`, İngilizce arayüzde Türkçe harf yok, Türkçe açıklamada İngilizce sözcük yok.
+
+Bulgular ve düzeltmeler:
+- **Yapısal sorun çıkmadı**: boş / tekrar / iki doğru şık, iki boşluk, dil sızması 0.
+- **Açıklamasız dilbilgisi soruları**: çekim (şıklı ve yazmalı) ve geçmiş zaman hiç "neden" söylemiyordu. Artık: düzenli fiilde sınıfın kişi ekleri (a-fiili oni -ju, e-fiili -u, i-fiili -e; verideki bütün düzenli fiillerle tutarlı olduğu denetlendi), gövde değiştiren / düzensiz fiilde verideki not, notu yoksa altı biçimin tamamı; geçmiş zamanda öznenin cinsi ve sayısı + tam biçim ("one dişil çoğul … one su uplatile"). Yazmalı çekim sorusunda yanlış cevapta açıklama panelde görünür.
+- **Anlamsız sıfat + isim öbekleri**: `thing` türündeki sıfatlar bütün eşya / yer / kıyafet havuzundan isim alıyordu ("hitna olovka", "važeći ormar", "oštar grad"). Karar: yalnızca her şeye uyan 13 sıfat (veliki, mali, dobar, loš, nov, star, lep, čist, prljav, isti, drugačiji, jeftin, skup) havuzdan seçer (`GENERIC_THING_ADJECTIVES`); kalan 42 sıfatın elle seçilmiş isimleri var (`adjectiveData.THING_NOUNS`, wordId ile: hitan → zahtev, sastanak, pregled, problem). Malzeme sıfatları (drven, staklen, svilen, vunen) yalnızca dişil isimle: eril isimle doğal biçim belirli -i'dir (drveni sto, vuneni džemper), sorunun beklediği "drven sto" yapay.
+- **Örnek cümle**: "Posle" kartının örneği "Uveče idem kući." idi (kelime cümlede yok) → "Posle večere gledamo film." Yeni denetim: her örnek kelimenin gövdesini içerir; gövdesi görünmeyen 47 meşru kelime (ići → idem, pas → psa, oko → oči) `exampleSentences.test.ts`'te elle listeli.
+- Sırpça/Türkçe/İngilizce örnek çevirilerinde soru işareti ve rakam eşliği denetlendi, fark yok. Çevirinin anlamca aynı olup olmadığı otomatik denetlenemiyor; sabah okuması.
+
+Bilinçli olarak yapılmadı: kelime tiplerine (anlam seçme, çeviri seçme) açıklama eklenmedi; "neden"leri doğru karşılığın kendisi, panelde zaten gösteriliyor. Örnek cümleyi panele koymak Kiril tercihinde `ScriptText` ister, ekran işi; D2 ile birlikte bakılır.
+
+Yeni soru üreticisi eklenince: tipi `NEEDS_EXPLANATION` / `NEEDS_BLANK` kümelerine eklenir ve üretici `collect()`'e bağlanır.

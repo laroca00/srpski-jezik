@@ -15,6 +15,7 @@ import {
   ADJECTIVE_EXCEPTION_IDS,
   ADJECTIVE_PLURAL_ITEMS,
   adjectiveKind,
+  adjectiveNounIds,
   getAdjectiveForms,
   isAdjective,
   type AdjectiveNounKind,
@@ -88,6 +89,7 @@ import { gradeConjugatedForm, gradeTypedAnswer, isAcceptedGrade } from '@utils/a
 import { isOrderableSentence, joinTokens, tokenizeSentence } from '@utils/sentenceOrder';
 import type { ScriptPreference } from '@/types/alphabet';
 import type { AppLanguage } from '@/types/profile';
+import type { VerbConjugation } from '@/types/grammar';
 import { getMessages, type Messages } from '@/i18n';
 import { exampleTranslationOf, localized, meaningOf, pick } from '@utils/localize';
 import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
@@ -246,7 +248,24 @@ function buildScriptMatchQuestion(word: VocabularyItem, pool: VocabularyItem[], 
  * olduğu değil. Başka fiilden şık koymak soruyu kolaylaştırır ve hiçbir şey
  * öğretmez.
  */
-function buildConjugationQuestion(word: VocabularyItem): QuizQuestion | null {
+/**
+ * Çekim sorusunun "neden"i: düzenli fiilde sınıfın kişi ekleri, gövde değiştiren
+ * ya da düzensiz fiilde verideki not; notu olmayan düzensizde altı biçimin tamamı.
+ */
+const THIRD_PLURAL_ENDING: Partial<Record<VerbConjugation['verbClass'], string>> = { a: 'ju', e: 'u', i: 'e' };
+
+function explainConjugation(entry: VerbConjugation, pronoun: string, form: string, t: Messages): string {
+  const answer = `${pronoun} ${form}`;
+  const plural3 = THIRD_PLURAL_ENDING[entry.verbClass];
+  if (entry.regularity === 'regular' && plural3) {
+    return t.grammar.conjugation.regular(entry.infinitive, entry.verbClass, plural3, answer);
+  }
+  const note = t.language === 'en' ? entry.noteEn : entry.noteTr;
+  if (note) return t.grammar.conjugation.irregular(entry.infinitive, note, answer);
+  return t.grammar.conjugation.table(entry.infinitive, PERSONS.map((p) => `${p.person} ${entry.forms[p.person]}`).join(', '));
+}
+
+function buildConjugationQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
   const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
   if (!entry) {
     return null;
@@ -270,11 +289,12 @@ function buildConjugationQuestion(word: VocabularyItem): QuizQuestion | null {
     options: shuffle([correctAnswer, ...distractors]),
     correctAnswer,
     contextSentence: `${personLabel.pronoun} ___`,
+    explanation: explainConjugation(entry, personLabel.pronoun, correctAnswer, t),
   };
 }
 
 /** Çekim sorusunun üretim hâli: şık yok, biçim yazılır (puanlama gradeConjugatedForm). */
-function buildConjugationTypingQuestion(word: VocabularyItem): QuizQuestion | null {
+function buildConjugationTypingQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
   const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
   if (!entry) return null;
   const personLabel = PERSONS[Math.floor(Math.random() * PERSONS.length)];
@@ -285,6 +305,7 @@ function buildConjugationTypingQuestion(word: VocabularyItem): QuizQuestion | nu
     options: [],
     correctAnswer: entry.forms[personLabel.person],
     contextSentence: `${personLabel.pronoun} ___`,
+    explanation: explainConjugation(entry, personLabel.pronoun, entry.forms[personLabel.person], t),
   };
 }
 
@@ -323,7 +344,7 @@ function buildGenderQuestion(word: VocabularyItem, t: Messages): QuizQuestion | 
  * (bkz. adjectiveData.AdjectiveNounKind). Çoğul isimler (cipele, vrata)
  * dışarıda: tekil uyum kuralı onlara uymaz.
  */
-function adjectiveNounPool(kind: AdjectiveNounKind): VocabularyItem[] {
+function adjectiveNounPool(kind: AdjectiveNounKind, nounIds?: readonly string[]): VocabularyItem[] {
   const isClothes = (word: VocabularyItem) => word.category === 'body' && word.tags.includes('clothes');
   const matches = (word: VocabularyItem): boolean => {
     switch (kind) {
@@ -349,7 +370,7 @@ function adjectiveNounPool(kind: AdjectiveNounKind): VocabularyItem[] {
   };
   return INITIAL_VOCABULARY.filter(
     (word) =>
-      matches(word) &&
+      (nounIds ? nounIds.includes(word.id) : matches(word)) &&
       !word.serbian.includes(' ') &&
       !isPluralNoun(word.id) &&
       getNounGender(word.id, word.serbian, word.category) !== undefined,
@@ -366,7 +387,7 @@ function buildAdjectiveQuestion(word: VocabularyItem, t: Messages): QuizQuestion
   const forms = getAdjectiveForms(word.id, word.serbian);
   const kind = adjectiveKind(word.id);
   if (!forms || !kind) return null;
-  const pool = adjectiveNounPool(kind);
+  const pool = adjectiveNounPool(kind, adjectiveNounIds(word.id));
   if (pool.length === 0) return null;
   const nounWord = pool[Math.floor(Math.random() * pool.length)];
   const noun = getNounGender(nounWord.id, nounWord.serbian, nounWord.category)!;
@@ -396,7 +417,7 @@ function buildAdjectiveQuestion(word: VocabularyItem, t: Messages): QuizQuestion
  * istenen şey o değil — ortacın özneye uymasıdır. Dikkat dağıtıcılar aynı
  * fiilin başka cinsiyet/sayı biçimleridir: zorluk tam olarak orada.
  */
-function buildPastTenseQuestion(word: VocabularyItem): QuizQuestion | null {
+function buildPastTenseQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
   const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
   if (!entry) {
     return null;
@@ -431,13 +452,17 @@ function buildPastTenseQuestion(word: VocabularyItem): QuizQuestion | null {
     return null;
   }
 
+  const subject = row.pronoun.split('/')[choice.gender === 'f' ? 1 : choice.gender === 'n' ? 2 : 0] ?? row.pronoun;
+  const plural = row.auxiliary === 'su';
+  const label = t.grammar.pastTense.label[plural ? (`${choice.gender}Pl` as const) : choice.gender];
   return {
     id: nextQuestionId('past'),
     type: 'past_tense',
     word,
     options: shuffle([choice.form, ...distractors]),
     correctAnswer: choice.form,
-    contextSentence: `${row.pronoun.split('/')[choice.gender === 'f' ? 1 : choice.gender === 'n' ? 2 : 0] ?? row.pronoun} ${row.auxiliary} ___`,
+    contextSentence: `${subject} ${row.auxiliary} ___`,
+    explanation: t.grammar.pastTense.explain(subject, label, `${subject} ${row.auxiliary} ${choice.form}`),
   };
 }
 
@@ -1880,10 +1905,10 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       questions = alphabetQuiz(t, language);
       break;
     case 'Conjugation':
-      questions = firstQuestions(pool, GRAMMAR_QUIZ_LENGTH, buildConjugationQuestion);
+      questions = firstQuestions(pool, GRAMMAR_QUIZ_LENGTH, (word) => buildConjugationQuestion(word, t));
       break;
     case 'PastTense':
-      questions = firstQuestions(pool, GRAMMAR_QUIZ_LENGTH, buildPastTenseQuestion);
+      questions = firstQuestions(pool, GRAMMAR_QUIZ_LENGTH, (word) => buildPastTenseQuestion(word, t));
       break;
     case 'Gender': {
       const exceptions = pool.filter((word) => GENDER_EXCEPTION_IDS.includes(word.id));
@@ -2046,11 +2071,11 @@ export function generatePresentQuiz(options: QuizGenerationOptions = {}): QuizQu
   const typing: QuizQuestion[] = [];
   picked.forEach((word, index) => {
     if (index < PRESENT_QUIZ_MIX.typing) {
-      const question = buildConjugationTypingQuestion(word);
+      const question = buildConjugationTypingQuestion(word, t);
       if (question) typing.push(question);
       return;
     }
-    const choice = buildConjugationQuestion(word);
+    const choice = buildConjugationQuestion(word, t);
     if (!choice) return;
     const asTrueFalse = index < PRESENT_QUIZ_MIX.typing + PRESENT_QUIZ_MIX.trueFalse;
     recognition.push(asTrueFalse ? (toTrueFalse(choice, t) ?? choice) : choice);

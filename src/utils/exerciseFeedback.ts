@@ -46,7 +46,7 @@ export function describeFeedback(t: Messages, question: QuizQuestion, answer: st
     if (grade === 'typo') {
       return { correct: true, title: t.feedback.almost, solution: question.correctAnswer, note: t.feedback.typoNote };
     }
-    return { correct: false, title: t.feedback.wrong, solution: question.correctAnswer, given: givenAnswer(answer), note: question.typed ? question.explanation : undefined };
+    return { correct: false, title: t.feedback.wrong, solution: question.correctAnswer, given: givenAnswer(answer), note: question.typed || question.type === 'conjugation_typing' ? question.explanation : undefined };
   }
 
   const correct = answer === question.correctAnswer;

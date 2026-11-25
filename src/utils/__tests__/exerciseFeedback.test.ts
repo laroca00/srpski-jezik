@@ -47,6 +47,11 @@ describe('geri bildirim paneli', () => {
     expect(feedback).toMatchObject({ correct: true, note: 'kural' });
   });
 
+  it('çekim yazma sorusunda yanlışta kural açıklaması gösterilir', () => {
+    const feedback = describeFeedback(tr, q('conjugation_typing', 'govorim', { explanation: 'kural' }), 'govorin');
+    expect(feedback).toMatchObject({ correct: false, note: 'kural', solution: 'govorim' });
+  });
+
   it('Kiril sorusunda iki yazım yan yana gösterilir', () => {
     expect(describeFeedback(tr, q('script_match', 'Zdravo'), 'Hvala').solution).toBe('Здраво = Zdravo');
   });
