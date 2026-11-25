@@ -129,7 +129,7 @@ Ekleme (24 Kasım, ikinci adım): 10. yol "Oyun" (mini oyun sayısı; `gameStats
 
 ## Bildirim kutusu (25 Kasım)
 
-Ana Sayfa'daki zil bildirim kutusunu açar (`components/home/InboxSheet.tsx`, alt sayfa). Sahibin isteği: zil doğrudan bir ayara gitmesin, uygulamadaki her şeyin bildirimi tek kutuya düşsün, bugünün hatırlatıcıları da orada görünsün.
+Ana Sayfa'daki zil, zilin hemen altında küçük bir balon açar (`components/home/InboxPopover.tsx`); sayfa değişmez, dışına dokununca kapanır. İlk sürüm alt sayfaydı, sahip balon istedi. Sahibin isteği: zil doğrudan bir ayara gitmesin, uygulamadaki her şeyin bildirimi tek kutuya düşsün, bugünün hatırlatıcıları da orada görünsün.
 
 - **Yeni tablo yok:** kutu her açılışta mevcut veriden kurulur (`utils/inbox.buildInbox`, saf ve testli; `services/inboxService.getInbox`). Kalıcı olan tek şey `inbox.lastSeen` ayarı: okunmamış sayısı ve zildeki nokta buna göre.
 - **İçerik:** bugünün hatırlatıcısı (bildirimi kuran `planReminders` ile aynı metin; saati gelmediyse "Bugün 20:00'da hatırlatacağım", geçtiyse "20:00'da gönderildi"), hedef tamam / seri bugün bekliyor (birbirini dışlar), tekrar bekleyen kelimeler, haftalık özet (pazar ve pazartesi), son 14 günde açılan başarımlar.

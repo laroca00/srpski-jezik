@@ -731,8 +731,6 @@ export const en: Messages = {
     title: 'Notifications',
     bellA11y: (unread: number) => (unread > 0 ? `Notifications, ${unread} new` : 'Notifications'),
     close: 'Close',
-    today: 'Today',
-    earlier: 'Earlier',
     empty: 'Nothing new for now. Your reminders, achievements and reviews show up here.',
     reminderUpcoming: (time: string) => `I'll remind you today at ${time}.`,
     reminderSent: (time: string) => `Sent at ${time}.`,
