@@ -405,6 +405,10 @@ export const tr = {
   },
 
   lessonDetail: {
+    introTitle: 'Ders hakkında',
+    examplesTitle: 'Örnek cümleler',
+    dialogueTitle: 'Mini diyalog',
+    dialogueHint: 'Dersin kelimeleri bir sohbette: önce kendin oku, sonra çeviriye bak.',
     notFound: 'Bu ders bulunamadı.',
     completed: 'Tamamlandı',
     reviewNote: 'Bu ders bir tekrar quizi. Yanlış yaptığın sorular sona tekrar gelir; hepsini doğru bilince ders tamamlanır. Her yanlış 1 can götürür.',

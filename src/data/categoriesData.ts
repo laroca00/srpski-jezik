@@ -16,7 +16,7 @@ export const CATEGORIES: VocabularyCategory[] = [
     name_en: 'Greetings',
     icon: 'hand-left-outline',
     color: '#1C4B3A',
-    wordCount: 20,
+    wordCount: 23,
     description_tr: 'Günlük selamlaşma ve kibarlık ifadeleri',
     description_en: 'Everyday greetings and polite phrases',
   },
