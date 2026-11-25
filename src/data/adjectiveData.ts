@@ -289,6 +289,11 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
     },
   },
   descriptions_050: { kind: 'person' }, // Lenj
+  // 25 Kasım: errands. Hitan, besplatan kuralla (kayan a: hitna, besplatna); lični, važeći -i'li biçim (prošli, sledeći gibi).
+  errands_046: { kind: 'thing' }, // Hitan
+  errands_047: { kind: 'thing' }, // Lični
+  errands_048: { kind: 'thing' }, // Važeći
+  errands_049: { kind: 'thing' }, // Besplatan
 };
 
 export function isAdjective(wordId: string): boolean {

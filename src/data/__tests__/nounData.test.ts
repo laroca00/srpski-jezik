@@ -204,6 +204,14 @@ const TRUTH: Record<string, Gender> = {
   life_036: 'm', life_037: 'm', life_038: 'f', life_039: 'm', life_040: 'm',
   life_041: 'f', life_042: 'f', life_043: 'm', life_044: 'n', life_045: 'f',
   life_046: 'm', life_047: 'm', life_048: 'f', life_049: 'm', life_050: 'n',
+  // 25 Kasım: errands isimleri (errands_001-033); fiil, sıfat ve zarf isim değil.
+  errands_001: 'f', errands_002: 'm', errands_003: 'm', errands_004: 'm', errands_005: 'f',
+  errands_006: 'f', errands_007: 'n', errands_008: 'f', errands_009: 'f', errands_010: 'm',
+  errands_011: 'm', errands_012: 'm', errands_013: 'm', errands_014: 'f', errands_015: 'm',
+  errands_016: 'f', errands_017: 'm', errands_018: 'f', errands_019: 'f', errands_020: 'n',
+  errands_021: 'f', errands_022: 'm', errands_023: 'f', errands_024: 'm', errands_025: 'f',
+  errands_026: 'f', errands_027: 'f', errands_028: 'f', errands_029: 'f', errands_030: 'f',
+  errands_031: 'm', errands_032: 'f', errands_033: 'm',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -236,8 +244,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('640 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(790);
+    it('823 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(823);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -251,7 +259,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(762);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(795);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(28);
     });
   });

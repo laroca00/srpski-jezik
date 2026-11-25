@@ -3,7 +3,11 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
 const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs']);
-const VERBS = INITIAL_VOCABULARY.filter((word) => VERB_CATEGORIES.has(word.category));
+/** Karışık kategoriler (isim, fiil, sıfat bir arada): yalnızca "verb" etiketliler fiil. */
+const MIXED_CATEGORIES = new Set(['errands']);
+const VERBS = INITIAL_VOCABULARY.filter(
+  (word) => VERB_CATEGORIES.has(word.category) || (MIXED_CATEGORIES.has(word.category) && word.tags.includes('verb')),
+);
 
 describe('fiil çekimi (şimdiki zaman)', () => {
   it('veri setindeki her fiilin çekimi vardır', () => {

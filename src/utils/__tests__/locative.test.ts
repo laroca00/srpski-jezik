@@ -215,6 +215,16 @@ const TRUTH: Record<string, string> = {
   life_041: 'šansi', life_042: 'prilici', life_043: 'problemu', life_044: 'rešenju',
   life_045: 'grešci', life_046: 'izboru', life_047: 'razlogu', life_048: 'promeni',
   life_049: 'početku', life_050: 'sećanju',
+  // 25 Kasım: errands (resmî işler), 44. ünite. Elle yazıldı, kuraldan türetilmedi.
+  errands_001: 'opštini', errands_002: 'šalteru', errands_003: 'formularu', errands_004: 'potpisu',
+  errands_005: 'ličnoj karti', errands_006: 'uplatnici', errands_007: 'pismu', errands_008: 'koverti',
+  errands_009: 'blagajni', errands_010: 'dokumentu', errands_011: 'zahtevu', errands_012: 'pečatu',
+  errands_013: 'službeniku', errands_014: 'službenici', errands_015: 'kreditu', errands_016: 'taksi',
+  errands_017: 'roku', errands_018: 'ambasadi', errands_019: 'dozvoli', errands_020: 'osiguranju',
+  errands_021: 'pošiljci', errands_022: 'kuriru', errands_023: 'potvrdi', errands_024: 'iznosu',
+  errands_025: 'policiji', errands_026: 'proviziji', errands_027: 'kopiji', errands_028: 'stranci',
+  errands_029: 'čekaonici', errands_030: 'kazni', errands_031: 'porezu', errands_032: 'overi',
+  errands_033: 'zakonu',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -246,7 +256,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(66);
+    expect(overridden).toHaveLength(67);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
@@ -256,13 +266,27 @@ describe('lokativ', () => {
 
   it('örnek cümlelerde edatıyla geçen biçimle uyuşur', () => {
     // İkinci bağımsız kaynak: "Hleb kupujem u pekari", "Studiram na fakultetu"...
-    const inSentences = ['jobs_015', 'jobs_016', 'jobs_017', 'jobs_018', 'jobs_019', 'jobs_021', 'jobs_022', 'jobs_023', 'places_012'];
+    // 44. ünite: "Plaćam na blagajni", "Pismo je u koverti".
+    const inSentences = ['jobs_015', 'jobs_016', 'jobs_017', 'jobs_018', 'jobs_019', 'jobs_021', 'jobs_022', 'jobs_023', 'places_012', 'errands_008', 'errands_009'];
     const broken = inSentences.filter((id) => {
       const tokens = byId.get(id)!.exampleSerbianFull.toLowerCase().split(/[\s,.!?]+/);
       const index = tokens.indexOf(ruleLocative(id));
       return index < 1 || tokens[index - 1] !== locativePreposition(id);
     });
     expect(broken).toEqual([]);
+  });
+
+  it.each([
+    // 44. ünite yerleri: gişeler "na", binalar ve odalar "u". Elle yazıldı.
+    ['errands_001', 'u opštini'],
+    ['errands_002', 'na šalteru'],
+    ['errands_009', 'na blagajni'],
+    ['errands_018', 'u ambasadi'],
+    ['errands_025', 'u policiji'],
+    ['errands_029', 'u čekaonici'],
+  ])('resmî işler yeri %s → %s', (id, phrase) => {
+    expect(`${locativePreposition(id)} ${ruleLocative(id)}`).toBe(phrase);
+    expect(SITUATION_PLACE_IDS.has(id)).toBe(true);
   });
 
   describe('ses değişimi', () => {

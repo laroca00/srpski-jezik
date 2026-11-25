@@ -54,7 +54,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - Doğruluk tabloları kuraldan türetilmez. Şüpheli kelime/biçim PR gövdesinde "Language review" bölümüne yazılır (09:00 denetimi bakar).
 
 **A1 boşlukları** (`level: 'A1'`, 33. üniteden sonra değil, yeni A1 üniteleri olarak 43'ün ardına):
-- [ ] **`errands` — resmi işler, 50 kelime**: pošta, banka, apoteka, opština, šalter, red, formular, potpis, lična karta, pasoš, uplatnica, kartica, kusur, račun (fatura)… + fiiller (platiti, potpisati, popuniti, poslati).
+- [x] **`errands` — resmi işler, 50 kelime** — 25 Kasım (elle, `content/errands`): 33 isim (beş hâl elle, lična karta iki kelimelik override), 12 fiil (çekim elle; potpisati, zakazati gövde değiştirir; geçmiş/gelecek kuraldan), 4 sıfat (kural yetti), 1 zarf; 44. ünite "Na Šalteru" (8 ders + tekrar), hâl kalıplarına kişi/eşya/konu/yer olarak bağlandı. Listeden çıkanlar: zaten var olanlar (pošta, banka, apoteka, pasoš, kusur, račun, adresa…), marka (dat/lok tartışmalı, yerine blagajna), podići (düzensiz geçmiş, yerine vratiti). Eski tanım: pošta, banka, apoteka, opština, šalter, red, formular, potpis, lična karta, pasoš, uplatnica, kartica, kusur, račun (fatura)… + fiiller (platiti, potpisati, popuniti, poslati).
 - [ ] **`feelings` — duygular ve durumlar, 50 kelime**: srećan, tužan, ljut, umoran, zabrinut, iznenađen, ponosan, strah, radost, ljubav, briga… (sıfatlar uyum tablolarına).
 - [ ] **`directions` — yol tarifi ve şehir içi ulaşım, 50 kelime**: levo, desno, pravo, skrenuti, raskrsnica, semafor, pešački prelaz, stanica, presedanje, karta, gužva…
 - [ ] **`routine` — gün düzeni ve saat, 50 kelime**: buditi se, tuširati se, doručkovati, ručati, večerati, pola, četvrt, rano, kasno, obično, ponekad, nikad…

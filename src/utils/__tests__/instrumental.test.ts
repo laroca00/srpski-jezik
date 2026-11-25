@@ -223,6 +223,16 @@ const TRUTH: Record<string, string> = {
   life_041: 'šansom', life_042: 'prilikom', life_043: 'problemom', life_044: 'rešenjem',
   life_045: 'greškom', life_046: 'izborom', life_047: 'razlogom', life_048: 'promenom',
   life_049: 'početkom', life_050: 'sećanjem',
+  // 25 Kasım: errands (resmî işler), 44. ünite. Elle yazıldı, kuraldan türetilmedi.
+  errands_001: 'opštinom', errands_002: 'šalterom', errands_003: 'formularom', errands_004: 'potpisom',
+  errands_005: 'ličnom kartom', errands_006: 'uplatnicom', errands_007: 'pismom', errands_008: 'kovertom',
+  errands_009: 'blagajnom', errands_010: 'dokumentom', errands_011: 'zahtevom', errands_012: 'pečatom',
+  errands_013: 'službenikom', errands_014: 'službenicom', errands_015: 'kreditom', errands_016: 'taksom',
+  errands_017: 'rokom', errands_018: 'ambasadom', errands_019: 'dozvolom', errands_020: 'osiguranjem',
+  errands_021: 'pošiljkom', errands_022: 'kurirom', errands_023: 'potvrdom', errands_024: 'iznosom',
+  errands_025: 'policijom', errands_026: 'provizijom', errands_027: 'kopijom', errands_028: 'strankom',
+  errands_029: 'čekaonicom', errands_030: 'kaznom', errands_031: 'porezom', errands_032: 'overom',
+  errands_033: 'zakonom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {
