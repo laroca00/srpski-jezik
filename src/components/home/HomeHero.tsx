@@ -1,12 +1,16 @@
-import { Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
 import { LedgePressable } from '@components/common/LedgePressable';
+import { landmarkFor } from '@components/home/Landmark';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { radius, spacing } from '@design/spacing';
 import { identityGlyph, ledgeOf } from '@design/identity';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { localized } from '@utils/localize';
+import { HERO_HILL, heroShapePath } from '@utils/heroShape';
 import type { LessonState, UnitState } from '@/types/lesson';
 import type { Colors } from '@design/colors';
 
@@ -20,21 +24,48 @@ interface HomeHeroProps {
 
 /**
  * Ana Sayfa'nın öne çıkan kartı (25 Kasım, sahibin verdiği referans görselden,
- * parlama efektleri olmadan). Kenarlardan içeride, ünite renginin açık tonunda
- * zemin ve ince çerçeve; içinde "Sıradaki ders" etiketi, iri başlık, ünite
- * satırı, ilerleme ve hap biçimli düğme. Sağ üstte ünitenin harfi düz renkte.
+ * parlama efektleri olmadan). Düz dikdörtgen değil, organik bir şekil
+ * (utils/heroShape: sağ üstte tepe, sağ altta geniş kavis), ünite renginin açık
+ * tonunda zemin ve ince çerçeve. Tepede ünitenin harfi, arkasında bir
+ * Yugoslavya simge yapısının düz silueti (Landmark). İçinde "Sıradaki ders"
+ * etiketi, iri başlık, ünite satırı, ilerleme ve hap biçimli düğme.
  * Ekranın tek dolu renkli öğesi düğme; selam ve tarih kartın üstünde (HomeHeader).
  */
 export function HomeHero({ tone, next, onContinue }: HomeHeroProps) {
   const styles = useThemedStyles(createStyles);
   const { t, language } = useLocale();
-  const glyph = identityGlyph((next ? next.unitState.unit.order : 1) - 1);
+  const unitIndex = (next ? next.unitState.unit.order : 1) - 1;
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const shape = heroShapePath(size.width, size.height);
+  // Siluet kartın sağ üstündeki tepede durur, tabanının önünde ünite harfi; ikisi aynı eksende.
+  // Kart şekliyle kırpılır, sağ kenardan taşan parça görünmez.
+  const scale = Math.min((size.height * 0.62) / 200, (size.width * 0.52) / 200);
+  const landmarkX = size.width - ART / 2 - 100 * scale;
+  const landmarkY = spacing.xs;
+  // Harfin alt çizgisi yapının tabanında: harf yapının önünde "yerde durur", kubbe ve haç üstünde kalır.
+  const glyphTop = landmarkY + 200 * scale - GLYPH_BOX;
 
   return (
-    <View style={[styles.card, { backgroundColor: `${tone}1F`, borderColor: `${tone}40` }]}>
-      <Text style={[styles.glyph, { color: tone }]} accessibilityElementsHidden importantForAccessibility="no">
-        {glyph}
-      </Text>
+    <View style={styles.card} onLayout={(event) => setSize(event.nativeEvent.layout)}>
+      <Svg style={StyleSheet.absoluteFill} width={size.width} height={size.height} pointerEvents="none">
+        <Defs>
+          <ClipPath id="homeHeroShape">
+            <Path d={shape} />
+          </ClipPath>
+        </Defs>
+        <Path d={shape} fill={`${tone}1F`} />
+        {scale > 0 ? (
+          <G clipPath="url(#homeHeroShape)">
+            <Path d={landmarkFor(unitIndex).path} fill={`${tone}33`} transform={`translate(${landmarkX} ${landmarkY}) scale(${scale})`} />
+          </G>
+        ) : null}
+        <Path d={shape} fill="none" stroke={`${tone}40`} strokeWidth={1} />
+      </Svg>
+      <View style={[styles.art, { top: glyphTop }]} pointerEvents="none">
+        <Text style={[styles.glyph, { color: tone }]} accessibilityElementsHidden importantForAccessibility="no">
+          {identityGlyph(unitIndex)}
+        </Text>
+      </View>
       {next ? (
         <NextLesson tone={tone} next={next} onContinue={onContinue} styles={styles} t={t} language={language} />
       ) : (
@@ -120,36 +151,32 @@ function NextLesson({
   );
 }
 
-const GLYPH = 132;
+const GLYPH = 104;
+/** Harfin satır kutusu: alt kenarı yapının tabanına hizalanır. */
+const GLYPH_BOX = GLYPH + 8;
+/** Harfin durduğu sağ üst alan (kartın tepesi). */
+const ART = 176;
 
 function createStyles(colors: Colors) {
   return {
     card: {
-      borderRadius: 28,
-      borderWidth: 1,
       padding: spacing.lg,
-      paddingTop: spacing.lg,
-      overflow: 'hidden' as const,
+      paddingTop: HERO_HILL + spacing.lg,
+      paddingBottom: spacing.xl,
     },
-    glyph: {
+    // Harf sağda, siluetin gövdesinin önünde; dikey yeri render'da (glyphTop).
+    art: {
       position: 'absolute' as const,
-      top: spacing.md,
-      right: spacing.lg,
-      fontFamily: fontFamily.display,
-      fontSize: GLYPH,
-      lineHeight: GLYPH + 16,
-    },
-    body: { gap: spacing.md },
-    pill: {
-      alignSelf: 'flex-start' as const,
-      flexDirection: 'row' as const,
+      right: 0,
+      width: ART,
+      height: GLYPH_BOX,
       alignItems: 'center' as const,
-      gap: spacing.sm,
-      paddingVertical: spacing.xs + 2,
-      paddingHorizontal: spacing.md,
-      borderRadius: radius.full,
-      backgroundColor: `${colors.text.primary}12`,
+      justifyContent: 'flex-end' as const,
     },
+    glyph: { fontFamily: fontFamily.display, fontSize: GLYPH, lineHeight: GLYPH_BOX },
+    body: { gap: spacing.md },
+    // Zemin yok (sahibin isteği): yalnızca nokta + yazı.
+    pill: { alignSelf: 'flex-start' as const, flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm },
     dot: { width: 8, height: 8, borderRadius: 4 },
     pillText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
     title: {
