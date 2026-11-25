@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CardMark, CardTitle } from '@components/common/CardIcon';
 import { View } from 'react-native';
 import { Card } from '@components/common/Card';
 import { Label } from '@components/common/Label';
@@ -28,9 +29,12 @@ export function WordOfDayCard({ words }: { words: readonly VocabularyItem[] }) {
 
   return (
     <Card style={styles.card}>
+      <CardMark icon="calendar-star" />
       <View style={styles.top}>
         <View style={styles.text}>
-          <Label>{t.home.wordOfDay}</Label>
+          <CardTitle icon="calendar-star">
+            <Label>{t.home.wordOfDay}</Label>
+          </CardTitle>
           <SerbianText style={styles.word}>{word.serbian}</SerbianText>
           <ScriptText style={styles.meaning}>{meaningOf(word, language)}</ScriptText>
         </View>
@@ -46,7 +50,7 @@ export function WordOfDayCard({ words }: { words: readonly VocabularyItem[] }) {
 
 function createStyles(colors: Colors) {
   return {
-    card: { gap: spacing.md },
+    card: { gap: spacing.md, overflow: 'hidden' as const },
     top: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
     text: { flexShrink: 1, flexGrow: 1, gap: 2 },
     word: { fontFamily: fontFamily.display, fontSize: fontSize.heading1, lineHeight: lineHeight.heading1, color: colors.text.primary },

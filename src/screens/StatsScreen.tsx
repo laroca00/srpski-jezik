@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CardTitle } from '@components/common/CardIcon';
 import { ScrollView, Text, View } from 'react-native';
 import { Label } from '@components/common/Label';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -85,7 +86,9 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
 
         <StudyHeatmap />
 
-        <Label style={styles.sectionTitle}>{copy.study}</Label>
+        <CardTitle icon="clock-outline" style={styles.sectionRow}>
+          <Label style={styles.sectionTitle}>{copy.study}</Label>
+        </CardTitle>
         <WordDonut
           known={stats.wordsKnown}
           learning={stats.wordsLearning}
@@ -100,19 +103,25 @@ export function StatsScreen(_props: HomeStackScreenProps<'Stats'>) {
         )}
         {!hasFullAccess && <LockedFeature title={t.premium.lockedStats.title} body={t.premium.lockedStats.body} reason="stats" />}
 
-        <Label style={styles.sectionTitle}>{copy.achievements(unlockedCount, achievements.length)}</Label>
+        <CardTitle icon="trophy-outline" style={styles.sectionRow}>
+          <Label style={styles.sectionTitle}>{copy.achievements(unlockedCount, achievements.length)}</Label>
+        </CardTitle>
         <View style={styles.achievementList}>
           {tracks.map((track) => (
             <AchievementTrackRow key={track.id} track={track} />
           ))}
         </View>
 
-        <Label style={styles.sectionTitle}>{copy.hiddenTitle}</Label>
+        <CardTitle icon="eye-off-outline" style={styles.sectionRow}>
+          <Label style={styles.sectionTitle}>{copy.hiddenTitle}</Label>
+        </CardTitle>
         <HiddenAchievements entries={achievements.filter((entry) => entry.achievement.hidden)} />
 
         {hasFullAccess && history.length > 0 && (
           <>
-            <Label style={styles.sectionTitle}>{copy.recentQuizzes}</Label>
+            <CardTitle icon="history" style={styles.sectionRow}>
+              <Label style={styles.sectionTitle}>{copy.recentQuizzes}</Label>
+            </CardTitle>
             <View style={styles.historyList}>
               {history.slice(0, RECENT_QUIZ_LIMIT).map((entry) => {
                 const category = getCategoryById(entry.categoryId);
@@ -212,8 +221,8 @@ function createStyles(colors: Colors) {
       fontSize: fontSize.caption,
       letterSpacing: 0.4,
       color: colors.text.secondary,
-      marginTop: spacing.md,
     },
+    sectionRow: { marginTop: spacing.md },
 
     statsGrid: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: spacing.sm },
     statTile: {

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { CardMark, CardTitle } from '@components/common/CardIcon';
 import { ScrollView, Text, View } from 'react-native';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring } from 'react-native-reanimated';
@@ -70,8 +71,11 @@ export function StreakScreen({ navigation }: HomeStackScreenProps<'Streak'>) {
         </View>
 
         <View style={styles.card}>
+          <CardMark icon="snowflake" />
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{copy.freezesTitle}</Text>
+            <CardTitle icon="snowflake">
+              <Text style={styles.cardTitle}>{copy.freezesTitle}</Text>
+            </CardTitle>
             <Text style={styles.cardMeta}>{copy.freezesCount(streakFreezes, MAX_STREAK_FREEZES)}</Text>
           </View>
           <View style={styles.freezeSlots}>
@@ -85,8 +89,11 @@ export function StreakScreen({ navigation }: HomeStackScreenProps<'Streak'>) {
         </View>
 
         <View style={styles.card}>
+          <CardMark icon="flag-variant-outline" />
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{copy.milestoneTitle}</Text>
+            <CardTitle icon="flag-variant-outline">
+              <Text style={styles.cardTitle}>{copy.milestoneTitle}</Text>
+            </CardTitle>
             <Text style={styles.cardMeta}>{copy.days(milestone)}</Text>
           </View>
           <View style={styles.track}>
@@ -96,7 +103,10 @@ export function StreakScreen({ navigation }: HomeStackScreenProps<'Streak'>) {
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>{copy.rulesTitle}</Text>
+          <CardMark icon="information-outline" size={88} />
+          <CardTitle icon="information-outline">
+            <Text style={styles.cardTitle}>{copy.rulesTitle}</Text>
+          </CardTitle>
           <Text style={styles.cardBody}>{copy.rulesBody}</Text>
         </View>
 
@@ -164,7 +174,7 @@ function createStyles(colors: Colors) {
     },
     statValue: { fontFamily: fontFamily.bold, fontSize: fontSize.heading2, color: colors.text.primary },
     statLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary },
-    card: { backgroundColor: colors.background.secondary, borderRadius: radius.xl, padding: spacing.md, gap: spacing.sm },
+    card: { backgroundColor: colors.background.secondary, borderRadius: radius.xl, padding: spacing.md, gap: spacing.sm, overflow: 'hidden' as const },
     cardHeader: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const },
     cardTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
     cardMeta: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary },

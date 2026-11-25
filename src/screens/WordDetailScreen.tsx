@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CardTitle } from '@components/common/CardIcon';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -124,7 +125,9 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         {(noun || conjugation || adjective) && (
           <View style={styles.card}>
-            <Label style={styles.cardLabel}>{copy.grammar}</Label>
+            <CardTitle icon="table-large">
+              <Label style={styles.cardLabel}>{copy.grammar}</Label>
+            </CardTitle>
             {noun && (
               <>
                 <View style={styles.genderRow}>
@@ -176,7 +179,9 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         <View style={styles.card}>
           <View style={styles.exampleTop}>
-            <Label style={styles.cardLabel}>{copy.example}</Label>
+            <CardTitle icon="format-quote-open">
+              <Label style={styles.cardLabel}>{copy.example}</Label>
+            </CardTitle>
             <AudioButton wordId={`${word.id}_sentence`} text={word.exampleSerbianFull} size={36} />
           </View>
           <SerbianText style={styles.exampleSerbian}>{word.exampleSerbianFull}</SerbianText>
@@ -185,7 +190,9 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
         </View>
 
         <View style={styles.card}>
-          <Label style={styles.cardLabel}>{copy.progress}</Label>
+          <CardTitle icon="chart-line">
+            <Label style={styles.cardLabel}>{copy.progress}</Label>
+          </CardTitle>
           <Text style={styles.cardBody}>
             {stat && stat.correctCount + stat.incorrectCount > 0
               ? copy.quizStats(stat.correctCount, stat.incorrectCount)
@@ -195,7 +202,9 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
 
         {lessons.length > 0 && (
           <>
-            <Label style={[styles.cardLabel, styles.groupLabel]}>{copy.lessons}</Label>
+            <CardTitle icon="book-open-page-variant-outline" style={styles.groupLabel}>
+              <Label style={styles.cardLabel}>{copy.lessons}</Label>
+            </CardTitle>
             <ListGroup>
               {lessons.map((lesson) => (
                 <ListRow

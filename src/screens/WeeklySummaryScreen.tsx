@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CardTitle } from '@components/common/CardIcon';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -107,7 +108,9 @@ export function WeeklySummaryScreen({ navigation }: HomeStackScreenProps<'Weekly
           ))}
         </View>
 
-        <Text style={styles.sectionTitle}>{copy.weakTitle}</Text>
+        <CardTitle icon="alert-circle-outline">
+          <Text style={styles.sectionTitle}>{copy.weakTitle}</Text>
+        </CardTitle>
         {summary.weakWordIds.length === 0 ? (
           <Text style={styles.emptyText}>{copy.weakEmpty}</Text>
         ) : (
