@@ -1,4 +1,5 @@
 import { ScrollView, Text, View } from 'react-native';
+import { CardMark } from '@components/common/CardIcon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -89,6 +90,7 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         <WordOfDayCard words={allWords} />
 
         <Card style={styles.goalCard}>
+          <CardMark icon="flag-checkered" size={96} style={styles.goalMark} />
           <ProgressRing ratio={goalRatio} size={64} strokeWidth={7}>
             {isCompleted ? (
               <Ionicons name="checkmark" size={24} color={colors.feedback.success} />
@@ -137,7 +139,9 @@ function createStyles(colors: Colors) {
     statusBackdrop: { position: 'absolute' as const, top: 0, left: 0, right: 0, backgroundColor: colors.background.primary },
     content: { gap: spacing.md, paddingHorizontal: spacing.lg },
 
-    goalCard: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
+    goalCard: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md, overflow: 'hidden' as const },
+    // Kısa kart: köşe ikonu tepeye yapışıp kesilmesin, alt kenardan taşsın.
+    goalMark: { bottom: -spacing.lg },
     ringValue: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, color: colors.text.primary, fontVariant: ['tabular-nums' as const] },
     goalText: { flexShrink: 1, flexGrow: 1, gap: 2 },
     goalTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },

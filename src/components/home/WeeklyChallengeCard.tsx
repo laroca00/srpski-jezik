@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
+import { CardMark, CardTitle } from '@components/common/CardIcon';
 import { Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { Card } from '@components/common/Card';
 import { Label } from '@components/common/Label';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
@@ -44,20 +45,12 @@ export function WeeklyChallengeCard() {
 
   return (
     <Card style={styles.card}>
-      {/* Referans görseldeki dart tahtası (25 Kasım): köşede soluk, metnin arkasında kalır. */}
-      <MaterialCommunityIcons
-        name="bullseye-arrow"
-        size={128}
-        color={colors.brand.primary}
-        style={styles.decoration}
-        accessibilityElementsHidden
-        importantForAccessibility="no"
-      />
+      {/* Referans görseldeki dart tahtası (25 Kasım); düzen CardIcon'a taşındı, bütün kartlar aynı. */}
+      <CardMark icon="bullseye-arrow" />
       <View style={styles.header}>
-        <View style={styles.titleRow}>
-          <MaterialCommunityIcons name="bullseye-arrow" size={22} color={colors.brand.primary} />
+        <CardTitle icon="bullseye-arrow">
           <Label>{copy.title}</Label>
-        </View>
+        </CardTitle>
         <Text style={styles.count}>{copy.doneCount(doneCount, items.length)}</Text>
       </View>
       {items.map((item) => (
@@ -88,9 +81,7 @@ export function WeeklyChallengeCard() {
 function createStyles(colors: Colors) {
   return {
     card: { gap: spacing.md, overflow: 'hidden' as const },
-    decoration: { position: 'absolute' as const, right: -spacing.md, bottom: spacing.lg, opacity: 0.1 },
     header: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const },
-    titleRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm, flexShrink: 1 },
     count: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary, fontVariant: ['tabular-nums' as const] },
     row: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
     body: { flexShrink: 1, flexGrow: 1, gap: 4 },

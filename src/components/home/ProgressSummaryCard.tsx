@@ -1,4 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
+import { CardMark, CardTitle } from '@components/common/CardIcon';
 import { Ionicons } from '@expo/vector-icons';
 import { SkillBar } from '@components/progress/SkillBar';
 import { buildSkillRows } from '@components/progress/skillRows';
@@ -23,8 +24,11 @@ export function ProgressSummaryCard({ onPress }: { onPress: () => void }) {
 
   return (
     <Pressable style={styles.card} onPress={onPress} accessibilityRole="button">
+      <CardMark icon="chart-donut" />
       <View style={styles.header}>
-        <Text style={styles.title}>{t.progress.eyebrow}</Text>
+        <CardTitle icon="chart-donut">
+          <Text style={styles.title}>{t.progress.eyebrow}</Text>
+        </CardTitle>
         {dashboard && (
           <View style={styles.levelBlock}>
             <Text style={styles.levelName}>A1</Text>
@@ -60,6 +64,7 @@ function createStyles(colors: Colors) {
       borderColor: colors.border.default,
       padding: spacing.lg,
       gap: spacing.md,
+      overflow: 'hidden' as const,
     },
     header: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const },
     title: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },

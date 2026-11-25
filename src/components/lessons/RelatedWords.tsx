@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { CardTitle } from '@components/common/CardIcon';
 import { Pressable, View } from 'react-native';
 import { Label } from '@components/common/Label';
 import { ScriptText } from '@components/common/ScriptText';
@@ -22,7 +23,9 @@ export function RelatedWords({ word, onOpenWord }: { word: VocabularyItem; onOpe
 
   return (
     <View style={styles.wrap}>
-      <Label>{t.wordDetail.related}</Label>
+      <CardTitle icon="link-variant">
+        <Label>{t.wordDetail.related}</Label>
+      </CardTitle>
       <View style={styles.chips}>
         {related.map((other) => (
           <Pressable

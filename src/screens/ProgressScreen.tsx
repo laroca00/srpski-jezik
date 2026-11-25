@@ -1,4 +1,5 @@
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { CardMark, CardTitle } from '@components/common/CardIcon';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import type { HomeStackScreenProps } from '@navigation/types';
@@ -103,8 +104,11 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
         </View>
 
         <View style={styles.card}>
+          <CardMark icon="calendar-sync" />
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{copy.reviewTitle}</Text>
+            <CardTitle icon="calendar-sync">
+              <Text style={styles.cardTitle}>{copy.reviewTitle}</Text>
+            </CardTitle>
             <Text style={styles.cardMeta}>{copy.reviewLadder}</Text>
           </View>
           <View style={styles.forecastRow}>
@@ -119,8 +123,11 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
         </View>
 
         <View style={styles.card}>
+          <CardMark icon="arrow-decision-outline" />
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{copy.mistakesTitle}</Text>
+            <CardTitle icon="arrow-decision-outline">
+              <Text style={styles.cardTitle}>{copy.mistakesTitle}</Text>
+            </CardTitle>
             {dashboard.confusions.length > PREVIEW_PAIRS && (
               <Pressable onPress={() => navigation.navigate('Mistakes')} style={styles.link} accessibilityRole="button">
                 <Text style={styles.linkText}>{copy.seeAll}</Text>
@@ -148,8 +155,11 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
         </View>
 
         <View style={styles.card}>
+          <CardMark icon="notebook-outline" size={88} />
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{t.mistakeBook.cardTitle}</Text>
+            <CardTitle icon="notebook-outline">
+              <Text style={styles.cardTitle}>{t.mistakeBook.cardTitle}</Text>
+            </CardTitle>
             {dashboard.mistakeBookCount > 0 && (
               <Pressable onPress={() => navigation.navigate('MistakeBook')} style={styles.link} accessibilityRole="button">
                 <Text style={styles.linkText}>{t.mistakeBook.open}</Text>
@@ -208,7 +218,7 @@ function createStyles(colors: Colors) {
     feedbackRow: { flexDirection: 'row' as const, alignItems: 'flex-start' as const, gap: spacing.sm, paddingHorizontal: spacing.xs },
     feedbackText: { flexShrink: 1, fontFamily: fontFamily.medium, fontSize: fontSize.body, lineHeight: 22, color: colors.text.primary },
 
-    card: { backgroundColor: colors.background.secondary, borderRadius: radius.xl, padding: spacing.md, gap: spacing.sm },
+    card: { backgroundColor: colors.background.secondary, borderRadius: radius.xl, padding: spacing.md, gap: spacing.sm, overflow: 'hidden' as const },
     cardHeader: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const, gap: spacing.sm },
     cardTitle: { flexShrink: 1, fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
     cardMeta: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.secondary },

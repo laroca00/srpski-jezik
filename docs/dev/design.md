@@ -121,3 +121,12 @@ Sahip ChatGPT'de üretilmiş bir referans görsel verdi; parlama (neon glow) olm
 - Sayaç ("Ünitede 0/4 ders") çubuğun üstünde ve kartın sol yarısında: sağda fotoğrafın aydınlık cephesine biniyordu.
 - Haftalık hedefler kartında dart ikonu (`MaterialCommunityIcons` `bullseye-arrow`): başlıkta küçük, köşede büyük ve soluk.
 
+
+## Kart ikonları (25 Kasım)
+
+Sahibin isteği: haftalık hedefler kartındaki dart düzeni bütün bilgi kartlarına yayılsın. Ortak bileşen `components/common/CardIcon.tsx`:
+
+- `CardTitle icon=…`: başlığın önünde 22 px `MaterialCommunityIcons`, marka renginde. Başlık metni çocuk olarak gelir (Label ya da kendi Text'i); yazı stili çocukta kalır, `style` yalnızca satırın boşluğu için.
+- `CardMark icon=…`: sağ altta 128 px, opaklık 0.1, alt kenardan biraz taşar (kısa kartta tepeye yapışmasın). Kart `overflow: 'hidden'` olmalı. İkondan kısa kartlarda `size={88}`.
+- Nerede: Ana Sayfa (hedefler, günün kelimesi, Biliyor muydun, İlerlemen, günlük hedef yalnızca köşe), İlerleme (tekrar, karışanlar, hata defteri), Seri (dondurma, eşik, kurallar). İstatistik bölümleri, haftalık özet, kelime sayfası ve ilgili kelimelerde yalnızca başlık ikonu: bunlar kart değil liste başlığı.
+- Dilbilgisi ekranlarının konu başlıklarına ikon konmadı: ders içeriğinde her başlığa ikon kalabalık yapar.

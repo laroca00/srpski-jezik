@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CardMark, CardTitle } from '@components/common/CardIcon';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '@components/common/Card';
@@ -50,8 +51,11 @@ export function FamiliarWordsCard({ onOpen }: { onOpen: () => void }) {
 
   return (
     <Card style={styles.card}>
+      <CardMark icon="lightbulb-on-outline" />
       <View style={styles.header}>
-        <Label>{t.familiarCard.label}</Label>
+        <CardTitle icon="lightbulb-on-outline">
+          <Label>{t.familiarCard.label}</Label>
+        </CardTitle>
         <Pressable onPress={dismiss} hitSlop={8} style={styles.close} accessibilityRole="button" accessibilityLabel={t.familiarCard.dismiss}>
           <Ionicons name="close" size={20} color={colors.text.secondary} />
         </Pressable>
@@ -72,7 +76,7 @@ export function FamiliarWordsCard({ onOpen }: { onOpen: () => void }) {
 
 function createStyles(colors: Colors) {
   return {
-    card: { gap: spacing.md },
+    card: { gap: spacing.md, overflow: 'hidden' as const },
     header: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const },
     close: { width: minTouchSize, height: minTouchSize, alignItems: 'flex-end' as const, justifyContent: 'center' as const, marginVertical: -spacing.sm },
     title: { fontFamily: fontFamily.display, fontSize: fontSize.heading2, lineHeight: lineHeight.heading2, color: colors.text.primary },
