@@ -819,6 +819,8 @@ export const en: Messages = {
     exportData: 'Export my data',
     exportDescription: 'Shares all learning data on this device as JSON',
     exportFailed: 'Your data could not be exported.',
+    photoCredits: 'Photo credits (Wikimedia Commons)',
+    photoCreditA11y: (name: string, author: string, license: string) => `${name}, photo by ${author}, ${license}. Open the source`,
     accountTitle: 'Account and data deletion',
     accountBody:
       'There are no accounts yet; all your data stays on this device and is never sent to a server. "Reset all data" below deletes it permanently, and uninstalling the app does the same.',

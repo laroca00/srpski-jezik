@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Pressable, Share, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, Share, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LegalDocumentModal } from '@components/legal/LegalDocumentModal';
 import { fontFamily, fontSize } from '@design/typography';
@@ -8,6 +8,7 @@ import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useT } from '@context/LocaleContext';
 import { exportAllData } from '@services/databaseService';
 import { LEGAL_DOCUMENT_IDS, type LegalDocumentId } from '@data/legal';
+import { LANDMARKS } from '@data/landmarks';
 import { MONETIZATION_ENABLED } from '@/config/features';
 import type { Colors } from '@design/colors';
 
@@ -69,6 +70,31 @@ export function LegalSection() {
       <View style={styles.note}>
         <Text style={styles.noteTitle}>{copy.accountTitle}</Text>
         <Text style={styles.noteBody}>{copy.accountBody}</Text>
+      </View>
+
+      {/* Ana Sayfa fotoğrafları CC BY-SA: fotoğrafçı ve lisans burada, satır Commons sayfasını açar. */}
+      <View style={styles.note}>
+        <Text style={styles.noteTitle}>{copy.photoCredits}</Text>
+        <View style={styles.group}>
+          {LANDMARKS.map((item, index) => (
+            <Pressable
+              key={item.id}
+              style={[styles.row, index > 0 && styles.divider]}
+              onPress={() => {
+                Linking.openURL(item.sourceUrl).catch(() => undefined);
+              }}
+              accessibilityRole="link"
+              accessibilityLabel={copy.photoCreditA11y(item.name, item.author, item.license)}
+            >
+              <Ionicons name="image-outline" size={18} color={colors.text.secondary} />
+              <View style={styles.rowText}>
+                <Text style={styles.rowTitle}>{item.name}</Text>
+                <Text style={styles.rowSubtitle}>{`${item.author}, ${item.license}`}</Text>
+              </View>
+              <Ionicons name="open-outline" size={16} color={colors.text.placeholder} />
+            </Pressable>
+          ))}
+        </View>
       </View>
 
       <LegalDocumentModal documentId={openDocument} onClose={() => setOpenDocument(null)} />

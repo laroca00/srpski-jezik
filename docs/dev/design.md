@@ -107,3 +107,16 @@ Kilim baklavası ikonu (23 Kasım) sahibin isteğiyle bırakıldı. Yeni işaret
 - Tematik (mono) ikonda harf ve aksan balondan maskeyle oyulur.
 - Splash zemini yeşil kaldı (`app.json` değişmedi, prebuild gerekmedi); işaret onun üstünde.
 - Kilim dili uygulama içinde (KilimBand, KilimMark) duruyor; yalnızca ikon ve mağaza görselinden çıktı.
+
+## Ana Sayfa hero'su (25 Kasım, sahibin referans görselinden)
+
+Sahip ChatGPT'de üretilmiş bir referans görsel verdi; parlama (neon glow) olmadan aynısı istendi. Sırasıyla #64 → #68 denendi, son hâl:
+
+- **Üst satır** düz zeminde: tarih + selam, sağda zil (Ayarlar > Hatırlatıcı'yı açar; bildirim noktası yok, arkasında bildirim yok). Ünite harfi karosu sahibin isteğiyle kalktı.
+- **Kart** koyu dolu yüzey, iki temada da koyu (sahibin seçimi): `mixHex(darkColors.background.surface, tone, 0.16)`, ince ünite renginde çerçeve, köşe 32. Metin renkleri `darkColors.text`'ten (statik import, bilinçli istisna).
+- **Fotoğraf** sağ %60'ta, sağ kenara yaslı, kart yüksekliğinde (`data/landmarks.ts`, Wikimedia Commons, CC BY-SA, ünite sırasına göre döner). Atıf Ayarlar > Gizlilik ve yasal > Fotoğraf kaynakları'nda; yeni fotoğraf eklenince oraya kendiliğinden gelir.
+- **Degrade istisnası:** fotoğrafın sol ve alt kenarı kartın rengine `expo-linear-gradient` ile erir. Dekor değil, fotoğrafın kenarı; başka yerde degrade hâlâ yok.
+- **Tuzaklar:** (1) `Image`'da `aspectRatio` + `top/bottom` birlikte kullanılınca Android görüntüyü dev boyutta çiziyor, yalnızca gökyüzü görünüyordu: boyut `onLayout`'tan açıkça verilir. (2) Referanstaki "çerçeveyi kıran" taşma denendi; gökyüzü olan gerçek fotoğrafta kartın üstünde kutu gibi kenar bıraktı, kaldırıldı (dekupe görsel olursa yeniden denenebilir). (3) Genex Kulesi fotoğrafı cephedeki reklam afişi (marka + gerçek kişi) yüzünden alınmadı.
+- Sayaç ("Ünitede 0/4 ders") çubuğun üstünde ve kartın sol yarısında: sağda fotoğrafın aydınlık cephesine biniyordu.
+- Haftalık hedefler kartında dart ikonu (`MaterialCommunityIcons` `bullseye-arrow`): başlıkta küçük, köşede büyük ve soluk.
+
