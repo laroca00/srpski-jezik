@@ -77,6 +77,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('life', ['001', '002', '006', '009', '010', '011', '013', '014', '016', '020', '022', '023', '024', '037', '039', '040', '043', '048']),
   // 44. ünite: formular, pismo, dokument, kredit, potvrda, kopija, kazna, porez, zakon, osiguranje, pošiljka.
   ...ids('errands', ['003', '007', '010', '015', '020', '021', '023', '027', '030', '031', '033']),
+  // 45. ünite (26 Kasım): duygu, dilek, şaka, fıkra, parti, sürpriz, cesaret, sabır.
+  ...ids('feelings', ['002', '004', '014', '015', '016', '017', '018', '020']),
 ]);
 
 /**

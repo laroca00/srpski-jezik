@@ -472,6 +472,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Belediye, banka, postane: form, imza, ödeme, randevu',
     description_en: 'Town hall, bank, post office: forms, signatures, payments, appointments',
   },
+  {
+    // 26 Kasım (2000 kelime planı, 2. A1 partisi): duygular ve durumlar.
+    id: 'feelings',
+    name_sr: 'Osećanja',
+    name_tr: 'Duygular',
+    name_en: 'Feelings',
+    icon: 'heart-half-outline',
+    color: '#8A4E6A',
+    wordCount: 50,
+    description_tr: 'Endişeli, heyecanlı, utangaç; öfke, gurur, sabır; sarılmak, affetmek',
+    description_en: 'Worried, excited, shy; anger, pride, patience; to hug, to forgive',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

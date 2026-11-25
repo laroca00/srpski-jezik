@@ -39,6 +39,7 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Radostan: 'radosni', Suv: 'suvi', Oštar: 'oštri', Okrugao: 'okrugli', Ceo: 'celi', Ukusan: 'ukusni',
   Koristan: 'korisni', Lenj: 'lenji',
   Hitan: 'hitni', Lični: 'lični', Važeći: 'važeći', Besplatan: 'besplatni',
+  Zabrinut: 'zabrinuti', Iznenađen: 'iznenađeni', Uplašen: 'uplašeni', Razočaran: 'razočarani', Zbunjen: 'zbunjeni', Opušten: 'opušteni', Uzbuđen: 'uzbuđeni', Ljubomoran: 'ljubomorni', Stidljiv: 'stidljivi', Nestrpljiv: 'nestrpljivi', Smiren: 'smireni', Pospan: 'pospani', Srdačan: 'srdačni', Iskren: 'iskreni', Ozbiljan: 'ozbiljni',
 };
 
 /**

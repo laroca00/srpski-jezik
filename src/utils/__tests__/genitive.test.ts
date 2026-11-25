@@ -233,6 +233,12 @@ const TRUTH: Record<string, string> = {
   errands_025: 'policije', errands_026: 'provizije', errands_027: 'kopije', errands_028: 'stranke',
   errands_029: 'čekaonice', errands_030: 'kazne', errands_031: 'poreza', errands_032: 'overe',
   errands_033: 'zakona',
+  // 26 Kasım: feelings (duygular), 45. ünite. Elle yazıldı, kuraldan türetilmedi.
+  feelings_001: 'besa', feelings_002: 'osećanja', feelings_003: 'dosade', feelings_004: 'želje',
+  feelings_005: 'smeha', feelings_006: 'plača', feelings_007: 'poljupca', feelings_008: 'zagrljaja',
+  feelings_009: 'mržnje', feelings_010: 'zavisti', feelings_011: 'ponosa', feelings_012: 'sramote',
+  feelings_013: 'stida', feelings_014: 'hrabrosti', feelings_015: 'strpljenja', feelings_016: 'šale',
+  feelings_017: 'vica', feelings_018: 'zabave', feelings_019: 'uzbuđenja', feelings_020: 'iznenađenja',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

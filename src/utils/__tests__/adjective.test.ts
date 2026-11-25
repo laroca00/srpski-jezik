@@ -138,6 +138,22 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   // 25 Kasım: errands sıfatları.
   errands_046: ['hitan', 'hitna', 'hitno'], errands_047: ['lični', 'lična', 'lično'],
   errands_048: ['važeći', 'važeća', 'važeće'], errands_049: ['besplatan', 'besplatna', 'besplatno'],
+  // 26 Kasım: feelings sıfatları.
+  feelings_021: ['zabrinut', 'zabrinuta', 'zabrinuto'],
+  feelings_022: ['iznenađen', 'iznenađena', 'iznenađeno'],
+  feelings_023: ['uplašen', 'uplašena', 'uplašeno'],
+  feelings_024: ['razočaran', 'razočarana', 'razočarano'],
+  feelings_025: ['zbunjen', 'zbunjena', 'zbunjeno'],
+  feelings_026: ['opušten', 'opuštena', 'opušteno'],
+  feelings_027: ['uzbuđen', 'uzbuđena', 'uzbuđeno'],
+  feelings_028: ['ljubomoran', 'ljubomorna', 'ljubomorno'],
+  feelings_029: ['stidljiv', 'stidljiva', 'stidljivo'],
+  feelings_030: ['nestrpljiv', 'nestrpljiva', 'nestrpljivo'],
+  feelings_031: ['smiren', 'smirena', 'smireno'],
+  feelings_032: ['pospan', 'pospana', 'pospano'],
+  feelings_033: ['srdačan', 'srdačna', 'srdačno'],
+  feelings_034: ['iskren', 'iskrena', 'iskreno'],
+  feelings_035: ['ozbiljan', 'ozbiljna', 'ozbiljno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -153,7 +169,7 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('123 sıfatın 107 tanesi kuraldan, 16 tanesi istisnadan', () => {
+    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
@@ -165,6 +181,8 @@ describe('sıfat uyumu', () => {
         'descriptions_046', // okrugao → okrugla
         'descriptions_047', // ceo → cela
         'descriptions_049', // koristan → korisna
+        'feelings_024', // razočaran → razočarana
+        'feelings_032', // pospan → pospana
         'qualities_002', // nizak → niska
         'qualities_006', // uzak → uska
         'qualities_007', // debeo

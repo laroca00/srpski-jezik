@@ -88,6 +88,9 @@ const NOUN_IDS_IN_NUMBERS = new Set([
  */
 const NOUN_IDS_IN_ERRANDS = new Set(Array.from({ length: 33 }, (_, index) => `errands_${String(index + 1).padStart(3, '0')}`));
 
+/** feelings (duygular, 26 Kasım): 20 isim (feelings_001-020), 15 sıfat, 12 fiil, 3 zarf. */
+const NOUN_IDS_IN_FEELINGS = new Set(Array.from({ length: 20 }, (_, index) => `feelings_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -248,6 +251,16 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (budućnost gibi).',
     noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (like budućnost).',
   },
+  feelings_010: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL — noć, reč, ljubav ile aynı sınıf: velika zavist (büyük haset), zavisti (hasedin).',
+    noteEn: 'Ends in a consonant but is FEMININE — the same class as noć, reč and ljubav: velika zavist (great envy), zavisti (of envy).',
+  },
+  feelings_014: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, mladost): velika hrabrost.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, mladost): velika hrabrost.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -386,6 +399,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   life_030: 'tetki', // -tk-: ses değişimi yok
   life_049: 'početku', // kayan a
   errands_005: 'ličnoj karti', // sıfat da çekilir
+  feelings_007: 'poljupcu', // kayan a + b → p (poljubac)
 };
 
 /**
@@ -447,6 +461,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   life_028: 'momka', // kayan a
   life_049: 'početka', // kayan a
   errands_005: 'lične karte', // sıfat da çekilir
+  feelings_007: 'poljupca', // kayan a + b → p
 };
 
 /**
@@ -515,6 +530,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   life_028: 'momkom', // kayan a
   life_049: 'početkom', // kayan a
   errands_005: 'ličnom kartom', // sıfat da çekilir
+  feelings_007: 'poljupcem', // kayan a + b → p
 };
 
 function isNoun(wordId: string, category: string): boolean {
@@ -524,7 +540,8 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_ADJECTIVES.has(wordId) ||
     NOUN_IDS_IN_SITUATIONS.has(wordId) ||
     NOUN_IDS_IN_WEATHER.has(wordId) ||
-    NOUN_IDS_IN_ERRANDS.has(wordId)
+    NOUN_IDS_IN_ERRANDS.has(wordId) ||
+    NOUN_IDS_IN_FEELINGS.has(wordId)
   );
 }
 

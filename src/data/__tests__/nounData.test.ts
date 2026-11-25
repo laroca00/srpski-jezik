@@ -212,6 +212,11 @@ const TRUTH: Record<string, Gender> = {
   errands_021: 'f', errands_022: 'm', errands_023: 'f', errands_024: 'm', errands_025: 'f',
   errands_026: 'f', errands_027: 'f', errands_028: 'f', errands_029: 'f', errands_030: 'f',
   errands_031: 'm', errands_032: 'f', errands_033: 'm',
+  // 26 Kasım: feelings isimleri; zavist ve hrabrost ünsüzle biten dişil (istisna).
+  feelings_001: 'm', feelings_002: 'n', feelings_003: 'f', feelings_004: 'f', feelings_005: 'm',
+  feelings_006: 'm', feelings_007: 'm', feelings_008: 'm', feelings_009: 'f', feelings_010: 'f',
+  feelings_011: 'm', feelings_012: 'f', feelings_013: 'm', feelings_014: 'f', feelings_015: 'n',
+  feelings_016: 'f', feelings_017: 'm', feelings_018: 'f', feelings_019: 'n', feelings_020: 'n',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -244,8 +249,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('823 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(823);
+    it('843 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(843);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -259,14 +264,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(795);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(28);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(813);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 28 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(28);
+    it('tam olarak 30 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(30);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {
