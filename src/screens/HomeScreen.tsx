@@ -46,7 +46,9 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   const [heroHeight, setHeroHeight] = useState(0);
   const [overHero, setOverHero] = useState(true);
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const next = event.nativeEvent.contentOffset.y < heroHeight - 48;
+    // Hero ölçülmeden gelen ilk olay (içerik yerleşirken) "hero'nun dışındayız" saymasın:
+    // yoksa açılışta hero'nun tepesine sayfa renginde bir bant biniyordu.
+    const next = heroHeight === 0 || event.nativeEvent.contentOffset.y < heroHeight - 48;
     if (next !== overHero) setOverHero(next);
   };
   const { items: allWords } = useVocabulary();
@@ -79,7 +81,6 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         {lessonsLoading && !nextLesson ? null : (
           <View onLayout={(event) => setHeroHeight(event.nativeEvent.layout.height)}>
           <HomeHero
-            date={t.format.fullDate(now)}
             greeting={profile.name ? t.home.greetingWithName(greeting, profile.name) : greeting}
             next={nextLesson && nextUnit ? { unitState: nextUnit, lessonState: nextLesson } : undefined}
             onContinue={() => nextLesson && openLesson(nextLesson.lesson.id)}
