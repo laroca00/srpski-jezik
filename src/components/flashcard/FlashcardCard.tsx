@@ -271,7 +271,6 @@ function createStyles(colors: Colors) {
       fontFamily: fontFamily.medium,
       fontSize: fontSize.micro,
       color: colors.text.placeholder,
-      letterSpacing: 0.5,
     },
     conjugationForms: {
       fontFamily: fontFamily.semiBold,

@@ -130,3 +130,15 @@ Sahibin isteği: haftalık hedefler kartındaki dart düzeni bütün bilgi kartl
 - `CardMark icon=…`: sağ altta 128 px, opaklık 0.1, alt kenardan biraz taşar (kısa kartta tepeye yapışmasın). Kart `overflow: 'hidden'` olmalı. İkondan kısa kartlarda `size={88}`.
 - Nerede: Ana Sayfa (hedefler, günün kelimesi, Biliyor muydun, İlerlemen, günlük hedef yalnızca köşe), İlerleme (tekrar, karışanlar, hata defteri), Seri (dondurma, eşik, kurallar). İstatistik bölümleri, haftalık özet, kelime sayfası ve ilgili kelimelerde yalnızca başlık ikonu: bunlar kart değil liste başlığı.
 - Dilbilgisi ekranlarının konu başlıklarına ikon konmadı: ders içeriğinde her başlığa ikon kalabalık yapar.
+
+## unslop cilası (27 Kasım)
+
+`unslop` skill'iyle bütün uygulama denetlendi: hafif izli bulundu (emoji, BÜYÜK HARF, kalın başlık, döngü animasyonu yok), cilalama modunda yalnızca bulunanlar düzeltildi. Sahibin seçtikleri:
+
+- **Selam Sırpça:** Ana Sayfa'nın üst satırı `utils/greeting.serbianGreeting` (Dobro jutro 5-10, Dobar dan 10-18, Dobro veče diğer saatler; "Laku noć" veda sözü olduğu için selam olarak kullanılmaz). Arayüz dilinden bağımsız, yazım tercihine göre Kiril; `ScriptText`. `t.format.greeting` kaldırıldı.
+- **Ana Sayfa yığını:** günlük hedef kartı ve yeşil başarım şeridi (`AchievementBanner`, silindi) tekrar/özet/istatistik liste grubuna satır olarak girdi; başarım verisi `hooks/useFeaturedAchievement`. Günlük hedefin alt satırı "Bugün X / Y kelime": eskiden "Toplam 0 / 1653 kelime biliniyor" diyordu, hemen altındaki İlerlemen kartı başka bir ölçüyle (bilinen + güveni yüksek) "6 kelime" gösteriyordu.
+- **Filigranlar Ana Sayfa'dan kalktı:** `CardMark` metnin altına giriyordu (takvim Kiril cümlenin, bayrak sayının arkasında). İlerleme ve Seri ekranlarında duruyor; başlık ikonu (`CardTitle`) her yerde kaldı.
+- **Hero:** düğmede tek ikon (▶; → kalktı). Açık temada mavi gökyüzü ünite renginin altında mora çalıyordu: fotoğrafa ünite tonu (`photoTone` 26), yıkama 66, geçiş %70. Dalga çizgileri ve "Sıradaki ders" noktası sahibin tercihiyle kaldı.
+- **Metin:** arayüzde ünlem yok (TR 11, EN 11 metin); Sırpça örnekler ve ders diyalogları dilin kendisi, dokunulmadı.
+- **Yazı:** büyük harf döneminden kalan 0.4-0.8 harf aralığı sıfırlandı; 10-11 px yazılar `fontSize.micro` (13). Sofia Sans'ta `tabular-nums` rakamları açıyor ("7 5 3 XP"): hizalı sütun olmayan yerde kullanılmaz.
+- **Seçiciler:** `ScriptToggle` tema seçicisiyle (`SegmentOption`) aynı biçimde; "İkisi birden" örneği alt alta (tek satırda kesiliyordu). `SegmentOption` en az 44 px yüksek.

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CardMark, CardTitle } from '@components/common/CardIcon';
+import { CardTitle } from '@components/common/CardIcon';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '@components/common/Card';
@@ -51,7 +51,6 @@ export function FamiliarWordsCard({ onOpen }: { onOpen: () => void }) {
 
   return (
     <Card style={styles.card}>
-      <CardMark icon="lightbulb-on-outline" />
       <View style={styles.header}>
         <CardTitle icon="lightbulb-on-outline">
           <Label>{t.familiarCard.label}</Label>

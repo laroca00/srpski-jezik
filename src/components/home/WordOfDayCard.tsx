@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CardMark, CardTitle } from '@components/common/CardIcon';
+import { CardTitle } from '@components/common/CardIcon';
 import { View } from 'react-native';
 import { Card } from '@components/common/Card';
 import { Label } from '@components/common/Label';
@@ -29,7 +29,6 @@ export function WordOfDayCard({ words }: { words: readonly VocabularyItem[] }) {
 
   return (
     <Card style={styles.card}>
-      <CardMark icon="calendar-star" />
       <View style={styles.top}>
         <View style={styles.text}>
           <CardTitle icon="calendar-star">

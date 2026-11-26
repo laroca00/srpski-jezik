@@ -1,6 +1,6 @@
 import { Pressable, Text } from 'react-native';
 import { fontFamily, fontSize } from '@design/typography';
-import { spacing, radius } from '@design/spacing';
+import { spacing, radius, minTouchSize } from '@design/spacing';
 import { useThemedStyles } from '@context/ThemeContext';
 import type { Colors } from '@design/colors';
 
@@ -23,6 +23,8 @@ function createStyles(colors: Colors) {
   return {
     option: {
       flex: 1,
+      minHeight: minTouchSize,
+      justifyContent: 'center' as const,
       paddingVertical: spacing.sm,
       borderRadius: radius.md,
       borderWidth: 1.5,

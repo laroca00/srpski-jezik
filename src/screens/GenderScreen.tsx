@@ -220,6 +220,6 @@ function createStyles(colors: Colors) {
       gap: 2,
     },
     pronounValue: { fontFamily: fontFamily.bold, fontSize: fontSize.heading2 },
-    pronounLabel: { fontFamily: fontFamily.regular, fontSize: 10, color: colors.text.placeholder },
+    pronounLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.placeholder },
   };
 }

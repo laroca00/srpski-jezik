@@ -1,42 +1,41 @@
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
-import { CardMark } from '@components/common/CardIcon';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
-import { Ionicons } from '@expo/vector-icons';
+import type { Ionicons } from '@expo/vector-icons';
 import type { HomeStackScreenProps } from '@navigation/types';
 import { ScreenContainer } from '@components/layout/ScreenContainer';
-import { Card } from '@components/common/Card';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
 import { HomeHero } from '@components/home/HomeHero';
 import { HomeHeader } from '@components/home/HomeHeader';
 import { InboxPopover, type AnchorRect } from '@components/home/InboxPopover';
 import { ProgressSummaryCard } from '@components/home/ProgressSummaryCard';
-import { ProgressRing } from '@components/home/ProgressRing';
-import { AchievementBanner } from '@components/home/AchievementBanner';
 import { StreakCard } from '@components/home/StreakCard';
 import { WordOfDayCard } from '@components/home/WordOfDayCard';
 import { WeeklyChallengeCard } from '@components/home/WeeklyChallengeCard';
 import { FamiliarWordsCard } from '@components/home/FamiliarWordsCard';
 import { useVocabulary } from '@hooks/useVocabulary';
-import { useStatistics } from '@hooks/useStatistics';
+import { useFeaturedAchievement } from '@hooks/useFeaturedAchievement';
+import { useScriptPreference } from '@hooks/useScriptPreference';
 import { useDailyGoal } from '@hooks/useDailyGoal';
 import { useReviewQueue } from '@hooks/useReviewQueue';
 import { useLessons } from '@hooks/useLessons';
 import { useInbox } from '@hooks/useInbox';
 import type { InboxTarget } from '@utils/inbox';
-import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { spacing } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { identityTone } from '@design/identity';
 import { useLocale } from '@context/LocaleContext';
+import { localized } from '@utils/localize';
+import { serbianGreeting } from '@utils/greeting';
 import { usePremium } from '@context/PremiumContext';
 import type { Colors } from '@design/colors';
 
 /**
  * Tepede selam satırı (HomeHeader), altında ekranın tek odağı olan sıradaki ders kartı (HomeHero,
  * 25 Kasım referans görselinden; eskiden durum çubuğunun altına uzanan dolu blok). Geri kalan her şey düz:
- * seri ve günlük hedef bilgi kartı, tekrar/özet/istatistik tek bir liste grubu.
+ * seri bilgi kartı; günlük hedef, son başarım, tekrar, özet ve istatistik tek bir liste grubu (27 Kasım'a
+ * kadar günlük hedef ve başarım ayrı kartlardı, Ana Sayfa yedi kartlık bir yığına dönmüştü).
  * Bölümler sırayla kayarak girmez; hareket yalnızca basmaya cevap verir.
  */
 export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
@@ -45,18 +44,19 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   const tabBarHeight = useBottomTabBarHeight();
   const insets = useSafeAreaInsets();
   const { items: allWords } = useVocabulary();
-  const { stats } = useStatistics();
-  const { goal, studiedToday, ratio: goalRatio, isCompleted } = useDailyGoal();
+  const achievement = useFeaturedAchievement();
+  const script = useScriptPreference();
+  const { goal, studiedToday, isCompleted } = useDailyGoal();
   const { words: dueWords } = useReviewQueue();
   const { units, nextLesson, isLoading: lessonsLoading } = useLessons();
-  const { profile, t } = useLocale();
+  const { profile, t, language } = useLocale();
   const { hasFullAccess, openPaywall } = usePremium();
   const inbox = useInbox();
   // Balon açıkken: zilin konumu ve açılış anı (saat render'da değil basınca okunur).
   const [inboxOpen, setInboxOpen] = useState<{ anchor: AnchorRect; at: Date } | null>(null);
 
   const now = new Date();
-  const greeting = t.format.greeting(now.getHours());
+  const greeting = script.render(serbianGreeting(now.getHours())).primary;
   // Pazar ve pazartesi özet "hazır" diye çağrılır; diğer günlerde sade bağlantı.
   const isWeekEnd = now.getDay() === 0 || now.getDay() === 1;
   const nextUnit = nextLesson ? units.find((state) => state.lessons.includes(nextLesson)) : undefined;
@@ -125,24 +125,20 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
 
         <WordOfDayCard words={allWords} />
 
-        <Card style={styles.goalCard}>
-          <CardMark icon="flag-checkered" size={96} style={styles.goalMark} />
-          <ProgressRing ratio={goalRatio} size={64} strokeWidth={7}>
-            {isCompleted ? (
-              <Ionicons name="checkmark" size={24} color={colors.feedback.success} />
-            ) : (
-              <Text style={styles.ringValue}>
-                {studiedToday}/{goal}
-              </Text>
-            )}
-          </ProgressRing>
-          <View style={styles.goalText}>
-            <Text style={styles.goalTitle}>{isCompleted ? t.home.dailyGoalDone : t.home.dailyGoal}</Text>
-            <Text style={styles.goalBody}>{t.home.knownTotal(stats.wordsKnown, allWords.length)}</Text>
-          </View>
-        </Card>
-
         <ListGroup>
+          <ListRow
+            icon={isCompleted ? 'checkmark' : 'flag-outline'}
+            markerFill={isCompleted ? colors.brand.primary : undefined}
+            title={isCompleted ? t.home.dailyGoalDone : t.home.dailyGoal}
+            meta={t.home.dailyGoalMeta(studiedToday, goal)}
+          />
+          {achievement ? (
+            <ListRow
+              icon={achievement.icon as keyof typeof Ionicons.glyphMap}
+              title={localized(achievement, 'title', language)}
+              meta={localized(achievement, 'description', language)}
+            />
+          ) : null}
           {dueWords.length > 0 ? (
             <ListRow
               icon="repeat"
@@ -161,8 +157,6 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
         </ListGroup>
 
         <ProgressSummaryCard onPress={() => navigation.navigate('Progress')} />
-
-        <AchievementBanner />
         </View>
       </ScrollView>
       <View pointerEvents="none" style={[styles.statusBackdrop, { height: insets.top }]} />
@@ -182,13 +176,5 @@ function createStyles(colors: Colors) {
   return {
     statusBackdrop: { position: 'absolute' as const, top: 0, left: 0, right: 0, backgroundColor: colors.background.primary },
     content: { gap: spacing.md, paddingHorizontal: spacing.lg },
-
-    goalCard: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md, overflow: 'hidden' as const },
-    // Kısa kart: köşe ikonu tepeye yapışıp kesilmesin, alt kenardan taşsın.
-    goalMark: { bottom: -spacing.lg },
-    ringValue: { fontFamily: fontFamily.bold, fontSize: fontSize.caption, color: colors.text.primary, fontVariant: ['tabular-nums' as const] },
-    goalText: { flexShrink: 1, flexGrow: 1, gap: 2 },
-    goalTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
-    goalBody: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: lineHeight.caption, color: colors.text.secondary },
   };
 }

@@ -33,8 +33,6 @@ export const tr = {
     fullDate: (date: Date) => `${WEEKDAYS[date.getDay()]}, ${date.getDate()} ${MONTHS[date.getMonth()]}`,
     /** "29 Eylül 2027" — yıl belirsiz olmamalı (ör. yıllık aboneliğin yenileme tarihi). */
     dateWithYear: (date: Date) => `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`,
-    greeting: (hour: number): string =>
-      hour < 6 ? 'İyi geceler' : hour < 12 ? 'Günaydın' : hour < 18 ? 'İyi günler' : hour < 22 ? 'İyi akşamlar' : 'İyi geceler',
     duration: (minutes: number, seconds: number) => (minutes === 0 ? `${seconds}sn` : `${minutes}dk ${seconds}sn`),
     relativeDay: (daysAgo: number) => (daysAgo === 0 ? 'Bugün' : daysAgo === 1 ? 'Dün' : `${daysAgo} gün önce`),
     percent: (value: number) => `%${value}`,
@@ -101,7 +99,7 @@ export const tr = {
     dailyGoal: 'Günlük hedef',
     dailyGoalDone: 'Günlük hedef tamam',
     studiedToday: (studied: number, goal: number) => `Bugün ${studied} kelime çalıştın · hedef ${goal}`,
-    knownTotal: (known: number, total: number) => `Toplam ${known} / ${total} kelime biliniyor`,
+    dailyGoalMeta: (studied: number, goal: number) => `Bugün ${studied} / ${goal} kelime`,
     reviewDue: (count: number) => `${count} kelime tekrar zamanı`,
     reviewSubtitle: 'Unutmadan tazele — birkaç dakika sürer',
     weeklyReady: 'Haftalık özetin hazır',
@@ -384,7 +382,7 @@ export const tr = {
   levels: {
     names: { 1: 'Tanıma', 2: 'Bağlam', 3: 'Kelime bankası', 4: 'Üretim', 5: 'Ustalık' } as Record<number, string>,
     progress: (level: number, max: number) => `Seviye ${level} / ${max}`,
-    completed: (level: number) => `Seviye ${level} tamamlandı!`,
+    completed: (level: number) => `Seviye ${level} tamamlandı`,
     /** "Seviye 2'ye geç" — Türkçede ek rakamın okunuşuna göre değişir. */
     goTo: (level: number) => `Seviye ${levelWithDative(level)} geç`,
     climbTo: (level: number) => `Seviye ${levelWithDative(level)} çık`,
@@ -392,9 +390,9 @@ export const tr = {
 
   lessonResult: {
     failed: 'Sınav geçilemedi',
-    unitSkipped: 'Ünite atlandı!',
-    lessonDone: 'Ders tamamlandı!',
-    listeningDone: 'Dinleme tamamlandı!',
+    unitSkipped: 'Ünite atlandı',
+    lessonDone: 'Ders tamamlandı',
+    listeningDone: 'Dinleme tamamlandı',
     reviewFallback: 'Tekrar',
     firstTry: 'İlk denemede',
     mistakes: 'Hata',
@@ -449,7 +447,7 @@ export const tr = {
     incorrect: 'Yanlış',
     skipped: 'Atlanan',
     xpEarned: ' XP kazanıldı',
-    perfect: (bonus: number) => `Mükemmel quiz! +${bonus} bonus XP`,
+    perfect: (bonus: number) => `Hatasız quiz, +${bonus} bonus XP`,
     categoryProgress: 'Kategori İlerlemesi',
     knownOf: (known: number, total: number) => `${known} / ${total} kelime biliniyor`,
     reviewAnswers: 'Cevapları incele',
@@ -651,7 +649,7 @@ export const tr = {
     rulesTitle: 'Seri nasıl uzar?',
     rulesBody: 'Bir ders, quiz, pratik ya da hızlı tur bitirdiğin her gün seri bir artar. Uygulamayı açmak yetmez.',
     practiceCta: 'Hemen ders yap',
-    celebrationTitle: (days: number) => (days === 1 ? 'Serin başladı!' : `${days} günlük seri!`),
+    celebrationTitle: (days: number) => (days === 1 ? 'Serin başladı' : `${days} günlük seri`),
     celebrationBody: 'Yarın da gel, seri büyüsün.',
     freezeEarned: 'Bir seri koruma kazandın',
     levelEyebrow: 'Seviye atladın',
@@ -708,9 +706,9 @@ export const tr = {
     trialThen: (days: number, price: string, period: string) =>
       `${days} gün ücretsiz, sonra ${price} / ${period}. Deneme bitmeden istediğin zaman iptal edebilirsin.`,
     period: { monthly: 'ay', yearly: 'yıl' },
-    trialStarted: (days: number) => `${days} günlük ücretsiz denemen başladı. İyi çalışmalar!`,
+    trialStarted: (days: number) => `${days} günlük ücretsiz denemen başladı. İyi çalışmalar.`,
     testMode: 'Bu test sürümünde satın alma yok. Pro, sana verilen aktivasyon koduyla açılır.',
-    purchased: 'Pro aktif. İyi çalışmalar!',
+    purchased: 'Pro aktif. İyi çalışmalar.',
     restoreNone: 'Geri yüklenecek satın alım bulunamadı.',
     purchaseFailed: 'Satın alma tamamlanamadı.',
     plansUnavailable: "Planlar şu an Google Play'den alınamadı. İnternet bağlantını kontrol edip yeniden dene.",
@@ -894,7 +892,7 @@ export const tr = {
   flashcardScreen: {
     emptyTitle: 'Bu kategoride kelime yok',
     emptyBody: 'Başka bir kategori dener misin? Yukarıdaki sekmelerden birini seçebilirsin.',
-    completed: (title: string) => `${title} tamamlandı!`,
+    completed: (title: string) => `${title} tamamlandı`,
     know: 'Biliyorum',
     learning: 'Öğreniyorum',
     restartLesson: 'Dersi Tekrarla',
@@ -1149,7 +1147,7 @@ export const tr = {
     },
   },
   timedMatch: {
-    newRecord: 'Yeni rekor!',
+    newRecord: 'Yeni rekor',
     timeUp: 'Süre doldu',
     result: (pairs: number, xp: number) => `${pairs} çift · ${xp} XP`,
     intro: '60 saniyede olabildiğince çok kelimeyi Türkçesiyle eşleştir. Önce soldan, sonra sağdan dokun.',
@@ -1192,7 +1190,7 @@ export const tr = {
     streakTitle: (streak: number) => `${streak} günlük serin bozulmasın`,
     streakBody: (wordsLeft: string) => `${wordsLeft} — birkaç dakika yeter.`,
     almostTitle: 'Hedefe az kaldı',
-    almostBody: (wordsLeft: string) => `${wordsLeft}. Yarıda bırakma!`,
+    almostBody: (wordsLeft: string) => `${wordsLeft}. Yarıda bırakma.`,
     defaultTitle: 'Sırpça zamanı',
     defaultBody: (wordsLeft: string) => `${wordsLeft}. Birkaç dakika yeter.`,
     futureBody: (goal: number) => `Günlük hedefin ${goal} kelime — birkaç dakika yeter.`,

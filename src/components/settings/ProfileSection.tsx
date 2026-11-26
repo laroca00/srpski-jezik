@@ -111,7 +111,6 @@ function createStyles(colors: Colors) {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.caption,
       color: colors.text.secondary,
-      letterSpacing: 0.4,
     },
     card: { gap: spacing.md },
     guestRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },

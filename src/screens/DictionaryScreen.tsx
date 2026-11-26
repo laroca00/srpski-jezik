@@ -269,7 +269,6 @@ function createStyles(colors: Colors) {
     count: {
       fontFamily: fontFamily.medium,
       fontSize: fontSize.micro,
-      letterSpacing: 0.4,
       color: colors.text.secondary,
       marginBottom: spacing.xs,
     },
