@@ -92,7 +92,12 @@ export function CheckFooter({ canCheck, feedback, solutionIsSerbian, onCheck, on
           </View>
         )}
 
-        {feedback.note && <ScriptText style={styles.note}>{feedback.note}</ScriptText>}
+        {feedback.note && (
+          <View style={styles.why}>
+            <Text style={styles.whyLabel}>{t.feedback.why}</Text>
+            <ScriptText style={styles.note}>{feedback.note}</ScriptText>
+          </View>
+        )}
       </View>
 
       <Button label={t.exercise.continue} onPress={onContinue} />
@@ -136,6 +141,9 @@ function createStyles(colors: Colors) {
       color: colors.text.primary,
     },
     solutionLong: { fontSize: fontSize.heading2, lineHeight: lineHeight.heading2 },
+    // "Neden" satırı (D2b): açıklama verdiktin altında ayrı bir blok, başlığıyla.
+    why: { gap: 2 },
+    whyLabel: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
     note: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 22, color: colors.text.secondary },
     audioOff: {
       flexDirection: 'row' as const,
