@@ -5,7 +5,7 @@ import { FUTURE_QUIZ_MIN_PER_KIND, canAskFuture, generateGrammarQuiz } from '@se
 import { getMessages } from '@/i18n';
 
 /**
- * Bağımsız doğruluk tablosu: 140 fiilin kaynaşık gelecek zaman 1. tekili (fiil
+ * Bağımsız doğruluk tablosu: 146 fiilin kaynaşık gelecek zaman 1. tekili (fiil
  * cümle başında: "Radiću sutra"). Kuraldan türetilmedi, dil bilgisinden
  * yazıldı. -ći fiilleri ayrı yazılır (ići ću), jesti → ješću.
  */
@@ -28,6 +28,7 @@ const FUSED_JA: Record<string, string> = {
   'Sećati se': 'sećaću se', Upoznati: 'upoznaću', 'Smejati se': 'smejaću se', Plakati: 'plakaću',
   'Nadati se': 'nadaću se', Verovati: 'verovaću', 'Osećati se': 'osećaću se', Vežbati: 'vežbaću',
   Studirati: 'studiraću', Doručkovati: 'doručkovaću', Ručati: 'ručaću', Večerati: 'večeraću',
+  Birati: 'biraću', Doneti: 'doneću', 'Brinuti se': 'brinuću se', Ponavljati: 'ponavljaću', Prevoditi: 'prevodiću', Užinati: 'užinaću',
   Zavisiti: 'zavisiću', Poželeti: 'poželeću', Posetiti: 'posetiću', Odlučiti: 'odlučiću', Uspeti: 'uspeću',
   Nastaviti: 'nastaviću', Slaviti: 'slaviću', Čestitati: 'čestitaću', 'Venčati se': 'venčaću se', 'Seliti se': 'seliću se',
   Iznajmiti: 'iznajmiću', Spremati: 'spremaću', Usisavati: 'usisavaću', Peglati: 'peglaću', Brisati: 'brisaću',
@@ -72,7 +73,7 @@ describe('gelecek zaman (futur I)', () => {
     expect(PERSONS.map((item) => futureAuxiliary(item.person))).toEqual(['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će']);
   });
 
-  it('tablo 140 fiilin tamamını kapsar', () => {
+  it('tablo 146 fiilin tamamını kapsar', () => {
     expect(Object.keys(FUSED_JA).sort()).toEqual(CONJUGATIONS.map((entry) => entry.infinitive).sort());
   });
 
