@@ -1,3 +1,4 @@
+import { soundsLikeMeaning } from '@utils/soundAlike';
 import type { VocabularyItem } from '@/types/vocabulary';
 import type {
   AnswerOutcome,
@@ -211,7 +212,9 @@ function buildTrueFalseQuestion(word: VocabularyItem, pool: VocabularyItem[], t:
   return toTrueFalse(buildMultipleChoiceQuestion(word, pool, 4, t.language), t);
 }
 
-function buildPronunciationQuestion(word: VocabularyItem, pool: VocabularyItem[], language: AppLanguage): QuizQuestion {
+function buildPronunciationQuestion(word: VocabularyItem, pool: VocabularyItem[], language: AppLanguage): QuizQuestion | null {
+  // Kelime anlamıyla aynı okunuyorsa (taksi → Taksi) soru anlamı ölçmez; çağıran çoktan seçmeliye düşer.
+  if (soundsLikeMeaning(word.serbian, meaningOf(word, language))) return null;
   const distractors = pickDistractors(pool, word, 2, language);
   const options = shuffle([meaningOf(word, language), ...distractors.map((d) => meaningOf(d, language))]);
   return {
@@ -1721,7 +1724,8 @@ export function generateLessonFlow(words: VocabularyItem[], options: QuizGenerat
 
   if (audio) {
     for (let i = 0; i < Math.min(LESSON_LISTENING_QUESTIONS, words.length); i++) {
-      push('listening', buildPronunciationQuestion(nextWord(), pool, language));
+      // Sesteş kelime (taksi → Taksi) dinleme sorusu olmaz; sıradaki uygun kelime denenir.
+      push('listening', buildPronunciationQuestion(nextWord(), pool, language) ?? firstFitting((word) => buildPronunciationQuestion(word, pool, language)));
     }
   }
 
