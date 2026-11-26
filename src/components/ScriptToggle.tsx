@@ -11,7 +11,8 @@ import { useT } from '@context/LocaleContext';
 /**
  * Latin / Kiril / ikisi birden seçici. Hem Alfabe ekranında (öğrenirken hemen
  * denemek için) hem Ayarlar'da kullanılır — tek yerde tanımlı olsun diye ayrı
- * bileşen.
+ * bileşen. Görünümü Ayarlar'daki tema seçicisiyle (SegmentOption) aynı: boş şık dolgusuz,
+ * seçili şık marka tonunda.
  */
 export function ScriptToggle() {
   const styles = useThemedStyles(createStyles);
@@ -33,7 +34,7 @@ export function ScriptToggle() {
             accessibilityLabel={t.script.optionA11y(label)}
           >
             <ScriptText style={[styles.label, isActive && styles.labelActive]}>{label}</ScriptText>
-            <ScriptText style={[styles.sample, isActive && styles.sampleActive]} numberOfLines={1}>
+            <ScriptText style={[styles.sample, isActive && styles.sampleActive]} numberOfLines={2}>
               {option.sample}
             </ScriptText>
           </Pressable>
@@ -54,17 +55,16 @@ function createStyles(colors: Colors) {
       minHeight: minTouchSize,
       paddingVertical: spacing.sm,
       paddingHorizontal: spacing.xs,
-      borderRadius: radius.lg,
-      borderWidth: 1,
+      borderRadius: radius.md,
+      borderWidth: 1.5,
       borderColor: colors.border.default,
-      backgroundColor: colors.background.secondary,
       alignItems: 'center' as const,
       justifyContent: 'center' as const,
       gap: 2,
     },
     optionActive: {
       borderColor: colors.brand.primary,
-      backgroundColor: colors.brand.accentLight,
+      backgroundColor: `${colors.brand.primary}14`,
     },
     label: {
       fontFamily: fontFamily.semiBold,
@@ -78,6 +78,7 @@ function createStyles(colors: Colors) {
       fontFamily: fontFamily.regular,
       fontSize: fontSize.micro,
       color: colors.text.placeholder,
+      textAlign: 'center' as const,
     },
     sampleActive: {
       color: colors.text.secondary,

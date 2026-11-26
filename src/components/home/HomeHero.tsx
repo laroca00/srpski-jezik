@@ -82,9 +82,11 @@ function heroLook(isDark: boolean, tone: string, colors: Colors): HeroLook {
     track: `${onTone}40`,
     buttonFace: onTone,
     buttonText: tone,
-    photoTone: '00',
-    photoWash: '59',
-    fadeEnd: 0.62,
+    // Mavi gökyüzü ünite renginin altında mora çalıyordu (kırmızıdan mora degrade gibi okundu, 27 Kasım):
+    // ünite tonu fotoğrafı biraz daha boyar, geçiş biraz daha uzun.
+    photoTone: '26',
+    photoWash: '66',
+    fadeEnd: 0.7,
   };
 }
 
@@ -242,7 +244,6 @@ function NextLesson({
       >
         <Ionicons name="play" size={18} color={look.buttonText} />
         <Text style={[styles.buttonText, { color: look.buttonText }]}>{action}</Text>
-        <Ionicons name="arrow-forward" size={18} color={look.buttonText} />
       </LedgePressable>
     </View>
   );

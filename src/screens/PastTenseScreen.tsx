@@ -222,7 +222,7 @@ function createStyles(colors: Colors) {
       borderRadius: radius.full,
       borderWidth: 1,
     },
-    legendText: { fontFamily: fontFamily.medium, fontSize: 10 },
+    legendText: { fontFamily: fontFamily.medium, fontSize: fontSize.micro },
 
     section: { marginTop: spacing.xl },
     rows: { marginTop: spacing.md, gap: spacing.sm },
@@ -258,7 +258,7 @@ function createStyles(colors: Colors) {
       borderWidth: 1,
       borderColor: colors.feedback.error,
     },
-    badgeText: { fontFamily: fontFamily.medium, fontSize: 10, color: colors.feedback.error },
+    badgeText: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.feedback.error },
 
     table: { paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.xs },
     tableRow: {

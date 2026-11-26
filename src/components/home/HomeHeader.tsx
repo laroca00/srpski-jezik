@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { ScriptText } from '@components/common/ScriptText';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { spacing } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -19,7 +20,7 @@ interface HomeHeaderProps {
 }
 
 /**
- * Ana Sayfa'nın en üst satırı, hero kartının dışında düz zeminde: tarih + selam,
+ * Ana Sayfa'nın en üst satırı, hero kartının dışında düz zeminde: tarih + Sırpça selam,
  * sağda zil. Ünite harfi karosu sahibin isteğiyle kalktı. Zil bildirim kutusunu
  * açar (InboxPopover, zilin altında küçük balon); 25 Kasım'a kadar doğrudan Ayarlar > Hatırlatıcı'ya gidiyordu,
  * sahip her şeyin bildiriminin tek kutuda toplanmasını istedi.
@@ -36,9 +37,10 @@ export function HomeHeader({ date, greeting, unread, onOpenInbox }: HomeHeaderPr
         <Text style={styles.date} numberOfLines={1}>
           {date}
         </Text>
-        <Text style={styles.greeting} numberOfLines={1} accessibilityRole="header">
+        {/* Selam Sırpça (utils/greeting), Kiril tercihinde Kiril: ScriptText Bulgar biçimli д'yi önler. */}
+        <ScriptText style={styles.greeting} numberOfLines={1} accessibilityRole="header">
           {greeting}
-        </Text>
+        </ScriptText>
       </View>
       <Pressable
         ref={bellRef}

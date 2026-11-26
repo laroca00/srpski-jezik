@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { CardMark, CardTitle } from '@components/common/CardIcon';
+import { CardTitle } from '@components/common/CardIcon';
 import { Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -46,7 +46,6 @@ export function WeeklyChallengeCard() {
   return (
     <Card style={styles.card}>
       {/* Referans görseldeki dart tahtası (25 Kasım); düzen CardIcon'a taşındı, bütün kartlar aynı. */}
-      <CardMark icon="bullseye-arrow" />
       <View style={styles.header}>
         <CardTitle icon="bullseye-arrow">
           <Label>{copy.title}</Label>

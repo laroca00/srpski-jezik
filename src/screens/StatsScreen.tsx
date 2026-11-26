@@ -219,7 +219,6 @@ function createStyles(colors: Colors) {
     sectionTitle: {
       fontFamily: fontFamily.semiBold,
       fontSize: fontSize.caption,
-      letterSpacing: 0.4,
       color: colors.text.secondary,
     },
     sectionRow: { marginTop: spacing.md },

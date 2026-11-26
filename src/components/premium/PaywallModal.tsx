@@ -4,7 +4,7 @@ import { Label } from '@components/common/Label';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
-import { fontFamily, fontSize } from '@design/typography';
+import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { spacing, radius, minTouchSize, hitSlop } from '@design/spacing';
 import { buttonBase, buttonDisabled } from '@design/components';
 import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -301,7 +301,7 @@ function createStyles(colors: Colors) {
     planTitleRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.sm, flexWrap: 'wrap' as const },
     planTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
     savePill: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, backgroundColor: colors.brand.secondary },
-    saveText: { fontFamily: fontFamily.bold, fontSize: 11, color: colors.text.onAccent },
+    saveText: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, color: colors.text.onAccent },
     planMeta: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary, marginTop: 2 },
     planPriceBlock: { alignItems: 'flex-end' as const },
     planPrice: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.text.primary },
@@ -318,7 +318,7 @@ function createStyles(colors: Colors) {
     restore: { minHeight: minTouchSize, alignItems: 'center' as const, justifyContent: 'center' as const },
     restoreText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.brand.primary },
     testMode: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.brand.secondary, textAlign: 'center' as const },
-    legal: { fontFamily: fontFamily.regular, fontSize: 10, lineHeight: 14, color: colors.text.placeholder, textAlign: 'center' as const },
+    legal: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, lineHeight: lineHeight.micro, color: colors.text.placeholder, textAlign: 'center' as const },
     trialBadge: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.brand.primary, marginTop: 2 },
     trialTerms: {
       fontFamily: fontFamily.medium,
@@ -335,6 +335,6 @@ function createStyles(colors: Colors) {
       rowGap: spacing.xs,
       paddingTop: spacing.xs,
     },
-    legalLink: { fontFamily: fontFamily.semiBold, fontSize: 11, color: colors.text.secondary, textDecorationLine: 'underline' as const },
+    legalLink: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.text.secondary, textDecorationLine: 'underline' as const },
   };
 }

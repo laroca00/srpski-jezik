@@ -52,8 +52,7 @@ function createStyles(colors: Colors) {
     label: {
       alignSelf: 'flex-start' as const,
       fontFamily: fontFamily.semiBold,
-      fontSize: 10,
-      letterSpacing: 0.8,
+      fontSize: fontSize.micro,
       color: colors.text.placeholder,
     },
     row: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },

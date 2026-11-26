@@ -275,7 +275,7 @@ function createStyles(colors: Colors) {
     secondaryMeaning: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary, marginTop: -spacing.sm },
 
     card: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.background.secondary },
-    cardLabel: { fontFamily: fontFamily.medium, fontSize: 10, letterSpacing: 0.8, color: colors.text.secondary },
+    cardLabel: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.secondary },
     groupLabel: { marginTop: spacing.sm },
     cardSubtitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
     cardBody: { flexShrink: 1, fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 20, color: colors.text.primary },

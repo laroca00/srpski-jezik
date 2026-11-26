@@ -13,7 +13,8 @@ export const DEFAULT_SCRIPT_PREFERENCE: ScriptPreference = 'latin';
 export const SCRIPT_OPTIONS: { value: ScriptPreference; sample: string }[] = [
   { value: 'latin', sample: 'Zdravo' },
   { value: 'cyrillic', sample: 'Здраво' },
-  { value: 'both', sample: 'Zdravo / Здраво' },
+  // Alt alta: üç eşit genişlikli şıkta tek satır "Zdravo / Зд..." diye kesiliyordu.
+  { value: 'both', sample: 'Zdravo\nЗдраво' },
 ];
 
 /** Kayıttan gelen serbest biçimli string'i güvenli şekilde daraltır. */

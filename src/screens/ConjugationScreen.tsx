@@ -231,7 +231,7 @@ function createStyles(colors: Colors) {
       borderWidth: 1,
       borderColor: colors.feedback.error,
     },
-    badgeText: { fontFamily: fontFamily.medium, fontSize: 10, color: colors.feedback.error },
+    badgeText: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.feedback.error },
 
     table: {
       paddingHorizontal: spacing.md,

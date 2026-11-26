@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
-import { CardMark, CardTitle } from '@components/common/CardIcon';
+import { CardTitle } from '@components/common/CardIcon';
 import { Ionicons } from '@expo/vector-icons';
 import { SkillBar } from '@components/progress/SkillBar';
 import { buildSkillRows } from '@components/progress/skillRows';
@@ -24,7 +24,6 @@ export function ProgressSummaryCard({ onPress }: { onPress: () => void }) {
 
   return (
     <Pressable style={styles.card} onPress={onPress} accessibilityRole="button">
-      <CardMark icon="chart-donut" />
       <View style={styles.header}>
         <CardTitle icon="chart-donut">
           <Text style={styles.title}>{t.progress.eyebrow}</Text>
@@ -70,10 +69,10 @@ function createStyles(colors: Colors) {
     title: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },
     levelBlock: { flexDirection: 'row' as const, alignItems: 'baseline' as const, gap: spacing.sm },
     levelName: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary },
-    level: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.text.primary, fontVariant: ['tabular-nums' as const] },
+    level: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.text.primary },
     skills: { gap: spacing.sm },
     footer: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
     footerText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary },
-    footerXp: { flexGrow: 1, fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary, fontVariant: ['tabular-nums' as const] },
+    footerXp: { flexGrow: 1, fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary },
   };
 }

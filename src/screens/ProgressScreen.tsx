@@ -252,7 +252,7 @@ function createStyles(colors: Colors) {
     },
     practiceText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.brand.primary },
     proPill: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, backgroundColor: colors.brand.secondary },
-    proPillText: { fontFamily: fontFamily.bold, fontSize: 10, color: colors.text.onAccent },
+    proPillText: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, color: colors.text.onAccent },
     statsLink: {
       minHeight: minTouchSize,
       flexDirection: 'row' as const,
