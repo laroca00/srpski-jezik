@@ -119,7 +119,7 @@ const TRUTH: Record<string, Gender> = {
   schoolwork_031: 'm', schoolwork_032: 'f', schoolwork_033: 'm', schoolwork_034: 'f', schoolwork_035: 'n',
   schoolwork_036: 'm', schoolwork_037: 'f', schoolwork_038: 'f', schoolwork_039: 'f', schoolwork_040: 'm',
   schoolwork_041: 'm', schoolwork_042: 'm', schoolwork_043: 'm', schoolwork_044: 'm', schoolwork_045: 'm',
-  schoolwork_046: 'm', schoolwork_047: 'm', schoolwork_048: 'f', schoolwork_049: 'm', schoolwork_050: 'f',
+  schoolwork_046: 'm', schoolwork_047: 'm', schoolwork_048: 'f', schoolwork_049: 'm', schoolwork_050: 'f', schoolwork_051: 'm', schoolwork_052: 'f', schoolwork_053: 'f', schoolwork_054: 'm', schoolwork_055: 'f',
 
   wellbeing_001: 'm', wellbeing_002: 'f', wellbeing_003: 'm', wellbeing_004: 'm', wellbeing_005: 'f',
   wellbeing_006: 'f', wellbeing_007: 'f', wellbeing_008: 'm', wellbeing_009: 'm', wellbeing_010: 'm',
@@ -130,7 +130,7 @@ const TRUTH: Record<string, Gender> = {
   wellbeing_031: 'f', wellbeing_032: 'f', wellbeing_033: 'f', wellbeing_034: 'f', wellbeing_035: 'm',
   wellbeing_036: 'f', wellbeing_037: 'f', wellbeing_038: 'm', wellbeing_039: 'm', wellbeing_040: 'm',
   wellbeing_041: 'm', wellbeing_042: 'n', wellbeing_043: 'f', wellbeing_044: 'f', wellbeing_045: 'f',
-  wellbeing_046: 'm', wellbeing_047: 'f', wellbeing_048: 'f', wellbeing_049: 'f', wellbeing_050: 'f',
+  wellbeing_046: 'm', wellbeing_047: 'f', wellbeing_048: 'f', wellbeing_049: 'f', wellbeing_050: 'f', wellbeing_051: 'f', wellbeing_052: 'f', wellbeing_053: 'f',
 
   // 3. madde, 4. parti: mutfak ve kıyafet/alışveriş; hepsi kurala uyar.
   kitchen_001: 'm', kitchen_002: 'm', kitchen_003: 'f', kitchen_004: 'f', kitchen_005: 'f',
@@ -142,7 +142,7 @@ const TRUTH: Record<string, Gender> = {
   kitchen_031: 'm', kitchen_032: 'f', kitchen_033: 'n', kitchen_034: 'm', kitchen_035: 'm',
   kitchen_036: 'm', kitchen_037: 'f', kitchen_038: 'm', kitchen_039: 'm', kitchen_040: 'f',
   kitchen_041: 'f', kitchen_042: 'm', kitchen_043: 'n', kitchen_044: 'f', kitchen_045: 'f',
-  kitchen_046: 'm', kitchen_047: 'f', kitchen_048: 'f', kitchen_049: 'n', kitchen_050: 'n',
+  kitchen_046: 'm', kitchen_047: 'f', kitchen_048: 'f', kitchen_049: 'n', kitchen_050: 'n', kitchen_051: 'f', kitchen_052: 'm', kitchen_053: 'm',
 
   clothing_001: 'f', clothing_002: 'f', clothing_003: 'm', clothing_004: 'm', clothing_005: 'm',
   clothing_006: 'f', clothing_007: 'f', clothing_008: 'f', clothing_009: 'm', clothing_010: 'n',
@@ -153,7 +153,7 @@ const TRUTH: Record<string, Gender> = {
   clothing_031: 'f', clothing_032: 'm', clothing_033: 'f', clothing_034: 'f', clothing_035: 'm',
   clothing_036: 'm', clothing_037: 'm', clothing_038: 'f', clothing_039: 'f', clothing_040: 'f',
   clothing_041: 'f', clothing_042: 'f', clothing_043: 'm', clothing_044: 'm', clothing_045: 'f',
-  clothing_046: 'm', clothing_047: 'f', clothing_048: 'f', clothing_049: 'f', clothing_050: 'm',
+  clothing_046: 'm', clothing_047: 'f', clothing_048: 'f', clothing_049: 'f', clothing_050: 'm', clothing_051: 'm', clothing_052: 'm',
 
   // 3. madde, 5. parti: teknoloji/ev ve yolculuk/doğa; hepsi kurala uyar.
   technology_001: 'm', technology_002: 'm', technology_003: 'm', technology_004: 'f', technology_005: 'm',
@@ -165,7 +165,7 @@ const TRUTH: Record<string, Gender> = {
   technology_031: 'm', technology_032: 'f', technology_033: 'm', technology_034: 'm', technology_035: 'm',
   technology_036: 'm', technology_037: 'f', technology_038: 'f', technology_039: 'n', technology_040: 'n',
   technology_041: 'f', technology_042: 'f', technology_043: 'f', technology_044: 'n', technology_045: 'f',
-  technology_046: 'f', technology_047: 'm', technology_048: 'm', technology_049: 'm', technology_050: 'm',
+  technology_046: 'f', technology_047: 'm', technology_048: 'm', technology_049: 'm', technology_050: 'm', technology_051: 'm', technology_052: 'm', technology_053: 'm',
 
   journeys_001: 'n', journeys_002: 'm', journeys_003: 'm', journeys_004: 'f', journeys_005: 'f',
   journeys_006: 'f', journeys_007: 'm', journeys_008: 'f', journeys_009: 'm', journeys_010: 'm',
@@ -176,7 +176,7 @@ const TRUTH: Record<string, Gender> = {
   journeys_031: 'm', journeys_032: 'm', journeys_033: 'm', journeys_034: 'f', journeys_035: 'm',
   journeys_036: 'f', journeys_037: 'm', journeys_038: 'm', journeys_039: 'f', journeys_040: 'm',
   journeys_041: 'm', journeys_042: 'f', journeys_043: 'm', journeys_044: 'f', journeys_045: 'm',
-  journeys_046: 'f', journeys_047: 'n', journeys_048: 'f', journeys_049: 'm', journeys_050: 'f',
+  journeys_046: 'f', journeys_047: 'n', journeys_048: 'f', journeys_049: 'm', journeys_050: 'f', journeys_051: 'm', journeys_052: 'f',
   furniture_001: 'f', furniture_002: 'f', furniture_003: 'f', furniture_004: 'n', furniture_005: 'm',
   furniture_006: 'm', furniture_007: 'm', furniture_008: 'm', furniture_009: 'f', furniture_010: 'm',
   furniture_011: 'm', furniture_012: 'f', furniture_013: 'f', furniture_014: 'm', furniture_015: 'm',
@@ -262,8 +262,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('927 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(927);
+    it('945 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(945);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -277,7 +277,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(897);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(915);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

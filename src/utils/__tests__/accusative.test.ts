@@ -174,7 +174,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   schoolwork_031: 'sastanak', schoolwork_032: 'platu', schoolwork_033: 'ugovor', schoolwork_034: 'firmu', schoolwork_035: 'iskustvo',
   schoolwork_036: 'projekat', schoolwork_037: 'pauzu', schoolwork_038: 'smenu', schoolwork_039: 'penziju', schoolwork_040: 'inženjera',
   schoolwork_041: 'advokata', schoolwork_042: 'programera', schoolwork_043: 'novinara', schoolwork_044: 'zubara', schoolwork_045: 'pilota',
-  schoolwork_046: 'seljaka', schoolwork_047: 'pisca', schoolwork_048: 'konobaricu', schoolwork_049: 'kupca', schoolwork_050: 'sekretaricu',
+  schoolwork_046: 'seljaka', schoolwork_047: 'pisca', schoolwork_048: 'konobaricu', schoolwork_049: 'kupca', schoolwork_050: 'sekretaricu', schoolwork_051: 'tekst', schoolwork_052: 'stranu', schoolwork_053: 'bojicu', schoolwork_054: 'kalkulator', schoolwork_055: 'biologiju',
 
   wellbeing_001: 'bol', wellbeing_002: 'prehladu', wellbeing_003: 'grip', wellbeing_004: 'kašalj', wellbeing_005: 'groznicu',
   wellbeing_006: 'alergiju', wellbeing_007: 'tabletu', wellbeing_008: 'sirup', wellbeing_009: 'flaster', wellbeing_010: 'zavoj',
@@ -185,7 +185,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   wellbeing_031: 'sreću', wellbeing_032: 'tugu', wellbeing_033: 'radost', wellbeing_034: 'ljutnju', wellbeing_035: 'osećaj',
   wellbeing_036: 'brigu', wellbeing_037: 'nadu', wellbeing_038: 'mir', wellbeing_039: 'stres', wellbeing_040: 'san',
   wellbeing_041: 'umor', wellbeing_042: 'raspoloženje', wellbeing_043: 'vežbu', wellbeing_044: 'teretanu', wellbeing_045: 'dijetu',
-  wellbeing_046: 'vitamin', wellbeing_047: 'težinu', wellbeing_048: 'visinu', wellbeing_049: 'masažu', wellbeing_050: 'glavobolju',
+  wellbeing_046: 'vitamin', wellbeing_047: 'težinu', wellbeing_048: 'visinu', wellbeing_049: 'masažu', wellbeing_050: 'glavobolju', wellbeing_051: 'mučninu', wellbeing_052: 'upalu', wellbeing_053: 'tišinu',
 
   // Mutfak ve kıyafet/alışveriş: cansız eril değişmez (lonac, maslac, kaiš), -a dişil -u.
   kitchen_001: 'lonac', kitchen_002: 'tiganj', kitchen_003: 'šerpu', kitchen_004: 'činiju', kitchen_005: 'flašu',
@@ -197,7 +197,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   kitchen_031: 'gulaš', kitchen_032: 'kiflu', kitchen_033: 'pecivo', kitchen_034: 'burek', kitchen_035: 'ajvar',
   kitchen_036: 'kajmak', kitchen_037: 'pljeskavicu', kitchen_038: 'doručak', kitchen_039: 'ručak', kitchen_040: 'večeru',
   kitchen_041: 'užinu', kitchen_042: 'ukus', kitchen_043: 'pivo', kitchen_044: 'rakiju', kitchen_045: 'limunadu',
-  kitchen_046: 'sladoled', kitchen_047: 'kašičicu', kitchen_048: 'hranu', kitchen_049: 'piće', kitchen_050: 'jelo',
+  kitchen_046: 'sladoled', kitchen_047: 'kašičicu', kitchen_048: 'hranu', kitchen_049: 'piće', kitchen_050: 'jelo', kitchen_051: 'porciju', kitchen_052: 'apetit', kitchen_053: 'zalogaj',
 
   clothing_001: 'košulju', clothing_002: 'suknju', clothing_003: 'džemper', clothing_004: 'kaput', clothing_005: 'šal',
   clothing_006: 'rukavicu', clothing_007: 'čarapu', clothing_008: 'kravatu', clothing_009: 'kaiš', clothing_010: 'odelo',
@@ -208,7 +208,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   clothing_031: 'garanciju', clothing_032: 'kusur', clothing_033: 'kovanicu', clothing_034: 'novčanicu', clothing_035: 'bankomat',
   clothing_036: 'supermarket', clothing_037: 'butik', clothing_038: 'rasprodaju', clothing_039: 'ponudu', clothing_040: 'kupovinu',
   clothing_041: 'prodavačicu', clothing_042: 'korpu', clothing_043: 'paket', clothing_044: 'broj', clothing_045: 'modu',
-  clothing_046: 'kvalitet', clothing_047: 'narudžbinu', clothing_048: 'dostavu', clothing_049: 'trgovinu', clothing_050: 'stil',
+  clothing_046: 'kvalitet', clothing_047: 'narudžbinu', clothing_048: 'dostavu', clothing_049: 'trgovinu', clothing_050: 'stil', clothing_051: 'cenovnik', clothing_052: 'model',
 
   // Teknoloji/ev ve yolculuk/doğa: cansız eril değişmez (punjač, polazak), -a dişil -u.
   technology_001: 'laptop', technology_002: 'tablet', technology_003: 'ekran', technology_004: 'tastaturu', technology_005: 'punjač',
@@ -220,7 +220,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   technology_031: 'tuš', technology_032: 'fioku', technology_033: 'hodnik', technology_034: 'podrum', technology_035: 'tavan',
   technology_036: 'balkon', technology_037: 'garažu', technology_038: 'fotelju', technology_039: 'zvono', technology_040: 'grejanje',
   technology_041: 'klimu', technology_042: 'sveću', technology_043: 'kantu', technology_044: 'smeće', technology_045: 'metlu',
-  technology_046: 'kofu', technology_047: 'čekić', technology_048: 'ekser', technology_049: 'alat', technology_050: 'signal',
+  technology_046: 'kofu', technology_047: 'čekić', technology_048: 'ekser', technology_049: 'alat', technology_050: 'signal', technology_051: 'monitor', technology_052: 'mikrofon', technology_053: 'kanal',
 
   journeys_001: 'putovanje', journeys_002: 'prtljag', journeys_003: 'let', journeys_004: 'kapiju', journeys_005: 'vizu',
   journeys_006: 'carinu', journeys_007: 'smeštaj', journeys_008: 'recepciju', journeys_009: 'hostel', journeys_010: 'kamp',
@@ -231,7 +231,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   journeys_031: 'istok', journeys_032: 'zapad', journeys_033: 'kraj', journeys_034: 'pećinu', journeys_035: 'vodopad',
   journeys_036: 'dolinu', journeys_037: 'potok', journeys_038: 'talas', journeys_039: 'pustinju', journeys_040: 'okean',
   journeys_041: 'vrh', journeys_042: 'stazu', journeys_043: 'svet', journeys_044: 'prirodu', journeys_045: 'pejzaž',
-  journeys_046: 'granu', journeys_047: 'lišće', journeys_048: 'senku', journeys_049: 'pogled', journeys_050: 'razdaljinu',
+  journeys_046: 'granu', journeys_047: 'lišće', journeys_048: 'senku', journeys_049: 'pogled', journeys_050: 'razdaljinu', journeys_051: 'terminal', journeys_052: 'stjuardesu',
   furniture_001: 'dnevnu sobu', furniture_002: 'spavaću sobu', furniture_003: 'trpezariju', furniture_004: 'predsoblje',
   furniture_005: 'nameštaj', furniture_006: 'dvosed', furniture_007: 'trosed', furniture_008: 'stočić',
   furniture_009: 'komodu', furniture_010: 'regal', furniture_011: 'ormarić', furniture_012: 'klupu',
@@ -332,10 +332,10 @@ describe('akuzatif', () => {
     expect(broken).toEqual([]);
   });
 
-  it('500 kelimelik genişlemenin isim kategorilerindeki bütün isimler ikinci tabloda', () => {
+  it('500 kelimelik genişlemenin (D1 ile 318 isim) isim kategorilerindeki bütün isimler ikinci tabloda', () => {
     const categories = new Set(['schoolwork', 'wellbeing', 'kitchen', 'clothing', 'technology', 'journeys']);
     const newCategoryNouns = INITIAL_VOCABULARY.filter((word) => categories.has(word.category));
-    expect(newCategoryNouns).toHaveLength(300);
+    expect(newCategoryNouns).toHaveLength(318);
     expect(newCategoryNouns.filter((word) => !(word.id in NEW_NOUNS_TRUTH)).map((word) => word.id)).toEqual([]);
   });
 
