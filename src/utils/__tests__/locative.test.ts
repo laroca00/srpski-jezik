@@ -85,32 +85,32 @@ const TRUTH: Record<string, string> = {
   home_001: 'sobi', home_002: 'kuhinji', home_003: 'kupatilu', home_004: 'terasi', home_005: 'dvorištu',
   home_006: 'vrtu', home_007: 'zidu', home_008: 'krovu', home_009: 'liftu', home_010: 'ćebetu',
   home_011: 'jastuku', home_012: 'peškiru', home_013: 'sapunu', home_014: 'tepihu', home_015: 'zavesi',
-  home_016: 'kauču', home_017: 'polici', home_018: 'šporetu', home_019: 'komšiji', home_020: 'adresi',
+  home_016: 'kauču', home_017: 'polici', home_018: 'šporetu', home_019: 'komšiji', home_020: 'adresi', home_021: 'toaletu', home_022: 'ogradi', home_023: 'ćilimu', home_024: 'komšinici',
 
   animals_001: 'psu', animals_002: 'mački', animals_003: 'ptici', animals_004: 'konju', animals_005: 'kravi',
   animals_006: 'svinji', animals_007: 'ovci', animals_008: 'kokoški', animals_009: 'patki', animals_010: 'medvedu',
   animals_011: 'vuku', animals_012: 'lisici', animals_013: 'mišu', animals_014: 'pčeli', animals_015: 'leptiru',
-  animals_016: 'kornjači', animals_017: 'slonu', animals_018: 'lavu', animals_019: 'majmunu', animals_020: 'životinji',
+  animals_016: 'kornjači', animals_017: 'slonu', animals_018: 'lavu', animals_019: 'majmunu', animals_020: 'životinji', animals_021: 'kozi', animals_022: 'veverici', animals_023: 'tigru', animals_024: 'žirafi',
 
   nature_001: 'drvetu', nature_002: 'cvetu', nature_003: 'šumi', nature_004: 'planini', nature_005: 'jezeru',
   nature_006: 'nebu', nature_007: 'zvezdi', nature_008: 'travi', nature_009: 'listu', nature_010: 'kamenu',
   nature_011: 'pesku', nature_012: 'ostrvu', nature_013: 'plaži', nature_014: 'obali', nature_015: 'brdu',
-  nature_016: 'polju', nature_017: 'vazduhu', nature_018: 'zemlji', nature_019: 'vatri', nature_020: 'cveću',
+  nature_016: 'polju', nature_017: 'vazduhu', nature_018: 'zemlji', nature_019: 'vatri', nature_020: 'cveću', nature_021: 'mesečini', nature_022: 'uvali', nature_023: 'steni', nature_024: 'žbunu',
 
   countries_001: 'srbiji', countries_002: 'turskoj', countries_003: 'engleskoj', countries_004: 'nemačkoj', countries_005: 'francuskoj',
   countries_006: 'italiji', countries_007: 'grčkoj', countries_008: 'rusiji', countries_009: 'americi', countries_010: 'hrvatskoj',
   countries_011: 'evropi', countries_012: 'beogradu', countries_013: 'istanbulu', countries_014: 'državi', countries_015: 'granici',
-  countries_016: 'pasošu', countries_017: 'jeziku', countries_018: 'srbinu', countries_019: 'turčinu', countries_020: 'strancu',
+  countries_016: 'pasošu', countries_017: 'jeziku', countries_018: 'srbinu', countries_019: 'turčinu', countries_020: 'strancu', countries_021: 'španiji', countries_022: 'austriji', countries_023: 'srpkinji', countries_024: 'turkinji',
 
   freetime_001: 'fudbalu', freetime_002: 'košarci', freetime_003: 'muzici', freetime_004: 'filmu', freetime_005: 'pesmi',
   freetime_006: 'gitari', freetime_007: 'igri', freetime_008: 'utakmici', freetime_009: 'odmoru', freetime_010: 'izletu',
   freetime_011: 'sportu', freetime_012: 'šetnji', freetime_013: 'slici', freetime_014: 'fotografiji', freetime_015: 'koncertu',
-  freetime_016: 'plesu', freetime_017: 'hobiju', freetime_018: 'rođendanu', freetime_019: 'poklonu', freetime_020: 'žurci',
+  freetime_016: 'plesu', freetime_017: 'hobiju', freetime_018: 'rođendanu', freetime_019: 'poklonu', freetime_020: 'žurci', freetime_021: 'tenisu', freetime_022: 'pikniku', freetime_023: 'festivalu', freetime_024: 'balonu',
 
   city_001: 'tramvaju', city_002: 'taksiju', city_003: 'biciklu', city_004: 'avionu', city_005: 'brodu',
   city_006: 'mostu', city_007: 'trgu', city_008: 'zgradi', city_009: 'crkvi', city_010: 'centru',
   city_011: 'semaforu', city_012: 'raskrsnici', city_013: 'parkingu', city_014: 'saobraćaju', city_015: 'trotoaru',
-  city_016: 'ulazu', city_017: 'izlazu', city_018: 'putu', city_019: 'gužvi', city_020: 'sedištu',
+  city_016: 'ulazu', city_017: 'izlazu', city_018: 'putu', city_019: 'gužvi', city_020: 'sedištu', city_021: 'čamcu', city_022: 'stadionu', city_023: 'kiosku', city_024: 'fontani',
 
   // Okul/iş ve sağlık/duygu: kayan a (zadatku, sastanku, projektu, kašlju, snu, rancu), ramenu, leđima; ses değişimi (gramatici, tuzi, brizi).
   schoolwork_001: 'učeniku', schoolwork_002: 'učenici', schoolwork_003: 'razredu', schoolwork_004: 'učionici', schoolwork_005: 'času',
@@ -277,7 +277,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(72);
+    expect(overridden).toHaveLength(73);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

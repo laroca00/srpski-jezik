@@ -5,14 +5,23 @@ import type { VocabularyItem } from '@/types/vocabulary';
  * her açılışta aynı kelime, ertesi gün başka. Zorluk 3 (nadir) kelimeler ve iki kelimeden
  * uzun ifadeler dışarıda: ana sayfada ilk bakışta okunabilir olmalı.
  */
-/** FNV-1a: küçük, bağımlılıksız, tarih anahtarları arasında iyi dağılır. */
+/**
+ * FNV-1a + murmur3 fmix32 karıştırması. Tarih anahtarları yalnızca son hanelerde
+ * ayrıştığı için çıplak FNV-1a ardışık günleri mod N'de kümeliyordu (26 Kasım: liste
+ * 1532 kelimeye çıkınca Aralık'ta 30 günün 22'si farklıydı, aynı kelime art arda geldi).
+ */
 function hash(text: string): number {
   let value = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
     value ^= text.charCodeAt(i);
     value = Math.imul(value, 0x01000193) >>> 0;
   }
-  return value;
+  value ^= value >>> 16;
+  value = Math.imul(value, 0x85ebca6b);
+  value ^= value >>> 13;
+  value = Math.imul(value, 0xc2b2ae35);
+  value ^= value >>> 16;
+  return value >>> 0;
 }
 
 export function isWordOfDayCandidate(word: VocabularyItem): boolean {

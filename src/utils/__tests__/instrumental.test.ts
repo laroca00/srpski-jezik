@@ -93,32 +93,32 @@ const TRUTH: Record<string, string> = {
   home_001: 'sobom', home_002: 'kuhinjom', home_003: 'kupatilom', home_004: 'terasom', home_005: 'dvorištem',
   home_006: 'vrtom', home_007: 'zidom', home_008: 'krovom', home_009: 'liftom', home_010: 'ćebetom',
   home_011: 'jastukom', home_012: 'peškirom', home_013: 'sapunom', home_014: 'tepihom', home_015: 'zavesom',
-  home_016: 'kaučem', home_017: 'policom', home_018: 'šporetom', home_019: 'komšijom', home_020: 'adresom',
+  home_016: 'kaučem', home_017: 'policom', home_018: 'šporetom', home_019: 'komšijom', home_020: 'adresom', home_021: 'toaletom', home_022: 'ogradom', home_023: 'ćilimom', home_024: 'komšinicom',
 
   animals_001: 'psom', animals_002: 'mačkom', animals_003: 'pticom', animals_004: 'konjem', animals_005: 'kravom',
   animals_006: 'svinjom', animals_007: 'ovcom', animals_008: 'kokoškom', animals_009: 'patkom', animals_010: 'medvedom',
   animals_011: 'vukom', animals_012: 'lisicom', animals_013: 'mišem', animals_014: 'pčelom', animals_015: 'leptirom',
-  animals_016: 'kornjačom', animals_017: 'slonom', animals_018: 'lavom', animals_019: 'majmunom', animals_020: 'životinjom',
+  animals_016: 'kornjačom', animals_017: 'slonom', animals_018: 'lavom', animals_019: 'majmunom', animals_020: 'životinjom', animals_021: 'kozom', animals_022: 'vevericom', animals_023: 'tigrom', animals_024: 'žirafom',
 
   nature_001: 'drvetom', nature_002: 'cvetom', nature_003: 'šumom', nature_004: 'planinom', nature_005: 'jezerom',
   nature_006: 'nebom', nature_007: 'zvezdom', nature_008: 'travom', nature_009: 'listom', nature_010: 'kamenom',
   nature_011: 'peskom', nature_012: 'ostrvom', nature_013: 'plažom', nature_014: 'obalom', nature_015: 'brdom',
-  nature_016: 'poljem', nature_017: 'vazduhom', nature_018: 'zemljom', nature_019: 'vatrom', nature_020: 'cvećem',
+  nature_016: 'poljem', nature_017: 'vazduhom', nature_018: 'zemljom', nature_019: 'vatrom', nature_020: 'cvećem', nature_021: 'mesečinom', nature_022: 'uvalom', nature_023: 'stenom', nature_024: 'žbunom',
 
   countries_001: 'srbijom', countries_002: 'turskom', countries_003: 'engleskom', countries_004: 'nemačkom', countries_005: 'francuskom',
   countries_006: 'italijom', countries_007: 'grčkom', countries_008: 'rusijom', countries_009: 'amerikom', countries_010: 'hrvatskom',
   countries_011: 'evropom', countries_012: 'beogradom', countries_013: 'istanbulom', countries_014: 'državom', countries_015: 'granicom',
-  countries_016: 'pasošem', countries_017: 'jezikom', countries_018: 'srbinom', countries_019: 'turčinom', countries_020: 'strancem',
+  countries_016: 'pasošem', countries_017: 'jezikom', countries_018: 'srbinom', countries_019: 'turčinom', countries_020: 'strancem', countries_021: 'španijom', countries_022: 'austrijom', countries_023: 'srpkinjom', countries_024: 'turkinjom',
 
   freetime_001: 'fudbalom', freetime_002: 'košarkom', freetime_003: 'muzikom', freetime_004: 'filmom', freetime_005: 'pesmom',
   freetime_006: 'gitarom', freetime_007: 'igrom', freetime_008: 'utakmicom', freetime_009: 'odmorom', freetime_010: 'izletom',
   freetime_011: 'sportom', freetime_012: 'šetnjom', freetime_013: 'slikom', freetime_014: 'fotografijom', freetime_015: 'koncertom',
-  freetime_016: 'plesom', freetime_017: 'hobijem', freetime_018: 'rođendanom', freetime_019: 'poklonom', freetime_020: 'žurkom',
+  freetime_016: 'plesom', freetime_017: 'hobijem', freetime_018: 'rođendanom', freetime_019: 'poklonom', freetime_020: 'žurkom', freetime_021: 'tenisom', freetime_022: 'piknikom', freetime_023: 'festivalom', freetime_024: 'balonom',
 
   city_001: 'tramvajem', city_002: 'taksijem', city_003: 'biciklom', city_004: 'avionom', city_005: 'brodom',
   city_006: 'mostom', city_007: 'trgom', city_008: 'zgradom', city_009: 'crkvom', city_010: 'centrom',
   city_011: 'semaforom', city_012: 'raskrsnicom', city_013: 'parkingom', city_014: 'saobraćajem', city_015: 'trotoarom',
-  city_016: 'ulazom', city_017: 'izlazom', city_018: 'putem', city_019: 'gužvom', city_020: 'sedištem',
+  city_016: 'ulazom', city_017: 'izlazom', city_018: 'putem', city_019: 'gužvom', city_020: 'sedištem', city_021: 'čamcem', city_022: 'stadionom', city_023: 'kioskom', city_024: 'fontanom',
 
   // Okul/iş ve sağlık/duygu: -em (zavojem, osećajem, rancem, piscem, kašljem), kayan a (zadatkom, snom), ramenom, leđima; ünsüzle biten dişil: -st gövdede -i (bolesti, radosti), tek ünsüzlü gövdede -ju (rečju, ljubavlju; -i de geçer).
   schoolwork_001: 'učenikom', schoolwork_002: 'učenicom', schoolwork_003: 'razredom', schoolwork_004: 'učionicom', schoolwork_005: 'časom',

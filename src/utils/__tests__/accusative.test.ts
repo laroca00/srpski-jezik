@@ -137,32 +137,32 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   home_001: 'sobu', home_002: 'kuhinju', home_003: 'kupatilo', home_004: 'terasu', home_005: 'dvorište',
   home_006: 'vrt', home_007: 'zid', home_008: 'krov', home_009: 'lift', home_010: 'ćebe',
   home_011: 'jastuk', home_012: 'peškir', home_013: 'sapun', home_014: 'tepih', home_015: 'zavesu',
-  home_016: 'kauč', home_017: 'policu', home_018: 'šporet', home_019: 'komšiju', home_020: 'adresu',
+  home_016: 'kauč', home_017: 'policu', home_018: 'šporet', home_019: 'komšiju', home_020: 'adresu', home_021: 'toalet', home_022: 'ogradu', home_023: 'ćilim', home_024: 'komšinicu',
 
   animals_001: 'psa', animals_002: 'mačku', animals_003: 'pticu', animals_004: 'konja', animals_005: 'kravu',
   animals_006: 'svinju', animals_007: 'ovcu', animals_008: 'kokošku', animals_009: 'patku', animals_010: 'medveda',
   animals_011: 'vuka', animals_012: 'lisicu', animals_013: 'miša', animals_014: 'pčelu', animals_015: 'leptira',
-  animals_016: 'kornjaču', animals_017: 'slona', animals_018: 'lava', animals_019: 'majmuna', animals_020: 'životinju',
+  animals_016: 'kornjaču', animals_017: 'slona', animals_018: 'lava', animals_019: 'majmuna', animals_020: 'životinju', animals_021: 'kozu', animals_022: 'vevericu', animals_023: 'tigra', animals_024: 'žirafu',
 
   nature_001: 'drvo', nature_002: 'cvet', nature_003: 'šumu', nature_004: 'planinu', nature_005: 'jezero',
   nature_006: 'nebo', nature_007: 'zvezdu', nature_008: 'travu', nature_009: 'list', nature_010: 'kamen',
   nature_011: 'pesak', nature_012: 'ostrvo', nature_013: 'plažu', nature_014: 'obalu', nature_015: 'brdo',
-  nature_016: 'polje', nature_017: 'vazduh', nature_018: 'zemlju', nature_019: 'vatru', nature_020: 'cveće',
+  nature_016: 'polje', nature_017: 'vazduh', nature_018: 'zemlju', nature_019: 'vatru', nature_020: 'cveće', nature_021: 'mesečinu', nature_022: 'uvalu', nature_023: 'stenu', nature_024: 'žbun',
 
   countries_001: 'srbiju', countries_002: 'tursku', countries_003: 'englesku', countries_004: 'nemačku', countries_005: 'francusku',
   countries_006: 'italiju', countries_007: 'grčku', countries_008: 'rusiju', countries_009: 'ameriku', countries_010: 'hrvatsku',
   countries_011: 'evropu', countries_012: 'beograd', countries_013: 'istanbul', countries_014: 'državu', countries_015: 'granicu',
-  countries_016: 'pasoš', countries_017: 'jezik', countries_018: 'srbina', countries_019: 'turčina', countries_020: 'stranca',
+  countries_016: 'pasoš', countries_017: 'jezik', countries_018: 'srbina', countries_019: 'turčina', countries_020: 'stranca', countries_021: 'španiju', countries_022: 'austriju', countries_023: 'srpkinju', countries_024: 'turkinju',
 
   freetime_001: 'fudbal', freetime_002: 'košarku', freetime_003: 'muziku', freetime_004: 'film', freetime_005: 'pesmu',
   freetime_006: 'gitaru', freetime_007: 'igru', freetime_008: 'utakmicu', freetime_009: 'odmor', freetime_010: 'izlet',
   freetime_011: 'sport', freetime_012: 'šetnju', freetime_013: 'sliku', freetime_014: 'fotografiju', freetime_015: 'koncert',
-  freetime_016: 'ples', freetime_017: 'hobi', freetime_018: 'rođendan', freetime_019: 'poklon', freetime_020: 'žurku',
+  freetime_016: 'ples', freetime_017: 'hobi', freetime_018: 'rođendan', freetime_019: 'poklon', freetime_020: 'žurku', freetime_021: 'tenis', freetime_022: 'piknik', freetime_023: 'festival', freetime_024: 'balon',
 
   city_001: 'tramvaj', city_002: 'taksi', city_003: 'bicikl', city_004: 'avion', city_005: 'brod',
   city_006: 'most', city_007: 'trg', city_008: 'zgradu', city_009: 'crkvu', city_010: 'centar',
   city_011: 'semafor', city_012: 'raskrsnicu', city_013: 'parking', city_014: 'saobraćaj', city_015: 'trotoar',
-  city_016: 'ulaz', city_017: 'izlaz', city_018: 'put', city_019: 'gužvu', city_020: 'sedište',
+  city_016: 'ulaz', city_017: 'izlaz', city_018: 'put', city_019: 'gužvu', city_020: 'sedište', city_021: 'čamac', city_022: 'stadion', city_023: 'kiosk', city_024: 'fontanu',
 
   // Okul/iş ve sağlık/duygu isimleri: canlı eril (učenika, šefa), kayan a (pisca, kupca), leđa değişmez.
   schoolwork_001: 'učenika', schoolwork_002: 'učenicu', schoolwork_003: 'razred', schoolwork_004: 'učionicu', schoolwork_005: 'čas',
