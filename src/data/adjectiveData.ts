@@ -100,6 +100,7 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   routine_035: ['travel_001', 'schoolwork_038', 'travel_002', 'life_011'], // Noćni: noćni autobus, noćna smena, noćni voz, noćni život
   routine_036: ['routine_004', 'household_048', 'life_011', 'routine_005'], // Svakodnevni: svakodnevna navika, svakodnevna obaveza, svakodnevni život, svakodnevni obrok
   routine_037: ['numbers_017', 'numbers_029', 'home_001', 'objects_006'], // Radni: radni dan, radno vreme, radna soba, radni sto
+  descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -372,6 +373,7 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
     },
   },
   descriptions_050: { kind: 'person' }, // Lenj
+  descriptions_051: { kind: 'thing' }, // Lažan (D1)
   // 25 Kasım: errands. Hitan, besplatan kuralla (kayan a: hitna, besplatna); lični, važeći -i'li biçim (prošli, sledeći gibi).
   errands_046: { kind: 'thing' }, // Hitan
   errands_047: { kind: 'thing' }, // Lični
@@ -409,6 +411,13 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   feelings_033: { kind: 'person' }, // Srdačan
   feelings_034: { kind: 'person' }, // Iskren
   feelings_035: { kind: 'person' }, // Ozbiljan
+  feelings_051: { kind: 'person' }, // Uznemiren (D1)
+  feelings_052: { kind: 'person' }, // Povređen (D1)
+  feelings_053: { kind: 'person' }, // Odmoran (D1)
+  feelings_054: { kind: 'person' }, // Strpljiv (D1)
+  feelings_055: { kind: 'person' }, // Druželjubiv (D1)
+  feelings_056: { kind: 'person' }, // Tvrdoglav (D1)
+  feelings_057: { kind: 'person' }, // Velikodušan (D1)
   // 26 Kasım: directions. Glavni, gradski -i'li biçim (lični gibi); direktan, prometan kayan a ile kuralla (direktna, prometna).
   directions_037: { kind: 'thing' }, // Glavni
   directions_038: { kind: 'thing' }, // Gradski

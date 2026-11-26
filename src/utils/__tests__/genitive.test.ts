@@ -235,13 +235,13 @@ const TRUTH: Record<string, string> = {
   errands_021: 'pošiljke', errands_022: 'kurira', errands_023: 'potvrde', errands_024: 'iznosa',
   errands_025: 'policije', errands_026: 'provizije', errands_027: 'kopije', errands_028: 'stranke',
   errands_029: 'čekaonice', errands_030: 'kazne', errands_031: 'poreza', errands_032: 'overe',
-  errands_033: 'zakona',
+  errands_033: 'zakona', errands_052: 'državljanstva', errands_054: 'prijave', errands_056: 'pakovanja', errands_057: 'kamate', errands_058: 'suda', errands_059: 'pravila', errands_060: 'konzulata', errands_063: 'priloga', errands_064: 'originala',
   // 26 Kasım: feelings (duygular), 45. ünite. Elle yazıldı, kuraldan türetilmedi.
   feelings_001: 'besa', feelings_002: 'osećanja', feelings_003: 'dosade', feelings_004: 'želje',
   feelings_005: 'smeha', feelings_006: 'plača', feelings_007: 'poljupca', feelings_008: 'zagrljaja',
   feelings_009: 'mržnje', feelings_010: 'zavisti', feelings_011: 'ponosa', feelings_012: 'sramote',
   feelings_013: 'stida', feelings_014: 'hrabrosti', feelings_015: 'strpljenja', feelings_016: 'šale',
-  feelings_017: 'vica', feelings_018: 'zabave', feelings_019: 'uzbuđenja', feelings_020: 'iznenađenja',
+  feelings_017: 'vica', feelings_018: 'zabave', feelings_019: 'uzbuđenja', feelings_020: 'iznenađenja', feelings_058: 'kajanja', feelings_059: 'panike', feelings_060: 'humora', feelings_062: 'poverenja', feelings_063: 'samopouzdanja',
   // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
   directions_001: 'presedanja', directions_002: 'trolejbusa', directions_003: 'linije', directions_004: 'putnika',
   directions_005: 'pešaka', directions_006: 'kontrolora', directions_007: 'znaka', directions_008: 'putokaza',

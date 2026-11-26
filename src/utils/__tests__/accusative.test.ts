@@ -279,13 +279,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   errands_021: 'pošiljku', errands_022: 'kurira', errands_023: 'potvrdu', errands_024: 'iznos',
   errands_025: 'policiju', errands_026: 'proviziju', errands_027: 'kopiju', errands_028: 'stranku',
   errands_029: 'čekaonicu', errands_030: 'kaznu', errands_031: 'porez', errands_032: 'overu',
-  errands_033: 'zakon',
+  errands_033: 'zakon', errands_052: 'državljanstvo', errands_054: 'prijavu', errands_056: 'pakovanje', errands_057: 'kamatu', errands_058: 'sud', errands_059: 'pravilo', errands_060: 'konzulat', errands_063: 'prilog', errands_064: 'original',
   // 26 Kasım: feelings (duygular), 45. ünite. Elle yazıldı, kuraldan türetilmedi.
   feelings_001: 'bes', feelings_002: 'osećanje', feelings_003: 'dosadu', feelings_004: 'želju',
   feelings_005: 'smeh', feelings_006: 'plač', feelings_007: 'poljubac', feelings_008: 'zagrljaj',
   feelings_009: 'mržnju', feelings_010: 'zavist', feelings_011: 'ponos', feelings_012: 'sramotu',
   feelings_013: 'stid', feelings_014: 'hrabrost', feelings_015: 'strpljenje', feelings_016: 'šalu',
-  feelings_017: 'vic', feelings_018: 'zabavu', feelings_019: 'uzbuđenje', feelings_020: 'iznenađenje',
+  feelings_017: 'vic', feelings_018: 'zabavu', feelings_019: 'uzbuđenje', feelings_020: 'iznenađenje', feelings_058: 'kajanje', feelings_059: 'paniku', feelings_060: 'humor', feelings_062: 'poverenje', feelings_063: 'samopouzdanje',
   // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
   directions_001: 'presedanje', directions_002: 'trolejbus', directions_003: 'liniju', directions_004: 'putnika',
   directions_005: 'pešaka', directions_006: 'kontrolora', directions_007: 'znak', directions_008: 'putokaz',

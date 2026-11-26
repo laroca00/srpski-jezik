@@ -214,12 +214,12 @@ const TRUTH: Record<string, Gender> = {
   errands_016: 'f', errands_017: 'm', errands_018: 'f', errands_019: 'f', errands_020: 'n',
   errands_021: 'f', errands_022: 'm', errands_023: 'f', errands_024: 'm', errands_025: 'f',
   errands_026: 'f', errands_027: 'f', errands_028: 'f', errands_029: 'f', errands_030: 'f',
-  errands_031: 'm', errands_032: 'f', errands_033: 'm',
+  errands_031: 'm', errands_032: 'f', errands_033: 'm', errands_052: 'n', errands_054: 'f', errands_056: 'n', errands_057: 'f', errands_058: 'm', errands_059: 'n', errands_060: 'm', errands_063: 'm', errands_064: 'm',
   // 26 Kasım: feelings isimleri; zavist ve hrabrost ünsüzle biten dişil (istisna).
   feelings_001: 'm', feelings_002: 'n', feelings_003: 'f', feelings_004: 'f', feelings_005: 'm',
   feelings_006: 'm', feelings_007: 'm', feelings_008: 'm', feelings_009: 'f', feelings_010: 'f',
   feelings_011: 'm', feelings_012: 'f', feelings_013: 'm', feelings_014: 'f', feelings_015: 'n',
-  feelings_016: 'f', feelings_017: 'm', feelings_018: 'f', feelings_019: 'n', feelings_020: 'n',
+  feelings_016: 'f', feelings_017: 'm', feelings_018: 'f', feelings_019: 'n', feelings_020: 'n', feelings_058: 'n', feelings_059: 'f', feelings_060: 'm', feelings_062: 'n', feelings_063: 'n',
   // 26 Kasım: directions isimleri (yol tarifi); hepsi kuralla.
   directions_001: 'n', directions_002: 'm', directions_003: 'f', directions_004: 'm', directions_005: 'm',
   directions_006: 'm', directions_007: 'm', directions_008: 'm', directions_009: 'm', directions_010: 'm',
@@ -262,8 +262,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('975 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(975);
+    it('989 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(989);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -277,7 +277,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(945);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(959);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

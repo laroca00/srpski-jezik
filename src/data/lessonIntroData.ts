@@ -52,6 +52,8 @@ const AIRLINE_AGENT = { speakerTr: 'Görevli', speakerEn: 'Check-in agent' };
 const RECEPTIONIST = { speakerTr: 'Resepsiyonist', speakerEn: 'Receptionist' };
 const HANDYMAN = { speakerTr: 'Usta', speakerEn: 'Handyman' };
 const LANDLORD = { speakerTr: 'Ev sahibi', speakerEn: 'Landlord' };
+const CLERK = { speakerTr: 'Memur', speakerEn: 'Clerk' };
+const POLICE_OFFICER = { speakerTr: 'Polis', speakerEn: 'Police officer' };
 
 const LESSON_INTROS: Record<string, LessonIntro> = {
   // u1: Merhaba ve Hoşça Kal (greetings 1-8)
@@ -2954,6 +2956,512 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Uglavnom povrće, naročito papriku.', turkish: 'Çoğunlukla sebze, özellikle biber.', english: 'Mostly vegetables, especially peppers.' },
       { ...MARKO, serbian: 'A meso?', turkish: 'Ya et?', english: 'And meat?' },
       { ...ANA, serbian: 'Uopšte ne jedem meso.', turkish: 'Hiç et yemem.', english: 'I don\'t eat meat at all.' },
+    ],
+  },
+  // u41: Odlučiti i Uspeti (moreverbs 1-7 + odustati)
+  u41_l1: {
+    introTr:
+      'Bu fiiller karar ve hedefleri anlatır: odlučiti karar vermek, uspeti başarmak, odustati vazgeçmektir. "Zavisi" bağlıdır demektir: "Zavisi od vremena" havaya bağlı. Çoğu "da" ve şimdiki zamanla kullanılır: "Odlučio sam da učim srpski".',
+    introEn:
+      'These verbs are about decisions and goals: odlučiti is to decide, uspeti to succeed and odustati to give up. "Zavisi" means it depends: "Zavisi od vremena". Most take "da" with the present: "Odlučio sam da učim srpski".',
+    examples: [
+      { serbian: 'Zavisi od vremena.', turkish: 'Havaya bağlı.', english: 'It depends on the weather.' },
+      { serbian: 'Odlučio sam da učim srpski.', turkish: 'Sırpça öğrenmeye karar verdim.', english: 'I\'ve decided to learn Serbian.' },
+      { serbian: 'Uspela je!', turkish: 'Başardı!', english: 'She did it!' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta planiraš?', turkish: 'Ana, ne planlıyorsun?', english: 'Ana, what are you planning?' },
+      { ...ANA, serbian: 'Odlučila sam da učim srpski.', turkish: 'Sırpça öğrenmeye karar verdim.', english: 'I\'ve decided to learn Serbian.' },
+      { ...MARKO, serbian: 'Lepo! Ti možeš da uspeš.', turkish: 'Harika! Başarabilirsin.', english: 'Great! You can do it.' },
+      { ...ANA, serbian: 'Hvala! Želim da nastavim.', turkish: 'Teşekkürler! Devam etmek istiyorum.', english: 'Thanks! I want to keep going.' },
+    ],
+  },
+  // u41: Slaviti (moreverbs 8-13 + pozvati, dočekati)
+  u41_l2: {
+    introTr:
+      'Kutlama fiilleri: slaviti kutlamak, čestitati tebrik etmek, pozvati davet etmektir. "Čestitam!" tek başına tebrikler demektir. "Seliti se" taşınmak, "iznajmiti" kiralamaktır.',
+    introEn:
+      'Verbs for celebrating: slaviti is to celebrate, čestitati to congratulate and pozvati to invite. "Čestitam!" on its own means congratulations. "Seliti se" is to move house and "iznajmiti" to rent.',
+    examples: [
+      { serbian: 'Čestitam!', turkish: 'Tebrikler!', english: 'Congratulations!' },
+      { serbian: 'Slavimo rođendan u subotu.', turkish: 'Doğum gününü cumartesi kutluyoruz.', english: 'We are celebrating the birthday on Saturday.' },
+      { serbian: 'Selimo se u Beograd.', turkish: 'Belgrad\'a taşınıyoruz.', english: 'We are moving to Belgrade.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, u leto imam venčanje!', turkish: 'Marko, yazın düğünüm var!', english: 'Marko, I\'m getting married in the summer!' },
+      { ...MARKO, serbian: 'Čestitam! Slavimo?', turkish: 'Tebrikler! Kutlayalım mı?', english: 'Congratulations! Shall we celebrate?' },
+      { ...ANA, serbian: 'Da! Svadba je na selu.', turkish: 'Evet! Düğün köyde.', english: 'Yes! The wedding is in the village.' },
+      { ...MARKO, serbian: 'Lepo! Idem i ja.', turkish: 'Harika! Ben de geliyorum.', english: 'Lovely! I\'m coming too.' },
+    ],
+  },
+  // u41: Kućni Poslovi (moreverbs 14-21)
+  u41_l3: {
+    introTr:
+      'Ev işi fiillerinin çoğu düzenli -ati fiilidir: spremam, peglam, usisavam. "Brisati" düzensizdir: brišem, brišeš. "Zalivati cveće" çiçekleri sulamaktır.',
+    introEn:
+      'Most housework verbs are regular -ati verbs: spremam, peglam, usisavam. "Brisati" is irregular: brišem, brišeš. "Zalivati cveće" means to water the flowers.',
+    examples: [
+      { serbian: 'U subotu usisavam stan.', turkish: 'Cumartesi evi süpürüyorum.', english: 'On Saturday I vacuum the flat.' },
+      { serbian: 'Brišem prašinu.', turkish: 'Toz alıyorum.', english: 'I\'m dusting.' },
+      { serbian: 'Zalivam cveće.', turkish: 'Çiçekleri suluyorum.', english: 'I\'m watering the flowers.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ti peglaš, ja usisavam?', turkish: 'Marko, sen ütüle, ben süpüreyim mi?', english: 'Marko, you iron and I vacuum?' },
+      { ...MARKO, serbian: 'Dobro. A ko zaliva cveće?', turkish: 'Tamam. Peki çiçekleri kim sulayacak?', english: 'OK. And who waters the flowers?' },
+      { ...ANA, serbian: 'Baka. Ona voli cveće.', turkish: 'Büyükannem. O çiçekleri sever.', english: 'Grandma. She loves flowers.' },
+      { ...MARKO, serbian: 'Gde da stavim košulju?', turkish: 'Gömleği nereye koyayım?', english: 'Where should I put the shirt?' },
+      { ...ANA, serbian: 'U ormar, molim.', turkish: 'Dolaba, lütfen.', english: 'In the wardrobe, please.' },
+    ],
+  },
+  // u41: Upali Svetlo (moreverbs 22-31)
+  u41_l4: {
+    introTr:
+      'Işık için "upaliti" ve "ugasiti", cihaz için "uključiti" ve "isključiti" kullanılır. "Ložiti" sobayı ya da şömineyi yakmaktır. Kapıda biri "zvoni" ya da "kuca".',
+    introEn:
+      'For lights you use "upaliti" and "ugasiti", for devices "uključiti" and "isključiti". "Ložiti" means to light a stove or fireplace. At the door someone "zvoni" (rings) or "kuca" (knocks).',
+    examples: [
+      { serbian: 'Upali svetlo, molim.', turkish: 'Işığı aç, lütfen.', english: 'Turn the light on, please.' },
+      { serbian: 'Komšija kuca.', turkish: 'Komşu kapıyı çalıyor.', english: 'The neighbour is knocking.' },
+      { serbian: 'Isključi televizor.', turkish: 'Televizyonu kapat.', english: 'Turn the TV off.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, hladno je!', turkish: 'Ana, hava soğuk!', english: 'Ana, it\'s cold!' },
+      { ...ANA, serbian: 'Deda loži kamin.', turkish: 'Dedem şömineyi yakıyor.', english: 'Grandpa is lighting the fire.' },
+      { ...MARKO, serbian: 'I telefon zvoni!', turkish: 'Telefon da çalıyor!', english: 'And the phone is ringing!' },
+      { ...ANA, serbian: 'Isključi telefon!', turkish: 'Telefonu kapat!', english: 'Switch the phone off!' },
+    ],
+  },
+  // u41: Pokušati Ponovo (moreverbs 32-41)
+  u41_l5: {
+    introTr:
+      '"Pokušati" denemek, "probati" hem denemek hem tadına bakmaktır: "Probam supu". "Pogrešiti" hata yapmaktır; "Izvini, pogrešio sam" özür dilemenin bir yoludur. "Šta se desilo?" ne oldu demektir.',
+    introEn:
+      '"Pokušati" means to try, and "probati" both to try and to taste: "Probam supu". "Pogrešiti" is to make a mistake; "Izvini, pogrešio sam" is one way to apologise. "Šta se desilo?" means what happened.',
+    examples: [
+      { serbian: 'Šta se desilo?', turkish: 'Ne oldu?', english: 'What happened?' },
+      { serbian: 'Pogrešio sam.', turkish: 'Hata yaptım.', english: 'I made a mistake.' },
+      { serbian: 'Probam supu.', turkish: 'Çorbanın tadına bakıyorum.', english: 'I\'m tasting the soup.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta se desilo?', turkish: 'Ana, ne oldu?', english: 'Ana, what happened?' },
+      { ...ANA, serbian: 'Pogrešila sam na ispitu.', turkish: 'Sınavda hata yaptım.', english: 'I made a mistake in the exam.' },
+      { ...MARKO, serbian: 'Nema problema. Možeš da pokušaš opet.', turkish: 'Sorun değil. Tekrar deneyebilirsin.', english: 'No problem. You can try again.' },
+      { ...ANA, serbian: 'Hvala! Sanjam ispit noću!', turkish: 'Teşekkürler! Geceleri sınavı rüyamda görüyorum!', english: 'Thanks! I dream about the exam at night!' },
+    ],
+  },
+  // u41: Sviđa Mi Se (moreverbs 42-50)
+  u41_l6: {
+    introTr:
+      '"Sviđa mi se" hoşuma gidiyor demektir; sevilen şey cümlenin öznesidir: "Sviđa mi se grad". "Nedostaješ mi" seni özledim anlamına gelir. "Treba mi" ihtiyacım var demektir.',
+    introEn:
+      '"Sviđa mi se" means I like it; the thing you like is the subject: "Sviđa mi se grad". "Nedostaješ mi" means I miss you. "Treba mi" means I need.',
+    examples: [
+      { serbian: 'Sviđa mi se Beograd.', turkish: 'Belgrad hoşuma gidiyor.', english: 'I like Belgrade.' },
+      { serbian: 'Treba mi kafa.', turkish: 'Kahveye ihtiyacım var.', english: 'I need a coffee.' },
+      { serbian: 'Kasnim, žurim!', turkish: 'Geç kalıyorum, acelem var!', english: 'I\'m late, I\'m in a hurry!' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kako ti se sviđa Beograd?', turkish: 'Ana, Belgrad hoşuna gidiyor mu?', english: 'Ana, how do you like Belgrade?' },
+      { ...ANA, serbian: 'Mnogo mi se sviđa! Ali nedostaje mi porodica.', turkish: 'Çok hoşuma gidiyor! Ama ailemi özlüyorum.', english: 'I like it a lot! But I miss my family.' },
+      { ...MARKO, serbian: 'Razumem.', turkish: 'Anlıyorum.', english: 'I understand.' },
+      { ...ANA, serbian: 'Moram da žurim, kasnim!', turkish: 'Acele etmem lazım, geç kalıyorum!', english: 'I have to hurry, I\'m late!' },
+    ],
+  },
+  // u42: Udoban i Prostran (descriptions 1-9)
+  u42_l1: {
+    introTr:
+      'Malzeme sıfatları -en ile kurulur: drvo → drven, staklo → staklen, vuna → vunen. "Udoban" rahat, "prostran" ferah demektir. "Dečji" ve "kućni" bir şeyin kime ya da nereye ait olduğunu söyler: dečja soba, kućni posao.',
+    introEn:
+      'Material adjectives end in -en: drvo → drven, staklo → staklen, vuna → vunen. "Udoban" means comfortable and "prostran" spacious. "Dečji" and "kućni" say who or what something belongs to: dečja soba, kućni posao.',
+    examples: [
+      { serbian: 'Kauč je udoban.', turkish: 'Kanepe rahat.', english: 'The sofa is comfortable.' },
+      { serbian: 'Stan je prostran.', turkish: 'Daire ferah.', english: 'The flat is spacious.' },
+      { serbian: 'Sto je drven.', turkish: 'Masa ahşap.', english: 'The table is wooden.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Kako je nov stan?', turkish: 'Yeni ev nasıl?', english: 'How is the new flat?' },
+      { ...MARKO, serbian: 'Prostran i udoban!', turkish: 'Ferah ve rahat!', english: 'Spacious and comfortable!' },
+      { ...ANA, serbian: 'A dečja soba?', turkish: 'Ya çocuk odası?', english: 'And the children\'s room?' },
+      { ...MARKO, serbian: 'Malo mračna, ali lepa.', turkish: 'Biraz karanlık ama güzel.', english: 'A bit dark, but nice.' },
+    ],
+  },
+  // u42: Uredan i Lenj (descriptions 10-17)
+  u42_l2: {
+    introTr:
+      '"Uredan" düzenli, "neuredan" dağınıktır; "ne-" eki sıfatı olumsuz yapar. "Spreman" hazır demektir: "Spreman sam!". "Siguran" hem emin hem güvenli anlamına gelir.',
+    introEn:
+      '"Uredan" means tidy and "neuredan" untidy; the prefix "ne-" makes an adjective negative. "Spreman" means ready: "Spreman sam!". "Siguran" means both sure and safe.',
+    examples: [
+      { serbian: 'Spremna sam!', turkish: 'Hazırım!', english: 'I\'m ready!' },
+      { serbian: 'Brat je lenj.', turkish: 'Erkek kardeşim tembel.', english: 'My brother is lazy.' },
+      { serbian: 'Sigurna sam.', turkish: 'Eminim.', english: 'I\'m sure.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, spremna si?', turkish: 'Ana, hazır mısın?', english: 'Ana, are you ready?' },
+      { ...ANA, serbian: 'Skoro! Soba je neuredna.', turkish: 'Neredeyse! Oda dağınık.', english: 'Almost! The room is untidy.' },
+      { ...MARKO, serbian: 'Ti si uvek uredna.', turkish: 'Sen hep düzenlisindir.', english: 'You\'re always tidy.' },
+      { ...ANA, serbian: 'Danas sam lenja!', turkish: 'Bugün tembelim!', english: 'Today I\'m lazy!' },
+    ],
+  },
+  // u42: Ponosan i Veseo (descriptions 18-26)
+  u42_l3: {
+    introTr:
+      'Bu sıfatlar duyguyu ve başarıyı anlatır: zadovoljan memnun, ponosan gururlu, zaljubljen âşıktır. "Veseo" neşelidir; dişilde o, l olur: vesela. "Uspešan" başarılı demektir.',
+    introEn:
+      'These adjectives describe feelings and success: zadovoljan is pleased, ponosan proud and zaljubljen in love. "Veseo" means cheerful; in the feminine the o turns into l: vesela. "Uspešan" means successful.',
+    examples: [
+      { serbian: 'Zadovoljan sam.', turkish: 'Memnunum.', english: 'I\'m pleased.' },
+      { serbian: 'Ana je zaljubljena.', turkish: 'Ana âşık.', english: 'Ana is in love.' },
+      { serbian: 'Deda je ponosan.', turkish: 'Dedem gururlu.', english: 'Grandpa is proud.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, zašto si vesela?', turkish: 'Ana, neden neşelisin?', english: 'Ana, why are you so cheerful?' },
+      { ...ANA, serbian: 'Zaljubljena sam!', turkish: 'Âşığım!', english: 'I\'m in love!' },
+      { ...MARKO, serbian: 'Stvarno? Čestitam!', turkish: 'Gerçekten mi? Tebrikler!', english: 'Really? Congratulations!' },
+      { ...ANA, serbian: 'Hvala, srećna sam.', turkish: 'Teşekkürler, mutluyum.', english: 'Thanks, I\'m happy.' },
+    ],
+  },
+  // u42: Poseban Dan (descriptions 27-35)
+  u42_l4: {
+    introTr:
+      '"Divan" harika, "strašan" korkunç demektir; konuşmada ikisi de abartmak için kullanılır. "Poseban" özel, "običan" sıradandır. "Prijatan" hoş, keyifli demektir: "Prijatan dan!".',
+    introEn:
+      '"Divan" means wonderful and "strašan" terrible; in speech both are used for emphasis. "Poseban" means special and "običan" ordinary. "Prijatan" means pleasant: "Prijatan dan!".',
+    examples: [
+      { serbian: 'Ovo je poseban dan.', turkish: 'Bu özel bir gün.', english: 'This is a special day.' },
+      { serbian: 'Vreme je divno.', turkish: 'Hava harika.', english: 'The weather is wonderful.' },
+      { serbian: 'Film je strašan.', turkish: 'Film berbat.', english: 'The film is terrible.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Kako je bilo na odmoru?', turkish: 'Tatil nasıldı?', english: 'How was the holiday?' },
+      { ...MARKO, serbian: 'Divno! Jednostavno i prijatno.', turkish: 'Harika! Sade ve keyifli.', english: 'Wonderful! Simple and pleasant.' },
+      { ...ANA, serbian: 'A hotel?', turkish: 'Ya otel?', english: 'And the hotel?' },
+      { ...MARKO, serbian: 'Čudan, ali šaren i lep.', turkish: 'Tuhaf ama rengârenk ve güzel.', english: 'Strange, but colourful and nice.' },
+    ],
+  },
+  // u42: Tačno ili Pogrešno (descriptions 36-42 + lažan)
+  u42_l5: {
+    introTr:
+      '"Tačan" doğru, "pogrešan" yanlıştır: "Odgovor je tačan". "Opasan" tehlikeli, "bezbedan" güvenlidir. "Lažan" sahte demektir: lažan novac.',
+    introEn:
+      '"Tačan" means correct and "pogrešan" wrong: "Odgovor je tačan". "Opasan" means dangerous and "bezbedan" safe. "Lažan" means fake: lažan novac.',
+    examples: [
+      { serbian: 'Odgovor je tačan.', turkish: 'Cevap doğru.', english: 'The answer is correct.' },
+      { serbian: 'Put je opasan.', turkish: 'Yol tehlikeli.', english: 'The road is dangerous.' },
+      { serbian: 'Novac je lažan!', turkish: 'Para sahte!', english: 'The money is fake!' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Sat je jeftin!', turkish: 'Saat ucuz!', english: 'The watch is cheap!' },
+      { ...ANA, serbian: 'Previše jeftin. Možda je lažan.', turkish: 'Fazla ucuz. Belki sahtedir.', english: 'Too cheap. Maybe it\'s fake.' },
+      { ...MARKO, serbian: 'Stvarno? Ali je koristan.', turkish: 'Gerçekten mi? Ama işe yarar.', english: 'Really? But it\'s useful.' },
+      { ...ANA, serbian: 'Dobar sat je skup.', turkish: 'İyi saat pahalıdır.', english: 'A good watch is expensive.' },
+    ],
+  },
+  // u42: Poslednji Autobus (descriptions 43-50)
+  u42_l6: {
+    introTr:
+      '"Poslednji" son, "sledeći" sonraki, "prošli" geçen demektir: poslednji autobus, sledeća stanica, prošle godine. "Ceo" bütün demektir: ceo dan. "Ukusan" lezzetlidir: "Ručak je ukusan".',
+    introEn:
+      '"Poslednji" means last, "sledeći" next and "prošli" past: poslednji autobus, sledeća stanica, prošle godine. "Ceo" means whole: ceo dan. "Ukusan" means tasty: "Ručak je ukusan".',
+    examples: [
+      { serbian: 'Ovo je poslednji autobus.', turkish: 'Bu son otobüs.', english: 'This is the last bus.' },
+      { serbian: 'Radim ceo dan.', turkish: 'Bütün gün çalışıyorum.', english: 'I work all day.' },
+      { serbian: 'Ručak je ukusan.', turkish: 'Öğle yemeği lezzetli.', english: 'Lunch is tasty.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Izvinite, kada je sledeći autobus?', turkish: 'Affedersiniz, sonraki otobüs ne zaman?', english: 'Excuse me, when is the next bus?' },
+      { ...PASSERBY, serbian: 'Sledeći je u deset. Poslednji je u ponoć.', turkish: 'Sonraki onda. Sonuncusu gece yarısı.', english: 'The next one is at ten. The last one is at midnight.' },
+      { ...ANA, serbian: 'Hvala! Čekam ceo sat.', turkish: 'Teşekkürler! Bir saattir bekliyorum.', english: 'Thanks! I\'ve been waiting a whole hour.' },
+      { ...PASSERBY, serbian: 'Prijatno!', turkish: 'İyi günler!', english: 'Have a nice day!' },
+    ],
+  },
+  // u44: Na Šalteru (errands 1-7 + radno vreme)
+  u44_l1: {
+    introTr:
+      '"Opština" belediyedir; kimlik ve belge işleri orada yapılır. Gişe "šalter", bekleme salonu "čekaonica"dır. Resmî dairede başvuru sahibine "stranka" denir.',
+    introEn:
+      '"Opština" is the municipality office, where ID and paperwork are handled. A counter is a "šalter" and the waiting room a "čekaonica". In an office, a member of the public is a "stranka".',
+    examples: [
+      { serbian: 'Čekam na šalteru.', turkish: 'Gişede bekliyorum.', english: 'I\'m waiting at the counter.' },
+      { serbian: 'Radno vreme je od osam.', turkish: 'Çalışma saatleri sekizde başlıyor.', english: 'Opening hours start at eight.' },
+      { serbian: 'Službenica je ljubazna.', turkish: 'Memure nazik.', english: 'The clerk is kind.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan. Gde je šalter tri?', turkish: 'İyi günler. Üç numaralı gişe nerede?', english: 'Good afternoon. Where is counter three?' },
+      { ...CLERK, serbian: 'Levo, pored blagajne.', turkish: 'Solda, veznenin yanında.', english: 'On the left, next to the cash desk.' },
+      { ...ANA, serbian: 'Do kada radite?', turkish: 'Saat kaça kadar açıksınız?', english: 'Until when are you open?' },
+      { ...CLERK, serbian: 'Do četiri.', turkish: 'Dörde kadar.', english: 'Until four.' },
+    ],
+  },
+  // u44: Lična Karta (errands 8-13 + državljanstvo, datum rođenja)
+  u44_l2: {
+    introTr:
+      'Resmî işlerde en çok istenen belge "lična karta"dır, yani kimlik kartı. Formu doldurup altına "potpis" (imza) atarsın. Formda "datum rođenja" (doğum tarihi) ve "državljanstvo" (vatandaşlık) yazılır.',
+    introEn:
+      'The document you are asked for most is the "lična karta", the ID card. You fill in the form and add your "potpis" (signature). Forms ask for your "datum rođenja" (date of birth) and "državljanstvo" (citizenship).',
+    examples: [
+      { serbian: 'Lična karta, molim.', turkish: 'Kimlik kartı, lütfen.', english: 'Your ID card, please.' },
+      { serbian: 'Treba mi kopija.', turkish: 'Bir fotokopiye ihtiyacım var.', english: 'I need a copy.' },
+      { serbian: 'Potpis je ovde.', turkish: 'İmza burada.', english: 'The signature goes here.' },
+    ],
+    dialogue: [
+      { ...CLERK, serbian: 'Dobar dan. Lična karta, molim.', turkish: 'İyi günler. Kimlik kartı, lütfen.', english: 'Good afternoon. Your ID card, please.' },
+      { ...ANA, serbian: 'Izvolite. Imam i kopiju.', turkish: 'Buyurun. Fotokopisi de var.', english: 'Here you are. I have a copy too.' },
+      { ...CLERK, serbian: 'Dobro. Formular i potpis, molim.', turkish: 'Tamam. Form ve imza, lütfen.', english: 'Good. The form and your signature, please.' },
+      { ...ANA, serbian: 'Šta je ovde? Datum rođenja?', turkish: 'Buraya ne yazılıyor? Doğum tarihi mi?', english: 'What goes here? Date of birth?' },
+      { ...CLERK, serbian: 'Da, i državljanstvo.', turkish: 'Evet, bir de vatandaşlık.', english: 'Yes, and citizenship.' },
+    ],
+  },
+  // u44: Predajem Zahtev (errands 14-20 + prijava)
+  u44_l3: {
+    introTr:
+      'İşlemler genelde şöyle ilerler: formu "popuniti" (doldurmak), "potpisati" (imzalamak) ve "predati" (teslim etmek). Bazı belgeleri "overiti" (tasdik ettirmek) gerekir; tasdikte "pečat" (mühür) vurulur. Yabancılar ikametlerini "prijava" ile bildirir.',
+    introEn:
+      'Paperwork usually goes like this: "popuniti" (fill in) the form, "potpisati" (sign) it and "predati" (hand it in). Some documents must be "overiti" (certified) with a "pečat" (stamp). Foreigners register their address with a "prijava".',
+    examples: [
+      { serbian: 'Popunite formular.', turkish: 'Formu doldurun.', english: 'Fill in the form.' },
+      { serbian: 'Moram da predam zahtev.', turkish: 'Başvuruyu teslim etmem gerekiyor.', english: 'I have to hand in the application.' },
+      { serbian: 'Treba mi pečat.', turkish: 'Mühüre ihtiyacım var.', english: 'I need a stamp.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan, želim da predam zahtev.', turkish: 'İyi günler, başvuru teslim etmek istiyorum.', english: 'Good afternoon, I\'d like to hand in an application.' },
+      { ...CLERK, serbian: 'Popunili ste formular?', turkish: 'Formu doldurdunuz mu?', english: 'Have you filled in the form?' },
+      { ...ANA, serbian: 'Da, i potpisala sam.', turkish: 'Evet, imzaladım da.', english: 'Yes, and I\'ve signed it.' },
+      { ...CLERK, serbian: 'Dobro. Treba i overa.', turkish: 'Tamam. Tasdik de gerekiyor.', english: 'Good. It also needs certifying.' },
+    ],
+  },
+  // u44: Na Pošti (errands 21-26 + preporučeno, pakovanje)
+  u44_l4: {
+    introTr:
+      'Postanede "pismo" mektup, "koverta" zarf, "pošiljka" gönderidir. Önemli belgeyi "preporučeno" yani taahhütlü gönderirsin. Kapıya paket getiren kişi "kurir"dir.',
+    introEn:
+      'At the post office "pismo" is a letter, "koverta" an envelope and "pošiljka" a parcel or item. Important papers go "preporučeno", by registered post. The person who brings a parcel to your door is the "kurir".',
+    examples: [
+      { serbian: 'Pismo je u koverti.', turkish: 'Mektup zarfın içinde.', english: 'The letter is in the envelope.' },
+      { serbian: 'Pismo ide preporučeno.', turkish: 'Mektup taahhütlü gidiyor.', english: 'The letter is going by registered post.' },
+      { serbian: 'Kurir je tu.', turkish: 'Kurye burada.', english: 'The courier is here.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan, ovo pismo preporučeno, molim.', turkish: 'İyi günler, bu mektup taahhütlü olsun, lütfen.', english: 'Good afternoon, this letter by registered post, please.' },
+      { ...CLERK, serbian: 'Dobro. A paket?', turkish: 'Tamam. Ya paket?', english: 'OK. And the parcel?' },
+      { ...ANA, serbian: 'Paket je za Tursku.', turkish: 'Paket Türkiye\'ye.', english: 'The parcel is for Turkey.' },
+      { ...CLERK, serbian: 'Pakovanje je dobro. Izvolite račun.', turkish: 'Ambalaj sağlam. Fişiniz, buyurun.', english: 'The packaging is fine. Here is your receipt.' },
+    ],
+  },
+  // u44: U Banci (errands 27-33 + kamata)
+  u44_l5: {
+    introTr:
+      'Sırbistan\'da faturalar çoğu zaman "uplatnica" (ödeme fişi) ile postanede ya da bankada ödenir. "Iznos" tutar, "provizija" komisyondur. Kredi alırken "kamata" (faiz) sorulur.',
+    introEn:
+      'In Serbia bills are often paid with an "uplatnica" (payment slip) at the post office or the bank. "Iznos" is the amount and "provizija" the fee. When taking a loan you ask about the "kamata" (interest).',
+    examples: [
+      { serbian: 'Plaćam račun.', turkish: 'Faturayı ödüyorum.', english: 'I\'m paying the bill.' },
+      { serbian: 'Iznos je pet hiljada.', turkish: 'Tutar beş bin.', english: 'The amount is five thousand.' },
+      { serbian: 'Kamata je visoka.', turkish: 'Faiz yüksek.', english: 'The interest is high.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan, želim da uplatim novac.', turkish: 'İyi günler, para yatırmak istiyorum.', english: 'Good afternoon, I\'d like to pay in some money.' },
+      { ...CLERK, serbian: 'Imate uplatnicu?', turkish: 'Ödeme fişiniz var mı?', english: 'Do you have a payment slip?' },
+      { ...ANA, serbian: 'Imam. Koliko je provizija?', turkish: 'Var. Komisyon ne kadar?', english: 'I do. How much is the fee?' },
+      { ...CLERK, serbian: 'Mala je.', turkish: 'Az.', english: 'It\'s small.' },
+    ],
+  },
+  // u44: Porez i Kazna (errands 34-39 + sud, pravilo)
+  u44_l6: {
+    introTr:
+      'Devletle ilgili kelimeler: "porez" vergi, "taksa" harç, "kazna" cezadır. Bir şey ücretsizse "besplatan"dır: "Ulaz je besplatan". "Zakon" kanun, "pravilo" kuraldır.',
+    introEn:
+      'Words for dealing with the state: "porez" is tax, "taksa" a fee and "kazna" a fine. Something free of charge is "besplatan": "Ulaz je besplatan". "Zakon" is a law and "pravilo" a rule.',
+    examples: [
+      { serbian: 'Ulaz je besplatan.', turkish: 'Giriş ücretsiz.', english: 'Entry is free.' },
+      { serbian: 'Plaćam porez.', turkish: 'Vergi ödüyorum.', english: 'I pay tax.' },
+      { serbian: 'Pravilo je pravilo.', turkish: 'Kural kuraldır.', english: 'Rules are rules.' },
+    ],
+    dialogue: [
+      { ...POLICE_OFFICER, serbian: 'Dobar dan. Ovde nema parkinga.', turkish: 'İyi günler. Burada park etmek yasak.', english: 'Good afternoon. There\'s no parking here.' },
+      { ...ANA, serbian: 'Izvinite, ne znam pravilo.', turkish: 'Affedersiniz, kuralı bilmiyordum.', english: 'Sorry, I didn\'t know the rule.' },
+      { ...POLICE_OFFICER, serbian: 'Kazna je pet hiljada.', turkish: 'Cezası beş bin.', english: 'The fine is five thousand.' },
+      { ...ANA, serbian: 'Dobro, plaćam.', turkish: 'Tamam, ödüyorum.', english: 'OK, I\'ll pay.' },
+    ],
+  },
+  // u44: Hitan Termin (errands 40-45 + konzulat, produžiti)
+  u44_l7: {
+    introTr:
+      'Randevu almak "zakazati termin" diye söylenir. "Rok" son tarihtir: "Rok je petak". Vize ya da çalışma izni ("dozvola") için ambasadaya ya da konsolosluğa gidilir.',
+    introEn:
+      'To book an appointment is "zakazati termin". "Rok" is a deadline: "Rok je petak". For a visa or a work permit ("dozvola") you go to the embassy or the consulate.',
+    examples: [
+      { serbian: 'Moram da zakažem termin.', turkish: 'Randevu almam gerekiyor.', english: 'I have to book an appointment.' },
+      { serbian: 'Rok je u petak.', turkish: 'Son tarih cuma.', english: 'The deadline is Friday.' },
+      { serbian: 'Moram da produžim vizu.', turkish: 'Vizemi uzatmam gerekiyor.', english: 'I have to extend my visa.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan, moram da produžim vizu.', turkish: 'İyi günler, vizemi uzatmam gerekiyor.', english: 'Good afternoon, I need to extend my visa.' },
+      { ...CLERK, serbian: 'Imate osiguranje?', turkish: 'Sigortanız var mı?', english: 'Do you have insurance?' },
+      { ...ANA, serbian: 'Imam. Rok je sutra!', turkish: 'Var. Son tarih yarın!', english: 'I do. The deadline is tomorrow!' },
+      { ...CLERK, serbian: 'Onda je hitno. Termin je sutra u devet.', turkish: 'O zaman acil. Randevunuz yarın saat dokuzda.', english: 'Then it\'s urgent. Your appointment is tomorrow at nine.' },
+    ],
+  },
+  // u44: Štampam i Kopiram (errands 46-50 + skenirati, prilog, original)
+  u44_l8: {
+    introTr:
+      '"Štampati" çıktı almak, "kopirati" fotokopi çekmek, "skenirati" taramaktır. Görevli genelde "original" ister, "kopija" yetmez. E-postadaki eke "prilog" denir: "u prilogu".',
+    introEn:
+      '"Štampati" means to print, "kopirati" to photocopy and "skenirati" to scan. Officials usually want the "original"; a "kopija" is not enough. An email attachment is a "prilog": "u prilogu".',
+    examples: [
+      { serbian: 'Kopiram dokument.', turkish: 'Belgenin fotokopisini çekiyorum.', english: 'I\'m copying the document.' },
+      { serbian: 'Pasoš je važeći.', turkish: 'Pasaport geçerli.', english: 'The passport is valid.' },
+      { serbian: 'Kopija je u prilogu.', turkish: 'Fotokopi ekte.', english: 'The copy is attached.' },
+    ],
+    dialogue: [
+      { ...CLERK, serbian: 'Ovo je kopija. Treba original.', turkish: 'Bu fotokopi. Asıl belge lazım.', english: 'This is a copy. I need the original.' },
+      { ...ANA, serbian: 'Original je kod kuće. Mogu da skeniram?', turkish: 'Aslı evde. Tarayabilir miyim?', english: 'The original is at home. Can I scan it?' },
+      { ...CLERK, serbian: 'Ne, original, molim.', turkish: 'Hayır, asıl belge lütfen.', english: 'No, the original, please.' },
+      { ...ANA, serbian: 'Dobro, sutra.', turkish: 'Tamam, yarın.', english: 'OK, tomorrow then.' },
+    ],
+  },
+  // u45: Zabrinut i Uplašen (feelings + uznemiren, povređen)
+  u45_l1: {
+    introTr:
+      'Bu sıfatlar bir şey olduktan sonraki hâli anlatır ve çoğu -en ya da -an ile biter: iznenađen şaşırmış, razočaran hayal kırıklığına uğramış demektir. "Jako" çok demektir: "jako zabrinut". Kadın konuşurken -a eklenir: zabrinuta, zbunjena.',
+    introEn:
+      'These adjectives describe how you feel after something happens, and most end in -en or -an: iznenađen is surprised and razočaran disappointed. "Jako" means very: "jako zabrinut". A woman adds -a: zabrinuta, zbunjena.',
+    examples: [
+      { serbian: 'Jako sam zabrinut.', turkish: 'Çok endişeliyim.', english: 'I\'m very worried.' },
+      { serbian: 'Ana je iznenađena.', turkish: 'Ana şaşırdı.', english: 'Ana is surprised.' },
+      { serbian: 'Zbunjen sam.', turkish: 'Kafam karıştı.', english: 'I\'m confused.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta je bilo?', turkish: 'Ana, ne oldu?', english: 'Ana, what happened?' },
+      { ...ANA, serbian: 'Razočarana sam i povređena.', turkish: 'Hayal kırıklığına uğradım ve kırgınım.', english: 'I\'m disappointed and hurt.' },
+      { ...MARKO, serbian: 'Zašto?', turkish: 'Neden?', english: 'Why?' },
+      { ...ANA, serbian: 'Prijateljica je zaboravila rođendan.', turkish: 'Arkadaşım doğum günümü unuttu.', english: 'My friend forgot my birthday.' },
+    ],
+  },
+  // u45: Opušten i Pospan (feelings + odmoran, strpljiv)
+  u45_l2: {
+    introTr:
+      '"Uzbuđen" heyecanlı, "nestrpljiv" sabırsızdır; "ne-" eki sıfatı olumsuz yapar: strpljiv → nestrpljiv. "Pospan" uykulu demektir. "Veoma" da "jako" gibi çok anlamına gelir.',
+    introEn:
+      '"Uzbuđen" means excited and "nestrpljiv" impatient; the prefix "ne-" makes an adjective negative: strpljiv → nestrpljiv. "Pospan" means sleepy. "Veoma", like "jako", means very.',
+    examples: [
+      { serbian: 'Veoma sam pospan.', turkish: 'Çok uykum var.', english: 'I\'m very sleepy.' },
+      { serbian: 'Posle odmora sam odmoran.', turkish: 'Tatilden sonra dinlenmiş hissediyorum.', english: 'After the holiday I feel rested.' },
+      { serbian: 'Dete je nestrpljivo.', turkish: 'Çocuk sabırsız.', english: 'The child is impatient.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, uzbuđen si?', turkish: 'Marko, heyecanlı mısın?', english: 'Marko, are you excited?' },
+      { ...MARKO, serbian: 'Jako! Sutra putujemo!', turkish: 'Çok! Yarın yola çıkıyoruz!', english: 'Very! We travel tomorrow!' },
+      { ...ANA, serbian: 'Ja sam opuštena. I odmorna.', turkish: 'Ben rahatım. Dinlenmişim de.', english: 'I\'m relaxed. And rested.' },
+      { ...MARKO, serbian: 'Ti si uvek strpljiva.', turkish: 'Sen hep sabırlısın.', english: 'You\'re always patient.' },
+    ],
+  },
+  // u45: Iskren i Stidljiv (feelings + druželjubiv, tvrdoglav, velikodušan)
+  u45_l3: {
+    introTr:
+      'Bu sıfatlar karakteri anlatır: stidljiv utangaç, druželjubiv arkadaş canlısı, tvrdoglav inatçıdır. "Srdačan" içten, sıcak demektir; mektuplar "Srdačan pozdrav" ile biter. "Velikodušan" cömerttir.',
+    introEn:
+      'These adjectives describe character: stidljiv is shy, druželjubiv sociable and tvrdoglav stubborn. "Srdačan" means warm, heartfelt; letters end with "Srdačan pozdrav". "Velikodušan" means generous.',
+    examples: [
+      { serbian: 'Marko je stidljiv.', turkish: 'Marko utangaç.', english: 'Marko is shy.' },
+      { serbian: 'Baka je velikodušna.', turkish: 'Büyükannem cömert.', english: 'Grandma is generous.' },
+      { serbian: 'Deda je tvrdoglav.', turkish: 'Dedem inatçı.', english: 'Grandpa is stubborn.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, brat je druželjubiv?', turkish: 'Marko, kardeşin sosyal mi?', english: 'Marko, is your brother sociable?' },
+      { ...MARKO, serbian: 'Ne, on je stidljiv. Ali iskren.', turkish: 'Hayır, utangaçtır. Ama dürüsttür.', english: 'No, he\'s shy. But honest.' },
+      { ...ANA, serbian: 'A sestra?', turkish: 'Ya kız kardeşin?', english: 'And your sister?' },
+      { ...MARKO, serbian: 'Ozbiljna i malo tvrdoglava.', turkish: 'Ciddi ve biraz inatçı.', english: 'Serious and a bit stubborn.' },
+    ],
+  },
+  // u45: Bes i Želja (feelings + kajanje, panika)
+  u45_l4: {
+    introTr:
+      'Duygu isimlerinin bazıları sıfatlardan gelir: dosadan → dosada, ljut → ljutnja. "Želja" istek, dilektir: "Imam želju". Birini sakinleştirmek için "Bez panike!" denir.',
+    introEn:
+      'Some feeling nouns come from adjectives: dosadan → dosada, ljut → ljutnja. "Želja" is a wish: "Imam želju". To calm someone down you say "Bez panike!".',
+    examples: [
+      { serbian: 'Bez panike!', turkish: 'Panik yok!', english: 'Don\'t panic!' },
+      { serbian: 'Imam želju.', turkish: 'Bir dileğim var.', english: 'I have a wish.' },
+      { serbian: 'Dosada je velika.', turkish: 'Can sıkıntısı büyük.', english: 'It\'s really boring.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta osećaš?', turkish: 'Ana, ne hissediyorsun?', english: 'Ana, how do you feel?' },
+      { ...ANA, serbian: 'Bes! Izgubila sam bicikl.', turkish: 'Öfke! Bisikletimi kaybettim.', english: 'Angry! I\'ve lost my bike.' },
+      { ...MARKO, serbian: 'Bez panike! Bicikl je u podrumu.', turkish: 'Panik yok! Bisiklet bodrumda.', english: 'Don\'t panic! The bike is in the cellar.' },
+      { ...ANA, serbian: 'Stvarno? Hvala!', turkish: 'Gerçekten mi? Teşekkürler!', english: 'Really? Thanks!' },
+    ],
+  },
+  // u45: Smeh i Šala (feelings + humor)
+  u45_l5: {
+    introTr:
+      '"Vic" fıkradır; "Ispričaj vic!" bir fıkra anlat demektir. "Šala" şakadır: "Samo šala!". "Srećno!" iyi şanslar dilemektir.',
+    introEn:
+      '"Vic" is a joke you tell; "Ispričaj vic!" means tell a joke. "Šala" is a joke or jest: "Samo šala!". "Srećno!" means good luck.',
+    examples: [
+      { serbian: 'Samo šala!', turkish: 'Sadece şaka!', english: 'Just kidding!' },
+      { serbian: 'Srećno na ispitu!', turkish: 'Sınavda bol şans!', english: 'Good luck in the exam!' },
+      { serbian: 'Volim humor.', turkish: 'Mizahı severim.', english: 'I love humour.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, znaš vic?', turkish: 'Marko, fıkra biliyor musun?', english: 'Marko, do you know a joke?' },
+      { ...MARKO, serbian: 'Znam! Ali sutra.', turkish: 'Biliyorum! Ama yarın.', english: 'I do! But tomorrow.' },
+      { ...ANA, serbian: 'Imaš dobar humor.', turkish: 'Mizah anlayışın iyi.', english: 'You have a good sense of humour.' },
+      { ...MARKO, serbian: 'Hvala! Smeh je zdrav.', turkish: 'Teşekkürler! Gülmek sağlıklıdır.', english: 'Thanks! Laughter is healthy.' },
+    ],
+  },
+  // u45: Poljubac i Zagrljaj (feelings + maziti)
+  u45_l6: {
+    introTr:
+      'Sevgi gösteren kelimeler: "zagrljaj" sarılma, "poljubac" öpücüktür. Mektup sonunda "Veliki pozdrav i zagrljaj" yazılır. "Radujem se!" sevindim ya da dört gözle bekliyorum demektir.',
+    introEn:
+      'Words of affection: "zagrljaj" is a hug and "poljubac" a kiss. Letters often end with "Veliki pozdrav i zagrljaj". "Radujem se!" means I\'m glad or I\'m looking forward to it.',
+    examples: [
+      { serbian: 'Radujem se!', turkish: 'Sevindim!', english: 'I\'m so glad!' },
+      { serbian: 'Baka grli unuku.', turkish: 'Büyükanne torununa sarılıyor.', english: 'Grandma hugs her granddaughter.' },
+      { serbian: 'Ana mazi mačku.', turkish: 'Ana kediyi okşuyor.', english: 'Ana is stroking the cat.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, baka je ovde sutra!', turkish: 'Marko, büyükannem yarın burada!', english: 'Marko, Grandma is here tomorrow!' },
+      { ...MARKO, serbian: 'Radujem se! Veliki zagrljaj za baku.', turkish: 'Sevindim! Büyükanneye kocaman sarılırım.', english: 'I\'m so glad! A big hug for Grandma.' },
+      { ...ANA, serbian: 'I poljubac!', turkish: 'Bir de öpücük!', english: 'And a kiss!' },
+      { ...MARKO, serbian: 'Naravno!', turkish: 'Tabii ki!', english: 'Of course!' },
+    ],
+  },
+  // u45: Ponos i Hrabrost (feelings + poverenje, samopouzdanje)
+  u45_l7: {
+    introTr:
+      '"Sramota!" ayıp, rezalet demektir ve kızgınlıkla söylenir. "Strpljenje" sabırdır: "Treba mi strpljenja". "Poverenje" güven, "samopouzdanje" özgüvendir.',
+    introEn:
+      '"Sramota!" means shame on you, said in anger. "Strpljenje" is patience: "Treba mi strpljenja". "Poverenje" is trust and "samopouzdanje" self-confidence.',
+    examples: [
+      { serbian: 'Sramota!', turkish: 'Ayıp!', english: 'Shame on you!' },
+      { serbian: 'Treba mi strpljenja.', turkish: 'Sabra ihtiyacım var.', english: 'I need patience.' },
+      { serbian: 'Imam poverenje u prijatelja.', turkish: 'Arkadaşıma güveniyorum.', english: 'I trust my friend.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, sutra imam ispit.', turkish: 'Ana, yarın sınavım var.', english: 'Ana, I have an exam tomorrow.' },
+      { ...ANA, serbian: 'Imaš samopouzdanje?', turkish: 'Kendine güveniyor musun?', english: 'Do you feel confident?' },
+      { ...MARKO, serbian: 'Malo. Treba mi hrabrost.', turkish: 'Biraz. Cesarete ihtiyacım var.', english: 'A little. I need courage.' },
+      { ...ANA, serbian: 'Ja verujem da možeš!', turkish: 'Yapabileceğine inanıyorum!', english: 'I believe you can do it!' },
+    ],
+  },
+  // u45: Izvini! (feelings + zahvaliti se)
+  u45_l8: {
+    introTr:
+      'Özür dilemek "izviniti se", affetmek "oprostiti"dir: "Izvini!", "Oprosti!". "Plašim se" korkuyorum, "stidim se" utanıyorum demektir. Teşekkür etmek "zahvaliti se"dir.',
+    introEn:
+      'To apologise is "izviniti se" and to forgive "oprostiti": "Izvini!", "Oprosti!". "Plašim se" means I\'m afraid and "stidim se" I\'m ashamed. To thank someone is "zahvaliti se".',
+    examples: [
+      { serbian: 'Izvini, kasnim!', turkish: 'Kusura bakma, geç kalıyorum!', english: 'Sorry, I\'m late!' },
+      { serbian: 'Plašim se psa.', turkish: 'Köpekten korkuyorum.', english: 'I\'m afraid of the dog.' },
+      { serbian: 'Stidim se.', turkish: 'Utanıyorum.', english: 'I\'m embarrassed.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, izvini za juče.', turkish: 'Ana, dün için özür dilerim.', english: 'Ana, sorry about yesterday.' },
+      { ...ANA, serbian: 'Nema problema.', turkish: 'Sorun değil.', english: 'No problem.' },
+      { ...MARKO, serbian: 'Hvala. Želim da se zahvalim.', turkish: 'Teşekkürler. Sana teşekkür etmek istiyorum.', english: 'Thanks. I want to thank you.' },
+      { ...ANA, serbian: 'Smiri se, sve je dobro!', turkish: 'Sakin ol, her şey yolunda!', english: 'Relax, everything is fine!' },
     ],
   },
   // u46: Sola, Sağa, Düz (directions: dönmek, geçmek, tabela)

@@ -578,6 +578,9 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   routine_008: 'češljem', // kayan a + yumuşak gövde: češlj-em
 };
 
+/** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
+const NOUN_IDS_D1 = new Set<string>(['errands_052', 'errands_054', 'errands_056', 'errands_057', 'errands_058', 'errands_059', 'errands_060', 'errands_063', 'errands_064', 'feelings_058', 'feelings_059', 'feelings_060', 'feelings_062', 'feelings_063']);
+
 function isNoun(wordId: string, category: string): boolean {
   return (
     (NOUN_CATEGORIES as readonly string[]).includes(category) ||
@@ -588,7 +591,8 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_ERRANDS.has(wordId) ||
     NOUN_IDS_IN_FEELINGS.has(wordId) ||
     NOUN_IDS_IN_DIRECTIONS.has(wordId) ||
-    NOUN_IDS_IN_ROUTINE.has(wordId)
+    NOUN_IDS_IN_ROUTINE.has(wordId) ||
+    NOUN_IDS_D1.has(wordId)
   );
 }
 
