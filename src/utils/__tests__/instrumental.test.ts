@@ -43,17 +43,17 @@ const TRUTH: Record<string, string> = {
 
   family_001: 'porodicom', family_002: 'majkom', family_003: 'ocem', family_004: 'roditeljima', family_005: 'bratom',
   family_006: 'sestrom', family_007: 'sinom', family_008: 'ćerkom', family_009: 'mužem', family_010: 'ženom',
-  family_011: 'detetom', family_012: 'bakom', family_013: 'dedom', family_014: 'prijateljem',
+  family_011: 'detetom', family_012: 'bakom', family_013: 'dedom', family_014: 'prijateljem', family_015: 'bebom', family_016: 'prijateljicom',
 
   body_001: 'glavom', body_002: 'rukom', body_003: 'nogom', body_004: 'okom', body_005: 'uhom',
   body_006: 'ustima', body_007: 'nosom', body_008: 'kosom', body_009: 'srcem', body_010: 'odećom',
   body_011: 'majicom', body_012: 'pantalonama', body_013: 'haljinom', body_014: 'cipelama', body_015: 'jaknom',
-  body_016: 'kapom',
+  body_016: 'kapom', body_017: 'duksom',
 
   calendar_001: 'ponedeljkom', calendar_002: 'utorkom', calendar_003: 'sredom', calendar_004: 'četvrtkom', calendar_005: 'petkom',
   calendar_006: 'subotom', calendar_007: 'nedeljom', calendar_008: 'prolećem', calendar_009: 'letom', calendar_010: 'jeseni',
   calendar_011: 'zimom', calendar_012: 'suncem', calendar_013: 'kišom', calendar_014: 'snegom', calendar_015: 'vetrom',
-  calendar_016: 'oblakom',
+  calendar_016: 'oblakom', calendar_017: 'vikendom',
 
   places_001: 'gradom', places_002: 'selom', places_003: 'školom', places_004: 'poslom', places_005: 'kancelarijom',
   places_006: 'parkom', places_007: 'bankom', places_008: 'poštom', places_009: 'kafićem', places_010: 'bioskopom',

@@ -48,8 +48,8 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('A1 listesi 1388 kelime', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(1388);
+    it('A1 listesi 1392 kelime', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(1392);
     });
 
     it('aynı kelime iki kez eklenmez (yazılış + anlam); eşsesliler ayrı anlamla ayrı kimlik alır', () => {

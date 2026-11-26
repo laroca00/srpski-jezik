@@ -410,6 +410,125 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...PASSERBY, serbian: 'Nema na čemu!', turkish: 'Bir şey değil!', english: 'You\'re welcome!' },
     ],
   },
+  // u8: Ailem (family 1-7, 15)
+  u8_l1: {
+    introTr:
+      'Aileni anlatmak için "Imam..." kalıbı yeter: "Imam brata i sestru." Canlı eril isimler akuzatifte -a alır (brat → brata, sin → sina), dişiller -u (sestra → sestru). "Roditelji" anne ile babanın ikisidir.',
+    introEn:
+      'To talk about your family, "Imam..." is enough: "Imam brata i sestru." Animate masculine nouns take -a in the accusative (brat → brata, sin → sina), feminine ones -u (sestra → sestru). "Roditelji" means mother and father together.',
+    examples: [
+      { serbian: 'Imam brata i sestru.', turkish: 'Bir erkek kardeşim ve bir kız kardeşim var.', english: 'I have a brother and a sister.' },
+      { serbian: 'Ovo je majka, a ovo je otac.', turkish: 'Bu anne, bu da baba.', english: 'This is the mother, and this is the father.' },
+      { serbian: 'Ana ima sina. Beba spava.', turkish: 'Ana\'nın bir oğlu var. Bebek uyuyor.', english: 'Ana has a son. The baby is sleeping.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, imaš brata?', turkish: 'Ana, erkek kardeşin var mı?', english: 'Ana, do you have a brother?' },
+      { ...ANA, serbian: 'Imam brata i sestru. A ti?', turkish: 'Bir erkek kardeşim ve bir kız kardeşim var. Ya senin?', english: 'I have a brother and a sister. And you?' },
+      { ...MARKO, serbian: 'Ja imam sestru. Ona ima bebu!', turkish: 'Benim bir kız kardeşim var. Onun bir bebeği var!', english: 'I have a sister. She has a baby!' },
+      { ...ANA, serbian: 'Dobro! Sin?', turkish: 'Ne güzel! Oğlan mı?', english: 'How nice! A boy?' },
+      { ...MARKO, serbian: 'Da, sin. Beba sada spava.', turkish: 'Evet, oğlan. Bebek şimdi uyuyor.', english: 'Yes, a boy. The baby is sleeping now.' },
+    ],
+  },
+  // u8: Aile ve Arkadaşlar (family 8-14, 16)
+  u8_l2: {
+    introTr:
+      '"Žena" hem "kadın" hem "eş" demektir, "muž" ise "koca". Arkadaş erkekse "prijatelj", kadınsa "prijateljica" dersin. "Dete" nötrdür ve akuzatifte değişmez: "Imam dete."',
+    introEn:
+      '"Žena" means both "woman" and "wife", and "muž" is "husband". A male friend is "prijatelj", a female friend "prijateljica". "Dete" is neuter and stays the same in the accusative: "Imam dete."',
+    examples: [
+      { serbian: 'Marko ima ženu i dete.', turkish: 'Marko\'nun bir eşi ve bir çocuğu var.', english: 'Marko has a wife and a child.' },
+      { serbian: 'Baka pravi kafu, a deda čita.', turkish: 'Büyükanne kahve yapıyor, büyükbaba ise okuyor.', english: 'Grandma is making coffee, and grandpa is reading.' },
+      { serbian: 'Ana ima prijateljicu iz Turske.', turkish: 'Ana\'nın Türkiyeli bir arkadaşı var.', english: 'Ana has a friend from Turkey.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, imaš dete?', turkish: 'Marko, çocuğun var mı?', english: 'Marko, do you have a child?' },
+      { ...MARKO, serbian: 'Da, imam ćerku. A ti?', turkish: 'Evet, bir kızım var. Ya senin?', english: 'Yes, I have a daughter. And you?' },
+      { ...ANA, serbian: 'Imam muža i sina.', turkish: 'Kocam ve bir oğlum var.', english: 'I have a husband and a son.' },
+      { ...MARKO, serbian: 'Žena i ja imamo prijatelja iz Turske.', turkish: 'Eşimle benim Türkiyeli bir arkadaşımız var.', english: 'My wife and I have a friend from Turkey.' },
+      { ...ANA, serbian: 'Iz Turske? Ja sam iz Turske!', turkish: 'Türkiye\'den mi? Ben Türkiye\'denim!', english: 'From Turkey? I\'m from Turkey!' },
+      { ...MARKO, serbian: 'Znam, Ana!', turkish: 'Biliyorum, Ana!', english: 'I know, Ana!' },
+    ],
+  },
+  // u8: Vücut (body 1-9)
+  u8_l3: {
+    introTr:
+      'Vücut kelimeleri doktorda ve günlük konuşmada gerekir. Ağrıyan yeri "Boli me..." kalıbıyla söylersin: "Boli me glava", "Boli me ruka". "Usta" (ağız) yalnızca çoğul biçimde kullanılır.',
+    introEn:
+      'Body words are needed at the doctor\'s and in everyday talk. You say what hurts with "Boli me...": "Boli me glava", "Boli me ruka". "Usta" (mouth) is only used in the plural.',
+    examples: [
+      { serbian: 'Boli me noga.', turkish: 'Bacağım ağrıyor.', english: 'My leg hurts.' },
+      { serbian: 'Ovo je oko, a ovo je uho.', turkish: 'Bu göz, bu da kulak.', english: 'This is an eye, and this is an ear.' },
+      { serbian: 'Lekar gleda oko i uho.', turkish: 'Doktor gözü ve kulağı muayene ediyor.', english: 'The doctor is looking at the eye and the ear.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan. Boli me ruka.', turkish: 'İyi günler. Kolum ağrıyor.', english: 'Good afternoon. My arm hurts.' },
+      { ...DOCTOR, serbian: 'Ruka? I noga?', turkish: 'Kolunuz mu? Bacağınız da mı?', english: 'Your arm? And your leg?' },
+      { ...ANA, serbian: 'Ne. Boli me i glava.', turkish: 'Hayır. Başım da ağrıyor.', english: 'No. My head hurts too.' },
+      { ...DOCTOR, serbian: 'Imate temperaturu?', turkish: 'Ateşiniz var mı?', english: 'Do you have a fever?' },
+      { ...ANA, serbian: 'Imam.', turkish: 'Var.', english: 'I do.' },
+      { ...DOCTOR, serbian: 'Izvolite recept.', turkish: 'Buyurun reçete.', english: 'Here is the prescription.' },
+    ],
+  },
+  // u8: Kıyafetler (body 10-17)
+  u8_l4: {
+    introTr:
+      'Kıyafet kelimeleri alışverişte ve hava durumunu konuşurken gerekir. "Pantalone" ve "cipele" çoğuldur, "Imam pantalone" dersin. Dişil isimler akuzatifte -u alır: "Kupujem jaknu."',
+    introEn:
+      'Clothing words come up when shopping and when talking about the weather. "Pantalone" and "cipele" are plural, so you say "Imam pantalone". Feminine nouns take -u in the accusative: "Kupujem jaknu."',
+    examples: [
+      { serbian: 'Kupujem jaknu i kapu.', turkish: 'Mont ve bere alıyorum.', english: 'I\'m buying a jacket and a hat.' },
+      { serbian: 'Koliko košta majica?', turkish: 'Tişört kaç para?', english: 'How much is the T-shirt?' },
+      { serbian: 'Imam pantalone i cipele.', turkish: 'Pantolonum ve ayakkabılarım var.', english: 'I have trousers and shoes.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan! Imate duks?', turkish: 'İyi günler! Sweatshirt var mı?', english: 'Good afternoon! Do you have sweatshirts?' },
+      { ...SELLER, serbian: 'Imamo. Veličina?', turkish: 'Var. Beden?', english: 'We do. What size?' },
+      { ...ANA, serbian: 'Ovo je dobro. Koliko košta?', turkish: 'Bu iyi. Kaç para?', english: 'This one is good. How much is it?' },
+      { ...SELLER, serbian: 'Danas je jeftino. I majica ima popust.', turkish: 'Bugün ucuz. Tişörtte de indirim var.', english: 'It\'s cheap today. The T-shirt is discounted too.' },
+      { ...ANA, serbian: 'Dobro: duks i majica, molim.', turkish: 'Tamam: sweatshirt ve tişört, lütfen.', english: 'OK: the sweatshirt and the T-shirt, please.' },
+      { ...SELLER, serbian: 'Izvolite! Prijatno!', turkish: 'Buyurun! İyi günler!', english: 'Here you are! Have a nice day!' },
+    ],
+  },
+  // u8: Haftanın Günleri (calendar 1-7, 17)
+  u8_l5: {
+    introTr:
+      'Gün adları küçük harfle yazılır: ponedeljak, utorak, sreda... "Bir günde" demek için "u" + akuzatif kullanılır: "u ponedeljak", "u sredu", "u nedelju". Cumartesi ile pazar birlikte "vikend"dir.',
+    introEn:
+      'Day names are written in lower case: ponedeljak, utorak, sreda... To say "on a day" you use "u" with the accusative: "u ponedeljak", "u sredu", "u nedelju". Saturday and Sunday together are the "vikend".',
+    examples: [
+      { serbian: 'Danas je petak. Sutra je subota!', turkish: 'Bugün cuma. Yarın cumartesi!', english: 'Today is Friday. Tomorrow is Saturday!' },
+      { serbian: 'Juče je bila nedelja.', turkish: 'Dün pazardı.', english: 'Yesterday was Sunday.' },
+      { serbian: 'Volim vikend.', turkish: 'Hafta sonunu severim.', english: 'I love the weekend.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, danas je petak!', turkish: 'Ana, bugün cuma!', english: 'Ana, today is Friday!' },
+      { ...ANA, serbian: 'Da! Sutra je vikend.', turkish: 'Evet! Yarın hafta sonu.', english: 'Yes! Tomorrow is the weekend.' },
+      { ...MARKO, serbian: 'Možeš sutra? Pravim tortu.', turkish: 'Yarın müsait misin? Pasta yapıyorum.', english: 'Are you free tomorrow? I\'m making a cake.' },
+      { ...ANA, serbian: 'Sutra radim. A nedelja?', turkish: 'Yarın çalışıyorum. Peki pazar?', english: 'I\'m working tomorrow. What about Sunday?' },
+      { ...MARKO, serbian: 'Može nedelja!', turkish: 'Pazar olur!', english: 'Sunday works!' },
+      { ...ANA, serbian: 'Vidimo se!', turkish: 'Görüşürüz!', english: 'See you!' },
+    ],
+  },
+  // u8: Mevsimler ve Hava (calendar 8-16)
+  u8_l6: {
+    introTr:
+      '"Leto" yaz, "zima" kış demektir; dört mevsim proleće, leto, jesen ve zima. Sevdiğin mevsimi "voleti" ve akuzatifle söylersin: "Volim zimu", "Volim leto". "Jesen" -a ile bitmediği hâlde dişildir.',
+    introEn:
+      '"Leto" is summer and "zima" is winter; the four seasons are proleće, leto, jesen and zima. You say which season you like with "voleti" and the accusative: "Volim zimu", "Volim leto". "Jesen" is feminine although it does not end in -a.',
+    examples: [
+      { serbian: 'Volim leto i sunce.', turkish: 'Yazı ve güneşi severim.', english: 'I love summer and the sun.' },
+      { serbian: 'Ana voli sneg, a Marko voli kišu.', turkish: 'Ana karı sever, Marko ise yağmuru.', english: 'Ana likes snow, and Marko likes rain.' },
+      { serbian: 'Sada je jesen. Vidim oblak.', turkish: 'Şimdi sonbahar. Bir bulut görüyorum.', english: 'It\'s autumn now. I see a cloud.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, voliš zimu?', turkish: 'Marko, kışı sever misin?', english: 'Marko, do you like winter?' },
+      { ...MARKO, serbian: 'Volim sneg! A ti?', turkish: 'Karı severim! Ya sen?', english: 'I love snow! And you?' },
+      { ...ANA, serbian: 'Ja volim leto i sunce.', turkish: 'Ben yazı ve güneşi severim.', english: 'I love summer and the sun.' },
+      { ...MARKO, serbian: 'A proleće?', turkish: 'Peki ilkbahar?', english: 'And spring?' },
+      { ...ANA, serbian: 'I proleće volim.', turkish: 'İlkbaharı da severim.', english: 'I like spring too.' },
+      { ...MARKO, serbian: 'A ja volim i kišu!', turkish: 'Ben yağmuru bile severim!', english: 'And I even like rain!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

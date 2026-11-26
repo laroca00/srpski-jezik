@@ -35,17 +35,17 @@ const TRUTH: Record<string, string> = {
 
   family_001: 'porodici', family_002: 'majci', family_003: 'ocu', family_004: 'roditeljima', family_005: 'bratu',
   family_006: 'sestri', family_007: 'sinu', family_008: 'ćerki', family_009: 'mužu', family_010: 'ženi',
-  family_011: 'detetu', family_012: 'baki', family_013: 'dedi', family_014: 'prijatelju',
+  family_011: 'detetu', family_012: 'baki', family_013: 'dedi', family_014: 'prijatelju', family_015: 'bebi', family_016: 'prijateljici',
 
   body_001: 'glavi', body_002: 'ruci', body_003: 'nozi', body_004: 'oku', body_005: 'uhu',
   body_006: 'ustima', body_007: 'nosu', body_008: 'kosi', body_009: 'srcu', body_010: 'odeći',
   body_011: 'majici', body_012: 'pantalonama', body_013: 'haljini', body_014: 'cipelama', body_015: 'jakni',
-  body_016: 'kapi',
+  body_016: 'kapi', body_017: 'duksu',
 
   calendar_001: 'ponedeljku', calendar_002: 'utorku', calendar_003: 'sredi', calendar_004: 'četvrtku', calendar_005: 'petku',
   calendar_006: 'suboti', calendar_007: 'nedelji', calendar_008: 'proleću', calendar_009: 'letu', calendar_010: 'jeseni',
   calendar_011: 'zimi', calendar_012: 'suncu', calendar_013: 'kiši', calendar_014: 'snegu', calendar_015: 'vetru',
-  calendar_016: 'oblaku',
+  calendar_016: 'oblaku', calendar_017: 'vikendu',
 
   places_001: 'gradu', places_002: 'selu', places_003: 'školi', places_004: 'poslu', places_005: 'kancelariji',
   places_006: 'parku', places_007: 'banci', places_008: 'pošti', places_009: 'kafiću', places_010: 'bioskopu',

@@ -43,17 +43,17 @@ const TRUTH: Record<string, string> = {
 
   family_001: 'porodice', family_002: 'majke', family_003: 'oca', family_004: 'roditelja', family_005: 'brata',
   family_006: 'sestre', family_007: 'sina', family_008: 'ćerke', family_009: 'muža', family_010: 'žene',
-  family_011: 'deteta', family_012: 'bake', family_013: 'dede', family_014: 'prijatelja',
+  family_011: 'deteta', family_012: 'bake', family_013: 'dede', family_014: 'prijatelja', family_015: 'bebe', family_016: 'prijateljice',
 
   body_001: 'glave', body_002: 'ruke', body_003: 'noge', body_004: 'oka', body_005: 'uha',
   body_006: 'usta', body_007: 'nosa', body_008: 'kose', body_009: 'srca', body_010: 'odeće',
   body_011: 'majice', body_012: 'pantalona', body_013: 'haljine', body_014: 'cipela', body_015: 'jakne',
-  body_016: 'kape',
+  body_016: 'kape', body_017: 'duksa',
 
   calendar_001: 'ponedeljka', calendar_002: 'utorka', calendar_003: 'srede', calendar_004: 'četvrtka', calendar_005: 'petka',
   calendar_006: 'subote', calendar_007: 'nedelje', calendar_008: 'proleća', calendar_009: 'leta', calendar_010: 'jeseni',
   calendar_011: 'zime', calendar_012: 'sunca', calendar_013: 'kiše', calendar_014: 'snega', calendar_015: 'vetra',
-  calendar_016: 'oblaka',
+  calendar_016: 'oblaka', calendar_017: 'vikenda',
 
   places_001: 'grada', places_002: 'sela', places_003: 'škole', places_004: 'posla', places_005: 'kancelarije',
   places_006: 'parka', places_007: 'banke', places_008: 'pošte', places_009: 'kafića', places_010: 'bioskopa',

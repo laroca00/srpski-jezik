@@ -31,15 +31,15 @@ const TRUTH: Record<string, Gender> = {
 
   family_001: 'f', family_002: 'f', family_003: 'm', family_004: 'm', family_005: 'm',
   family_006: 'f', family_007: 'm', family_008: 'f', family_009: 'm', family_010: 'f',
-  family_011: 'n', family_012: 'f', family_013: 'm', family_014: 'm',
+  family_011: 'n', family_012: 'f', family_013: 'm', family_014: 'm', family_015: 'f', family_016: 'f',
 
   body_001: 'f', body_002: 'f', body_003: 'f', body_004: 'n', body_005: 'n',
   body_006: 'n', body_007: 'm', body_008: 'f', body_009: 'n', body_010: 'f',
-  body_011: 'f', body_012: 'f', body_013: 'f', body_014: 'f', body_015: 'f', body_016: 'f',
+  body_011: 'f', body_012: 'f', body_013: 'f', body_014: 'f', body_015: 'f', body_016: 'f', body_017: 'm',
 
   calendar_001: 'm', calendar_002: 'm', calendar_003: 'f', calendar_004: 'm', calendar_005: 'm',
   calendar_006: 'f', calendar_007: 'f', calendar_008: 'n', calendar_009: 'n', calendar_010: 'f',
-  calendar_011: 'f', calendar_012: 'n', calendar_013: 'f', calendar_014: 'm', calendar_015: 'm', calendar_016: 'm',
+  calendar_011: 'f', calendar_012: 'n', calendar_013: 'f', calendar_014: 'm', calendar_015: 'm', calendar_016: 'm', calendar_017: 'm',
 
   places_001: 'm', places_002: 'n', places_003: 'f', places_004: 'm', places_005: 'f',
   places_006: 'm', places_007: 'f', places_008: 'f', places_009: 'm', places_010: 'm',
@@ -250,8 +250,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('846 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(846);
+    it('850 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(850);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -265,7 +265,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(816);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(820);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

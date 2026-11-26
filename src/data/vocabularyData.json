@@ -108,7 +108,7 @@
       "color": "#A0574F",
       "description_tr": "Aile üyeleri ve yakın çevre",
       "description_en": "Family members and the people around you",
-      "wordCount": 14
+      "wordCount": 16
     },
     {
       "id": "basics",
@@ -141,7 +141,7 @@
       "color": "#5E7A5A",
       "description_tr": "Vücudun bölümleri ve günlük kıyafetler",
       "description_en": "Parts of the body and everyday clothes",
-      "wordCount": 16
+      "wordCount": 17
     },
     {
       "id": "calendar",
@@ -152,7 +152,7 @@
       "color": "#2E6A7A",
       "description_tr": "Haftanın günleri, mevsimler ve hava durumu",
       "description_en": "Days of the week, seasons and the weather",
-      "wordCount": 16
+      "wordCount": 17
     },
     {
       "id": "places",
@@ -703,6 +703,8 @@
     { "id": "family_012", "serbian": "Baka", "turkish": "Büyükanne", "english": "Grandmother", "pronunciation": "ˈbaka", "exampleSerbianFull": "Baka pravi najbolju pitu.", "exampleTurkishFull": "Büyükannem en iyi böreği yapar.", "exampleEnglishFull": "Grandma makes the best pie.", "category": "family", "level": "A1", "difficulty": 1, "tags": ["noun", "person"] },
     { "id": "family_013", "serbian": "Deda", "turkish": "Büyükbaba", "english": "Grandfather", "pronunciation": "ˈdɛda", "exampleSerbianFull": "Deda čita novine ujutru.", "exampleTurkishFull": "Dedem sabahları gazete okur.", "exampleEnglishFull": "Grandpa reads the paper in the morning.", "category": "family", "level": "A1", "difficulty": 1, "tags": ["noun", "person"] },
     { "id": "family_014", "serbian": "Prijatelj", "turkish": "Arkadaş", "english": "Friend", "pronunciation": "ˈprijatɛʎ", "exampleSerbianFull": "On je moj najbolji prijatelj.", "exampleTurkishFull": "O benim en iyi arkadaşım.", "exampleEnglishFull": "He is my best friend.", "category": "family", "level": "A1", "difficulty": 1, "tags": ["noun", "person", "social"] },
+    { "id": "family_015", "serbian": "Beba", "turkish": "Bebek", "english": "Baby", "pronunciation": "ˈbɛba", "exampleSerbianFull": "Beba spava u svojoj sobi.", "exampleTurkishFull": "Bebek kendi odasında uyuyor.", "exampleEnglishFull": "The baby is sleeping in its room.", "category": "family", "level": "A1", "difficulty": 1, "tags": ["noun", "person"] },
+    { "id": "family_016", "serbian": "Prijateljica", "turkish": "Arkadaş (kadın)", "english": "Friend (female)", "pronunciation": "ˈprijatɛʎitsa", "exampleSerbianFull": "Ana je moja prijateljica.", "exampleTurkishFull": "Ana benim arkadaşım.", "exampleEnglishFull": "Ana is my friend.", "category": "family", "level": "A1", "difficulty": 1, "tags": ["noun", "person", "social"] },
 
     { "id": "basics_001", "serbian": "Ko?", "turkish": "Kim?", "english": "Who?", "pronunciation": "kɔ", "exampleSerbianFull": "Ko je to?", "exampleTurkishFull": "O kim?", "exampleEnglishFull": "Who is that?", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["question", "basic"] },
     { "id": "basics_002", "serbian": "Šta?", "turkish": "Ne?", "english": "What?", "pronunciation": "ʃta", "exampleSerbianFull": "Šta radiš danas?", "exampleTurkishFull": "Bugün ne yapıyorsun?", "exampleEnglishFull": "What are you doing today?", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["question", "basic"] },
@@ -773,6 +775,7 @@
     { "id": "body_014", "serbian": "Cipele", "turkish": "Ayakkabı", "english": "Shoes", "pronunciation": "ˈtsipɛlɛ", "exampleSerbianFull": "Gde su moje cipele?", "exampleTurkishFull": "Ayakkabılarım nerede?", "exampleEnglishFull": "Where are my shoes?", "category": "body", "level": "A1", "difficulty": 1, "tags": ["noun", "clothes"] },
     { "id": "body_015", "serbian": "Jakna", "turkish": "Mont", "english": "Jacket", "pronunciation": "ˈjakna", "exampleSerbianFull": "Uzmi jaknu, hladno je.", "exampleTurkishFull": "Montunu al, hava soğuk.", "exampleEnglishFull": "Take your jacket, it is cold.", "category": "body", "level": "A1", "difficulty": 1, "tags": ["noun", "clothes"] },
     { "id": "body_016", "serbian": "Kapa", "turkish": "Bere", "english": "Hat", "pronunciation": "ˈkapa", "exampleSerbianFull": "Zimi nosim kapu.", "exampleTurkishFull": "Kışın bere takarım.", "exampleEnglishFull": "In winter I wear a hat.", "category": "body", "level": "A1", "difficulty": 1, "tags": ["noun", "clothes"] },
+    { "id": "body_017", "serbian": "Duks", "turkish": "Sweatshirt", "english": "Sweatshirt", "pronunciation": "ˈduks", "exampleSerbianFull": "Danas nosim crni duks.", "exampleTurkishFull": "Bugün siyah sweatshirtümü giyiyorum.", "exampleEnglishFull": "Today I'm wearing a black sweatshirt.", "category": "body", "level": "A1", "difficulty": 1, "tags": ["noun", "clothes"] },
 
     { "id": "calendar_001", "serbian": "Ponedeljak", "turkish": "Pazartesi", "english": "Monday", "pronunciation": "ˈpɔnɛdɛʎak", "exampleSerbianFull": "U ponedeljak idem na posao.", "exampleTurkishFull": "Pazartesi işe gidiyorum.", "exampleEnglishFull": "On Monday I go to work.", "category": "calendar", "level": "A1", "difficulty": 1, "tags": ["noun", "time"] },
     { "id": "calendar_002", "serbian": "Utorak", "turkish": "Salı", "english": "Tuesday", "pronunciation": "ˈutɔrak", "exampleSerbianFull": "Kurs je u utorak.", "exampleTurkishFull": "Kurs salı günü.", "exampleEnglishFull": "The course is on Tuesday.", "category": "calendar", "level": "A1", "difficulty": 1, "tags": ["noun", "time"] },
@@ -790,6 +793,7 @@
     { "id": "calendar_014", "serbian": "Sneg", "turkish": "Kar", "english": "Snow", "pronunciation": "snɛɡ", "exampleSerbianFull": "Deca vole sneg.", "exampleTurkishFull": "Çocuklar karı sever.", "exampleEnglishFull": "Children love snow.", "category": "calendar", "level": "A1", "difficulty": 1, "tags": ["noun", "weather"] },
     { "id": "calendar_015", "serbian": "Vetar", "turkish": "Rüzgâr", "english": "Wind", "pronunciation": "ˈʋɛtar", "exampleSerbianFull": "Danas duva jak vetar.", "exampleTurkishFull": "Bugün sert rüzgâr esiyor.", "exampleEnglishFull": "A strong wind is blowing today.", "category": "calendar", "level": "A1", "difficulty": 1, "tags": ["noun", "weather"] },
     { "id": "calendar_016", "serbian": "Oblak", "turkish": "Bulut", "english": "Cloud", "pronunciation": "ˈɔblak", "exampleSerbianFull": "Vidim jedan beli oblak.", "exampleTurkishFull": "Beyaz bir bulut görüyorum.", "exampleEnglishFull": "I see a white cloud.", "category": "calendar", "level": "A1", "difficulty": 1, "tags": ["noun", "weather"] },
+    { "id": "calendar_017", "serbian": "Vikend", "turkish": "Hafta sonu", "english": "Weekend", "pronunciation": "ˈvikɛnd", "exampleSerbianFull": "Za vikend idemo na selo.", "exampleTurkishFull": "Hafta sonu köye gidiyoruz.", "exampleEnglishFull": "At the weekend we go to the countryside.", "category": "calendar", "level": "A1", "difficulty": 1, "tags": ["noun", "time"] },
 
     { "id": "places_001", "serbian": "Grad", "turkish": "Şehir", "english": "City", "pronunciation": "ɡrad", "exampleSerbianFull": "Novi Sad je lep grad.", "exampleTurkishFull": "Novi Sad güzel bir şehir.", "exampleEnglishFull": "Novi Sad is a beautiful city.", "category": "places", "level": "A1", "difficulty": 1, "tags": ["noun", "place"] },
     { "id": "places_002", "serbian": "Selo", "turkish": "Köy", "english": "Village", "pronunciation": "ˈsɛlɔ", "exampleSerbianFull": "Moja baka živi na selu.", "exampleTurkishFull": "Büyükannem köyde yaşıyor.", "exampleEnglishFull": "My grandmother lives in the village.", "category": "places", "level": "A1", "difficulty": 1, "tags": ["noun", "place"] },

@@ -492,7 +492,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Aile, anne, baba, kardeşler, oğul.',
         descriptionEn: 'Family, mother, father, siblings, son.',
         kind: 'vocabulary',
-        wordIds: range('family', 1, 7),
+        // 26 Kasım (D1): beba eklendi (ders 7 kelimeydi).
+        wordIds: [...range('family', 1, 7), 'family_015'],
       },
       {
         id: 'u8_l2',
@@ -501,7 +502,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Kız evlat, eş, büyükanne, büyükbaba, arkadaş...',
         descriptionEn: 'Daughter, spouse, grandparents, friends...',
         kind: 'vocabulary',
-        wordIds: range('family', 8, 14),
+        // 26 Kasım (D1): prijateljica eklendi (ders 7 kelimeydi).
+        wordIds: [...range('family', 8, 14), 'family_016'],
       },
       {
         id: 'u8_l3',
@@ -519,7 +521,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Tişört, pantolon, elbise, ayakkabı, mont, bere.',
         descriptionEn: 'T-shirt, trousers, dress, shoes, jacket, hat.',
         kind: 'vocabulary',
-        wordIds: range('body', 10, 16),
+        // 26 Kasım (D1): duks eklendi (ders 7 kelimeydi).
+        wordIds: [...range('body', 10, 16), 'body_017'],
       },
       {
         id: 'u8_l5',
@@ -528,7 +531,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Pazartesiden pazara: "u ponedeljak", "subotom".',
         descriptionEn: 'Monday to Sunday: "u ponedeljak", "subotom".',
         kind: 'vocabulary',
-        wordIds: range('calendar', 1, 7),
+        // 26 Kasım (D1): vikend eklendi (ders 7 kelimeydi).
+        wordIds: [...range('calendar', 1, 7), 'calendar_017'],
       },
       {
         id: 'u8_l6',
@@ -547,7 +551,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Aile, vücut, kıyafet ve takvim kelimeleri karışık sorularla.',
         descriptionEn: 'Family, body, clothes and calendar words, mixed together.',
         kind: 'review',
-        wordIds: [...range('family', 1, 14), ...range('body', 1, 16), ...range('calendar', 1, 16)],
+        wordIds: [...range('family', 1, 16), ...range('body', 1, 17), ...range('calendar', 1, 17)],
       },
     ],
   },

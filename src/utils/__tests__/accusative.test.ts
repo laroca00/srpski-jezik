@@ -79,17 +79,17 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   family_001: 'porodicu', family_002: 'majku', family_003: 'oca', family_004: 'roditelje',
   family_005: 'brata', family_006: 'sestru', family_007: 'sina', family_008: 'ćerku',
   family_009: 'muža', family_010: 'ženu', family_011: 'dete', family_012: 'baku',
-  family_013: 'dedu', family_014: 'prijatelja',
+  family_013: 'dedu', family_014: 'prijatelja', family_015: 'bebu', family_016: 'prijateljicu',
 
   body_001: 'glavu', body_002: 'ruku', body_003: 'nogu', body_004: 'oko', body_005: 'uho',
   body_006: 'usta', body_007: 'nos', body_008: 'kosu', body_009: 'srce', body_010: 'odeću',
   body_011: 'majicu', body_012: 'pantalone', body_013: 'haljinu', body_014: 'cipele',
-  body_015: 'jaknu', body_016: 'kapu',
+  body_015: 'jaknu', body_016: 'kapu', body_017: 'duks',
 
   calendar_001: 'ponedeljak', calendar_002: 'utorak', calendar_003: 'sredu', calendar_004: 'četvrtak',
   calendar_005: 'petak', calendar_006: 'subotu', calendar_007: 'nedelju', calendar_008: 'proleće',
   calendar_009: 'leto', calendar_010: 'jesen', calendar_011: 'zimu', calendar_012: 'sunce',
-  calendar_013: 'kišu', calendar_014: 'sneg', calendar_015: 'vetar', calendar_016: 'oblak',
+  calendar_013: 'kišu', calendar_014: 'sneg', calendar_015: 'vetar', calendar_016: 'oblak', calendar_017: 'vikend',
 
   places_001: 'grad', places_002: 'selo', places_003: 'školu', places_004: 'posao',
   places_005: 'kancelariju', places_006: 'park', places_007: 'banku', places_008: 'poštu',
