@@ -1,13 +1,18 @@
-import type { QuizAnswerRecord, QuizQuestionGroup, TopicExamSkill } from '@/types/quiz';
+import type { QuizAnswerRecord, QuizQuestion, QuizQuestionGroup, TopicExamSkill } from '@/types/quiz';
 import type { AppLanguage } from '@/types/profile';
 import { getMessages } from '@/i18n';
 import { assembleTopicExam, examBreakdown, isVerbExamRoute, topicExamPlan, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
 import { getDatabase, toDate } from './databaseService';
-import { buildVerbTransform, toTrueFalse, topicExamPool } from './quizService';
+import { buildVerbTransform, negationExamKey, negationExamKind, toNegativeTransform, toTrueFalse, topicExamPool } from './quizService';
 
 /** Quiz geçmişinde ve oturumda konu sınavının kimliği: `topic_exam:Accusative`. */
 export const TOPIC_EXAM_ID_PREFIX = 'topic_exam:';
 export const topicExamQuizId = (route: TopicExamRoute) => `${TOPIC_EXAM_ID_PREFIX}${route}`;
+
+/** Sınavda bir kez geçebilecek birim: kelime; olumsuzlukta fiil + kalıp türü. */
+export function topicExamKeyOf(route: TopicExamRoute): (question: QuizQuestion) => string {
+  return route === 'Negation' ? negationExamKey : (question) => question.word.id;
+}
 
 /** Her açılışta yeni seçim: havuz quizService'te karıştırılır. */
 export function generateTopicExam(route: TopicExamRoute, language: AppLanguage): QuizQuestionGroup[] {
@@ -17,11 +22,18 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
     explainErrorSpot: t.topicExam.errorSpotExplain,
     phraseProduction: route === 'CaseAgreement',
     plan: topicExamPlan(route),
-    toTransform: isVerbExamRoute(route) ? (question) => buildVerbTransform(route, question.word, t) : undefined,
+    toTransform: isVerbExamRoute(route)
+      ? (question) => buildVerbTransform(route, question.word, t)
+      : route === 'Negation'
+        ? (question) => toNegativeTransform(question, t)
+        : undefined,
     // Kaynaşık gelecek ("___ sutra. (mi)") ipucu atılınca her kişiyle doğru olur.
     spotable: route === 'Future' ? (question) => !question.contextSentence?.startsWith('___') : undefined,
     // Gelecekte yanlış cümle yanlış yardımcı fiille kurulur (ću, ćeš…); şimdiki zaman şıkkı doğru bir cümle verirdi.
     spotForms: route === 'Future' ? (question) => question.options.filter((option) => option.startsWith('ć')) : undefined,
+    keyOf: topicExamKeyOf(route),
+    // Soru kalıbını yazdırmak iki doğru verir (Govorite li / Da li govorite); yalnız olumsuz biçim yazılır.
+    typeable: route === 'Negation' ? (question) => negationExamKind(question) === 'negative' : undefined,
   });
   return questions.map((question) => ({ type: question.type, questions: [question] }));
 }

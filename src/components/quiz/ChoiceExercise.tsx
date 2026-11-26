@@ -227,8 +227,11 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
   }
 }
 
-/** Fiil soruları: konu sınavında talimat konuyu söylemezken "fiilin hangi biçimi?" der (isim değil). */
-const VERB_TYPES = new Set<QuizQuestion['type']>(['conjugation', 'past_tense', 'future']);
+/**
+ * Fiil soruları: konu sınavında talimat konuyu söylemezken "fiilin hangi biçimi?" der
+ * (isim değil). Olumsuz ve soru biçimi de fiilin biçimi (nisam, ne znam, Govorite li).
+ */
+const VERB_TYPES = new Set<QuizQuestion['type']>(['conjugation', 'past_tense', 'future', 'negation']);
 
 /**
  * Dönüştürme (Ö3): kaynak cümle küçük kartta, altında ok, hedef cümle boşluğuyla.

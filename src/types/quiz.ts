@@ -66,8 +66,8 @@ export type QuizQuestionType =
 /** Konu sınavının alt becerileri (Ö1, bkz. utils/topicExam). `transform` yalnız fiil konularında (Ö3). */
 export type TopicExamSkill = 'recognition' | 'context' | 'production' | 'statement' | 'transform' | 'error_spot';
 
-/** Dönüştürme sorusunun yönü: özne (tekil ↔ çoğul), geçmiş zaman, gelecek zaman. */
-export type TransformKind = 'person' | 'past' | 'future';
+/** Dönüştürme sorusunun yönü: özne (tekil ↔ çoğul), geçmiş zaman, gelecek zaman, olumsuz. */
+export type TransformKind = 'person' | 'past' | 'future' | 'negative';
 
 /**
  * Oturumun aşama etiketleri. Kelime dersi akışı (bkz. quizService.generateLessonFlow)
@@ -126,7 +126,11 @@ export interface QuizQuestion {
   listeningText?: string;
   /** Konu sınavında sorunun ölçtüğü alt beceri; sonuç dökümü buna göre. */
   examSkill?: TopicExamSkill;
-  /** transform sorusunda: kaynak cümle, doğru biçimle ("Ja čekam autobus na stanici."). */
+  /**
+   * transform sorusunda: kaynak cümle, doğru biçimle ("Ja čekam autobus na stanici.").
+   * Olumsuzluk sınavının havuzunda örnek cümleden kurulan negation sorusu da taşır
+   * (dönüştürmeye çevrilebilir demek); öteki tipler bu alanı göstermez.
+   */
   transformFrom?: string;
   /** transform sorusunda dönüşümün yönü (talimat buna göre). */
   transformTo?: TransformKind;

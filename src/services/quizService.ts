@@ -50,7 +50,7 @@ import { explainVocative, toVocative, vocativeDistractors } from '@utils/vocativ
 import { explainFuture, futureAuxiliary, fusedFuture } from '@utils/future';
 import { countDistractors, countNounFor, countForm, countedNoun, explainCount, fillCountFrame, type CountForm } from '@utils/numbers';
 import { COUNT_FRAMES, type CountFrame } from '@data/countData';
-import { NEGATION_FRAMES, type NegationFrame, type NegationKind } from '@data/negationData';
+import { IMATI_ID, NEGATION_FRAMES, type NegationKind, type NegationSlot } from '@data/negationData';
 import {
   PLURAL_FRAMES,
   PLURAL_OBLIQUE_FRAMES,
@@ -98,7 +98,7 @@ import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
 import { fromSqlBool, getDatabase, runInTransaction, toDate, toMillis, toSqlBool } from './databaseService';
 import { shuffle } from '@utils/randomizers';
 import { isVerbExamRoute, type TopicExamRoute, type VerbExamRoute } from '@utils/topicExam';
-import { futureFrame, pastFrame, personSwapFrame, presentFrame, type PresentFrame } from '@utils/verbExam';
+import { futureFrame, negativeFrame, pastFrame, personSwapFrame, presentFrame, type PresentFrame } from '@utils/verbExam';
 import { caseDistractors } from '@utils/caseDistractors';
 import { PERFECT_QUIZ_BONUS_XP } from '@utils/xpCalculator';
 import { QUESTIONS_PER_QUIZ, WORD_MATCH_BLOCK_SIZE, QUIZ_HISTORY_MAX_AGE_DAYS } from '@utils/constants';
@@ -1128,7 +1128,7 @@ function countQuestions(t: Messages): QuizQuestion[] {
  * Govorite li, "Gde ___?" → si. Kalıp, fiil ve kişi negationData'dan;
  * soru fiilin kelime kaydını taşır (pill'de fiil ve anlamı görünür).
  */
-export function buildNegationQuestion(frame: NegationFrame, t: Messages): QuizQuestion | null {
+export function buildNegationQuestion(frame: NegationSlot, t: Messages): QuizQuestion | null {
   const word = INITIAL_VOCABULARY.find((item) => item.id === frame.verbId);
   if (!word) return null;
   const correctAnswer = negationAnswer(frame);
@@ -1787,8 +1787,10 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     Conjugation: () => null,
     PastTense: () => null,
     Future: () => null,
+    Negation: () => null,
   };
   if (isVerbExamRoute(route)) return verbExamPool(route, t);
+  if (route === 'Negation') return negationExamPool(t);
   // Sıfat + isim öbekleri kelimeden değil elle yazılmış öbek listesinden kurulur.
   if (route === 'CaseAgreement') {
     return shuffle(AGREEMENT_ITEMS)
@@ -2705,4 +2707,84 @@ export async function cleanOldQuizHistory(maxAgeDays: number = QUIZ_HISTORY_MAX_
     );
     await db.runAsync('DELETE FROM quiz_history WHERE time_started < ?', cutoff);
   });
+}
+
+// ---------------------------------------------------------------------------
+// Olumsuzluk ve soru konu sınavı (Ö3, son adım)
+// ---------------------------------------------------------------------------
+
+/**
+ * Örnek cümleden olumsuzluk dönüşümüne girmeyen fiiller: imati'nin olumsuzu nesneyi
+ * genitife çeker ("Imam sestru" → "Nemam sestre"); cümlenin başka yeri de değişirdi.
+ * imati elle yazılmış kalıplarda ("Mi ___ novca.") sorulur. odspavati (routine_016)
+ * tamamlanmış görünüşlü: "Posle ručka ne odspavam pola sata" doğal değil.
+ */
+const NEGATIVE_EXAMPLE_SKIP_IDS = new Set([IMATI_ID, 'routine_016']);
+
+/**
+ * Örnek cümlenin olumsuzu: "Ja čekam autobus na stanici." → "Ja ___ autobus na
+ * stanici." = ne čekam. Şıklar ve açıklama elle yazılmış kalıplarla aynı kuraldan
+ * (bitişik *nečekam, *nisam čekam, yanlış kişi). Kaynak cümle `transformFrom`'da:
+ * sınav onu dönüştürme sorusuna çevirebilir (toNegativeTransform).
+ */
+export function buildNegativeExampleQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  if (NEGATIVE_EXAMPLE_SKIP_IDS.has(word.id)) return null;
+  const found = examPresentFrame(word);
+  const negative = found ? negativeFrame(found.frame) : null;
+  if (!found || !negative) return null;
+  const question = buildNegationQuestion({ kind: 'negative', verbId: word.id, person: found.frame.person, sentence: negative.frame }, t);
+  return question ? { ...question, transformFrom: found.frame.sentence } : null;
+}
+
+/** Olumsuzluk sınavının dönüştürme sorusu: yalnız örnek cümleden kurulanlar (kaynağı olumlu tam cümle). */
+export function toNegativeTransform(question: QuizQuestion, t: Messages): QuizQuestion | null {
+  const from = question.transformFrom;
+  if (question.type !== 'negation' || !from || !question.contextSentence) return null;
+  const target = question.contextSentence.replace('___', question.correctAnswer);
+  return {
+    ...question,
+    id: nextQuestionId('transform'),
+    type: 'transform',
+    transformTo: 'negative',
+    explanation: [t.topicExam.transformExplain(from, target), question.explanation].filter(Boolean).join(' '),
+  };
+}
+
+const NEGATION_KIND_BY_SENTENCE = new Map(NEGATION_FRAMES.map((frame) => [frame.sentence, frame.kind]));
+
+/** Olumsuzluk sınavında sorunun kalıp türü; örnek cümleden kurulan her zaman olumsuz. */
+export function negationExamKind(question: QuizQuestion): NegationKind | null {
+  if (question.type !== 'negation') return null;
+  if (question.transformFrom) return 'negative';
+  return NEGATION_KIND_BY_SENTENCE.get(question.contextSentence ?? '') ?? null;
+}
+
+/** Sınavda bir kez: fiil + kalıp türü (biti "nisam" ve "Jesi li" sorularında ayrı ayrı geçebilir). */
+export const negationExamKey = (question: QuizQuestion) => `${question.word.id}:${negationExamKind(question) ?? question.type}`;
+
+/**
+ * Havuz: elle yazılmış kalıplar (olumsuz, li, da li, soru kelimesi) ile örnek
+ * cümlelerin olumsuzu sırayla karışık. Örnek cümleler çok daha fazla; sırayla
+ * dizilmese soru kurma kalıpları sınavda neredeyse hiç çıkmazdı.
+ */
+function negationExamPool(t: Messages): QuizQuestion[] {
+  const nonNull = (question: QuizQuestion | null): question is QuizQuestion => question !== null;
+  const frames = (negative: boolean) =>
+    shuffle(NEGATION_FRAMES.filter((frame) => (frame.kind === 'negative') === negative))
+      .map((frame) => buildNegationQuestion(frame, t))
+      .filter(nonNull);
+  const examples = shuffle(INITIAL_VOCABULARY.filter((word) => hasConjugation(word.id)))
+    .map((word) => buildNegativeExampleQuestion(word, t))
+    .filter(nonNull);
+  // Yarısı soru kurma (li, da li, soru kelimesi), yarısı olumsuz (elle kalıp ve örnek cümle sırayla).
+  return interleave(frames(false), interleave(frames(true), examples));
+}
+
+function interleave<T>(first: readonly T[], second: readonly T[]): T[] {
+  const out: T[] = [];
+  for (let index = 0; index < Math.max(first.length, second.length); index++) {
+    if (index < first.length) out.push(first[index]);
+    if (index < second.length) out.push(second[index]);
+  }
+  return out;
 }

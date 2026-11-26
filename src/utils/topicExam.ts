@@ -18,6 +18,7 @@ export const TOPIC_EXAM_ROUTES = [
   'Conjugation',
   'PastTense',
   'Future',
+  'Negation',
 ] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 
@@ -54,8 +55,12 @@ export const VERB_EXAM_PLAN: TopicExamPlan = {
   error_spot: 2,
 };
 
+/**
+ * Olumsuzluk ve soru (Ö3) de fiil planını kullanır: dönüştürme olumlu → olumsuz
+ * ("Ja čekam autobus." → "Ja ___ autobus." = ne čekam).
+ */
 export function topicExamPlan(route: TopicExamRoute): TopicExamPlan {
-  return isVerbExamRoute(route) ? VERB_EXAM_PLAN : TOPIC_EXAM_PLAN;
+  return isVerbExamRoute(route) || route === 'Negation' ? VERB_EXAM_PLAN : TOPIC_EXAM_PLAN;
 }
 
 export const TOPIC_EXAM_LENGTH = Object.values(TOPIC_EXAM_PLAN).reduce((sum, count) => sum + count, 0);
@@ -101,6 +106,18 @@ export interface TopicExamParts {
    * "Mi jedemo večeru." doğru bir cümle olurdu, yanlış cümle yalnız yanlış yardımcı fiille.
    */
   spotForms?: (question: QuizQuestion) => readonly string[];
+  /**
+   * Sınavda bir kez geçebilecek birimin anahtarı (varsayılan kelime kimliği).
+   * Olumsuzlukta konu fiilin kendisi değil kalıp: biti hem "nisam" hem "Jesi li"
+   * sorusunda geçer; anahtar fiil + kalıp türü, her biri en çok bir kez.
+   */
+  keyOf?: (question: QuizQuestion) => string;
+  /**
+   * Yazdırılabilir mi (üretim). Varsayılan: tek kelimelik cevap ya da phraseProduction.
+   * Olumsuzlukta yalnız olumsuz biçim: soru kalıbında yazınca "Da li govorite" de
+   * doğru olurdu (şıklı soruda o biçim bilerek yok).
+   */
+  typeable?: (question: QuizQuestion) => boolean;
 }
 
 const fill = (frame: string, form: string) => {
@@ -143,16 +160,18 @@ export function buildErrorSpot(
 
 /**
  * Havuzdaki sorulardan planı doldurur. Havuz önceden karıştırılmış gelir (her
- * denemede yeni seçim); bir kelime sınavda yalnızca bir kez geçer (hata bulmanın
- * dolgu cümleleri dahil). Yazdırma yalnızca tek kelimelik cevapta: iki kelimelik
+ * denemede yeni seçim); bir kelime (ya da keyOf birimi) sınavda yalnızca bir kez
+ * geçer (hata bulmanın dolgu cümleleri dahil). Yazdırma yalnızca tek kelimelik cevapta: iki kelimelik
  * isimde sıfat da çekilir. Dağıtım ALLOCATION_ORDER ile, gösterim kolaydan zora.
  */
 export function assembleTopicExam(pool: readonly QuizQuestion[], parts: TopicExamParts): QuizQuestion[] {
   const plan = parts.plan ?? TOPIC_EXAM_PLAN;
   const spotable = parts.spotable ?? (() => true);
+  const keyOf = parts.keyOf ?? ((question: QuizQuestion) => question.word.id);
+  const typeable = parts.typeable ?? ((question: QuizQuestion) => !question.correctAnswer.includes(' ') || parts.phraseProduction === true);
   const used = new Set<string>();
-  const available = () => pool.filter((question) => !used.has(question.word.id) && question.contextSentence?.includes('___'));
-  const take = (question: QuizQuestion) => used.add(question.word.id);
+  const available = () => pool.filter((question) => !used.has(keyOf(question)) && question.contextSentence?.includes('___'));
+  const take = (question: QuizQuestion) => used.add(keyOf(question));
   const bySkill = new Map<TopicExamSkill, QuizQuestion[]>();
 
   for (const skill of ALLOCATION_ORDER) {
@@ -161,17 +180,16 @@ export function assembleTopicExam(pool: readonly QuizQuestion[], parts: TopicExa
       if (picked.length >= plan[skill]) break;
       // Liste döngü başında alındı: bu turda kullanılan kelime (hata bulmanın dolgusu ya da
       // aynı ismi paylaşan başka öbek) burada elenir, yoksa kelime iki kez sorulurdu.
-      if (used.has(question.word.id)) continue;
+      if (used.has(keyOf(question))) continue;
       let built: QuizQuestion | null = null;
       if (skill === 'recognition') built = { ...question, hideCase: false };
       else if (skill === 'context') built = { ...question, hideCase: true };
       else if (skill === 'statement') built = parts.toStatement(question);
       else if (skill === 'transform') built = parts.toTransform?.(question) ?? null;
-      else if (skill === 'production')
-        built = question.correctAnswer.includes(' ') && !parts.phraseProduction ? null : { ...question, hideCase: true, typed: true, options: [] };
+      else if (skill === 'production') built = typeable(question) ? { ...question, hideCase: true, typed: true, options: [] } : null;
       else if (spotable(question)) {
         const fillers = available()
-          .filter((other) => other.word.id !== question.word.id && spotable(other))
+          .filter((other) => keyOf(other) !== keyOf(question) && spotable(other))
           .slice(0, 3);
         built = buildErrorSpot(question, fillers, parts.explainErrorSpot, parts.spotForms?.(question));
         if (built) fillers.forEach(take);

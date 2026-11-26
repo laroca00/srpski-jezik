@@ -1,7 +1,7 @@
 import type { Person } from '@/types/grammar';
 import type { Messages } from '@/i18n';
 import { getConjugation } from '@data/conjugationData';
-import { BITI_ID, BITI_LONG, BITI_QUESTION, FUSED_NEGATIVES, type NegationFrame } from '@data/negationData';
+import { BITI_ID, BITI_LONG, BITI_QUESTION, FUSED_NEGATIVES, type NegationSlot } from '@data/negationData';
 
 /**
  * Olumsuzluk ve evet/hayır sorusu. Kural:
@@ -80,7 +80,7 @@ function capitalizeFirst(text: string): string {
 }
 
 /** Kalıbın doğru cevabı (boşluk cümle başındaysa büyük harfle). */
-export function negationAnswer(frame: NegationFrame): string {
+export function negationAnswer(frame: NegationSlot): string {
   const { verbId, person } = frame;
   const answer =
     frame.kind === 'negative'
@@ -94,7 +94,7 @@ export function negationAnswer(frame: NegationFrame): string {
 }
 
 /** Boşluğu doğru cevapla doldurulmuş tam cümle. */
-export function fillNegationFrame(frame: NegationFrame): string {
+export function fillNegationFrame(frame: NegationSlot): string {
   return frame.sentence.replace('___', negationAnswer(frame));
 }
 
@@ -110,7 +110,7 @@ export function fillNegationFrame(frame: NegationFrame): string {
  * "Da li" ile "li" sorusu birbirinin yerine doğru olduğu için hiçbir şıkta
  * öteki soru biçimi yer almaz.
  */
-export function negationDistractors(frame: NegationFrame): string[] {
+export function negationDistractors(frame: NegationSlot): string[] {
   const { verbId, person } = frame;
   const form = presentForm(verbId, person);
   const [verb, ...clitics] = form.split(' ');
@@ -144,7 +144,7 @@ export function negationDistractors(frame: NegationFrame): string[] {
 }
 
 /** Cevaptan sonra gösterilen kural cümlesi. */
-export function explainNegation(t: Messages, frame: NegationFrame): string {
+export function explainNegation(t: Messages, frame: NegationSlot): string {
   const copy = t.grammar.negation;
   const answer = negationAnswer(frame);
   const { verbId, person } = frame;

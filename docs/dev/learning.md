@@ -305,4 +305,15 @@ Kararlar:
 - **Dağıtım sırası gösterim sırasından ayrı:** kıt beceriler (dönüştürme yalnız bazı cümlelerden kurulur) önce kelime alır, gösterim yine kolaydan zora. Yoksa tanıma uygun cümleleri tüketip plan dolmuyordu.
 - Gelecekte hata bulma: kaynaşık kalıp girmez ("Radićeš sutra." ipucu atılınca her kişiyle doğru), yanlış cümle yalnız yanlış yardımcı fiille kurulur (şimdiki zaman şıkkı "Mi jedemo večeru." doğru bir cümle olurdu; ilk üretimde bu hata çıktı, test yakaladı).
 - Konu söylenmeyen bağlam sorusunda fiil için talimat "fiilin hangi biçimi?" (`verbBlind`), yazmada "fiili çekip yaz".
-- Olumsuzluk ve soru sınavı (Ö3'ün kalanı) bu adımda yok.
+- Olumsuzluk ve soru sınavı aşağıda (27 Kasım 02:00 turu).
+
+### Olumsuzluk ve soru sınavı (Ö3 sonu, 27 Kasım gecesi)
+
+`Negation` konusu fiil planıyla (dönüştürme 3). Havuz iki kaynaktan: `negationData`'daki 36 elle yazılmış kalıp (olumsuz, li, da li, soru kelimesi) ve fiillerin örnek cümlelerinin olumsuzu ("Ja čekam autobus na stanici." → "Ja ___ autobus na stanici." = ne čekam). Şıklar ve açıklama ikisinde de aynı kuraldan (`negationDistractors`, `explainNegation`): bitişik yazım (*nečekam), *nisam čekam, yanlış kişi; kaynaşan fiilde *ne sam.
+
+Kararlar:
+- **Birim fiil değil, fiil + kalıp türü** (`keyOf`, `negationExamKey`): konunun kendisi biti / imati / hteti'nin biçimleri; biti hem "nisam" hem "Jesi li" sorusunda geçebilir. Her (fiil, tür) en çok bir kez, bir fiil en çok dört soruda.
+- **Dönüştürme olumlu → olumsuz** (`transformTo: 'negative'`) yalnız örnek cümleden; kaynağı olumlu tam cümle. Elle kalıpların olumlu hâli doğal değil ("Ne, ja sam umoran").
+- **Yazdırılan yalnız olumsuz biçim** (`typeable`): soru kalıbını yazdırmak iki doğru verir (Govorite li / Da li govorite; şıklı soruda öteki biçim bilerek yok); öznesiz "Gde ___?"de si da je de doğru. Yazmada *neznam yanlış sayılır (yazım toleransı fiil biçiminde yok), başa yazılan "ja" atılır.
+- **Havuz sırası:** yarısı soru kurma, yarısı olumsuz (elle kalıp ve örnek cümle sırayla). Örnek cümleler (~65) kalıplardan çok; düz karıştırınca sınavda soru kurma neredeyse hiç çıkmıyordu. Test: her sınavda en az 3 soru kurma sorusu.
+- Talimat: tanımada "Olumsuz ya da soru biçimini seç", bağlamda "fiilin hangi biçimi?", yazmada "Fiilin olumsuz biçimini yaz", dönüştürmede "Cümleyi olumsuz yap".

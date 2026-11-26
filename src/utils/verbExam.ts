@@ -194,3 +194,33 @@ export function futureFrame(present: PresentFrame): { frame: string } | null {
   if (!present.lead || present.verbIndex !== 1 || !present.simple) return null;
   return { frame: present.frame };
 }
+
+/**
+ * Olumsuza çevirirken cümlenin başka yeri de değişmek zorunda kalan sözcükler:
+ * Sırpçada olumsuzluk uyumu var ("Ja nešto čujem" → "Ja ništa ne čujem", "I ja
+ * volim" → "Ni ja ne volim", "već" → "još"), "samo" da anlamı kaydırır. Sıklık
+ * zarfı fiilin önündeyken "ne" araya giremez: *"Ja uvek ne plaćam karticom",
+ * *"Ja svaki dan ne hodam" (doğal olanı "Ja ne plaćam uvek…", anlam da değişir).
+ * Böyle cümle olumsuzluk dönüşümüne girmez.
+ */
+const NEGATION_BLOCKERS = new Set([
+  'nešto', 'nečega', 'nečemu', 'neko', 'nekoga', 'nekome', 'negde', 'nekad', 'nekada', 'nekako',
+  'takođe', 'već', 'samo',
+  'uvek', 'često', 'obično', 'ponekad', 'retko', 'svaki', 'svako', 'svaka', 'svakog', 'svakoga', 'svakim',
+]);
+
+/** Zaten olumsuz cümle: "Ja ne znam", "Niko ne zna", "Nikad ne pijem". */
+const NEGATIVE_TOKENS = new Set(['ne', 'ništa', 'ničega', 'niko', 'nikoga', 'nikome', 'nikad', 'nikada', 'nigde', 'nijedan', 'nijedna', 'nijedno']);
+
+/**
+ * Olumsuzluk dönüşümü (Ö3, olumsuzluk sınavı): "Ja čekam autobus." → "Ja ___
+ * autobus." (cevap "ne čekam"; biti / hteti'de nisam / neću). "ne" fiilin hemen
+ * önüne gelir, öbür sözcükler yerinde kalır; bu yüzden yalnız tek yüklemli düz
+ * cümlede, zaten olumsuz olmayan ve olumsuzluk uyumu gerektirmeyen cümlede.
+ */
+export function negativeFrame(present: PresentFrame): { frame: string } | null {
+  if (!present.simple) return null;
+  const tokens = present.frame.split(' ').map(bare);
+  if (tokens.some((token) => NEGATION_BLOCKERS.has(token) || NEGATIVE_TOKENS.has(token))) return null;
+  return { frame: present.frame };
+}

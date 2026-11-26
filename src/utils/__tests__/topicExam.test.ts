@@ -5,13 +5,14 @@ import {
   TOPIC_EXAM_SKILL_ORDER,
   VERB_EXAM_PLAN,
   VERB_EXAM_ROUTES,
+  assembleTopicExam,
   buildErrorSpot,
   topicExamPlan,
   examBreakdown,
   topicExamPassed,
 } from '@utils/topicExam';
 import { generateTopicExam } from '@services/topicExamService';
-import { buildVerbTransform } from '@services/quizService';
+import { buildNegativeExampleQuestion, buildVerbTransform, negationExamKind, outcomeFromAnswer } from '@services/quizService';
 import { getMessages } from '@/i18n';
 import { advanceSession, answerCurrent, createSession } from '@utils/session';
 import { INITIAL_VOCABULARY } from '@data/initialData';
@@ -48,6 +49,8 @@ describe('konu sınavı (Ö1)', () => {
 
     it('aynı kelime iki kez sorulmaz (hata bulmanın dolgu cümleleri dahil, 40 üretimde)', () => {
       // Tek üretim nadir tekrarı kaçırıyordu (26 Kasım: CaseAgreement'ta aynı isim iki öbekte).
+      // Olumsuzlukta birim fiil + kalıp türü: biti "nisam" ve "Jesi li"de ayrı geçer (aşağıda ayrı test).
+      if (route === 'Negation') return;
       for (let run = 0; run < 40; run++) {
         const questions = run === 0 ? exam : flat(route);
         const ids = questions.map((question) => question.word.id);
@@ -208,6 +211,26 @@ const record = (skill: QuizAnswerRecord['examSkill'], correct: boolean): QuizAns
   examSkill: skill,
 });
 
+describe('assembleTopicExam: keyOf ve typeable', () => {
+  const pool = ['a', 'b', 'c', 'd', 'e', 'f'].map((key, index) => ({ ...caseQuestion(index % 2 === 0 ? 'home_001' : 'home_002', `${key} ___.`, 'x', ['x', 'y']), id: key }));
+  const plan = { recognition: 6, context: 0, statement: 0, transform: 0, production: 0, error_spot: 0 };
+  const parts = { toStatement: () => null, explainErrorSpot: () => '', plan };
+
+  it('varsayılan anahtar kelime: aynı kelime bir kez', () => {
+    expect(assembleTopicExam(pool, parts)).toHaveLength(2);
+  });
+
+  it('keyOf soru başına anahtar verirse aynı kelime birden çok kez', () => {
+    expect(assembleTopicExam(pool, { ...parts, keyOf: (question) => question.id })).toHaveLength(6);
+  });
+
+  it('typeable yazdırılacak soruyu seçer', () => {
+    const production = { ...plan, recognition: 0, production: 3 };
+    const exam = assembleTopicExam(pool, { ...parts, plan: production, keyOf: (question) => question.id, typeable: (question) => question.id !== 'a' });
+    expect(exam.map((question) => question.id)).toEqual(['b', 'c', 'd']);
+  });
+});
+
 describe('döküm ve geçme', () => {
   it('beceri başına doğru / toplam', () => {
     expect(examBreakdown([record('recognition', true), record('recognition', false), record('production', true)])).toEqual({
@@ -273,5 +296,111 @@ describe('buildVerbTransform (Ö3) — elle yazılmış cevaplar', () => {
   it('gelecekte durum fiilleri yok (voleti, želeti, imati)', () => {
     expect(buildVerbTransform('Future', verbWord('verbs_002'), t)).toBeNull();
     expect(buildVerbTransform('Future', verbWord('verbs_009'), t)).toBeNull();
+  });
+});
+
+describe('olumsuzluk ve soru sınavı (Ö3), 200 üretim × iki dil', () => {
+  const runs = (['tr', 'en'] as const).flatMap((language) =>
+    Array.from({ length: 100 }, () => generateTopicExam('Negation', language).flatMap((group) => group.questions)),
+  );
+  const all = runs.flat();
+
+  it('her üretimde plan dolar (fiil planı: dönüştürme 3)', () => {
+    expect(topicExamPlan('Negation')).toBe(VERB_EXAM_PLAN);
+    for (const exam of runs) expect(exam).toHaveLength(20);
+  });
+
+  it('aynı cümle iki kez geçmez, bir fiil en çok dört kalıp türünde (hata bulmanın dolgu cümleleri dahil)', () => {
+    for (const exam of runs) {
+      const sentences = exam.flatMap((question) =>
+        question.type === 'error_spot'
+          ? question.options
+          : question.type === 'true_false'
+            ? [question.contextSentence ?? '']
+            : [(question.contextSentence ?? '').replace('___', question.correctAnswer)],
+      );
+      // Önermede gösterilen yanlış biçim başka cümleyle çakışmaz; doğru biçimle karşılaştırmak için kök yeterli.
+      expect(sentences.length - new Set(sentences).size).toBe(0);
+      const perVerb = new Map<string, number>();
+      for (const question of exam) perVerb.set(question.word.id, (perVerb.get(question.word.id) ?? 0) + 1);
+      expect(Math.max(...perVerb.values())).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('soru kurma da sınanır: her sınavda en az 3 soru li / da li / soru kelimesi kalıbından', () => {
+    for (const exam of runs) {
+      const questionForms = exam.filter((question) => {
+        const kind = negationExamKind(question);
+        return kind !== null && kind !== 'negative';
+      });
+      const spotted = exam.filter((question) => question.type === 'error_spot' && /\?$/.test(question.correctAnswer));
+      expect(questionForms.length + spotted.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('yalnız olumsuz biçim yazdırılır ("Da li govorite" de doğru olurdu)', () => {
+    for (const question of all.filter((item) => item.typed)) {
+      expect(negationExamKind(question)).toBe('negative');
+      expect(question.correctAnswer).toMatch(/^n/);
+    }
+  });
+
+  it('dönüştürme: olumlu kaynak cümle, hedefte tek boşluk, cevap "ne + fiil" ya da kaynaşık biçim', () => {
+    const transforms = all.filter((question) => question.type === 'transform');
+    expect(transforms.length).toBe(runs.length * 3);
+    for (const question of transforms) {
+      expect(question.transformTo).toBe('negative');
+      expect(question.transformFrom?.split(' ')).not.toContain('ne');
+      expect(question.contextSentence?.split('___')).toHaveLength(2);
+      expect(question.correctAnswer).toMatch(/^(ne |ni|neć)/);
+    }
+  });
+
+  it('şıklı sorularda boş / tekrarlanan şık yok, doğru cevap şıklarda, açıklama var', () => {
+    for (const question of all) {
+      expect(question.explanation).toBeTruthy();
+      if (question.typed) continue;
+      expect(question.options.every((option) => option.trim().length > 0)).toBe(true);
+      expect(new Set(question.options).size).toBe(question.options.length);
+      expect(question.options).toContain(question.correctAnswer);
+    }
+  });
+});
+
+describe('olumsuzluk sınavı — elle yazılmış cevaplar', () => {
+  const t = getMessages('tr');
+
+  it('örnek cümlenin olumsuzu: "Ona pije vodu." → "Ona ___ vodu." = ne pije; bitişik yazım tuzak', () => {
+    const question = buildNegativeExampleQuestion(verbWord('verbs_005'), t)!;
+    expect([question.transformFrom, question.contextSentence, question.correctAnswer]).toEqual(['Ona pije vodu.', 'Ona ___ vodu.', 'ne pije']);
+    expect(question.options).toEqual(expect.arrayContaining(['nepije', 'ne piju']));
+    expect(buildNegativeExampleQuestion(verbWord('verbs_007'), t)).toMatchObject({ contextSentence: 'On ___ u banci.', correctAnswer: 'ne radi' });
+  });
+
+  it('kalıp türü: örnek cümleden kurulan olumsuz (yazdırılabilir), "Gde ___?" soru kelimesi', () => {
+    expect(negationExamKind(buildNegativeExampleQuestion(verbWord('verbs_005'), t)!)).toBe('negative');
+    const wh = { ...buildNegativeExampleQuestion(verbWord('verbs_005'), t)!, transformFrom: undefined, contextSentence: 'Gde ___?' };
+    expect(negationExamKind(wh)).toBe('wh');
+  });
+
+  it('imati ve odspavati örnek cümleden kurulmaz (nemam + genitif; tamamlanmış görünüş)', () => {
+    expect(buildNegativeExampleQuestion(verbWord('verbs_002'), t)).toBeNull();
+    expect(buildNegativeExampleQuestion(verbWord('routine_016'), t)).toBeNull();
+  });
+
+  it('yazmada *neznam / *ne sam yanlış, "ja ne znam" doğru', () => {
+    const typed = (contextSentence: string, correctAnswer: string): QuizQuestion => ({
+      id: 'x',
+      type: 'negation',
+      word: verbWord('verbs_010'),
+      options: [],
+      correctAnswer,
+      contextSentence,
+      typed: true,
+    });
+    expect(outcomeFromAnswer(typed('Izvinite, ja ___.', 'ne znam'), 'neznam')).toBe('incorrect');
+    expect(outcomeFromAnswer(typed('Izvinite, ja ___.', 'ne znam'), 'ja ne znam')).toBe('correct');
+    expect(outcomeFromAnswer(typed('Ne, ja ___ umoran.', 'nisam'), 'ne sam')).toBe('incorrect');
+    expect(outcomeFromAnswer(typed('Ne, ja ___ umoran.', 'nisam'), 'nisi')).toBe('incorrect');
   });
 });

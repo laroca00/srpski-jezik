@@ -1,4 +1,4 @@
-import { futureFrame, pastFrame, personSwapFrame, presentFrame, type VerbForms } from '@utils/verbExam';
+import { futureFrame, negativeFrame, pastFrame, personSwapFrame, presentFrame, type VerbForms } from '@utils/verbExam';
 import type { Gender } from '@/types/grammar';
 
 /**
@@ -128,5 +128,45 @@ describe('futureFrame', () => {
     expect(future('Ja ne znam odgovor.', ZNATI)).toBeNull(); // neću znati
     expect(future('Danas nosim novu jaknu.', NOSITI)).toBeNull(); // Ja danas ___
     expect(future('Moja majka kuva ručak.', KUVATI)).toBeNull();
+  });
+});
+
+describe('negativeFrame (olumsuzluk sınavı) — elle yazılmış tablo', () => {
+  const negative = (sentence: string, forms: VerbForms) => {
+    const present = presentFrame(sentence, forms, nouns);
+    return present ? negativeFrame(present)?.frame ?? null : 'çerçeve yok';
+  };
+
+  it('"ne" fiilin yerine gelir, öbür sözcükler yerinde', () => {
+    expect(negative('Čekam autobus na stanici.', ČEKATI)).toBe('Ja ___ autobus na stanici.');
+    expect(negative('Danas nosim novu jaknu.', NOSITI)).toBe('Ja danas ___ novu jaknu.');
+    expect(negative('Moja majka kuva ručak.', KUVATI)).toBe('Moja majka ___ ručak.');
+  });
+
+  it('fiilden önceki klitik yerinde kalır: "Prijateljica me ne teši"', () => {
+    expect(negative('Prijateljica me teši.', TEŠITI)).toBe('Prijateljica me ___.');
+  });
+
+  it('zaten olumsuz cümle dönüşmez', () => {
+    expect(negative('Ja ne znam.', ZNATI)).toBeNull();
+    expect(negative('Ja nikad ne pijem kafu.', PITI)).toBeNull();
+    expect(negative('Ja ništa ne radim.', RADITI)).toBeNull();
+  });
+
+  it('olumsuzluk uyumu gereken sözcük (nešto → ništa, takođe → ni) varsa dönüşmez', () => {
+    expect(negative('Ja nešto kuvam.', KUVATI)).toBeNull();
+    expect(negative('Ja takođe radim u banci.', RADITI)).toBeNull();
+    expect(negative('Ja samo pijem vodu.', PITI)).toBeNull();
+  });
+
+  it('sıklık zarfı fiilin önündeyse dönüşmez (*Ja uvek ne pijem)', () => {
+    expect(negative('Ja uvek pijem kafu.', PITI)).toBeNull();
+    expect(negative('Svaki dan radim.', RADITI)).toBeNull();
+    expect(negative('Svako jutro čekam autobus.', ČEKATI)).toBeNull();
+    expect(negative('Često kuvam.', KUVATI)).toBeNull();
+  });
+
+  it('iki yüklemli cümle dönüşmez', () => {
+    expect(negative('Mrzim da čekam.', MRZETI)).toBeNull();
   });
 });
