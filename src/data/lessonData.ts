@@ -372,7 +372,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Sevmek, bilmek, anlamak, konuşmak, öğrenmek...',
         descriptionEn: 'To love, to know, to understand, to speak, to learn...',
         kind: 'vocabulary',
-        wordIds: range('verbs', 9, 17),
+        // 26 Kasım (D1): srpski, engleski, turski eklendi (govoriti / razumeti ile).
+        wordIds: [...range('verbs', 9, 17), ...range('basics', 25, 27)],
       },
       {
         id: 'u6_l2',
@@ -401,7 +402,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Tüm fiiller üzerinden karışık sorular.',
         descriptionEn: 'Mixed questions across all the verbs.',
         kind: 'review',
-        wordIds: range('verbs', 1, 25),
+        wordIds: [...range('verbs', 1, 25), ...range('basics', 25, 27)],
       },
     ],
   },

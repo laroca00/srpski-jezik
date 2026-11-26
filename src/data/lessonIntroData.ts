@@ -288,6 +288,45 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Hvala!', turkish: 'Teşekkürler!', english: 'Thank you!' },
     ],
   },
+  // u6: Günlük Eylemler (verbs 9-17, basics 25-27)
+  u6_l1: {
+    introTr:
+      'Bu fiillerle kendinden söz edersin: ne seversin, ne bilirsin, hangi dili konuşursun. Dil adları küçük harfle yazılır ve "govoriti" ile değişmeden kullanılır: "Govorim turski." "Pisati" düzensizdir: pišem, pišeš, piše.',
+    introEn:
+      'With these verbs you can talk about yourself: what you like, what you know, which language you speak. Language names are written in lower case and stay unchanged after "govoriti": "Govorim engleski." "Pisati" is irregular: pišem, pišeš, piše.',
+    examples: [
+      { serbian: 'Govorim turski i engleski.', turkish: 'Türkçe ve İngilizce konuşuyorum.', english: 'I speak Turkish and English.' },
+      { serbian: 'Učim srpski. Čitam i pišem.', turkish: 'Sırpça öğreniyorum. Okuyorum ve yazıyorum.', english: 'I\'m learning Serbian. I read and write.' },
+      { serbian: 'Volim kafu, a Marko voli čaj.', turkish: 'Ben kahveyi severim, Marko ise çayı sever.', english: 'I like coffee, and Marko likes tea.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Zdravo! Govoriš srpski?', turkish: 'Merhaba! Sırpça konuşuyor musun?', english: 'Hi! Do you speak Serbian?' },
+      { ...ANA, serbian: 'Da. Učim srpski.', turkish: 'Evet. Sırpça öğreniyorum.', english: 'Yes. I\'m learning Serbian.' },
+      { ...MARKO, serbian: 'Dobro! A govoriš engleski?', turkish: 'Güzel! Peki İngilizce konuşuyor musun?', english: 'Good! And do you speak English?' },
+      { ...ANA, serbian: 'Da, i turski. Ja sam iz Turske.', turkish: 'Evet, Türkçe de. Ben Türkiye\'denim.', english: 'Yes, and Turkish. I\'m from Turkey.' },
+      { ...MARKO, serbian: 'Ja govorim srpski i engleski. Drago mi je!', turkish: 'Ben Sırpça ve İngilizce konuşuyorum. Memnun oldum!', english: 'I speak Serbian and English. Nice to meet you!' },
+    ],
+  },
+  // u6: Diğer Eylemler (verbs 18-25)
+  u6_l2: {
+    introTr:
+      'Alışveriş, plan ve buluşma fiilleri. "Kupovati" -uje- ile çekilir: kupujem, kupuješ, kupuje. "Moći" düzensizdir: mogu, možeš, može; "Može!" tek başına "Olur!" demektir.',
+    introEn:
+      'Verbs for shopping, plans and meeting up. "Kupovati" is conjugated with -uje-: kupujem, kupuješ, kupuje. "Moći" is irregular: mogu, možeš, može; "Može!" on its own means "Sure!"',
+    examples: [
+      { serbian: 'Kupujem hleb i mleko.', turkish: 'Ekmek ve süt alıyorum.', english: 'I\'m buying bread and milk.' },
+      { serbian: 'Pravim kafu. Želiš kafu?', turkish: 'Kahve yapıyorum. Kahve ister misin?', english: 'I\'m making coffee. Would you like coffee?' },
+      { serbian: 'Možeš sutra? — Mogu!', turkish: 'Yarın olur mu? — Olur!', english: 'Can you make it tomorrow? — I can!' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, možeš sutra?', turkish: 'Ana, yarın müsait misin?', english: 'Ana, are you free tomorrow?' },
+      { ...ANA, serbian: 'Mogu. Uveče.', turkish: 'Müsaitim. Akşam.', english: 'I am. In the evening.' },
+      { ...MARKO, serbian: 'Dobro! Ja pravim kafu, a ti kupuješ tortu?', turkish: 'Tamam! Ben kahve yapıyorum, sen de pasta alır mısın?', english: 'OK! I\'ll make coffee, and you buy a cake?' },
+      { ...ANA, serbian: 'Može!', turkish: 'Olur!', english: 'Sure!' },
+      { ...MARKO, serbian: 'Vidimo se sutra!', turkish: 'Yarın görüşürüz!', english: 'See you tomorrow!' },
+      { ...ANA, serbian: 'Vidimo se!', turkish: 'Görüşürüz!', english: 'See you!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

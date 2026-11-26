@@ -119,7 +119,7 @@
       "color": "#3E4A63",
       "description_tr": "Kim, ne, nerede; ve, ama, çünkü; her zaman, asla",
       "description_en": "Who, what, where; and, but, because; always, never",
-      "wordCount": 24
+      "wordCount": 27
     },
     {
       "id": "adjectives",
@@ -728,6 +728,9 @@
     { "id": "basics_022", "serbian": "Sve", "turkish": "Her şey", "english": "Everything", "pronunciation": "sʋɛ", "exampleSerbianFull": "Sve je u redu.", "exampleTurkishFull": "Her şey yolunda.", "exampleEnglishFull": "Everything is fine.", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["basic"] },
     { "id": "basics_023", "serbian": "Nešto", "turkish": "Bir şey", "english": "Something", "pronunciation": "ˈnɛʃtɔ", "exampleSerbianFull": "Hoćeš li nešto da popiješ?", "exampleTurkishFull": "Bir şey içmek ister misin?", "exampleEnglishFull": "Would you like something to drink?", "category": "basics", "level": "A1", "difficulty": 2, "tags": ["basic"] },
     { "id": "basics_024", "serbian": "Ovo je...", "turkish": "Bu...", "english": "This is...", "pronunciation": "ˈɔvɔ jɛ", "exampleSerbianFull": "Ovo je moja kuća.", "exampleTurkishFull": "Bu benim evim.", "exampleEnglishFull": "This is my house.", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["phrase", "demonstrative"] },
+    { "id": "basics_025", "serbian": "Srpski", "turkish": "Sırpça", "english": "Serbian (language)", "pronunciation": "ˈsrpski", "exampleSerbianFull": "Učim srpski svaki dan.", "exampleTurkishFull": "Her gün Sırpça çalışıyorum.", "exampleEnglishFull": "I study Serbian every day.", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["language"] },
+    { "id": "basics_026", "serbian": "Engleski", "turkish": "İngilizce", "english": "English (language)", "pronunciation": "ˈɛŋglɛski", "exampleSerbianFull": "Govorite li engleski?", "exampleTurkishFull": "İngilizce konuşuyor musunuz?", "exampleEnglishFull": "Do you speak English?", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["language"] },
+    { "id": "basics_027", "serbian": "Turski", "turkish": "Türkçe", "english": "Turkish (language)", "pronunciation": "ˈturski", "exampleSerbianFull": "Moja prijateljica govori turski.", "exampleTurkishFull": "Arkadaşım Türkçe konuşuyor.", "exampleEnglishFull": "My friend speaks Turkish.", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["language"] },
 
     { "id": "adjectives_001", "serbian": "Veliki", "turkish": "Büyük", "english": "Big", "pronunciation": "ˈʋɛliki", "exampleSerbianFull": "Imamo veliku kuću.", "exampleTurkishFull": "Büyük bir evimiz var.", "exampleEnglishFull": "We have a big house.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective"] },
     { "id": "adjectives_002", "serbian": "Mali", "turkish": "Küçük", "english": "Small", "pronunciation": "ˈmali", "exampleSerbianFull": "Ovo je mali stan.", "exampleTurkishFull": "Bu küçük bir daire.", "exampleEnglishFull": "This is a small apartment.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective"] },
