@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { CaseFormRow, CaseSection, CaseSentenceRow, exampleFor, examplesFor, type NounExample } from '@components/grammar/CaseParts';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
@@ -88,6 +89,7 @@ export function VocativeScreen(_props: LessonsStackScreenProps<'Vocative'>) {
         </CaseSection>
 
         <GrammarTestButton route="Vocative" />
+        <TopicExamButton route="Vocative" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

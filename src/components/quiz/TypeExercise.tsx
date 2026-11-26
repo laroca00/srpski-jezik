@@ -50,7 +50,10 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
   const instruction = isDictation
     ? t.exercise.dictation
     : isCase
-      ? t.exercise.caseTyping
+      ? // Öbek cevapta (sıfat + isim, Ö2) sıfat da çekilir: "ismin" demek yanıltırdı.
+        question.correctAnswer.includes(' ')
+        ? t.exercise.phraseTyping
+        : t.exercise.caseTyping
       : isConjugation
         ? t.exercise.conjugationTyping
         : t.exercise.typing;

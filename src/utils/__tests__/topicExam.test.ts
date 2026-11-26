@@ -39,9 +39,13 @@ describe('konu sınavı (Ö1)', () => {
       expect(shapes.size).toBeGreaterThanOrEqual(4);
     });
 
-    it('aynı kelime iki kez sorulmaz', () => {
-      const ids = exam.map((question) => question.word.id);
-      expect(new Set(ids).size).toBe(ids.length);
+    it('aynı kelime iki kez sorulmaz (hata bulmanın dolgu cümleleri dahil, 40 üretimde)', () => {
+      // Tek üretim nadir tekrarı kaçırıyordu (26 Kasım: CaseAgreement'ta aynı isim iki öbekte).
+      for (let run = 0; run < 40; run++) {
+        const questions = run === 0 ? exam : flat(route);
+        const ids = questions.map((question) => question.word.id);
+        expect([route, run, ids.length - new Set(ids).size]).toEqual([route, run, 0]);
+      }
     });
 
     it('beceriye uygun biçim: tanıma hâli söyler, bağlam söylemez, üretim yazdırır, önerme doğru/yanlış', () => {
@@ -113,6 +117,13 @@ describe('buildErrorSpot', () => {
     expect([...spot.options].sort()).toEqual(['Gledam zid.', 'Imam kuhinju.', 'Vidim soba.', 'Volim vrt.']);
     expect(spot.correctAnswer).toBe('Vidim soba.');
     expect(spot.explanation).toBe('Vidim soba. → Vidim sobu. kural');
+  });
+
+  it('öbek sorusunun parantez içi ipucu cümleden atılır', () => {
+    const phrase = caseQuestion('home_001', 'Vidim ___. (lepa soba)', 'lepu sobu', ['lepu sobu', 'lepa soba']);
+    const withHints = fillers.map((item) => ({ ...item, contextSentence: `${item.contextSentence} (ipucu)` }));
+    const built = buildErrorSpot(phrase, withHints, () => '')!;
+    expect([...built.options].sort()).toEqual(['Gledam zid.', 'Imam kuhinju.', 'Vidim lepa soba.', 'Volim vrt.']);
   });
 
   it('dolgu yetmezse ya da boşluk yoksa kurulmaz', () => {

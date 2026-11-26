@@ -569,6 +569,7 @@ export const tr = {
     typingA11y: (meaning: string) => `${meaning} kelimesinin Sırpçası`,
     conjugationTyping: 'Fiili özneye göre çekip yaz',
     caseTyping: 'Boşluğa ismin doğru biçimini yaz',
+    phraseTyping: 'Boşluğa öbeği doğru biçimiyle yaz',
     caseTypingA11y: (noun: string, prompt: string) => `${noun} isminin doğru biçimini yaz: ${prompt.replace('___', 'boşluk')}`,
     conjugationTypingA11y: (verb: string, prompt: string) => `${verb} fiilini çek: ${prompt.replace('___', 'boşluk')}`,
     insertLetter: (letter: string) => `${letter} harfini ekle`,
