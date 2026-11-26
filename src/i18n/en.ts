@@ -331,6 +331,7 @@ export const en: Messages = {
     typoNote: 'There was a small typo.',
     correctAnswer: 'Correct answer',
     yourAnswer: 'Your answer',
+    why: 'Why',
     meaning: (meaning: string) => `Meaning: ${meaning}`,
   },
 
@@ -511,6 +512,7 @@ export const en: Messages = {
     combo: (count: number) => `${count} correct in a row`,
     unlimitedHearts: 'Unlimited hearts',
     cantListen: 'Can’t listen now',
+    option: { selected: 'Selected', correct: 'Correct', yours: 'Your answer', correctAnswer: 'Correct answer' },
     check: 'Check',
     continue: 'Continue',
     pronunciation: 'Choose the meaning of the word you hear',

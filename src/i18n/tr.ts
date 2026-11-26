@@ -343,6 +343,7 @@ export const tr = {
     typoNote: 'Küçük bir yazım hatası vardı.',
     correctAnswer: 'Doğru cevap',
     yourAnswer: 'Senin cevabın',
+    why: 'Neden',
     meaning: (meaning: string) => `Anlamı: ${meaning}`,
   },
 
@@ -524,6 +525,7 @@ export const tr = {
     combo: (count: number) => `${count} doğru üst üste`,
     unlimitedHearts: 'Sınırsız can',
     cantListen: 'Şu an dinleyemiyorum',
+    option: { selected: 'Seçili', correct: 'Doğru', yours: 'Senin cevabın', correctAnswer: 'Doğru cevap' },
     check: 'Kontrol Et',
     continue: 'Devam',
     pronunciation: 'Duyduğun kelimenin anlamını seç',
