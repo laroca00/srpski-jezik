@@ -156,6 +156,8 @@ export const tr = {
       section: 'Ses',
       autoPlay: 'Otomatik oynatma',
       autoPlayDescription: 'Kelime kartı açıldığında telaffuzu otomatik çal',
+      answerSounds: 'Cevap sesleri',
+      answerSoundsDescription: 'Cevabı kontrol edince doğru ya da yanlış sesi çal',
       deviceVoice: 'Telefonun okuma sesi',
       voiceUnknown: 'Kontrol ediliyor…',
       voiceSerbian: 'Sırpça ses kullanılıyor.',

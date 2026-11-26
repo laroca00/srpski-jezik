@@ -15,7 +15,8 @@ const HAS_CLIPS = Object.keys(AUDIO_CLIPS).length > 0;
 export function SettingsAudioScreen(_props: SettingsStackScreenProps<'SettingsAudio'>) {
   const styles = useThemedStyles(createSettingsStyles);
   const colors = useThemeColors();
-  const { autoPlayEnabled, setAutoPlayEnabled, playbackRate, setPlaybackRate, voice } = useAudioSettings();
+  const { autoPlayEnabled, setAutoPlayEnabled, answerSoundsEnabled, setAnswerSoundsEnabled, playbackRate, setPlaybackRate, voice } =
+    useAudioSettings();
   const t = useT();
   const copy = t.settings.audio;
   const voiceText =
@@ -41,6 +42,19 @@ export function SettingsAudioScreen(_props: SettingsStackScreenProps<'SettingsAu
             trackColor={{ false: colors.border.default, true: colors.brand.primary }}
             thumbColor={colors.background.surface}
             accessibilityLabel={copy.autoPlay}
+          />
+        </View>
+        <View style={styles.row}>
+          <View style={styles.rowTextBlock}>
+            <ScriptText style={styles.rowTitle}>{copy.answerSounds}</ScriptText>
+            <ScriptText style={styles.rowSubtitle}>{copy.answerSoundsDescription}</ScriptText>
+          </View>
+          <Switch
+            value={answerSoundsEnabled}
+            onValueChange={setAnswerSoundsEnabled}
+            trackColor={{ false: colors.border.default, true: colors.brand.primary }}
+            thumbColor={colors.background.surface}
+            accessibilityLabel={copy.answerSounds}
           />
         </View>
       </Card>
