@@ -6,7 +6,7 @@
  * YOK, çünkü o zaman tema değişince stiller güncellenmez.
  *
  * Tasarım yönü ("Ćilim", Kasım 2026): serin nötr kâğıt + çivit laciverdi
- * metin (koyu temada grafit zemin), üzerine Pirot kilimlerinden alınmış DOYGUN düz renk blokları (yeşil,
+ * metin, üzerine Pirot kilimlerinden alınmış DOYGUN düz renk blokları (yeşil,
  * kırmızı, çivit, mürdüm, aşı sarısı). Krem zemin + serif başlık dönemi bitti.
  * Degrade (gradient) YOK: renk düz blok ve kilim motifi olarak kullanılır.
  */
@@ -41,18 +41,16 @@ export const lightPalette = {
 } as const;
 
 export const darkPalette = {
-  // Grafit (27 Kasım, sahibin isteği): gece laciverdi zemin (#0E1020 / #1A1D33) "yapay zekâ yapımı"
-  // gibi okunuyordu. Zemin ve yüzeyler neredeyse renksiz gri; renk yalnızca marka/kilim vurgularında.
-  ink: '#141415', // birincil zemin
-  charcoal: '#232325', // yükseltilmiş yüzey
-  stone600: '#A1A1A6', // ikincil metin
-  stone400: '#85858B', // placeholder / soluk metin
-  stone300: '#3A3A3E', // güçlü kenarlık, nötr eşik
-  stone200: '#2A2A2D', // varsayılan kenarlık
-  stone100: '#1F1F21', // ikincil yüzey
+  ink: '#0E1020', // birincil zemin: gece laciverdi
+  charcoal: '#1B1E33',
+  stone600: '#A4A8BC', // ikincil metin
+  stone400: '#6B6F85', // placeholder
+  stone300: '#3A3E57', // güçlü kenarlık, nötr eşik
+  stone200: '#282B42', // varsayılan kenarlık
+  stone100: '#15172A', // ikincil yüzey
 
-  bone: '#EDEDED', // birincil metin
-  surface: '#1B1B1D', // kartlar
+  bone: '#F1F2F6', // birincil metin
+  surface: '#1A1D33', // kartlar
   white: '#FFFFFF',
 
   emerald700: '#2A8A67', // dolu butonun eşiği (yüzden koyu)
@@ -136,16 +134,16 @@ function buildColors(palette: Palette, isDark: boolean) {
       errorSoft: isDark ? 'rgba(224, 106, 92, 0.16)' : '#F8E1DE',
     },
     border: {
-      subtle: isDark ? 'rgba(237, 237, 237, 0.08)' : 'rgba(20, 23, 43, 0.08)',
+      subtle: isDark ? 'rgba(241, 242, 246, 0.08)' : 'rgba(20, 23, 43, 0.08)',
       default: palette.stone200,
       strong: palette.stone300,
       /** Basılabilen nötr yüzeylerin (şık, kutucuk, kart) alt eşiği. */
       ledge: palette.stone300,
-      glass: isDark ? 'rgba(27, 27, 29, 0.6)' : 'rgba(255, 255, 255, 0.6)',
+      glass: isDark ? 'rgba(26, 29, 51, 0.6)' : 'rgba(255, 255, 255, 0.6)',
       focus: palette.emerald600,
     },
     overlay: {
-      glass: isDark ? 'rgba(20, 20, 21, 0.55)' : 'rgba(243, 244, 247, 0.55)',
+      glass: isDark ? 'rgba(14, 16, 32, 0.55)' : 'rgba(243, 244, 247, 0.55)',
       scrim: isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(20, 23, 43, 0.5)',
     },
     /** `brand.secondary` (brass) ve `brand.primary` (emerald) dışında kalan,
@@ -165,10 +163,10 @@ function buildColors(palette: Palette, isDark: boolean) {
      * `highlight` camın üst kenarındaki ince ışık çizgisi.
      */
     glass: {
-      fill: isDark ? 'rgba(27, 27, 29, 0.55)' : 'rgba(255, 255, 255, 0.62)',
-      fillAndroid: isDark ? 'rgba(27, 27, 29, 0.97)' : 'rgba(255, 255, 255, 0.97)',
+      fill: isDark ? 'rgba(26, 29, 51, 0.55)' : 'rgba(255, 255, 255, 0.62)',
+      fillAndroid: isDark ? 'rgba(26, 29, 51, 0.97)' : 'rgba(255, 255, 255, 0.97)',
       fillOpaque: palette.surface,
-      border: isDark ? 'rgba(237, 237, 237, 0.10)' : 'rgba(20, 23, 43, 0.08)',
+      border: isDark ? 'rgba(241, 242, 246, 0.10)' : 'rgba(20, 23, 43, 0.08)',
       highlight: isDark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(255, 255, 255, 0.85)',
     },
   } as const;
