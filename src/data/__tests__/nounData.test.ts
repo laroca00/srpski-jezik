@@ -16,6 +16,7 @@ const TRUTH: Record<string, Gender> = {
   food_011: 'm', food_012: 'm', food_013: 'm', food_014: 'm', food_015: 'm',
   food_016: 'n', food_017: 'n', food_018: 'n', food_019: 'f', food_020: 'f',
   food_021: 'f', food_022: 'm', food_023: 'f', food_024: 'f', food_025: 'n',
+  food_026: 'f', food_027: 'f', food_028: 'f',
 
   objects_001: 'f', objects_002: 'm', objects_003: 'f', objects_004: 'm', objects_005: 'm',
   objects_006: 'm', objects_007: 'f', objects_008: 'n', objects_009: 'm', objects_010: 'm',
@@ -249,8 +250,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('843 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(843);
+    it('846 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(846);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -264,7 +265,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(813);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(816);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

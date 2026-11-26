@@ -28,6 +28,7 @@ const TRUTH: Record<string, string> = {
   food_011: 'krompira', food_012: 'paradajza', food_013: 'luka', food_014: 'pirinča', food_015: 'sira',
   food_016: 'jajeta', food_017: 'voća', food_018: 'povrća', food_019: 'jabuke', food_020: 'banane',
   food_021: 'soli', food_022: 'šećera', food_023: 'supe', food_024: 'torte', food_025: 'vina',
+  food_026: 'govedine', food_027: 'svinjetine', food_028: 'palačinke',
 
   objects_001: 'kuće', objects_002: 'stana', objects_003: 'knjige', objects_004: 'telefona', objects_005: 'auta',
   objects_006: 'stola', objects_007: 'stolice', objects_008: 'vrata', objects_009: 'prozora', objects_010: 'kreveta',

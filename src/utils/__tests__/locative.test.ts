@@ -20,6 +20,7 @@ const TRUTH: Record<string, string> = {
   food_011: 'krompiru', food_012: 'paradajzu', food_013: 'luku', food_014: 'pirinču', food_015: 'siru',
   food_016: 'jajetu', food_017: 'voću', food_018: 'povrću', food_019: 'jabuci', food_020: 'banani',
   food_021: 'soli', food_022: 'šećeru', food_023: 'supi', food_024: 'torti', food_025: 'vinu',
+  food_026: 'govedini', food_027: 'svinjetini', food_028: 'palačinki',
 
   objects_001: 'kući', objects_002: 'stanu', objects_003: 'knjizi', objects_004: 'telefonu', objects_005: 'autu',
   objects_006: 'stolu', objects_007: 'stolici', objects_008: 'vratima', objects_009: 'prozoru', objects_010: 'krevetu',
@@ -262,7 +263,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(68);
+    expect(overridden).toHaveLength(69);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

@@ -40,7 +40,7 @@
       "name_en": "Food and Drink",
       "icon": "restaurant-outline",
       "color": "#7A3B42",
-      "wordCount": 25,
+      "wordCount": 28,
       "description_tr": "Temel yiyecek, içecek ve mutfak kelimeleri",
       "description_en": "Basic food, drink and kitchen words"
     },
@@ -600,6 +600,9 @@
     { "id": "food_023", "serbian": "Supa", "turkish": "Çorba", "english": "Soup", "pronunciation": "ˈsupa", "exampleSerbianFull": "Supa je topla i ukusna.", "exampleTurkishFull": "Çorba sıcak ve lezzetli.", "exampleEnglishFull": "The soup is hot and tasty.", "category": "food", "level": "A1", "difficulty": 1, "tags": ["food", "dish"] },
     { "id": "food_024", "serbian": "Torta", "turkish": "Pasta (tatlı)", "english": "Cake", "pronunciation": "ˈtɔrta", "exampleSerbianFull": "Napravila sam tortu za rođendan.", "exampleTurkishFull": "Doğum günü için pasta yaptım.", "exampleEnglishFull": "I made a cake for the birthday.", "category": "food", "level": "A1", "difficulty": 2, "tags": ["food", "dessert"] },
     { "id": "food_025", "serbian": "Vino", "turkish": "Şarap", "english": "Wine", "pronunciation": "ˈvinɔ", "exampleSerbianFull": "Oni piju vino uz večeru.", "exampleTurkishFull": "Akşam yemeğinde şarap içerler.", "exampleEnglishFull": "They drink wine with dinner.", "category": "food", "level": "A1", "difficulty": 2, "tags": ["drink", "alcohol"] },
+    { "id": "food_026", "serbian": "Govedina", "turkish": "Sığır eti", "english": "Beef", "pronunciation": "gɔʋɛˈdina", "exampleSerbianFull": "Supa od govedine je topla.", "exampleTurkishFull": "Sığır eti çorbası sıcak.", "exampleEnglishFull": "The beef soup is warm.", "category": "food", "level": "A1", "difficulty": 2, "tags": ["food", "protein"] },
+    { "id": "food_027", "serbian": "Svinjetina", "turkish": "Domuz eti", "english": "Pork", "pronunciation": "sʋiɲɛˈtina", "exampleSerbianFull": "Ne jedem svinjetinu.", "exampleTurkishFull": "Domuz eti yemem.", "exampleEnglishFull": "I don’t eat pork.", "category": "food", "level": "A1", "difficulty": 2, "tags": ["food", "protein"] },
+    { "id": "food_028", "serbian": "Palačinka", "turkish": "Krep", "english": "Pancake", "pronunciation": "palaˈtʃiŋka", "exampleSerbianFull": "Volim palačinke sa džemom.", "exampleTurkishFull": "Reçelli krepi severim.", "exampleEnglishFull": "I love pancakes with jam.", "category": "food", "level": "A1", "difficulty": 2, "tags": ["food", "sweet"] },
 
     { "id": "objects_001", "serbian": "Kuća", "turkish": "Ev", "english": "House", "pronunciation": "ˈkutɕa", "exampleSerbianFull": "Naša kuća je velika.", "exampleTurkishFull": "Evimiz büyük.", "exampleEnglishFull": "Our house is big.", "category": "objects", "level": "A1", "difficulty": 1, "tags": ["object", "home"] },
     { "id": "objects_002", "serbian": "Stan", "turkish": "Daire", "english": "Apartment", "pronunciation": "stan", "exampleSerbianFull": "Živim u stanu u centru grada.", "exampleTurkishFull": "Şehir merkezinde bir dairede yaşıyorum.", "exampleEnglishFull": "I live in a flat in the city centre.", "category": "objects", "level": "A1", "difficulty": 1, "tags": ["object", "home"] },

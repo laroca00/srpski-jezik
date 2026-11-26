@@ -270,7 +270,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Balık, patates, domates, peynir...',
         descriptionEn: 'Fish, potatoes, tomatoes, cheese...',
         kind: 'vocabulary',
-        wordIds: range('food', 10, 18),
+        // 26 Kasım (D1): govedina, svinjetina eklendi.
+        wordIds: [...range('food', 10, 18), 'food_026', 'food_027'],
       },
       {
         id: 'u4_l4',
@@ -279,7 +280,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Elma, muz, şeker, pasta...',
         descriptionEn: 'Apple, banana, sugar, cake...',
         kind: 'vocabulary',
-        wordIds: range('food', 19, 25),
+        // 26 Kasım (D1): palačinka eklendi (ders 7 kelimeydi).
+        wordIds: [...range('food', 19, 25), 'food_028'],
       },
       storyLesson('u4_story', 's_grandma', ['food_001', 'food_003', 'food_004', 'food_015', 'food_016', 'food_017', 'food_019', 'food_020', 'food_022']),
       {
@@ -289,7 +291,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Yiyecek-içecek kelimeleri.',
         descriptionEn: 'Food and drink words.',
         kind: 'review',
-        wordIds: range('food', 1, 25),
+        wordIds: range('food', 1, 28),
       },
     ],
   },

@@ -37,6 +37,7 @@ export interface LessonIntro {
 
 const ANA = { speakerTr: 'Ana', speakerEn: 'Ana' };
 const MARKO = { speakerTr: 'Marko', speakerEn: 'Marko' };
+const WAITER = { speakerTr: 'Garson', speakerEn: 'Waiter' };
 
 const LESSON_INTROS: Record<string, LessonIntro> = {
   // u1: Merhaba ve Hoşça Kal (greetings 1-8)
@@ -169,6 +170,63 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Uveče jedem i spavam. Sutra radim ujutru.', turkish: 'Akşam yemek yiyip uyuyorum. Yarın sabah çalışıyorum.', english: 'In the evening I eat and sleep. Tomorrow I work in the morning.' },
       { ...MARKO, serbian: 'Dobro. Vidimo se sutra!', turkish: 'Tamam. Yarın görüşürüz!', english: 'OK. See you tomorrow!' },
       { ...ANA, serbian: 'Vidimo se! Ćao!', turkish: 'Görüşürüz! Hoşça kal!', english: 'See you! Bye!' },
+    ],
+  },
+  // u4: Temel Yiyecekler (food 1-9)
+  u4_l2: {
+    introTr:
+      'Kafede ve sofrada en çok bu kelimeler lazım. Bir şey isterken ismi söyleyip "molim" eklemek yeter: "Kafa, molim." Cinsiyeti önceki dersten hatırla: hleb eril, kafa dişil, mleko nötr.',
+    introEn:
+      'These are the words you need most at a café or at the table. To ask for something, say the noun and add "molim": "Kafa, molim." Remember the gender from the previous lesson: hleb is masculine, kafa feminine, mleko neuter.',
+    examples: [
+      { serbian: 'Kafa, molim.', turkish: 'Bir kahve, lütfen.', english: 'A coffee, please.' },
+      { serbian: 'Ja pijem čaj, a Marko pije sok.', turkish: 'Ben çay içiyorum, Marko ise meyve suyu içiyor.', english: 'I\'m drinking tea, and Marko is drinking juice.' },
+      { serbian: 'Jedem hleb i meso.', turkish: 'Ekmek ve et yiyorum.', english: 'I\'m eating bread and meat.' },
+    ],
+    dialogue: [
+      { ...WAITER, serbian: 'Dobar dan! Izvolite?', turkish: 'İyi günler! Buyurun?', english: 'Good afternoon! What can I get you?' },
+      { ...ANA, serbian: 'Čaj, molim.', turkish: 'Bir çay, lütfen.', english: 'A tea, please.' },
+      { ...MARKO, serbian: 'Kafa i voda, molim.', turkish: 'Bir kahve ve su, lütfen.', english: 'A coffee and water, please.' },
+      { ...WAITER, serbian: 'Izvolite: čaj, kafa i voda.', turkish: 'Buyurun: çay, kahve ve su.', english: 'Here you are: tea, coffee and water.' },
+      { ...ANA, serbian: 'Hvala!', turkish: 'Teşekkürler!', english: 'Thank you!' },
+    ],
+  },
+  // u4: Sebze ve Protein (food 10-18, 26-27)
+  u4_l3: {
+    introTr:
+      'Bu ders sofranın asıl yemeklerini getiriyor: balık, et, sebze, peynir ve yumurta. "Meso" genel olarak et demek; govedina sığır, svinjetina domuz, piletina tavuk eti ve üçü de -ina ile biter. Sırbistan\'da domuz eti çok yaygın, menüde sık görürsün.',
+    introEn:
+      'This lesson brings the main dishes: fish, meat, vegetables, cheese and eggs. "Meso" is meat in general; govedina is beef, svinjetina pork, piletina chicken, and all three end in -ina. Pork is very common in Serbia, so you will see it on menus a lot.',
+    examples: [
+      { serbian: 'Riba i krompir, molim.', turkish: 'Balık ve patates, lütfen.', english: 'Fish and potatoes, please.' },
+      { serbian: 'Paradajz i luk su povrće.', turkish: 'Domates ve soğan sebzedir.', english: 'Tomatoes and onions are vegetables.' },
+      { serbian: 'Marko jede povrće, a Ana jede meso.', turkish: 'Marko sebze yiyor, Ana ise et yiyor.', english: 'Marko is eating vegetables, and Ana is eating meat.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, jedeš meso?', turkish: 'Marko, et yer misin?', english: 'Marko, do you eat meat?' },
+      { ...MARKO, serbian: 'Ne. Jedem povrće, sir i jaje. A ti?', turkish: 'Hayır. Sebze, peynir ve yumurta yerim. Ya sen?', english: 'No. I eat vegetables, cheese and eggs. And you?' },
+      { ...ANA, serbian: 'Ja jedem meso i krompir.', turkish: 'Ben et ve patates yiyorum.', english: 'I\'m having meat and potatoes.' },
+      { ...MARKO, serbian: 'Svinjetina?', turkish: 'Domuz eti mi?', english: 'Pork?' },
+      { ...ANA, serbian: 'Ne, govedina!', turkish: 'Hayır, sığır eti!', english: 'No, beef!' },
+    ],
+  },
+  // u4: Meyve ve Tatlı (food 19-25, 28)
+  u4_l4: {
+    introTr:
+      'Meyve ve tatlıların yanında bu ders sofradaki son eksikleri de tamamlıyor: tuz, şeker, çorba, şarap. "So" (tuz) dişildir ama -a ile bitmez, cinsiyet dersindeki tuzaklardan biri. Sırpların sevdiği tatlı "palačinka" ince bir krep.',
+    introEn:
+      'Besides fruit and sweets, this lesson fills the last gaps on the table: salt, sugar, soup, wine. "So" (salt) is feminine but does not end in -a, one of the traps from the gender lesson. The dessert Serbs love, "palačinka", is a thin pancake.',
+    examples: [
+      { serbian: 'Kafa i šećer, molim.', turkish: 'Kahve ve şeker, lütfen.', english: 'Coffee and sugar, please.' },
+      { serbian: 'Jabuka i banana su voće.', turkish: 'Elma ve muz meyvedir.', english: 'Apples and bananas are fruit.' },
+      { serbian: 'Ja pijem vino, a Ana pije sok.', turkish: 'Ben şarap içiyorum, Ana ise meyve suyu içiyor.', english: 'I\'m drinking wine, and Ana is drinking juice.' },
+    ],
+    dialogue: [
+      { ...WAITER, serbian: 'Dobro veče! Izvolite?', turkish: 'İyi akşamlar! Buyurun?', english: 'Good evening! What can I get you?' },
+      { ...ANA, serbian: 'Supa i vino, molim.', turkish: 'Çorba ve şarap, lütfen.', english: 'Soup and wine, please.' },
+      { ...WAITER, serbian: 'A torta?', turkish: 'Ya pasta?', english: 'And cake?' },
+      { ...ANA, serbian: 'Ne, hvala. Palačinka i kafa, molim.', turkish: 'Hayır, teşekkürler. Krep ve kahve, lütfen.', english: 'No, thanks. A pancake and a coffee, please.' },
+      { ...WAITER, serbian: 'Izvolite!', turkish: 'Buyurun!', english: 'Here you are!' },
     ],
   },
 };

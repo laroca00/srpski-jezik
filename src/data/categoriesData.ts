@@ -49,7 +49,7 @@ export const CATEGORIES: VocabularyCategory[] = [
     name_en: 'Food and Drink',
     icon: 'restaurant-outline',
     color: '#7A3B42',
-    wordCount: 25,
+    wordCount: 28,
     description_tr: 'Temel yiyecek, içecek ve mutfak kelimeleri',
     description_en: 'Basic food, drink and kitchen words',
   },

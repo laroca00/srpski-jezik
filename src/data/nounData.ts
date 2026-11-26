@@ -334,6 +334,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   food_008: 'jagnjetu',
   food_014: 'pirinču', // kayan a
   food_016: 'jajetu',
+  food_028: 'palačinki', // ses değişimine girmez (*palačinci)
   food_021: 'soli',
   objects_006: 'stolu',
   objects_030: 'naočarima',
