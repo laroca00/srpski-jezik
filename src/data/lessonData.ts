@@ -589,7 +589,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Çok, biraz, her zaman, asla, sık sık, her şey, bir şey.',
         descriptionEn: 'A lot, a little, always, never, often, everything, something.',
         kind: 'vocabulary',
-        wordIds: range('basics', 17, 23),
+        // 26 Kasım (D1): ništa eklendi (ders 7 kelimeydi).
+        wordIds: [...range('basics', 17, 23), 'basics_028'],
       },
       {
         id: 'u9_adj',
@@ -626,7 +627,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Renk, kırmızı, mavi, yeşil, beyaz, siyah.',
         descriptionEn: 'Color, red, blue, green, white, black.',
         kind: 'vocabulary',
-        wordIds: range('adjectives', 19, 24),
+        // 26 Kasım (D1): narandžast, ljubičast eklendi (ders 6 kelimeydi).
+        wordIds: range('adjectives', 19, 26),
       },
       dialogueLesson('u9_d1', 'd_cafe', ['basics_004', 'basics_005', 'basics_012', 'basics_014', 'adjectives_015', 'adjectives_016', 'places_004', 'places_010', 'calendar_005']),
       {
@@ -636,7 +638,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Soru kelimeleri, bağlaçlar ve sıfatlar karışık sorularla.',
         descriptionEn: 'Question words, linking words and adjectives, mixed together.',
         kind: 'review',
-        wordIds: [...range('basics', 1, 23), ...range('adjectives', 1, 24)],
+        wordIds: [...range('basics', 1, 23), 'basics_028', ...range('adjectives', 1, 26)],
       },
     ],
   },

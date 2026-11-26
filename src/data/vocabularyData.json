@@ -119,7 +119,7 @@
       "color": "#3E4A63",
       "description_tr": "Kim, ne, nerede; ve, ama, çünkü; her zaman, asla",
       "description_en": "Who, what, where; and, but, because; always, never",
-      "wordCount": 27
+      "wordCount": 28
     },
     {
       "id": "adjectives",
@@ -130,7 +130,7 @@
       "color": "#7C5A8C",
       "description_tr": "Büyük, küçük, yeni, eski; nasıl hissettiğin ve renkler",
       "description_en": "Big, small, new, old; how you feel, and colors",
-      "wordCount": 24
+      "wordCount": 26
     },
     {
       "id": "body",
@@ -733,6 +733,7 @@
     { "id": "basics_025", "serbian": "Srpski", "turkish": "Sırpça", "english": "Serbian (language)", "pronunciation": "ˈsrpski", "exampleSerbianFull": "Učim srpski svaki dan.", "exampleTurkishFull": "Her gün Sırpça çalışıyorum.", "exampleEnglishFull": "I study Serbian every day.", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["language"] },
     { "id": "basics_026", "serbian": "Engleski", "turkish": "İngilizce", "english": "English (language)", "pronunciation": "ˈɛŋglɛski", "exampleSerbianFull": "Govorite li engleski?", "exampleTurkishFull": "İngilizce konuşuyor musunuz?", "exampleEnglishFull": "Do you speak English?", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["language"] },
     { "id": "basics_027", "serbian": "Turski", "turkish": "Türkçe", "english": "Turkish (language)", "pronunciation": "ˈturski", "exampleSerbianFull": "Moja prijateljica govori turski.", "exampleTurkishFull": "Arkadaşım Türkçe konuşuyor.", "exampleEnglishFull": "My friend speaks Turkish.", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["language"] },
+    { "id": "basics_028", "serbian": "Ništa", "turkish": "Hiçbir şey", "english": "Nothing", "pronunciation": "ˈniʃta", "exampleSerbianFull": "Šta radiš? — Ništa, odmaram.", "exampleTurkishFull": "Ne yapıyorsun? — Hiçbir şey, dinleniyorum.", "exampleEnglishFull": "What are you doing? — Nothing, I'm resting.", "category": "basics", "level": "A1", "difficulty": 1, "tags": ["basic"] },
 
     { "id": "adjectives_001", "serbian": "Veliki", "turkish": "Büyük", "english": "Big", "pronunciation": "ˈʋɛliki", "exampleSerbianFull": "Imamo veliku kuću.", "exampleTurkishFull": "Büyük bir evimiz var.", "exampleEnglishFull": "We have a big house.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective"] },
     { "id": "adjectives_002", "serbian": "Mali", "turkish": "Küçük", "english": "Small", "pronunciation": "ˈmali", "exampleSerbianFull": "Ovo je mali stan.", "exampleTurkishFull": "Bu küçük bir daire.", "exampleEnglishFull": "This is a small apartment.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective"] },
@@ -758,6 +759,8 @@
     { "id": "adjectives_022", "serbian": "Zelen", "turkish": "Yeşil", "english": "Green", "pronunciation": "ˈzɛlɛn", "exampleSerbianFull": "Park je veoma zelen.", "exampleTurkishFull": "Park çok yeşil.", "exampleEnglishFull": "The park is very green.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective", "color"] },
     { "id": "adjectives_023", "serbian": "Beo", "turkish": "Beyaz", "english": "White", "pronunciation": "bɛɔ", "exampleSerbianFull": "Kupujem belu košulju.", "exampleTurkishFull": "Beyaz bir gömlek alıyorum.", "exampleEnglishFull": "I am buying a white shirt.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective", "color"] },
     { "id": "adjectives_024", "serbian": "Crn", "turkish": "Siyah", "english": "Black", "pronunciation": "tsrn", "exampleSerbianFull": "Pijem crnu kafu.", "exampleTurkishFull": "Sade kahve içiyorum.", "exampleEnglishFull": "I drink black coffee.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective", "color"] },
+    { "id": "adjectives_025", "serbian": "Narandžast", "turkish": "Turuncu", "english": "Orange", "pronunciation": "ˈnarandʒast", "exampleSerbianFull": "Imam narandžastu jaknu.", "exampleTurkishFull": "Turuncu bir montum var.", "exampleEnglishFull": "I have an orange jacket.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective", "color"] },
+    { "id": "adjectives_026", "serbian": "Ljubičast", "turkish": "Mor", "english": "Purple", "pronunciation": "ˈʎubitʃast", "exampleSerbianFull": "Ana voli ljubičasto cveće.", "exampleTurkishFull": "Ana mor çiçekleri sever.", "exampleEnglishFull": "Ana likes purple flowers.", "category": "adjectives", "level": "A1", "difficulty": 1, "tags": ["adjective", "color"] },
 
     { "id": "body_001", "serbian": "Glava", "turkish": "Baş", "english": "Head", "pronunciation": "ˈɡlaʋa", "exampleSerbianFull": "Stavi kapu na glavu.", "exampleTurkishFull": "Şapkayı başına tak.", "exampleEnglishFull": "Put the hat on your head.", "category": "body", "level": "A1", "difficulty": 1, "tags": ["noun", "body"] },
     { "id": "body_002", "serbian": "Ruka", "turkish": "El; kol", "english": "Hand; arm", "pronunciation": "ˈruka", "exampleSerbianFull": "Operi ruke pre jela.", "exampleTurkishFull": "Yemekten önce ellerini yıka.", "exampleEnglishFull": "Wash your hands before eating.", "category": "body", "level": "A1", "difficulty": 1, "tags": ["noun", "body"] },

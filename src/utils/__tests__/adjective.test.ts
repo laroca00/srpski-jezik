@@ -35,6 +35,8 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   adjectives_022: ['zelen', 'zelena', 'zeleno'],
   adjectives_023: ['beo', 'bela', 'belo'],
   adjectives_024: ['crn', 'crna', 'crno'],
+  adjectives_025: ['narandžast', 'narandžasta', 'narandžasto'],
+  adjectives_026: ['ljubičast', 'ljubičasta', 'ljubičasto'],
   qualities_001: ['visok', 'visoka', 'visoko'],
   qualities_002: ['nizak', 'niska', 'nisko'],
   qualities_003: ['dug', 'duga', 'dugo'],

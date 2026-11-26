@@ -150,6 +150,8 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
     },
   },
   adjectives_024: { kind: 'color' }, // Crn
+  adjectives_025: { kind: 'color' }, // Narandžast (26 Kasım, D1)
+  adjectives_026: { kind: 'color' }, // Ljubičast (26 Kasım, D1)
   // ---- 3. madde, 2. parti: "Nitelikler" (qualities_001-050) ----
   qualities_001: { kind: 'size' }, // Visok
   qualities_002: {

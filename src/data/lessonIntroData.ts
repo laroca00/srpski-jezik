@@ -529,6 +529,124 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'A ja volim i kišu!', turkish: 'Ben yağmuru bile severim!', english: 'And I even like rain!' },
     ],
   },
+  // u9: Soru Sormak (basics 1-8)
+  u9_l1: {
+    introTr:
+      'Soru kelimeleri cümlenin başına gelir: "Gde je stanica?", "Šta radiš?" gibi. Cevap çoğu zaman tek kelimedir: "Ko je ovo?" sorusuna "Marko" demek yeter. "Koji" bir sıfat gibi isme uyar: "koji autobus", "koja ulica".',
+    introEn:
+      'Question words come at the start of the sentence: "Gde je stanica?", "Šta radiš?" and so on. The answer is often one word: to "Ko je ovo?" you can simply say "Marko". "Koji" agrees with its noun like an adjective: "koji autobus", "koja ulica".',
+    examples: [
+      { serbian: 'Ko je ovo? — Ovo je Marko.', turkish: 'Bu kim? — Bu Marko.', english: 'Who is this? — This is Marko.' },
+      { serbian: 'Šta radiš? — Čitam.', turkish: 'Ne yapıyorsun? — Okuyorum.', english: 'What are you doing? — I\'m reading.' },
+      { serbian: 'Kada ideš? — Sutra.', turkish: 'Ne zaman gidiyorsun? — Yarın.', english: 'When are you going? — Tomorrow.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta radiš danas?', turkish: 'Marko, bugün ne yapıyorsun?', english: 'Marko, what are you doing today?' },
+      { ...MARKO, serbian: 'Radim. Zašto?', turkish: 'Çalışıyorum. Neden?', english: 'I\'m working. Why?' },
+      { ...ANA, serbian: 'Pravim tortu. Možeš uveče?', turkish: 'Pasta yapıyorum. Akşam müsait misin?', english: 'I\'m making a cake. Are you free in the evening?' },
+      { ...MARKO, serbian: 'Mogu! Koliko je sati sada?', turkish: 'Müsaitim! Şimdi saat kaç?', english: 'I am! What time is it now?' },
+      { ...ANA, serbian: 'Sada je pet sati.', turkish: 'Şimdi saat beş.', english: 'It\'s five o\'clock now.' },
+      { ...MARKO, serbian: 'Dobro. Vidimo se uveče!', turkish: 'Tamam. Akşam görüşürüz!', english: 'OK. See you in the evening!' },
+    ],
+  },
+  // u9: Cümleleri Bağlamak (basics 9-16)
+  u9_l2: {
+    introTr:
+      'Bağlaçlarla kısa cümleleri birleştirirsin: "i" (ve), "ali" (ama), "ili" (veya). Sebebi "zato što" ile söylersin: "Učim srpski zato što živim ovde" gibi. "Možda" ve "naravno" tek başına cevap olabilir.',
+    introEn:
+      'Conjunctions join short sentences: "i" (and), "ali" (but), "ili" (or). You give a reason with "zato što", as in "Učim srpski zato što živim ovde". "Možda" and "naravno" can be answers on their own.',
+    examples: [
+      { serbian: 'Kafa ili čaj? — Čaj, molim.', turkish: 'Kahve mi çay mı? — Çay, lütfen.', english: 'Coffee or tea? — Tea, please.' },
+      { serbian: 'Učim srpski zato što živim ovde.', turkish: 'Sırpça öğreniyorum çünkü burada yaşıyorum.', english: 'I\'m learning Serbian because I live here.' },
+      { serbian: 'Hotel je tamo, ali stanica je ovde.', turkish: 'Otel orada, ama istasyon burada.', english: 'The hotel is over there, but the station is here.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kafa ili čaj?', turkish: 'Ana, kahve mi çay mı?', english: 'Ana, coffee or tea?' },
+      { ...ANA, serbian: 'Kafa, naravno!', turkish: 'Kahve, tabii ki!', english: 'Coffee, of course!' },
+      { ...MARKO, serbian: 'Možeš sutra?', turkish: 'Yarın müsait misin?', english: 'Are you free tomorrow?' },
+      { ...ANA, serbian: 'Možda. Sutra radim, ali uveče mogu.', turkish: 'Belki. Yarın çalışıyorum ama akşam olur.', english: 'Maybe. I\'m working tomorrow, but I can in the evening.' },
+      { ...MARKO, serbian: 'Dobro! Vidimo se uveče.', turkish: 'Tamam! Akşam görüşürüz.', english: 'OK! See you in the evening.' },
+    ],
+  },
+  // u9: Ne Kadar, Ne Sıklıkla? (basics 17-23, 28)
+  u9_l3: {
+    introTr:
+      '"Mnogo" ve "malo" miktarı, "uvek", "često" ve "nikad" sıklığı söyler. "Nešto" bir şey, "ništa" hiçbir şey, "sve" her şeydir. Fiille kullanıldığında "nikad" ve "ništa" fiilin önüne "ne" de ister; bu kural olumsuzluk dersinde.',
+    introEn:
+      '"Mnogo" and "malo" tell you how much, "uvek", "često" and "nikad" how often. "Nešto" is something, "ništa" nothing, and "sve" everything. With a verb, "nikad" and "ništa" also need "ne" before the verb; that rule comes in the negation lesson.',
+    examples: [
+      { serbian: 'Marko mnogo radi.', turkish: 'Marko çok çalışıyor.', english: 'Marko works a lot.' },
+      { serbian: 'Uvek pijem kafu ujutru.', turkish: 'Sabahları hep kahve içerim.', english: 'I always drink coffee in the morning.' },
+      { serbian: 'Šta radiš? — Ništa.', turkish: 'Ne yapıyorsun? — Hiçbir şey.', english: 'What are you doing? — Nothing.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, često piješ kafu?', turkish: 'Marko, sık sık kahve içer misin?', english: 'Marko, do you often drink coffee?' },
+      { ...MARKO, serbian: 'Uvek! Ujutru i uveče.', turkish: 'Her zaman! Sabah ve akşam.', english: 'Always! Morning and evening.' },
+      { ...ANA, serbian: 'Mnogo je!', turkish: 'Çok fazla!', english: 'That\'s a lot!' },
+      { ...MARKO, serbian: 'A ti? Piješ nešto?', turkish: 'Ya sen? Bir şey içiyor musun?', english: 'And you? Are you drinking anything?' },
+      { ...ANA, serbian: 'Čaj, ali malo.', turkish: 'Çay, ama az.', english: 'Tea, but just a little.' },
+    ],
+  },
+  // u9: Nasıl Bir Şey? (adjectives 1-9)
+  u9_l4: {
+    introTr:
+      'Sıfat, ismin cinsiyetine uyar: eril "nov stan", dişil "nova kuća", nötr "novo ogledalo". Dişil -a, nötr -o ya da -e alır. "Star" eşya için "eski", insan için "yaşlı" demektir.',
+    introEn:
+      'An adjective agrees with the gender of its noun: masculine "nov stan", feminine "nova kuća", neuter "novo ogledalo". The feminine takes -a, the neuter -o or -e. "Star" means "old" both for things and for people.',
+    examples: [
+      { serbian: 'Stan je nov, a kuća je stara.', turkish: 'Daire yeni, ev ise eski.', english: 'The flat is new, and the house is old.' },
+      { serbian: 'Marko je mlad, a deda je star.', turkish: 'Marko genç, büyükbaba ise yaşlı.', english: 'Marko is young, and grandpa is old.' },
+      { serbian: 'Ovo je dobra knjiga.', turkish: 'Bu iyi bir kitap.', english: 'This is a good book.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, imaš nov stan?', turkish: 'Ana, yeni bir dairen mi var?', english: 'Ana, do you have a new flat?' },
+      { ...ANA, serbian: 'Da! Stan je mali, ali lep.', turkish: 'Evet! Daire küçük ama güzel.', english: 'Yes! The flat is small, but nice.' },
+      { ...MARKO, serbian: 'A krevet? Veliki?', turkish: 'Ya yatak? Büyük mü?', english: 'And the bed? Is it big?' },
+      { ...ANA, serbian: 'Krevet je star, ali dobar.', turkish: 'Yatak eski ama iyi.', english: 'The bed is old, but good.' },
+      { ...MARKO, serbian: 'A stan je topao?', turkish: 'Peki daire sıcak mı?', english: 'And is the flat warm?' },
+      { ...ANA, serbian: 'Da, topao je.', turkish: 'Evet, sıcak.', english: 'Yes, it\'s warm.' },
+    ],
+  },
+  // u9: Nasıl Hissediyorsun? (adjectives 10-18)
+  u9_l5: {
+    introTr:
+      'Bu sıfatlarla nasıl hissettiğini ve bir şeyin nasıl olduğunu söylersin. Kayan a dişilde düşer: umoran → umorna, gladan → gladna. Kadın "Umorna sam", erkek "Umoran sam" der.',
+    introEn:
+      'With these adjectives you say how you feel and what something is like. The floating a drops in the feminine: umoran → umorna, gladan → gladna. A woman says "Umorna sam", a man "Umoran sam".',
+    examples: [
+      { serbian: 'Gladan sam i žedan.', turkish: 'Açım ve susadım.', english: 'I\'m hungry and thirsty.' },
+      { serbian: 'Ana je umorna, ali srećna.', turkish: 'Ana yorgun ama mutlu.', english: 'Ana is tired, but happy.' },
+      { serbian: 'Srpski je težak, ali lep.', turkish: 'Sırpça zor ama güzel.', english: 'Serbian is difficult, but beautiful.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kako si?', turkish: 'Ana, nasılsın?', english: 'Ana, how are you?' },
+      { ...ANA, serbian: 'Umorna sam i gladna.', turkish: 'Yorgun ve açım.', english: 'I\'m tired and hungry.' },
+      { ...MARKO, serbian: 'I ja sam gladan! Pravim supu.', turkish: 'Ben de açım! Çorba yapıyorum.', english: 'I\'m hungry too! I\'m making soup.' },
+      { ...ANA, serbian: 'Topla supa? Može!', turkish: 'Sıcak çorba mı? Olur!', english: 'Hot soup? Yes, please!' },
+      { ...MARKO, serbian: 'A voda? Žedna si?', turkish: 'Ya su? Susadın mı?', english: 'And water? Are you thirsty?' },
+      { ...ANA, serbian: 'Malo, hvala.', turkish: 'Biraz, teşekkürler.', english: 'A little, thanks.' },
+    ],
+  },
+  // u9: Renkler (adjectives 19-26)
+  u9_l6: {
+    introTr:
+      'Renkler sıfattır ve isme uyar: "crvena jabuka", "zeleno voće", "crn telefon". "Beo" dişilde ve nötrde "bela", "belo" olur. Rengi sormak için "Koja boja?" dersin.',
+    introEn:
+      'Colours are adjectives and agree with the noun: "crvena jabuka", "zeleno voće", "crn telefon". In the feminine and neuter "beo" becomes "bela", "belo". To ask about the colour you say "Koja boja?"',
+    examples: [
+      { serbian: 'Jabuka je crvena ili zelena.', turkish: 'Elma kırmızı ya da yeşil olur.', english: 'An apple is red or green.' },
+      { serbian: 'Telefon je crn, a torba je bela.', turkish: 'Telefon siyah, çanta ise beyaz.', english: 'The phone is black, and the bag is white.' },
+      { serbian: 'Majica je ljubičasta, a jakna narandžasta.', turkish: 'Tişört mor, mont ise turuncu.', english: 'The T-shirt is purple, and the jacket orange.' },
+    ],
+    dialogue: [
+      { ...SELLER, serbian: 'Izvolite: crna jakna, nova.', turkish: 'Buyurun: siyah mont, yeni.', english: 'Here you are: a black jacket, brand new.' },
+      { ...ANA, serbian: 'Lepa je! A plava ili zelena?', turkish: 'Güzel! Peki mavisi ya da yeşili var mı?', english: 'It\'s nice! And in blue or green?' },
+      { ...SELLER, serbian: 'Plava, naravno. I ljubičasta.', turkish: 'Mavisi var tabii. Moru da var.', english: 'Blue, of course. And purple.' },
+      { ...ANA, serbian: 'Ljubičasta je lepa boja!', turkish: 'Mor güzel bir renk!', english: 'Purple is a nice colour!' },
+      { ...SELLER, serbian: 'Izvolite, ljubičasta jakna.', turkish: 'Buyurun, mor mont.', english: 'Here you are, the purple jacket.' },
+      { ...ANA, serbian: 'Hvala! Koliko košta?', turkish: 'Teşekkürler! Kaç para?', english: 'Thank you! How much is it?' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {
