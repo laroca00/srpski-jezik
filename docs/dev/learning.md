@@ -284,3 +284,11 @@ Sahibin geri bildirimi: kelime dersi konusunu eksiksiz öğretmeli, 7-8 kelimeli
 Düzeltme kuralı (backlog D2): ya doğru şık başka sözle / çıkarımla yazılır ("Saat dokuza kadar", "They watched a movie") ya da en az bir çeldirici de metinde geçer ama yanlıştır (Ana nerede çalışıyor? → "Novi Sad’da": metinde var, Marko'nun yaşadığı yer). Çeldiriciyi metinden alırken tek doğru cevap ilkesi korunur: "Belgrad’da" Ana'nın çalıştığı yer için de doğru olabileceğinden şık yapılmadı.
 
 Test (`utils/__tests__/comprehensionGiveaway.test.ts`): gözden geçirilen hikâyelerde (`REVIEWED_STORIES`: s_ana, s_marko_day, s_grandma, s_key, s_lake_house) iki dilde de sıfır; kalanların sayısı yalnızca azalabilen bir eşikte (tr 45, en 48). Gün / renk / tek yer adı gibi metinde tek seçeneği olan sorular (s_sunday "Bugün hangi gün?", s_new_city "Mila nereye gidiyor?") soru değiştirilerek düzeltilir; s_grandma'da "Bugün hangi gün?" → "Anlatıcı bugün nerede?" yapıldı.
+
+## Konu sınavı (Ö1, 26 Kasım)
+
+Konu testi (12 soru) alıştırmadır; konu sınavı ölçer. 20 soru, beş beceri, kolaydan zora: tanıma 6 (hâlin adı söylenir, şıklı), bağlam 5 (hâl söylenmez, cümleden çıkarılır), doğru/yanlış önermesi 2, üretim 5 (biçim yazılır; iki kelimelik isim yazdırılmaz), hata bulma 2 (`error_spot`: dört cümleden biri aynı ismin yanlış biçimiyle). Bir kelime sınavda bir kez geçer, hata bulmanın dolgu cümleleri dahil; her açılışta yeni seçim.
+
+Sınav sırasında hiçbir işaret yok: panel, doğru/yanlış sesi, titreşim ve "üst üste doğru" serisi kapalı, çünkü hepsi cevabı ele verir. Yanlış soru yeniden sorulmaz (oturum motorunda `retryWrong: false`). Can harcamaz, ders tamamlamaz. Öğreten kısım sonuç ekranı: beceri başına doğru/toplam ve her yanlışın doğrusu, kural açıklamasıyla. Geçme %80. Sonuçlar `topic_exam_result` tablosunda (şema v7), kural ekranındaki giriş kartı en iyi ve son sonucu gösterir.
+
+Şimdilik akuzatif, lokativ, genitiv; yeni konu için `TOPIC_EXAM_ROUTES` ve `quizService.topicExamPool`'a üretici eklenir.

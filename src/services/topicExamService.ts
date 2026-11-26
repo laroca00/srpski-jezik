@@ -1,0 +1,94 @@
+import type { QuizAnswerRecord, QuizQuestionGroup, TopicExamSkill } from '@/types/quiz';
+import type { AppLanguage } from '@/types/profile';
+import { getMessages } from '@/i18n';
+import { assembleTopicExam, examBreakdown, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
+import { getDatabase, toDate } from './databaseService';
+import { toTrueFalse, topicExamPool } from './quizService';
+
+/** Quiz geçmişinde ve oturumda konu sınavının kimliği: `topic_exam:Accusative`. */
+export const TOPIC_EXAM_ID_PREFIX = 'topic_exam:';
+export const topicExamQuizId = (route: TopicExamRoute) => `${TOPIC_EXAM_ID_PREFIX}${route}`;
+
+/** Her açılışta yeni seçim: havuz quizService'te karıştırılır. */
+export function generateTopicExam(route: TopicExamRoute, language: AppLanguage): QuizQuestionGroup[] {
+  const t = getMessages(language);
+  const questions = assembleTopicExam(topicExamPool(route, t), {
+    toStatement: (question) => toTrueFalse(question, t),
+    explainErrorSpot: t.topicExam.errorSpotExplain,
+  });
+  return questions.map((question) => ({ type: question.type, questions: [question] }));
+}
+
+export interface TopicExamResult {
+  route: TopicExamRoute;
+  takenAt: Date;
+  correct: number;
+  total: number;
+  breakdown: Partial<Record<TopicExamSkill, SkillScore>>;
+}
+
+export async function saveTopicExamResult(route: TopicExamRoute, records: readonly QuizAnswerRecord[]): Promise<TopicExamResult> {
+  const firstAttempts = records.filter((record) => !record.isRetry);
+  const result: TopicExamResult = {
+    route,
+    takenAt: new Date(),
+    correct: firstAttempts.filter((record) => record.outcome === 'correct').length,
+    total: firstAttempts.length,
+    breakdown: examBreakdown(firstAttempts),
+  };
+  const db = await getDatabase();
+  await db.runAsync(
+    'INSERT INTO topic_exam_result (route, taken_at, correct, total, breakdown_json) VALUES (?, ?, ?, ?, ?)',
+    route,
+    result.takenAt.getTime(),
+    result.correct,
+    result.total,
+    JSON.stringify(result.breakdown),
+  );
+  return result;
+}
+
+interface ResultRow {
+  route: string;
+  taken_at: number;
+  correct: number;
+  total: number;
+  breakdown_json: string;
+}
+
+/** JSON dökümü tip sınırında daraltılır: bozuk satır boş döküm olur, ekran çökmez. */
+function parseBreakdown(json: string): Partial<Record<TopicExamSkill, SkillScore>> {
+  try {
+    const parsed: unknown = JSON.parse(json);
+    if (typeof parsed !== 'object' || parsed === null) return {};
+    const out: Partial<Record<TopicExamSkill, SkillScore>> = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === 'object' && value !== null && 'correct' in value && 'total' in value) {
+        const { correct, total } = value as { correct: unknown; total: unknown };
+        if (typeof correct === 'number' && typeof total === 'number') out[key as TopicExamSkill] = { correct, total };
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+const toResult = (row: ResultRow): TopicExamResult => ({
+  route: row.route as TopicExamRoute,
+  takenAt: toDate(row.taken_at),
+  correct: row.correct,
+  total: row.total,
+  breakdown: parseBreakdown(row.breakdown_json),
+});
+
+/** Kural ekranındaki giriş için: en iyi ve son sonuç (hiç girilmediyse null). */
+export async function getTopicExamStats(route: TopicExamRoute): Promise<{ best: TopicExamResult | null; last: TopicExamResult | null }> {
+  const db = await getDatabase();
+  const last = await db.getFirstAsync<ResultRow>('SELECT * FROM topic_exam_result WHERE route = ? ORDER BY taken_at DESC LIMIT 1', route);
+  const best = await db.getFirstAsync<ResultRow>(
+    'SELECT * FROM topic_exam_result WHERE route = ? AND total > 0 ORDER BY CAST(correct AS REAL) / total DESC, taken_at DESC LIMIT 1',
+    route,
+  );
+  return { best: best ? toResult(best) : null, last: last ? toResult(last) : null };
+}

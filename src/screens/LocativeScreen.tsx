@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { CaseAgreementSection } from '@components/grammar/CaseAgreementSection';
 import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
@@ -164,6 +165,7 @@ export function LocativeScreen(_props: LessonsStackScreenProps<'Locative'>) {
         <CaseAgreementSection singularCase="locative" />
 
         <GrammarTestButton route="Locative" />
+        <TopicExamButton route="Locative" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

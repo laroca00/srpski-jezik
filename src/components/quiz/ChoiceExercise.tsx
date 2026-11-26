@@ -69,6 +69,13 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
           <AudioButton wordId={word.id} audioUrl={word.audio_url} text={word.serbian} size={80} autoPlay showReplay />
         </View>
       );
+    case 'error_spot':
+      // Kelime gösterilmez: hangi cümlenin sorulduğunu ele verirdi.
+      return (
+        <View style={styles.prompt}>
+          <ScriptText style={styles.instruction}>{copy.errorSpot}</ScriptText>
+        </View>
+      );
     case 'fill_blank': {
       const [before, after] = (question.contextSentence ?? '').split('___');
       return (

@@ -36,10 +36,16 @@ export interface SessionState {
   combo: number;
   maxCombo: number;
   status: SessionStatus;
+  /**
+   * Yanlış soru kuyruğun sonuna yeniden eklenir mi. Konu sınavında hayır (Ö1): sınav
+   * ölçer, öğretmez; her soru bir kez sorulur, yanlış da "cevaplandı" sayılır.
+   */
+  retryWrong: boolean;
 }
 
-export function createSession(groups: QuizQuestionGroup[], hearts: number | null): SessionState {
+export function createSession(groups: QuizQuestionGroup[], hearts: number | null, { retryWrong = true }: { retryWrong?: boolean } = {}): SessionState {
   return {
+    retryWrong,
     items: groups.map((group, index) => ({ key: `item_${index}`, group, isRetry: false })),
     position: 0,
     goal: groups.length,
@@ -88,6 +94,16 @@ export function answerCurrent(state: SessionState, correct: boolean): SessionSta
       clearedKeys: state.clearedKeys.includes(item.key) ? state.clearedKeys : [...state.clearedKeys, item.key],
       combo,
       maxCombo: Math.max(state.maxCombo, combo),
+    };
+  }
+
+  if (!state.retryWrong) {
+    return {
+      ...state,
+      firstTry,
+      clearedKeys: state.clearedKeys.includes(item.key) ? state.clearedKeys : [...state.clearedKeys, item.key],
+      mistakes: state.mistakes + 1,
+      combo: 0,
     };
   }
 

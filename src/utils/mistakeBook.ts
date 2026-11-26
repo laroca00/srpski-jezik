@@ -83,6 +83,8 @@ const TOPIC_OF_TYPE: Record<QuizQuestionType, MistakeTopic | null> = {
   gender: 'gender',
   adjective: 'adjective',
   accusative: 'accusative',
+  // Konu sınavının hata bulma sorusu üç hâlden birinde olabilir; tipten konu çıkmaz (Ö7'de hâl etiketiyle).
+  error_spot: null,
   past_tense: 'past_tense',
   locative: 'locative',
   genitive: 'genitive',
