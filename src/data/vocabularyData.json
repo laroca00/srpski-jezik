@@ -207,7 +207,7 @@
       "color": "#6E5A44",
       "description_tr": "Odalar, eşyalar ve komşular",
       "description_en": "Rooms, household things and neighbours",
-      "wordCount": 20
+      "wordCount": 24
     },
     {
       "id": "animals",
@@ -218,7 +218,7 @@
       "color": "#7A5B2E",
       "description_tr": "Evcil, çiftlik ve vahşi hayvanlar",
       "description_en": "Pets, farm animals and wild animals",
-      "wordCount": 20
+      "wordCount": 24
     },
     {
       "id": "nature",
@@ -229,7 +229,7 @@
       "color": "#3E6B4A",
       "description_tr": "Orman, dağ, deniz kıyısı",
       "description_en": "Forest, mountains and the seaside",
-      "wordCount": 20
+      "wordCount": 24
     },
     {
       "id": "countries",
@@ -240,7 +240,7 @@
       "color": "#3B5878",
       "description_tr": "Ülkeler, şehirler, milliyetler",
       "description_en": "Countries, cities and nationalities",
-      "wordCount": 20
+      "wordCount": 24
     },
     {
       "id": "freetime",
@@ -251,7 +251,7 @@
       "color": "#8A4E5C",
       "description_tr": "Spor, müzik, eğlence",
       "description_en": "Sport, music and going out",
-      "wordCount": 20
+      "wordCount": 24
     },
     {
       "id": "city",
@@ -262,7 +262,7 @@
       "color": "#4F5B66",
       "description_tr": "Taşıtlar, sokaklar, binalar",
       "description_en": "Vehicles, streets and buildings",
-      "wordCount": 20
+      "wordCount": 24
     },
     {
       "id": "counting",
@@ -940,6 +940,10 @@
     { "id": "home_018", "serbian": "Šporet", "turkish": "Ocak", "english": "Stove; cooker", "pronunciation": "ˈʃporet", "exampleSerbianFull": "Supa je na šporetu.", "exampleTurkishFull": "Çorba ocakta.", "exampleEnglishFull": "The soup is on the stove.", "category": "home", "level": "A1", "difficulty": 2, "tags": ["noun", "kitchen"] },
     { "id": "home_019", "serbian": "Komšija", "turkish": "Komşu", "english": "Neighbour", "pronunciation": "ˈkomʃija", "exampleSerbianFull": "Moj komšija je ljubazan.", "exampleTurkishFull": "Komşum nazik.", "exampleEnglishFull": "My neighbour is kind.", "category": "home", "level": "A1", "difficulty": 1, "tags": ["noun", "person"] },
     { "id": "home_020", "serbian": "Adresa", "turkish": "Adres", "english": "Address", "pronunciation": "aˈdresa", "exampleSerbianFull": "Koja je tvoja adresa?", "exampleTurkishFull": "Adresin ne?", "exampleEnglishFull": "What is your address?", "category": "home", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "home_021", "serbian": "Toalet", "turkish": "Tuvalet", "english": "Toilet", "pronunciation": "ˈtoalet", "exampleSerbianFull": "Izvinite, gde je toalet?", "exampleTurkishFull": "Affedersiniz, tuvalet nerede?", "exampleEnglishFull": "Excuse me, where is the toilet?", "category": "home", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "home_022", "serbian": "Ograda", "turkish": "Çit; parmaklık", "english": "Fence", "pronunciation": "ˈɔɡrada", "exampleSerbianFull": "Oko kuće je visoka ograda.", "exampleTurkishFull": "Evin etrafında yüksek bir çit var.", "exampleEnglishFull": "There is a high fence around the house.", "category": "home", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "home_023", "serbian": "Ćilim", "turkish": "Kilim", "english": "Woven rug", "pronunciation": "ˈtɕilim", "exampleSerbianFull": "Baka ima stari ćilim.", "exampleTurkishFull": "Büyükannemin eski bir kilimi var.", "exampleEnglishFull": "Grandma has an old woven rug.", "category": "home", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "home_024", "serbian": "Komšinica", "turkish": "Komşu (kadın)", "english": "Neighbour (woman)", "pronunciation": "ˈkɔmʃinitsa", "exampleSerbianFull": "Naša komšinica je veoma ljubazna.", "exampleTurkishFull": "Komşumuz (kadın) çok nazik.", "exampleEnglishFull": "Our neighbour is very kind.", "category": "home", "level": "A1", "difficulty": 1, "tags": ["noun", "person"] },
     { "id": "animals_001", "serbian": "Pas", "turkish": "Köpek", "english": "Dog", "pronunciation": "pas", "exampleSerbianFull": "Imam psa.", "exampleTurkishFull": "Bir köpeğim var.", "exampleEnglishFull": "I have a dog.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
     { "id": "animals_002", "serbian": "Mačka", "turkish": "Kedi", "english": "Cat", "pronunciation": "ˈmatʃka", "exampleSerbianFull": "Mačka spava na kauču.", "exampleTurkishFull": "Kedi kanepede uyuyor.", "exampleEnglishFull": "The cat is sleeping on the sofa.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
     { "id": "animals_003", "serbian": "Ptica", "turkish": "Kuş", "english": "Bird", "pronunciation": "ˈptitsa", "exampleSerbianFull": "Ptica peva u vrtu.", "exampleTurkishFull": "Kuş bahçede ötüyor.", "exampleEnglishFull": "A bird is singing in the garden.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
@@ -960,6 +964,10 @@
     { "id": "animals_018", "serbian": "Lav", "turkish": "Aslan", "english": "Lion", "pronunciation": "laʋ", "exampleSerbianFull": "Lav spava ceo dan.", "exampleTurkishFull": "Aslan bütün gün uyur.", "exampleEnglishFull": "The lion sleeps all day.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
     { "id": "animals_019", "serbian": "Majmun", "turkish": "Maymun", "english": "Monkey", "pronunciation": "ˈmajmun", "exampleSerbianFull": "Majmun jede bananu.", "exampleTurkishFull": "Maymun muz yiyor.", "exampleEnglishFull": "The monkey is eating a banana.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
     { "id": "animals_020", "serbian": "Životinja", "turkish": "Hayvan", "english": "Animal", "pronunciation": "ʒiˈʋotiɲa", "exampleSerbianFull": "Koja je tvoja omiljena životinja?", "exampleTurkishFull": "En sevdiğin hayvan hangisi?", "exampleEnglishFull": "What is your favourite animal?", "category": "animals", "level": "A1", "difficulty": 2, "tags": ["noun", "animal"] },
+    { "id": "animals_021", "serbian": "Koza", "turkish": "Keçi", "english": "Goat", "pronunciation": "ˈkɔza", "exampleSerbianFull": "Deda ima kozu i kravu.", "exampleTurkishFull": "Dedemin bir keçisi ve bir ineği var.", "exampleEnglishFull": "Grandpa has a goat and a cow.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
+    { "id": "animals_022", "serbian": "Veverica", "turkish": "Sincap", "english": "Squirrel", "pronunciation": "ˈvɛvɛritsa", "exampleSerbianFull": "Veverica je na drvetu.", "exampleTurkishFull": "Sincap ağacın üstünde.", "exampleEnglishFull": "The squirrel is in the tree.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
+    { "id": "animals_023", "serbian": "Tigar", "turkish": "Kaplan", "english": "Tiger", "pronunciation": "ˈtiɡar", "exampleSerbianFull": "U zoološkom vrtu vidimo tigra.", "exampleTurkishFull": "Hayvanat bahçesinde bir kaplan görüyoruz.", "exampleEnglishFull": "We see a tiger at the zoo.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
+    { "id": "animals_024", "serbian": "Žirafa", "turkish": "Zürafa", "english": "Giraffe", "pronunciation": "ʒiˈrafa", "exampleSerbianFull": "Žirafa ima dug vrat.", "exampleTurkishFull": "Zürafanın uzun bir boynu var.", "exampleEnglishFull": "A giraffe has a long neck.", "category": "animals", "level": "A1", "difficulty": 1, "tags": ["noun", "animal"] },
     { "id": "nature_001", "serbian": "Drvo", "turkish": "Ağaç", "english": "Tree", "pronunciation": "ˈdr̩ʋo", "exampleSerbianFull": "Ptica je na drvetu.", "exampleTurkishFull": "Kuş ağaçta.", "exampleEnglishFull": "The bird is in the tree.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun"] },
     { "id": "nature_002", "serbian": "Cvet", "turkish": "Çiçek", "english": "Flower", "pronunciation": "tsʋet", "exampleSerbianFull": "Ovaj cvet lepo miriše.", "exampleTurkishFull": "Bu çiçek güzel kokuyor.", "exampleEnglishFull": "This flower smells nice.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun"] },
     { "id": "nature_003", "serbian": "Šuma", "turkish": "Orman", "english": "Forest", "pronunciation": "ˈʃuma", "exampleSerbianFull": "Šetamo u šumi.", "exampleTurkishFull": "Ormanda yürüyoruz.", "exampleEnglishFull": "We walk in the forest.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun", "place"] },
@@ -980,6 +988,10 @@
     { "id": "nature_018", "serbian": "Zemlja", "turkish": "Toprak; yeryüzü", "english": "Earth; soil", "pronunciation": "ˈzemʎa", "exampleSerbianFull": "Zemlja je mokra posle kiše.", "exampleTurkishFull": "Yağmurdan sonra toprak ıslak.", "exampleEnglishFull": "The soil is wet after the rain.", "category": "nature", "level": "A1", "difficulty": 2, "tags": ["noun"] },
     { "id": "nature_019", "serbian": "Vatra", "turkish": "Ateş", "english": "Fire", "pronunciation": "ˈʋatra", "exampleSerbianFull": "Sedimo pored vatre.", "exampleTurkishFull": "Ateşin yanında oturuyoruz.", "exampleEnglishFull": "We are sitting by the fire.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun"] },
     { "id": "nature_020", "serbian": "Cveće", "turkish": "Çiçekler", "english": "Flowers", "pronunciation": "ˈtsʋetɕe", "exampleSerbianFull": "Kupujem cveće za mamu.", "exampleTurkishFull": "Annem için çiçek alıyorum.", "exampleEnglishFull": "I’m buying flowers for Mum.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "nature_021", "serbian": "Mesečina", "turkish": "Ay ışığı", "english": "Moonlight", "pronunciation": "ˈmɛsɛtʃina", "exampleSerbianFull": "Noću je jezero lepo na mesečini.", "exampleTurkishFull": "Gece göl ay ışığında güzel.", "exampleEnglishFull": "At night the lake is beautiful in the moonlight.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "nature_022", "serbian": "Uvala", "turkish": "Koy (deniz)", "english": "Cove; bay", "pronunciation": "ˈuvala", "exampleSerbianFull": "Plivamo u maloj uvali.", "exampleTurkishFull": "Küçük bir koyda yüzüyoruz.", "exampleEnglishFull": "We swim in a small cove.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "nature_023", "serbian": "Stena", "turkish": "Kaya", "english": "Rock; cliff", "pronunciation": "ˈstɛna", "exampleSerbianFull": "Na steni sedi ptica.", "exampleTurkishFull": "Kayanın üstünde bir kuş oturuyor.", "exampleEnglishFull": "A bird is sitting on the rock.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "nature_024", "serbian": "Žbun", "turkish": "Çalı", "english": "Bush", "pronunciation": "ʒbun", "exampleSerbianFull": "Mačka spava ispod žbuna.", "exampleTurkishFull": "Kedi çalının altında uyuyor.", "exampleEnglishFull": "The cat is sleeping under the bush.", "category": "nature", "level": "A1", "difficulty": 1, "tags": ["noun"] },
     { "id": "countries_001", "serbian": "Srbija", "turkish": "Sırbistan", "english": "Serbia", "pronunciation": "ˈsr̩bija", "exampleSerbianFull": "Živim u Srbiji.", "exampleTurkishFull": "Sırbistan’da yaşıyorum.", "exampleEnglishFull": "I live in Serbia.", "category": "countries", "level": "A1", "difficulty": 1, "tags": ["noun", "place", "proper"] },
     { "id": "countries_002", "serbian": "Turska", "turkish": "Türkiye", "english": "Turkey", "pronunciation": "ˈturska", "exampleSerbianFull": "Ja sam iz Turske.", "exampleTurkishFull": "Ben Türkiye’denim.", "exampleEnglishFull": "I am from Turkey.", "category": "countries", "level": "A1", "difficulty": 1, "tags": ["noun", "place", "proper"] },
     { "id": "countries_003", "serbian": "Engleska", "turkish": "İngiltere", "english": "England", "pronunciation": "ˈeŋgleska", "exampleSerbianFull": "Ona radi u Engleskoj.", "exampleTurkishFull": "O, İngiltere’de çalışıyor.", "exampleEnglishFull": "She works in England.", "category": "countries", "level": "A1", "difficulty": 1, "tags": ["noun", "place", "proper"] },
@@ -1000,6 +1012,10 @@
     { "id": "countries_018", "serbian": "Srbin", "turkish": "Sırp (erkek)", "english": "Serb (man)", "pronunciation": "ˈsr̩bin", "exampleSerbianFull": "On je Srbin iz Niša.", "exampleTurkishFull": "O, Nişli bir Sırp.", "exampleEnglishFull": "He is a Serb from Niš.", "category": "countries", "level": "A1", "difficulty": 2, "tags": ["noun", "person"] },
     { "id": "countries_019", "serbian": "Turčin", "turkish": "Türk (erkek)", "english": "Turkish man", "pronunciation": "ˈturtʃin", "exampleSerbianFull": "Moj prijatelj je Turčin.", "exampleTurkishFull": "Arkadaşım Türk.", "exampleEnglishFull": "My friend is Turkish.", "category": "countries", "level": "A1", "difficulty": 2, "tags": ["noun", "person"] },
     { "id": "countries_020", "serbian": "Stranac", "turkish": "Yabancı", "english": "Foreigner", "pronunciation": "ˈstranats", "exampleSerbianFull": "Ja sam stranac ovde.", "exampleTurkishFull": "Ben burada yabancıyım.", "exampleEnglishFull": "I am a foreigner here.", "category": "countries", "level": "A1", "difficulty": 2, "tags": ["noun", "person"] },
+    { "id": "countries_021", "serbian": "Španija", "turkish": "İspanya", "english": "Spain", "pronunciation": "ˈʃpanija", "exampleSerbianFull": "Leto provodimo u Španiji.", "exampleTurkishFull": "Yazı İspanya'da geçiriyoruz.", "exampleEnglishFull": "We spend the summer in Spain.", "category": "countries", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "countries_022", "serbian": "Austrija", "turkish": "Avusturya", "english": "Austria", "pronunciation": "ˈaustrija", "exampleSerbianFull": "Moj brat radi u Austriji.", "exampleTurkishFull": "Erkek kardeşim Avusturya'da çalışıyor.", "exampleEnglishFull": "My brother works in Austria.", "category": "countries", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "countries_023", "serbian": "Srpkinja", "turkish": "Sırp (kadın)", "english": "Serbian woman", "pronunciation": "ˈsrpkiɲa", "exampleSerbianFull": "Ana je Srpkinja iz Beograda.", "exampleTurkishFull": "Ana Belgradlı bir Sırp.", "exampleEnglishFull": "Ana is a Serbian woman from Belgrade.", "category": "countries", "level": "A1", "difficulty": 1, "tags": ["noun", "person"] },
+    { "id": "countries_024", "serbian": "Turkinja", "turkish": "Türk (kadın)", "english": "Turkish woman", "pronunciation": "ˈturkiɲa", "exampleSerbianFull": "Moja prijateljica je Turkinja.", "exampleTurkishFull": "Arkadaşım Türk.", "exampleEnglishFull": "My friend is a Turkish woman.", "category": "countries", "level": "A1", "difficulty": 1, "tags": ["noun", "person"] },
     { "id": "freetime_001", "serbian": "Fudbal", "turkish": "Futbol", "english": "Football", "pronunciation": "ˈfudbal", "exampleSerbianFull": "Igramo fudbal u parku.", "exampleTurkishFull": "Parkta futbol oynuyoruz.", "exampleEnglishFull": "We play football in the park.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun", "leisure"] },
     { "id": "freetime_002", "serbian": "Košarka", "turkish": "Basketbol", "english": "Basketball", "pronunciation": "ˈkɔʃarka", "exampleSerbianFull": "Srbija je dobra u košarci.", "exampleTurkishFull": "Sırbistan basketbolda iyi.", "exampleEnglishFull": "Serbia is good at basketball.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun", "leisure"] },
     { "id": "freetime_003", "serbian": "Muzika", "turkish": "Müzik", "english": "Music", "pronunciation": "ˈmuzika", "exampleSerbianFull": "Volim da slušam muziku.", "exampleTurkishFull": "Müzik dinlemeyi severim.", "exampleEnglishFull": "I like listening to music.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun", "leisure"] },
@@ -1020,6 +1036,10 @@
     { "id": "freetime_018", "serbian": "Rođendan", "turkish": "Doğum günü", "english": "Birthday", "pronunciation": "ˈrɔdʑendan", "exampleSerbianFull": "Danas je moj rođendan.", "exampleTurkishFull": "Bugün benim doğum günüm.", "exampleEnglishFull": "Today is my birthday.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun", "leisure"] },
     { "id": "freetime_019", "serbian": "Poklon", "turkish": "Hediye", "english": "Present; gift", "pronunciation": "ˈpɔklon", "exampleSerbianFull": "Ovo je poklon za tebe.", "exampleTurkishFull": "Bu senin için bir hediye.", "exampleEnglishFull": "This is a present for you.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun", "leisure"] },
     { "id": "freetime_020", "serbian": "Žurka", "turkish": "Parti", "english": "Party", "pronunciation": "ˈʒurka", "exampleSerbianFull": "U petak je žurka kod Ane.", "exampleTurkishFull": "Cuma günü Ana’larda parti var.", "exampleEnglishFull": "There’s a party at Ana’s on Friday.", "category": "freetime", "level": "A1", "difficulty": 2, "tags": ["noun", "leisure"] },
+    { "id": "freetime_021", "serbian": "Tenis", "turkish": "Tenis", "english": "Tennis", "pronunciation": "ˈtɛnis", "exampleSerbianFull": "Igram tenis subotom.", "exampleTurkishFull": "Cumartesileri tenis oynarım.", "exampleEnglishFull": "I play tennis on Saturdays.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "freetime_022", "serbian": "Piknik", "turkish": "Piknik", "english": "Picnic", "pronunciation": "ˈpiknik", "exampleSerbianFull": "U nedelju idemo na piknik.", "exampleTurkishFull": "Pazar günü pikniğe gidiyoruz.", "exampleEnglishFull": "On Sunday we are going on a picnic.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "freetime_023", "serbian": "Festival", "turkish": "Festival", "english": "Festival", "pronunciation": "fɛstiˈval", "exampleSerbianFull": "Leti je u gradu muzički festival.", "exampleTurkishFull": "Yazın şehirde bir müzik festivali var.", "exampleEnglishFull": "In summer there is a music festival in town.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "freetime_024", "serbian": "Balon", "turkish": "Balon", "english": "Balloon", "pronunciation": "ˈbalɔn", "exampleSerbianFull": "Dete ima crven balon.", "exampleTurkishFull": "Çocuğun kırmızı bir balonu var.", "exampleEnglishFull": "The child has a red balloon.", "category": "freetime", "level": "A1", "difficulty": 1, "tags": ["noun"] },
     { "id": "city_001", "serbian": "Tramvaj", "turkish": "Tramvay", "english": "Tram", "pronunciation": "ˈtramʋaj", "exampleSerbianFull": "Idem na posao tramvajem.", "exampleTurkishFull": "İşe tramvayla gidiyorum.", "exampleEnglishFull": "I go to work by tram.", "category": "city", "level": "A1", "difficulty": 1, "tags": ["noun", "transport"] },
     { "id": "city_002", "serbian": "Taksi", "turkish": "Taksi", "english": "Taxi", "pronunciation": "ˈtaksi", "exampleSerbianFull": "Zovem taksi.", "exampleTurkishFull": "Taksi çağırıyorum.", "exampleEnglishFull": "I’m calling a taxi.", "category": "city", "level": "A1", "difficulty": 1, "tags": ["noun", "transport"] },
     { "id": "city_003", "serbian": "Bicikl", "turkish": "Bisiklet", "english": "Bicycle; bike", "pronunciation": "ˈbitsikl", "exampleSerbianFull": "Vozim bicikl svaki dan.", "exampleTurkishFull": "Her gün bisiklete biniyorum.", "exampleEnglishFull": "I ride a bike every day.", "category": "city", "level": "A1", "difficulty": 1, "tags": ["noun", "transport"] },
@@ -1040,6 +1060,10 @@
     { "id": "city_018", "serbian": "Put", "turkish": "Yol", "english": "Road; way", "pronunciation": "put", "exampleSerbianFull": "Put do sela je dug.", "exampleTurkishFull": "Köye giden yol uzun.", "exampleEnglishFull": "The road to the village is long.", "category": "city", "level": "A1", "difficulty": 1, "tags": ["noun", "direction"] },
     { "id": "city_019", "serbian": "Gužva", "turkish": "Kalabalık", "english": "Crowd; traffic jam", "pronunciation": "ˈguʒʋa", "exampleSerbianFull": "U centru je velika gužva.", "exampleTurkishFull": "Merkezde büyük kalabalık var.", "exampleEnglishFull": "There’s a big crowd in the centre.", "category": "city", "level": "A1", "difficulty": 2, "tags": ["noun"] },
     { "id": "city_020", "serbian": "Sedište", "turkish": "Koltuk", "english": "Seat", "pronunciation": "ˈsediʃte", "exampleSerbianFull": "Da li je ovo sedište slobodno?", "exampleTurkishFull": "Bu koltuk boş mu?", "exampleEnglishFull": "Is this seat free?", "category": "city", "level": "A1", "difficulty": 2, "tags": ["noun"] },
+    { "id": "city_021", "serbian": "Čamac", "turkish": "Kayık", "english": "Boat (small)", "pronunciation": "ˈtʃamats", "exampleSerbianFull": "Na reci je mali čamac.", "exampleTurkishFull": "Nehirde küçük bir kayık var.", "exampleEnglishFull": "There is a small boat on the river.", "category": "city", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "city_022", "serbian": "Stadion", "turkish": "Stadyum", "english": "Stadium", "pronunciation": "ˈstadiɔn", "exampleSerbianFull": "Utakmica je na stadionu.", "exampleTurkishFull": "Maç stadyumda.", "exampleEnglishFull": "The match is at the stadium.", "category": "city", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "city_023", "serbian": "Kiosk", "turkish": "Büfe", "english": "Kiosk", "pronunciation": "ˈkiɔsk", "exampleSerbianFull": "Kupujem novine na kiosku.", "exampleTurkishFull": "Gazeteyi büfeden alıyorum.", "exampleEnglishFull": "I buy the paper at the kiosk.", "category": "city", "level": "A1", "difficulty": 1, "tags": ["noun"] },
+    { "id": "city_024", "serbian": "Fontana", "turkish": "Fıskiye; süs havuzu", "english": "Fountain", "pronunciation": "fɔnˈtana", "exampleSerbianFull": "Čekam te kod fontane.", "exampleTurkishFull": "Seni fıskiyenin yanında bekliyorum.", "exampleEnglishFull": "I'm waiting for you by the fountain.", "category": "city", "level": "A1", "difficulty": 1, "tags": ["noun"] },
 
     { "id": "counting_001", "serbian": "Jedanaest", "turkish": "On bir", "english": "Eleven", "pronunciation": "ˈjɛdanaɛst", "exampleSerbianFull": "Imam jedanaest godina.", "exampleTurkishFull": "On bir yaşındayım.", "exampleEnglishFull": "I am eleven years old.", "category": "counting", "level": "A1", "difficulty": 1, "tags": ["number", "cardinal"] },
     { "id": "counting_002", "serbian": "Dvanaest", "turkish": "On iki", "english": "Twelve", "pronunciation": "ˈdʋanaɛst", "exampleSerbianFull": "Ručak je u dvanaest.", "exampleTurkishFull": "Öğle yemeği on ikide.", "exampleEnglishFull": "Lunch is at twelve.", "category": "counting", "level": "A1", "difficulty": 1, "tags": ["number", "cardinal"] },

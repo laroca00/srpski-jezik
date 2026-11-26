@@ -282,6 +282,13 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
 const ANIMATE_IDS = new Set([
+  'countries_024', // D1
+  'countries_023', // D1
+  'animals_024', // D1
+  'animals_023', // D1
+  'animals_022', // D1
+  'animals_021', // D1
+  'home_024', // D1
   'family_003', // Otac
   'family_004', // Roditelji
   'family_005', // Brat
@@ -325,6 +332,7 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   jobs_004: 'prodavca', // kayan a
   jobs_011: 'glumca', // kayan a
   jobs_014: 'policajca', // kayan a
+  animals_023: 'tigra', // kayan a + canlı: tigar → tigra
   jobs_026: 'vatrogasca', // kayan a (26 Kasım, D1: kural *vatrogasaca veriyordu)
   animals_001: 'psa', // kayan a: pas → psa
   countries_020: 'stranca', // kayan a
@@ -418,6 +426,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   errands_005: 'ličnoj karti', // sıfat da çekilir
   feelings_007: 'poljupcu', // kayan a + b → p (poljubac)
   directions_009: 'kilometru', // kayan a: kilometar → kilometra
+  animals_023: 'tigru', // kayan a: tigar → tigra
   directions_010: 'metru', // kayan a: metar → metra
   routine_008: 'češlju', // kayan a: češalj → češlja
 };
@@ -483,6 +492,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   errands_005: 'lične karte', // sıfat da çekilir
   feelings_007: 'poljupca', // kayan a + b → p
   directions_009: 'kilometra', // kayan a: kilometar → kilometra
+  animals_023: 'tigra', // kayan a: tigar → tigra
   directions_010: 'metra', // kayan a: metar → metra
   routine_008: 'češlja', // kayan a: češalj → češlja
 };
@@ -555,6 +565,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   errands_005: 'ličnom kartom', // sıfat da çekilir
   feelings_007: 'poljupcem', // kayan a + b → p
   directions_009: 'kilometrom', // kayan a: kilometar → kilometra
+  animals_023: 'tigrom', // kayan a: tigar → tigra
   directions_010: 'metrom', // kayan a: metar → metra
   routine_008: 'češljem', // kayan a + yumuşak gövde: češlj-em
 };

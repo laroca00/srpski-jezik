@@ -11,7 +11,7 @@ import type { Lesson } from '@/types/lesson';
  * olan ünitelere uygulanır, madde bitince son üniteye çekilir (geçici izin
  * listesi yerine tek sınır).
  */
-const D1_DONE_THROUGH_UNIT = 13;
+const D1_DONE_THROUGH_UNIT = 16;
 
 /** Ders dışı ama diyalogda kaçınılmaz küçük sözcükler: bağlaçlar (a, i) ve özne zamirleri (u2 çekim dersinde tablo hâlinde). */
 const FUNCTION_WORDS = new Set(['a', 'i', 'ja', 'ti', 'on', 'ona', 'ono', 'mi', 'vi', 'oni', 'one']);
@@ -19,9 +19,13 @@ const FUNCTION_WORDS = new Set(['a', 'i', 'ja', 'ti', 'on', 'ona', 'ono', 'mi', 
  * Dilbilgisi dersinin kendi öğrettiği küçük sözcükler: dersten sonra bilinir sayılır.
  * Lokativ dersi (u11_loc) u / na / o edatlarını ve Gde? / Kuda? karşıtlığını öğretir;
  * ondan önceki diyaloglarda "u" yok (yer "Gde je...?", "tamo", "levo" ile kuruldu).
+ * Genitiv dersi (u12_gen) od / do / iz / kod / bez kalıplarını, instrumental dersi
+ * (u13_ins) sa'yı öğretir (genitiveData, instrumentalData).
  */
 const GRAMMAR_WORDS: Partial<Record<string, readonly string[]>> = {
   Locative: ['u', 'na', 'o'],
+  Genitive: ['od', 'do', 'iz', 'kod', 'bez'],
+  Instrumental: ['sa'],
 };
 /** Diyalog kişileri. */
 const NAMES = new Set(['ana', 'marko']);

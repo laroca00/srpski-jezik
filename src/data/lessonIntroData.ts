@@ -42,6 +42,10 @@ const DOCTOR = { speakerTr: 'Doktor', speakerEn: 'Doctor' };
 const SELLER = { speakerTr: 'Satıcı', speakerEn: 'Seller' };
 const PASSERBY = { speakerTr: 'Yoldan geçen', speakerEn: 'Passer-by' };
 const TAXI_DRIVER = { speakerTr: 'Taksici', speakerEn: 'Taxi driver' };
+const NEIGHBOUR = { speakerTr: 'Komşu', speakerEn: 'Neighbour' };
+const GRANDPA = { speakerTr: 'Dede', speakerEn: 'Grandpa' };
+const BORDER_OFFICER = { speakerTr: 'Pasaport memuru', speakerEn: 'Passport officer' };
+const TRAVELLER = { speakerTr: 'Yolcu', speakerEn: 'Traveller' };
 
 const LESSON_INTROS: Record<string, LessonIntro> = {
   // u1: Merhaba ve Hoşça Kal (greetings 1-8)
@@ -925,6 +929,348 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
     ],
   },
   // 26 Kasım (07:00 turu): u46 yol tarifi dersleri kelime partisiyle birlikte yazıldı (D1 sırasının ötesinde; test girişi olan her dersi sınar).
+  // u14: Evin Odaları (home 1-7 + toalet)
+  u14_l1: {
+    introTr:
+      'Ev kelimeleri günlük hayatın tam ortasındadır. Sırpçada "soba" oda demektir, ısıtıcı değil. Bir yerin nerede olduğunu "Gde je...?" ile sorar, cevabı lokatifle verirsin: u kuhinji, u kupatilu, na terasi.',
+    introEn:
+      'Home words sit right in the middle of daily life. In Serbian "soba" means a room. You ask where a place is with "Gde je...?" and answer with the locative: u kuhinji, u kupatilu, na terasi.',
+    examples: [
+      { serbian: 'Gde je toalet? Tamo, levo.', turkish: 'Tuvalet nerede? Orada, solda.', english: 'Where is the toilet? Over there, on the left.' },
+      { serbian: 'Ana je u kuhinji.', turkish: 'Ana mutfakta.', english: 'Ana is in the kitchen.' },
+      { serbian: 'Kuća ima vrt i dvorište.', turkish: 'Evin bahçesi ve avlusu var.', english: 'The house has a garden and a yard.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, gde si?', turkish: 'Marko, neredesin?', english: 'Marko, where are you?' },
+      { ...MARKO, serbian: 'Ja sam u kupatilu.', turkish: 'Banyodayım.', english: 'I\'m in the bathroom.' },
+      { ...ANA, serbian: 'A gde je baka?', turkish: 'Peki büyükannem nerede?', english: 'And where is Grandma?' },
+      { ...MARKO, serbian: 'Baka je na terasi. Sedi i čita.', turkish: 'Büyükannem terasta. Oturuyor ve okuyor.', english: 'Grandma is on the terrace. She is sitting and reading.' },
+      { ...ANA, serbian: 'Hvala! Ja idem u vrt.', turkish: 'Teşekkürler! Ben bahçeye gidiyorum.', english: 'Thanks! I\'m going to the garden.' },
+    ],
+  },
+  // u14: Evde (home 8-14 + ograda)
+  u14_l2: {
+    introTr:
+      'Bu derste evin içindeki ve çevresindeki eşyalar var: çatı, asansör, battaniye, yastık, havlu, sabun, halı ve çit. Bu isimlerin çoğu eril ya da dişildir; "ćebe" ise -e ile biten orta cins bir isimdir.',
+    introEn:
+      'This lesson covers things in and around the house: roof, lift, blanket, pillow, towel, soap, rug and fence. Most of these nouns are masculine or feminine; "ćebe" is a neuter noun ending in -e.',
+    examples: [
+      { serbian: 'Hotel ima lift.', turkish: 'Otelde asansör var.', english: 'The hotel has a lift.' },
+      { serbian: 'Imam jastuk i ćebe.', turkish: 'Yastığım ve battaniyem var.', english: 'I have a pillow and a blanket.' },
+      { serbian: 'Peškir je u kupatilu.', turkish: 'Havlu banyoda.', english: 'The towel is in the bathroom.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, imaš peškir?', turkish: 'Marko, havlun var mı?', english: 'Marko, do you have a towel?' },
+      { ...MARKO, serbian: 'Da, peškir je u kupatilu.', turkish: 'Evet, havlu banyoda.', english: 'Yes, the towel is in the bathroom.' },
+      { ...ANA, serbian: 'A sapun?', turkish: 'Ya sabun?', english: 'And the soap?' },
+      { ...MARKO, serbian: 'Sapun je tamo, levo.', turkish: 'Sabun orada, solda.', english: 'The soap is over there, on the left.' },
+      { ...ANA, serbian: 'Hvala! Gde je ćebe?', turkish: 'Teşekkürler! Battaniye nerede?', english: 'Thanks! Where is the blanket?' },
+      { ...MARKO, serbian: 'Ćebe i jastuk su na krevetu.', turkish: 'Battaniye ve yastık yatağın üstünde.', english: 'The blanket and the pillow are on the bed.' },
+    ],
+  },
+  // u14: Salon ve Komşular (home 15-20 + ćilim, komšinica)
+  u14_l3: {
+    introTr:
+      'Komşuluk Sırp hayatında önemlidir: kapıyı çalıp kahveye oturmak çok olağandır. Erkek komşuya "komšija", kadın komşuya "komšinica" denir. Salondaki eşyalarla lokatifi tekrar et: na kauču, na polici, na ćilimu.',
+    introEn:
+      'Neighbours matter in Serbian life: dropping in for a coffee is very common. A male neighbour is "komšija", a female neighbour is "komšinica". Practise the locative with the living room: na kauču, na polici, na ćilimu.',
+    examples: [
+      { serbian: 'Knjiga je na polici.', turkish: 'Kitap rafta.', english: 'The book is on the shelf.' },
+      { serbian: 'Deda spava na kauču.', turkish: 'Dedem kanepede uyuyor.', english: 'Grandpa is sleeping on the sofa.' },
+      { serbian: 'Komšija ima nov ćilim.', turkish: 'Komşunun yeni bir kilimi var.', english: 'The neighbour has a new rug.' },
+    ],
+    dialogue: [
+      { ...NEIGHBOUR, serbian: 'Dobar dan! Ja sam komšinica.', turkish: 'İyi günler! Ben komşunuzum.', english: 'Good afternoon! I\'m your neighbour.' },
+      { ...ANA, serbian: 'Drago mi je! Ja sam Ana. Izvolite!', turkish: 'Memnun oldum! Ben Ana. Buyurun!', english: 'Nice to meet you! I\'m Ana. Come in!' },
+      { ...NEIGHBOUR, serbian: 'Hvala. Lep ćilim!', turkish: 'Teşekkürler. Güzel kilim!', english: 'Thank you. What a lovely rug!' },
+      { ...ANA, serbian: 'Hvala, ćilim je od bake. Kafa ili čaj?', turkish: 'Teşekkürler, kilim büyükannemden. Kahve mi, çay mı?', english: 'Thanks, the rug is from my grandma. Coffee or tea?' },
+      { ...NEIGHBOUR, serbian: 'Kafa, molim.', turkish: 'Kahve, lütfen.', english: 'Coffee, please.' },
+    ],
+  },
+  // u14: Ağaçlar ve Gökyüzü (nature 1-7 + mesečina)
+  u14_l4: {
+    introTr:
+      'Sırbistan dağ, orman ve gölle dolu bir ülke; doğa kelimeleri orada hep işine yarar. "Drvo" hem ağaç hem odun demektir. Gece gökyüzünü anlatırken "zvezda" ve "mesečina" kelimelerini kullanırsın.',
+    introEn:
+      'Serbia is full of mountains, forests and lakes, so nature words always come in handy there. "Drvo" means both a tree and wood. To describe the night sky you use "zvezda" and "mesečina".',
+    examples: [
+      { serbian: 'Kuća je u šumi.', turkish: 'Ev ormanda.', english: 'The house is in the forest.' },
+      { serbian: 'Danas je nebo plavo.', turkish: 'Bugün gökyüzü mavi.', english: 'Today the sky is blue.' },
+      { serbian: 'Jezero je lepo na mesečini.', turkish: 'Göl ay ışığında güzel.', english: 'The lake is beautiful in the moonlight.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde si?', turkish: 'Ana, neredesin?', english: 'Ana, where are you?' },
+      { ...ANA, serbian: 'Ja sam na planini, u šumi.', turkish: 'Dağdayım, ormanda.', english: 'I\'m in the mountains, in the forest.' },
+      { ...MARKO, serbian: 'Kakvo je vreme?', turkish: 'Hava nasıl?', english: 'What\'s the weather like?' },
+      { ...ANA, serbian: 'Sunčano. Nebo je plavo i jezero je lepo.', turkish: 'Güneşli. Gökyüzü mavi, göl de çok güzel.', english: 'Sunny. The sky is blue and the lake is beautiful.' },
+      { ...MARKO, serbian: 'Lepo! Vidimo se!', turkish: 'Ne güzel! Görüşürüz!', english: 'Lovely! See you!' },
+    ],
+  },
+  // u14: Deniz Kıyısında (nature 8-14 + uvala)
+  u14_l5: {
+    introTr:
+      'Sırbistan\'ın denizi yok ama Sırplar yazın Karadağ ve Yunanistan kıyılarına gider. Plajda "pesak" kum, "kamen" taş demektir. "Na plaži" ve "u uvali" lokatifle kurulur.',
+    introEn:
+      'Serbia has no sea, but in summer Serbs head to the coasts of Montenegro and Greece. On the beach "pesak" is sand and "kamen" is stone. "Na plaži" and "u uvali" use the locative.',
+    examples: [
+      { serbian: 'Plivamo u uvali.', turkish: 'Koyda yüzüyoruz.', english: 'We swim in the cove.' },
+      { serbian: 'Na plaži je pesak, ne kamen.', turkish: 'Plajda kum var, taş değil.', english: 'The beach has sand, not stones.' },
+      { serbian: 'Ostrvo je malo.', turkish: 'Ada küçük.', english: 'The island is small.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, ideš na plažu?', turkish: 'Ana, plaja gidiyor musun?', english: 'Ana, are you going to the beach?' },
+      { ...ANA, serbian: 'Da! Plaža je lepa, ima pesak.', turkish: 'Evet! Plaj güzel, kumu var.', english: 'Yes! The beach is nice, it has sand.' },
+      { ...MARKO, serbian: 'Ja volim uvalu. Tamo je more toplo.', turkish: 'Ben koyu severim. Orada deniz sıcak.', english: 'I like the cove. The sea is warm there.' },
+      { ...ANA, serbian: 'Dobro, idemo u uvalu!', turkish: 'Tamam, koya gidelim!', english: 'OK, let\'s go to the cove!' },
+    ],
+  },
+  // u14: Kırda (nature 15-20 + stena, žbun)
+  u14_l6: {
+    introTr:
+      'Kır kelimeleri köy hayatını anlatır. "Cveće" toplu bir isimdir: tek çiçek "cvet", çiçekler genel olarak "cveće". "Vazduh" soluduğumuz havadır, hava durumu ise "vreme".',
+    introEn:
+      'Countryside words describe village life. "Cveće" is a collective noun: one flower is "cvet", flowers in general are "cveće". "Vazduh" is the air we breathe, while the weather is "vreme".',
+    examples: [
+      { serbian: 'Deda radi u polju.', turkish: 'Dedem tarlada çalışıyor.', english: 'Grandpa is working in the field.' },
+      { serbian: 'Na brdu je hladno.', turkish: 'Tepede hava soğuk.', english: 'It\'s cold on the hill.' },
+      { serbian: 'Baka voli cveće.', turkish: 'Büyükannem çiçekleri sever.', english: 'Grandma loves flowers.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Deda, gde si?', turkish: 'Dede, neredesin?', english: 'Grandpa, where are you?' },
+      { ...GRANDPA, serbian: 'Ovde sam, u polju.', turkish: 'Buradayım, tarladayım.', english: 'I\'m here, in the field.' },
+      { ...ANA, serbian: 'Šta radiš?', turkish: 'Ne yapıyorsun?', english: 'What are you doing?' },
+      { ...GRANDPA, serbian: 'Pravim vatru. Vazduh je hladan.', turkish: 'Ateş yakıyorum. Hava soğuk.', english: 'I\'m making a fire. The air is cold.' },
+      { ...ANA, serbian: 'Ja idem u vrt, tamo je cveće.', turkish: 'Ben bahçeye gidiyorum, orada çiçekler var.', english: 'I\'m going to the garden, there are flowers there.' },
+    ],
+  },
+  // u15: Evde ve Çiftlikte (animals 1-7 + koza)
+  u15_l1: {
+    introTr:
+      'Çiftlik hayvanları Sırp köy hayatının bir parçasıdır. Canlı eril isimlerde akuzatif genitifle aynıdır: "Vidim psa", "Imam konja". Dişil hayvanlarda -a, -u olur: "Vidim kravu".',
+    introEn:
+      'Farm animals are part of village life in Serbia. With living masculine nouns the accusative looks like the genitive: "Vidim psa", "Imam konja". Feminine animals change -a to -u: "Vidim kravu".',
+    examples: [
+      { serbian: 'Imam psa i mačku.', turkish: 'Bir köpeğim ve bir kedim var.', english: 'I have a dog and a cat.' },
+      { serbian: 'Deda ima kozu i kravu.', turkish: 'Dedemin bir keçisi ve bir ineği var.', english: 'Grandpa has a goat and a cow.' },
+      { serbian: 'Ptica je na krovu.', turkish: 'Kuş çatıda.', english: 'The bird is on the roof.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Deda, imaš konja?', turkish: 'Dede, atın var mı?', english: 'Grandpa, do you have a horse?' },
+      { ...GRANDPA, serbian: 'Imam. Imam i kravu i kozu.', turkish: 'Var. Bir ineğim ve bir keçim de var.', english: 'I do. I also have a cow and a goat.' },
+      { ...ANA, serbian: 'A psa?', turkish: 'Ya köpek?', english: 'And a dog?' },
+      { ...GRANDPA, serbian: 'Da, pas je u dvorištu.', turkish: 'Evet, köpek avluda.', english: 'Yes, the dog is in the yard.' },
+      { ...ANA, serbian: 'Lepo! Idem u dvorište.', turkish: 'Ne güzel! Avluya gidiyorum.', english: 'Lovely! I\'m going to the yard.' },
+    ],
+  },
+  // u15: Ormanda (animals 8-14 + veverica)
+  u15_l2: {
+    introTr:
+      'Sırbistan\'ın ormanlarında ayı, kurt ve tilki hâlâ yaşar. "Miš" fare demektir; bilgisayar faresine de "miš" denir. Küçük hayvanları lokatifle yerleştir: "Pčela je na cvetu".',
+    introEn:
+      'Bears, wolves and foxes still live in the forests of Serbia. "Miš" is a mouse, and a computer mouse is a "miš" too. Place small animals with the locative: "Pčela je na cvetu".',
+    examples: [
+      { serbian: 'Lisica je u šumi.', turkish: 'Tilki ormanda.', english: 'The fox is in the forest.' },
+      { serbian: 'Kokoška i patka su u dvorištu.', turkish: 'Tavuk ve ördek avluda.', english: 'The hen and the duck are in the yard.' },
+      { serbian: 'Pčela je na cvetu.', turkish: 'Arı çiçeğin üstünde.', english: 'The bee is on the flower.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta vidiš?', turkish: 'Ana, ne görüyorsun?', english: 'Ana, what can you see?' },
+      { ...ANA, serbian: 'Vidim vevericu!', turkish: 'Bir sincap görüyorum!', english: 'I can see a squirrel!' },
+      { ...MARKO, serbian: 'Gde?', turkish: 'Nerede?', english: 'Where?' },
+      { ...ANA, serbian: 'Tamo, u travi.', turkish: 'Orada, çimenlerin içinde.', english: 'Over there, in the grass.' },
+      { ...MARKO, serbian: 'A ja vidim miša!', turkish: 'Ben de bir fare görüyorum!', english: 'And I can see a mouse!' },
+    ],
+  },
+  // u15: Hayvanat Bahçesinde (animals 15-20 + tigar, žirafa)
+  u15_l3: {
+    introTr:
+      'Hayvanat bahçesine Sırpçada "zoološki vrt" denir. "Životinja" genel olarak hayvan demektir. Büyük hayvanlarda da akuzatif kuralı geçerlidir: "Vidim slona, lava i tigra".',
+    introEn:
+      'A zoo is "zoološki vrt" in Serbian. "Životinja" means an animal in general. The accusative rule holds for big animals too: "Vidim slona, lava i tigra".',
+    examples: [
+      { serbian: 'Vidim slona i žirafu.', turkish: 'Bir fil ve bir zürafa görüyorum.', english: 'I can see an elephant and a giraffe.' },
+      { serbian: 'Majmun jede bananu.', turkish: 'Maymun muz yiyor.', english: 'The monkey is eating a banana.' },
+      { serbian: 'Kornjača je spora.', turkish: 'Kaplumbağa yavaştır.', english: 'The tortoise is slow.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta voliš?', turkish: 'Marko, neyi seversin?', english: 'Marko, which ones do you like?' },
+      { ...MARKO, serbian: 'Volim lava i tigra.', turkish: 'Aslanı ve kaplanı severim.', english: 'I like the lion and the tiger.' },
+      { ...ANA, serbian: 'Ja volim žirafu. Ona je lepa i velika.', turkish: 'Ben zürafayı severim. Güzel ve büyük.', english: 'I like the giraffe. She is beautiful and big.' },
+      { ...MARKO, serbian: 'A kornjača?', turkish: 'Ya kaplumbağa?', english: 'And the tortoise?' },
+      { ...ANA, serbian: 'Kornjača je mala i spora.', turkish: 'Kaplumbağa küçük ve yavaş.', english: 'The tortoise is small and slow.' },
+    ],
+  },
+  // u15: Spor ve Müzik (freetime 1-7 + tenis)
+  u15_l4: {
+    introTr:
+      'Sırbistan\'da basketbol ve futbol çok sevilir. Spor için "igrati" kullanılır: "Igram tenis"; çalgı için "svirati": "Sviram gitaru". Film ve şarkı için "gledati" ve "slušati" yeter.',
+    introEn:
+      'Basketball and football are hugely popular in Serbia. For sport you use "igrati": "Igram tenis"; for an instrument "svirati": "Sviram gitaru". For films and songs, "gledati" and "slušati" are enough.',
+    examples: [
+      { serbian: 'Marko igra fudbal.', turkish: 'Marko futbol oynuyor.', english: 'Marko plays football.' },
+      { serbian: 'Slušam muziku.', turkish: 'Müzik dinliyorum.', english: 'I\'m listening to music.' },
+      { serbian: 'Gledamo film uveče.', turkish: 'Akşam film izliyoruz.', english: 'We are watching a film in the evening.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, igraš tenis?', turkish: 'Ana, tenis oynar mısın?', english: 'Ana, do you play tennis?' },
+      { ...ANA, serbian: 'Ne, ali igram košarku.', turkish: 'Hayır, ama basketbol oynarım.', english: 'No, but I play basketball.' },
+      { ...MARKO, serbian: 'Ja volim fudbal i muziku.', turkish: 'Ben futbolu ve müziği severim.', english: 'I like football and music.' },
+      { ...ANA, serbian: 'Imaš gitaru?', turkish: 'Gitarın var mı?', english: 'Do you have a guitar?' },
+      { ...MARKO, serbian: 'Da, imam gitaru.', turkish: 'Evet, gitarım var.', english: 'Yes, I have a guitar.' },
+    ],
+  },
+  // u15: Hafta Sonu (freetime 8-14 + piknik)
+  u15_l5: {
+    introTr:
+      'Hafta sonu Sırplar geziyi, yürüyüşü ve maçı sever. Bir etkinliğe gitmek "ići na" ile söylenir: "idem na izlet", "idemo na piknik", "idem na utakmicu". Burada "na" + akuzatif gidilen yeri gösterir.',
+    introEn:
+      'At weekends Serbs love outings, walks and matches. Going to an event is "ići na": "idem na izlet", "idemo na piknik", "idem na utakmicu". Here "na" + accusative shows where you are going.',
+    examples: [
+      { serbian: 'U subotu idemo na piknik.', turkish: 'Cumartesi pikniğe gidiyoruz.', english: 'On Saturday we are going on a picnic.' },
+      { serbian: 'Ovo je fotografija iz Turske.', turkish: 'Bu, Türkiye\'den bir fotoğraf.', english: 'This is a photo from Turkey.' },
+      { serbian: 'Šetnja u parku je lepa.', turkish: 'Parkta yürüyüş güzel.', english: 'A walk in the park is nice.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta radiš u nedelju?', turkish: 'Marko, pazar günü ne yapıyorsun?', english: 'Marko, what are you doing on Sunday?' },
+      { ...MARKO, serbian: 'Idem na utakmicu. A ti?', turkish: 'Maça gidiyorum. Ya sen?', english: 'I\'m going to a match. And you?' },
+      { ...ANA, serbian: 'Ja idem na izlet, na planinu.', turkish: 'Ben geziye gidiyorum, dağa.', english: 'I\'m going on a trip, to the mountains.' },
+      { ...MARKO, serbian: 'Lepo! Imaš odmor?', turkish: 'Ne güzel! İznin mi var?', english: 'Nice! Are you on holiday?' },
+      { ...ANA, serbian: 'Da, imam odmor do petka.', turkish: 'Evet, cumaya kadar iznim var.', english: 'Yes, I\'m off until Friday.' },
+    ],
+  },
+  // u15: Kutlamalar (freetime 15-20 + festival, balon)
+  u15_l6: {
+    introTr:
+      'Doğum günü Sırpçada "rođendan"dır; kutlarken "Srećan rođendan!" denir. Partiye "žurka", hediyeye "poklon" denir. Birini davet etmek için "Dođi na žurku!" dersin.',
+    introEn:
+      'A birthday is "rođendan" in Serbian, and you say "Srećan rođendan!" to celebrate it. A party is a "žurka" and a present is a "poklon". To invite someone you say "Dođi na žurku!".',
+    examples: [
+      { serbian: 'Srećan rođendan!', turkish: 'Doğum günün kutlu olsun!', english: 'Happy birthday!' },
+      { serbian: 'Ovo je poklon. Izvolite!', turkish: 'Bu bir hediye. Buyurun!', english: 'This is a present. Here you are!' },
+      { serbian: 'U petak je koncert.', turkish: 'Cuma günü konser var.', english: 'There is a concert on Friday.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, srećan rođendan! Ovo je poklon.', turkish: 'Ana, doğum günün kutlu olsun! Bu bir hediye.', english: 'Ana, happy birthday! This is a present.' },
+      { ...ANA, serbian: 'Hvala, Marko! Uveče je žurka.', turkish: 'Teşekkürler, Marko! Akşam parti var.', english: 'Thanks, Marko! There\'s a party in the evening.' },
+      { ...MARKO, serbian: 'Gde je žurka?', turkish: 'Parti nerede?', english: 'Where is the party?' },
+      { ...ANA, serbian: 'U stanu, na terasi.', turkish: 'Evde, terasta.', english: 'At the flat, on the terrace.' },
+      { ...MARKO, serbian: 'Dobro, vidimo se uveče!', turkish: 'Tamam, akşam görüşürüz!', english: 'Great, see you in the evening!' },
+    ],
+  },
+  // u16: Ülkeler (countries 1-7 + Španija)
+  u16_l1: {
+    introTr:
+      'Ülke adlarının çoğu -ska ya da -ija ile biter ve dişildir. "Nereden" sorusu genitifle cevaplanır: "iz Srbije", "iz Turske". Bir ülkede olmak lokatiftir: "u Srbiji", "u Nemačkoj".',
+    introEn:
+      'Most country names end in -ska or -ija and are feminine. "Where from" is answered with the genitive: "iz Srbije", "iz Turske". Being in a country takes the locative: "u Srbiji", "u Nemačkoj".',
+    examples: [
+      { serbian: 'Ja sam iz Turske.', turkish: 'Ben Türkiye\'denim.', english: 'I\'m from Turkey.' },
+      { serbian: 'Marko živi u Srbiji.', turkish: 'Marko Sırbistan\'da yaşıyor.', english: 'Marko lives in Serbia.' },
+      { serbian: 'U leto idemo u Grčku.', turkish: 'Yazın Yunanistan\'a gidiyoruz.', english: 'In summer we go to Greece.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Odakle si?', turkish: 'Nerelisin?', english: 'Where are you from?' },
+      { ...ANA, serbian: 'Ja sam iz Srbije. A ti?', turkish: 'Ben Sırbistan\'danım. Ya sen?', english: 'I\'m from Serbia. And you?' },
+      { ...MARKO, serbian: 'Ja sam iz Turske, ali živim u Nemačkoj.', turkish: 'Ben Türkiye\'denim ama Almanya\'da yaşıyorum.', english: 'I\'m from Turkey, but I live in Germany.' },
+      { ...ANA, serbian: 'Lepo! Ja volim Španiju i Italiju.', turkish: 'Ne güzel! Ben İspanya\'yı ve İtalya\'yı severim.', english: 'Nice! I love Spain and Italy.' },
+      { ...MARKO, serbian: 'I ja!', turkish: 'Ben de!', english: 'Me too!' },
+    ],
+  },
+  // u16: Şehirler ve Sınırlar (countries 8-14 + Austrija)
+  u16_l2: {
+    introTr:
+      'Şehir adları da öteki isimler gibi çekilir: "u Beogradu", "u Istanbulu", "iz Beograda". "Država" hem devlet hem ülke demektir. "Evropa" Sırpçada v ile yazılır.',
+    introEn:
+      'City names decline like other nouns: "u Beogradu", "u Istanbulu", "iz Beograda". "Država" means both a state and a country. "Evropa" is spelled with a v in Serbian.',
+    examples: [
+      { serbian: 'Živim u Beogradu.', turkish: 'Belgrad\'da yaşıyorum.', english: 'I live in Belgrade.' },
+      { serbian: 'Istanbul je veliki grad.', turkish: 'İstanbul büyük bir şehir.', english: 'Istanbul is a big city.' },
+      { serbian: 'Brat radi u Austriji.', turkish: 'Erkek kardeşim Avusturya\'da çalışıyor.', english: 'My brother works in Austria.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, gde živiš?', turkish: 'Marko, nerede yaşıyorsun?', english: 'Marko, where do you live?' },
+      { ...MARKO, serbian: 'Živim u Istanbulu. A ti?', turkish: 'İstanbul\'da yaşıyorum. Ya sen?', english: 'I live in Istanbul. And you?' },
+      { ...ANA, serbian: 'Ja živim u Beogradu.', turkish: 'Ben Belgrad\'da yaşıyorum.', english: 'I live in Belgrade.' },
+      { ...MARKO, serbian: 'Beograd je lep grad!', turkish: 'Belgrad güzel bir şehir!', english: 'Belgrade is a beautiful city!' },
+      { ...ANA, serbian: 'Da, i Istanbul je lep.', turkish: 'Evet, İstanbul da güzel.', english: 'Yes, and Istanbul is beautiful too.' },
+    ],
+  },
+  // u16: Nerelisin? (countries 15-20 + Srpkinja, Turkinja)
+  u16_l3: {
+    introTr:
+      'Milliyetler cinsiyete göre değişir: erkek "Srbin", kadın "Srpkinja"; erkek "Turčin", kadın "Turkinja". Dil adları küçük harfle yazılan sıfatlardır: srpski, turski. Sınırda senden "pasoš" istenir.',
+    introEn:
+      'Nationalities change with gender: a Serbian man is "Srbin", a woman "Srpkinja"; a Turkish man is "Turčin", a woman "Turkinja". Language names are lower-case adjectives: srpski, turski. At the border you are asked for your "pasoš".',
+    examples: [
+      { serbian: 'Ana je Srpkinja.', turkish: 'Ana Sırp.', english: 'Ana is Serbian.' },
+      { serbian: 'Ja sam Turčin, a ona je Turkinja.', turkish: 'Ben Türküm, o da Türk.', english: 'I\'m a Turkish man, and she is a Turkish woman.' },
+      { serbian: 'Govorite srpski?', turkish: 'Sırpça konuşuyor musunuz?', english: 'Do you speak Serbian?' },
+    ],
+    dialogue: [
+      { ...BORDER_OFFICER, serbian: 'Dobar dan. Pasoš, molim.', turkish: 'İyi günler. Pasaport, lütfen.', english: 'Good afternoon. Passport, please.' },
+      { ...TRAVELLER, serbian: 'Izvolite.', turkish: 'Buyurun.', english: 'Here you are.' },
+      { ...BORDER_OFFICER, serbian: 'Vi ste Turčin?', turkish: 'Türk müsünüz?', english: 'Are you Turkish?' },
+      { ...TRAVELLER, serbian: 'Da, ja sam Turčin. Ali govorim srpski.', turkish: 'Evet, Türküm. Ama Sırpça konuşuyorum.', english: 'Yes, I\'m Turkish. But I speak Serbian.' },
+      { ...BORDER_OFFICER, serbian: 'Dobro. Hvala, prijatno!', turkish: 'Peki. Teşekkürler, iyi günler!', english: 'Fine. Thank you, have a nice day!' },
+    ],
+  },
+  // u16: Ulaşım (city 1-7 + čamac)
+  u16_l4: {
+    introTr:
+      'Taşıtla gitmek instrumentalle anlatılır: "idem tramvajem", "idem biciklom", "putujem avionom". Belgrad\'da tramvay ve otobüs şehrin her yerine gider. "Most" köprü, "trg" meydandır.',
+    introEn:
+      'Travelling by a vehicle uses the instrumental: "idem tramvajem", "idem biciklom", "putujem avionom". In Belgrade trams and buses go all over the city. "Most" is a bridge and "trg" is a square.',
+    examples: [
+      { serbian: 'Idem na posao biciklom.', turkish: 'İşe bisikletle gidiyorum.', english: 'I go to work by bike.' },
+      { serbian: 'Putujemo u Grčku avionom.', turkish: 'Yunanistan\'a uçakla gidiyoruz.', english: 'We are flying to Greece.' },
+      { serbian: 'Na reci je čamac.', turkish: 'Nehirde bir kayık var.', english: 'There is a boat on the river.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kako ideš u grad?', turkish: 'Ana, şehre nasıl gidiyorsun?', english: 'Ana, how do you get into town?' },
+      { ...ANA, serbian: 'Idem tramvajem. A ti?', turkish: 'Tramvayla gidiyorum. Ya sen?', english: 'I take the tram. And you?' },
+      { ...MARKO, serbian: 'Ja idem biciklom.', turkish: 'Ben bisikletle gidiyorum.', english: 'I go by bike.' },
+      { ...ANA, serbian: 'Gde se vidimo?', turkish: 'Nerede buluşuyoruz?', english: 'Where shall we meet?' },
+      { ...MARKO, serbian: 'Na trgu, kod mosta.', turkish: 'Meydanda, köprünün yanında.', english: 'On the square, by the bridge.' },
+    ],
+  },
+  // u16: Şehir Merkezinde (city 8-14 + stadion)
+  u16_l5: {
+    introTr:
+      'Şehir merkezinde yol tarif ederken bu kelimeler çok işe yarar. Bir yerin yanını "kod" + genitifle söylersin: "kod crkve", "kod stadiona". Trafiğe "saobraćaj" denir.',
+    introEn:
+      'These words help a lot when giving directions in the city centre. To say "next to" a place you use "kod" + genitive: "kod crkve", "kod stadiona". Traffic is "saobraćaj".',
+    examples: [
+      { serbian: 'Banka je u centru.', turkish: 'Banka merkezde.', english: 'The bank is in the centre.' },
+      { serbian: 'Čekam kod crkve.', turkish: 'Kilisenin yanında bekliyorum.', english: 'I\'m waiting by the church.' },
+      { serbian: 'Na raskrsnici je semafor.', turkish: 'Kavşakta trafik lambası var.', english: 'There are traffic lights at the crossroads.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Izvinite, gde je stadion?', turkish: 'Affedersiniz, stadyum nerede?', english: 'Excuse me, where is the stadium?' },
+      { ...PASSERBY, serbian: 'Pravo, i levo kod semafora.', turkish: 'Düz gidin, trafik lambasında sola dönün.', english: 'Straight on, then left at the traffic lights.' },
+      { ...ANA, serbian: 'Ima parking?', turkish: 'Otopark var mı?', english: 'Is there a car park?' },
+      { ...PASSERBY, serbian: 'Ima, kod zgrade.', turkish: 'Var, binanın yanında.', english: 'Yes, next to the building.' },
+      { ...ANA, serbian: 'Hvala!', turkish: 'Teşekkürler!', english: 'Thank you!' },
+    ],
+  },
+  // u16: Yol Tarifi (city 15-20 + kiosk, fontana)
+  u16_l6: {
+    introTr:
+      '"Ulaz" giriş, "izlaz" çıkış demektir; ikisini de kapıların üstündeki tabelalarda görürsün. "Gužva" kalabalık ya da trafik sıkışıklığıdır. Buluşma yeri için "kod" + genitif kullanılır: "kod kioska", "kod fontane".',
+    introEn:
+      '"Ulaz" means entrance and "izlaz" means exit; you will see both on signs above doors. "Gužva" is a crowd or a traffic jam. For a meeting point use "kod" + genitive: "kod kioska", "kod fontane".',
+    examples: [
+      { serbian: 'Gde je izlaz?', turkish: 'Çıkış nerede?', english: 'Where is the exit?' },
+      { serbian: 'Na putu je gužva.', turkish: 'Yolda trafik var.', english: 'There is a traffic jam on the road.' },
+      { serbian: 'Čekam kod fontane.', turkish: 'Fıskiyenin yanında bekliyorum.', english: 'I\'m waiting by the fountain.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde si?', turkish: 'Ana, neredesin?', english: 'Ana, where are you?' },
+      { ...ANA, serbian: 'Ja sam kod kioska, na trotoaru.', turkish: 'Büfenin yanındayım, kaldırımda.', english: 'I\'m by the kiosk, on the pavement.' },
+      { ...MARKO, serbian: 'A gde je kiosk?', turkish: 'Peki büfe nerede?', english: 'And where is the kiosk?' },
+      { ...ANA, serbian: 'Kod ulaza, levo. Tamo je i fontana.', turkish: 'Girişin yanında, solda. Fıskiye de orada.', english: 'By the entrance, on the left. The fountain is there too.' },
+      { ...MARKO, serbian: 'Dobro, idem!', turkish: 'Tamam, geliyorum!', english: 'OK, I\'m coming!' },
+    ],
+  },
   // u46: Sola, Sağa, Düz (directions: dönmek, geçmek, tabela)
   u46_l1: {
     introTr:

@@ -93,32 +93,32 @@ const TRUTH: Record<string, string> = {
   home_001: 'sobe', home_002: 'kuhinje', home_003: 'kupatila', home_004: 'terase', home_005: 'dvorišta',
   home_006: 'vrta', home_007: 'zida', home_008: 'krova', home_009: 'lifta', home_010: 'ćebeta',
   home_011: 'jastuka', home_012: 'peškira', home_013: 'sapuna', home_014: 'tepiha', home_015: 'zavese',
-  home_016: 'kauča', home_017: 'police', home_018: 'šporeta', home_019: 'komšije', home_020: 'adrese',
+  home_016: 'kauča', home_017: 'police', home_018: 'šporeta', home_019: 'komšije', home_020: 'adrese', home_021: 'toaleta', home_022: 'ograde', home_023: 'ćilima', home_024: 'komšinice',
 
   animals_001: 'psa', animals_002: 'mačke', animals_003: 'ptice', animals_004: 'konja', animals_005: 'krave',
   animals_006: 'svinje', animals_007: 'ovce', animals_008: 'kokoške', animals_009: 'patke', animals_010: 'medveda',
   animals_011: 'vuka', animals_012: 'lisice', animals_013: 'miša', animals_014: 'pčele', animals_015: 'leptira',
-  animals_016: 'kornjače', animals_017: 'slona', animals_018: 'lava', animals_019: 'majmuna', animals_020: 'životinje',
+  animals_016: 'kornjače', animals_017: 'slona', animals_018: 'lava', animals_019: 'majmuna', animals_020: 'životinje', animals_021: 'koze', animals_022: 'veverice', animals_023: 'tigra', animals_024: 'žirafe',
 
   nature_001: 'drveta', nature_002: 'cveta', nature_003: 'šume', nature_004: 'planine', nature_005: 'jezera',
   nature_006: 'neba', nature_007: 'zvezde', nature_008: 'trave', nature_009: 'lista', nature_010: 'kamena',
   nature_011: 'peska', nature_012: 'ostrva', nature_013: 'plaže', nature_014: 'obale', nature_015: 'brda',
-  nature_016: 'polja', nature_017: 'vazduha', nature_018: 'zemlje', nature_019: 'vatre', nature_020: 'cveća',
+  nature_016: 'polja', nature_017: 'vazduha', nature_018: 'zemlje', nature_019: 'vatre', nature_020: 'cveća', nature_021: 'mesečine', nature_022: 'uvale', nature_023: 'stene', nature_024: 'žbuna',
 
   countries_001: 'srbije', countries_002: 'turske', countries_003: 'engleske', countries_004: 'nemačke', countries_005: 'francuske',
   countries_006: 'italije', countries_007: 'grčke', countries_008: 'rusije', countries_009: 'amerike', countries_010: 'hrvatske',
   countries_011: 'evrope', countries_012: 'beograda', countries_013: 'istanbula', countries_014: 'države', countries_015: 'granice',
-  countries_016: 'pasoša', countries_017: 'jezika', countries_018: 'srbina', countries_019: 'turčina', countries_020: 'stranca',
+  countries_016: 'pasoša', countries_017: 'jezika', countries_018: 'srbina', countries_019: 'turčina', countries_020: 'stranca', countries_021: 'španije', countries_022: 'austrije', countries_023: 'srpkinje', countries_024: 'turkinje',
 
   freetime_001: 'fudbala', freetime_002: 'košarke', freetime_003: 'muzike', freetime_004: 'filma', freetime_005: 'pesme',
   freetime_006: 'gitare', freetime_007: 'igre', freetime_008: 'utakmice', freetime_009: 'odmora', freetime_010: 'izleta',
   freetime_011: 'sporta', freetime_012: 'šetnje', freetime_013: 'slike', freetime_014: 'fotografije', freetime_015: 'koncerta',
-  freetime_016: 'plesa', freetime_017: 'hobija', freetime_018: 'rođendana', freetime_019: 'poklona', freetime_020: 'žurke',
+  freetime_016: 'plesa', freetime_017: 'hobija', freetime_018: 'rođendana', freetime_019: 'poklona', freetime_020: 'žurke', freetime_021: 'tenisa', freetime_022: 'piknika', freetime_023: 'festivala', freetime_024: 'balona',
 
   city_001: 'tramvaja', city_002: 'taksija', city_003: 'bicikla', city_004: 'aviona', city_005: 'broda',
   city_006: 'mosta', city_007: 'trga', city_008: 'zgrade', city_009: 'crkve', city_010: 'centra',
   city_011: 'semafora', city_012: 'raskrsnice', city_013: 'parkinga', city_014: 'saobraćaja', city_015: 'trotoara',
-  city_016: 'ulaza', city_017: 'izlaza', city_018: 'puta', city_019: 'gužve', city_020: 'sedišta',
+  city_016: 'ulaza', city_017: 'izlaza', city_018: 'puta', city_019: 'gužve', city_020: 'sedišta', city_021: 'čamca', city_022: 'stadiona', city_023: 'kioska', city_024: 'fontane',
 
   // Okul/iş ve sağlık/duygu: kayan a (zadatka, projekta, kašlja, sna, pisca), ramena, leđa; ses değişimi YOK (gramatike, tuge).
   schoolwork_001: 'učenika', schoolwork_002: 'učenice', schoolwork_003: 'razreda', schoolwork_004: 'učionice', schoolwork_005: 'časa',

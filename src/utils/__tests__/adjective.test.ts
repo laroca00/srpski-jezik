@@ -272,7 +272,7 @@ describe('sıfat uyumu', () => {
         expect(family.has(nounOf(q))).toBe(true);
       }
       for (const q of questions.filter((item) => item.word.id === 'adjectives_013')) {
-        expect(['autobus', 'voz', 'auto', 'telefon', 'kompjuter', 'televizor', 'frižider', 'tramvaj', 'taksi', 'bicikl', 'avion', 'brod', 'laptop', 'štampač', 'kamion', 'motor', 'vozilo']).toContain(nounOf(q));
+        expect(['autobus', 'voz', 'auto', 'telefon', 'kompjuter', 'televizor', 'frižider', 'tramvaj', 'taksi', 'bicikl', 'avion', 'brod', 'laptop', 'štampač', 'kamion', 'motor', 'vozilo', 'trolejbus']).toContain(nounOf(q));
       }
     });
 

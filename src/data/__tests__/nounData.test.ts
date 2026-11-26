@@ -82,32 +82,32 @@ const TRUTH: Record<string, Gender> = {
   home_001: 'f', home_002: 'f', home_003: 'n', home_004: 'f', home_005: 'n',
   home_006: 'm', home_007: 'm', home_008: 'm', home_009: 'm', home_010: 'n',
   home_011: 'm', home_012: 'm', home_013: 'm', home_014: 'm', home_015: 'f',
-  home_016: 'm', home_017: 'f', home_018: 'm', home_019: 'm', home_020: 'f',
+  home_016: 'm', home_017: 'f', home_018: 'm', home_019: 'm', home_020: 'f', home_021: 'm', home_022: 'f', home_023: 'm', home_024: 'f',
 
   animals_001: 'm', animals_002: 'f', animals_003: 'f', animals_004: 'm', animals_005: 'f',
   animals_006: 'f', animals_007: 'f', animals_008: 'f', animals_009: 'f', animals_010: 'm',
   animals_011: 'm', animals_012: 'f', animals_013: 'm', animals_014: 'f', animals_015: 'm',
-  animals_016: 'f', animals_017: 'm', animals_018: 'm', animals_019: 'm', animals_020: 'f',
+  animals_016: 'f', animals_017: 'm', animals_018: 'm', animals_019: 'm', animals_020: 'f', animals_021: 'f', animals_022: 'f', animals_023: 'm', animals_024: 'f',
 
   nature_001: 'n', nature_002: 'm', nature_003: 'f', nature_004: 'f', nature_005: 'n',
   nature_006: 'n', nature_007: 'f', nature_008: 'f', nature_009: 'm', nature_010: 'm',
   nature_011: 'm', nature_012: 'n', nature_013: 'f', nature_014: 'f', nature_015: 'n',
-  nature_016: 'n', nature_017: 'm', nature_018: 'f', nature_019: 'f', nature_020: 'n',
+  nature_016: 'n', nature_017: 'm', nature_018: 'f', nature_019: 'f', nature_020: 'n', nature_021: 'f', nature_022: 'f', nature_023: 'f', nature_024: 'm',
 
   countries_001: 'f', countries_002: 'f', countries_003: 'f', countries_004: 'f', countries_005: 'f',
   countries_006: 'f', countries_007: 'f', countries_008: 'f', countries_009: 'f', countries_010: 'f',
   countries_011: 'f', countries_012: 'm', countries_013: 'm', countries_014: 'f', countries_015: 'f',
-  countries_016: 'm', countries_017: 'm', countries_018: 'm', countries_019: 'm', countries_020: 'm',
+  countries_016: 'm', countries_017: 'm', countries_018: 'm', countries_019: 'm', countries_020: 'm', countries_021: 'f', countries_022: 'f', countries_023: 'f', countries_024: 'f',
 
   freetime_001: 'm', freetime_002: 'f', freetime_003: 'f', freetime_004: 'm', freetime_005: 'f',
   freetime_006: 'f', freetime_007: 'f', freetime_008: 'f', freetime_009: 'm', freetime_010: 'm',
   freetime_011: 'm', freetime_012: 'f', freetime_013: 'f', freetime_014: 'f', freetime_015: 'm',
-  freetime_016: 'm', freetime_017: 'm', freetime_018: 'm', freetime_019: 'm', freetime_020: 'f',
+  freetime_016: 'm', freetime_017: 'm', freetime_018: 'm', freetime_019: 'm', freetime_020: 'f', freetime_021: 'm', freetime_022: 'm', freetime_023: 'm', freetime_024: 'm',
 
   city_001: 'm', city_002: 'm', city_003: 'm', city_004: 'm', city_005: 'm',
   city_006: 'm', city_007: 'm', city_008: 'f', city_009: 'f', city_010: 'm',
   city_011: 'm', city_012: 'f', city_013: 'm', city_014: 'm', city_015: 'm',
-  city_016: 'm', city_017: 'm', city_018: 'm', city_019: 'f', city_020: 'n',
+  city_016: 'm', city_017: 'm', city_018: 'm', city_019: 'f', city_020: 'n', city_021: 'm', city_022: 'm', city_023: 'm', city_024: 'f',
 
   // 3. madde, 3. parti: reč, bolest, ljubav, radost ünsüzle biten dişil; leđa nötr çoğul.
   schoolwork_001: 'm', schoolwork_002: 'f', schoolwork_003: 'm', schoolwork_004: 'f', schoolwork_005: 'm',
@@ -262,8 +262,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('903 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(903);
+    it('927 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(927);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -277,7 +277,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(873);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(897);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });
