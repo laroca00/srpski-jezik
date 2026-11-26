@@ -87,3 +87,60 @@ describe("örnek cümleler", () => {
     expect(usesFuture("Noću vidimo zvezde.")).toBe(false);
   });
 });
+
+/**
+ * Kalite denetimi (26 Kasım, Ö0): kelimenin örnek cümlesi kelimenin kendisini (ya da
+ * gövdesini) içermeli; yoksa kartın örneği o kelimeyi öğretmez ("Posle" kartında
+ * "Uveče idem kući." duruyordu). Gövde = kelimenin ilk 3-5 harfi. Gövdesi cümlede
+ * görünmeyen meşru kelimeler elle listelendi: gövde değiştiren fiiller (ići → idem,
+ * pisati → pišem), kayan a / ses değişimi (pas → psa, oko → oči, uzak → uska) ve
+ * soru kelimesi "Ko?". Yeni kelime bu listeye ancak gerekçeyle girer.
+ */
+const STEM_NOT_IN_EXAMPLE = new Set([
+  // fiiller: gövde mastardan farklı
+  "verbs_003", "verbs_004", "verbs_005", "verbs_008", "verbs_009", "verbs_015", "verbs_016", "verbs_019", "verbs_021",
+  "verbs_023", "verbs_024", "verbs_026", "verbs_028", "verbs_029", "verbs_030", "verbs_034", "verbs_037", "verbs_038",
+  "verbs_041", // ležati → ležim (26 Kasım, D1)
+  "actions_001", "actions_009", "actions_011", "actions_016", "actions_018", "actions_021", "actions_024", "actions_031",
+  "actions_033", "actions_034", "actions_037", "actions_042", "actions_044", "moreverbs_015", "moreverbs_026",
+  "moreverbs_034", "moreverbs_047", "errands_039", "feelings_037",
+  "directions_028", "directions_031", // sići → siđem, odvesti → odvedem
+  "routine_023", "routine_024", "routine_029", // leći → legnem, zaspati → zaspim, trajati → traje
+  // isim ve sıfatlar: kayan a, ses değişimi, düzensiz çoğul
+  "adjectives_023", "body_004", "animals_001", "qualities_006", "qualities_037", "journeys_026", "furniture_042",
+  "household_024",
+  // "Ko?" (soru işareti kelimenin parçası)
+  "basics_001",
+]);
+
+function stemInExample(serbian: string, example: string): boolean {
+  const sentence = example.toLowerCase();
+  return serbian
+    .toLowerCase()
+    .split(/[\s,/]+/)
+    .filter(Boolean)
+    .some((part) => sentence.includes(part.slice(0, Math.max(3, Math.min(part.length - 2, 5)))));
+}
+
+describe("örnek cümle kelimeyi içerir", () => {
+  it("her kelimenin örneği kelimenin gövdesini içerir (elle listelenen istisnalar dışında)", () => {
+    const missing = INITIAL_VOCABULARY.filter(
+      (word) => !STEM_NOT_IN_EXAMPLE.has(word.id) && !stemInExample(word.serbian, word.exampleSerbianFull),
+    ).map((word) => `${word.id} ${word.serbian} :: ${word.exampleSerbianFull}`);
+    expect(missing).toEqual([]);
+  });
+
+  it("istisna listesi güncel: listedeki kelimenin örneği gerçekten gövdeyi içermiyor", () => {
+    const stale = INITIAL_VOCABULARY.filter(
+      (word) => STEM_NOT_IN_EXAMPLE.has(word.id) && stemInExample(word.serbian, word.exampleSerbianFull),
+    ).map((word) => word.id);
+    expect(stale).toEqual([]);
+  });
+
+  it("gövde denetimi elle örneklerde doğru karar verir", () => {
+    expect(stemInExample("Posle", "Posle večere gledamo film.")).toBe(true);
+    expect(stemInExample("Posle", "Uveče idem kući.")).toBe(false);
+    expect(stemInExample("Knjiga", "Čitam knjigu.")).toBe(true);
+    expect(stemInExample("Pas", "Imam psa.")).toBe(false);
+  });
+});

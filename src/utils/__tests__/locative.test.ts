@@ -20,6 +20,7 @@ const TRUTH: Record<string, string> = {
   food_011: 'krompiru', food_012: 'paradajzu', food_013: 'luku', food_014: 'pirinču', food_015: 'siru',
   food_016: 'jajetu', food_017: 'voću', food_018: 'povrću', food_019: 'jabuci', food_020: 'banani',
   food_021: 'soli', food_022: 'šećeru', food_023: 'supi', food_024: 'torti', food_025: 'vinu',
+  food_026: 'govedini', food_027: 'svinjetini', food_028: 'palačinki',
 
   objects_001: 'kući', objects_002: 'stanu', objects_003: 'knjizi', objects_004: 'telefonu', objects_005: 'autu',
   objects_006: 'stolu', objects_007: 'stolici', objects_008: 'vratima', objects_009: 'prozoru', objects_010: 'krevetu',
@@ -34,21 +35,21 @@ const TRUTH: Record<string, string> = {
 
   family_001: 'porodici', family_002: 'majci', family_003: 'ocu', family_004: 'roditeljima', family_005: 'bratu',
   family_006: 'sestri', family_007: 'sinu', family_008: 'ćerki', family_009: 'mužu', family_010: 'ženi',
-  family_011: 'detetu', family_012: 'baki', family_013: 'dedi', family_014: 'prijatelju',
+  family_011: 'detetu', family_012: 'baki', family_013: 'dedi', family_014: 'prijatelju', family_015: 'bebi', family_016: 'prijateljici',
 
   body_001: 'glavi', body_002: 'ruci', body_003: 'nozi', body_004: 'oku', body_005: 'uhu',
   body_006: 'ustima', body_007: 'nosu', body_008: 'kosi', body_009: 'srcu', body_010: 'odeći',
   body_011: 'majici', body_012: 'pantalonama', body_013: 'haljini', body_014: 'cipelama', body_015: 'jakni',
-  body_016: 'kapi',
+  body_016: 'kapi', body_017: 'duksu',
 
   calendar_001: 'ponedeljku', calendar_002: 'utorku', calendar_003: 'sredi', calendar_004: 'četvrtku', calendar_005: 'petku',
   calendar_006: 'suboti', calendar_007: 'nedelji', calendar_008: 'proleću', calendar_009: 'letu', calendar_010: 'jeseni',
   calendar_011: 'zimi', calendar_012: 'suncu', calendar_013: 'kiši', calendar_014: 'snegu', calendar_015: 'vetru',
-  calendar_016: 'oblaku',
+  calendar_016: 'oblaku', calendar_017: 'vikendu',
 
   places_001: 'gradu', places_002: 'selu', places_003: 'školi', places_004: 'poslu', places_005: 'kancelariji',
   places_006: 'parku', places_007: 'banci', places_008: 'pošti', places_009: 'kafiću', places_010: 'bioskopu',
-  places_011: 'muzeju', places_012: 'univerzitetu', places_013: 'moru', places_014: 'reci',
+  places_011: 'muzeju', places_012: 'univerzitetu', places_013: 'moru', places_014: 'reci', places_015: 'vrtiću', places_016: 'bazenu',
 
   adjectives_019: 'boji',
 
@@ -70,6 +71,7 @@ const TRUTH: Record<string, string> = {
   produce_011: 'dinji', produce_012: 'pomorandži', produce_013: 'limunu', produce_014: 'smokvi', produce_015: 'krastavcu',
   produce_016: 'paprici', produce_017: 'šargarepi', produce_018: 'kupusu', produce_019: 'spanaću', produce_020: 'salati',
   produce_021: 'grašku', produce_022: 'pasulju', produce_023: 'pečurci', produce_024: 'kukuruzu',
+  produce_025: 'borovnici', produce_026: 'mandarini', produce_027: 'tikvici', produce_028: 'karfiolu', produce_029: 'cvekli', produce_030: 'maslini', produce_031: 'sočivu', produce_032: 'bundevi',
 
   weather_010: 'magli', weather_011: 'oluji', weather_012: 'stepenu', weather_013: 'prognozi', weather_014: 'ledu',
 
@@ -78,6 +80,7 @@ const TRUTH: Record<string, string> = {
   jobs_011: 'glumcu', jobs_012: 'vozaču', jobs_013: 'radniku', jobs_014: 'policajcu', jobs_015: 'pekari',
   jobs_016: 'mesari', jobs_017: 'knjižari', jobs_018: 'biblioteci', jobs_019: 'fakultetu', jobs_020: 'pozorištu',
   jobs_021: 'fabrici', jobs_022: 'restoranu', jobs_023: 'poslastičarnici', jobs_024: 'salonu',
+  jobs_025: 'bibliotekaru', jobs_026: 'vatrogascu', jobs_027: 'cvećari', jobs_028: 'samoposluzi', jobs_029: 'trafici', jobs_030: 'kafani', jobs_031: 'radionici', jobs_032: 'laboratoriji',
 
   home_001: 'sobi', home_002: 'kuhinji', home_003: 'kupatilu', home_004: 'terasi', home_005: 'dvorištu',
   home_006: 'vrtu', home_007: 'zidu', home_008: 'krovu', home_009: 'liftu', home_010: 'ćebetu',
@@ -231,6 +234,18 @@ const TRUTH: Record<string, string> = {
   feelings_009: 'mržnji', feelings_010: 'zavisti', feelings_011: 'ponosu', feelings_012: 'sramoti',
   feelings_013: 'stidu', feelings_014: 'hrabrosti', feelings_015: 'strpljenju', feelings_016: 'šali',
   feelings_017: 'vicu', feelings_018: 'zabavi', feelings_019: 'uzbuđenju', feelings_020: 'iznenađenju',
+  // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
+  directions_001: 'presedanju', directions_002: 'trolejbusu', directions_003: 'liniji', directions_004: 'putniku',
+  directions_005: 'pešaku', directions_006: 'kontroloru', directions_007: 'znaku', directions_008: 'putokazu',
+  directions_009: 'kilometru', directions_010: 'metru', directions_011: 'skretanju', directions_012: 'naselju',
+  directions_013: 'predgrađu', directions_014: 'stajalištu', directions_015: 'pruzi', directions_016: 'prolazu',
+  directions_017: 'vožnji', directions_018: 'odredištu', directions_019: 'bulevaru', directions_020: 'spomeniku',
+  directions_021: 'prevozu',
+  // 26 Kasım: routine (gün düzeni), 47. ünite. Elle yazıldı, kuraldan türetilmedi.
+  routine_001: 'jutru', routine_002: 'budilniku', routine_003: 'rasporedu', routine_004: 'navici',
+  routine_005: 'obroku', routine_006: 'kalendaru', routine_007: 'podsetniku', routine_008: 'češlju',
+  routine_009: 'brijaču', routine_010: 'šamponu', routine_011: 'kremi', routine_012: 'parfemu',
+  routine_013: 'dezodoransu', routine_014: 'frizuri',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -262,7 +277,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(68);
+    expect(overridden).toHaveLength(72);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
@@ -290,6 +305,10 @@ describe('lokativ', () => {
     ['errands_018', 'u ambasadi'],
     ['errands_025', 'u policiji'],
     ['errands_029', 'u čekaonici'],
+    // 46. ünite (26 Kasım): semt ve banliyö "u", durak "na" (na stanici gibi).
+    ['directions_012', 'u naselju'],
+    ['directions_013', 'u predgrađu'],
+    ['directions_014', 'na stajalištu'],
   ])('resmî işler yeri %s → %s', (id, phrase) => {
     expect(`${locativePreposition(id)} ${ruleLocative(id)}`).toBe(phrase);
     expect(SITUATION_PLACE_IDS.has(id)).toBe(true);

@@ -26,6 +26,7 @@ import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
 import { getRoleplaySceneById } from '@data/roleplayData';
 import { roleplayReplyRange } from '@utils/roleplay';
+import { getLessonIntro } from '@data/lessonIntroData';
 
 export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProps<'LessonDetail'>) {
   const { lessonId } = route.params;
@@ -59,6 +60,8 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
   const dialogue = lesson.dialogueId ? getDialogueById(lesson.dialogueId) : undefined;
   const story = lesson.storyId ? getStoryById(lesson.storyId) : undefined;
   const scene = lesson.roleplayId ? getRoleplaySceneById(lesson.roleplayId) : undefined;
+  const intro = isVocabulary ? getLessonIntro(lesson.id) : undefined;
+  const translationOf = (item: { turkish: string; english: string }) => (language === 'en' ? item.english : item.turkish);
   // Rol yapma da okuma gibi serbest: can ve günlük ders hakkı harcamaz.
   const isReading = dialogue !== undefined || story !== undefined || scene !== undefined;
   const replyCount = dialogue?.lines.filter((line) => line.role === 'you' && line.replyDistractors?.length).length ?? 0;
@@ -156,6 +159,26 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
           )}
         </View>
 
+        {intro && (
+          <View style={styles.wordSection}>
+            <Text style={styles.sectionTitle} accessibilityRole="header">
+              {copy.introTitle}
+            </Text>
+            <Text style={styles.introText}>{localized(intro, 'intro', language)}</Text>
+            <Text style={[styles.sectionTitle, styles.subTitle]} accessibilityRole="header">
+              {copy.examplesTitle}
+            </Text>
+            <View style={styles.wordList}>
+              {intro.examples.map((example) => (
+                <View key={example.serbian} style={styles.exampleRow} accessible accessibilityLabel={`${example.serbian}. ${translationOf(example)}`}>
+                  <SerbianText style={styles.wordSerbian}>{example.serbian}</SerbianText>
+                  <Text style={styles.wordTurkish}>{translationOf(example)}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        )}
+
         {lesson.kind === 'review' && (
           <View style={styles.noteCard}>
             <Ionicons name="information-circle-outline" size={16} color={colors.brand.secondary} />
@@ -224,6 +247,32 @@ export function LessonDetailScreen({ route, navigation }: LessonsStackScreenProp
                 ))}
               </View>
             )}
+          </View>
+        )}
+
+        {intro && (
+          <View style={styles.wordSection}>
+            <Text style={styles.sectionTitle} accessibilityRole="header">
+              {copy.dialogueTitle}
+            </Text>
+            <Text style={[styles.noteText, styles.hint]}>{copy.dialogueHint}</Text>
+            <View style={styles.wordList}>
+              {intro.dialogue.map((line, index) => {
+                const speaker = localized(line, 'speaker', language);
+                return (
+                  <View
+                    key={`${index}-${line.serbian}`}
+                    style={styles.exampleRow}
+                    accessible
+                    accessibilityLabel={`${speaker}: ${line.serbian}. ${translationOf(line)}`}
+                  >
+                    <Text style={styles.speaker}>{speaker}</Text>
+                    <SerbianText style={styles.wordSerbian}>{line.serbian}</SerbianText>
+                    <Text style={styles.wordTurkish}>{translationOf(line)}</Text>
+                  </View>
+                );
+              })}
+            </View>
           </View>
         )}
 
@@ -325,6 +374,11 @@ function createStyles(colors: Colors) {
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.sm,
     },
+    introText: { marginTop: spacing.sm, fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 21, color: colors.text.primary },
+    subTitle: { marginTop: spacing.lg },
+    hint: { marginTop: spacing.xs },
+    exampleRow: { minHeight: minTouchSize, justifyContent: 'center' as const, gap: 2, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+    speaker: { fontFamily: fontFamily.semiBold, fontSize: fontSize.micro, color: colors.text.secondary },
     wordSerbian: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
     wordTurkish: { flexShrink: 1, fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary },
 

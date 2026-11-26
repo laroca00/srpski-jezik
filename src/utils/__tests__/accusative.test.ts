@@ -34,6 +34,9 @@ const ACCUSATIVE_TRUTH: Record<string, string> = {
   food_023: 'supu',
   food_024: 'tortu',
   food_025: 'vino',
+  food_026: 'govedinu',
+  food_027: 'svinjetinu',
+  food_028: 'palačinku',
   objects_001: 'kuću',
   objects_002: 'stan',
   objects_003: 'knjigu',
@@ -76,22 +79,22 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   family_001: 'porodicu', family_002: 'majku', family_003: 'oca', family_004: 'roditelje',
   family_005: 'brata', family_006: 'sestru', family_007: 'sina', family_008: 'ćerku',
   family_009: 'muža', family_010: 'ženu', family_011: 'dete', family_012: 'baku',
-  family_013: 'dedu', family_014: 'prijatelja',
+  family_013: 'dedu', family_014: 'prijatelja', family_015: 'bebu', family_016: 'prijateljicu',
 
   body_001: 'glavu', body_002: 'ruku', body_003: 'nogu', body_004: 'oko', body_005: 'uho',
   body_006: 'usta', body_007: 'nos', body_008: 'kosu', body_009: 'srce', body_010: 'odeću',
   body_011: 'majicu', body_012: 'pantalone', body_013: 'haljinu', body_014: 'cipele',
-  body_015: 'jaknu', body_016: 'kapu',
+  body_015: 'jaknu', body_016: 'kapu', body_017: 'duks',
 
   calendar_001: 'ponedeljak', calendar_002: 'utorak', calendar_003: 'sredu', calendar_004: 'četvrtak',
   calendar_005: 'petak', calendar_006: 'subotu', calendar_007: 'nedelju', calendar_008: 'proleće',
   calendar_009: 'leto', calendar_010: 'jesen', calendar_011: 'zimu', calendar_012: 'sunce',
-  calendar_013: 'kišu', calendar_014: 'sneg', calendar_015: 'vetar', calendar_016: 'oblak',
+  calendar_013: 'kišu', calendar_014: 'sneg', calendar_015: 'vetar', calendar_016: 'oblak', calendar_017: 'vikend',
 
   places_001: 'grad', places_002: 'selo', places_003: 'školu', places_004: 'posao',
   places_005: 'kancelariju', places_006: 'park', places_007: 'banku', places_008: 'poštu',
   places_009: 'kafić', places_010: 'bioskop', places_011: 'muzej', places_012: 'univerzitet',
-  places_013: 'more', places_014: 'reku',
+  places_013: 'more', places_014: 'reku', places_015: 'vrtić', places_016: 'bazen',
 
   adjectives_019: 'boju',
 
@@ -119,6 +122,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   produce_013: 'limun', produce_014: 'smokvu', produce_015: 'krastavac', produce_016: 'papriku',
   produce_017: 'šargarepu', produce_018: 'kupus', produce_019: 'spanać', produce_020: 'salatu',
   produce_021: 'grašak', produce_022: 'pasulj', produce_023: 'pečurku', produce_024: 'kukuruz',
+  produce_025: 'borovnicu', produce_026: 'mandarinu', produce_027: 'tikvicu', produce_028: 'karfiol', produce_029: 'cveklu', produce_030: 'maslinu', produce_031: 'sočivo', produce_032: 'bundevu',
 
   weather_010: 'maglu', weather_011: 'oluju', weather_012: 'stepen', weather_013: 'prognozu', weather_014: 'led',
 
@@ -128,6 +132,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   jobs_013: 'radnika', jobs_014: 'policajca', jobs_015: 'pekaru', jobs_016: 'mesaru',
   jobs_017: 'knjižaru', jobs_018: 'biblioteku', jobs_019: 'fakultet', jobs_020: 'pozorište',
   jobs_021: 'fabriku', jobs_022: 'restoran', jobs_023: 'poslastičarnicu', jobs_024: 'salon',
+  jobs_025: 'bibliotekara', jobs_026: 'vatrogasca', jobs_027: 'cvećaru', jobs_028: 'samoposlugu', jobs_029: 'trafiku', jobs_030: 'kafanu', jobs_031: 'radionicu', jobs_032: 'laboratoriju',
 
   home_001: 'sobu', home_002: 'kuhinju', home_003: 'kupatilo', home_004: 'terasu', home_005: 'dvorište',
   home_006: 'vrt', home_007: 'zid', home_008: 'krov', home_009: 'lift', home_010: 'ćebe',
@@ -281,6 +286,18 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   feelings_009: 'mržnju', feelings_010: 'zavist', feelings_011: 'ponos', feelings_012: 'sramotu',
   feelings_013: 'stid', feelings_014: 'hrabrost', feelings_015: 'strpljenje', feelings_016: 'šalu',
   feelings_017: 'vic', feelings_018: 'zabavu', feelings_019: 'uzbuđenje', feelings_020: 'iznenađenje',
+  // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
+  directions_001: 'presedanje', directions_002: 'trolejbus', directions_003: 'liniju', directions_004: 'putnika',
+  directions_005: 'pešaka', directions_006: 'kontrolora', directions_007: 'znak', directions_008: 'putokaz',
+  directions_009: 'kilometar', directions_010: 'metar', directions_011: 'skretanje', directions_012: 'naselje',
+  directions_013: 'predgrađe', directions_014: 'stajalište', directions_015: 'prugu', directions_016: 'prolaz',
+  directions_017: 'vožnju', directions_018: 'odredište', directions_019: 'bulevar', directions_020: 'spomenik',
+  directions_021: 'prevoz',
+  // 26 Kasım: routine (gün düzeni), 47. ünite. Elle yazıldı, kuraldan türetilmedi.
+  routine_001: 'jutro', routine_002: 'budilnik', routine_003: 'raspored', routine_004: 'naviku',
+  routine_005: 'obrok', routine_006: 'kalendar', routine_007: 'podsetnik', routine_008: 'češalj',
+  routine_009: 'brijač', routine_010: 'šampon', routine_011: 'kremu', routine_012: 'parfem',
+  routine_013: 'dezodorans', routine_014: 'frizuru',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

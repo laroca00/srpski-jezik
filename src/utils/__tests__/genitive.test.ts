@@ -28,6 +28,7 @@ const TRUTH: Record<string, string> = {
   food_011: 'krompira', food_012: 'paradajza', food_013: 'luka', food_014: 'pirinča', food_015: 'sira',
   food_016: 'jajeta', food_017: 'voća', food_018: 'povrća', food_019: 'jabuke', food_020: 'banane',
   food_021: 'soli', food_022: 'šećera', food_023: 'supe', food_024: 'torte', food_025: 'vina',
+  food_026: 'govedine', food_027: 'svinjetine', food_028: 'palačinke',
 
   objects_001: 'kuće', objects_002: 'stana', objects_003: 'knjige', objects_004: 'telefona', objects_005: 'auta',
   objects_006: 'stola', objects_007: 'stolice', objects_008: 'vrata', objects_009: 'prozora', objects_010: 'kreveta',
@@ -42,21 +43,21 @@ const TRUTH: Record<string, string> = {
 
   family_001: 'porodice', family_002: 'majke', family_003: 'oca', family_004: 'roditelja', family_005: 'brata',
   family_006: 'sestre', family_007: 'sina', family_008: 'ćerke', family_009: 'muža', family_010: 'žene',
-  family_011: 'deteta', family_012: 'bake', family_013: 'dede', family_014: 'prijatelja',
+  family_011: 'deteta', family_012: 'bake', family_013: 'dede', family_014: 'prijatelja', family_015: 'bebe', family_016: 'prijateljice',
 
   body_001: 'glave', body_002: 'ruke', body_003: 'noge', body_004: 'oka', body_005: 'uha',
   body_006: 'usta', body_007: 'nosa', body_008: 'kose', body_009: 'srca', body_010: 'odeće',
   body_011: 'majice', body_012: 'pantalona', body_013: 'haljine', body_014: 'cipela', body_015: 'jakne',
-  body_016: 'kape',
+  body_016: 'kape', body_017: 'duksa',
 
   calendar_001: 'ponedeljka', calendar_002: 'utorka', calendar_003: 'srede', calendar_004: 'četvrtka', calendar_005: 'petka',
   calendar_006: 'subote', calendar_007: 'nedelje', calendar_008: 'proleća', calendar_009: 'leta', calendar_010: 'jeseni',
   calendar_011: 'zime', calendar_012: 'sunca', calendar_013: 'kiše', calendar_014: 'snega', calendar_015: 'vetra',
-  calendar_016: 'oblaka',
+  calendar_016: 'oblaka', calendar_017: 'vikenda',
 
   places_001: 'grada', places_002: 'sela', places_003: 'škole', places_004: 'posla', places_005: 'kancelarije',
   places_006: 'parka', places_007: 'banke', places_008: 'pošte', places_009: 'kafića', places_010: 'bioskopa',
-  places_011: 'muzeja', places_012: 'univerziteta', places_013: 'mora', places_014: 'reke',
+  places_011: 'muzeja', places_012: 'univerziteta', places_013: 'mora', places_014: 'reke', places_015: 'vrtića', places_016: 'bazena',
 
   adjectives_019: 'boje',
 
@@ -78,6 +79,7 @@ const TRUTH: Record<string, string> = {
   produce_011: 'dinje', produce_012: 'pomorandže', produce_013: 'limuna', produce_014: 'smokve', produce_015: 'krastavca',
   produce_016: 'paprike', produce_017: 'šargarepe', produce_018: 'kupusa', produce_019: 'spanaća', produce_020: 'salate',
   produce_021: 'graška', produce_022: 'pasulja', produce_023: 'pečurke', produce_024: 'kukuruza',
+  produce_025: 'borovnice', produce_026: 'mandarine', produce_027: 'tikvice', produce_028: 'karfiola', produce_029: 'cvekle', produce_030: 'masline', produce_031: 'sočiva', produce_032: 'bundeve',
 
   weather_010: 'magle', weather_011: 'oluje', weather_012: 'stepena', weather_013: 'prognoze', weather_014: 'leda',
 
@@ -86,6 +88,7 @@ const TRUTH: Record<string, string> = {
   jobs_011: 'glumca', jobs_012: 'vozača', jobs_013: 'radnika', jobs_014: 'policajca', jobs_015: 'pekare',
   jobs_016: 'mesare', jobs_017: 'knjižare', jobs_018: 'biblioteke', jobs_019: 'fakulteta', jobs_020: 'pozorišta',
   jobs_021: 'fabrike', jobs_022: 'restorana', jobs_023: 'poslastičarnice', jobs_024: 'salona',
+  jobs_025: 'bibliotekara', jobs_026: 'vatrogasca', jobs_027: 'cvećare', jobs_028: 'samoposluge', jobs_029: 'trafike', jobs_030: 'kafane', jobs_031: 'radionice', jobs_032: 'laboratorije',
 
   home_001: 'sobe', home_002: 'kuhinje', home_003: 'kupatila', home_004: 'terase', home_005: 'dvorišta',
   home_006: 'vrta', home_007: 'zida', home_008: 'krova', home_009: 'lifta', home_010: 'ćebeta',
@@ -239,6 +242,18 @@ const TRUTH: Record<string, string> = {
   feelings_009: 'mržnje', feelings_010: 'zavisti', feelings_011: 'ponosa', feelings_012: 'sramote',
   feelings_013: 'stida', feelings_014: 'hrabrosti', feelings_015: 'strpljenja', feelings_016: 'šale',
   feelings_017: 'vica', feelings_018: 'zabave', feelings_019: 'uzbuđenja', feelings_020: 'iznenađenja',
+  // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
+  directions_001: 'presedanja', directions_002: 'trolejbusa', directions_003: 'linije', directions_004: 'putnika',
+  directions_005: 'pešaka', directions_006: 'kontrolora', directions_007: 'znaka', directions_008: 'putokaza',
+  directions_009: 'kilometra', directions_010: 'metra', directions_011: 'skretanja', directions_012: 'naselja',
+  directions_013: 'predgrađa', directions_014: 'stajališta', directions_015: 'pruge', directions_016: 'prolaza',
+  directions_017: 'vožnje', directions_018: 'odredišta', directions_019: 'bulevara', directions_020: 'spomenika',
+  directions_021: 'prevoza',
+  // 26 Kasım: routine (gün düzeni), 47. ünite. Elle yazıldı, kuraldan türetilmedi.
+  routine_001: 'jutra', routine_002: 'budilnika', routine_003: 'rasporeda', routine_004: 'navike',
+  routine_005: 'obroka', routine_006: 'kalendara', routine_007: 'podsetnika', routine_008: 'češlja',
+  routine_009: 'brijača', routine_010: 'šampona', routine_011: 'kreme', routine_012: 'parfema',
+  routine_013: 'dezodoransa', routine_014: 'frizure',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

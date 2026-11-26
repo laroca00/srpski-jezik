@@ -35,6 +35,84 @@ interface AdjectiveSpec {
   irregular?: { f: string; n: string; noteTr: string; noteEn: string };
 }
 
+/**
+ * 'thing' türü geniş bir havuz (eşya + yer + kıyafet). Yalnızca her eşyaya ve yere
+ * uyan sıfatlar o havuzdan seçer (bkz. GENERIC_THING_ADJECTIVES); geri kalan her
+ * 'thing' sıfatı yalnızca buradaki elle seçilmiş isimlerle sorulur. 26 Kasım kalite
+ * denetimi: havuzdan rastgele eşleşme "hitna olovka", "važeći ormar", "oštar grad"
+ * gibi saçma öbekler kuruyordu.
+ *
+ * Malzeme sıfatları (drven, staklen, svilen, vunen) yalnızca dişil isimlerle: eril
+ * isimle doğal biçim belirli -i'dir (drveni sto, vuneni džemper; sözlükteki örnek
+ * cümleler de öyle), sorunun beklediği "drven sto" yapay kalır.
+ */
+const THING_NOUNS: Record<string, readonly string[]> = {
+  qualities_016: ['restaurant_006', 'kitchen_005', 'objects_021', 'objects_022', 'objects_012', 'objects_017', 'kitchen_007', 'places_009', 'places_010', 'clothing_017'], // Pun: puna čaša, pun novčanik, pun bioskop
+  qualities_017: ['restaurant_006', 'kitchen_005', 'objects_021', 'objects_012', 'objects_017', 'kitchen_007', 'objects_002', 'travel_009', 'home_001'], // Prazan: prazna flaša, prazan stan, prazna ulica
+  qualities_018: ['objects_009', 'objects_003', 'shopping_001', 'places_007', 'places_008', 'places_011', 'places_009', 'objects_012', 'kitchen_007'], // Otvoren: otvoren prozor, otvorena prodavnica
+  qualities_019: ['objects_009', 'objects_003', 'shopping_001', 'places_007', 'places_008', 'places_011', 'places_009', 'objects_012', 'kitchen_007'], // Zatvoren
+  qualities_020: ['schoolwork_031', 'errands_010', 'schoolwork_010', 'places_004', 'errands_011', 'life_043'], // Važan: važan sastanak, važno pitanje
+  qualities_021: ['objects_003', 'freetime_004', 'places_011', 'places_001', 'schoolwork_010', 'places_004'], // Zanimljiv: zanimljiva knjiga, zanimljiv film
+  qualities_022: ['freetime_004', 'objects_003', 'places_004', 'schoolwork_031', 'places_001', 'places_002'], // Dosadan: dosadan film, dosadan sastanak
+  qualities_027: ['objects_006', 'objects_007', 'home_001', 'wellbeing_013', 'numbers_017'], // Slobodan: Da li je ovaj sto slobodan? slobodan dan
+  qualities_044: ['objects_002', 'objects_001', 'places_001', 'objects_004', 'objects_018', 'travel_011', 'home_002', 'places_011'], // Moderan
+  qualities_045: ['places_001', 'places_011', 'jobs_022', 'travel_011', 'freetime_004', 'objects_003', 'city_006'], // Poznat: poznat grad, poznata knjiga
+  descriptions_003: ['objects_010', 'objects_007', 'technology_038', 'home_016', 'objects_002', 'body_015', 'travel_011', 'home_001'], // Udoban: udoban krevet, udobna fotelja
+  descriptions_004: ['objects_002', 'objects_001', 'home_001', 'home_002', 'home_003', 'technology_033', 'objects_011'], // Prostran: prostran stan, prostrana kuhinja
+  descriptions_005: ['home_001', 'technology_033', 'technology_034', 'travel_009', 'nature_003', 'objects_002'], // Mračan: mračna soba, mračan hodnik
+  descriptions_008: ['objects_007', 'kitchen_007', 'objects_023'], // Drven: drvena stolica, drvena kutija, drvena kašika
+  descriptions_009: ['restaurant_006', 'kitchen_005', 'kitchen_007', 'objects_021'], // Staklen: staklena čaša, staklena flaša
+  descriptions_018: ['freetime_019', 'numbers_017', 'jobs_022', 'freetime_004', 'objects_003', 'life_001'], // Poseban: poseban poklon, poseban dan
+  descriptions_019: ['numbers_017', 'objects_002', 'objects_001', 'places_004', 'objects_004', 'places_001', 'places_002', 'jobs_022'], // Običan: običan dan, običan stan
+  descriptions_020: ['schoolwork_010', 'schoolwork_011', 'errands_003', 'kitchen_050', 'life_043', 'body_013'], // Jednostavan: jednostavno pitanje, jednostavna haljina
+  descriptions_022: ['schoolwork_011', 'home_020', 'objects_029', 'restaurant_004'], // Tačan: tačan odgovor, tačna adresa
+  descriptions_023: ['schoolwork_011', 'home_020', 'objects_014', 'travel_005', 'restaurant_004', 'travel_009'], // Pogrešan: pogrešan odgovor, pogrešna adresa
+  descriptions_024: ['numbers_017', 'travel_011', 'places_009', 'jobs_022', 'places_001', 'freetime_009'], // Prijatan: prijatan dan, prijatan odmor
+  descriptions_025: ['city_018', 'travel_009', 'objects_025', 'places_014', 'city_006', 'nature_003'], // Opasan: opasan put, opasna reka
+  descriptions_026: ['city_018', 'places_001', 'objects_002', 'objects_005', 'city_006', 'travel_009'], // Bezbedan: bezbedan put, bezbedan grad
+  descriptions_029: ['body_013', 'body_011'], // Svilen: svilena haljina, svilena majica
+  descriptions_030: ['body_016', 'body_015', 'body_011'], // Vunen: vunena kapa, vunena jakna
+  descriptions_031: ['numbers_017', 'numbers_020', 'numbers_019', 'schoolwork_010', 'numbers_018'], // Poslednji: poslednji dan, poslednja nedelja
+  descriptions_032: ['numbers_017', 'numbers_020', 'numbers_019', 'schoolwork_010', 'numbers_018'], // Sledeći: sledeća godina, sledeće pitanje
+  descriptions_033: ['numbers_020', 'numbers_019', 'numbers_018'], // Prošli: prošla godina, prošli mesec
+  descriptions_034: ['numbers_017', 'freetime_019', 'kitchen_050'], // Praznični: praznični dan, praznično jelo
+  descriptions_035: ['objects_010', 'home_001', 'freetime_004', 'objects_003', 'body_010', 'places_006'], // Dečji: dečji krevet, dečja soba, dečja odeća
+  descriptions_036: ['objects_014', 'home_020', 'objects_004'], // Kućni: kućni ključ, kućna adresa
+  descriptions_039: ['numbers_017', 'places_001', 'body_013', 'freetime_019', 'freetime_004', 'objects_001'], // Divan: divan dan, divna haljina
+  descriptions_040: ['freetime_004', 'numbers_017', 'life_043'], // Strašan: strašan film, strašan problem
+  descriptions_041: ['schoolwork_010', 'freetime_004', 'numbers_017', 'life_043'], // Čudan: čudno pitanje, čudan film
+  descriptions_044: ['food_001', 'home_012', 'body_011', 'body_015'], // Suv: suv hleb, suv peškir
+  descriptions_045: ['objects_025', 'objects_015'], // Oštar: oštar nož, oštra olovka
+  descriptions_047: ['numbers_017', 'places_001', 'places_002', 'numbers_020', 'objects_002', 'objects_001'], // Ceo: ceo dan, cela godina, celo selo
+  descriptions_049: ['objects_003', 'objects_004', 'objects_018'], // Koristan: korisna knjiga, koristan telefon
+  errands_046: ['errands_011', 'schoolwork_031', 'health_008', 'life_043'], // Hitan: hitan zahtev, hitan pregled
+  errands_047: ['errands_010', 'schoolwork_010', 'life_043'], // Lični: lični dokument, lično pitanje
+  errands_048: ['countries_016', 'errands_010', 'travel_005'], // Važeći: važeći pasoš, važeća karta
+  errands_049: ['travel_005', 'health_008', 'food_003'], // Besplatan: besplatna karta, besplatan pregled
+  // 26 Kasım: directions. Yalnızca şehir ve yolculuk isimleriyle ("glavna ulica", "direktan let", "prometna raskrsnica").
+  directions_037: ['travel_009', 'city_007', 'travel_003', 'city_016', 'city_018', 'directions_019'], // Glavni: glavna ulica, glavni trg, glavni ulaz
+  directions_038: ['travel_001', 'places_006', 'directions_021', 'directions_003'], // Gradski: gradski autobus, gradski park, gradski prevoz
+  directions_039: ['journeys_003', 'travel_001', 'travel_002', 'directions_003'], // Direktan: direktan let, direktan voz, direktna linija
+  directions_040: ['travel_009', 'city_012', 'journeys_019', 'directions_019', 'city_006'], // Prometan: prometna ulica, prometna raskrsnica, prometan bulevar
+  // 26 Kasım: routine. Yalnızca zamana ve güne bağlı isimlerle ("jutarnja kafa", "noćni autobus", "radni dan").
+  routine_033: ['food_003', 'freetime_012', 'travel_002', 'schoolwork_038'], // Jutarnji: jutarnja kafa, jutarnja šetnja, jutarnji voz, jutarnja smena
+  routine_034: ['freetime_012', 'schoolwork_038', 'travel_002', 'body_013'], // Večernji: večernja šetnja, večernja smena, večernji voz, večernja haljina
+  routine_035: ['travel_001', 'schoolwork_038', 'travel_002', 'life_011'], // Noćni: noćni autobus, noćna smena, noćni voz, noćni život
+  routine_036: ['routine_004', 'household_048', 'life_011', 'routine_005'], // Svakodnevni: svakodnevna navika, svakodnevna obaveza, svakodnevni život, svakodnevni obrok
+  routine_037: ['numbers_017', 'numbers_029', 'home_001', 'objects_006'], // Radni: radni dan, radno vreme, radna soba, radni sto
+};
+
+/** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
+export const GENERIC_THING_ADJECTIVES: readonly string[] = [
+  'adjectives_001', 'adjectives_002', 'adjectives_003', 'adjectives_004', 'adjectives_005', 'adjectives_006', 'adjectives_007',
+  'qualities_014', 'qualities_015', 'qualities_042', 'qualities_043', 'descriptions_027', 'descriptions_028',
+];
+
+/** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. */
+export function adjectiveNounIds(wordId: string): readonly string[] | undefined {
+  return THING_NOUNS[wordId];
+}
+
 const ADJECTIVES: Record<string, AdjectiveSpec> = {
   adjectives_001: { kind: 'thing' }, // Veliki
   adjectives_002: { kind: 'thing' }, // Mali
@@ -83,6 +161,8 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
     },
   },
   adjectives_024: { kind: 'color' }, // Crn
+  adjectives_025: { kind: 'color' }, // Narandžast (26 Kasım, D1)
+  adjectives_026: { kind: 'color' }, // Ljubičast (26 Kasım, D1)
   // ---- 3. madde, 2. parti: "Nitelikler" (qualities_001-050) ----
   qualities_001: { kind: 'size' }, // Visok
   qualities_002: {
@@ -326,6 +406,17 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   feelings_033: { kind: 'person' }, // Srdačan
   feelings_034: { kind: 'person' }, // Iskren
   feelings_035: { kind: 'person' }, // Ozbiljan
+  // 26 Kasım: directions. Glavni, gradski -i'li biçim (lični gibi); direktan, prometan kayan a ile kuralla (direktna, prometna).
+  directions_037: { kind: 'thing' }, // Glavni
+  directions_038: { kind: 'thing' }, // Gradski
+  directions_039: { kind: 'thing' }, // Direktan
+  directions_040: { kind: 'thing' }, // Prometan
+  // 26 Kasım: routine. Hepsi -i'li biçim (glavni gibi); jutarnji / večernji yumuşak gövde: orta cins -e (jutarnje, večernje).
+  routine_033: { kind: 'thing' }, // Jutarnji
+  routine_034: { kind: 'thing' }, // Večernji
+  routine_035: { kind: 'thing' }, // Noćni
+  routine_036: { kind: 'thing' }, // Svakodnevni
+  routine_037: { kind: 'thing' }, // Radni
 };
 
 export function isAdjective(wordId: string): boolean {

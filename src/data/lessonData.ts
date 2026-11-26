@@ -122,7 +122,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Teşekkür, özür ve evet/hayır.',
         descriptionEn: 'Thank you, sorry, and yes/no.',
         kind: 'vocabulary',
-        wordIds: range('greetings', 9, 14),
+        // 26 Kasım (D1): izvini, nema na čemu, izvolite eklendi (ders 8-12 kelime; sıra sonda, id'ler sıradaki numara).
+        wordIds: [...range('greetings', 9, 14), ...range('greetings', 21, 23)],
       },
       {
         id: 'u1_l4',
@@ -131,7 +132,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Öğrendiklerini karışık sorularla pekiştir.',
         descriptionEn: 'Lock in what you learned with mixed questions.',
         kind: 'review',
-        wordIds: range('greetings', 1, 14),
+        wordIds: [...range('greetings', 1, 14), ...range('greetings', 21, 23)],
       },
     ],
   },
@@ -151,7 +152,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Adın ne, nerelisin, nasılsın.',
         descriptionEn: 'What’s your name, where are you from, how are you.',
         kind: 'vocabulary',
-        wordIds: range('greetings', 15, 20),
+        // 26 Kasım (D1): drago mi je, zovem se, kako se zovete eklendi.
+        wordIds: [...range('greetings', 15, 20), ...range('greetings', 24, 26)],
       },
       {
         id: 'u2_l2',
@@ -180,7 +182,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Tanışma kalıpları ve ilk fiiller.',
         descriptionEn: 'Introductions and your first verbs.',
         kind: 'review',
-        wordIds: [...range('greetings', 15, 20), ...range('verbs', 1, 8)],
+        wordIds: [...range('greetings', 15, 20), ...range('greetings', 24, 26), ...range('verbs', 1, 8)],
       },
     ],
   },
@@ -200,7 +202,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Temel sayılar.',
         descriptionEn: 'The basic numbers.',
         kind: 'vocabulary',
-        wordIds: range('numbers', 1, 11),
+        // 26 Kasım (D1): koliko je sati? eklendi.
+        wordIds: [...range('numbers', 1, 11), 'numbers_031'],
       },
       {
         id: 'u3_l2',
@@ -228,7 +231,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Sayılar ve zaman ifadeleri.',
         descriptionEn: 'Numbers and time expressions.',
         kind: 'review',
-        wordIds: range('numbers', 1, 30),
+        wordIds: range('numbers', 1, 31),
       },
     ],
   },
@@ -267,7 +270,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Balık, patates, domates, peynir...',
         descriptionEn: 'Fish, potatoes, tomatoes, cheese...',
         kind: 'vocabulary',
-        wordIds: range('food', 10, 18),
+        // 26 Kasım (D1): govedina, svinjetina eklendi.
+        wordIds: [...range('food', 10, 18), 'food_026', 'food_027'],
       },
       {
         id: 'u4_l4',
@@ -276,7 +280,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Elma, muz, şeker, pasta...',
         descriptionEn: 'Apple, banana, sugar, cake...',
         kind: 'vocabulary',
-        wordIds: range('food', 19, 25),
+        // 26 Kasım (D1): palačinka eklendi (ders 7 kelimeydi).
+        wordIds: [...range('food', 19, 25), 'food_028'],
       },
       storyLesson('u4_story', 's_grandma', ['food_001', 'food_003', 'food_004', 'food_015', 'food_016', 'food_017', 'food_019', 'food_020', 'food_022']),
       {
@@ -286,7 +291,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Yiyecek-içecek kelimeleri.',
         descriptionEn: 'Food and drink words.',
         kind: 'review',
-        wordIds: range('food', 1, 25),
+        wordIds: range('food', 1, 28),
       },
     ],
   },
@@ -306,7 +311,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Ev, daire, kapı, pencere, yatak...',
         descriptionEn: 'House, flat, door, window, bed...',
         kind: 'vocabulary',
-        wordIds: range('objects', 1, 10),
+        // 26 Kasım (D1): "Ovo je..." eklendi (basics kategorisinde; objects yalnızca isim).
+        wordIds: [...range('objects', 1, 10), 'basics_024'],
       },
       {
         id: 'u5_l2',
@@ -346,7 +352,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Günlük eşya kelimeleri.',
         descriptionEn: 'Everyday object words.',
         kind: 'review',
-        wordIds: range('objects', 1, 30),
+        wordIds: [...range('objects', 1, 30), 'basics_024'],
       },
     ],
   },
@@ -366,7 +372,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Sevmek, bilmek, anlamak, konuşmak, öğrenmek...',
         descriptionEn: 'To love, to know, to understand, to speak, to learn...',
         kind: 'vocabulary',
-        wordIds: range('verbs', 9, 17),
+        // 26 Kasım (D1): srpski, engleski, turski eklendi (govoriti / razumeti ile).
+        wordIds: [...range('verbs', 9, 17), ...range('basics', 25, 27)],
       },
       {
         id: 'u6_l2',
@@ -395,7 +402,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Tüm fiiller üzerinden karışık sorular.',
         descriptionEn: 'Mixed questions across all the verbs.',
         kind: 'review',
-        wordIds: range('verbs', 1, 25),
+        wordIds: [...range('verbs', 1, 25), ...range('basics', 25, 27)],
       },
     ],
   },
@@ -485,7 +492,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Aile, anne, baba, kardeşler, oğul.',
         descriptionEn: 'Family, mother, father, siblings, son.',
         kind: 'vocabulary',
-        wordIds: range('family', 1, 7),
+        // 26 Kasım (D1): beba eklendi (ders 7 kelimeydi).
+        wordIds: [...range('family', 1, 7), 'family_015'],
       },
       {
         id: 'u8_l2',
@@ -494,7 +502,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Kız evlat, eş, büyükanne, büyükbaba, arkadaş...',
         descriptionEn: 'Daughter, spouse, grandparents, friends...',
         kind: 'vocabulary',
-        wordIds: range('family', 8, 14),
+        // 26 Kasım (D1): prijateljica eklendi (ders 7 kelimeydi).
+        wordIds: [...range('family', 8, 14), 'family_016'],
       },
       {
         id: 'u8_l3',
@@ -512,7 +521,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Tişört, pantolon, elbise, ayakkabı, mont, bere.',
         descriptionEn: 'T-shirt, trousers, dress, shoes, jacket, hat.',
         kind: 'vocabulary',
-        wordIds: range('body', 10, 16),
+        // 26 Kasım (D1): duks eklendi (ders 7 kelimeydi).
+        wordIds: [...range('body', 10, 16), 'body_017'],
       },
       {
         id: 'u8_l5',
@@ -521,7 +531,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Pazartesiden pazara: "u ponedeljak", "subotom".',
         descriptionEn: 'Monday to Sunday: "u ponedeljak", "subotom".',
         kind: 'vocabulary',
-        wordIds: range('calendar', 1, 7),
+        // 26 Kasım (D1): vikend eklendi (ders 7 kelimeydi).
+        wordIds: [...range('calendar', 1, 7), 'calendar_017'],
       },
       {
         id: 'u8_l6',
@@ -540,7 +551,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Aile, vücut, kıyafet ve takvim kelimeleri karışık sorularla.',
         descriptionEn: 'Family, body, clothes and calendar words, mixed together.',
         kind: 'review',
-        wordIds: [...range('family', 1, 14), ...range('body', 1, 16), ...range('calendar', 1, 16)],
+        wordIds: [...range('family', 1, 16), ...range('body', 1, 17), ...range('calendar', 1, 17)],
       },
     ],
   },
@@ -578,7 +589,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Çok, biraz, her zaman, asla, sık sık, her şey, bir şey.',
         descriptionEn: 'A lot, a little, always, never, often, everything, something.',
         kind: 'vocabulary',
-        wordIds: range('basics', 17, 23),
+        // 26 Kasım (D1): ništa eklendi (ders 7 kelimeydi).
+        wordIds: [...range('basics', 17, 23), 'basics_028'],
       },
       {
         id: 'u9_adj',
@@ -615,7 +627,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Renk, kırmızı, mavi, yeşil, beyaz, siyah.',
         descriptionEn: 'Color, red, blue, green, white, black.',
         kind: 'vocabulary',
-        wordIds: range('adjectives', 19, 24),
+        // 26 Kasım (D1): narandžast, ljubičast eklendi (ders 6 kelimeydi).
+        wordIds: range('adjectives', 19, 26),
       },
       dialogueLesson('u9_d1', 'd_cafe', ['basics_004', 'basics_005', 'basics_012', 'basics_014', 'adjectives_015', 'adjectives_016', 'places_004', 'places_010', 'calendar_005']),
       {
@@ -625,7 +638,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Soru kelimeleri, bağlaçlar ve sıfatlar karışık sorularla.',
         descriptionEn: 'Question words, linking words and adjectives, mixed together.',
         kind: 'review',
-        wordIds: [...range('basics', 1, 23), ...range('adjectives', 1, 24)],
+        wordIds: [...range('basics', 1, 23), 'basics_028', ...range('adjectives', 1, 26)],
       },
     ],
   },
@@ -645,7 +658,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Şehir, köy, okul, iş, ofis, park, banka.',
         descriptionEn: 'City, village, school, work, office, park, bank.',
         kind: 'vocabulary',
-        wordIds: range('places', 1, 7),
+        // 26 Kasım (D1): vrtić eklendi (ders 7 kelimeydi).
+        wordIds: [...range('places', 1, 7), 'places_015'],
       },
       {
         id: 'u10_l2',
@@ -654,7 +668,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Postane, kafe, sinema, müze, üniversite, deniz, nehir.',
         descriptionEn: 'Post office, cafe, cinema, museum, university, sea, river.',
         kind: 'vocabulary',
-        wordIds: range('places', 8, 14),
+        // 26 Kasım (D1): bazen eklendi (ders 7 kelimeydi).
+        wordIds: [...range('places', 8, 14), 'places_016'],
       },
       {
         id: 'u10_l3',
@@ -672,7 +687,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Seyahat etmek, açmak, kapatmak, oturmak, durmak, pişirmek, yüzmek.',
         descriptionEn: 'To travel, to open, to close, to sit, to stand, to cook, to swim.',
         kind: 'vocabulary',
-        wordIds: range('verbs', 34, 40),
+        // 26 Kasım (D1): ležati eklendi (ders 7 kelimeydi; sedeti / stajati / ležati üçlüsü).
+        wordIds: range('verbs', 34, 41),
       },
       storyLesson('u10_story', 's_new_city', ['places_001', 'places_006', 'places_007', 'places_009', 'places_011', 'places_014', 'verbs_032', 'verbs_033', 'verbs_034', 'verbs_037', 'adjectives_002']),
       {
@@ -682,7 +698,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Yerler ve yeni fiiller karışık sorularla.',
         descriptionEn: 'Places and the new verbs, mixed together.',
         kind: 'review',
-        wordIds: [...range('places', 1, 14), ...range('verbs', 26, 40)],
+        wordIds: [...range('places', 1, 16), ...range('verbs', 26, 41)],
       },
     ],
   },
@@ -702,7 +718,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Armut, erik, şeftali, kayısı, kiraz, vişne, çilek.',
         descriptionEn: 'Pear, plum, peach, apricot, cherry, sour cherry, strawberry.',
         kind: 'vocabulary',
-        wordIds: range('produce', 1, 7),
+        // 26 Kasım (D1): borovnica eklendi.
+        wordIds: [...range('produce', 1, 7), 'produce_025'],
       },
       {
         id: 'u11_l2',
@@ -711,7 +728,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Ahududu, üzüm, karpuz, kavun, portakal, limon, incir.',
         descriptionEn: 'Raspberry, grapes, watermelon, melon, orange, lemon, fig.',
         kind: 'vocabulary',
-        wordIds: range('produce', 8, 14),
+        // 26 Kasım (D1): mandarina eklendi.
+        wordIds: [...range('produce', 8, 14), 'produce_026'],
       },
       {
         id: 'u11_l3',
@@ -720,7 +738,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Salatalık, biber, havuç, lahana, ıspanak.',
         descriptionEn: 'Cucumber, pepper, carrot, cabbage, spinach.',
         kind: 'vocabulary',
-        wordIds: range('produce', 15, 19),
+        // 26 Kasım (D1): tikvica, karfiol, cvekla eklendi.
+        wordIds: [...range('produce', 15, 19), ...range('produce', 27, 29)],
       },
       {
         id: 'u11_l4',
@@ -729,7 +748,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Salata, bezelye, kuru fasulye, mantar, mısır.',
         descriptionEn: 'Salad, peas, beans, mushroom, corn.',
         kind: 'vocabulary',
-        wordIds: range('produce', 20, 24),
+        // 26 Kasım (D1): maslina, sočivo, bundeva eklendi.
+        wordIds: [...range('produce', 20, 24), ...range('produce', 30, 32)],
       },
       {
         id: 'u11_l5',
@@ -738,7 +758,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Güneşli, bulutlu, rüzgârlı, çok sıcak; yağmur ve kar yağıyor.',
         descriptionEn: 'Sunny, cloudy, windy, hot; it is raining and snowing.',
         kind: 'vocabulary',
-        wordIds: range('weather', 1, 7),
+        // 26 Kasım (D1): hladno je eklendi.
+        wordIds: [...range('weather', 1, 7), 'weather_015'],
       },
       {
         id: 'u11_l6',
@@ -747,7 +768,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Rüzgâr esiyor, güneş parlıyor, sis, fırtına, derece, tahmin, buz.',
         descriptionEn: 'The wind blows, the sun shines, fog, storm, degree, forecast, ice.',
         kind: 'vocabulary',
-        wordIds: range('weather', 8, 14),
+        // 26 Kasım (D1): grmi eklendi.
+        wordIds: [...range('weather', 8, 14), 'weather_016'],
       },
       {
         id: 'u11_l7',
@@ -756,7 +778,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Öğretmen, profesör, öğrenci, satıcı, aşçı, fırıncı, eczacı.',
         descriptionEn: 'Teacher, professor, student, shop assistant, cook, baker, pharmacist.',
         kind: 'vocabulary',
-        wordIds: range('jobs', 1, 7),
+        // 26 Kasım (D1): bibliotekar eklendi.
+        wordIds: [...range('jobs', 1, 7), 'jobs_025'],
       },
       {
         id: 'u11_l8',
@@ -765,7 +788,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Postacı, kuaför, kasap, oyuncu, şoför, işçi, polis.',
         descriptionEn: 'Postman, hairdresser, butcher, actor, driver, worker, police officer.',
         kind: 'vocabulary',
-        wordIds: range('jobs', 8, 14),
+        // 26 Kasım (D1): vatrogasac eklendi.
+        wordIds: [...range('jobs', 8, 14), 'jobs_026'],
       },
       {
         id: 'u11_loc',
@@ -784,7 +808,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Fırın, kasap dükkânı, kitabevi, kütüphane, fakülte.',
         descriptionEn: 'Bakery, butcher’s shop, bookshop, library, faculty.',
         kind: 'vocabulary',
-        wordIds: range('jobs', 15, 19),
+        // 26 Kasım (D1): cvećara, samoposluga, trafika eklendi.
+        wordIds: [...range('jobs', 15, 19), ...range('jobs', 27, 29)],
       },
       {
         id: 'u11_l10',
@@ -793,7 +818,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Tiyatro, fabrika, restoran, pastane, kuaför salonu.',
         descriptionEn: 'Theatre, factory, restaurant, pastry shop, hair salon.',
         kind: 'vocabulary',
-        wordIds: range('jobs', 20, 24),
+        // 26 Kasım (D1): kafana, radionica, laboratorija eklendi.
+        wordIds: [...range('jobs', 20, 24), ...range('jobs', 30, 32)],
       },
       {
         id: 'u11_l11',
@@ -802,7 +828,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Meyve-sebze, hava durumu, meslekler ve iş yerleri karışık sorularla.',
         descriptionEn: 'Fruit and vegetables, the weather, jobs and workplaces, mixed together.',
         kind: 'review',
-        wordIds: [...range('produce', 1, 24), ...range('weather', 1, 14), ...range('jobs', 1, 24)],
+        wordIds: [...range('produce', 1, 32), ...range('weather', 1, 16), ...range('jobs', 1, 32)],
       },
     ],
   },
@@ -2907,6 +2933,138 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionEn: 'All the feelings words mixed together, with adjective agreement questions.',
         kind: 'review',
         wordIds: range('feelings', 1, 50),
+      },
+    ],
+  },
+  {
+    // 26 Kasım (2000 kelime planı, A1 boşlukları): yol tarifi ve şehir içi ulaşım. Dersler 9-11 kelime (D1 ölçüsü).
+    id: 'u46',
+    titleTr: 'Kako Da Stignem?',
+    titleEn: 'Kako Da Stignem?',
+    subtitleTr: 'Yol sormak ve tarif etmek: sağa dön, karşıya geç, aktarma yap; durak, tabela, yaya geçidi',
+    subtitleEn: 'Asking and giving directions: turn right, cross, change buses; stop, sign, pedestrian crossing',
+    icon: 'trail-sign-outline',
+    color: '#4E6A8A',
+    lessons: [
+      {
+        id: 'u46_l1',
+        titleTr: 'Levo, Desno, Pravo',
+        titleEn: 'Left, Right, Straight On',
+        descriptionTr: 'Dönmek, karşıya geçmek, yanından geçmek, takip etmek; sapak, tabela, yaya geçidi, karşısında.',
+        descriptionEn: 'Turning, crossing, going past, following; turning, sign, pedestrian crossing, opposite.',
+        kind: 'vocabulary',
+        wordIds: ['directions_022', 'directions_024', 'directions_025', 'directions_030', 'directions_032', 'directions_011', 'directions_007', 'directions_008', 'directions_049', 'directions_042'],
+      },
+      {
+        id: 'u46_l2',
+        titleTr: 'Kako Da Stignem?',
+        titleEn: 'How Do I Get There?',
+        descriptionTr: 'Yol sormak: nasıl giderim, uzak mı, nerede bulunuyor, kaybolmak; kilometre, metre, yaklaşık, yürüyerek, yokuş yukarı.',
+        descriptionEn: 'Asking the way: how do I get there, is it far, where is it, getting lost; kilometre, metre, about, on foot, uphill.',
+        kind: 'vocabulary',
+        wordIds: ['directions_046', 'directions_047', 'directions_033', 'directions_026', 'directions_009', 'directions_010', 'directions_044', 'directions_041', 'directions_034', 'directions_045'],
+      },
+      {
+        id: 'u46_l3',
+        titleTr: 'Na Stajalištu',
+        titleEn: 'At the Stop',
+        descriptionTr: 'Durak, hat, troleybüs, sefer saatleri, aktarma; inmek, yakalamak, kaçırmak; kontrolör.',
+        descriptionEn: 'Stop, line, trolleybus, timetable, change; to get off, to catch, to miss; ticket inspector.',
+        kind: 'vocabulary',
+        wordIds: ['directions_014', 'directions_003', 'directions_002', 'directions_048', 'directions_001', 'directions_023', 'directions_028', 'directions_036', 'directions_035', 'directions_006'],
+      },
+      {
+        id: 'u46_l4',
+        titleTr: 'Putnici i Pešaci',
+        titleEn: 'Passengers and Pedestrians',
+        descriptionTr: 'Yolcu, yaya, yolculuk, ulaşım, varış yeri, demiryolu; varmak, durmak, götürmek, yol üstünde, gidiş-dönüş bileti.',
+        descriptionEn: 'Passenger, pedestrian, ride, transport, destination, railway line; to arrive, to stop, to take, on the way, return ticket.',
+        kind: 'vocabulary',
+        wordIds: ['directions_004', 'directions_005', 'directions_017', 'directions_021', 'directions_018', 'directions_015', 'directions_029', 'directions_027', 'directions_031', 'directions_043', 'directions_050'],
+      },
+      {
+        id: 'u46_l5',
+        titleTr: 'Glavna Ulica',
+        titleEn: 'The Main Street',
+        descriptionTr: 'Semt, banliyö, bulvar, anıt, geçit; ana, şehir (sıfat), direkt, işlek.',
+        descriptionEn: 'Neighbourhood, suburb, boulevard, monument, passage; main, city, direct, busy.',
+        kind: 'vocabulary',
+        wordIds: ['directions_012', 'directions_013', 'directions_019', 'directions_020', 'directions_016', 'directions_037', 'directions_038', 'directions_039', 'directions_040'],
+      },
+      {
+        id: 'u46_l6',
+        titleTr: 'Ünite 46 Tekrarı',
+        titleEn: 'Unit 46 Review',
+        descriptionTr: 'Yol tarifinin bütün kelimeleri karışık sorularla; fiil çekimi ve sıfat uyumu da soruluyor.',
+        descriptionEn: 'All the directions words mixed together, with verb and adjective agreement questions.',
+        kind: 'review',
+        wordIds: range('directions', 1, 50),
+      },
+    ],
+  },
+  {
+    // 26 Kasım (2000 kelime planı, A1 boşlukları): gün düzeni ve saat. Dersler 8-11 kelime (D1 ölçüsü).
+    id: 'u47',
+    titleTr: 'Moj Dan',
+    titleEn: 'Moj Dan',
+    subtitleTr: 'Gün düzeni: uyanmak, banyo, hazırlanmak; saat kaçta, yedi buçuk, dokuza çeyrek var; akşam ve hafta sonu',
+    subtitleEn: 'Daily routine: waking up, the bathroom, getting ready; at what time, half past seven, a quarter to nine; evenings and weekends',
+    icon: 'alarm-outline',
+    color: '#6A5A8A',
+    lessons: [
+      {
+        id: 'u47_l1',
+        titleTr: 'Dobro Jutro!',
+        titleEn: 'Good Morning!',
+        descriptionTr: 'Sabah, çalar saat, uyandırmak, ayarlamak, yüz yıkamak, yatağı toplamak; önce, tam, öğleden önce, ... yapar yapmaz.',
+        descriptionEn: 'Morning, alarm clock, to wake someone up, to set, to wash your face, to make the bed; first, sharp, before noon, as soon as.',
+        kind: 'vocabulary',
+        wordIds: ['routine_001', 'routine_002', 'routine_015', 'routine_028', 'routine_017', 'routine_025', 'routine_041', 'routine_040', 'routine_039', 'routine_038'],
+      },
+      {
+        id: 'u47_l2',
+        titleTr: 'U Kupatilu',
+        titleEn: 'In the Bathroom',
+        descriptionTr: 'Tarak, tıraş makinesi, şampuan, krem, parfüm, deodorant, diş macunu, saç modeli; saçını taramak, tıraş olmak, makyaj yapmak.',
+        descriptionEn: 'Comb, razor, shampoo, cream, perfume, deodorant, toothpaste, hairstyle; to comb your hair, to shave, to put on make-up.',
+        kind: 'vocabulary',
+        wordIds: ['routine_008', 'routine_009', 'routine_010', 'routine_011', 'routine_012', 'routine_013', 'routine_050', 'routine_020', 'routine_021', 'routine_022', 'routine_014'],
+      },
+      {
+        id: 'u47_l3',
+        titleTr: 'Spremam Se',
+        titleEn: 'Getting Ready',
+        descriptionTr: 'Hazırlanmak, ayakkabı giymek, kilitlemek, beslemek; öğün, program; sabah ve iş (sıfat).',
+        descriptionEn: 'To get ready, to put on your shoes, to lock, to feed; meal, schedule; morning and working (adjectives).',
+        kind: 'vocabulary',
+        wordIds: ['routine_018', 'routine_032', 'routine_031', 'routine_026', 'routine_005', 'routine_033', 'routine_037', 'routine_003'],
+      },
+      {
+        id: 'u47_l4',
+        titleTr: 'U Koliko Sati?',
+        titleEn: 'At What Time?',
+        descriptionTr: 'Saat kaçta, yedi buçuk, dokuza çeyrek var, sürmek; takvim, hatırlatıcı, alışkanlık; bir kez, iki kez, haftada, günlük.',
+        descriptionEn: 'At what time, half past seven, a quarter to nine, to last; calendar, reminder, habit; once, twice, a week, everyday.',
+        kind: 'vocabulary',
+        wordIds: ['routine_046', 'routine_047', 'routine_048', 'routine_029', 'routine_006', 'routine_007', 'routine_042', 'routine_043', 'routine_045', 'routine_004', 'routine_036'],
+      },
+      {
+        id: 'u47_l5',
+        titleTr: 'Uveče i Vikendom',
+        titleEn: 'Evenings and Weekends',
+        descriptionTr: 'Eğlenmeye çıkmak, zaman geçirmek, boş zaman, hafta sonları; soyunmak, yatmak, uykuya dalmak, kestirmek; akşam ve gece (sıfat).',
+        descriptionEn: 'To go out, to spend time, free time, at weekends; to get undressed, to go to bed, to fall asleep, to have a nap; evening and night (adjectives).',
+        kind: 'vocabulary',
+        wordIds: ['routine_034', 'routine_035', 'routine_027', 'routine_030', 'routine_049', 'routine_044', 'routine_019', 'routine_023', 'routine_024', 'routine_016'],
+      },
+      {
+        id: 'u47_l6',
+        titleTr: 'Ünite 47 Tekrarı',
+        titleEn: 'Unit 47 Review',
+        descriptionTr: 'Gün düzeninin bütün kelimeleri karışık sorularla; fiil çekimi ve sıfat uyumu da soruluyor.',
+        descriptionEn: 'All the daily routine words mixed together, with verb and adjective agreement questions.',
+        kind: 'review',
+        wordIds: range('routine', 1, 50),
       },
     ],
   },

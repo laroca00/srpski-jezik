@@ -16,7 +16,7 @@ const FUSED_JA: Record<string, string> = {
   'Igrati se': 'igraću se', Doći: 'doći ću', 'Videti se': 'videću se', Želeti: 'želeću', Moći: 'moći ću',
   Praviti: 'praviću', Hteti: 'hteću', Morati: 'moraću', Reći: 'reći ću', Dati: 'daću', Uzeti: 'uzeću',
   Pitati: 'pitaću', Čekati: 'čekaću', Misliti: 'misliću', Putovati: 'putovaću', Otvoriti: 'otvoriću',
-  Zatvoriti: 'zatvoriću', Sedeti: 'sedeću', Stajati: 'stajaću', Kuvati: 'kuvaću', Plivati: 'plivaću',
+  Zatvoriti: 'zatvoriću', Sedeti: 'sedeću', Stajati: 'stajaću', Kuvati: 'kuvaću', Plivati: 'plivaću', Ležati: 'ležaću',
   Trčati: 'trčaću', Hodati: 'hodaću', Šetati: 'šetaću', Voziti: 'voziću', Leteti: 'leteću', Ustajati: 'ustajaću',
   'Oblačiti se': 'oblačiću se', 'Tuširati se': 'tuširaću se', Prati: 'praću', Čistiti: 'čistiću',
   Pomagati: 'pomagaću', Plaćati: 'plaćaću', Prodavati: 'prodavaću', Nositi: 'nosiću', Tražiti: 'tražiću',
@@ -43,6 +43,15 @@ const FUSED_JA: Record<string, string> = {
   'Radovati se': 'radovaću se', Mrzeti: 'mrzeću', Grliti: 'grliću', Ljubiti: 'ljubiću', 'Smiriti se': 'smiriću se',
   Iznenaditi: 'iznenadiću', Oprostiti: 'oprostiću', 'Izviniti se': 'izviniću se', Obradovati: 'obradovaću',
   'Plašiti se': 'plašiću se', 'Stideti se': 'stideću se', Tešiti: 'tešiću',
+  // 26 Kasım: directions (presesti / odvesti → -šću, jesti gibi; -ći fiilleri ayrı).
+  Skrenuti: 'skrenuću', Presesti: 'presešću', Preći: 'preći ću', Proći: 'proći ću', 'Izgubiti se': 'izgubiću se',
+  Stati: 'staću', Sići: 'sići ću', Stići: 'stići ću', 'Okrenuti se': 'okrenuću se', Odvesti: 'odvešću',
+  Pratiti: 'pratiću', 'Nalaziti se': 'nalaziću se', Pešačiti: 'pešačiću', Propustiti: 'propustiću', Uhvatiti: 'uhvatiću',
+  // 26 Kasım: routine (leći → leći ću, -ći fiili ayrı yazılır).
+  Probuditi: 'probudiću', Odspavati: 'odspavaću', 'Umivati se': 'umivaću se', 'Spremati se': 'spremaću se', 'Svlačiti se': 'svlačiću se',
+  'Češljati se': 'češljaću se', 'Brijati se': 'brijaću se', 'Šminkati se': 'šminkaću se', Leći: 'leći ću', Zaspati: 'zaspaću',
+  Nameštati: 'nameštaću', Hraniti: 'hraniću', Izlaziti: 'izlaziću', Podesiti: 'podesiću', Trajati: 'trajaću', Provoditi: 'provodiću',
+  Zaključati: 'zaključaću', 'Obuti se': 'obuću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

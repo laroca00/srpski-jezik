@@ -69,3 +69,7 @@ Kapsam dışı bırakılan / bilinçli olarak dar tutulan şeyler:
 - `assets/` altındaki görseller programatik üretilmiş placeholder'lar (gerçek marka tasarımı değil).
 - Gerçek Sırpça ses kayıtları yok: `vocabularyData.json`'daki 130 kaydın hiçbirinde `audio_url` alanı bile bulunmuyor, dolayısıyla **ses %100 `expo-speech` TTS fallback'i üzerinden çalışıyor**. `scripts/generate-audio.js` henüz kimse tarafından çalıştırılmadı (senin GCP anahtarını gerektirir).
 - Test kapsamı saf mantıkla sınırlı (bkz. Testler): ekran/render testi ve veritabanı entegrasyon testi yok. `randomizers` ve `validators` henüz test edilmedi (`xpCalculator` yalnızca seviye eğrisi için).
+
+## İki gece oturumu aynı anda (26 Kasım)
+
+26 Kasım 02:00 civarında aynı dalda iki gece oturumu birlikte çalıştı (biri 01:00/02:00 sekiz turluk takvimden, biri eski dört turluk takvimden olmalı). İkisi de Ö0'ı baştan yaptı; sonra gelen, kendi itilmemiş Ö0 işini attı (yerel `backup/my-o0` dalı, itilmedi) ve öbürünün dalına geçti, çakışmamak için D1 yerine D2'nin saf mantık kısmını aldı. Ders: takvimde aynı saate düşen iki zamanlanmış görev olmamalı; sahip birini kapatmalı. Tur başında `git ls-remote` ile gece dalı varsa her zaman ondan devam edilir; tur sırasında dal değiştiyse push'tan önce fetch + birleştirme.

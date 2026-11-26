@@ -319,6 +319,17 @@ export const tr = {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) ${gender}${exception ? ' — sonuna bakma, istisna' : ''}: ${phrase}.`,
     },
+    conjugation: {
+      regular: (infinitive: string, verbClass: string, plural3: string, answer: string) =>
+        `${infinitive} düzenli bir ${verbClass}-fiili; kişi ekleri ja -m, ti -š, on eksiz, mi -mo, vi -te, oni -${plural3}. Doğrusu: ${answer}.`,
+      irregular: (infinitive: string, note: string, answer: string) => `${infinitive}: ${note} Doğrusu: ${answer}.`,
+      table: (infinitive: string, forms: string) => `${infinitive} ezberlenir: ${forms}.`,
+    },
+    pastTense: {
+      explain: (subject: string, label: string, answer: string) =>
+        `Geçmiş zamanda ortaç öznenin cinsine ve sayısına uyar: ${subject} ${label}. Eril tekil -o (radio, išao), dişil -la, nötr -lo; çoğulda -li, -le, -la. Doğrusu: ${answer}.`,
+      label: { m: 'eril tekil', f: 'dişil tekil', n: 'nötr tekil', mPl: 'eril çoğul', fPl: 'dişil çoğul', nPl: 'nötr çoğul' },
+    },
   },
 
   feedback: {
@@ -394,6 +405,10 @@ export const tr = {
   },
 
   lessonDetail: {
+    introTitle: 'Ders hakkında',
+    examplesTitle: 'Örnek cümleler',
+    dialogueTitle: 'Mini diyalog',
+    dialogueHint: 'Dersin kelimeleri bir sohbette: önce kendin oku, sonra çeviriye bak.',
     notFound: 'Bu ders bulunamadı.',
     completed: 'Tamamlandı',
     reviewNote: 'Bu ders bir tekrar quizi. Yanlış yaptığın sorular sona tekrar gelir; hepsini doğru bilince ders tamamlanır. Her yanlış 1 can götürür.',

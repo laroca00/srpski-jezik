@@ -28,6 +28,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('life', ['026', '027', '028', '029', '030', '031', '032', '033', '034', '035', '036']),
   // 44. ünite (25 Kasım): memur, memure, kurye, başvuru sahibi.
   ...ids('errands', ['013', '014', '022', '028']),
+  // 46. ünite (26 Kasım): yolcu, yaya, kontrolör.
+  ...ids('directions', ['004', '005', '006']),
 ]);
 
 /**
@@ -59,6 +61,8 @@ export const NEW_THING_IDS = new Set([
   // 44. ünite: yalnızca satın alınabilenler (koverta, uplatnica). Öteki belgeler konu:
   // "Kupujem dokument / potvrdu" saçma olurdu.
   ...ids('errands', ['006', '008']),
+  // 47. ünite (26 Kasım): taşınabilir banyo ve masa eşyaları (budilnik, kalendar, češalj, brijač, šampon, krema, parfem, dezodorans).
+  ...ids('routine', ['002', '006', '008', '009', '010', '011', '012', '013']),
 ]);
 
 /**
@@ -79,6 +83,10 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('errands', ['003', '007', '010', '015', '020', '021', '023', '027', '030', '031', '033']),
   // 45. ünite (26 Kasım): duygu, dilek, şaka, fıkra, parti, sürpriz, cesaret, sabır.
   ...ids('feelings', ['002', '004', '014', '015', '016', '017', '018', '020']),
+  // 46. ünite (26 Kasım): ulaşım, yolculuk, varış yeri.
+  ...ids('directions', ['017', '018', '021']),
+  // 47. ünite (26 Kasım): program, alışkanlık.
+  ...ids('routine', ['003', '004']),
 ]);
 
 /**

@@ -91,6 +91,18 @@ const NOUN_IDS_IN_ERRANDS = new Set(Array.from({ length: 33 }, (_, index) => `er
 /** feelings (duygular, 26 Kasım): 20 isim (feelings_001-020), 15 sıfat, 12 fiil, 3 zarf. */
 const NOUN_IDS_IN_FEELINGS = new Set(Array.from({ length: 20 }, (_, index) => `feelings_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * directions (yol tarifi, 26 Kasım): 21 isim (directions_001-021), 15 fiil, 4 sıfat, 5 zarf.
+ * Öbekler (red vožnje, pešački prelaz, povratna karta) isim sayılmaz: hâl sorusuna girmezler.
+ */
+const NOUN_IDS_IN_DIRECTIONS = new Set(Array.from({ length: 21 }, (_, index) => `directions_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * routine (gün düzeni, 26 Kasım): 14 isim (routine_001-014), 18 fiil, 5 sıfat, 8 zarf / bağlaç.
+ * Öbekler (U koliko sati?, pola osam, četvrt do devet, slobodno vreme, pasta za zube) isim sayılmaz.
+ */
+const NOUN_IDS_IN_ROUTINE = new Set(Array.from({ length: 14 }, (_, index) => `routine_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -282,6 +294,8 @@ const ANIMATE_IDS = new Set([
   'health_001', // Lekar
   // Meslekler: jobs_001-014 (učitelj … policajac)
   ...Array.from({ length: 14 }, (_, index) => `jobs_${String(index + 1).padStart(3, '0')}`),
+  'jobs_025', // Bibliotekar (26 Kasım, D1)
+  'jobs_026', // Vatrogasac (26 Kasım, D1)
   'home_019', // Komšija
   // Eril hayvanlar: Vidim psa, konja, miša.
   ...['001', '004', '010', '011', '013', '015', '017', '018', '019'].map((n) => `animals_${n}`),
@@ -297,6 +311,7 @@ const ANIMATE_IDS = new Set([
   ...['026', '028', '029', '031', '032', '033', '036'].map((n) => `life_${n}`), // mladić, momak, rođak, ujak, stric, unuk, suprug
   'errands_013', // Službenik
   'errands_022', // Kurir
+  ...['004', '005', '006'].map((n) => `directions_${n}`), // putnik, pešak, kontrolor
 ]);
 
 /**
@@ -310,6 +325,7 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   jobs_004: 'prodavca', // kayan a
   jobs_011: 'glumca', // kayan a
   jobs_014: 'policajca', // kayan a
+  jobs_026: 'vatrogasca', // kayan a (26 Kasım, D1: kural *vatrogasaca veriyordu)
   animals_001: 'psa', // kayan a: pas → psa
   countries_020: 'stranca', // kayan a
   schoolwork_047: 'pisca', // kayan a
@@ -334,6 +350,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   food_008: 'jagnjetu',
   food_014: 'pirinču', // kayan a
   food_016: 'jajetu',
+  food_028: 'palačinki', // ses değişimine girmez (*palačinci)
   food_021: 'soli',
   objects_006: 'stolu',
   objects_030: 'naočarima',
@@ -400,6 +417,9 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   life_049: 'početku', // kayan a
   errands_005: 'ličnoj karti', // sıfat da çekilir
   feelings_007: 'poljupcu', // kayan a + b → p (poljubac)
+  directions_009: 'kilometru', // kayan a: kilometar → kilometra
+  directions_010: 'metru', // kayan a: metar → metra
+  routine_008: 'češlju', // kayan a: češalj → češlja
 };
 
 /**
@@ -462,6 +482,9 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   life_049: 'početka', // kayan a
   errands_005: 'lične karte', // sıfat da çekilir
   feelings_007: 'poljupca', // kayan a + b → p
+  directions_009: 'kilometra', // kayan a: kilometar → kilometra
+  directions_010: 'metra', // kayan a: metar → metra
+  routine_008: 'češlja', // kayan a: češalj → češlja
 };
 
 /**
@@ -531,6 +554,9 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   life_049: 'početkom', // kayan a
   errands_005: 'ličnom kartom', // sıfat da çekilir
   feelings_007: 'poljupcem', // kayan a + b → p
+  directions_009: 'kilometrom', // kayan a: kilometar → kilometra
+  directions_010: 'metrom', // kayan a: metar → metra
+  routine_008: 'češljem', // kayan a + yumuşak gövde: češlj-em
 };
 
 function isNoun(wordId: string, category: string): boolean {
@@ -541,7 +567,9 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_SITUATIONS.has(wordId) ||
     NOUN_IDS_IN_WEATHER.has(wordId) ||
     NOUN_IDS_IN_ERRANDS.has(wordId) ||
-    NOUN_IDS_IN_FEELINGS.has(wordId)
+    NOUN_IDS_IN_FEELINGS.has(wordId) ||
+    NOUN_IDS_IN_DIRECTIONS.has(wordId) ||
+    NOUN_IDS_IN_ROUTINE.has(wordId)
   );
 }
 

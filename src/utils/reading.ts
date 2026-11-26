@@ -1,4 +1,6 @@
 import type { VocabularyItem } from '@/types/vocabulary';
+import type { ComprehensionQuestion, Story } from '@/types/reading';
+import type { AppLanguage } from '@/types/profile';
 
 interface TranslatedLine {
   serbian: string;
@@ -39,4 +41,19 @@ export function dialogueLineId(dialogueId: string, index: number): string {
 
 export function storySentenceId(storyId: string, index: number): string {
   return `story_${storyId}_${index}`;
+}
+
+/**
+ * Anlama sorusu cevabı "ele veriyor" mu (D2a, 26 Kasım): doğru şık hikâyenin
+ * arayüz dilindeki çevirisinde birebir geçiyor ve hiçbir çeldirici geçmiyorsa,
+ * öğrenci okuma aşamasında gördüğü çeviriyle şıkkı eşleştirip metni anlamadan
+ * cevaplar. Kural: ya cevap eşanlamlı / çıkarımla yazılır ya da en az bir
+ * çeldirici de metinde geçer (ama yanlıştır). Büyük/küçük harf ve sondaki
+ * noktalama yok sayılır.
+ */
+export function isComprehensionGiveaway(story: Story, question: ComprehensionQuestion, language: AppLanguage): boolean {
+  const fold = (text: string) => text.toLocaleLowerCase(language).replace(/[.!?]+$/, '');
+  const translation = fold(story.sentences.map((sentence) => (language === 'en' ? sentence.english : sentence.turkish)).join(' '));
+  const [answer, ...distractors] = (language === 'en' ? question.optionsEn : question.optionsTr).map(fold);
+  return translation.includes(answer) && !distractors.some((option) => translation.includes(option));
 }

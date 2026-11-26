@@ -28,6 +28,7 @@ const TRUTH: Record<string, string> = {
   food_011: 'krompirom', food_012: 'paradajzom', food_013: 'lukom', food_014: 'pirinčem', food_015: 'sirom',
   food_016: 'jajetom', food_017: 'voćem', food_018: 'povrćem', food_019: 'jabukom', food_020: 'bananom',
   food_021: 'solju', food_022: 'šećerom', food_023: 'supom', food_024: 'tortom', food_025: 'vinom',
+  food_026: 'govedinom', food_027: 'svinjetinom', food_028: 'palačinkom',
 
   objects_001: 'kućom', objects_002: 'stanom', objects_003: 'knjigom', objects_004: 'telefonom', objects_005: 'autom',
   objects_006: 'stolom', objects_007: 'stolicom', objects_008: 'vratima', objects_009: 'prozorom', objects_010: 'krevetom',
@@ -42,21 +43,21 @@ const TRUTH: Record<string, string> = {
 
   family_001: 'porodicom', family_002: 'majkom', family_003: 'ocem', family_004: 'roditeljima', family_005: 'bratom',
   family_006: 'sestrom', family_007: 'sinom', family_008: 'ćerkom', family_009: 'mužem', family_010: 'ženom',
-  family_011: 'detetom', family_012: 'bakom', family_013: 'dedom', family_014: 'prijateljem',
+  family_011: 'detetom', family_012: 'bakom', family_013: 'dedom', family_014: 'prijateljem', family_015: 'bebom', family_016: 'prijateljicom',
 
   body_001: 'glavom', body_002: 'rukom', body_003: 'nogom', body_004: 'okom', body_005: 'uhom',
   body_006: 'ustima', body_007: 'nosom', body_008: 'kosom', body_009: 'srcem', body_010: 'odećom',
   body_011: 'majicom', body_012: 'pantalonama', body_013: 'haljinom', body_014: 'cipelama', body_015: 'jaknom',
-  body_016: 'kapom',
+  body_016: 'kapom', body_017: 'duksom',
 
   calendar_001: 'ponedeljkom', calendar_002: 'utorkom', calendar_003: 'sredom', calendar_004: 'četvrtkom', calendar_005: 'petkom',
   calendar_006: 'subotom', calendar_007: 'nedeljom', calendar_008: 'prolećem', calendar_009: 'letom', calendar_010: 'jeseni',
   calendar_011: 'zimom', calendar_012: 'suncem', calendar_013: 'kišom', calendar_014: 'snegom', calendar_015: 'vetrom',
-  calendar_016: 'oblakom',
+  calendar_016: 'oblakom', calendar_017: 'vikendom',
 
   places_001: 'gradom', places_002: 'selom', places_003: 'školom', places_004: 'poslom', places_005: 'kancelarijom',
   places_006: 'parkom', places_007: 'bankom', places_008: 'poštom', places_009: 'kafićem', places_010: 'bioskopom',
-  places_011: 'muzejem', places_012: 'univerzitetom', places_013: 'morem', places_014: 'rekom',
+  places_011: 'muzejem', places_012: 'univerzitetom', places_013: 'morem', places_014: 'rekom', places_015: 'vrtićem', places_016: 'bazenom',
 
   adjectives_019: 'bojom',
 
@@ -78,6 +79,7 @@ const TRUTH: Record<string, string> = {
   produce_011: 'dinjom', produce_012: 'pomorandžom', produce_013: 'limunom', produce_014: 'smokvom', produce_015: 'krastavcem',
   produce_016: 'paprikom', produce_017: 'šargarepom', produce_018: 'kupusom', produce_019: 'spanaćem', produce_020: 'salatom',
   produce_021: 'graškom', produce_022: 'pasuljem', produce_023: 'pečurkom', produce_024: 'kukuruzom',
+  produce_025: 'borovnicom', produce_026: 'mandarinom', produce_027: 'tikvicom', produce_028: 'karfiolom', produce_029: 'cveklom', produce_030: 'maslinom', produce_031: 'sočivom', produce_032: 'bundevom',
 
   weather_010: 'maglom', weather_011: 'olujom', weather_012: 'stepenom', weather_013: 'prognozom', weather_014: 'ledom',
 
@@ -86,6 +88,7 @@ const TRUTH: Record<string, string> = {
   jobs_011: 'glumcem', jobs_012: 'vozačem', jobs_013: 'radnikom', jobs_014: 'policajcem', jobs_015: 'pekarom',
   jobs_016: 'mesarom', jobs_017: 'knjižarom', jobs_018: 'bibliotekom', jobs_019: 'fakultetom', jobs_020: 'pozorištem',
   jobs_021: 'fabrikom', jobs_022: 'restoranom', jobs_023: 'poslastičarnicom', jobs_024: 'salonom',
+  jobs_025: 'bibliotekarom', jobs_026: 'vatrogascem', jobs_027: 'cvećarom', jobs_028: 'samoposlugom', jobs_029: 'trafikom', jobs_030: 'kafanom', jobs_031: 'radionicom', jobs_032: 'laboratorijom',
 
   home_001: 'sobom', home_002: 'kuhinjom', home_003: 'kupatilom', home_004: 'terasom', home_005: 'dvorištem',
   home_006: 'vrtom', home_007: 'zidom', home_008: 'krovom', home_009: 'liftom', home_010: 'ćebetom',
@@ -239,6 +242,18 @@ const TRUTH: Record<string, string> = {
   feelings_009: 'mržnjom', feelings_010: 'zavisti', feelings_011: 'ponosom', feelings_012: 'sramotom',
   feelings_013: 'stidom', feelings_014: 'hrabrosti', feelings_015: 'strpljenjem', feelings_016: 'šalom',
   feelings_017: 'vicem', feelings_018: 'zabavom', feelings_019: 'uzbuđenjem', feelings_020: 'iznenađenjem',
+  // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
+  directions_001: 'presedanjem', directions_002: 'trolejbusom', directions_003: 'linijom', directions_004: 'putnikom',
+  directions_005: 'pešakom', directions_006: 'kontrolorom', directions_007: 'znakom', directions_008: 'putokazom',
+  directions_009: 'kilometrom', directions_010: 'metrom', directions_011: 'skretanjem', directions_012: 'naseljem',
+  directions_013: 'predgrađem', directions_014: 'stajalištem', directions_015: 'prugom', directions_016: 'prolazom',
+  directions_017: 'vožnjom', directions_018: 'odredištem', directions_019: 'bulevarom', directions_020: 'spomenikom',
+  directions_021: 'prevozom',
+  // 26 Kasım: routine (gün düzeni), 47. ünite. Elle yazıldı, kuraldan türetilmedi.
+  routine_001: 'jutrom', routine_002: 'budilnikom', routine_003: 'rasporedom', routine_004: 'navikom',
+  routine_005: 'obrokom', routine_006: 'kalendarom', routine_007: 'podsetnikom', routine_008: 'češljem',
+  routine_009: 'brijačem', routine_010: 'šamponom', routine_011: 'kremom', routine_012: 'parfemom',
+  routine_013: 'dezodoransom', routine_014: 'frizurom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

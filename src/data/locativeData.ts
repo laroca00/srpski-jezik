@@ -37,6 +37,7 @@ export const NA_PLACE_IDS = new Set([
   // 44. ünite: gişeler "na" alır (na šalteru, na blagajni).
   'errands_002', // Šalter
   'errands_009', // Blagajna
+  'directions_014', // Stajalište: na stajalištu (stanica gibi, 26 Kasım)
 ]);
 
 export type LocativePreposition = 'u' | 'na';
@@ -68,6 +69,8 @@ export const SITUATION_PLACE_IDS = new Set([
   ...['003', '004', '043', '044'].map((n) => `furniture_${n}`),
   // 44. ünite (25 Kasım): opština, šalter, blagajna, ambasada, policija, čekaonica.
   ...['001', '002', '009', '018', '025', '029'].map((n) => `errands_${n}`),
+  // 46. ünite (26 Kasım): u naselju, u predgrađu, na stajalištu.
+  ...['012', '013', '014'].map((n) => `directions_${n}`),
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */

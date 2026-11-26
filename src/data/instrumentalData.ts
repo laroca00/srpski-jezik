@@ -19,6 +19,7 @@ export const TRANSPORT_IDS = new Set([
   'city_005', // Brod
   'journeys_023', // Kamion
   'journeys_024', // Motor
+  'directions_002', // Trolejbus (26 Kasım)
 ]);
 
 /** Araç: fiil + edatsız instrumental ("Pišem olovkom"). Değer boşluktan önceki kalıptır. */

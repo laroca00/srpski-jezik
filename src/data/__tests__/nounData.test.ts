@@ -16,6 +16,7 @@ const TRUTH: Record<string, Gender> = {
   food_011: 'm', food_012: 'm', food_013: 'm', food_014: 'm', food_015: 'm',
   food_016: 'n', food_017: 'n', food_018: 'n', food_019: 'f', food_020: 'f',
   food_021: 'f', food_022: 'm', food_023: 'f', food_024: 'f', food_025: 'n',
+  food_026: 'f', food_027: 'f', food_028: 'f',
 
   objects_001: 'f', objects_002: 'm', objects_003: 'f', objects_004: 'm', objects_005: 'm',
   objects_006: 'm', objects_007: 'f', objects_008: 'n', objects_009: 'm', objects_010: 'm',
@@ -30,19 +31,19 @@ const TRUTH: Record<string, Gender> = {
 
   family_001: 'f', family_002: 'f', family_003: 'm', family_004: 'm', family_005: 'm',
   family_006: 'f', family_007: 'm', family_008: 'f', family_009: 'm', family_010: 'f',
-  family_011: 'n', family_012: 'f', family_013: 'm', family_014: 'm',
+  family_011: 'n', family_012: 'f', family_013: 'm', family_014: 'm', family_015: 'f', family_016: 'f',
 
   body_001: 'f', body_002: 'f', body_003: 'f', body_004: 'n', body_005: 'n',
   body_006: 'n', body_007: 'm', body_008: 'f', body_009: 'n', body_010: 'f',
-  body_011: 'f', body_012: 'f', body_013: 'f', body_014: 'f', body_015: 'f', body_016: 'f',
+  body_011: 'f', body_012: 'f', body_013: 'f', body_014: 'f', body_015: 'f', body_016: 'f', body_017: 'm',
 
   calendar_001: 'm', calendar_002: 'm', calendar_003: 'f', calendar_004: 'm', calendar_005: 'm',
   calendar_006: 'f', calendar_007: 'f', calendar_008: 'n', calendar_009: 'n', calendar_010: 'f',
-  calendar_011: 'f', calendar_012: 'n', calendar_013: 'f', calendar_014: 'm', calendar_015: 'm', calendar_016: 'm',
+  calendar_011: 'f', calendar_012: 'n', calendar_013: 'f', calendar_014: 'm', calendar_015: 'm', calendar_016: 'm', calendar_017: 'm',
 
   places_001: 'm', places_002: 'n', places_003: 'f', places_004: 'm', places_005: 'f',
   places_006: 'm', places_007: 'f', places_008: 'f', places_009: 'm', places_010: 'm',
-  places_011: 'm', places_012: 'm', places_013: 'n', places_014: 'f',
+  places_011: 'm', places_012: 'm', places_013: 'n', places_014: 'f', places_015: 'm', places_016: 'm',
 
   adjectives_019: 'f',
 
@@ -67,6 +68,7 @@ const TRUTH: Record<string, Gender> = {
   produce_011: 'f', produce_012: 'f', produce_013: 'm', produce_014: 'f', produce_015: 'm',
   produce_016: 'f', produce_017: 'f', produce_018: 'm', produce_019: 'm', produce_020: 'f',
   produce_021: 'm', produce_022: 'm', produce_023: 'f', produce_024: 'm',
+  produce_025: 'f', produce_026: 'f', produce_027: 'f', produce_028: 'm', produce_029: 'f', produce_030: 'f', produce_031: 'n', produce_032: 'f',
 
   weather_010: 'f', weather_011: 'f', weather_012: 'm', weather_013: 'f', weather_014: 'm',
 
@@ -75,6 +77,7 @@ const TRUTH: Record<string, Gender> = {
   jobs_011: 'm', jobs_012: 'm', jobs_013: 'm', jobs_014: 'm', jobs_015: 'f',
   jobs_016: 'f', jobs_017: 'f', jobs_018: 'f', jobs_019: 'm', jobs_020: 'n',
   jobs_021: 'f', jobs_022: 'm', jobs_023: 'f', jobs_024: 'm',
+  jobs_025: 'm', jobs_026: 'm', jobs_027: 'f', jobs_028: 'f', jobs_029: 'f', jobs_030: 'f', jobs_031: 'f', jobs_032: 'f',
 
   home_001: 'f', home_002: 'f', home_003: 'n', home_004: 'f', home_005: 'n',
   home_006: 'm', home_007: 'm', home_008: 'm', home_009: 'm', home_010: 'n',
@@ -217,6 +220,16 @@ const TRUTH: Record<string, Gender> = {
   feelings_006: 'm', feelings_007: 'm', feelings_008: 'm', feelings_009: 'f', feelings_010: 'f',
   feelings_011: 'm', feelings_012: 'f', feelings_013: 'm', feelings_014: 'f', feelings_015: 'n',
   feelings_016: 'f', feelings_017: 'm', feelings_018: 'f', feelings_019: 'n', feelings_020: 'n',
+  // 26 Kasım: directions isimleri (yol tarifi); hepsi kuralla.
+  directions_001: 'n', directions_002: 'm', directions_003: 'f', directions_004: 'm', directions_005: 'm',
+  directions_006: 'm', directions_007: 'm', directions_008: 'm', directions_009: 'm', directions_010: 'm',
+  directions_011: 'n', directions_012: 'n', directions_013: 'n', directions_014: 'n', directions_015: 'f',
+  directions_016: 'm', directions_017: 'f', directions_018: 'n', directions_019: 'm', directions_020: 'm',
+  directions_021: 'm',
+  // 26 Kasım: routine isimleri (gün düzeni); hepsi kuralla (jutro orta, navika / krema / frizura dişil).
+  routine_001: 'n', routine_002: 'm', routine_003: 'm', routine_004: 'f', routine_005: 'm',
+  routine_006: 'm', routine_007: 'm', routine_008: 'm', routine_009: 'm', routine_010: 'm',
+  routine_011: 'f', routine_012: 'm', routine_013: 'm', routine_014: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -249,8 +262,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('843 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(843);
+    it('903 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(903);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -264,7 +277,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(813);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(873);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

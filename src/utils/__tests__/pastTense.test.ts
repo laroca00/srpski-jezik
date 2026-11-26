@@ -52,6 +52,7 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   verbs_038: { mSg: 'stajao', fSg: 'stajala' },
   verbs_039: { mSg: 'kuvao', fSg: 'kuvala' },
   verbs_040: { mSg: 'plivao', fSg: 'plivala' },
+  verbs_041: { mSg: 'ležao', fSg: 'ležala' },
   actions_001: { mSg: 'trčao', fSg: 'trčala' },
   actions_002: { mSg: 'hodao', fSg: 'hodala' },
   actions_003: { mSg: 'šetao', fSg: 'šetala' },
@@ -178,6 +179,41 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   feelings_045: { mSg: 'plašio se', fSg: 'plašila se' },
   feelings_046: { mSg: 'stideo se', fSg: 'stidela se' },
   feelings_047: { mSg: 'tešio', fSg: 'tešila' },
+  // 26 Kasım: directions fiilleri (elle; -ći fiilleri -šao / -šla, stići → stigao).
+  directions_022: { mSg: 'skrenuo', fSg: 'skrenula' },
+  directions_023: { mSg: 'preseo', fSg: 'presela' },
+  directions_024: { mSg: 'prešao', fSg: 'prešla' },
+  directions_025: { mSg: 'prošao', fSg: 'prošla' },
+  directions_026: { mSg: 'izgubio se', fSg: 'izgubila se' },
+  directions_027: { mSg: 'stao', fSg: 'stala' },
+  directions_028: { mSg: 'sišao', fSg: 'sišla' },
+  directions_029: { mSg: 'stigao', fSg: 'stigla' },
+  directions_030: { mSg: 'okrenuo se', fSg: 'okrenula se' },
+  directions_031: { mSg: 'odveo', fSg: 'odvela' },
+  directions_032: { mSg: 'pratio', fSg: 'pratila' },
+  directions_033: { mSg: 'nalazio se', fSg: 'nalazila se' },
+  directions_034: { mSg: 'pešačio', fSg: 'pešačila' },
+  directions_035: { mSg: 'propustio', fSg: 'propustila' },
+  directions_036: { mSg: 'uhvatio', fSg: 'uhvatila' },
+  // 26 Kasım: routine fiilleri (elle; leći → legao, gövde -g-).
+  routine_015: { mSg: 'probudio', fSg: 'probudila' },
+  routine_016: { mSg: 'odspavao', fSg: 'odspavala' },
+  routine_017: { mSg: 'umivao se', fSg: 'umivala se' },
+  routine_018: { mSg: 'spremao se', fSg: 'spremala se' },
+  routine_019: { mSg: 'svlačio se', fSg: 'svlačila se' },
+  routine_020: { mSg: 'češljao se', fSg: 'češljala se' },
+  routine_021: { mSg: 'brijao se', fSg: 'brijala se' },
+  routine_022: { mSg: 'šminkao se', fSg: 'šminkala se' },
+  routine_023: { mSg: 'legao', fSg: 'legla' },
+  routine_024: { mSg: 'zaspao', fSg: 'zaspala' },
+  routine_025: { mSg: 'nameštao', fSg: 'nameštala' },
+  routine_026: { mSg: 'hranio', fSg: 'hranila' },
+  routine_027: { mSg: 'izlazio', fSg: 'izlazila' },
+  routine_028: { mSg: 'podesio', fSg: 'podesila' },
+  routine_029: { mSg: 'trajao', fSg: 'trajala' },
+  routine_030: { mSg: 'provodio', fSg: 'provodila' },
+  routine_031: { mSg: 'zaključao', fSg: 'zaključala' },
+  routine_032: { mSg: 'obuo se', fSg: 'obula se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -199,14 +235,21 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 9 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 16 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(9);
+    expect(irregular).toHaveLength(16);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
       'actions_032', // Izaći
       'actions_033', // Otići
+      'directions_023', // Presesti → preseo
+      'directions_024', // Preći → prešao
+      'directions_025', // Proći → prošao
+      'directions_028', // Sići → sišao
+      'directions_029', // Stići → stigao
+      'directions_031', // Odvesti → odveo
+      'routine_023', // Leći → legao
       'verbs_003',
       'verbs_004',
       'verbs_021',
@@ -297,7 +340,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(9);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(16);
   });
 });
 

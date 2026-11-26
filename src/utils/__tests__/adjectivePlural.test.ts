@@ -20,7 +20,7 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Veliki: 'veliki', Mali: 'mali', Dobar: 'dobri', Loš: 'loši', Nov: 'novi', Star: 'stari', Lep: 'lepi',
   Mlad: 'mladi', Topao: 'topli', Hladan: 'hladni', Lak: 'laki', Težak: 'teški', Brz: 'brzi', Spor: 'spori',
   Srećan: 'srećni', Umoran: 'umorni', Gladan: 'gladni', Žedan: 'žedni', Crven: 'crveni', Plav: 'plavi',
-  Zelen: 'zeleni', Beo: 'beli', Crn: 'crni', Visok: 'visoki', Nizak: 'niski', Dug: 'dugi', Kratak: 'kratki',
+  Zelen: 'zeleni', Beo: 'beli', Crn: 'crni', Narandžast: 'narandžasti', Ljubičast: 'ljubičasti', Visok: 'visoki', Nizak: 'niski', Dug: 'dugi', Kratak: 'kratki',
   Širok: 'široki', Uzak: 'uski', Debeo: 'debeli', Tanak: 'tanki', Mršav: 'mršavi', Jak: 'jaki', Slab: 'slabi',
   Bogat: 'bogati', Siromašan: 'siromašni', Čist: 'čisti', Prljav: 'prljavi', Pun: 'puni', Prazan: 'prazni',
   Otvoren: 'otvoreni', Zatvoren: 'zatvoreni', Važan: 'važni', Zanimljiv: 'zanimljivi', Dosadan: 'dosadni',
@@ -40,6 +40,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Koristan: 'korisni', Lenj: 'lenji',
   Hitan: 'hitni', Lični: 'lični', Važeći: 'važeći', Besplatan: 'besplatni',
   Zabrinut: 'zabrinuti', Iznenađen: 'iznenađeni', Uplašen: 'uplašeni', Razočaran: 'razočarani', Zbunjen: 'zbunjeni', Opušten: 'opušteni', Uzbuđen: 'uzbuđeni', Ljubomoran: 'ljubomorni', Stidljiv: 'stidljivi', Nestrpljiv: 'nestrpljivi', Smiren: 'smireni', Pospan: 'pospani', Srdačan: 'srdačni', Iskren: 'iskreni', Ozbiljan: 'ozbiljni',
+  Glavni: 'glavni', Gradski: 'gradski', Direktan: 'direktni', Prometan: 'prometni',
+  Jutarnji: 'jutarnji', Večernji: 'večernji', Noćni: 'noćni', Svakodnevni: 'svakodnevni', Radni: 'radni',
 };
 
 /**

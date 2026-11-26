@@ -307,6 +307,17 @@ export const en: Messages = {
       explain: (noun: string, meaning: string, gender: string, phrase: string, exception: boolean) =>
         `${noun} (${meaning}) is ${gender}${exception ? ' — ignore the ending, it is an exception' : ''}: ${phrase}.`,
     },
+    conjugation: {
+      regular: (infinitive: string, verbClass: string, plural3: string, answer: string) =>
+        `${infinitive} is a regular ${verbClass}-verb; the person endings are ja -m, ti -š, on no ending, mi -mo, vi -te, oni -${plural3}. Correct: ${answer}.`,
+      irregular: (infinitive: string, note: string, answer: string) => `${infinitive}: ${note} Correct: ${answer}.`,
+      table: (infinitive: string, forms: string) => `${infinitive} has to be memorised: ${forms}.`,
+    },
+    pastTense: {
+      explain: (subject: string, label: string, answer: string) =>
+        `In the past tense the participle agrees with the subject in gender and number: ${subject} is ${label}. Masculine singular -o (radio, išao), feminine -la, neuter -lo; plural -li, -le, -la. Correct: ${answer}.`,
+      label: { m: 'masculine singular', f: 'feminine singular', n: 'neuter singular', mPl: 'masculine plural', fPl: 'feminine plural', nPl: 'neuter plural' },
+    },
   },
 
   feedback: {
@@ -381,6 +392,10 @@ export const en: Messages = {
   },
 
   lessonDetail: {
+    introTitle: 'About this lesson',
+    examplesTitle: 'Example sentences',
+    dialogueTitle: 'Mini dialogue',
+    dialogueHint: 'The lesson\'s words in a conversation: read it yourself first, then check the translation.',
     notFound: 'This lesson couldn’t be found.',
     completed: 'Completed',
     reviewNote: 'This lesson is a review quiz. Questions you miss come back at the end; the lesson is complete once you get them all right. Each mistake costs 1 heart.',
