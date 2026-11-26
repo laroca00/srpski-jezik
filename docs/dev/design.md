@@ -143,8 +143,6 @@ Sahibin isteği: haftalık hedefler kartındaki dart düzeni bütün bilgi kartl
 - **Yazı:** büyük harf döneminden kalan 0.4-0.8 harf aralığı sıfırlandı; 10-11 px yazılar `fontSize.micro` (13). Sofia Sans'ta `tabular-nums` rakamları açıyor ("7 5 3 XP"): hizalı sütun olmayan yerde kullanılmaz.
 - **Seçiciler:** `ScriptToggle` tema seçicisiyle (`SegmentOption`) aynı biçimde; "İkisi birden" örneği alt alta (tek satırda kesiliyordu). `SegmentOption` en az 44 px yüksek.
 
-## Koyu tema grafit (27 Kasım)
+## Koyu tema: grafit denendi, geri alındı (27 Kasım)
 
-Koyu temanın gece laciverdi zemini (#0E1020, kartlar #1A1D33) sahibe "yapay zekâ yapımı" gibi geldi. Değerler unslop'un `unslop-dashboard-after.webp` referansından piksel ölçülerek alındı, tam nötr gri (R=G=B): zemin #161616, kart #1A1A1A, ikincil yüzey #202020, yükseltilmiş/seçili #272727, kenarlık #2B2B2B / #3A3A3A, metin #F2F2F2 / #BABABA / #808080. İlk denemede (#141415 rampası) hafif mavi eğilim kaldı, sahip fark etti.
-
-Sahip yeşile çalan dolguları da istemedi: koyu temada `emerald100` (seçili şık, `background.feature`, `successSoft`) artık nötr #272727; seçimi yeşil kenarlık ve yazı taşır. Hero kartı koyu temada düz `surface`, kenarlığı `border.default`, fotoğrafa ünite tonu binmez; ünite rengi yalnızca harf, dalga, düğme ve ilerlemede. Vurgu tonları (#3FB98D, clay, slateBlue, wine, brass) ve açık tema aynen duruyor.
+Lacivert koyu tema yerine unslop referansının tam nötr grafit rampası (#161616 zemin, #1A1A1A kart, yeşil dolgular nötr) denendi (#93, #94). Sahip cihazda bakınca eskisini daha güzel buldu, iki PR geri alındı; koyu tema gece laciverdi (#0E1020 / #1A1D33) ve yeşil seçili dolgularla kalıyor. Aynı fikir tekrar önerilmeden önce sahibe sorulur.

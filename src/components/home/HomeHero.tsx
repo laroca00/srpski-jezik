@@ -11,7 +11,7 @@ import { darkColors, type Colors } from '@design/colors';
 import { useTheme, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { localized } from '@utils/localize';
-import { easedFade } from '@utils/color';
+import { easedFade, mixHex } from '@utils/color';
 import { landmarkForUnit } from '@data/landmarks';
 import type { LessonState, UnitState } from '@/types/lesson';
 
@@ -56,9 +56,8 @@ interface HeroLook {
 function heroLook(isDark: boolean, tone: string, colors: Colors): HeroLook {
   if (isDark) {
     return {
-      // Nötr grafit kart (27 Kasım): ünite tonuna çalan yüzey yeşilimsi/renkli okunuyordu; ton vurgularda.
-      card: darkColors.background.surface,
-      border: colors.border.default,
+      card: mixHex(darkColors.background.surface, tone, 0.16),
+      border: `${tone}55`,
       text: colors.text.primary,
       muted: colors.text.secondary,
       accent: tone,
@@ -68,7 +67,7 @@ function heroLook(isDark: boolean, tone: string, colors: Colors): HeroLook {
       // Gece fotoğrafının göğü kart renginden koyu: geçiş kartın renginden daha karanlık
       // bir banda iniyor, gölge gibi okunuyordu. Yıkama fotoğrafı kart rengine yaklaştırır,
       // daha uzun geçiş kalan farkı yayar.
-      photoTone: '00',
+      photoTone: '26',
       photoWash: '66',
       fadeEnd: 0.8,
     };
