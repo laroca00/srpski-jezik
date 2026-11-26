@@ -282,6 +282,10 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
 const ANIMATE_IDS = new Set([
+  'life_057', // D1
+  'life_056', // D1
+  'life_055', // D1
+  'furniture_064', // D1
   'journeys_052', // D1
   'countries_024', // D1
   'countries_023', // D1
@@ -428,6 +432,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   feelings_007: 'poljupcu', // kayan a + b → p (poljubac)
   directions_009: 'kilometru', // kayan a: kilometar → kilometra
   animals_023: 'tigru', // kayan a: tigar → tigra
+  household_056: 'lepku', // kayan a: lepak → lepka
   directions_010: 'metru', // kayan a: metar → metra
   routine_008: 'češlju', // kayan a: češalj → češlja
 };
@@ -494,6 +499,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   feelings_007: 'poljupca', // kayan a + b → p
   directions_009: 'kilometra', // kayan a: kilometar → kilometra
   animals_023: 'tigra', // kayan a: tigar → tigra
+  household_056: 'lepka', // kayan a: lepak → lepka
   directions_010: 'metra', // kayan a: metar → metra
   routine_008: 'češlja', // kayan a: češalj → češlja
 };
@@ -567,6 +573,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   feelings_007: 'poljupcem', // kayan a + b → p
   directions_009: 'kilometrom', // kayan a: kilometar → kilometra
   animals_023: 'tigrom', // kayan a: tigar → tigra
+  household_056: 'lepkom', // kayan a: lepak → lepka
   directions_010: 'metrom', // kayan a: metar → metra
   routine_008: 'češljem', // kayan a + yumuşak gövde: češlj-em
 };
