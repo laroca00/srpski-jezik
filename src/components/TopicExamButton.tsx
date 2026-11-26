@@ -10,7 +10,7 @@ import { spacing, radius } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useT } from '@context/LocaleContext';
 import { getTopicExamStats, type TopicExamResult } from '@services/topicExamService';
-import { TOPIC_EXAM_LENGTH, examPercent, type TopicExamRoute } from '@utils/topicExam';
+import { examPercent, topicExamLength, type TopicExamRoute } from '@utils/topicExam';
 import type { Colors } from '@design/colors';
 import type { LessonsStackParamList } from '@navigation/types';
 
@@ -54,11 +54,11 @@ export function TopicExamButton({ route }: { route: TopicExamRoute }) {
       containerStyle={styles.wrap}
       style={styles.face}
       accessibilityRole="button"
-      accessibilityLabel={`${copy.title}. ${copy.subtitle(TOPIC_EXAM_LENGTH)} ${summary}`}
+      accessibilityLabel={`${copy.title}. ${copy.subtitle(topicExamLength(route))} ${summary}`}
     >
       <View style={styles.textBlock}>
         <ScriptText style={styles.title}>{copy.title}</ScriptText>
-        <ScriptText style={styles.subtitle}>{copy.subtitle(TOPIC_EXAM_LENGTH)}</ScriptText>
+        <ScriptText style={styles.subtitle}>{copy.subtitle(topicExamLength(route))}</ScriptText>
         <ScriptText style={styles.stats}>{summary}</ScriptText>
       </View>
       <Ionicons name="chevron-forward" size={22} color={colors.text.secondary} />

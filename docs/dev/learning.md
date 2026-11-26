@@ -317,3 +317,12 @@ Kararlar:
 - **Yazdırılan yalnız olumsuz biçim** (`typeable`): soru kalıbını yazdırmak iki doğru verir (Govorite li / Da li govorite; şıklı soruda öteki biçim bilerek yok); öznesiz "Gde ___?"de si da je de doğru. Yazmada *neznam yanlış sayılır (yazım toleransı fiil biçiminde yok), başa yazılan "ja" atılır.
 - **Havuz sırası:** yarısı soru kurma, yarısı olumsuz (elle kalıp ve örnek cümle sırayla). Örnek cümleler (~65) kalıplardan çok; düz karıştırınca sınavda soru kurma neredeyse hiç çıkmıyordu. Test: her sınavda en az 3 soru kurma sorusu.
 - Talimat: tanımada "Olumsuz ya da soru biçimini seç", bağlamda "fiilin hangi biçimi?", yazmada "Fiilin olumsuz biçimini yaz", dönüştürmede "Cümleyi olumsuz yap".
+
+### Çoğul ve çoğulda hâller sınavı (Ö4 ilk adım, 27 Kasım gecesi)
+
+`Plural` (yalın + akuzatif çoğul) ve `PluralCases` (datif-lokativ / instrumental çoğul) hâl planıyla. Havuz her (kalıp, isim) çifti; her isim sınavda bir kez.
+
+Kararlar:
+- **Sınav şıkları ayrı** (`examPluralDistractors`): konu testinde yönerge "çoğul" der, tekil şık tuzaktır; sınavın bağlam / önerme / hata bulma sorusunda yönerge yok ve "Vidim sto.", "Kupujem knjigu.", "Živimo u gradu.", "Pričam sa prijateljem." doğru cümle olurdu. Akuzatif kalıbında tekil yalın / akuzatif ve çoğul genitif (kısmî genitif okunabilir), eğik kalıplarda aynı hâlin tekili çıkar. Yalın kalıbında ("Ovo su ___.") tekil kalır: çoğul fiille yanlış. Yeterli şık kalmayan çift düşer (dişil isim akuzatif kalıbında: knjige = knjige, yalnız knjigom kalıyor); dişiller yalın ve eğik kalıplarda sorulur.
+- **Yazmada talimat çoğulu söyler** ("Boşluğa ismin çoğulunu doğru hâliyle yaz"): "Vidim ___." kalıbına "sto" da uyardı.
+- **Çoğulda hâller 15 soru** (`PLURAL_CASES_EXAM_PLAN`: tanıma 4, bağlam 4, önerme 2, üretim 4, hata bulma 1). Kalıplarda 21 isim var; 20 soru + iki hata bulmanın dolguları 26 isim isterdi. İsim tekrarı yerine kısa sınav; giriş kartındaki sayı konudan (`topicExamLength`). Kalıplara yeni isim (kişi, yer) eklenirse plan 20'ye çıkarılır.

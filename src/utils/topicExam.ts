@@ -19,6 +19,8 @@ export const TOPIC_EXAM_ROUTES = [
   'PastTense',
   'Future',
   'Negation',
+  'Plural',
+  'PluralCases',
 ] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 
@@ -56,11 +58,31 @@ export const VERB_EXAM_PLAN: TopicExamPlan = {
 };
 
 /**
+ * Çoğulda hâller (Ö4): kalıplarda yalnız 21 isim var (kişi, birkaç yer ve konu);
+ * 20 soru + hata bulmanın 3'er dolgusu 26 isim isterdi. İsmi tekrar sormak yerine
+ * kısa sınav (15): hata bulma bir, dolgu üç. Yeni isim kalıba girerse 20'ye çıkar.
+ */
+export const PLURAL_CASES_EXAM_PLAN: TopicExamPlan = {
+  recognition: 4,
+  context: 4,
+  statement: 2,
+  transform: 0,
+  production: 4,
+  error_spot: 1,
+};
+
+/**
  * Olumsuzluk ve soru (Ö3) de fiil planını kullanır: dönüştürme olumlu → olumsuz
  * ("Ja čekam autobus." → "Ja ___ autobus." = ne čekam).
  */
 export function topicExamPlan(route: TopicExamRoute): TopicExamPlan {
+  if (route === 'PluralCases') return PLURAL_CASES_EXAM_PLAN;
   return isVerbExamRoute(route) || route === 'Negation' ? VERB_EXAM_PLAN : TOPIC_EXAM_PLAN;
+}
+
+/** Konunun sınav uzunluğu (giriş kartındaki "N soru"). */
+export function topicExamLength(route: TopicExamRoute): number {
+  return Object.values(topicExamPlan(route)).reduce((sum, count) => sum + count, 0);
 }
 
 export const TOPIC_EXAM_LENGTH = Object.values(TOPIC_EXAM_PLAN).reduce((sum, count) => sum + count, 0);

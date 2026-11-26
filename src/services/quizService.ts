@@ -59,7 +59,7 @@ import {
   type PluralCase,
   type PluralFrame,
 } from '@data/pluralData';
-import { explainPlural, pluralDistractors, pluralNounFor, toPlural } from '@utils/plural';
+import { examPluralDistractors, explainPlural, pluralDistractors, pluralNounFor, toPlural } from '@utils/plural';
 import { explainNegation, negationAnswer, negationDistractors } from '@utils/negation';
 import {
   explainGiveIt,
@@ -1169,12 +1169,17 @@ function negationQuestions(t: Messages): QuizQuestion[] {
  * Çoğul sorusu: "Ovo su ___." → stolovi, "Vidim ___." → stolove. Kalıp ve
  * isim pluralData'dan; kalıp yalnızca kendi isimleriyle kurulur.
  */
-export function buildPluralQuestion(frame: PluralFrame, wordId: string, t: Messages): QuizQuestion | null {
+export function buildPluralQuestion(
+  frame: PluralFrame,
+  wordId: string,
+  t: Messages,
+  distractorsOf: typeof pluralDistractors = pluralDistractors,
+): QuizQuestion | null {
   const word = INITIAL_VOCABULARY.find((item) => item.id === wordId);
   const item = pluralNounFor(wordId);
   if (!word || !item || !frame.ids.includes(wordId)) return null;
   const correctAnswer = toPlural(item.noun, item.plural)[frame.case];
-  const distractors = shuffle(pluralDistractors(item, frame.case)).slice(0, 3);
+  const distractors = shuffle(distractorsOf(item, frame.case)).slice(0, 3);
   if (distractors.length < 2) return null;
   return {
     id: nextQuestionId('plural'),
@@ -1788,8 +1793,11 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     PastTense: () => null,
     Future: () => null,
     Negation: () => null,
+    Plural: () => null,
+    PluralCases: () => null,
   };
   if (isVerbExamRoute(route)) return verbExamPool(route, t);
+  if (route === 'Plural' || route === 'PluralCases') return pluralExamPool(route === 'Plural' ? PLURAL_FRAMES : PLURAL_OBLIQUE_FRAMES, t);
   if (route === 'Negation') return negationExamPool(t);
   // Sıfat + isim öbekleri kelimeden değil elle yazılmış öbek listesinden kurulur.
   if (route === 'CaseAgreement') {
@@ -2787,4 +2795,20 @@ function interleave<T>(first: readonly T[], second: readonly T[]): T[] {
     if (index < second.length) out.push(second[index]);
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Çoğul konu sınavları (Ö4): çoğul yalın + akuzatif, çoğulda datif-lokativ / instrumental
+// ---------------------------------------------------------------------------
+
+/**
+ * Havuz: her (kalıp, isim) çifti, karışık; sınav her ismi bir kez alır. Şıklar
+ * `examPluralDistractors`'tan: kalıpta doğru cümle veren tekil biçim yok
+ * ("Vidim sto."), çünkü sınavın bağlam / önerme / hata bulma sorusunda yönerge
+ * "çoğul" demez. Yetecek şık kalmayan çift (dişilde akuzatif kalıbı) düşer.
+ */
+function pluralExamPool(frames: readonly PluralFrame[], t: Messages): QuizQuestion[] {
+  return shuffle(frames.flatMap((frame) => frame.ids.map((id) => ({ frame, id }))))
+    .map(({ frame, id }) => buildPluralQuestion(frame, id, t, examPluralDistractors))
+    .filter((question): question is QuizQuestion => question !== null);
 }

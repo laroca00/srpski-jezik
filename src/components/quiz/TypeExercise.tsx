@@ -55,7 +55,10 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
       ? // Öbek cevapta (sıfat + isim, Ö2) sıfat da çekilir: "ismin" demek yanıltırdı.
         question.correctAnswer.includes(' ')
         ? t.exercise.phraseTyping
-        : t.exercise.caseTyping
+        : // Çoğul sınavında (Ö4) "Vidim ___." kalıbına tekil "sto" da uyardı: yönerge çoğulu söyler.
+          question.type === 'plural'
+          ? t.exercise.pluralTyping
+          : t.exercise.caseTyping
       : question.type === 'negation'
         ? t.exercise.negationTyping
         : isConjugation

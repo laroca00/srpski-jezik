@@ -562,6 +562,7 @@ export const en: Messages = {
     typingA11y: (meaning: string) => `Serbian for ${meaning}`,
     conjugationTyping: 'Conjugate the verb for the subject',
     negationTyping: 'Type the negative form of the verb',
+    pluralTyping: 'Type the plural of the noun in the right case',
     caseTyping: 'Type the right form of the noun',
     phraseTyping: 'Type the phrase in the right form',
     caseTypingA11y: (noun: string, prompt: string) => `Type the right form of ${noun}: ${prompt.replace('___', 'blank')}`,

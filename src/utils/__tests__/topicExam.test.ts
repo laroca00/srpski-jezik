@@ -8,6 +8,7 @@ import {
   assembleTopicExam,
   buildErrorSpot,
   topicExamPlan,
+  topicExamLength,
   examBreakdown,
   topicExamPassed,
 } from '@utils/topicExam';
@@ -31,7 +32,8 @@ describe('konu sınavı (Ö1)', () => {
     const exam = flat(route);
 
     it('plandaki sayıda soru, beceri başına plan kadar', () => {
-      expect(exam).toHaveLength(20);
+      expect(exam).toHaveLength(topicExamLength(route));
+      expect(topicExamLength(route)).toBe(route === 'PluralCases' ? 15 : 20);
       for (const skill of TOPIC_EXAM_SKILL_ORDER) {
         expect([skill, exam.filter((question) => question.examSkill === skill).length]).toEqual([skill, topicExamPlan(route)[skill]]);
       }
