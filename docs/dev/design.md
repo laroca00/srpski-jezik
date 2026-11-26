@@ -145,6 +145,4 @@ Sahibin isteği: haftalık hedefler kartındaki dart düzeni bütün bilgi kartl
 
 ## Koyu tema grafit (27 Kasım)
 
-Koyu temanın gece laciverdi zemini (#0E1020, kartlar #1A1D33) sahibe "yapay zekâ yapımı" gibi geldi. Değerler unslop'un `unslop-dashboard-after.webp` referansından piksel ölçülerek alındı, tam nötr gri (R=G=B): zemin #161616, kart #1A1A1A, ikincil yüzey #202020, yükseltilmiş/seçili #272727, kenarlık #2B2B2B / #3A3A3A, metin #F2F2F2 / #BABABA / #808080. İlk denemede (#141415 rampası) hafif mavi eğilim kaldı, sahip fark etti.
-
-Sahip yeşile çalan dolguları da istemedi: koyu temada `emerald100` (seçili şık, `background.feature`, `successSoft`) artık nötr #272727; seçimi yeşil kenarlık ve yazı taşır. Hero kartı koyu temada düz `surface`, kenarlığı `border.default`, fotoğrafa ünite tonu binmez; ünite rengi yalnızca harf, dalga, düğme ve ilerlemede. Vurgu tonları (#3FB98D, clay, slateBlue, wine, brass) ve açık tema aynen duruyor.
+Koyu temanın gece laciverdi zemini (#0E1020, kartlar #1A1D33) sahibe "yapay zekâ yapımı" gibi geldi; unslop'un grafit rampasına geçildi: zemin #141415, kart #1B1B1D, ikincil yüzey #1F1F21, kenarlık #2A2A2D / #3A3A3E, metin #EDEDED / #A1A1A6 / #85858B. Yüzeyler neredeyse renksiz; renk yalnızca marka yeşili, kilim renkleri ve hero fotoğrafında. Vurgu tonları (#3FB98D, clay, slateBlue, wine, brass) değişmedi. Cam katmanı ve overlay'lerin rgba değerleri de griye çekildi. Açık tema aynen duruyor.
