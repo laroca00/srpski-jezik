@@ -186,7 +186,7 @@ const TRUTH: Record<string, Gender> = {
   furniture_031: 'f', furniture_032: 'm', furniture_033: 'f', furniture_034: 'm', furniture_035: 'f',
   furniture_036: 'm', furniture_037: 'm', furniture_038: 'f', furniture_039: 'f', furniture_040: 'f',
   furniture_041: 'f', furniture_042: 'm', furniture_043: 'm', furniture_044: 'n', furniture_045: 'm',
-  furniture_046: 'm', furniture_047: 'f', furniture_048: 'f', furniture_049: 'm', furniture_050: 'n',
+  furniture_046: 'm', furniture_047: 'f', furniture_048: 'f', furniture_049: 'm', furniture_050: 'n', furniture_051: 'n', furniture_052: 'm', furniture_053: 'm', furniture_054: 'f', furniture_055: 'm', furniture_056: 'f', furniture_057: 'n', furniture_058: 'f', furniture_059: 'm', furniture_060: 'f', furniture_061: 'm', furniture_062: 'm', furniture_063: 'm', furniture_064: 'm',
   household_001: 'm', household_002: 'f', household_003: 'f', household_004: 'm', household_005: 'f',
   household_006: 'm', household_007: 'm', household_008: 'n', household_009: 'f', household_010: 'm',
   household_011: 'm', household_012: 'm', household_013: 'f', household_014: 'f', household_015: 'n',
@@ -196,7 +196,7 @@ const TRUTH: Record<string, Gender> = {
   household_031: 'm', household_032: 'm', household_033: 'f', household_034: 'f', household_035: 'n',
   household_036: 'n', household_037: 'n', household_038: 'n', household_039: 'n', household_040: 'm',
   household_041: 'm', household_042: 'm', household_043: 'm', household_044: 'f', household_045: 'f',
-  household_046: 'm', household_047: 'm', household_048: 'f', household_049: 'f', household_050: 'n',
+  household_046: 'm', household_047: 'm', household_048: 'f', household_049: 'f', household_050: 'n', household_051: 'm', household_052: 'm', household_053: 'n', household_054: 'f', household_055: 'm', household_056: 'm', household_057: 'f', household_058: 'm',
   life_001: 'm', life_002: 'm', life_003: 'm', life_004: 'm', life_005: 'm',
   life_006: 'n', life_007: 'f', life_008: 'f', life_009: 'f', life_010: 'f',
   life_011: 'm', life_012: 'n', life_013: 'n', life_014: 'f', life_015: 'n',
@@ -206,7 +206,7 @@ const TRUTH: Record<string, Gender> = {
   life_031: 'm', life_032: 'm', life_033: 'm', life_034: 'f', life_035: 'f',
   life_036: 'm', life_037: 'm', life_038: 'f', life_039: 'm', life_040: 'm',
   life_041: 'f', life_042: 'f', life_043: 'm', life_044: 'n', life_045: 'f',
-  life_046: 'm', life_047: 'm', life_048: 'f', life_049: 'm', life_050: 'n',
+  life_046: 'm', life_047: 'm', life_048: 'f', life_049: 'm', life_050: 'n', life_051: 'n', life_052: 'f', life_053: 'f', life_054: 'n', life_055: 'm', life_056: 'f', life_057: 'm', life_058: 'f',
   // 25 Kasım: errands isimleri (errands_001-033); fiil, sıfat ve zarf isim değil.
   errands_001: 'f', errands_002: 'm', errands_003: 'm', errands_004: 'm', errands_005: 'f',
   errands_006: 'f', errands_007: 'n', errands_008: 'f', errands_009: 'f', errands_010: 'm',
@@ -262,8 +262,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('945 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(945);
+    it('975 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(975);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -277,7 +277,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(915);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(945);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

@@ -192,7 +192,7 @@ const TRUTH: Record<string, string> = {
   furniture_037: 'prekrivaču', furniture_038: 'igrački', furniture_039: 'lutki', furniture_040: 'lopti',
   furniture_041: 'kolevci', furniture_042: 'uglu', furniture_043: 'spratu', furniture_044: 'prizemlju',
   furniture_045: 'stanaru', furniture_046: 'stanodavcu', furniture_047: 'kiriji', furniture_048: 'selidbi',
-  furniture_049: 'komšiluku', furniture_050: 'svetlu', household_001: 'vešu', household_002: 'veš-mašini',
+  furniture_049: 'komšiluku', furniture_050: 'svetlu', household_001: 'vešu', household_002: 'veš-mašini', furniture_051: 'potkrovlju', furniture_052: 'garderoberu', furniture_053: 'utikaču', furniture_054: 'pločici', furniture_055: 'ukrasu', furniture_056: 'navlaci', furniture_057: 'uzglavlju', furniture_058: 'slagalici', furniture_059: 'autiću', furniture_060: 'klackalici', furniture_061: 'toboganu', furniture_062: 'depozitu', furniture_063: 'oglasu', furniture_064: 'cimeru',
   household_003: 'sušilici', household_004: 'zamrzivaču', household_005: 'ringli', household_006: 'plinu',
   household_007: 'bojleru', household_008: 'drvima', household_009: 'krpi', household_010: 'sunđeru',
   household_011: 'deterdžentu', household_012: 'prašku', household_013: 'prašini', household_014: 'mrlji',
@@ -204,7 +204,7 @@ const TRUTH: Record<string, string> = {
   household_035: 'posuđu', household_036: 'pranju', household_037: 'peglanju', household_038: 'spremanju',
   household_039: 'kuvanju', household_040: 'redu', household_041: 'neredu', household_042: 'kvaru',
   household_043: 'majstoru', household_044: 'popravci', household_045: 'domaćici', household_046: 'domaćinu',
-  household_047: 'gostu', household_048: 'obavezi', household_049: 'četkici', household_050: 'sredstvu',
+  household_047: 'gostu', household_048: 'obavezi', household_049: 'četkici', household_050: 'sredstvu', household_051: 'omekšivaču', household_052: 'blenderu', household_053: 'gorivu', household_054: 'pajalici', household_055: 'šrafu', household_056: 'lepku', household_057: 'kutlači', household_058: 'priboru',
   life_001: 'prazniku', life_002: 'uspehu', life_003: 'primeru', life_004: 'rodu',
   life_005: 'nastavku', life_006: 'detinjstvu', life_007: 'mladosti', life_008: 'starosti',
   life_009: 'odluci', life_010: 'planeti', life_011: 'životu', life_012: 'rođenju',
@@ -217,7 +217,7 @@ const TRUTH: Record<string, string> = {
   life_037: 'braku', life_038: 'vezi', life_039: 'cilju', life_040: 'planu',
   life_041: 'šansi', life_042: 'prilici', life_043: 'problemu', life_044: 'rešenju',
   life_045: 'grešci', life_046: 'izboru', life_047: 'razlogu', life_048: 'promeni',
-  life_049: 'početku', life_050: 'sećanju',
+  life_049: 'početku', life_050: 'sećanju', life_051: 'kolu', life_052: 'nošnji', life_053: 'zdravici', life_054: 'odrastanju', life_055: 'vereniku', life_056: 'snaji', life_057: 'zetu', life_058: 'nameri',
   // 25 Kasım: errands (resmî işler), 44. ünite. Elle yazıldı, kuraldan türetilmedi.
   errands_001: 'opštini', errands_002: 'šalteru', errands_003: 'formularu', errands_004: 'potpisu',
   errands_005: 'ličnoj karti', errands_006: 'uplatnici', errands_007: 'pismu', errands_008: 'koverti',
@@ -277,7 +277,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(73);
+    expect(overridden).toHaveLength(74);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
