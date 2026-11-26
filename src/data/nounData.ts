@@ -282,6 +282,7 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
 const ANIMATE_IDS = new Set([
+  'journeys_052', // D1
   'countries_024', // D1
   'countries_023', // D1
   'animals_024', // D1

@@ -46,6 +46,10 @@ const NEIGHBOUR = { speakerTr: 'Komşu', speakerEn: 'Neighbour' };
 const GRANDPA = { speakerTr: 'Dede', speakerEn: 'Grandpa' };
 const BORDER_OFFICER = { speakerTr: 'Pasaport memuru', speakerEn: 'Passport officer' };
 const TRAVELLER = { speakerTr: 'Yolcu', speakerEn: 'Traveller' };
+const TEACHER = { speakerTr: 'Öğretmen', speakerEn: 'Teacher' };
+const PHARMACIST = { speakerTr: 'Eczacı', speakerEn: 'Pharmacist' };
+const AIRLINE_AGENT = { speakerTr: 'Görevli', speakerEn: 'Check-in agent' };
+const RECEPTIONIST = { speakerTr: 'Resepsiyonist', speakerEn: 'Receptionist' };
 
 const LESSON_INTROS: Record<string, LessonIntro> = {
   // u1: Merhaba ve Hoşça Kal (greetings 1-8)
@@ -1778,6 +1782,668 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Da! Siva je, moderna.', turkish: 'Evet! Gri, modern.', english: 'Yes! It\'s grey and modern.' },
       { ...ANA, serbian: 'Lepa! Ali je mokra.', turkish: 'Güzel! Ama ıslak.', english: 'Nice! But it\'s wet.' },
       { ...MARKO, serbian: 'Da, pada kiša.', turkish: 'Evet, yağmur yağıyor.', english: 'Yes, it\'s raining.' },
+    ],
+  },
+  // u22: Sınıfta (schoolwork 1-9)
+  u22_l1: {
+    introTr:
+      '"Čas" ders saatidir, "lekcija" ise dersin konusudur. Sırp okullarında notlar 1 ile 5 arasındadır ve 5 en iyi nottur. "Razred" hem sınıf (öğrenci grubu) hem de sınıf düzeyi demektir.',
+    introEn:
+      '"Čas" is a lesson period, while "lekcija" is the topic of a lesson. In Serbian schools marks go from 1 to 5, and 5 is the best. "Razred" means both a class (a group of pupils) and a school year.',
+    examples: [
+      { serbian: 'Učenik je u učionici.', turkish: 'Öğrenci derslikte.', english: 'The pupil is in the classroom.' },
+      { serbian: 'Imam ispit u petak.', turkish: 'Cuma günü sınavım var.', english: 'I have an exam on Friday.' },
+      { serbian: 'Ocena je pet.', turkish: 'Not beş.', english: 'The mark is five.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kada je ispit?', turkish: 'Marko, sınav ne zaman?', english: 'Marko, when is the exam?' },
+      { ...MARKO, serbian: 'U petak. Imaš zadatak?', turkish: 'Cuma. Ödevin var mı?', english: 'On Friday. Do you have the homework?' },
+      { ...ANA, serbian: 'Imam. Lekcija je teška.', turkish: 'Var. Konu zor.', english: 'I do. The lesson is hard.' },
+      { ...MARKO, serbian: 'Da, ali čas je zanimljiv.', turkish: 'Evet, ama ders ilginç.', english: 'Yes, but the class is interesting.' },
+    ],
+  },
+  // u22: Soru ve Cevap (schoolwork 10-15 + tekst, strana)
+  u22_l2: {
+    introTr:
+      '"Reč" kelime, "rečenica" cümle, "rečnik" sözlük demektir; üçü de aynı kökten gelir. Sınıfta sık duyacağın cümleler: "Imam pitanje", "Otvorite knjigu na strani deset". "Tekst" okuma parçasıdır.',
+    introEn:
+      '"Reč" is a word, "rečenica" a sentence and "rečnik" a dictionary; all three share a root. Sentences you will often hear in class: "Imam pitanje", "Otvorite knjigu na strani deset". "Tekst" is a reading text.',
+    examples: [
+      { serbian: 'Imam pitanje.', turkish: 'Bir sorum var.', english: 'I have a question.' },
+      { serbian: 'Rečnik je na stolu.', turkish: 'Sözlük masada.', english: 'The dictionary is on the table.' },
+      { serbian: 'Čitam tekst na strani pet.', turkish: 'Beşinci sayfadaki metni okuyorum.', english: 'I\'m reading the text on page five.' },
+    ],
+    dialogue: [
+      { ...TEACHER, serbian: 'Imate pitanje?', turkish: 'Sorunuz var mı?', english: 'Do you have a question?' },
+      { ...ANA, serbian: 'Da. Gde je odgovor?', turkish: 'Evet. Cevap nerede?', english: 'Yes. Where is the answer?' },
+      { ...TEACHER, serbian: 'Odgovor je u tekstu, na strani deset.', turkish: 'Cevap metinde, onuncu sayfada.', english: 'The answer is in the text, on page ten.' },
+      { ...ANA, serbian: 'Hvala! Gramatika je teška.', turkish: 'Teşekkürler! Dilbilgisi zor.', english: 'Thank you! Grammar is hard.' },
+      { ...TEACHER, serbian: 'Rečnik pomaže.', turkish: 'Sözlük yardımcı olur.', english: 'The dictionary helps.' },
+    ],
+  },
+  // u22: Kalem Kutusu (schoolwork 16-21 + bojica, kalkulator)
+  u22_l3: {
+    introTr:
+      'Okul çantası Sırpçada "ranac"tır. "Raspust" okul tatilidir: zimski raspust kış tatili, letnji raspust yaz tatilidir. Kalem kutusundaki eşyaların çoğu dişildir: gumica, bojica.',
+    introEn:
+      'A school backpack is a "ranac" in Serbian. "Raspust" is the school holiday: zimski raspust is the winter break and letnji raspust the summer holiday. Most things in a pencil case are feminine: gumica, bojica.',
+    examples: [
+      { serbian: 'Gumica je u rancu.', turkish: 'Silgi çantada.', english: 'The rubber is in the backpack.' },
+      { serbian: 'Pišem na tabli.', turkish: 'Tahtaya yazıyorum.', english: 'I\'m writing on the board.' },
+      { serbian: 'Imaš kalkulator?', turkish: 'Hesap makinen var mı?', english: 'Do you have a calculator?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, imaš gumicu?', turkish: 'Ana, silgin var mı?', english: 'Ana, do you have a rubber?' },
+      { ...ANA, serbian: 'Imam, u rancu je.', turkish: 'Var, çantada.', english: 'I do, it\'s in my backpack.' },
+      { ...MARKO, serbian: 'I papir, molim.', turkish: 'Bir de kâğıt, lütfen.', english: 'And some paper, please.' },
+      { ...ANA, serbian: 'Papir je na stolu.', turkish: 'Kâğıt masada.', english: 'The paper is on the table.' },
+      { ...MARKO, serbian: 'Hvala! Uskoro je raspust!', turkish: 'Teşekkürler! Yakında tatil!', english: 'Thanks! The holidays are soon!' },
+    ],
+  },
+  // u22: Dersler (schoolwork 22-28 + biologija)
+  u22_l4: {
+    introTr:
+      'Ders adlarının çoğu Türkçeye benzer: matematika, fizika, hemija, biologija. Tek bir ders "predmet"tir; aynı kelime "nesne" demektir. Sevdiğin dersi "Volim istoriju" diye söylersin.',
+    introEn:
+      'Most school subjects look like their English names: matematika, fizika, hemija, biologija. A single subject is a "predmet"; the same word also means an object. To say which subject you like: "Volim istoriju".',
+    examples: [
+      { serbian: 'Volim istoriju.', turkish: 'Tarihi severim.', english: 'I like history.' },
+      { serbian: 'Matematika je teška.', turkish: 'Matematik zor.', english: 'Maths is hard.' },
+      { serbian: 'Imam diplomu.', turkish: 'Diplomam var.', english: 'I have a degree.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Koji predmet voliš?', turkish: 'Hangi dersi seversin?', english: 'Which subject do you like?' },
+      { ...MARKO, serbian: 'Volim fiziku i hemiju. A ti?', turkish: 'Fiziği ve kimyayı severim. Ya sen?', english: 'I like physics and chemistry. And you?' },
+      { ...ANA, serbian: 'Ja volim biologiju i geografiju.', turkish: 'Ben biyolojiyi ve coğrafyayı severim.', english: 'I like biology and geography.' },
+      { ...MARKO, serbian: 'A matematiku?', turkish: 'Ya matematiği?', english: 'And maths?' },
+      { ...ANA, serbian: 'Ne, matematika je dosadna!', turkish: 'Hayır, matematik sıkıcı!', english: 'No, maths is boring!' },
+    ],
+  },
+  // u22: Ofiste (schoolwork 29-39)
+  u22_l5: {
+    introTr:
+      'İş hayatı kelimelerinin çoğu Avrupa dillerindeki gibidir: direktor, firma, projekat. "Sastanak" toplantı, "pauza" moladır. Emekli biri için "On je u penziji" denir.',
+    introEn:
+      'Many office words look like other European languages: direktor, firma, projekat. "Sastanak" is a meeting and "pauza" a break. A retired person "je u penziji".',
+    examples: [
+      { serbian: 'Imam sastanak u deset.', turkish: 'Saat onda toplantım var.', english: 'I have a meeting at ten.' },
+      { serbian: 'Šef je na pauzi.', turkish: 'Şef molada.', english: 'The boss is on a break.' },
+      { serbian: 'Deda je u penziji.', turkish: 'Dedem emekli.', english: 'Grandpa is retired.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, gde je šef?', turkish: 'Marko, şef nerede?', english: 'Marko, where is the boss?' },
+      { ...MARKO, serbian: 'Na sastanku sa direktorom.', turkish: 'Müdürle toplantıda.', english: 'In a meeting with the director.' },
+      { ...ANA, serbian: 'Kada je pauza?', turkish: 'Mola ne zaman?', english: 'When is the break?' },
+      { ...MARKO, serbian: 'U podne. Zašto?', turkish: 'Öğlen. Neden?', english: 'At noon. Why?' },
+      { ...ANA, serbian: 'Imam pitanje o ugovoru.', turkish: 'Sözleşmeyle ilgili bir sorum var.', english: 'I have a question about the contract.' },
+    ],
+  },
+  // u22: Meslekler (schoolwork 40-50)
+  u22_l6: {
+    introTr:
+      'Meslek söylerken "biti" yeter: "Ja sam inženjer". Çoğu meslekte kadınlar için ayrı bir biçim vardır: konobar → konobarica, sekretar → sekretarica. "Pisac" yazar, "novinar" gazetecidir.',
+    introEn:
+      'To say your job, "biti" is enough: "Ja sam inženjer". Most jobs have a separate form for women: konobar → konobarica, sekretar → sekretarica. "Pisac" is a writer and "novinar" a journalist.',
+    examples: [
+      { serbian: 'Ja sam programer.', turkish: 'Ben yazılımcıyım.', english: 'I\'m a programmer.' },
+      { serbian: 'Brat je advokat.', turkish: 'Erkek kardeşim avukat.', english: 'My brother is a lawyer.' },
+      { serbian: 'Konobarica nosi kafu.', turkish: 'Garson kahve getiriyor.', english: 'The waitress is bringing the coffee.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Šta radi otac?', turkish: 'Baban ne iş yapıyor?', english: 'What does your father do?' },
+      { ...MARKO, serbian: 'Otac je pilot, a majka je zubar.', turkish: 'Babam pilot, annem diş hekimi.', english: 'My father is a pilot, and my mother is a dentist.' },
+      { ...ANA, serbian: 'A ti?', turkish: 'Ya sen?', english: 'And you?' },
+      { ...MARKO, serbian: 'Ja sam programer. A ti?', turkish: 'Ben yazılımcıyım. Ya sen?', english: 'I\'m a programmer. And you?' },
+      { ...ANA, serbian: 'Ja sam sekretarica.', turkish: 'Ben sekreterim.', english: 'I\'m a secretary.' },
+    ],
+  },
+  // u23: Hasta Oldum (wellbeing 1-6 + mučnina, upala)
+  u23_l1: {
+    introTr:
+      'Hastalığını anlatmak için "imati" kullanılır: "Imam grip", "Imam kašalj". Ağrıyı "Boli me..." kalıbı anlatır: "Boli me glava". Doktor genelde "Morate da ležite" der.',
+    introEn:
+      'To describe an illness you use "imati": "Imam grip", "Imam kašalj". Pain uses "Boli me...": "Boli me glava". The doctor will often say "Morate da ležite".',
+    examples: [
+      { serbian: 'Imam grip i kašalj.', turkish: 'Grip oldum, öksürüyorum.', english: 'I have flu and a cough.' },
+      { serbian: 'Boli me glava.', turkish: 'Başım ağrıyor.', english: 'I have a headache.' },
+      { serbian: 'Dete ima groznicu.', turkish: 'Çocuğun ateşi var.', english: 'The child has a fever.' },
+    ],
+    dialogue: [
+      { ...DOCTOR, serbian: 'Dobar dan. Kako ste?', turkish: 'İyi günler. Nasılsınız?', english: 'Good afternoon. How are you?' },
+      { ...ANA, serbian: 'Loše. Imam kašalj i groznicu.', turkish: 'Kötü. Öksürüğüm ve ateşim var.', english: 'Bad. I have a cough and a fever.' },
+      { ...DOCTOR, serbian: 'Imate i mučninu?', turkish: 'Bulantınız da var mı?', english: 'Do you feel sick too?' },
+      { ...ANA, serbian: 'Da, malo.', turkish: 'Evet, biraz.', english: 'Yes, a little.' },
+      { ...DOCTOR, serbian: 'Imate grip. Morate da ležite.', turkish: 'Grip olmuşsunuz. Yatmanız gerekiyor.', english: 'You have flu. You need to stay in bed.' },
+    ],
+  },
+  // u23: Eczanede ve Doktorda (wellbeing 7-17)
+  u23_l2: {
+    introTr:
+      'Eczanede "tableta" hap, "sirup" şuruptur; küçük bir yara için "flaster" istersin. Doktorun muayenehanesine "ordinacija", randevu saatine "termin" denir. "Pacijent" hastadır.',
+    introEn:
+      'At the chemist\'s "tableta" is a pill and "sirup" is syrup; for a small cut you ask for a "flaster". A doctor\'s surgery is an "ordinacija" and an appointment slot is a "termin". "Pacijent" means patient.',
+    examples: [
+      { serbian: 'Pijem tabletu posle jela.', turkish: 'Hapı yemekten sonra içiyorum.', english: 'I take the pill after meals.' },
+      { serbian: 'Imam termin u devet.', turkish: 'Saat dokuzda randevum var.', english: 'I have an appointment at nine.' },
+      { serbian: 'Imate flaster?', turkish: 'Yara bandınız var mı?', english: 'Do you have a plaster?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan. Imate sirup za kašalj?', turkish: 'İyi günler. Öksürük şurubunuz var mı?', english: 'Good afternoon. Do you have cough syrup?' },
+      { ...PHARMACIST, serbian: 'Imamo. Imate i temperaturu?', turkish: 'Var. Ateşiniz de var mı?', english: 'We do. Do you have a temperature too?' },
+      { ...ANA, serbian: 'Ne, ali imam ranu na ruci.', turkish: 'Hayır, ama elimde bir yara var.', english: 'No, but I have a cut on my hand.' },
+      { ...PHARMACIST, serbian: 'Izvolite flaster i sirup.', turkish: 'Buyurun, yara bandı ve şurup.', english: 'Here is a plaster and the syrup.' },
+    ],
+  },
+  // u23: Neren Ağrıyor? (wellbeing 18-26)
+  u23_l3: {
+    introTr:
+      '"Boli me" kalıbında ağrıyan yer öznedir: "Boli me stomak", "Boli me grlo". Ağrıyan yer çoğulsa fiil de çoğul olur: "Bole me leđa". "Leđa" her zaman çoğuldur.',
+    introEn:
+      'In "Boli me" the part that hurts is the subject: "Boli me stomak", "Boli me grlo". If it is plural, the verb is plural too: "Bole me leđa". "Leđa" (back) is always plural.',
+    examples: [
+      { serbian: 'Boli me stomak.', turkish: 'Midem ağrıyor.', english: 'My stomach hurts.' },
+      { serbian: 'Boli me grlo.', turkish: 'Boğazım ağrıyor.', english: 'My throat hurts.' },
+      { serbian: 'Imam ranu na kolenu.', turkish: 'Dizimde bir yara var.', english: 'I have a cut on my knee.' },
+    ],
+    dialogue: [
+      { ...DOCTOR, serbian: 'Kako ste? Šta boli?', turkish: 'Nasılsınız? Neresi ağrıyor?', english: 'How are you? What hurts?' },
+      { ...ANA, serbian: 'Boli me grlo i vrat.', turkish: 'Boğazım ve boynum ağrıyor.', english: 'My throat and neck hurt.' },
+      { ...DOCTOR, serbian: 'A stomak?', turkish: 'Ya mideniz?', english: 'And your stomach?' },
+      { ...ANA, serbian: 'Stomak ne boli.', turkish: 'Midem ağrımıyor.', english: 'My stomach doesn\'t hurt.' },
+    ],
+  },
+  // u23: Duygular (wellbeing 27-35)
+  u23_l4: {
+    introTr:
+      'Duygu isimlerinin çoğu sıfatlardan türer: tužan → tuga, ljut → ljutnja. "Sreća" hem mutluluk hem şans demektir; "Srećno!" iyi şanslar dilemektir. Sevgi ve aşk için tek kelime vardır: "ljubav".',
+    introEn:
+      'Many feeling nouns come from adjectives: tužan → tuga, ljut → ljutnja. "Sreća" means both happiness and luck; "Srećno!" means good luck. Love of every kind is one word: "ljubav".',
+    examples: [
+      { serbian: 'Ljubav je lepa.', turkish: 'Aşk güzeldir.', english: 'Love is beautiful.' },
+      { serbian: 'Imam strah od psa.', turkish: 'Köpekten korkuyorum.', english: 'I\'m afraid of the dog.' },
+      { serbian: 'Sreća je važna.', turkish: 'Mutluluk önemlidir.', english: 'Happiness matters.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, zašto plačeš?', turkish: 'Ana, neden ağlıyorsun?', english: 'Ana, why are you crying?' },
+      { ...ANA, serbian: 'Plačem od radosti!', turkish: 'Sevinçten ağlıyorum!', english: 'I\'m crying with joy!' },
+      { ...MARKO, serbian: 'Zašto?', turkish: 'Neden?', english: 'Why?' },
+      { ...ANA, serbian: 'Dobila sam posao!', turkish: 'İşi aldım!', english: 'I got the job!' },
+      { ...MARKO, serbian: 'Ovo je velika radost i sreća!', turkish: 'Bu büyük bir sevinç ve mutluluk!', english: 'That\'s wonderful, what luck!' },
+    ],
+  },
+  // u23: Endişe, Umut, Huzur (wellbeing 36-42 + tišina)
+  u23_l5: {
+    introTr:
+      '"San" hem uyku hem rüya demektir; yatarken "Lepo sanjaj!" denir. "Briga" endişe demektir, "Nije moja briga" ise beni ilgilendirmez anlamına gelir. Sakinlik için "mir" ve "tišina" kullanılır.',
+    introEn:
+      '"San" means both sleep and a dream; at bedtime people say "Lepo sanjaj!". "Briga" is worry, and "Nije moja briga" means it\'s not my business. For calm you use "mir" and "tišina".',
+    examples: [
+      { serbian: 'Imam mnogo stresa na poslu.', turkish: 'İşte çok stresim var.', english: 'I have a lot of stress at work.' },
+      { serbian: 'U parku je tišina.', turkish: 'Parkta sessizlik var.', english: 'It\'s quiet in the park.' },
+      { serbian: 'Raspoloženje je dobro.', turkish: 'Ruh hâli iyi.', english: 'The mood is good.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kako si?', turkish: 'Marko, nasılsın?', english: 'Marko, how are you?' },
+      { ...MARKO, serbian: 'Umoran sam. Imam mnogo stresa.', turkish: 'Yorgunum. Çok stresim var.', english: 'I\'m tired. I have a lot of stress.' },
+      { ...ANA, serbian: 'Idemo na planinu? Tamo je tišina.', turkish: 'Dağa gidelim mi? Orası sessiz.', english: 'Shall we go to the mountains? It\'s quiet there.' },
+      { ...MARKO, serbian: 'Može!', turkish: 'Olur!', english: 'Sure!' },
+    ],
+  },
+  // u23: Formda Kalmak (wellbeing 43-50)
+  u23_l6: {
+    introTr:
+      '"Teretana" spor salonudur; "Idem u teretanu" spor salonuna gidiyorum demektir. "Visina" boy, "težina" kilodur. "Glavobolja" baş ağrısıdır, "glava" ve "bol" kelimelerinden gelir.',
+    introEn:
+      '"Teretana" is a gym; "Idem u teretanu" means I\'m going to the gym. "Visina" is height and "težina" is weight. "Glavobolja" is a headache, made from "glava" and "bol".',
+    examples: [
+      { serbian: 'Idem u teretanu svaki dan.', turkish: 'Her gün spor salonuna gidiyorum.', english: 'I go to the gym every day.' },
+      { serbian: 'Pijem vitamin ujutru.', turkish: 'Sabahları vitamin içiyorum.', english: 'I take a vitamin in the morning.' },
+      { serbian: 'Imam glavobolju.', turkish: 'Başım ağrıyor.', english: 'I have a headache.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, ideš u teretanu?', turkish: 'Ana, spor salonuna mı gidiyorsun?', english: 'Ana, are you going to the gym?' },
+      { ...ANA, serbian: 'Da, i na dijeti sam.', turkish: 'Evet, diyetteyim de.', english: 'Yes, and I\'m on a diet.' },
+      { ...MARKO, serbian: 'Zašto?', turkish: 'Neden?', english: 'Why?' },
+      { ...ANA, serbian: 'Želim da vežbam više.', turkish: 'Daha çok spor yapmak istiyorum.', english: 'I want to exercise more.' },
+      { ...MARKO, serbian: 'I ja! Posle vežbe idemo na masažu?', turkish: 'Ben de! Egzersizden sonra masaja gidelim mi?', english: 'Me too! Shall we get a massage after the workout?' },
+    ],
+  },
+  // u24: Tencere, Tava (kitchen 1-9)
+  u24_l1: {
+    introTr:
+      'Mutfakta "lonac" büyük tencere, "šerpa" kulplu küçük tencere, "tiganj" tavadır. Bir şeyin içinde olduğunu lokatifle söylersin: "u loncu", "u flaši", "u kutiji". "Flaša vode" bir şişe sudur; içerik genitifle gelir.',
+    introEn:
+      'In the kitchen a "lonac" is a big pot, a "šerpa" a smaller pot with handles and a "tiganj" a frying pan. To say something is inside, use the locative: "u loncu", "u flaši", "u kutiji". "Flaša vode" is a bottle of water; the contents take the genitive.',
+    examples: [
+      { serbian: 'Supa je u loncu.', turkish: 'Çorba tencerede.', english: 'The soup is in the pot.' },
+      { serbian: 'Flaša vode, molim.', turkish: 'Bir şişe su, lütfen.', english: 'A bottle of water, please.' },
+      { serbian: 'Šećer je u kutiji.', turkish: 'Şeker kutuda.', english: 'The sugar is in the box.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, gde je tiganj?', turkish: 'Marko, tava nerede?', english: 'Marko, where is the frying pan?' },
+      { ...MARKO, serbian: 'Tiganj je u ormaru.', turkish: 'Tava dolapta.', english: 'The pan is in the cupboard.' },
+      { ...ANA, serbian: 'A činija?', turkish: 'Ya kase?', english: 'And the bowl?' },
+      { ...MARKO, serbian: 'Na stolu, pored flaše.', turkish: 'Masada, şişenin yanında.', english: 'On the table, next to the bottle.' },
+      { ...ANA, serbian: 'Hvala! Kuvam supu.', turkish: 'Teşekkürler! Çorba pişiriyorum.', english: 'Thanks! I\'m making soup.' },
+    ],
+  },
+  // u24: Mutfakta (kitchen 10-17)
+  u24_l2: {
+    introTr:
+      '"Rerna" fırındır, "šporet" ise ocaklı fırının tamamıdır. Salata için "ulje i sirće", hamur işi için "brašno i maslac" gerekir. "So i biber" tuz ve karabiberdir.',
+    introEn:
+      '"Rerna" is the oven, while "šporet" is the whole cooker. Salad needs "ulje i sirće", baking needs "brašno i maslac". "So i biber" is salt and pepper.',
+    examples: [
+      { serbian: 'Hleb je u rerni.', turkish: 'Ekmek fırında.', english: 'The bread is in the oven.' },
+      { serbian: 'Salata sa uljem i sirćetom.', turkish: 'Zeytinyağlı ve sirkeli salata.', english: 'Salad with oil and vinegar.' },
+      { serbian: 'Kupujem brašno i maslac.', turkish: 'Un ve tereyağı alıyorum.', english: 'I\'m buying flour and butter.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, imamo ulje?', turkish: 'Marko, yağımız var mı?', english: 'Marko, do we have any oil?' },
+      { ...MARKO, serbian: 'Imamo. Ulje je pored česme.', turkish: 'Var. Yağ musluğun yanında.', english: 'We do. The oil is next to the tap.' },
+      { ...ANA, serbian: 'A so i biber?', turkish: 'Ya tuz ve karabiber?', english: 'And salt and pepper?' },
+      { ...MARKO, serbian: 'Na stolu.', turkish: 'Masada.', english: 'On the table.' },
+      { ...ANA, serbian: 'Dobro, pravim salatu.', turkish: 'Tamam, salata yapıyorum.', english: 'Good, I\'m making a salad.' },
+    ],
+  },
+  // u24: Kahvaltılıklar (kitchen 18-29)
+  u24_l3: {
+    introTr:
+      'Sırbistan\'da yoğurt kaşıkla değil bardakla içilir. "Kolač" kek ya da tatlı demektir, "torta" ise yaş pastadır. Ekmeğe sürülenler: med, džem, maslac.',
+    introEn:
+      'In Serbia yoghurt is drunk from a glass rather than eaten with a spoon. "Kolač" means a cake or sweet, while "torta" is a layered gateau. Things you spread on bread: med, džem, maslac.',
+    examples: [
+      { serbian: 'Ujutru jedem hleb sa medom.', turkish: 'Sabahları ballı ekmek yerim.', english: 'In the morning I eat bread with honey.' },
+      { serbian: 'Pijem jogurt.', turkish: 'Yoğurt içiyorum.', english: 'I\'m drinking yoghurt.' },
+      { serbian: 'Volim čokoladu i keks.', turkish: 'Çikolatayı ve bisküviyi severim.', english: 'I love chocolate and biscuits.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Šta jedeš?', turkish: 'Ne yiyorsun?', english: 'What are you eating?' },
+      { ...ANA, serbian: 'Sendvič sa sirom. A ti?', turkish: 'Peynirli sandviç. Ya sen?', english: 'A cheese sandwich. And you?' },
+      { ...MARKO, serbian: 'Picu!', turkish: 'Pizza!', english: 'Pizza!' },
+      { ...ANA, serbian: 'Opet? Ja volim kolač i džem.', turkish: 'Yine mi? Ben kek ve reçel severim.', english: 'Again? I like cake and jam.' },
+      { ...MARKO, serbian: 'Imamo i čokoladu!', turkish: 'Çikolatamız da var!', english: 'We have chocolate too!' },
+    ],
+  },
+  // u24: Sırp Mutfağı (kitchen 30-37)
+  u24_l4: {
+    introTr:
+      'Sırp mutfağının yıldızları pljeskavica, ajvar, kajmak ve burektir. "Čorba" koyu çorbadır, "supa" ise duru çorba. Burek sabahları yoğurtla yenir.',
+    introEn:
+      'The stars of Serbian cooking are pljeskavica, ajvar, kajmak and burek. "Čorba" is a thick soup, while "supa" is a clear one. Burek is eaten in the morning with yoghurt.',
+    examples: [
+      { serbian: 'Burek i jogurt, molim.', turkish: 'Börek ve yoğurt, lütfen.', english: 'Burek and yoghurt, please.' },
+      { serbian: 'Pljeskavica sa kajmakom.', turkish: 'Kaymaklı pljeskavica.', english: 'Pljeskavica with kajmak.' },
+      { serbian: 'Čorba je topla.', turkish: 'Çorba sıcak.', english: 'The soup is hot.' },
+    ],
+    dialogue: [
+      { ...WAITER, serbian: 'Izvolite?', turkish: 'Buyurun?', english: 'What would you like?' },
+      { ...MARKO, serbian: 'Pljeskavicu sa kajmakom, molim.', turkish: 'Kaymaklı bir pljeskavica, lütfen.', english: 'A pljeskavica with kajmak, please.' },
+      { ...WAITER, serbian: 'I ajvar?', turkish: 'Ajvar da ister misiniz?', english: 'And ajvar?' },
+      { ...MARKO, serbian: 'Da, i ajvar. I čorbu.', turkish: 'Evet, ajvar da. Bir de çorba.', english: 'Yes, and ajvar. And a soup.' },
+      { ...WAITER, serbian: 'Odmah!', turkish: 'Hemen!', english: 'Right away!' },
+    ],
+  },
+  // u24: Öğünler (kitchen 38-42 + porcija, apetit, zalogaj)
+  u24_l5: {
+    introTr:
+      'Öğün adları fiillerle bağlantılıdır: doručak → doručkovati, ručak → ručati, večera → večerati. Sofraya oturunca "Prijatno!" ya da "Dobar apetit!" denir. Lokantada "porcija" porsiyon demektir.',
+    introEn:
+      'Meal names go with verbs: doručak → doručkovati, ručak → ručati, večera → večerati. When you sit down to eat you say "Prijatno!" or "Dobar apetit!". In a restaurant "porcija" means a portion.',
+    examples: [
+      { serbian: 'Ručak je u dva.', turkish: 'Öğle yemeği saat ikide.', english: 'Lunch is at two.' },
+      { serbian: 'Dobar apetit!', turkish: 'Afiyet olsun!', english: 'Bon appétit!' },
+      { serbian: 'Samo jedan zalogaj!', turkish: 'Sadece bir lokma!', english: 'Just one bite!' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Šta je za večeru?', turkish: 'Akşam yemeğinde ne var?', english: 'What\'s for dinner?' },
+      { ...MARKO, serbian: 'Pasulj. Velika porcija!', turkish: 'Kuru fasulye. Büyük porsiyon!', english: 'Beans. A big portion!' },
+      { ...ANA, serbian: 'Dobro! Imam veliki apetit.', turkish: 'Güzel! İştahım yerinde.', english: 'Good! I\'m really hungry.' },
+      { ...MARKO, serbian: 'Prijatno!', turkish: 'Afiyet olsun!', english: 'Enjoy!' },
+    ],
+  },
+  // u24: İçecekler ve Tatlılar (kitchen 43-50)
+  u24_l6: {
+    introTr:
+      '"Hrana" genel olarak yiyecektir, "jelo" ise bir tabak yemek. "Piće" içecek demektir; garson "Šta pijete?" diye sorar. Rakija meyveden yapılan sert bir içkidir ve misafire ikram edilir.',
+    introEn:
+      '"Hrana" is food in general, while "jelo" is a dish. "Piće" means a drink; the waiter asks "Šta pijete?". Rakija is a strong fruit brandy offered to guests.',
+    examples: [
+      { serbian: 'Pivo, molim.', turkish: 'Bira, lütfen.', english: 'A beer, please.' },
+      { serbian: 'Volim sladoled.', turkish: 'Dondurmayı severim.', english: 'I love ice cream.' },
+      { serbian: 'Hrana je ovde dobra.', turkish: 'Burada yemekler güzel.', english: 'The food is good here.' },
+    ],
+    dialogue: [
+      { ...WAITER, serbian: 'Šta pijete?', turkish: 'Ne içersiniz?', english: 'What would you like to drink?' },
+      { ...ANA, serbian: 'Limunadu, molim. A Marko pivo.', turkish: 'Limonata, lütfen. Marko da bira.', english: 'A lemonade, please. And a beer for Marko.' },
+      { ...WAITER, serbian: 'A jelo?', turkish: 'Ya yemek?', english: 'And to eat?' },
+      { ...ANA, serbian: 'Posle, hvala.', turkish: 'Sonra, teşekkürler.', english: 'Later, thanks.' },
+    ],
+  },
+  // u25: Giysiler (clothing 1-10)
+  u25_l1: {
+    introTr:
+      'Giymek için "nositi", giyinmek için "oblačiti se" kullanılır: "Nosim kaput", "Oblačim se". Eldiven ve çorap çift olduğu için çoğu zaman çoğuldur: rukavice, čarape. "Odelo" takım elbisedir.',
+    introEn:
+      'To wear is "nositi" and to get dressed is "oblačiti se": "Nosim kaput", "Oblačim se". Gloves and socks come in pairs, so they are usually plural: rukavice, čarape. "Odelo" is a suit.',
+    examples: [
+      { serbian: 'Nosim košulju i kravatu.', turkish: 'Gömlek ve kravat giyiyorum.', english: 'I\'m wearing a shirt and a tie.' },
+      { serbian: 'Kaput je topao.', turkish: 'Palto sıcak tutuyor.', english: 'The coat is warm.' },
+      { serbian: 'Suknja je kratka.', turkish: 'Etek kısa.', english: 'The skirt is short.' },
+    ],
+    dialogue: [
+      { ...SELLER, serbian: 'Izvolite, šta tražite?', turkish: 'Buyurun, ne arıyorsunuz?', english: 'Hello, what are you looking for?' },
+      { ...ANA, serbian: 'Tražim džemper.', turkish: 'Kazak arıyorum.', english: 'I\'m looking for a jumper.' },
+      { ...SELLER, serbian: 'Imamo plav i crven.', turkish: 'Mavi ve kırmızı var.', english: 'We have blue and red.' },
+      { ...ANA, serbian: 'Plav, molim. I šal.', turkish: 'Mavi, lütfen. Bir de atkı.', english: 'Blue, please. And a scarf.' },
+    ],
+  },
+  // u25: Takılar ve Çantalar (clothing 11-18)
+  u25_l2: {
+    introTr:
+      'Takıların çoğu dişildir: ogrlica kolye, minđuša küpedir. "Tašna" el çantası, "kofer" bavuldur. Bir şeyin cepte olduğunu "u džepu" diye söylersin.',
+    introEn:
+      'Most jewellery words are feminine: ogrlica is a necklace and minđuša an earring. "Tašna" is a handbag and "kofer" a suitcase. To say something is in a pocket: "u džepu".',
+    examples: [
+      { serbian: 'Ključ je u džepu.', turkish: 'Anahtar cepte.', english: 'The key is in the pocket.' },
+      { serbian: 'Kofer je težak.', turkish: 'Bavul ağır.', english: 'The suitcase is heavy.' },
+      { serbian: 'Ana ima lep prsten.', turkish: 'Ana\'nın güzel bir yüzüğü var.', english: 'Ana has a beautiful ring.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je pasoš?', turkish: 'Ana, pasaport nerede?', english: 'Ana, where is the passport?' },
+      { ...ANA, serbian: 'U tašni.', turkish: 'Çantada.', english: 'In my handbag.' },
+      { ...MARKO, serbian: 'A ključ?', turkish: 'Ya anahtar?', english: 'And the key?' },
+      { ...ANA, serbian: 'Ključ je u džepu, u mantilu.', turkish: 'Anahtar pardösünün cebinde.', english: 'The key is in the pocket of my raincoat.' },
+    ],
+  },
+  // u25: Kumaş ve Ayakkabı (clothing 19-28)
+  u25_l3: {
+    introTr:
+      'Kumaşı söylerken "od" + genitif kullanılır: od pamuka, od vune, od svile. "Patike" spor ayakkabıdır ve çoğunlukla çoğul kullanılır. "Rukav" giysinin koludur.',
+    introEn:
+      'For the material you use "od" + genitive: od pamuka, od vune, od svile. "Patike" are trainers and are usually plural. "Rukav" is the sleeve of a garment.',
+    examples: [
+      { serbian: 'Džemper je od vune.', turkish: 'Kazak yünden.', english: 'The jumper is made of wool.' },
+      { serbian: 'Bluza je od svile.', turkish: 'Bluz ipekten.', english: 'The blouse is made of silk.' },
+      { serbian: 'Rukav je dug.', turkish: 'Kolu uzun.', english: 'The sleeve is long.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Bluza je od pamuka?', turkish: 'Bluz pamuklu mu?', english: 'Is the blouse cotton?' },
+      { ...SELLER, serbian: 'Da, od pamuka.', turkish: 'Evet, pamuklu.', english: 'Yes, cotton.' },
+      { ...ANA, serbian: 'A šešir?', turkish: 'Ya şapka?', english: 'And the hat?' },
+      { ...SELLER, serbian: 'Šešir je od vune.', turkish: 'Şapka yünden.', english: 'The hat is made of wool.' },
+      { ...ANA, serbian: 'Dobro, kupujem bluzu.', turkish: 'Tamam, bluzu alıyorum.', english: 'Good, I\'ll take the blouse.' },
+    ],
+  },
+  // u25: Para ve Kasa (clothing 29-35 + cenovnik)
+  u25_l4: {
+    introTr:
+      'Mağazada denemek için "kabina"ya girersin. Para üstü "kusur"dur; satıcı "Izvolite kusur" der. Bozuk paraya "kovanica", kâğıt paraya "novčanica" denir.',
+    introEn:
+      'In a shop you try things on in the "kabina". Change is "kusur"; the cashier says "Izvolite kusur". A coin is a "kovanica" and a banknote a "novčanica".',
+    examples: [
+      { serbian: 'Gde je kabina?', turkish: 'Deneme kabini nerede?', english: 'Where is the fitting room?' },
+      { serbian: 'Izvolite kusur.', turkish: 'Para üstünüz, buyurun.', english: 'Here is your change.' },
+      { serbian: 'Bankomat je pored banke.', turkish: 'Bankamatik bankanın yanında.', english: 'The cash machine is next to the bank.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Koliko košta jakna u izlogu?', turkish: 'Vitrindeki mont ne kadar?', english: 'How much is the jacket in the window?' },
+      { ...SELLER, serbian: 'Cenovnik je tamo, kod kase.', turkish: 'Fiyat listesi orada, kasanın yanında.', english: 'The price list is over there, by the till.' },
+      { ...ANA, serbian: 'Dobro. Plaćam gotovinom.', turkish: 'Tamam. Nakit ödüyorum.', english: 'OK. I\'m paying cash.' },
+      { ...SELLER, serbian: 'Hvala. Izvolite kusur.', turkish: 'Teşekkürler. Para üstünüz.', english: 'Thank you. Here is your change.' },
+    ],
+  },
+  // u25: Mağazada (clothing 36-43)
+  u25_l5: {
+    introTr:
+      '"Rasprodaja" sezon sonu indirimidir; vitrinlerde büyük harflerle görürsün. "Idem u kupovinu" alışverişe gidiyorum demektir. Süpermarkette ürünleri "korpa"ya koyarsın.',
+    introEn:
+      '"Rasprodaja" is the end-of-season sale; you see it in big letters in shop windows. "Idem u kupovinu" means I\'m going shopping. In the supermarket you put things in a "korpa".',
+    examples: [
+      { serbian: 'Idem u kupovinu.', turkish: 'Alışverişe gidiyorum.', english: 'I\'m going shopping.' },
+      { serbian: 'U butiku je rasprodaja.', turkish: 'Butikte indirim var.', english: 'There is a sale at the boutique.' },
+      { serbian: 'Korpa je puna.', turkish: 'Sepet dolu.', english: 'The basket is full.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ideš u supermarket?', turkish: 'Marko, süpermarkete mi gidiyorsun?', english: 'Marko, are you going to the supermarket?' },
+      { ...MARKO, serbian: 'Da. Šta kupujem?', turkish: 'Evet. Ne alayım?', english: 'Yes. What should I buy?' },
+      { ...ANA, serbian: 'Mleko i hleb. Danas je i rasprodaja!', turkish: 'Süt ve ekmek. Bugün indirim de var!', english: 'Milk and bread. There\'s a sale today too!' },
+      { ...MARKO, serbian: 'Dobro, idem.', turkish: 'Tamam, gidiyorum.', english: 'OK, I\'m off.' },
+    ],
+  },
+  // u25: Sipariş ve Moda (clothing 44-50 + model)
+  u25_l6: {
+    introTr:
+      'Ayakkabı numarası sorulurken "Koji broj nosite?" denir. İnternet alışverişinde "narudžbina" sipariş, "dostava" teslimattır. "Stil" ve "moda" Türkçedeki gibidir.',
+    introEn:
+      'To ask your shoe size, people say "Koji broj nosite?". When shopping online "narudžbina" is the order and "dostava" the delivery. "Stil" and "moda" are the same as in English.',
+    examples: [
+      { serbian: 'Koji broj nosite?', turkish: 'Kaç numara giyiyorsunuz?', english: 'What size do you take?' },
+      { serbian: 'Dostava je sutra.', turkish: 'Teslimat yarın.', english: 'Delivery is tomorrow.' },
+      { serbian: 'Model je nov.', turkish: 'Model yeni.', english: 'The model is new.' },
+    ],
+    dialogue: [
+      { ...SELLER, serbian: 'Koji broj nosite?', turkish: 'Kaç numara giyiyorsunuz?', english: 'What size do you take?' },
+      { ...ANA, serbian: 'Trideset osam.', turkish: 'Otuz sekiz.', english: 'Thirty-eight.' },
+      { ...SELLER, serbian: 'Imamo nov model, crn.', turkish: 'Yeni bir modelimiz var, siyah.', english: 'We have a new model, in black.' },
+      { ...ANA, serbian: 'Kvalitet je dobar?', turkish: 'Kalitesi iyi mi?', english: 'Is the quality good?' },
+      { ...SELLER, serbian: 'Da, dobar.', turkish: 'Evet, iyi.', english: 'Yes, it\'s good.' },
+    ],
+  },
+  // u26: Cihazlar (technology 1-7 + monitor)
+  u26_l1: {
+    introTr:
+      'Teknoloji kelimelerinin çoğu uluslararasıdır: laptop, tablet, monitor. Şarj aleti "punjač"tır, "puniti" (doldurmak) fiilinden gelir. Pil bittiğinde "Baterija je prazna" dersin.',
+    introEn:
+      'Most technology words are international: laptop, tablet, monitor. A charger is a "punjač", from "puniti" (to fill). When the battery is flat you say "Baterija je prazna".',
+    examples: [
+      { serbian: 'Baterija je prazna.', turkish: 'Pil bitti.', english: 'The battery is flat.' },
+      { serbian: 'Gde je punjač?', turkish: 'Şarj aleti nerede?', english: 'Where is the charger?' },
+      { serbian: 'Radim na laptopu.', turkish: 'Dizüstü bilgisayarda çalışıyorum.', english: 'I work on a laptop.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, imaš punjač?', turkish: 'Ana, şarj aletin var mı?', english: 'Ana, do you have a charger?' },
+      { ...ANA, serbian: 'Imam. Baterija je prazna?', turkish: 'Var. Pilin mi bitti?', english: 'I do. Is your battery flat?' },
+      { ...MARKO, serbian: 'Da, i kabl ne radi.', turkish: 'Evet, kablo da çalışmıyor.', english: 'Yes, and the cable doesn\'t work.' },
+      { ...ANA, serbian: 'Punjač je u tašni.', turkish: 'Şarj aleti çantamda.', english: 'The charger is in my bag.' },
+    ],
+  },
+  // u26: İnternette (technology 8-15)
+  u26_l2: {
+    introTr:
+      '"Šifra" parola demektir; kafede internet şifresini "Imate šifru?" diye sorarsın. "Poruka" mesajdır: "Poslao sam poruku". E-posta Sırpçada okunduğu gibi "imejl" yazılır.',
+    introEn:
+      '"Šifra" means a password; in a café you ask "Imate šifru?". "Poruka" is a message: "Poslao sam poruku". Email is spelled as it sounds in Serbian: "imejl".',
+    examples: [
+      { serbian: 'Imate šifru?', turkish: 'Şifreniz var mı?', english: 'Do you have the password?' },
+      { serbian: 'Poslao sam poruku.', turkish: 'Mesaj gönderdim.', english: 'I sent a message.' },
+      { serbian: 'Imaš internet?', turkish: 'İnternetin var mı?', english: 'Do you have internet?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Izvinite, imate internet?', turkish: 'Affedersiniz, internetiniz var mı?', english: 'Excuse me, do you have internet?' },
+      { ...WAITER, serbian: 'Imamo. Mreža je Kafić.', turkish: 'Var. Ağın adı Kafić.', english: 'We do. The network is called Kafić.' },
+      { ...ANA, serbian: 'A šifru?', turkish: 'Peki şifre?', english: 'And the password?' },
+      { ...WAITER, serbian: 'Šifra je na računu.', turkish: 'Şifre fişte yazıyor.', english: 'The password is on the receipt.' },
+    ],
+  },
+  // u26: Ses ve Görüntü (technology 16-21 + mikrofon, kanal)
+  u26_l3: {
+    introTr:
+      '"Poziv" telefon aramasıdır; görüntülü arama "video poziv"dur. "Štampač" yazıcıdır, "štampati" (basmak) fiilinden gelir. Televizyonda bir program "kanal"da yayınlanır.',
+    introEn:
+      '"Poziv" is a phone call; a video call is a "video poziv". "Štampač" is a printer, from "štampati" (to print). On TV a programme is on a "kanal".',
+    examples: [
+      { serbian: 'Kamera i mikrofon ne rade.', turkish: 'Kamera ve mikrofon çalışmıyor.', english: 'The camera and the microphone aren\'t working.' },
+      { serbian: 'Film je na kanalu pet.', turkish: 'Film beşinci kanalda.', english: 'The film is on channel five.' },
+      { serbian: 'Štampač je u kancelariji.', turkish: 'Yazıcı ofiste.', english: 'The printer is in the office.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kamera ne radi!', turkish: 'Marko, kamera çalışmıyor!', english: 'Marko, the camera isn\'t working!' },
+      { ...MARKO, serbian: 'A mikrofon?', turkish: 'Ya mikrofon?', english: 'And the microphone?' },
+      { ...ANA, serbian: 'Mikrofon radi.', turkish: 'Mikrofon çalışıyor.', english: 'The microphone works.' },
+      { ...MARKO, serbian: 'Dobro, zovem opet.', turkish: 'Tamam, tekrar arıyorum.', english: 'OK, I\'ll call again.' },
+    ],
+  },
+  // u26: Elektrik ve Aletler (technology 22-29)
+  u26_l4: {
+    introTr:
+      '"Struja" elektriktir; elektrik kesilince "Nema struje" denir. "Mašina za veš" çamaşır makinesi, "mašina za sudove" bulaşık makinesidir. "Usisivač" elektrikli süpürgedir.',
+    introEn:
+      '"Struja" is electricity; when there is a power cut people say "Nema struje". "Mašina za veš" is a washing machine and "mašina za sudove" a dishwasher. "Usisivač" is a vacuum cleaner.',
+    examples: [
+      { serbian: 'Nema struje!', turkish: 'Elektrik yok!', english: 'There\'s no power!' },
+      { serbian: 'Sijalica ne radi.', turkish: 'Ampul yanmıyor.', english: 'The light bulb isn\'t working.' },
+      { serbian: 'Pegla je u ormaru.', turkish: 'Ütü dolapta.', english: 'The iron is in the cupboard.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, fen ne radi!', turkish: 'Marko, saç kurutma makinesi çalışmıyor!', english: 'Marko, the hairdryer isn\'t working!' },
+      { ...MARKO, serbian: 'Možda utičnica ne radi.', turkish: 'Belki priz çalışmıyordur.', english: 'Maybe the socket isn\'t working.' },
+      { ...ANA, serbian: 'I sijalica ne radi!', turkish: 'Ampul de yanmıyor!', english: 'The light isn\'t working either!' },
+      { ...MARKO, serbian: 'Onda nema struje.', turkish: 'O zaman elektrik yok.', english: 'Then there\'s a power cut.' },
+    ],
+  },
+  // u26: Evin Bölümleri (technology 30-38)
+  u26_l5: {
+    introTr:
+      '"Podrum" bodrum, "tavan" çatı arasıdır; eski eşyalar genelde orada durur. "Fioka" çekmecedir ve lokatifte "u fioci" olur. Araba "garaža"da durur.',
+    introEn:
+      '"Podrum" is the cellar and "tavan" the attic; old things usually live there. "Fioka" is a drawer, and in the locative it is "u fioci". The car is kept in the "garaža".',
+    examples: [
+      { serbian: 'Auto je u garaži.', turkish: 'Araba garajda.', english: 'The car is in the garage.' },
+      { serbian: 'Ključ je u fioci.', turkish: 'Anahtar çekmecede.', english: 'The key is in the drawer.' },
+      { serbian: 'Sedim u fotelji.', turkish: 'Koltukta oturuyorum.', english: 'I\'m sitting in the armchair.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je bicikl?', turkish: 'Ana, bisiklet nerede?', english: 'Ana, where is the bike?' },
+      { ...ANA, serbian: 'U podrumu.', turkish: 'Bodrumda.', english: 'In the cellar.' },
+      { ...MARKO, serbian: 'A kofer?', turkish: 'Ya bavul?', english: 'And the suitcase?' },
+      { ...ANA, serbian: 'Kofer je na tavanu.', turkish: 'Bavul çatı arasında.', english: 'The suitcase is in the attic.' },
+    ],
+  },
+  // u26: Ev İşleri (technology 39-50)
+  u26_l6: {
+    introTr:
+      '"Smeće" çöp, "kanta" çöp kovasıdır; çöpü atmak "baciti smeće" diye söylenir. Kışın "grejanje", yazın "klima" açılır. Tamir için "alat" gerekir: čekić, ekser.',
+    introEn:
+      '"Smeće" is rubbish and "kanta" the bin; taking out the rubbish is "baciti smeće". In winter the "grejanje" is on, in summer the "klima". For repairs you need "alat": čekić, ekser.',
+    examples: [
+      { serbian: 'Zvono ne radi.', turkish: 'Zil çalışmıyor.', english: 'The doorbell doesn\'t work.' },
+      { serbian: 'Smeće je u kanti.', turkish: 'Çöp kovada.', english: 'The rubbish is in the bin.' },
+      { serbian: 'Klima je nova.', turkish: 'Klima yeni.', english: 'The air conditioner is new.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, nema signala.', turkish: 'Marko, sinyal yok.', english: 'Marko, there\'s no signal.' },
+      { ...MARKO, serbian: 'Na balkonu ima signal.', turkish: 'Balkonda sinyal var.', english: 'There\'s a signal on the balcony.' },
+      { ...ANA, serbian: 'Hvala. A gde je čekić?', turkish: 'Teşekkürler. Peki çekiç nerede?', english: 'Thanks. And where is the hammer?' },
+      { ...MARKO, serbian: 'U kofi, sa alatom.', turkish: 'Kovada, aletlerle birlikte.', english: 'In the bucket, with the tools.' },
+    ],
+  },
+  // u27: Havalimanında (journeys 1-6 + terminal, stjuardesa)
+  u27_l1: {
+    introTr:
+      'Havalimanında "let" uçuş, "kapija" biniş kapısıdır. Bagaja "prtljag" denir; "ručni prtljag" el bagajıdır. Yolculuğa çıkan birine "Srećan put!" denir.',
+    introEn:
+      'At the airport "let" is the flight and "kapija" the gate. Luggage is "prtljag"; "ručni prtljag" is hand luggage. You wish a traveller "Srećan put!".',
+    examples: [
+      { serbian: 'Let je u deset.', turkish: 'Uçuş saat onda.', english: 'The flight is at ten.' },
+      { serbian: 'Srećan put!', turkish: 'İyi yolculuklar!', english: 'Have a good trip!' },
+      { serbian: 'Gde je terminal dva?', turkish: 'İkinci terminal nerede?', english: 'Where is terminal two?' },
+    ],
+    dialogue: [
+      { ...AIRLINE_AGENT, serbian: 'Dobar dan. Pasoš, molim. Imate prtljag?', turkish: 'İyi günler. Pasaport, lütfen. Bagajınız var mı?', english: 'Good afternoon. Passport, please. Do you have luggage?' },
+      { ...ANA, serbian: 'Da, kofer. Gde je kapija?', turkish: 'Evet, bir bavul. Kapı nerede?', english: 'Yes, a suitcase. Where is the gate?' },
+      { ...AIRLINE_AGENT, serbian: 'Kapija pet, levo. Srećan put!', turkish: 'Beş numaralı kapı, solda. İyi yolculuklar!', english: 'Gate five, on the left. Have a good trip!' },
+      { ...ANA, serbian: 'Hvala!', turkish: 'Teşekkürler!', english: 'Thank you!' },
+    ],
+  },
+  // u27: Konaklama (journeys 7-14)
+  u27_l2: {
+    introTr:
+      '"Smeštaj" konaklamadır: otel, hostel ya da kamp. Döviz bürosuna "menjačnica" denir; kelime "menjati" (değiştirmek) fiilinden gelir. Tatilden dostlara "razglednica" gönderilir.',
+    introEn:
+      '"Smeštaj" is accommodation: a hotel, a hostel or a campsite. A bureau de change is a "menjačnica", from "menjati" (to change). From a holiday you send friends a "razglednica".',
+    examples: [
+      { serbian: 'Spavamo u šatoru.', turkish: 'Çadırda uyuyoruz.', english: 'We are sleeping in a tent.' },
+      { serbian: 'Recepcija je otvorena.', turkish: 'Resepsiyon açık.', english: 'Reception is open.' },
+      { serbian: 'Kupujem suvenir.', turkish: 'Hediyelik eşya alıyorum.', english: 'I\'m buying a souvenir.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan. Imate sobu?', turkish: 'İyi günler. Boş odanız var mı?', english: 'Good afternoon. Do you have a room?' },
+      { ...RECEPTIONIST, serbian: 'Imamo. Za koliko dana?', turkish: 'Var. Kaç gün için?', english: 'We do. For how many days?' },
+      { ...ANA, serbian: 'Tri dana. Gde je menjačnica?', turkish: 'Üç gün. Döviz bürosu nerede?', english: 'Three days. Where is the bureau de change?' },
+      { ...RECEPTIONIST, serbian: 'Pored recepcije.', turkish: 'Resepsiyonun yanında.', english: 'Next to reception.' },
+    ],
+  },
+  // u27: Yolda (journeys 15-22)
+  u27_l3: {
+    introTr:
+      '"Polazak" kalkış, "dolazak" varıştır; istasyon tabelalarında ikisini yan yana görürsün. "Kašnjenje" gecikmedir. Arabayla yolda "pumpa" benzin istasyonudur.',
+    introEn:
+      '"Polazak" is departure and "dolazak" arrival; you see them side by side on station boards. "Kašnjenje" is a delay. On the road a "pumpa" is a petrol station.',
+    examples: [
+      { serbian: 'Voz je na peronu tri.', turkish: 'Tren üçüncü peronda.', english: 'The train is at platform three.' },
+      { serbian: 'Imamo kašnjenje.', turkish: 'Gecikmemiz var.', english: 'We have a delay.' },
+      { serbian: 'Idemo na pumpu.', turkish: 'Benzin istasyonuna gidiyoruz.', english: 'We are going to the petrol station.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, imamo benzin?', turkish: 'Ana, benzinimiz var mı?', english: 'Ana, do we have petrol?' },
+      { ...ANA, serbian: 'Malo. Pumpa je na autoputu.', turkish: 'Biraz. Benzin istasyonu otoyolda.', english: 'A little. There\'s a petrol station on the motorway.' },
+      { ...MARKO, serbian: 'Dobro. I guma je prazna.', turkish: 'Tamam. Lastik de inik.', english: 'OK. And a tyre is flat.' },
+      { ...ANA, serbian: 'Onda idemo na pumpu odmah!', turkish: 'O zaman hemen benzin istasyonuna gidelim!', english: 'Then let\'s go to the petrol station right away!' },
+    ],
+  },
+  // u27: Araçlar ve Yönler (journeys 23-33)
+  u27_l4: {
+    introTr:
+      'Yönler: sever kuzey, jug güney, istok doğu, zapad batıdır. Bir yerin nerede olduğunu "na severu", "na jugu" diye söylersin. "Pravac" yöndür: "u pravcu Beograda" Belgrad yönünde demektir.',
+    introEn:
+      'The directions are sever (north), jug (south), istok (east) and zapad (west). To say where a place is you use "na severu", "na jugu". "Pravac" is a direction: "u pravcu Beograda" means towards Belgrade.',
+    examples: [
+      { serbian: 'Beograd je na severu Srbije.', turkish: 'Belgrad Sırbistan\'ın kuzeyinde.', english: 'Belgrade is in the north of Serbia.' },
+      { serbian: 'Kamion je u tunelu.', turkish: 'Kamyon tünelde.', english: 'The lorry is in the tunnel.' },
+      { serbian: 'Brod je u luci.', turkish: 'Gemi limanda.', english: 'The ship is in the harbour.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, idemo na jug?', turkish: 'Marko, güneye mi gidiyoruz?', english: 'Marko, are we going south?' },
+      { ...MARKO, serbian: 'Ne, na zapad. Tamo je more.', turkish: 'Hayır, batıya. Deniz orada.', english: 'No, west. The sea is there.' },
+      { ...ANA, serbian: 'Motorom?', turkish: 'Motosikletle mi?', english: 'By motorbike?' },
+      { ...MARKO, serbian: 'Ne, autom. Motor je mali.', turkish: 'Hayır, arabayla. Motosiklet küçük.', english: 'No, by car. The motorbike is small.' },
+    ],
+  },
+  // u27: Doğada (journeys 34-42)
+  u27_l5: {
+    introTr:
+      'Dağ yürüyüşünde "staza" patika, "vrh" zirvedir. "Pećina" mağara, "vodopad" şelaledir; Sırbistan\'da ikisinden de çok vardır. Denizde "talas" dalga demektir.',
+    introEn:
+      'On a mountain walk "staza" is the trail and "vrh" the summit. "Pećina" is a cave and "vodopad" a waterfall; Serbia has plenty of both. At sea "talas" means a wave.',
+    examples: [
+      { serbian: 'Idemo stazom do vrha.', turkish: 'Patikadan zirveye çıkıyoruz.', english: 'We take the trail to the top.' },
+      { serbian: 'U dolini je potok.', turkish: 'Vadide bir dere var.', english: 'There is a stream in the valley.' },
+      { serbian: 'Pećina je hladna.', turkish: 'Mağara soğuk.', english: 'The cave is cold.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je vodopad?', turkish: 'Ana, şelale nerede?', english: 'Ana, where is the waterfall?' },
+      { ...ANA, serbian: 'Na kraju staze, u dolini.', turkish: 'Patikanın sonunda, vadide.', english: 'At the end of the trail, in the valley.' },
+      { ...MARKO, serbian: 'A pećina?', turkish: 'Ya mağara?', english: 'And the cave?' },
+      { ...ANA, serbian: 'Pećina je pored vodopada.', turkish: 'Mağara şelalenin yanında.', english: 'The cave is next to the waterfall.' },
+    ],
+  },
+  // u27: Manzara (journeys 43-50)
+  u27_l6: {
+    introTr:
+      '"Lišće" yaprakların toplu adıdır; tek yaprak "list"tir. "Pogled" hem bakış hem manzaradır: "Lep pogled!". Sıcakta "u senci" yani gölgede oturulur.',
+    introEn:
+      '"Lišće" is the collective word for leaves; a single leaf is a "list". "Pogled" means both a look and a view: "Lep pogled!". When it\'s hot you sit "u senci", in the shade.',
+    examples: [
+      { serbian: 'Lep pogled!', turkish: 'Güzel manzara!', english: 'What a view!' },
+      { serbian: 'Sedimo u senci.', turkish: 'Gölgede oturuyoruz.', english: 'We are sitting in the shade.' },
+      { serbian: 'Volim prirodu.', turkish: 'Doğayı severim.', english: 'I love nature.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Lep pogled, Marko!', turkish: 'Güzel manzara, Marko!', english: 'What a view, Marko!' },
+      { ...MARKO, serbian: 'Da! Priroda je ovde lepa.', turkish: 'Evet! Burada doğa çok güzel.', english: 'Yes! Nature is beautiful here.' },
+      { ...ANA, serbian: 'Sedimo u senci?', turkish: 'Gölgede oturalım mı?', english: 'Shall we sit in the shade?' },
+      { ...MARKO, serbian: 'Može, ispod grane.', turkish: 'Olur, dalın altında.', english: 'Sure, under the branch.' },
     ],
   },
   // u46: Sola, Sağa, Düz (directions: dönmek, geçmek, tabela)

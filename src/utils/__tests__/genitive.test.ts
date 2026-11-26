@@ -130,7 +130,7 @@ const TRUTH: Record<string, string> = {
   schoolwork_031: 'sastanka', schoolwork_032: 'plate', schoolwork_033: 'ugovora', schoolwork_034: 'firme', schoolwork_035: 'iskustva',
   schoolwork_036: 'projekta', schoolwork_037: 'pauze', schoolwork_038: 'smene', schoolwork_039: 'penzije', schoolwork_040: 'inženjera',
   schoolwork_041: 'advokata', schoolwork_042: 'programera', schoolwork_043: 'novinara', schoolwork_044: 'zubara', schoolwork_045: 'pilota',
-  schoolwork_046: 'seljaka', schoolwork_047: 'pisca', schoolwork_048: 'konobarice', schoolwork_049: 'kupca', schoolwork_050: 'sekretarice',
+  schoolwork_046: 'seljaka', schoolwork_047: 'pisca', schoolwork_048: 'konobarice', schoolwork_049: 'kupca', schoolwork_050: 'sekretarice', schoolwork_051: 'teksta', schoolwork_052: 'strane', schoolwork_053: 'bojice', schoolwork_054: 'kalkulatora', schoolwork_055: 'biologije',
 
   wellbeing_001: 'bola', wellbeing_002: 'prehlade', wellbeing_003: 'gripa', wellbeing_004: 'kašlja', wellbeing_005: 'groznice',
   wellbeing_006: 'alergije', wellbeing_007: 'tablete', wellbeing_008: 'sirupa', wellbeing_009: 'flastera', wellbeing_010: 'zavoja',
@@ -141,7 +141,7 @@ const TRUTH: Record<string, string> = {
   wellbeing_031: 'sreće', wellbeing_032: 'tuge', wellbeing_033: 'radosti', wellbeing_034: 'ljutnje', wellbeing_035: 'osećaja',
   wellbeing_036: 'brige', wellbeing_037: 'nade', wellbeing_038: 'mira', wellbeing_039: 'stresa', wellbeing_040: 'sna',
   wellbeing_041: 'umora', wellbeing_042: 'raspoloženja', wellbeing_043: 'vežbe', wellbeing_044: 'teretane', wellbeing_045: 'dijete',
-  wellbeing_046: 'vitamina', wellbeing_047: 'težine', wellbeing_048: 'visine', wellbeing_049: 'masaže', wellbeing_050: 'glavobolje',
+  wellbeing_046: 'vitamina', wellbeing_047: 'težine', wellbeing_048: 'visine', wellbeing_049: 'masaže', wellbeing_050: 'glavobolje', wellbeing_051: 'mučnine', wellbeing_052: 'upale', wellbeing_053: 'tišine',
 
   // Mutfak ve kıyafet/alışveriş: lonca, doručka, ručka, maslaca (a düşmez), sirćeta, dugmeta; pavlake (ses değişimi yok).
   kitchen_001: 'lonca', kitchen_002: 'tiganja', kitchen_003: 'šerpe', kitchen_004: 'činije', kitchen_005: 'flaše',
@@ -153,7 +153,7 @@ const TRUTH: Record<string, string> = {
   kitchen_031: 'gulaša', kitchen_032: 'kifle', kitchen_033: 'peciva', kitchen_034: 'bureka', kitchen_035: 'ajvara',
   kitchen_036: 'kajmaka', kitchen_037: 'pljeskavice', kitchen_038: 'doručka', kitchen_039: 'ručka', kitchen_040: 'večere',
   kitchen_041: 'užine', kitchen_042: 'ukusa', kitchen_043: 'piva', kitchen_044: 'rakije', kitchen_045: 'limunade',
-  kitchen_046: 'sladoleda', kitchen_047: 'kašičice', kitchen_048: 'hrane', kitchen_049: 'pića', kitchen_050: 'jela',
+  kitchen_046: 'sladoleda', kitchen_047: 'kašičice', kitchen_048: 'hrane', kitchen_049: 'pića', kitchen_050: 'jela', kitchen_051: 'porcije', kitchen_052: 'apetita', kitchen_053: 'zalogaja',
 
   clothing_001: 'košulje', clothing_002: 'suknje', clothing_003: 'džempera', clothing_004: 'kaputa', clothing_005: 'šala',
   clothing_006: 'rukavice', clothing_007: 'čarape', clothing_008: 'kravate', clothing_009: 'kaiša', clothing_010: 'odela',
@@ -164,7 +164,7 @@ const TRUTH: Record<string, string> = {
   clothing_031: 'garancije', clothing_032: 'kusura', clothing_033: 'kovanice', clothing_034: 'novčanice', clothing_035: 'bankomata',
   clothing_036: 'supermarketa', clothing_037: 'butika', clothing_038: 'rasprodaje', clothing_039: 'ponude', clothing_040: 'kupovine',
   clothing_041: 'prodavačice', clothing_042: 'korpe', clothing_043: 'paketa', clothing_044: 'broja', clothing_045: 'mode',
-  clothing_046: 'kvaliteta', clothing_047: 'narudžbine', clothing_048: 'dostave', clothing_049: 'trgovine', clothing_050: 'stila',
+  clothing_046: 'kvaliteta', clothing_047: 'narudžbine', clothing_048: 'dostave', clothing_049: 'trgovine', clothing_050: 'stila', clothing_051: 'cenovnika', clothing_052: 'modela',
 
   // Teknoloji/ev ve yolculuk/doğa: ses değişimi yok (poruke, luke), kayan a (polaska, dolaska), pravca.
   technology_001: 'laptopa', technology_002: 'tableta', technology_003: 'ekrana', technology_004: 'tastature', technology_005: 'punjača',
@@ -176,7 +176,7 @@ const TRUTH: Record<string, string> = {
   technology_031: 'tuša', technology_032: 'fioke', technology_033: 'hodnika', technology_034: 'podruma', technology_035: 'tavana',
   technology_036: 'balkona', technology_037: 'garaže', technology_038: 'fotelje', technology_039: 'zvona', technology_040: 'grejanja',
   technology_041: 'klime', technology_042: 'sveće', technology_043: 'kante', technology_044: 'smeća', technology_045: 'metle',
-  technology_046: 'kofe', technology_047: 'čekića', technology_048: 'eksera', technology_049: 'alata', technology_050: 'signala',
+  technology_046: 'kofe', technology_047: 'čekića', technology_048: 'eksera', technology_049: 'alata', technology_050: 'signala', technology_051: 'monitora', technology_052: 'mikrofona', technology_053: 'kanala',
 
   journeys_001: 'putovanja', journeys_002: 'prtljaga', journeys_003: 'leta', journeys_004: 'kapije', journeys_005: 'vize',
   journeys_006: 'carine', journeys_007: 'smeštaja', journeys_008: 'recepcije', journeys_009: 'hostela', journeys_010: 'kampa',
@@ -187,7 +187,7 @@ const TRUTH: Record<string, string> = {
   journeys_031: 'istoka', journeys_032: 'zapada', journeys_033: 'kraja', journeys_034: 'pećine', journeys_035: 'vodopada',
   journeys_036: 'doline', journeys_037: 'potoka', journeys_038: 'talasa', journeys_039: 'pustinje', journeys_040: 'okeana',
   journeys_041: 'vrha', journeys_042: 'staze', journeys_043: 'sveta', journeys_044: 'prirode', journeys_045: 'pejzaža',
-  journeys_046: 'grane', journeys_047: 'lišća', journeys_048: 'senke', journeys_049: 'pogleda', journeys_050: 'razdaljine',
+  journeys_046: 'grane', journeys_047: 'lišća', journeys_048: 'senke', journeys_049: 'pogleda', journeys_050: 'razdaljine', journeys_051: 'terminala', journeys_052: 'stjuardese',
   furniture_001: 'dnevne sobe', furniture_002: 'spavaće sobe', furniture_003: 'trpezarije', furniture_004: 'predsoblja',
   furniture_005: 'nameštaja', furniture_006: 'dvoseda', furniture_007: 'troseda', furniture_008: 'stočića',
   furniture_009: 'komode', furniture_010: 'regala', furniture_011: 'ormarića', furniture_012: 'klupe',

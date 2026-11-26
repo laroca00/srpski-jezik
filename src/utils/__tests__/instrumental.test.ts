@@ -130,7 +130,7 @@ const TRUTH: Record<string, string> = {
   schoolwork_031: 'sastankom', schoolwork_032: 'platom', schoolwork_033: 'ugovorom', schoolwork_034: 'firmom', schoolwork_035: 'iskustvom',
   schoolwork_036: 'projektom', schoolwork_037: 'pauzom', schoolwork_038: 'smenom', schoolwork_039: 'penzijom', schoolwork_040: 'inženjerom',
   schoolwork_041: 'advokatom', schoolwork_042: 'programerom', schoolwork_043: 'novinarom', schoolwork_044: 'zubarom', schoolwork_045: 'pilotom',
-  schoolwork_046: 'seljakom', schoolwork_047: 'piscem', schoolwork_048: 'konobaricom', schoolwork_049: 'kupcem', schoolwork_050: 'sekretaricom',
+  schoolwork_046: 'seljakom', schoolwork_047: 'piscem', schoolwork_048: 'konobaricom', schoolwork_049: 'kupcem', schoolwork_050: 'sekretaricom', schoolwork_051: 'tekstom', schoolwork_052: 'stranom', schoolwork_053: 'bojicom', schoolwork_054: 'kalkulatorom', schoolwork_055: 'biologijom',
 
   wellbeing_001: 'bolom', wellbeing_002: 'prehladom', wellbeing_003: 'gripom', wellbeing_004: 'kašljem', wellbeing_005: 'groznicom',
   wellbeing_006: 'alergijom', wellbeing_007: 'tabletom', wellbeing_008: 'sirupom', wellbeing_009: 'flasterom', wellbeing_010: 'zavojem',
@@ -141,7 +141,7 @@ const TRUTH: Record<string, string> = {
   wellbeing_031: 'srećom', wellbeing_032: 'tugom', wellbeing_033: 'radosti', wellbeing_034: 'ljutnjom', wellbeing_035: 'osećajem',
   wellbeing_036: 'brigom', wellbeing_037: 'nadom', wellbeing_038: 'mirom', wellbeing_039: 'stresom', wellbeing_040: 'snom',
   wellbeing_041: 'umorom', wellbeing_042: 'raspoloženjem', wellbeing_043: 'vežbom', wellbeing_044: 'teretanom', wellbeing_045: 'dijetom',
-  wellbeing_046: 'vitaminom', wellbeing_047: 'težinom', wellbeing_048: 'visinom', wellbeing_049: 'masažom', wellbeing_050: 'glavoboljom',
+  wellbeing_046: 'vitaminom', wellbeing_047: 'težinom', wellbeing_048: 'visinom', wellbeing_049: 'masažom', wellbeing_050: 'glavoboljom', wellbeing_051: 'mučninom', wellbeing_052: 'upalom', wellbeing_053: 'tišinom',
 
   // Mutfak ve kıyafet/alışveriş: -em (loncem, tiganjem, maslacem, sendvičem, kolačem, gulašem, kaišem, brojem, uljem, pićem), doručkom, ručkom, sirćetom, dugmetom.
   kitchen_001: 'loncem', kitchen_002: 'tiganjem', kitchen_003: 'šerpom', kitchen_004: 'činijom', kitchen_005: 'flašom',
@@ -153,7 +153,7 @@ const TRUTH: Record<string, string> = {
   kitchen_031: 'gulašem', kitchen_032: 'kiflom', kitchen_033: 'pecivom', kitchen_034: 'burekom', kitchen_035: 'ajvarom',
   kitchen_036: 'kajmakom', kitchen_037: 'pljeskavicom', kitchen_038: 'doručkom', kitchen_039: 'ručkom', kitchen_040: 'večerom',
   kitchen_041: 'užinom', kitchen_042: 'ukusom', kitchen_043: 'pivom', kitchen_044: 'rakijom', kitchen_045: 'limunadom',
-  kitchen_046: 'sladoledom', kitchen_047: 'kašičicom', kitchen_048: 'hranom', kitchen_049: 'pićem', kitchen_050: 'jelom',
+  kitchen_046: 'sladoledom', kitchen_047: 'kašičicom', kitchen_048: 'hranom', kitchen_049: 'pićem', kitchen_050: 'jelom', kitchen_051: 'porcijom', kitchen_052: 'apetitom', kitchen_053: 'zalogajem',
 
   clothing_001: 'košuljom', clothing_002: 'suknjom', clothing_003: 'džemperom', clothing_004: 'kaputom', clothing_005: 'šalom',
   clothing_006: 'rukavicom', clothing_007: 'čarapom', clothing_008: 'kravatom', clothing_009: 'kaišem', clothing_010: 'odelom',
@@ -164,7 +164,7 @@ const TRUTH: Record<string, string> = {
   clothing_031: 'garancijom', clothing_032: 'kusurom', clothing_033: 'kovanicom', clothing_034: 'novčanicom', clothing_035: 'bankomatom',
   clothing_036: 'supermarketom', clothing_037: 'butikom', clothing_038: 'rasprodajom', clothing_039: 'ponudom', clothing_040: 'kupovinom',
   clothing_041: 'prodavačicom', clothing_042: 'korpom', clothing_043: 'paketom', clothing_044: 'brojem', clothing_045: 'modom',
-  clothing_046: 'kvalitetom', clothing_047: 'narudžbinom', clothing_048: 'dostavom', clothing_049: 'trgovinom', clothing_050: 'stilom',
+  clothing_046: 'kvalitetom', clothing_047: 'narudžbinom', clothing_048: 'dostavom', clothing_049: 'trgovinom', clothing_050: 'stilom', clothing_051: 'cenovnikom', clothing_052: 'modelom',
 
   // Teknoloji/ev ve yolculuk/doğa: -em (punjačem, tušem, smeštajem, krajem, pejzažem, pravcem, autoputem), kayan a (polaskom).
   technology_001: 'laptopom', technology_002: 'tabletom', technology_003: 'ekranom', technology_004: 'tastaturom', technology_005: 'punjačem',
@@ -176,7 +176,7 @@ const TRUTH: Record<string, string> = {
   technology_031: 'tušem', technology_032: 'fiokom', technology_033: 'hodnikom', technology_034: 'podrumom', technology_035: 'tavanom',
   technology_036: 'balkonom', technology_037: 'garažom', technology_038: 'foteljom', technology_039: 'zvonom', technology_040: 'grejanjem',
   technology_041: 'klimom', technology_042: 'svećom', technology_043: 'kantom', technology_044: 'smećem', technology_045: 'metlom',
-  technology_046: 'kofom', technology_047: 'čekićem', technology_048: 'ekserom', technology_049: 'alatom', technology_050: 'signalom',
+  technology_046: 'kofom', technology_047: 'čekićem', technology_048: 'ekserom', technology_049: 'alatom', technology_050: 'signalom', technology_051: 'monitorom', technology_052: 'mikrofonom', technology_053: 'kanalom',
 
   journeys_001: 'putovanjem', journeys_002: 'prtljagom', journeys_003: 'letom', journeys_004: 'kapijom', journeys_005: 'vizom',
   journeys_006: 'carinom', journeys_007: 'smeštajem', journeys_008: 'recepcijom', journeys_009: 'hostelom', journeys_010: 'kampom',
@@ -187,7 +187,7 @@ const TRUTH: Record<string, string> = {
   journeys_031: 'istokom', journeys_032: 'zapadom', journeys_033: 'krajem', journeys_034: 'pećinom', journeys_035: 'vodopadom',
   journeys_036: 'dolinom', journeys_037: 'potokom', journeys_038: 'talasom', journeys_039: 'pustinjom', journeys_040: 'okeanom',
   journeys_041: 'vrhom', journeys_042: 'stazom', journeys_043: 'svetom', journeys_044: 'prirodom', journeys_045: 'pejzažem',
-  journeys_046: 'granom', journeys_047: 'lišćem', journeys_048: 'senkom', journeys_049: 'pogledom', journeys_050: 'razdaljinom',
+  journeys_046: 'granom', journeys_047: 'lišćem', journeys_048: 'senkom', journeys_049: 'pogledom', journeys_050: 'razdaljinom', journeys_051: 'terminalom', journeys_052: 'stjuardesom',
   furniture_001: 'dnevnom sobom', furniture_002: 'spavaćom sobom', furniture_003: 'trpezarijom', furniture_004: 'predsobljem',
   furniture_005: 'nameštajem', furniture_006: 'dvosedom', furniture_007: 'trosedom', furniture_008: 'stočićem',
   furniture_009: 'komodom', furniture_010: 'regalom', furniture_011: 'ormarićem', furniture_012: 'klupom',
