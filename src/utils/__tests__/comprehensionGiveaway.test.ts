@@ -33,29 +33,15 @@ describe('isComprehensionGiveaway', () => {
 });
 
 /**
- * Gözden geçirilip düzeltilen hikâyeler: hiçbir sorusu cevabı ele vermez. Liste
- * D2a ilerledikçe büyür; bütün hikâyeler girince eşik testi kaldırılır.
+ * Bütün hikâyeler gözden geçirildi (26 Kasım: önce 5 hikâye, akşam kalan 17 hikâyenin
+ * 53 sorusu): hiçbir soru cevabı çeviriden birebir okutmaz. Yeni bir hikâye de bu
+ * kurala girer; eşik sayısı (54 / 57'den başladı) artık yok.
  */
-const REVIEWED_STORIES = ['s_ana', 's_marko_day', 's_grandma', 's_key', 's_lake_house'];
-
-/**
- * Kalan hikâyelerdeki ele veren soru sayısı en fazla bu (dil başına). Yalnızca
- * azalabilir: yeni ya da düzeltilmemiş bir soru eklenirse test kırılır.
- * 26 Kasım başlangıç: tr 54, en 57 (176 sorunun 111'i); ilk düzeltmeden sonra tr 45, en 48.
- */
-const MAX_GIVEAWAYS = { tr: 45, en: 48 };
-
 describe('hikâye anlama soruları cevabı ele vermez', () => {
-  it.each(REVIEWED_STORIES)('%s: hiçbir soru, iki dilde de', (storyId) => {
+  it.each(STORIES.map((story) => story.id))('%s: hiçbir soru, iki dilde de', (storyId) => {
     const story = STORIES.find((item) => item.id === storyId)!;
-    expect(story).toBeDefined();
     for (const language of ['tr', 'en'] as const) {
       expect(story.questions.filter((item) => isComprehensionGiveaway(story, item, language)).map((item) => item.promptEn)).toEqual([]);
     }
-  });
-
-  it.each(['tr', 'en'] as const)('%s: kalanların sayısı eşiği aşmaz', (language) => {
-    const count = STORIES.flatMap((story) => story.questions.filter((item) => isComprehensionGiveaway(story, item, language))).length;
-    expect(count).toBeLessThanOrEqual(MAX_GIVEAWAYS[language]);
   });
 });
