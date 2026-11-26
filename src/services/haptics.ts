@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics';
+import { playAnswerSound } from '@services/answerSounds';
 
 /**
  * Dokunsal geri bildirim tek yerden. Kurallar (HIG playing-haptics.md):
@@ -20,8 +21,12 @@ export function pressFeedback(): void {
   safe(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
 }
 
-/** Cevap kontrolü: doğru / yanlış bildirim titreşimi. */
+/**
+ * Cevap kontrolü: doğru / yanlış bildirim titreşimi ve sesi. Bütün cevap
+ * kontrolleri buradan geçtiği için ses de buraya bağlı; ayarı answerSounds'ta.
+ */
 export function answerFeedback(correct: boolean): void {
+  playAnswerSound(correct);
   safe(() =>
     Haptics.notificationAsync(correct ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error),
   );

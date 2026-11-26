@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { cleanOldCache } from '@services/audioService';
+import { setAnswerSoundsEnabled as applyAnswerSounds } from '@services/answerSounds';
 import { getSetting, saveSetting } from '@services/settingsService';
 import { voiceStatus, type VoiceStatus } from '@utils/voicePick';
 
@@ -10,6 +11,7 @@ export type PlaybackRate = (typeof PLAYBACK_RATES)[number];
 
 const SETTING_KEY_PLAYBACK_RATE = 'audio.playbackRate';
 const SETTING_KEY_AUTOPLAY = 'audio.autoPlayEnabled';
+const SETTING_KEY_ANSWER_SOUNDS = 'audio.answerSoundsEnabled';
 
 function isPlaybackRate(value: number): value is PlaybackRate {
   return (PLAYBACK_RATES as readonly number[]).includes(value);
@@ -21,6 +23,9 @@ interface AudioContextValue {
   /** Flashcard ön yüzü açıldığında sesin otomatik çalıp çalmayacağı — Ayarlar ekranından değiştirilir. */
   autoPlayEnabled: boolean;
   setAutoPlayEnabled: (enabled: boolean) => void;
+  /** Cevap kontrolünde doğru / yanlış sesi (services/answerSounds). */
+  answerSoundsEnabled: boolean;
+  setAnswerSoundsEnabled: (enabled: boolean) => void;
   /**
    * Aynı anda tek ses çalması için: yeni bir ses başlatmadan önce çağrılır,
    * önceki aktif `AudioPlayer`'ı (varsa) durdurup belleğini serbest bırakır.
@@ -47,6 +52,7 @@ const AudioContext = createContext<AudioContextValue | null>(null);
 export function AudioProvider({ children }: { children: ReactNode }) {
   const [playbackRate, setPlaybackRateState] = useState<PlaybackRate>(1);
   const [autoPlayEnabled, setAutoPlayEnabledState] = useState(true);
+  const [answerSoundsEnabled, setAnswerSoundsEnabledState] = useState(true);
   const activePlayerRef = useRef<AudioPlayer | null>(null);
   const [voice, setVoice] = useState<VoiceStatus>({ kind: 'unknown' });
 
@@ -73,11 +79,15 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
     cleanOldCache().catch((error) => console.warn('[AudioContext] Eski cache temizlenemedi:', error));
 
-    Promise.all([getSetting(SETTING_KEY_PLAYBACK_RATE), getSetting(SETTING_KEY_AUTOPLAY)])
-      .then(([savedRate, savedAutoPlay]) => {
+    Promise.all([getSetting(SETTING_KEY_PLAYBACK_RATE), getSetting(SETTING_KEY_AUTOPLAY), getSetting(SETTING_KEY_ANSWER_SOUNDS)])
+      .then(([savedRate, savedAutoPlay, savedAnswerSounds]) => {
         const parsedRate = savedRate ? Number(savedRate) : NaN;
         if (isPlaybackRate(parsedRate)) setPlaybackRateState(parsedRate);
         if (savedAutoPlay !== null) setAutoPlayEnabledState(savedAutoPlay === 'true');
+        if (savedAnswerSounds !== null) {
+          setAnswerSoundsEnabledState(savedAnswerSounds === 'true');
+          applyAnswerSounds(savedAnswerSounds === 'true');
+        }
       })
       .catch((error) => console.warn('[AudioContext] Kayıtlı ses ayarları yüklenemedi:', error));
     return () => {
@@ -99,6 +109,14 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const setAnswerSoundsEnabled = useCallback((enabled: boolean) => {
+    setAnswerSoundsEnabledState(enabled);
+    applyAnswerSounds(enabled);
+    saveSetting(SETTING_KEY_ANSWER_SOUNDS, String(enabled)).catch((error) =>
+      console.warn('[AudioContext] Cevap sesi ayarı kaydedilemedi:', error),
+    );
+  }, []);
+
   const registerActivePlayer = useCallback((player: AudioPlayer | null) => {
     Speech.stop();
     if (activePlayerRef.current && activePlayerRef.current !== player) {
@@ -117,8 +135,18 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<AudioContextValue>(
-    () => ({ playbackRate, setPlaybackRate, autoPlayEnabled, setAutoPlayEnabled, registerActivePlayer, voice, ttsOptions }),
-    [playbackRate, setPlaybackRate, autoPlayEnabled, setAutoPlayEnabled, registerActivePlayer, voice, ttsOptions],
+    () => ({
+      playbackRate,
+      setPlaybackRate,
+      autoPlayEnabled,
+      setAutoPlayEnabled,
+      answerSoundsEnabled,
+      setAnswerSoundsEnabled,
+      registerActivePlayer,
+      voice,
+      ttsOptions,
+    }),
+    [playbackRate, setPlaybackRate, autoPlayEnabled, setAutoPlayEnabled, answerSoundsEnabled, setAnswerSoundsEnabled, registerActivePlayer, voice, ttsOptions],
   );
 
   return <AudioContext.Provider value={value}>{children}</AudioContext.Provider>;

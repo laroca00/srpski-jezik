@@ -144,6 +144,8 @@ export const en: Messages = {
       section: 'Audio',
       autoPlay: 'Autoplay',
       autoPlayDescription: 'Play the pronunciation when a word card opens',
+      answerSounds: 'Answer sounds',
+      answerSoundsDescription: 'Play a sound for a right or wrong answer when you check it',
       deviceVoice: 'Phone reading voice',
       voiceUnknown: 'Checking…',
       voiceSerbian: 'Using a Serbian voice.',
