@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Linking, Pressable, Share, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LegalDocumentModal } from '@components/legal/LegalDocumentModal';
+import { ScriptText } from '@components/common/ScriptText';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -89,7 +90,8 @@ export function LegalSection() {
               <Ionicons name="image-outline" size={18} color={colors.text.secondary} />
               <View style={styles.rowText}>
                 <Text style={styles.rowTitle}>{item.name}</Text>
-                <Text style={styles.rowSubtitle}>{`${item.author}, ${item.license}`}</Text>
+                {/* Fotoğrafçı adı Kiril olabilir (Делфина) */}
+                <ScriptText style={styles.rowSubtitle}>{`${item.author}, ${item.license}`}</ScriptText>
               </View>
               <Ionicons name="open-outline" size={16} color={colors.text.placeholder} />
             </Pressable>
