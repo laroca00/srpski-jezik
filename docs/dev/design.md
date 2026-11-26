@@ -142,3 +142,7 @@ Sahibin isteği: haftalık hedefler kartındaki dart düzeni bütün bilgi kartl
 - **Metin:** arayüzde ünlem yok (TR 11, EN 11 metin); Sırpça örnekler ve ders diyalogları dilin kendisi, dokunulmadı.
 - **Yazı:** büyük harf döneminden kalan 0.4-0.8 harf aralığı sıfırlandı; 10-11 px yazılar `fontSize.micro` (13). Sofia Sans'ta `tabular-nums` rakamları açıyor ("7 5 3 XP"): hizalı sütun olmayan yerde kullanılmaz.
 - **Seçiciler:** `ScriptToggle` tema seçicisiyle (`SegmentOption`) aynı biçimde; "İkisi birden" örneği alt alta (tek satırda kesiliyordu). `SegmentOption` en az 44 px yüksek.
+
+## Koyu tema grafit (27 Kasım)
+
+Koyu temanın gece laciverdi zemini (#0E1020, kartlar #1A1D33) sahibe "yapay zekâ yapımı" gibi geldi; unslop'un grafit rampasına geçildi: zemin #141415, kart #1B1B1D, ikincil yüzey #1F1F21, kenarlık #2A2A2D / #3A3A3E, metin #EDEDED / #A1A1A6 / #85858B. Yüzeyler neredeyse renksiz; renk yalnızca marka yeşili, kilim renkleri ve hero fotoğrafında. Vurgu tonları (#3FB98D, clay, slateBlue, wine, brass) değişmedi. Cam katmanı ve overlay'lerin rgba değerleri de griye çekildi. Açık tema aynen duruyor.
