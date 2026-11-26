@@ -198,7 +198,9 @@ export function toTrueFalse(source: QuizQuestion, t: Messages): QuizQuestion | n
   const shown = isTrue ? source.correctAnswer : wrong[Math.floor(Math.random() * wrong.length)];
   const sentence = source.contextSentence?.includes('___') ? source.contextSentence : undefined;
   const statement = (value: string) => (sentence ? sentence.replace('___', value) : `${source.word.serbian} = ${value}`);
-  const fix = isTrue ? undefined : t.exercise.trueFalseFix(statement(source.correctAnswer));
+  // Öbek önermesi ("zbunjena žena") noktasız; açıklama ardından gelince "zbunjena žena žena (…)" okunuyordu.
+  const fixed = statement(source.correctAnswer);
+  const fix = isTrue ? undefined : t.exercise.trueFalseFix(/[.!?]$/.test(fixed) ? fixed : `${fixed}.`);
   return {
     id: nextQuestionId('tf'),
     type: 'true_false',
@@ -1795,9 +1797,17 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     Negation: () => null,
     Plural: () => null,
     PluralCases: () => null,
+    Adjective: (word) => buildAdjectiveQuestion(word, t),
+    AdjectivePlural: () => null,
   };
   if (isVerbExamRoute(route)) return verbExamPool(route, t);
   if (route === 'Plural' || route === 'PluralCases') return pluralExamPool(route === 'Plural' ? PLURAL_FRAMES : PLURAL_OBLIQUE_FRAMES, t);
+  // Çoğul sıfat elle yazılmış çiftlerden (ADJECTIVE_PLURAL_ITEMS); bir sıfat birkaç çiftte geçer.
+  if (route === 'AdjectivePlural') {
+    return shuffle(ADJECTIVE_PLURAL_ITEMS)
+      .map((item) => buildAdjectivePluralQuestion(item, t))
+      .filter((question): question is QuizQuestion => question !== null);
+  }
   if (route === 'Negation') return negationExamPool(t);
   // Sıfat + isim öbekleri kelimeden değil elle yazılmış öbek listesinden kurulur.
   if (route === 'CaseAgreement') {

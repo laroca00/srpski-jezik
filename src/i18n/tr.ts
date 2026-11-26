@@ -535,6 +535,7 @@ export const tr = {
     accusative: 'İsmin nesne hâlini (akuzatif) seç',
     caseBlind: 'Cümleyi tamamla: ismin hangi biçimi?',
     verbBlind: 'Cümleyi tamamla: fiilin hangi biçimi?',
+    adjectiveBlind: 'Tamamla: sıfatın hangi biçimi?',
     transform: {
       person: 'Özne değişti: fiili yeni özneye uydur',
       past: 'Cümleyi geçmiş zamana çevir',
@@ -576,6 +577,7 @@ export const tr = {
     conjugationTyping: 'Fiili özneye göre çekip yaz',
     negationTyping: 'Fiilin olumsuz biçimini yaz',
     pluralTyping: 'Boşluğa ismin çoğulunu doğru hâliyle yaz',
+    adjectiveTyping: 'Boşluğa sıfatın doğru biçimini yaz',
     caseTyping: 'Boşluğa ismin doğru biçimini yaz',
     phraseTyping: 'Boşluğa öbeği doğru biçimiyle yaz',
     caseTypingA11y: (noun: string, prompt: string) => `${noun} isminin doğru biçimini yaz: ${prompt.replace('___', 'boşluk')}`,

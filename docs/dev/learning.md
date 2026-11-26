@@ -326,3 +326,13 @@ Kararlar:
 - **Sınav şıkları ayrı** (`examPluralDistractors`): konu testinde yönerge "çoğul" der, tekil şık tuzaktır; sınavın bağlam / önerme / hata bulma sorusunda yönerge yok ve "Vidim sto.", "Kupujem knjigu.", "Živimo u gradu.", "Pričam sa prijateljem." doğru cümle olurdu. Akuzatif kalıbında tekil yalın / akuzatif ve çoğul genitif (kısmî genitif okunabilir), eğik kalıplarda aynı hâlin tekili çıkar. Yalın kalıbında ("Ovo su ___.") tekil kalır: çoğul fiille yanlış. Yeterli şık kalmayan çift düşer (dişil isim akuzatif kalıbında: knjige = knjige, yalnız knjigom kalıyor); dişiller yalın ve eğik kalıplarda sorulur.
 - **Yazmada talimat çoğulu söyler** ("Boşluğa ismin çoğulunu doğru hâliyle yaz"): "Vidim ___." kalıbına "sto" da uyardı.
 - **Çoğulda hâller 15 soru** (`PLURAL_CASES_EXAM_PLAN`: tanıma 4, bağlam 4, önerme 2, üretim 4, hata bulma 1). Kalıplarda 21 isim var; 20 soru + iki hata bulmanın dolguları 26 isim isterdi. İsim tekrarı yerine kısa sınav; giriş kartındaki sayı konudan (`topicExamLength`). Kalıplara yeni isim (kişi, yer) eklenirse plan 20'ye çıkarılır.
+
+### Sıfat uyumu ve çoğul sıfat sınavı (Ö4 ikinci adım)
+
+`Adjective` (tekil, "___ kuća" öbeği; sıfat isimle elle izin listesinden eşleşir) hâl planıyla, `AdjectivePlural` (25 elle çift, "Ovo su ___ telefoni.") kısa planla (`SHORT_EXAM_PLAN`, 15). Şıkların hepsi o yerde yanlış (öteki cinsler, tekil, yalın / akuzatif, *-ima), ayrı sınav şıkkı gerekmedi.
+
+Kararlar:
+- Çoğul sıfatta birim çift (kalıp cümlesi), kelime değil: "nov" hem "novi telefoni" hem "nove krevete"de; ikisi farklı kuralı sınar.
+- Bağlam sorusunda talimat "sıfatın hangi biçimi?" (`adjectiveBlind`), yazmada "Boşluğa sıfatın doğru biçimini yaz"; ismi sormuyor.
+- Öbek önermesinde ("zbunjeno žena" yanlış) düzeltme artık noktayla biter: noktasız öbek açıklamayla birleşip "zbunjena žena žena (…)" okunuyordu (`toTrueFalse`, bütün konularda).
+- Kalan: cinsiyet (`Gender`) sorusu cümlesiz (şıklar eril / dişil / nötr), assembleTopicExam boşluklu cümle istiyor; ayrı tasarım.

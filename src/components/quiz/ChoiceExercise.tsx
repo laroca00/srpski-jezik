@@ -136,7 +136,9 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
             {question.hideCase
               ? VERB_TYPES.has(question.type)
                 ? copy.verbBlind
-                : copy.caseBlind
+                : question.type === 'adjective'
+                  ? copy.adjectiveBlind
+                  : copy.caseBlind
               : question.type === 'past_tense'
               ? copy.pastTense
               : question.type === 'accusative'

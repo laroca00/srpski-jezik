@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
 import { fontFamily, fontSize } from '@design/typography';
@@ -148,6 +149,8 @@ export function AdjectiveScreen(_props: LessonsStackScreenProps<'Adjective'>) {
         </Section>
 
         <GrammarTestButton route="Adjective" />
+
+        <TopicExamButton route="Adjective" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

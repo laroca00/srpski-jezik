@@ -522,6 +522,7 @@ export const en: Messages = {
     accusative: 'Choose the object form (accusative) of the noun',
     caseBlind: 'Complete the sentence: which form of the noun?',
     verbBlind: 'Complete the sentence: which form of the verb?',
+    adjectiveBlind: 'Complete it: which form of the adjective?',
     transform: {
       person: 'The subject changed: make the verb agree',
       past: 'Put the sentence in the past tense',
@@ -563,6 +564,7 @@ export const en: Messages = {
     conjugationTyping: 'Conjugate the verb for the subject',
     negationTyping: 'Type the negative form of the verb',
     pluralTyping: 'Type the plural of the noun in the right case',
+    adjectiveTyping: 'Type the right form of the adjective',
     caseTyping: 'Type the right form of the noun',
     phraseTyping: 'Type the phrase in the right form',
     caseTypingA11y: (noun: string, prompt: string) => `Type the right form of ${noun}: ${prompt.replace('___', 'blank')}`,

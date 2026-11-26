@@ -9,9 +9,12 @@ import { buildVerbTransform, negationExamKey, negationExamKind, toNegativeTransf
 export const TOPIC_EXAM_ID_PREFIX = 'topic_exam:';
 export const topicExamQuizId = (route: TopicExamRoute) => `${TOPIC_EXAM_ID_PREFIX}${route}`;
 
-/** Sınavda bir kez geçebilecek birim: kelime; olumsuzlukta fiil + kalıp türü. */
+/** Sınavda bir kez geçebilecek birim: kelime; olumsuzlukta fiil + kalıp türü, çoğul sıfatta çift. */
 export function topicExamKeyOf(route: TopicExamRoute): (question: QuizQuestion) => string {
-  return route === 'Negation' ? negationExamKey : (question) => question.word.id;
+  if (route === 'Negation') return negationExamKey;
+  // Çoğul sıfatta birim elle yazılmış çift (kalıp cümlesi): "nov" hem "novi telefoni" hem "nove knjige"de.
+  if (route === 'AdjectivePlural') return (question) => question.contextSentence ?? question.word.id;
+  return (question) => question.word.id;
 }
 
 /** Her açılışta yeni seçim: havuz quizService'te karıştırılır. */

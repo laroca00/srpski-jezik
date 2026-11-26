@@ -12,7 +12,7 @@ import {
   examBreakdown,
   topicExamPassed,
 } from '@utils/topicExam';
-import { generateTopicExam } from '@services/topicExamService';
+import { generateTopicExam, topicExamKeyOf } from '@services/topicExamService';
 import { buildNegativeExampleQuestion, buildVerbTransform, negationExamKind, outcomeFromAnswer } from '@services/quizService';
 import { getMessages } from '@/i18n';
 import { advanceSession, answerCurrent, createSession } from '@utils/session';
@@ -33,7 +33,7 @@ describe('konu sınavı (Ö1)', () => {
 
     it('plandaki sayıda soru, beceri başına plan kadar', () => {
       expect(exam).toHaveLength(topicExamLength(route));
-      expect(topicExamLength(route)).toBe(route === 'PluralCases' ? 15 : 20);
+      expect(topicExamLength(route)).toBe(route === 'PluralCases' || route === 'AdjectivePlural' ? 15 : 20);
       for (const skill of TOPIC_EXAM_SKILL_ORDER) {
         expect([skill, exam.filter((question) => question.examSkill === skill).length]).toEqual([skill, topicExamPlan(route)[skill]]);
       }
@@ -52,7 +52,8 @@ describe('konu sınavı (Ö1)', () => {
     it('aynı kelime iki kez sorulmaz (hata bulmanın dolgu cümleleri dahil, 40 üretimde)', () => {
       // Tek üretim nadir tekrarı kaçırıyordu (26 Kasım: CaseAgreement'ta aynı isim iki öbekte).
       // Olumsuzlukta birim fiil + kalıp türü: biti "nisam" ve "Jesi li"de ayrı geçer (aşağıda ayrı test).
-      if (route === 'Negation') return;
+      // Çoğul sıfatta birim elle yazılmış çift; bir sıfat birkaç çiftte geçer (aşağıda ayrı test).
+      if (route === 'Negation' || route === 'AdjectivePlural') return;
       for (let run = 0; run < 40; run++) {
         const questions = run === 0 ? exam : flat(route);
         const ids = questions.map((question) => question.word.id);
@@ -404,5 +405,32 @@ describe('olumsuzluk sınavı — elle yazılmış cevaplar', () => {
     expect(outcomeFromAnswer(typed('Izvinite, ja ___.', 'ne znam'), 'ja ne znam')).toBe('correct');
     expect(outcomeFromAnswer(typed('Ne, ja ___ umoran.', 'nisam'), 'ne sam')).toBe('incorrect');
     expect(outcomeFromAnswer(typed('Ne, ja ___ umoran.', 'nisam'), 'nisi')).toBe('incorrect');
+  });
+});
+
+describe('sıfat sınavları (Ö4)', () => {
+  it('öbek önermesinde düzeltme noktayla biter, açıklamayla birleşmez', () => {
+    for (let run = 0; run < 30; run++) {
+      for (const question of flat('Adjective').filter((item) => item.type === 'true_false' && item.correctAnswer === getMessages('tr').exercise.falseLabel)) {
+        const phrase = (question.explanation ?? '').split('. ')[0];
+        expect(phrase.split(' ')).toHaveLength(2);
+      }
+    }
+  });
+
+  it('anahtar: çoğul sıfatta kalıp cümlesi, sıfat + isimde kelime', () => {
+    const base = caseQuestion('qualities_001', 'Ovo su ___ telefoni.', 'novi', ['novi', 'nove']);
+    const other = { ...base, contextSentence: 'Volim ___ knjige.' };
+    expect(topicExamKeyOf('AdjectivePlural')(base)).not.toBe(topicExamKeyOf('AdjectivePlural')(other));
+    expect(topicExamKeyOf('Adjective')(base)).toBe(topicExamKeyOf('Adjective')(other));
+  });
+
+  it('çoğul sıfatta birim elle yazılmış çift: aynı kalıp cümlesi iki kez yok, sıfat tekrar edebilir', () => {
+    for (let run = 0; run < 40; run++) {
+      const exam = flat('AdjectivePlural');
+      const frames = exam.filter((question) => question.type === 'adjective').map((question) => question.contextSentence);
+      expect(frames.length - new Set(frames).size).toBe(0);
+      expect(exam).toHaveLength(15);
+    }
   });
 });

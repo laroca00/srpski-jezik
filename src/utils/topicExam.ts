@@ -21,6 +21,8 @@ export const TOPIC_EXAM_ROUTES = [
   'Negation',
   'Plural',
   'PluralCases',
+  'Adjective',
+  'AdjectivePlural',
 ] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 
@@ -58,11 +60,12 @@ export const VERB_EXAM_PLAN: TopicExamPlan = {
 };
 
 /**
- * Çoğulda hâller (Ö4): kalıplarda yalnız 21 isim var (kişi, birkaç yer ve konu);
- * 20 soru + hata bulmanın 3'er dolgusu 26 isim isterdi. İsmi tekrar sormak yerine
- * kısa sınav (15): hata bulma bir, dolgu üç. Yeni isim kalıba girerse 20'ye çıkar.
+ * Küçük havuzlu konular için kısa sınav (15; Ö4): hata bulma bir, dolgu üç = 18 birim.
+ * Çoğulda hâller kalıplarında 21 isim, çoğul sıfatta 25 elle çift var; 20 soru + iki
+ * hata bulmanın dolguları 26 birim isterdi. Tekrar sormak yerine kısa sınav; havuz
+ * büyürse 20'ye çıkar.
  */
-export const PLURAL_CASES_EXAM_PLAN: TopicExamPlan = {
+export const SHORT_EXAM_PLAN: TopicExamPlan = {
   recognition: 4,
   context: 4,
   statement: 2,
@@ -76,7 +79,7 @@ export const PLURAL_CASES_EXAM_PLAN: TopicExamPlan = {
  * ("Ja čekam autobus." → "Ja ___ autobus." = ne čekam).
  */
 export function topicExamPlan(route: TopicExamRoute): TopicExamPlan {
-  if (route === 'PluralCases') return PLURAL_CASES_EXAM_PLAN;
+  if (route === 'PluralCases' || route === 'AdjectivePlural') return SHORT_EXAM_PLAN;
   return isVerbExamRoute(route) || route === 'Negation' ? VERB_EXAM_PLAN : TOPIC_EXAM_PLAN;
 }
 
