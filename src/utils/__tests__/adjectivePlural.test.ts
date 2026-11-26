@@ -29,6 +29,7 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Mek: 'meki', Tvrd: 'tvrdi', Sladak: 'slatki', Kiseo: 'kiseli', Gorak: 'gorki', Slan: 'slani', Svež: 'sveži',
   Isti: 'isti', Drugačiji: 'drugačiji', Moderan: 'moderni', Poznat: 'poznati', Žut: 'žuti', Siv: 'sivi',
   Taman: 'tamni', Svetao: 'svetli', Mokar: 'mokri',
+  Zgodan: 'zgodni', Pošten: 'pošteni', Sposoban: 'sposobni',
   Uspešan: 'uspešni', Zavisan: 'zavisni', Udoban: 'udobni', Prostran: 'prostrani', Mračan: 'mračni', Uredan: 'uredni',
   Neuredan: 'neuredni', Drven: 'drveni', Staklen: 'stakleni', Siguran: 'sigurni', Spreman: 'spremni', Zadovoljan: 'zadovoljni',
   Nervozan: 'nervozni', Ponosan: 'ponosni', Zaljubljen: 'zaljubljeni', Usamljen: 'usamljeni', Zaposlen: 'zaposleni', Poseban: 'posebni',
