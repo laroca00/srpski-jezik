@@ -718,7 +718,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Armut, erik, şeftali, kayısı, kiraz, vişne, çilek.',
         descriptionEn: 'Pear, plum, peach, apricot, cherry, sour cherry, strawberry.',
         kind: 'vocabulary',
-        wordIds: range('produce', 1, 7),
+        // 26 Kasım (D1): borovnica eklendi.
+        wordIds: [...range('produce', 1, 7), 'produce_025'],
       },
       {
         id: 'u11_l2',
@@ -727,7 +728,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Ahududu, üzüm, karpuz, kavun, portakal, limon, incir.',
         descriptionEn: 'Raspberry, grapes, watermelon, melon, orange, lemon, fig.',
         kind: 'vocabulary',
-        wordIds: range('produce', 8, 14),
+        // 26 Kasım (D1): mandarina eklendi.
+        wordIds: [...range('produce', 8, 14), 'produce_026'],
       },
       {
         id: 'u11_l3',
@@ -736,7 +738,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Salatalık, biber, havuç, lahana, ıspanak.',
         descriptionEn: 'Cucumber, pepper, carrot, cabbage, spinach.',
         kind: 'vocabulary',
-        wordIds: range('produce', 15, 19),
+        // 26 Kasım (D1): tikvica, karfiol, cvekla eklendi.
+        wordIds: [...range('produce', 15, 19), ...range('produce', 27, 29)],
       },
       {
         id: 'u11_l4',
@@ -745,7 +748,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Salata, bezelye, kuru fasulye, mantar, mısır.',
         descriptionEn: 'Salad, peas, beans, mushroom, corn.',
         kind: 'vocabulary',
-        wordIds: range('produce', 20, 24),
+        // 26 Kasım (D1): maslina, sočivo, bundeva eklendi.
+        wordIds: [...range('produce', 20, 24), ...range('produce', 30, 32)],
       },
       {
         id: 'u11_l5',
@@ -754,7 +758,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Güneşli, bulutlu, rüzgârlı, çok sıcak; yağmur ve kar yağıyor.',
         descriptionEn: 'Sunny, cloudy, windy, hot; it is raining and snowing.',
         kind: 'vocabulary',
-        wordIds: range('weather', 1, 7),
+        // 26 Kasım (D1): hladno je eklendi.
+        wordIds: [...range('weather', 1, 7), 'weather_015'],
       },
       {
         id: 'u11_l6',
@@ -763,7 +768,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Rüzgâr esiyor, güneş parlıyor, sis, fırtına, derece, tahmin, buz.',
         descriptionEn: 'The wind blows, the sun shines, fog, storm, degree, forecast, ice.',
         kind: 'vocabulary',
-        wordIds: range('weather', 8, 14),
+        // 26 Kasım (D1): grmi eklendi.
+        wordIds: [...range('weather', 8, 14), 'weather_016'],
       },
       {
         id: 'u11_l7',
@@ -772,7 +778,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Öğretmen, profesör, öğrenci, satıcı, aşçı, fırıncı, eczacı.',
         descriptionEn: 'Teacher, professor, student, shop assistant, cook, baker, pharmacist.',
         kind: 'vocabulary',
-        wordIds: range('jobs', 1, 7),
+        // 26 Kasım (D1): bibliotekar eklendi.
+        wordIds: [...range('jobs', 1, 7), 'jobs_025'],
       },
       {
         id: 'u11_l8',
@@ -781,7 +788,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Postacı, kuaför, kasap, oyuncu, şoför, işçi, polis.',
         descriptionEn: 'Postman, hairdresser, butcher, actor, driver, worker, police officer.',
         kind: 'vocabulary',
-        wordIds: range('jobs', 8, 14),
+        // 26 Kasım (D1): vatrogasac eklendi.
+        wordIds: [...range('jobs', 8, 14), 'jobs_026'],
       },
       {
         id: 'u11_loc',
@@ -800,7 +808,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Fırın, kasap dükkânı, kitabevi, kütüphane, fakülte.',
         descriptionEn: 'Bakery, butcher’s shop, bookshop, library, faculty.',
         kind: 'vocabulary',
-        wordIds: range('jobs', 15, 19),
+        // 26 Kasım (D1): cvećara, samoposluga, trafika eklendi.
+        wordIds: [...range('jobs', 15, 19), ...range('jobs', 27, 29)],
       },
       {
         id: 'u11_l10',
@@ -809,7 +818,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Tiyatro, fabrika, restoran, pastane, kuaför salonu.',
         descriptionEn: 'Theatre, factory, restaurant, pastry shop, hair salon.',
         kind: 'vocabulary',
-        wordIds: range('jobs', 20, 24),
+        // 26 Kasım (D1): kafana, radionica, laboratorija eklendi.
+        wordIds: [...range('jobs', 20, 24), ...range('jobs', 30, 32)],
       },
       {
         id: 'u11_l11',
@@ -818,7 +828,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Meyve-sebze, hava durumu, meslekler ve iş yerleri karışık sorularla.',
         descriptionEn: 'Fruit and vegetables, the weather, jobs and workplaces, mixed together.',
         kind: 'review',
-        wordIds: [...range('produce', 1, 24), ...range('weather', 1, 14), ...range('jobs', 1, 24)],
+        wordIds: [...range('produce', 1, 32), ...range('weather', 1, 16), ...range('jobs', 1, 32)],
       },
     ],
   },

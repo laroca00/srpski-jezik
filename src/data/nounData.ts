@@ -282,6 +282,8 @@ const ANIMATE_IDS = new Set([
   'health_001', // Lekar
   // Meslekler: jobs_001-014 (učitelj … policajac)
   ...Array.from({ length: 14 }, (_, index) => `jobs_${String(index + 1).padStart(3, '0')}`),
+  'jobs_025', // Bibliotekar (26 Kasım, D1)
+  'jobs_026', // Vatrogasac (26 Kasım, D1)
   'home_019', // Komšija
   // Eril hayvanlar: Vidim psa, konja, miša.
   ...['001', '004', '010', '011', '013', '015', '017', '018', '019'].map((n) => `animals_${n}`),
@@ -310,6 +312,7 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   jobs_004: 'prodavca', // kayan a
   jobs_011: 'glumca', // kayan a
   jobs_014: 'policajca', // kayan a
+  jobs_026: 'vatrogasca', // kayan a (26 Kasım, D1: kural *vatrogasaca veriyordu)
   animals_001: 'psa', // kayan a: pas → psa
   countries_020: 'stranca', // kayan a
   schoolwork_047: 'pisca', // kayan a

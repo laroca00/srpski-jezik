@@ -68,6 +68,7 @@ const TRUTH: Record<string, Gender> = {
   produce_011: 'f', produce_012: 'f', produce_013: 'm', produce_014: 'f', produce_015: 'm',
   produce_016: 'f', produce_017: 'f', produce_018: 'm', produce_019: 'm', produce_020: 'f',
   produce_021: 'm', produce_022: 'm', produce_023: 'f', produce_024: 'm',
+  produce_025: 'f', produce_026: 'f', produce_027: 'f', produce_028: 'm', produce_029: 'f', produce_030: 'f', produce_031: 'n', produce_032: 'f',
 
   weather_010: 'f', weather_011: 'f', weather_012: 'm', weather_013: 'f', weather_014: 'm',
 
@@ -76,6 +77,7 @@ const TRUTH: Record<string, Gender> = {
   jobs_011: 'm', jobs_012: 'm', jobs_013: 'm', jobs_014: 'm', jobs_015: 'f',
   jobs_016: 'f', jobs_017: 'f', jobs_018: 'f', jobs_019: 'm', jobs_020: 'n',
   jobs_021: 'f', jobs_022: 'm', jobs_023: 'f', jobs_024: 'm',
+  jobs_025: 'm', jobs_026: 'm', jobs_027: 'f', jobs_028: 'f', jobs_029: 'f', jobs_030: 'f', jobs_031: 'f', jobs_032: 'f',
 
   home_001: 'f', home_002: 'f', home_003: 'n', home_004: 'f', home_005: 'n',
   home_006: 'm', home_007: 'm', home_008: 'm', home_009: 'm', home_010: 'n',
@@ -250,8 +252,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('852 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(852);
+    it('868 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(868);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -265,7 +267,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(822);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(838);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

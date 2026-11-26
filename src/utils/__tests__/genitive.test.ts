@@ -79,6 +79,7 @@ const TRUTH: Record<string, string> = {
   produce_011: 'dinje', produce_012: 'pomorandže', produce_013: 'limuna', produce_014: 'smokve', produce_015: 'krastavca',
   produce_016: 'paprike', produce_017: 'šargarepe', produce_018: 'kupusa', produce_019: 'spanaća', produce_020: 'salate',
   produce_021: 'graška', produce_022: 'pasulja', produce_023: 'pečurke', produce_024: 'kukuruza',
+  produce_025: 'borovnice', produce_026: 'mandarine', produce_027: 'tikvice', produce_028: 'karfiola', produce_029: 'cvekle', produce_030: 'masline', produce_031: 'sočiva', produce_032: 'bundeve',
 
   weather_010: 'magle', weather_011: 'oluje', weather_012: 'stepena', weather_013: 'prognoze', weather_014: 'leda',
 
@@ -87,6 +88,7 @@ const TRUTH: Record<string, string> = {
   jobs_011: 'glumca', jobs_012: 'vozača', jobs_013: 'radnika', jobs_014: 'policajca', jobs_015: 'pekare',
   jobs_016: 'mesare', jobs_017: 'knjižare', jobs_018: 'biblioteke', jobs_019: 'fakulteta', jobs_020: 'pozorišta',
   jobs_021: 'fabrike', jobs_022: 'restorana', jobs_023: 'poslastičarnice', jobs_024: 'salona',
+  jobs_025: 'bibliotekara', jobs_026: 'vatrogasca', jobs_027: 'cvećare', jobs_028: 'samoposluge', jobs_029: 'trafike', jobs_030: 'kafane', jobs_031: 'radionice', jobs_032: 'laboratorije',
 
   home_001: 'sobe', home_002: 'kuhinje', home_003: 'kupatila', home_004: 'terase', home_005: 'dvorišta',
   home_006: 'vrta', home_007: 'zida', home_008: 'krova', home_009: 'lifta', home_010: 'ćebeta',

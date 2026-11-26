@@ -79,6 +79,7 @@ const TRUTH: Record<string, string> = {
   produce_011: 'dinjom', produce_012: 'pomorandžom', produce_013: 'limunom', produce_014: 'smokvom', produce_015: 'krastavcem',
   produce_016: 'paprikom', produce_017: 'šargarepom', produce_018: 'kupusom', produce_019: 'spanaćem', produce_020: 'salatom',
   produce_021: 'graškom', produce_022: 'pasuljem', produce_023: 'pečurkom', produce_024: 'kukuruzom',
+  produce_025: 'borovnicom', produce_026: 'mandarinom', produce_027: 'tikvicom', produce_028: 'karfiolom', produce_029: 'cveklom', produce_030: 'maslinom', produce_031: 'sočivom', produce_032: 'bundevom',
 
   weather_010: 'maglom', weather_011: 'olujom', weather_012: 'stepenom', weather_013: 'prognozom', weather_014: 'ledom',
 
@@ -87,6 +88,7 @@ const TRUTH: Record<string, string> = {
   jobs_011: 'glumcem', jobs_012: 'vozačem', jobs_013: 'radnikom', jobs_014: 'policajcem', jobs_015: 'pekarom',
   jobs_016: 'mesarom', jobs_017: 'knjižarom', jobs_018: 'bibliotekom', jobs_019: 'fakultetom', jobs_020: 'pozorištem',
   jobs_021: 'fabrikom', jobs_022: 'restoranom', jobs_023: 'poslastičarnicom', jobs_024: 'salonom',
+  jobs_025: 'bibliotekarom', jobs_026: 'vatrogascem', jobs_027: 'cvećarom', jobs_028: 'samoposlugom', jobs_029: 'trafikom', jobs_030: 'kafanom', jobs_031: 'radionicom', jobs_032: 'laboratorijom',
 
   home_001: 'sobom', home_002: 'kuhinjom', home_003: 'kupatilom', home_004: 'terasom', home_005: 'dvorištem',
   home_006: 'vrtom', home_007: 'zidom', home_008: 'krovom', home_009: 'liftom', home_010: 'ćebetom',

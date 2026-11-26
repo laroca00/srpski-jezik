@@ -11,10 +11,18 @@ import type { Lesson } from '@/types/lesson';
  * olan ünitelere uygulanır, madde bitince son üniteye çekilir (geçici izin
  * listesi yerine tek sınır).
  */
-const D1_DONE_THROUGH_UNIT = 10;
+const D1_DONE_THROUGH_UNIT = 11;
 
 /** Ders dışı ama diyalogda kaçınılmaz küçük sözcükler: bağlaçlar (a, i) ve özne zamirleri (u2 çekim dersinde tablo hâlinde). */
 const FUNCTION_WORDS = new Set(['a', 'i', 'ja', 'ti', 'on', 'ona', 'ono', 'mi', 'vi', 'oni', 'one']);
+/**
+ * Dilbilgisi dersinin kendi öğrettiği küçük sözcükler: dersten sonra bilinir sayılır.
+ * Lokativ dersi (u11_loc) u / na / o edatlarını ve Gde? / Kuda? karşıtlığını öğretir;
+ * ondan önceki diyaloglarda "u" yok (yer "Gde je...?", "tamo", "levo" ile kuruldu).
+ */
+const GRAMMAR_WORDS: Partial<Record<string, readonly string[]>> = {
+  Locative: ['u', 'na', 'o'],
+};
 /** Diyalog kişileri. */
 const NAMES = new Set(['ana', 'marko']);
 
@@ -38,6 +46,7 @@ function lexiconByLesson(): Map<string, Set<string>> {
         tokens(word.serbian).forEach((token) => known.add(token));
         inflectedForms(word).forEach((form) => tokens(form.form).forEach((token) => known.add(token)));
       }
+      (lesson.grammarRoute ? GRAMMAR_WORDS[lesson.grammarRoute] ?? [] : []).forEach((token) => known.add(token));
       result.set(lesson.id, new Set(known));
     }
   }
@@ -129,6 +138,9 @@ describe('ders girişi ve mini diyalog (D1)', () => {
     expect(LEXICON.get('u1_l2')!.has('hvala')).toBe(false);
     expect(LEXICON.get('u1_l2')!.has('laku')).toBe(true);
     expect(LEXICON.get('u1_l3')!.has('hvala')).toBe(true);
+    // Lokativ dersinden önce "u" bilinmez, sonra bilinir.
+    expect(LEXICON.get('u11_l8')!.has('u')).toBe(false);
+    expect(LEXICON.get('u11_l9')!.has('u')).toBe(true);
     // Çekimli biçim: u6'dan sonra "imam" (imati) bilinir.
     expect(LEXICON.get('u1_l3')!.has('imam')).toBe(false);
   });

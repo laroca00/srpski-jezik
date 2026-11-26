@@ -122,6 +122,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   produce_013: 'limun', produce_014: 'smokvu', produce_015: 'krastavac', produce_016: 'papriku',
   produce_017: 'šargarepu', produce_018: 'kupus', produce_019: 'spanać', produce_020: 'salatu',
   produce_021: 'grašak', produce_022: 'pasulj', produce_023: 'pečurku', produce_024: 'kukuruz',
+  produce_025: 'borovnicu', produce_026: 'mandarinu', produce_027: 'tikvicu', produce_028: 'karfiol', produce_029: 'cveklu', produce_030: 'maslinu', produce_031: 'sočivo', produce_032: 'bundevu',
 
   weather_010: 'maglu', weather_011: 'oluju', weather_012: 'stepen', weather_013: 'prognozu', weather_014: 'led',
 
@@ -131,6 +132,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   jobs_013: 'radnika', jobs_014: 'policajca', jobs_015: 'pekaru', jobs_016: 'mesaru',
   jobs_017: 'knjižaru', jobs_018: 'biblioteku', jobs_019: 'fakultet', jobs_020: 'pozorište',
   jobs_021: 'fabriku', jobs_022: 'restoran', jobs_023: 'poslastičarnicu', jobs_024: 'salon',
+  jobs_025: 'bibliotekara', jobs_026: 'vatrogasca', jobs_027: 'cvećaru', jobs_028: 'samoposlugu', jobs_029: 'trafiku', jobs_030: 'kafanu', jobs_031: 'radionicu', jobs_032: 'laboratoriju',
 
   home_001: 'sobu', home_002: 'kuhinju', home_003: 'kupatilo', home_004: 'terasu', home_005: 'dvorište',
   home_006: 'vrt', home_007: 'zid', home_008: 'krov', home_009: 'lift', home_010: 'ćebe',
