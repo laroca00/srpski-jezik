@@ -7,22 +7,71 @@ import { shuffle } from '@utils/randomizers';
  * ölçer ve sonucu saklanır. Saf kurgu burada; hâl sorularının kendisi
  * quizService'teki üreticilerden gelir (topicExamService birleştirir).
  */
-export const TOPIC_EXAM_ROUTES = ['Accusative', 'Locative', 'Genitive', 'Instrumental', 'Dative', 'Vocative', 'CaseAgreement'] as const;
+export const TOPIC_EXAM_ROUTES = [
+  'Accusative',
+  'Locative',
+  'Genitive',
+  'Instrumental',
+  'Dative',
+  'Vocative',
+  'CaseAgreement',
+  'Conjugation',
+  'PastTense',
+  'Future',
+] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 
-/** Beceri başına soru sayısı (toplam 20; sahibin isteği: soruya boğmasın). */
-export const TOPIC_EXAM_PLAN: Readonly<Record<TopicExamSkill, number>> = {
+/** Fiil konuları (Ö3): planda dönüştürme becerisi var. */
+export const VERB_EXAM_ROUTES = ['Conjugation', 'PastTense', 'Future'] as const;
+export type VerbExamRoute = (typeof VERB_EXAM_ROUTES)[number];
+
+export function isVerbExamRoute(route: TopicExamRoute): route is VerbExamRoute {
+  return (VERB_EXAM_ROUTES as readonly string[]).includes(route);
+}
+
+export type TopicExamPlan = Readonly<Record<TopicExamSkill, number>>;
+
+/** Hâl konularında beceri başına soru sayısı (toplam 20; sahibin isteği: soruya boğmasın). */
+export const TOPIC_EXAM_PLAN: TopicExamPlan = {
   recognition: 6,
   context: 5,
   statement: 2,
+  transform: 0,
   production: 5,
   error_spot: 2,
 };
 
+/**
+ * Fiil konularında (Ö3): tanıma ve bağlamdan birer, üretimden bir soru dönüştürmeye
+ * verildi ("Ja čekam" → "Mi ___"); toplam yine 20.
+ */
+export const VERB_EXAM_PLAN: TopicExamPlan = {
+  recognition: 5,
+  context: 4,
+  statement: 2,
+  transform: 3,
+  production: 4,
+  error_spot: 2,
+};
+
+export function topicExamPlan(route: TopicExamRoute): TopicExamPlan {
+  return isVerbExamRoute(route) ? VERB_EXAM_PLAN : TOPIC_EXAM_PLAN;
+}
+
 export const TOPIC_EXAM_LENGTH = Object.values(TOPIC_EXAM_PLAN).reduce((sum, count) => sum + count, 0);
 
-/** Kolaydan zora: tanıma (hâlin adı söylenir) → bağlam (hâli cümleden çıkar) → önerme → üretim (yaz) → hata bulma. */
-export const TOPIC_EXAM_SKILL_ORDER: readonly TopicExamSkill[] = ['recognition', 'context', 'statement', 'production', 'error_spot'];
+/**
+ * Kolaydan zora: tanıma (konunun adı söylenir) → bağlam (biçimi cümleden çıkar) →
+ * önerme → dönüştürme (cümleyi başka özneye / zamana çevir) → üretim (yaz) → hata bulma.
+ */
+export const TOPIC_EXAM_SKILL_ORDER: readonly TopicExamSkill[] = ['recognition', 'context', 'statement', 'transform', 'production', 'error_spot'];
+
+/**
+ * Soruların dağıtılma sırası gösterim sırasından farklı: kıt beceriler (dönüştürme
+ * yalnız bazı örnek cümlelerden kurulur, hata bulma dört kelime yer) önce kelime
+ * alır; yoksa kolay beceriler uygun kelimeleri tüketir ve plan dolmazdı.
+ */
+const ALLOCATION_ORDER: readonly TopicExamSkill[] = ['transform', 'error_spot', 'production', 'statement', 'context', 'recognition'];
 
 /** Geçme eşiği (yüzde). */
 export const TOPIC_EXAM_PASS_PERCENT = 80;
@@ -37,6 +86,21 @@ export interface TopicExamParts {
    * kendisi öbek); öteki konularda iki kelimelik isim yazdırılmaz.
    */
   phraseProduction?: boolean;
+  /** Konunun planı (varsayılan TOPIC_EXAM_PLAN). */
+  plan?: TopicExamPlan;
+  /** Dönüştürme sorusu (Ö3, fiil konuları): kelimenin örnek cümlesinden; kurulamazsa null. */
+  toTransform?: (question: QuizQuestion) => QuizQuestion | null;
+  /**
+   * Hata bulmaya uygun soru mu (hedef ve dolgu). Gelecek zamanda "___ sutra. (mi)"
+   * kalıbı uymaz: ipucu atılınca "Radićeš sutra." de doğru bir cümle olur.
+   */
+  spotable?: (question: QuizQuestion) => boolean;
+  /**
+   * Hata bulmada yanlış cümleyi kuracak biçimler (varsayılan: doğru dışındaki şıklar).
+   * Gelecek zamanda şıklardan biri şimdiki zaman tuzağıdır ("jedemo"); onunla kurulan
+   * "Mi jedemo večeru." doğru bir cümle olurdu, yanlış cümle yalnız yanlış yardımcı fiille.
+   */
+  spotForms?: (question: QuizQuestion) => readonly string[];
 }
 
 const fill = (frame: string, form: string) => {
@@ -50,9 +114,14 @@ const fill = (frame: string, form: string) => {
  * başka bir hâli ya da tipik yanlış ek), öteki üçü kendi doğru biçimiyle dolar.
  * Cevap yanlış cümlenin kendisi; açıklama doğrusunu ve kuralı söyler.
  */
-export function buildErrorSpot(target: QuizQuestion, fillers: readonly QuizQuestion[], explain: TopicExamParts['explainErrorSpot']): QuizQuestion | null {
+export function buildErrorSpot(
+  target: QuizQuestion,
+  fillers: readonly QuizQuestion[],
+  explain: TopicExamParts['explainErrorSpot'],
+  wrongForms: readonly string[] = target.options,
+): QuizQuestion | null {
   if (!target.contextSentence?.includes('___') || fillers.length < 3) return null;
-  const wrongForm = target.options.find((option) => option !== target.correctAnswer);
+  const wrongForm = wrongForms.find((option) => option !== target.correctAnswer);
   if (!wrongForm) return null;
   const wrong = fill(target.contextSentence, wrongForm);
   const right = fill(target.contextSentence, target.correctAnswer);
@@ -73,21 +142,23 @@ export function buildErrorSpot(target: QuizQuestion, fillers: readonly QuizQuest
 }
 
 /**
- * Havuzdaki hâl sorularından planı doldurur. Havuz önceden karıştırılmış gelir
- * (her denemede yeni seçim); bir kelime sınavda yalnızca bir kez geçer (hata
- * bulmanın dolgu cümleleri dahil). Yazdırma yalnızca tek kelimelik cevapta:
- * iki kelimelik isimde sıfat da çekilir.
+ * Havuzdaki sorulardan planı doldurur. Havuz önceden karıştırılmış gelir (her
+ * denemede yeni seçim); bir kelime sınavda yalnızca bir kez geçer (hata bulmanın
+ * dolgu cümleleri dahil). Yazdırma yalnızca tek kelimelik cevapta: iki kelimelik
+ * isimde sıfat da çekilir. Dağıtım ALLOCATION_ORDER ile, gösterim kolaydan zora.
  */
 export function assembleTopicExam(pool: readonly QuizQuestion[], parts: TopicExamParts): QuizQuestion[] {
+  const plan = parts.plan ?? TOPIC_EXAM_PLAN;
+  const spotable = parts.spotable ?? (() => true);
   const used = new Set<string>();
   const available = () => pool.filter((question) => !used.has(question.word.id) && question.contextSentence?.includes('___'));
   const take = (question: QuizQuestion) => used.add(question.word.id);
-  const exam: QuizQuestion[] = [];
+  const bySkill = new Map<TopicExamSkill, QuizQuestion[]>();
 
-  for (const skill of TOPIC_EXAM_SKILL_ORDER) {
-    let count = 0;
+  for (const skill of ALLOCATION_ORDER) {
+    const picked: QuizQuestion[] = [];
     for (const question of available()) {
-      if (count >= TOPIC_EXAM_PLAN[skill]) break;
+      if (picked.length >= plan[skill]) break;
       // Liste döngü başında alındı: bu turda kullanılan kelime (hata bulmanın dolgusu ya da
       // aynı ismi paylaşan başka öbek) burada elenir, yoksa kelime iki kez sorulurdu.
       if (used.has(question.word.id)) continue;
@@ -95,20 +166,23 @@ export function assembleTopicExam(pool: readonly QuizQuestion[], parts: TopicExa
       if (skill === 'recognition') built = { ...question, hideCase: false };
       else if (skill === 'context') built = { ...question, hideCase: true };
       else if (skill === 'statement') built = parts.toStatement(question);
+      else if (skill === 'transform') built = parts.toTransform?.(question) ?? null;
       else if (skill === 'production')
         built = question.correctAnswer.includes(' ') && !parts.phraseProduction ? null : { ...question, hideCase: true, typed: true, options: [] };
-      else {
-        const fillers = available().filter((other) => other.word.id !== question.word.id).slice(0, 3);
-        built = buildErrorSpot(question, fillers, parts.explainErrorSpot);
+      else if (spotable(question)) {
+        const fillers = available()
+          .filter((other) => other.word.id !== question.word.id && spotable(other))
+          .slice(0, 3);
+        built = buildErrorSpot(question, fillers, parts.explainErrorSpot, parts.spotForms?.(question));
         if (built) fillers.forEach(take);
       }
       if (!built) continue;
       take(question);
-      exam.push({ ...built, examSkill: skill });
-      count++;
+      picked.push({ ...built, examSkill: skill });
     }
+    bySkill.set(skill, picked);
   }
-  return exam;
+  return TOPIC_EXAM_SKILL_ORDER.flatMap((skill) => bySkill.get(skill) ?? []);
 }
 
 export interface SkillScore {

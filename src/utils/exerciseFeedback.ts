@@ -103,6 +103,7 @@ const SERBIAN_ANSWER_TYPES = new Set([
   'speak',
   'translate_choice',
   'dialogue_reply',
+  'transform',
 ]);
 
 export function isSerbianAnswer(type: QuizQuestion['type']): boolean {

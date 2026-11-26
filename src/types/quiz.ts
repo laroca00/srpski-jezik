@@ -56,10 +56,18 @@ export type QuizQuestionType =
   /** Dinleyerek anlama: metin GÖSTERİLMEZ, hikâye yeniden dinlenebilir; aynı anlama sorusu. */
   | 'listening_comprehension'
   /** Konu sınavı (Ö1): dört cümleden hâl biçimi yanlış olanı seçilir; şıklar tam cümle. */
-  | 'error_spot';
+  | 'error_spot'
+  /**
+   * Konu sınavı (Ö3): tam bir cümle verilir, dönüştürülmüş hâlinde boşluk doldurulur
+   * ("Ja čekam autobus." → "Mi ___ autobus."). Şıklı; neye dönüştüğü `transformTo`.
+   */
+  | 'transform';
 
-/** Konu sınavının alt becerileri (Ö1, bkz. utils/topicExam). */
-export type TopicExamSkill = 'recognition' | 'context' | 'production' | 'statement' | 'error_spot';
+/** Konu sınavının alt becerileri (Ö1, bkz. utils/topicExam). `transform` yalnız fiil konularında (Ö3). */
+export type TopicExamSkill = 'recognition' | 'context' | 'production' | 'statement' | 'transform' | 'error_spot';
+
+/** Dönüştürme sorusunun yönü: özne (tekil ↔ çoğul), geçmiş zaman, gelecek zaman. */
+export type TransformKind = 'person' | 'past' | 'future';
 
 /**
  * Oturumun aşama etiketleri. Kelime dersi akışı (bkz. quizService.generateLessonFlow)
@@ -118,6 +126,10 @@ export interface QuizQuestion {
   listeningText?: string;
   /** Konu sınavında sorunun ölçtüğü alt beceri; sonuç dökümü buna göre. */
   examSkill?: TopicExamSkill;
+  /** transform sorusunda: kaynak cümle, doğru biçimle ("Ja čekam autobus na stanici."). */
+  transformFrom?: string;
+  /** transform sorusunda dönüşümün yönü (talimat buna göre). */
+  transformTo?: TransformKind;
 }
 
 /** word_match'in 4'lü blok halinde işlenmesi dışında her grup tek bir soru içerir. */

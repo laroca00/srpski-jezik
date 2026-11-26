@@ -6,6 +6,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { AudioButton } from '@components/flashcard/AudioButton';
 import { SerbianText } from '@components/SerbianText';
 import { fontFamily, fontSize } from '@design/typography';
@@ -51,6 +52,8 @@ export function ConjugationScreen(_props: LessonsStackScreenProps<'Conjugation'>
         })}
 
         <GrammarTestButton route="Conjugation" />
+
+        <TopicExamButton route="Conjugation" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

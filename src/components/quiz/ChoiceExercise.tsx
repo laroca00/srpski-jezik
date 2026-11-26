@@ -1,11 +1,12 @@
 import { ScrollView, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { ScriptText } from '@components/common/ScriptText';
 import { QuizOptionButton, type QuizOptionState } from './QuizOptionButton';
 import { SerbianText } from '@components/SerbianText';
 import { AudioButton } from '@components/flashcard/AudioButton';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing, radius, minTouchSize } from '@design/spacing';
-import { useThemedStyles } from '@context/ThemeContext';
+import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { toCyrillic } from '@utils/transliterate';
 import type { Colors } from '@design/colors';
 import type { QuizQuestion } from '@/types/quiz';
@@ -76,6 +77,8 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
           <ScriptText style={styles.instruction}>{copy.errorSpot}</ScriptText>
         </View>
       );
+    case 'transform':
+      return <TransformPrompt question={question} answer={answer} />;
     case 'fill_blank': {
       const [before, after] = (question.contextSentence ?? '').split('___');
       return (
@@ -131,7 +134,9 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
         <View style={styles.prompt}>
           <ScriptText style={styles.instruction}>
             {question.hideCase
-              ? copy.caseBlind
+              ? VERB_TYPES.has(question.type)
+                ? copy.verbBlind
+                : copy.caseBlind
               : question.type === 'past_tense'
               ? copy.pastTense
               : question.type === 'accusative'
@@ -220,6 +225,38 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
         </View>
       );
   }
+}
+
+/** Fiil soruları: konu sınavında talimat konuyu söylemezken "fiilin hangi biçimi?" der (isim değil). */
+const VERB_TYPES = new Set<QuizQuestion['type']>(['conjugation', 'past_tense', 'future']);
+
+/**
+ * Dönüştürme (Ö3): kaynak cümle küçük kartta, altında ok, hedef cümle boşluğuyla.
+ * Seçilen şık hedef cümledeki boşluğa yazılır.
+ */
+function TransformPrompt({ question, answer }: { question: QuizQuestion; answer: string | null }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useThemeColors();
+  const t = useT();
+  const { meaning } = useWordText();
+  const { word } = question;
+  const from = question.transformFrom ?? '';
+  return (
+    <View style={styles.prompt}>
+      <ScriptText style={styles.instruction}>{t.exercise.transform[question.transformTo ?? 'person']}</ScriptText>
+      <View style={styles.pill}>
+        <SerbianText style={styles.pillWord} inline>
+          {word.serbian}
+        </SerbianText>
+        <ScriptText style={styles.pillTr}>{meaning(word)}</ScriptText>
+      </View>
+      <View style={styles.sentenceCard} accessible accessibilityLabel={t.exercise.transformFromA11y(from)}>
+        <SerbianText style={styles.sentence}>{from}</SerbianText>
+      </View>
+      <Ionicons name="arrow-down" size={24} color={colors.text.secondary} importantForAccessibility="no" accessibilityElementsHidden />
+      <SerbianText style={styles.bigWord}>{(question.contextSentence ?? '').replace('___', answer ?? '___')}</SerbianText>
+    </View>
+  );
 }
 
 /**

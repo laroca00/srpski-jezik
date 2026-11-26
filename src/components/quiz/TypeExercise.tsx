@@ -44,9 +44,11 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
   };
 
   const isDictation = question.type === 'dictation';
-  const isCase = question.typed === true;
+  // Konu sınavında fiil sorusu da yazdırılır (Ö3): talimat ismi değil fiili söyler.
+  const isVerb = question.type === 'conjugation' || question.type === 'past_tense' || question.type === 'future';
+  const isCase = question.typed === true && !isVerb;
   // Hâl yazma da çekim yazmayla aynı düzende: kelime pill'i + boşluklu cümle.
-  const isConjugation = question.type === 'conjugation_typing' || isCase;
+  const isConjugation = question.type === 'conjugation_typing' || question.typed === true;
   const instruction = isDictation
     ? t.exercise.dictation
     : isCase

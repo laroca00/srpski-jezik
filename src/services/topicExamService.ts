@@ -1,9 +1,9 @@
 import type { QuizAnswerRecord, QuizQuestionGroup, TopicExamSkill } from '@/types/quiz';
 import type { AppLanguage } from '@/types/profile';
 import { getMessages } from '@/i18n';
-import { assembleTopicExam, examBreakdown, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
+import { assembleTopicExam, examBreakdown, isVerbExamRoute, topicExamPlan, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
 import { getDatabase, toDate } from './databaseService';
-import { toTrueFalse, topicExamPool } from './quizService';
+import { buildVerbTransform, toTrueFalse, topicExamPool } from './quizService';
 
 /** Quiz geçmişinde ve oturumda konu sınavının kimliği: `topic_exam:Accusative`. */
 export const TOPIC_EXAM_ID_PREFIX = 'topic_exam:';
@@ -16,6 +16,12 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
     toStatement: (question) => toTrueFalse(question, t),
     explainErrorSpot: t.topicExam.errorSpotExplain,
     phraseProduction: route === 'CaseAgreement',
+    plan: topicExamPlan(route),
+    toTransform: isVerbExamRoute(route) ? (question) => buildVerbTransform(route, question.word, t) : undefined,
+    // Kaynaşık gelecek ("___ sutra. (mi)") ipucu atılınca her kişiyle doğru olur.
+    spotable: route === 'Future' ? (question) => !question.contextSentence?.startsWith('___') : undefined,
+    // Gelecekte yanlış cümle yanlış yardımcı fiille kurulur (ću, ćeš…); şimdiki zaman şıkkı doğru bir cümle verirdi.
+    spotForms: route === 'Future' ? (question) => question.options.filter((option) => option.startsWith('ć')) : undefined,
   });
   return questions.map((question) => ({ type: question.type, questions: [question] }));
 }

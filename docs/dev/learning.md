@@ -292,3 +292,17 @@ Konu testi (12 soru) alıştırmadır; konu sınavı ölçer. 20 soru, beş bece
 Sınav sırasında hiçbir işaret yok: panel, doğru/yanlış sesi, titreşim ve "üst üste doğru" serisi kapalı, çünkü hepsi cevabı ele verir. Yanlış soru yeniden sorulmaz (oturum motorunda `retryWrong: false`). Can harcamaz, ders tamamlamaz. Öğreten kısım sonuç ekranı: beceri başına doğru/toplam ve her yanlışın doğrusu, kural açıklamasıyla. Geçme %80. Sonuçlar `topic_exam_result` tablosunda (şema v7), kural ekranındaki giriş kartı en iyi ve son sonucu gösterir.
 
 Konular (Ö2'den sonra): akuzatif, lokativ, genitiv, instrumental, datif, vokativ, hâllerde sıfat + isim. Yeni konu için `TOPIC_EXAM_ROUTES` ve `quizService.topicExamPool`'a üretici eklenir. Sıfat + isimde üretim öbeğin tamamını yazdırır (konunun kendisi öbek); öteki konularda iki kelimelik isim yazdırılmaz. Hata bulma cümlelerinden öbek ipucu ("(lepo selo)") atılır.
+
+### Fiil konuları (Ö3, 27 Kasım gecesi)
+
+Şimdiki zaman (`Conjugation`), geçmiş zaman (`PastTense`) ve gelecek zaman (`Future`) sınavı. Plan fiilde farklı (`VERB_EXAM_PLAN`): tanıma 5, bağlam 4, önerme 2, **dönüştürme 3**, üretim 4, hata bulma 2 = 20. Yeni tip `transform`: tam cümle verilir, dönüştürülmüş hâlindeki boşluk şıktan seçilir. Üç yön: özne (tekil ↔ çoğul, aynı kişi: "Ja čekam autobus." → "Mi ___ autobus."), geçmiş ("Ona pije vodu." → "Ona je ___ vodu."), gelecek ("Mi jedemo večeru." → "Mi ___ večeru." = ćemo jesti; şıklardan biri kaynak cümlenin şimdiki biçimi, "zaman değişmedi" tuzağı).
+
+Kararlar:
+- **Cümleler örnek cümleden** (`utils/verbExam.ts`), kalıp uydurulmaz. Tek doğru cevap için özne açık olmalı: öznesiz 1./2. kişide zamir başa eklenir ("Ustajem…" → "Ja ustajem…"), 3. kişide özne isim olmalı ("Mama pravi ručak."), olmazsa cümle kullanılmaz. Zamir eklemek cümleyi bozuyorsa (virgül ya da yan cümle fiilden önce: "Izvini, kasnim"; fiilden sonra klitik: *"Ti nedostaješ mi") kullanılmaz. Soru cümlesi, iki kişide aynı biçim (mogu), dönüşlü fiil kullanılmaz.
+- **Dönüşüm yalnız düz cümlede** (`simple`): yan cümle / ikinci fiil varsa ("Ja mrzim da čekam") özne değişince ikinci fiil eski öznede kalırdı. Geçmişte cinsiyet zamirden (on/ona/ono/oni/one) ya da fiilin hemen önündeki isimden okunur; ja / ti / mi / vi'de radio da radila da doğru olduğu için geçmişe çevrilmez. Olumsuz cümle ("Ja ne znam") geçmişe ve geleceğe çevrilmez (nisam znao, neću znati: olumsuzluk sınavının işi).
+- Gelecekte durum fiilleri dönüşüme girmez (imati, voleti, znati, želeti: "Ja ću voleti kafu" tuhaf), wordId ile.
+- Havuzda önce örnek cümleli sorular, sonra kısa kalıp ("ja ___", "Ona je ___", "___ sutra. (mi)"). Yazma becerisi tek kelimelik cevap ister: gelecekte çoğunlukla kaynaşık biçim (radićemo) yazdırılır.
+- **Dağıtım sırası gösterim sırasından ayrı:** kıt beceriler (dönüştürme yalnız bazı cümlelerden kurulur) önce kelime alır, gösterim yine kolaydan zora. Yoksa tanıma uygun cümleleri tüketip plan dolmuyordu.
+- Gelecekte hata bulma: kaynaşık kalıp girmez ("Radićeš sutra." ipucu atılınca her kişiyle doğru), yanlış cümle yalnız yanlış yardımcı fiille kurulur (şimdiki zaman şıkkı "Mi jedemo večeru." doğru bir cümle olurdu; ilk üretimde bu hata çıktı, test yakaladı).
+- Konu söylenmeyen bağlam sorusunda fiil için talimat "fiilin hangi biçimi?" (`verbBlind`), yazmada "fiili çekip yaz".
+- Olumsuzluk ve soru sınavı (Ö3'ün kalanı) bu adımda yok.

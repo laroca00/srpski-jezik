@@ -27,6 +27,7 @@ import type { QuizGenerationOptions } from '@services/quizService';
 const CHOICE_TYPES = new Set([
   'multiple_choice',
   'error_spot',
+  'transform',
   'pronunciation',
   'fill_blank',
   'script_match',

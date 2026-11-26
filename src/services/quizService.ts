@@ -9,6 +9,7 @@ import type {
   QuizQuestionGroup,
   QuizQuestionType,
   QuizResultSummary,
+  TransformKind,
 } from '@/types/quiz';
 import { CONJUGATIONS, PERSONS, hasConjugation } from '@data/conjugationData';
 import { GENDER_EXCEPTION_IDS, getNounGender, isPluralNoun } from '@data/nounData';
@@ -35,7 +36,7 @@ import type { Dialogue, Story } from '@/types/reading';
 import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
 import { dialogueLineId, readingLineAsWord, storySentenceId } from '@utils/reading';
-import { buildPastTenseTable, getParticiple } from '@utils/pastTense';
+import { buildPastTenseTable, getParticiple, type Participle } from '@utils/pastTense';
 import { accusativeDistractors, explainAccusative, toAccusative } from '@utils/accusative';
 import { explainLocative, locativeDistractors, toLocative } from '@utils/locative';
 import { explainGenitive, genitiveDistractors, toGenitive } from '@utils/genitive';
@@ -90,13 +91,14 @@ import { gradeConjugatedForm, gradeTypedAnswer, isAcceptedGrade } from '@utils/a
 import { isOrderableSentence, joinTokens, tokenizeSentence } from '@utils/sentenceOrder';
 import type { ScriptPreference } from '@/types/alphabet';
 import type { AppLanguage } from '@/types/profile';
-import type { VerbConjugation } from '@/types/grammar';
+import type { Gender, Person, VerbConjugation } from '@/types/grammar';
 import { getMessages, type Messages } from '@/i18n';
 import { exampleTranslationOf, localized, meaningOf, pick } from '@utils/localize';
 import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
 import { fromSqlBool, getDatabase, runInTransaction, toDate, toMillis, toSqlBool } from './databaseService';
 import { shuffle } from '@utils/randomizers';
-import type { TopicExamRoute } from '@utils/topicExam';
+import { isVerbExamRoute, type TopicExamRoute, type VerbExamRoute } from '@utils/topicExam';
+import { futureFrame, pastFrame, personSwapFrame, presentFrame, type PresentFrame } from '@utils/verbExam';
 import { caseDistractors } from '@utils/caseDistractors';
 import { PERFECT_QUIZ_BONUS_XP } from '@utils/xpCalculator';
 import { QUESTIONS_PER_QUIZ, WORD_MATCH_BLOCK_SIZE, QUIZ_HISTORY_MAX_AGE_DAYS } from '@utils/constants';
@@ -1782,7 +1784,11 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     Dative: (word) => buildDativeQuestion(word, t),
     Vocative: (word) => buildVocativeQuestion(word, t),
     CaseAgreement: () => null,
+    Conjugation: () => null,
+    PastTense: () => null,
+    Future: () => null,
   };
+  if (isVerbExamRoute(route)) return verbExamPool(route, t);
   // Sıfat + isim öbekleri kelimeden değil elle yazılmış öbek listesinden kurulur.
   if (route === 'CaseAgreement') {
     return shuffle(AGREEMENT_ITEMS)
@@ -1793,6 +1799,205 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     .map((word) => build[route](word))
     .filter((question): question is QuizQuestion => question !== null);
 }
+// ---------------------------------------------------------------------------
+// Fiil konu sınavları (Ö3): örnek cümleden çerçeve (utils/verbExam)
+// ---------------------------------------------------------------------------
+
+let subjectNouns: Map<string, Gender> | null = null;
+
+/** Özne olabilecek tekil ismin cinsi ("majka" → f); çoğul-only isimler (vrata) dışarıda. */
+function subjectNounGender(token: string): Gender | null {
+  if (!subjectNouns) {
+    subjectNouns = new Map();
+    for (const word of INITIAL_VOCABULARY) {
+      const noun = getNounGender(word.id, word.serbian, word.category);
+      if (noun && !isPluralNoun(word.id)) subjectNouns.set(word.serbian.toLowerCase(), noun.gender);
+    }
+  }
+  return subjectNouns.get(token) ?? null;
+}
+
+function examPresentFrame(word: VocabularyItem): { entry: VerbConjugation; frame: PresentFrame } | null {
+  const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
+  if (!entry || !word.exampleSerbianFull) return null;
+  const frame = presentFrame(word.exampleSerbianFull, entry.forms, subjectNounGender);
+  return frame ? { entry, frame } : null;
+}
+
+/** Açıklama kalıbı cümleyi kendi noktasıyla bitirir: "Doğrusu: On je radio u banci." (iki nokta olmasın). */
+const withoutFinalStop = (sentence: string) => sentence.replace(/[.!]$/, '');
+
+const personPronoun = (person: Person) => PERSONS.find((item) => item.person === person)?.pronoun ?? person;
+
+function otherForms(candidates: readonly string[], correct: string): string[] {
+  return shuffle(Array.from(new Set(candidates)).filter((form) => form && form !== correct)).slice(0, 3);
+}
+
+const participleForm = (participle: Participle, gender: Gender, plural: boolean) => participle[`${gender}${plural ? 'Pl' : 'Sg'}`];
+const participleForms = (participle: Participle) => [participle.mSg, participle.fSg, participle.nSg, participle.mPl, participle.fPl, participle.nPl];
+
+/** Şimdiki zaman, örnek cümlede: "Ja ___ autobus na stanici." → čekam. */
+function buildPresentExamQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const found = examPresentFrame(word);
+  if (!found) return null;
+  const { entry, frame } = found;
+  const correctAnswer = entry.forms[frame.person];
+  const distractors = otherForms(PERSONS.map((item) => entry.forms[item.person]), correctAnswer);
+  if (distractors.length < 2) return null;
+  return {
+    id: nextQuestionId('conjx'),
+    type: 'conjugation',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: frame.frame,
+    explanation: explainConjugation(entry, personPronoun(frame.person), correctAnswer, t),
+  };
+}
+
+/** Geçmiş zaman, örnek cümlede: "Moja majka je ___ ručak." → kuvala. */
+function buildPastExamQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const found = examPresentFrame(word);
+  const past = found ? pastFrame(found.frame) : null;
+  const participle = found ? getParticiple(found.entry.wordId, found.entry.infinitive) : null;
+  if (!past || !participle) return null;
+  const correctAnswer = participleForm(participle, past.gender, past.plural);
+  const distractors = otherForms(participleForms(participle), correctAnswer);
+  if (distractors.length < 2) return null;
+  const label = t.grammar.pastTense.label[past.plural ? (`${past.gender}Pl` as const) : past.gender];
+  return {
+    id: nextQuestionId('pastx'),
+    type: 'past_tense',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: past.frame,
+    explanation: t.grammar.pastTense.explain(past.subject, label, withoutFinalStop(past.frame.replace('___', correctAnswer))),
+  };
+}
+
+/**
+ * Gelecek zamana dönüştürmede sorulmayan fiiller: durum fiillerinin geleceği
+ * örnek cümlede tuhaf ("Ja ću voleti kafu", "Ja ću imati brata"); hteti ve moći
+ * zaten gelecek zaman sorularında yok (FUTURE_SKIP_IDS).
+ */
+const FUTURE_TRANSFORM_SKIP_IDS = new Set(['verbs_002', 'verbs_009', 'verbs_010', 'verbs_023']);
+
+/**
+ * Örnek cümleden gelecek zaman: "Mi ___ večeru." → "ćemo jesti". Şıklar öteki
+ * kişilerin yardımcı fiili + aynı mastar ve cümlenin şimdiki zaman biçimi ("jedemo":
+ * zaman değişmedi tuzağı). Kurulamazsa null.
+ */
+function futureExamParts(word: VocabularyItem, t: Messages) {
+  const found = examPresentFrame(word);
+  const future = found ? futureFrame(found.frame) : null;
+  if (!found || !future || !canAskFuture(word, 'auxiliary') || FUTURE_TRANSFORM_SKIP_IDS.has(word.id)) return null;
+  const { entry, frame } = found;
+  const infinitive = entry.infinitive.toLowerCase();
+  const correctAnswer = `${futureAuxiliary(frame.person)} ${infinitive}`;
+  const others = otherForms(PERSONS.map((item) => `${futureAuxiliary(item.person)} ${infinitive}`), correctAnswer).slice(0, 2);
+  return {
+    frame,
+    target: future.frame,
+    correctAnswer,
+    distractors: [entry.forms[frame.person], ...others],
+    rule: explainFuture(t, entry.wordId, entry.infinitive, frame.person, 'auxiliary'),
+  };
+}
+
+function buildFutureExamQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const parts = futureExamParts(word, t);
+  if (!parts) return null;
+  return {
+    id: nextQuestionId('futx'),
+    type: 'future',
+    word,
+    options: shuffle([parts.correctAnswer, ...parts.distractors]),
+    correctAnswer: parts.correctAnswer,
+    contextSentence: parts.target,
+    explanation: parts.rule,
+  };
+}
+
+/**
+ * Konu sınavının dönüştürme sorusu (Ö3). Kaynak, kelimenin örnek cümlesi; hedef
+ * aynı cümle başka özneyle ya da başka zamanda. Şıklar aynı fiilin öteki
+ * biçimleri; gelecek zamanda biri kaynak cümlenin kendi biçimi ("zaman değişmedi" tuzağı).
+ */
+export function buildVerbTransform(route: VerbExamRoute, word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const found = examPresentFrame(word);
+  if (!found) return null;
+  const { entry, frame } = found;
+  let target: string;
+  let correctAnswer: string;
+  let distractors: string[];
+  let rule: string;
+  let transformTo: TransformKind;
+  if (route === 'Conjugation') {
+    const swap = personSwapFrame(frame);
+    if (!swap) return null;
+    target = swap.frame;
+    correctAnswer = entry.forms[swap.person];
+    distractors = otherForms(PERSONS.map((item) => entry.forms[item.person]), correctAnswer);
+    rule = explainConjugation(entry, swap.subject, correctAnswer, t);
+    transformTo = 'person';
+  } else if (route === 'PastTense') {
+    const past = pastFrame(frame);
+    const participle = getParticiple(entry.wordId, entry.infinitive);
+    if (!past || !participle) return null;
+    target = past.frame;
+    correctAnswer = participleForm(participle, past.gender, past.plural);
+    distractors = otherForms(participleForms(participle), correctAnswer);
+    const label = t.grammar.pastTense.label[past.plural ? (`${past.gender}Pl` as const) : past.gender];
+    rule = t.grammar.pastTense.explain(past.subject, label, withoutFinalStop(target.replace('___', correctAnswer)));
+    transformTo = 'past';
+  } else {
+    const future = futureExamParts(word, t);
+    if (!future) return null;
+    ({ target, correctAnswer, distractors, rule } = future);
+    transformTo = 'future';
+  }
+  if (distractors.length < 2) return null;
+  return {
+    id: nextQuestionId('transform'),
+    type: 'transform',
+    word,
+    options: shuffle([correctAnswer, ...distractors]),
+    correctAnswer,
+    contextSentence: target,
+    transformFrom: frame.sentence,
+    transformTo,
+    explanation: [t.topicExam.transformExplain(frame.sentence, target.replace('___', correctAnswer)), rule].join(' '),
+  };
+}
+
+/**
+ * Fiil sınavının havuzu: önce örnek cümleden kurulan sorular (doğal bağlam), sonra
+ * kısa kalıplar ("ja ___", "Ona je ___"); her fiil bir kez. Gelecek zamanda kısa
+ * kalıbın iki türü (kaynaşık "___ sutra. (mi)", yardımcı "Ona ___ raditi sutra.")
+ * sırayla; kaynaşık biçim tek kelime olduğundan yazma becerisi çoğunlukla ondan gelir.
+ */
+function verbExamPool(route: VerbExamRoute, t: Messages): QuizQuestion[] {
+  const verbs = shuffle(INITIAL_VOCABULARY.filter((word) => hasConjugation(word.id)));
+  const built = (build: (word: VocabularyItem) => QuizQuestion | null) =>
+    verbs.map(build).filter((question): question is QuizQuestion => question !== null);
+  const framed = built((word) =>
+    route === 'Conjugation' ? buildPresentExamQuestion(word, t) : route === 'PastTense' ? buildPastExamQuestion(word, t) : buildFutureExamQuestion(word, t),
+  );
+  const framedIds = new Set(framed.map((question) => question.word.id));
+  const rest = verbs.filter((word) => !framedIds.has(word.id));
+  const short =
+    route === 'Future'
+      ? rest
+          .filter((word) => canAskFuture(word, 'fused'))
+          .map((word, index) => buildFutureQuestion(word, t, index % 2 === 0 || !canAskFuture(word, 'auxiliary') ? 'fused' : 'auxiliary'))
+          .filter((question): question is QuizQuestion => question !== null)
+      : rest
+          .map((word) => (route === 'Conjugation' ? buildConjugationQuestion(word, t) : buildPastTenseQuestion(word, t)))
+          .filter((question): question is QuizQuestion => question !== null);
+  return [...framed, ...short];
+}
+
 /** Genitiv konu testinde her kalıptan (yokluk, köken, kişi, gün) en az bu kadar soru. */
 export const GENITIVE_QUIZ_MIN_PER_KIND = 2;
 /** İnstrumental konu testinde her kalıptan en az bu kadar soru (ulaşımda yalnızca üç kelime var). */

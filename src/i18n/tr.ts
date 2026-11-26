@@ -534,6 +534,13 @@ export const tr = {
     pastTense: 'Özneye uyan geçmiş zaman biçimini seç',
     accusative: 'İsmin nesne hâlini (akuzatif) seç',
     caseBlind: 'Cümleyi tamamla: ismin hangi biçimi?',
+    verbBlind: 'Cümleyi tamamla: fiilin hangi biçimi?',
+    transform: {
+      person: 'Özne değişti: fiili yeni özneye uydur',
+      past: 'Cümleyi geçmiş zamana çevir',
+      future: 'Cümleyi gelecek zamana çevir',
+    },
+    transformFromA11y: (sentence: string) => `Şu cümleden: ${sentence}`,
     locative: 'İsmin bulunma hâlini (lokativ) seç',
     genitive: 'İsmin genitif hâlini seç',
     instrumental: 'İsmin instrumental hâlini seç',
@@ -1681,7 +1688,7 @@ export const tr = {
     failed: 'Geçme sınırı %80',
     score: (correct: number, total: number) => `${total} sorudan ${correct} doğru`,
     skills: 'Becerilere göre',
-    skill: { recognition: 'Tanıma', context: 'Cümlede bulma', statement: 'Doğru mu, yanlış mı', production: 'Yazma', error_spot: 'Hata bulma' },
+    skill: { recognition: 'Tanıma', context: 'Cümlede bulma', statement: 'Doğru mu, yanlış mı', transform: 'Dönüştürme', production: 'Yazma', error_spot: 'Hata bulma' },
     review: 'Bunları tekrar et',
     reviewEmpty: 'Hiç yanlışın yok.',
     yourAnswer: 'Senin cevabın',
@@ -1690,6 +1697,7 @@ export const tr = {
     retake: 'Yeniden gir',
     done: 'Bitir',
     errorSpotExplain: (wrong: string, right: string) => `Hatalı cümle: "${wrong}". Doğrusu: "${right}".`,
+    transformExplain: (from: string, to: string) => `"${from}" → "${to}".`,
   },
 
   /** Dil seçicide her dil kendi adıyla yazılır: dili bilmeyen de kendi dilini bulabilsin. */
