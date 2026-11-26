@@ -126,7 +126,7 @@ export const CATEGORIES: VocabularyCategory[] = [
     name_en: 'Question and Linking Words',
     icon: 'help-circle-outline',
     color: '#3E4A63',
-    wordCount: 23,
+    wordCount: 24,
     description_tr: 'Kim, ne, nerede; ve, ama, çünkü; her zaman, asla',
     description_en: 'Who, what, where; and, but, because; always, never',
   },

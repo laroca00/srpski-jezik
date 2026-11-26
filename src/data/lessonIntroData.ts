@@ -229,6 +229,65 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...WAITER, serbian: 'Izvolite!', turkish: 'Buyurun!', english: 'Here you are!' },
     ],
   },
+  // u5: Evdeki Eşyalar (objects 1-10, basics 24)
+  u5_l1: {
+    introTr:
+      'Eşyaları göstermenin en kolay yolu "Ovo je...": "Ovo je sto", "Ovo je kuća". Sırpçada "bir" ya da "the" gibi bir tanımlık yok, isim tek başına durur. "Vrata" (kapı) yalnızca çoğul kullanılır.',
+    introEn:
+      'The easiest way to point at things is "Ovo je...": "Ovo je sto", "Ovo je kuća". Serbian has no articles like "a" or "the"; the noun stands alone. "Vrata" (door) is only used in the plural.',
+    examples: [
+      { serbian: 'Ovo je kuća, a ovo je stan.', turkish: 'Bu bir ev, bu da bir daire.', english: 'This is a house, and this is an apartment.' },
+      { serbian: 'Imam telefon i auto.', turkish: 'Telefonum ve arabam var.', english: 'I have a phone and a car.' },
+      { serbian: 'Ovo je krevet. Laku noć!', turkish: 'Bu yatak. İyi geceler!', english: 'This is the bed. Good night!' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ovo je kuća?', turkish: 'Marko, bu ev mi?', english: 'Marko, is this a house?' },
+      { ...MARKO, serbian: 'Ne, ovo je stan.', turkish: 'Hayır, bu bir daire.', english: 'No, this is an apartment.' },
+      { ...ANA, serbian: 'A ovo?', turkish: 'Ya bu?', english: 'And this?' },
+      { ...MARKO, serbian: 'Ovo je sto, a ovo je stolica.', turkish: 'Bu masa, bu da sandalye.', english: 'This is the table, and this is the chair.' },
+      { ...ANA, serbian: 'A krevet?', turkish: 'Ya yatak?', english: 'And the bed?' },
+      { ...MARKO, serbian: 'Ovo je krevet. Laku noć, Ana!', turkish: 'Yatak bu. İyi geceler, Ana!', english: 'This is the bed. Good night, Ana!' },
+    ],
+  },
+  // u5: Kişisel Eşyalar (objects 11-20)
+  u5_l2: {
+    introTr:
+      'Çantadaki ve evdeki eşyalar: anahtar, cüzdan, para, bilgisayar. Eril cansız isimler "imati" ile değişmeden kullanılır: "Imam ključ", "Imam novčanik". Dişil isimlerin ("torba", "olovka") bu kullanımı ünitenin sonundaki akuzatif dersinde gelecek.',
+    introEn:
+      'Things in your bag and at home: key, wallet, money, computer. Masculine inanimate nouns stay unchanged after "imati": "Imam ključ", "Imam novčanik". The same use of feminine nouns ("torba", "olovka") comes in the accusative lesson at the end of this unit.',
+    examples: [
+      { serbian: 'Imam ključ i novčanik.', turkish: 'Anahtarım ve cüzdanım var.', english: 'I have a key and a wallet.' },
+      { serbian: 'Ovo je olovka, a ovo je sveska.', turkish: 'Bu kalem, bu da defter.', english: 'This is a pencil, and this is a notebook.' },
+      { serbian: 'Marko ima kompjuter i televizor.', turkish: 'Marko\'nun bilgisayarı ve televizyonu var.', english: 'Marko has a computer and a TV.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ključ?', turkish: 'Marko, anahtar?', english: 'Marko, the key?' },
+      { ...MARKO, serbian: 'Imam ključ.', turkish: 'Anahtar bende.', english: 'I have the key.' },
+      { ...ANA, serbian: 'Novčanik?', turkish: 'Cüzdan?', english: 'Wallet?' },
+      { ...MARKO, serbian: 'Imam novčanik i novac.', turkish: 'Cüzdan da para da bende.', english: 'I have the wallet and the money.' },
+      { ...ANA, serbian: 'Telefon?', turkish: 'Telefon?', english: 'Phone?' },
+      { ...MARKO, serbian: 'Imam! Ćao, vidimo se!', turkish: 'Bende! Hoşça kal, görüşürüz!', english: 'Got it! Bye, see you!' },
+    ],
+  },
+  // u5: Mutfak ve Dahası (objects 21-30)
+  u5_l3: {
+    introTr:
+      'Sofra takımı ve birkaç günlük eşya: tabak, çatal, bıçak, kaşık, fincan. Restoranda eksik olanı ismiyle ve "molim" ile istersin: "Nož, molim." "Naočare" (gözlük) "vrata" gibi yalnızca çoğul kullanılır.',
+    introEn:
+      'Tableware and a few everyday things: plate, fork, knife, spoon, cup. In a restaurant you ask for what is missing with the noun and "molim": "Nož, molim." Like "vrata", "naočare" (glasses) is only used in the plural.',
+    examples: [
+      { serbian: 'Izvolite: tanjir, viljuška i nož.', turkish: 'Buyurun: tabak, çatal ve bıçak.', english: 'Here you are: a plate, a fork and a knife.' },
+      { serbian: 'Imam kišobran i naočare.', turkish: 'Şemsiyem ve gözlüğüm var.', english: 'I have an umbrella and glasses.' },
+      { serbian: 'Ovo je ogledalo, a ovo je lampa.', turkish: 'Bu ayna, bu da lamba.', english: 'This is a mirror, and this is a lamp.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Izvinite! Nož, molim.', turkish: 'Affedersiniz! Bir bıçak, lütfen.', english: 'Excuse me! A knife, please.' },
+      { ...WAITER, serbian: 'Izvolite. A viljuška?', turkish: 'Buyurun. Ya çatal?', english: 'Here you are. And a fork?' },
+      { ...MARKO, serbian: 'Da, molim. I kašika.', turkish: 'Evet, lütfen. Bir de kaşık.', english: 'Yes, please. And a spoon.' },
+      { ...WAITER, serbian: 'Izvolite: viljuška i kašika.', turkish: 'Buyurun: çatal ve kaşık.', english: 'Here you are: a fork and a spoon.' },
+      { ...MARKO, serbian: 'Hvala!', turkish: 'Teşekkürler!', english: 'Thank you!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

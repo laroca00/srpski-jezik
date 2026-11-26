@@ -311,7 +311,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Ev, daire, kapı, pencere, yatak...',
         descriptionEn: 'House, flat, door, window, bed...',
         kind: 'vocabulary',
-        wordIds: range('objects', 1, 10),
+        // 26 Kasım (D1): "Ovo je..." eklendi (basics kategorisinde; objects yalnızca isim).
+        wordIds: [...range('objects', 1, 10), 'basics_024'],
       },
       {
         id: 'u5_l2',
@@ -351,7 +352,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Günlük eşya kelimeleri.',
         descriptionEn: 'Everyday object words.',
         kind: 'review',
-        wordIds: range('objects', 1, 30),
+        wordIds: [...range('objects', 1, 30), 'basics_024'],
       },
     ],
   },
