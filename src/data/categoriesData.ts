@@ -324,7 +324,7 @@ export const CATEGORIES: VocabularyCategory[] = [
     name_en: 'Describing Words',
     icon: 'contrast-outline',
     color: '#4A6B7A',
-    wordCount: 50,
+    wordCount: 53,
     description_tr: 'Uzun, dar, dolu, ilginç, tatlı, sarı',
     description_en: 'Tall, narrow, full, interesting, sweet, yellow',
   },

@@ -1667,6 +1667,119 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Srpski! Svaki dan prevodim i ponavljam.', turkish: 'Sırpça! Her gün çeviri yapıp tekrar ediyorum.', english: 'Serbian! Every day I translate and revise.' },
     ],
   },
+  // u21: Uzun, Kısa, Geniş, Dar (qualities 1-8)
+  u21_l1: {
+    introTr:
+      'Sıfatlar isimle cinsiyette uyar: visok brat, visoka sestra, visoko drvo. Bazı sıfatlarda dişilde kayan a düşer: kratak → kratka, tanak → tanka. "Visok" kişi için uzun boylu, şey için yüksek demektir.',
+    introEn:
+      'Adjectives agree with the noun in gender: visok brat, visoka sestra, visoko drvo. In some adjectives the fleeting a drops in the feminine: kratak → kratka, tanak → tanka. "Visok" means tall for people and high for things.',
+    examples: [
+      { serbian: 'Marko je visok, a Ana je niska.', turkish: 'Marko uzun boylu, Ana ise kısa.', english: 'Marko is tall, and Ana is short.' },
+      { serbian: 'Ulica je duga i uska.', turkish: 'Sokak uzun ve dar.', english: 'The street is long and narrow.' },
+      { serbian: 'Kosa je kratka.', turkish: 'Saç kısa.', english: 'The hair is short.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, brat je visok?', turkish: 'Marko, kardeşin uzun boylu mu?', english: 'Marko, is your brother tall?' },
+      { ...MARKO, serbian: 'Da, visok je, i kosa je duga.', turkish: 'Evet, uzun boylu, saçları da uzun.', english: 'Yes, he\'s tall, and his hair is long.' },
+      { ...ANA, serbian: 'A sestra?', turkish: 'Ya kız kardeşin?', english: 'And your sister?' },
+      { ...MARKO, serbian: 'Sestra je niska, kosa je kratka.', turkish: 'Kız kardeşim kısa, saçları kısa.', english: 'My sister is short, with short hair.' },
+    ],
+  },
+  // u21: Güçlü, Zengin, Fakir (qualities 9-13 + zgodan, pošten, sposoban)
+  u21_l2: {
+    introTr:
+      'Bu sıfatlar insanları anlatır. "Jak" güçlü demektir, içecek için sert anlamına gelir: "jaka kafa". Sıfat ismin önünde de olabilir yüklemde de: "pošten brat", "Brat je pošten".',
+    introEn:
+      'These adjectives describe people. "Jak" means strong, and for drinks it means strong in taste: "jaka kafa". An adjective can stand before the noun or after "biti": "pošten brat", "Brat je pošten".',
+    examples: [
+      { serbian: 'Deda je star, ali jak.', turkish: 'Dedem yaşlı ama güçlü.', english: 'Grandpa is old, but strong.' },
+      { serbian: 'Ana je sposobna i poštena.', turkish: 'Ana yetenekli ve dürüst.', english: 'Ana is capable and honest.' },
+      { serbian: 'Kafa je jaka.', turkish: 'Kahve sert.', english: 'The coffee is strong.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Ko je on?', turkish: 'O kim?', english: 'Who is he?' },
+      { ...MARKO, serbian: 'On je brat od prijateljice.', turkish: 'Arkadaşımın erkek kardeşi.', english: 'He is my friend\'s brother.' },
+      { ...ANA, serbian: 'Zgodan je!', turkish: 'Yakışıklıymış!', english: 'He\'s good-looking!' },
+      { ...MARKO, serbian: 'Da, i pošten i sposoban.', turkish: 'Evet, hem dürüst hem yetenekli.', english: 'Yes, and honest and capable.' },
+      { ...ANA, serbian: 'A bogat?', turkish: 'Peki zengin mi?', english: 'And rich?' },
+      { ...MARKO, serbian: 'Ne, ali jak!', turkish: 'Hayır, ama güçlü!', english: 'No, but strong!' },
+    ],
+  },
+  // u21: Temiz, Dolu, Açık, İlginç (qualities 14-22)
+  u21_l3: {
+    introTr:
+      'Karşıt sıfatları çift olarak öğrenmek kolaydır: čist / prljav, pun / prazan, otvoren / zatvoren. Kayan a burada da düşer: prazan → prazna, dosadan → dosadna. Bir şeyin ilginç olduğunu "Zanimljivo!" diyerek söylersin.',
+    introEn:
+      'Opposite adjectives are easy to learn in pairs: čist / prljav, pun / prazan, otvoren / zatvoren. The fleeting a drops here too: prazan → prazna, dosadan → dosadna. To say something is interesting you say "Zanimljivo!".',
+    examples: [
+      { serbian: 'Prodavnica je zatvorena.', turkish: 'Dükkân kapalı.', english: 'The shop is closed.' },
+      { serbian: 'Čaša je prazna.', turkish: 'Bardak boş.', english: 'The glass is empty.' },
+      { serbian: 'Film je zanimljiv.', turkish: 'Film ilginç.', english: 'The film is interesting.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Muzej je otvoren?', turkish: 'Müze açık mı?', english: 'Is the museum open?' },
+      { ...MARKO, serbian: 'Ne, danas je zatvoren.', turkish: 'Hayır, bugün kapalı.', english: 'No, it\'s closed today.' },
+      { ...ANA, serbian: 'A bioskop?', turkish: 'Ya sinema?', english: 'And the cinema?' },
+      { ...MARKO, serbian: 'Bioskop je otvoren. Film je zanimljiv!', turkish: 'Sinema açık. Film de ilginç!', english: 'The cinema is open. The film is interesting!' },
+      { ...ANA, serbian: 'Idemo!', turkish: 'Gidelim!', english: 'Let\'s go!' },
+    ],
+  },
+  // u21: Ruh Hâli ve Karakter (qualities 23-32)
+  u21_l4: {
+    introTr:
+      'Ruh hâli "biti" ve sıfatla söylenir: "Tužan sam", "Ona je ljuta". "Zauzet" meşgul, "slobodan" boş ya da serbest demektir; telefonda "Zauzet sam" çok duyulur. "Ljut" yemek için acı anlamına da gelir.',
+    introEn:
+      'Moods use "biti" with an adjective: "Tužan sam", "Ona je ljuta". "Zauzet" means busy and "slobodan" means free; you often hear "Zauzet sam" on the phone. "Ljut" also means spicy for food.',
+    examples: [
+      { serbian: 'Danas sam zauzet.', turkish: 'Bugün meşgulüm.', english: 'I\'m busy today.' },
+      { serbian: 'Ana je pametna i vredna.', turkish: 'Ana akıllı ve çalışkan.', english: 'Ana is clever and hard-working.' },
+      { serbian: 'Supa je ljuta.', turkish: 'Çorba acı.', english: 'The soup is spicy.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, slobodna si večeras?', turkish: 'Ana, bu akşam boş musun?', english: 'Ana, are you free this evening?' },
+      { ...ANA, serbian: 'Ne, zauzeta sam. Zašto?', turkish: 'Hayır, meşgulüm. Neden?', english: 'No, I\'m busy. Why?' },
+      { ...MARKO, serbian: 'Ništa. Idem u bioskop.', turkish: 'Hiç. Sinemaya gidiyorum.', english: 'Nothing. I\'m going to the cinema.' },
+      { ...ANA, serbian: 'Sutra sam slobodna!', turkish: 'Yarın boşum!', english: 'I\'m free tomorrow!' },
+      { ...MARKO, serbian: 'Dobro, sutra!', turkish: 'Tamam, yarın!', english: 'Great, tomorrow then!' },
+    ],
+  },
+  // u21: Ses, Dokunuş, Tat (qualities 33-41)
+  u21_l5: {
+    introTr:
+      'Tat sıfatları yemek için çok kullanılır: sladak tatlı, kiseo ekşi, gorak acı, slan tuzlu. "Kiseo" ve "gorak"ta ses değişir: kisela, gorka. "Glasan" gürültülü, "tih" sessiz demektir.',
+    introEn:
+      'Taste adjectives are used a lot with food: sladak is sweet, kiseo sour, gorak bitter, slan salty. "Kiseo" and "gorak" change their sound: kisela, gorka. "Glasan" means loud and "tih" means quiet.',
+    examples: [
+      { serbian: 'Torta je slatka.', turkish: 'Pasta tatlı.', english: 'The cake is sweet.' },
+      { serbian: 'Limun je kiseo.', turkish: 'Limon ekşi.', english: 'The lemon is sour.' },
+      { serbian: 'Hleb je svež.', turkish: 'Ekmek taze.', english: 'The bread is fresh.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Kako je supa?', turkish: 'Çorba nasıl?', english: 'How is the soup?' },
+      { ...MARKO, serbian: 'Malo slana. A torta?', turkish: 'Biraz tuzlu. Ya pasta?', english: 'A bit salty. And the cake?' },
+      { ...ANA, serbian: 'Torta je slatka i sveža.', turkish: 'Pasta tatlı ve taze.', english: 'The cake is sweet and fresh.' },
+      { ...MARKO, serbian: 'Restoran je glasan.', turkish: 'Restoran gürültülü.', english: 'The restaurant is loud.' },
+      { ...ANA, serbian: 'Da, idemo na terasu, tamo je tiho.', turkish: 'Evet, terasa geçelim, orası sessiz.', english: 'Yes, let\'s go to the terrace, it\'s quiet there.' },
+    ],
+  },
+  // u21: Aynı, Farklı, Yeni Renkler (qualities 42-50)
+  u21_l6: {
+    introTr:
+      '"Isti" aynı, "drugačiji" farklı demektir. "Svetao" ve "taman" renkleri açık ve koyu yapar: svetloplav, tamnoplav. "Svetao"da eril o, öteki biçimlerde l olur: svetla, svetlo.',
+    introEn:
+      '"Isti" means the same and "drugačiji" means different. "Svetao" and "taman" make colours light and dark: svetloplav, tamnoplav. In "svetao" the masculine o becomes l in the other forms: svetla, svetlo.',
+    examples: [
+      { serbian: 'Majica je ista.', turkish: 'Tişört aynı.', english: 'The T-shirt is the same.' },
+      { serbian: 'Kuća je žuta.', turkish: 'Ev sarı.', english: 'The house is yellow.' },
+      { serbian: 'Nebo je sivo.', turkish: 'Gökyüzü gri.', english: 'The sky is grey.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, jakna je nova?', turkish: 'Marko, mont yeni mi?', english: 'Marko, is that jacket new?' },
+      { ...MARKO, serbian: 'Da! Siva je, moderna.', turkish: 'Evet! Gri, modern.', english: 'Yes! It\'s grey and modern.' },
+      { ...ANA, serbian: 'Lepa! Ali je mokra.', turkish: 'Güzel! Ama ıslak.', english: 'Nice! But it\'s wet.' },
+      { ...MARKO, serbian: 'Da, pada kiša.', turkish: 'Evet, yağmur yağıyor.', english: 'Yes, it\'s raining.' },
+    ],
+  },
   // u46: Sola, Sağa, Düz (directions: dönmek, geçmek, tabela)
   u46_l1: {
     introTr:

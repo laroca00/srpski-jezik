@@ -262,6 +262,9 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
     },
   },
   qualities_050: { kind: 'weight' }, // Mokar
+  qualities_051: { kind: 'person' }, // Zgodan (D1)
+  qualities_052: { kind: 'person' }, // Pošten (D1)
+  qualities_053: { kind: 'person' }, // Sposoban (D1)
   // 23 Kasım: descriptions kategorisi
   descriptions_001: { kind: 'person' }, // Uspešan
   descriptions_002: { kind: 'person' }, // Zavisan

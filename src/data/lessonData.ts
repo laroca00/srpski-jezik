@@ -1451,10 +1451,11 @@ const UNIT_SPECS: UnitSpec[] = [
         id: 'u21_l2',
         titleTr: 'Güçlü, Zengin, Fakir',
         titleEn: 'Strong, Rich, Poor',
-        descriptionTr: 'Zayıf, güçlü, güçsüz, zengin, fakir.',
-        descriptionEn: 'Slim, strong, weak, rich, poor.',
+        descriptionTr: 'Zayıf, güçlü, güçsüz, zengin, fakir, yakışıklı, dürüst, yetenekli.',
+        descriptionEn: 'Slim, strong, weak, rich, poor, good-looking, honest, capable.',
         kind: 'vocabulary',
-        wordIds: range('qualities', 9, 13),
+        // 26 Kasım (D1): zgodan, pošten, sposoban eklendi.
+        wordIds: [...range('qualities', 9, 13), 'qualities_051', 'qualities_052', 'qualities_053'],
       },
       {
         id: 'u21_l3',
@@ -1500,7 +1501,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Yeni sıfatlar karışık sorularla.',
         descriptionEn: 'The new adjectives, mixed together.',
         kind: 'review',
-        wordIds: [...range('qualities', 1, 50)],
+        wordIds: [...range('qualities', 1, 53)],
       },
     ],
   },  {

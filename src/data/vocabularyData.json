@@ -315,7 +315,7 @@
       "name_en": "Describing Words",
       "icon": "contrast-outline",
       "color": "#4A6B7A",
-      "wordCount": 50,
+      "wordCount": 53,
       "description_tr": "Uzun, dar, dolu, ilginç, tatlı, sarı",
       "description_en": "Tall, narrow, full, interesting, sweet, yellow"
     },
@@ -1288,6 +1288,9 @@
     { "id": "qualities_048", "serbian": "Taman", "turkish": "Koyu", "english": "Dark", "pronunciation": "ˈtaman", "exampleSerbianFull": "Imam tamnu jaknu.", "exampleTurkishFull": "Koyu renk bir montum var.", "exampleEnglishFull": "I have a dark jacket.", "category": "qualities", "level": "A1", "difficulty": 1, "tags": ["adjective", "color"] },
     { "id": "qualities_049", "serbian": "Svetao", "turkish": "Açık (renk); aydınlık", "english": "Light; bright", "pronunciation": "ˈsʋɛtaɔ", "exampleSerbianFull": "Soba je velika i svetla.", "exampleTurkishFull": "Oda büyük ve aydınlık.", "exampleEnglishFull": "The room is big and bright.", "category": "qualities", "level": "A1", "difficulty": 2, "tags": ["adjective", "color"] },
     { "id": "qualities_050", "serbian": "Mokar", "turkish": "Islak", "english": "Wet", "pronunciation": "ˈmɔkar", "exampleSerbianFull": "Moja kosa je još mokra.", "exampleTurkishFull": "Saçım hâlâ ıslak.", "exampleEnglishFull": "My hair is still wet.", "category": "qualities", "level": "A1", "difficulty": 1, "tags": ["adjective", "texture"] },
+    { "id": "qualities_051", "serbian": "Zgodan", "turkish": "Yakışıklı; hoş", "english": "Good-looking", "pronunciation": "ˈzɡɔdan", "exampleSerbianFull": "Tvoj brat je zgodan.", "exampleTurkishFull": "Erkek kardeşin yakışıklı.", "exampleEnglishFull": "Your brother is good-looking.", "category": "qualities", "level": "A1", "difficulty": 2, "tags": ["adjective", "person"] },
+    { "id": "qualities_052", "serbian": "Pošten", "turkish": "Dürüst", "english": "Honest", "pronunciation": "ˈpɔʃtɛn", "exampleSerbianFull": "Deda je pošten čovek.", "exampleTurkishFull": "Dedem dürüst bir adamdır.", "exampleEnglishFull": "Grandpa is an honest man.", "category": "qualities", "level": "A1", "difficulty": 2, "tags": ["adjective", "person"] },
+    { "id": "qualities_053", "serbian": "Sposoban", "turkish": "Yetenekli; becerikli", "english": "Capable", "pronunciation": "ˈspɔsɔban", "exampleSerbianFull": "Moja sestra je veoma sposobna.", "exampleTurkishFull": "Kız kardeşim çok yetenekli.", "exampleEnglishFull": "My sister is very capable.", "category": "qualities", "level": "A1", "difficulty": 2, "tags": ["adjective", "person"] },
     { "id": "schoolwork_001", "serbian": "Učenik", "turkish": "Öğrenci (erkek, okul)", "english": "Pupil (male)", "pronunciation": "ˈutʃɛnik", "exampleSerbianFull": "Moj sin je dobar učenik.", "exampleTurkishFull": "Oğlum iyi bir öğrenci.", "exampleEnglishFull": "My son is a good pupil.", "category": "schoolwork", "level": "A1", "difficulty": 1, "tags": ["noun", "school", "person"] },
     { "id": "schoolwork_002", "serbian": "Učenica", "turkish": "Öğrenci (kız, okul)", "english": "Pupil (female)", "pronunciation": "ˈutʃɛnitsa", "exampleSerbianFull": "Ana je nova učenica u razredu.", "exampleTurkishFull": "Ana sınıftaki yeni öğrenci.", "exampleEnglishFull": "Ana is the new pupil in the class.", "category": "schoolwork", "level": "A1", "difficulty": 1, "tags": ["noun", "school", "person"] },
     { "id": "schoolwork_003", "serbian": "Razred", "turkish": "Sınıf (öğrenci grubu)", "english": "Class, school year", "pronunciation": "ˈrazrɛd", "exampleSerbianFull": "Naš razred ide na izlet.", "exampleTurkishFull": "Sınıfımız geziye gidiyor.", "exampleEnglishFull": "Our class is going on a trip.", "category": "schoolwork", "level": "A1", "difficulty": 1, "tags": ["noun", "school"] },
