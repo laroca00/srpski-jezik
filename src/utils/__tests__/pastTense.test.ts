@@ -159,6 +159,9 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   moreverbs_048: { mSg: 'ljutio se', fSg: 'ljutila se' },
   moreverbs_049: { mSg: 'zvonio', fSg: 'zvonila' },
   moreverbs_050: { mSg: 'kucao', fSg: 'kucala' },
+  moreverbs_051: { mSg: 'odustao', fSg: 'odustala' },
+  moreverbs_052: { mSg: 'pozvao', fSg: 'pozvala' },
+  moreverbs_053: { mSg: 'dočekao', fSg: 'dočekala' },
   // 25 Kasım: errands fiilleri.
   errands_034: { mSg: 'platio', fSg: 'platila' },
   errands_035: { mSg: 'potpisao', fSg: 'potpisala' },
@@ -172,6 +175,8 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   errands_043: { mSg: 'štampao', fSg: 'štampala' },
   errands_044: { mSg: 'kopirao', fSg: 'kopirala' },
   errands_045: { mSg: 'proverio', fSg: 'proverila' },
+  errands_061: { mSg: 'produžio', fSg: 'produžila' },
+  errands_062: { mSg: 'skenirao', fSg: 'skenirala' },
   // 26 Kasım: feelings fiilleri.
   feelings_036: { mSg: 'radovao se', fSg: 'radovala se' },
   feelings_037: { mSg: 'mrzeo', fSg: 'mrzela' },
@@ -185,6 +190,8 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   feelings_045: { mSg: 'plašio se', fSg: 'plašila se' },
   feelings_046: { mSg: 'stideo se', fSg: 'stidela se' },
   feelings_047: { mSg: 'tešio', fSg: 'tešila' },
+  feelings_061: { mSg: 'mazio', fSg: 'mazila' },
+  feelings_064: { mSg: 'zahvalio se', fSg: 'zahvalila se' },
   // 26 Kasım: directions fiilleri (elle; -ći fiilleri -šao / -šla, stići → stigao).
   directions_022: { mSg: 'skrenuo', fSg: 'skrenula' },
   directions_023: { mSg: 'preseo', fSg: 'presela' },

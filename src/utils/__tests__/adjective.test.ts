@@ -140,6 +140,7 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   descriptions_048: ['ukusan', 'ukusna', 'ukusno'],
   descriptions_049: ['koristan', 'korisna', 'korisno'],
   descriptions_050: ['lenj', 'lenja', 'lenje'],
+  descriptions_051: ['lažan', 'lažna', 'lažno'],
   // 25 Kasım: errands sıfatları.
   errands_046: ['hitan', 'hitna', 'hitno'], errands_047: ['lični', 'lična', 'lično'],
   errands_048: ['važeći', 'važeća', 'važeće'], errands_049: ['besplatan', 'besplatna', 'besplatno'],
@@ -159,6 +160,13 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   feelings_033: ['srdačan', 'srdačna', 'srdačno'],
   feelings_034: ['iskren', 'iskrena', 'iskreno'],
   feelings_035: ['ozbiljan', 'ozbiljna', 'ozbiljno'],
+  feelings_051: ['uznemiren', 'uznemirena', 'uznemireno'],
+  feelings_052: ['povređen', 'povređena', 'povređeno'],
+  feelings_053: ['odmoran', 'odmorna', 'odmorno'],
+  feelings_054: ['strpljiv', 'strpljiva', 'strpljivo'],
+  feelings_055: ['druželjubiv', 'druželjubiva', 'druželjubivo'],
+  feelings_056: ['tvrdoglav', 'tvrdoglava', 'tvrdoglavo'],
+  feelings_057: ['velikodušan', 'velikodušna', 'velikodušno'],
   // 26 Kasım: directions sıfatları.
   directions_037: ['glavni', 'glavna', 'glavno'],
   directions_038: ['gradski', 'gradska', 'gradsko'],
