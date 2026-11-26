@@ -54,7 +54,12 @@ export type QuizQuestionType =
   /** Hikâye: metin gösterilir, arayüz dilindeki anlama sorusu cevaplanır. */
   | 'reading_comprehension'
   /** Dinleyerek anlama: metin GÖSTERİLMEZ, hikâye yeniden dinlenebilir; aynı anlama sorusu. */
-  | 'listening_comprehension';
+  | 'listening_comprehension'
+  /** Konu sınavı (Ö1): dört cümleden hâl biçimi yanlış olanı seçilir; şıklar tam cümle. */
+  | 'error_spot';
+
+/** Konu sınavının alt becerileri (Ö1, bkz. utils/topicExam). */
+export type TopicExamSkill = 'recognition' | 'context' | 'production' | 'statement' | 'error_spot';
 
 /**
  * Oturumun aşama etiketleri. Kelime dersi akışı (bkz. quizService.generateLessonFlow)
@@ -111,6 +116,8 @@ export interface QuizQuestion {
   passageHighlight?: number;
   /** Dinleyerek anlama sorusunda yeniden çalınabilen hikâye metni (ekranda gösterilmez). */
   listeningText?: string;
+  /** Konu sınavında sorunun ölçtüğü alt beceri; sonuç dökümü buna göre. */
+  examSkill?: TopicExamSkill;
 }
 
 /** word_match'in 4'lü blok halinde işlenmesi dışında her grup tek bir soru içerir. */
@@ -152,6 +159,10 @@ export interface QuizAnswerRecord {
   timeTakenMs: number;
   /** Yanlıştan sonra sona eklenen tekrar sorusu — doğruluk hesabına girmez. */
   isRetry?: boolean;
+  /** Sorunun kural açıklaması: geri bildirimsiz sınavın sonunda yanlışların yanında gösterilir. */
+  explanation?: string;
+  /** Konu sınavı alt becerisi (bkz. QuizQuestion.examSkill). */
+  examSkill?: TopicExamSkill;
 }
 
 /** quiz_history satırının düz (UI-dostu) karşılığı. */

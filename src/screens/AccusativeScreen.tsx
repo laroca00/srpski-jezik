@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { CaseAgreementSection } from '@components/grammar/CaseAgreementSection';
 import { SerbianText } from '@components/SerbianText';
 import { GenderBadge } from '@components/GenderBadge';
@@ -105,6 +106,7 @@ export function AccusativeScreen(_props: LessonsStackScreenProps<'Accusative'>) 
         <CaseAgreementSection singularCase="accusative" />
 
         <GrammarTestButton route="Accusative" />
+        <TopicExamButton route="Accusative" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

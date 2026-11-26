@@ -19,7 +19,7 @@ const DATABASE_NAME = 'srpski.db';
  * `migrateIfNeeded` içine bir `if (version < N)` bloğu eklenir — bloklar
  * sırayla çalıştığı için eski bir kurulum aradaki tüm adımlardan geçer.
  */
-const CURRENT_USER_VERSION = 6;
+const CURRENT_USER_VERSION = 7;
 
 /**
  * SQLite'ta tarih ve boolean tipi yok. Tarihler epoch milisaniye (INTEGER),
@@ -194,6 +194,19 @@ CREATE TABLE IF NOT EXISTS saved_words (
 );
 `;
 
+/** v7 (26 Kasım, Ö1): konu sınavı sonuçları; beceri dökümü JSON (TopicExamSkill → {correct,total}). */
+const SCHEMA_V7_SQL = `
+CREATE TABLE IF NOT EXISTS topic_exam_result (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  route TEXT NOT NULL,
+  taken_at INTEGER NOT NULL,
+  correct INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  breakdown_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_topic_exam_route ON topic_exam_result(route, taken_at);
+`;
+
 let transactionQueue: Promise<void> = Promise.resolve();
 
 /**
@@ -226,6 +239,7 @@ const ALL_TABLES = [
   'spoken_words',
   'mistake_book',
   'saved_words',
+  'topic_exam_result',
 ];
 
 async function migrateIfNeeded(db: SQLiteDatabase): Promise<void> {
@@ -258,6 +272,10 @@ async function migrateIfNeeded(db: SQLiteDatabase): Promise<void> {
 
   if (version < 6) {
     await db.execAsync(SCHEMA_V6_SQL);
+  }
+
+  if (version < 7) {
+    await db.execAsync(SCHEMA_V7_SQL);
   }
 
   // Parametre bağlanamayan tek yer: PRAGMA yer tutucu kabul etmez. Değer

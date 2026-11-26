@@ -56,10 +56,15 @@ interface UseExerciseSessionParams {
   heartsMode: HeartsMode;
   /** heartsMode 'local' için başlangıç canı. */
   localHearts?: number;
+  /**
+   * Konu sınavı (Ö1): kontrol edince geri bildirim, ses ve titreşim YOK, doğrudan
+   * sıradaki soru; yanlış yeniden sorulmaz. Ses de cevabı ele verirdi.
+   */
+  exam?: boolean;
   onFinish: (result: SessionResult) => void;
 }
 
-export function useExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts = 3, onFinish }: UseExerciseSessionParams) {
+export function useExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts = 3, exam = false, onFinish }: UseExerciseSessionParams) {
   const { hearts: globalHearts, spendHeart, refresh, completeActivity } = useGamificationContext();
   const { t, language } = useLocale();
 
@@ -68,6 +73,7 @@ export function useExerciseSession({ categoryId, words, options, groups, heartsM
     createSession(
       groups ?? generateQuizGroups(words, options),
       heartsMode === 'none' ? null : heartsMode === 'local' ? localHearts : globalHearts,
+      { retryWrong: !exam },
     ),
   );
   const [answer, setAnswer] = useState<string | null>(null);
@@ -108,6 +114,8 @@ export function useExerciseSession({ categoryId, words, options, groups, heartsM
         xpAwarded: correct && !isRetry ? calculateAnswerXp(combo, timeTakenMs) : 0,
         timeTakenMs,
         isRetry,
+        explanation: target.explanation,
+        examSkill: target.examSkill,
       };
     },
     [],
@@ -157,6 +165,16 @@ export function useExerciseSession({ categoryId, words, options, groups, heartsM
     const correct = outcomeFromAnswer(question, answer) === 'correct';
     const next = answerCurrent(state, correct);
     const record = makeRecord(question, correct, answer, next.combo, item.isRetry);
+    if (exam) {
+      // Sınav: panel yok, işaret yok; sıradaki soruya geç, son soruda bitir.
+      const advanced = advanceSession(next);
+      const allRecords = [...records, record];
+      setState(advanced);
+      setRecords(allRecords);
+      setAnswer(null);
+      if (advanced.status === 'won') finish(advanced, allRecords);
+      return;
+    }
     const described = describeFeedback(t, question, answer);
     // Panelle aynı anda: yazım toleransıyla "doğru" sayılan cevap da başarı titreşimi alır.
     answerFeedback(described.correct);
@@ -166,7 +184,7 @@ export function useExerciseSession({ categoryId, words, options, groups, heartsM
     if (!correct && heartsMode === 'global') {
       spendHeart().catch((error) => console.warn('Can düşülemedi:', error));
     }
-  }, [answer, feedback, heartsMode, item, makeRecord, question, spendHeart, state, t]);
+  }, [answer, exam, feedback, finish, heartsMode, item, makeRecord, question, records, spendHeart, state, t]);
 
   /** Devam — can bittiyse ya da kuyruk bittiyse oturumu kapatır. */
   const next = useCallback(() => {

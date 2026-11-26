@@ -26,6 +26,7 @@ import type { QuizGenerationOptions } from '@services/quizService';
 
 const CHOICE_TYPES = new Set([
   'multiple_choice',
+  'error_spot',
   'pronunciation',
   'fill_blank',
   'script_match',
@@ -62,6 +63,8 @@ interface ExerciseSessionProps {
   groups?: QuizQuestionGroup[];
   heartsMode: HeartsMode;
   localHearts?: number;
+  /** Konu sınavı: geri bildirimsiz, tekrarsız (bkz. useExerciseSession). */
+  exam?: boolean;
   onFinish: (result: SessionResult) => void;
   onExit: () => void;
 }
@@ -72,9 +75,9 @@ interface ExerciseSessionProps {
  * GİRER; kontrol, ilerleme, can ve kayıt burada (bkz. useExerciseSession).
  * Kategori quizi, ders seviyesi, ünite sınavı ve pratik hepsi bunu kullanır.
  */
-export function ExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts, onFinish, onExit }: ExerciseSessionProps) {
+export function ExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts, exam, onFinish, onExit }: ExerciseSessionProps) {
   const styles = useThemedStyles(createStyles);
-  const session = useExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts, onFinish });
+  const session = useExerciseSession({ categoryId, words, options, groups, heartsMode, localHearts, exam, onFinish });
   const { item, question, answer, setAnswer, feedback } = session;
 
   if (!item || !question) {
@@ -89,7 +92,7 @@ export function ExerciseSession({ categoryId, words, options, groups, heartsMode
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <SessionHeader progress={session.progress} hearts={session.hearts} combo={session.combo} onExit={onExit} />
+        <SessionHeader progress={session.progress} hearts={session.hearts} combo={exam ? 0 : session.combo} onExit={onExit} />
 
         {item.group.stage && <StageBanner stage={item.group.stage} tip={item.isRetry ? undefined : question.tip} />}
 

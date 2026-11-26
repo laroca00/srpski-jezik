@@ -529,6 +529,7 @@ export const tr = {
     check: 'Kontrol Et',
     continue: 'Devam',
     pronunciation: 'Duyduğun kelimenin anlamını seç',
+    errorSpot: 'Hangi cümlede hata var?',
     fillBlank: 'Boşluğu doldur',
     scriptMatch: 'Bu kelimenin Latin yazımını seç',
     cyrillicA11y: (cyrillic: string) => `Kiril yazımı: ${cyrillic}`,
@@ -1669,6 +1670,27 @@ export const tr = {
   grammarTest: {
     title: 'Konuyu test et',
     subtitle: (count: number) => `${count} soru. Ders test bitince tamamlanır.`,
+  },
+
+  /** Konu sınavı (Ö1): 20 soru, geri bildirimsiz, sonda döküm. */
+  topicExam: {
+    title: 'Konu sınavı',
+    subtitle: (count: number) => `${count} soru, her beceriden. Sınav sırasında doğru/yanlış gösterilmez.`,
+    never: 'Henüz girmedin.',
+    stats: (best: number, last: number) => `En iyi %${best} · son %${last}`,
+    passed: 'Geçtin',
+    failed: 'Geçme sınırı %80',
+    score: (correct: number, total: number) => `${total} sorudan ${correct} doğru`,
+    skills: 'Becerilere göre',
+    skill: { recognition: 'Tanıma', context: 'Cümlede bulma', statement: 'Doğru mu, yanlış mı', production: 'Yazma', error_spot: 'Hata bulma' },
+    review: 'Bunları tekrar et',
+    reviewEmpty: 'Hiç yanlışın yok.',
+    yourAnswer: 'Senin cevabın',
+    rightAnswer: 'Doğrusu',
+    noAnswer: '(boş)',
+    retake: 'Yeniden gir',
+    done: 'Bitir',
+    errorSpotExplain: (wrong: string, right: string) => `Hatalı cümle: "${wrong}". Doğrusu: "${right}".`,
   },
 
   /** Dil seçicide her dil kendi adıyla yazılır: dili bilmeyen de kendi dilini bulabilsin. */

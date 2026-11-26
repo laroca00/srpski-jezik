@@ -3,6 +3,8 @@ import { UnitsScreen } from '@screens/UnitsScreen';
 import { UnitScreen } from '@screens/UnitScreen';
 import { LessonDetailScreen } from '@screens/LessonDetailScreen';
 import { LessonQuizScreen } from '@screens/LessonQuizScreen';
+import { TopicExamScreen } from '@screens/TopicExamScreen';
+import { TopicExamResultScreen } from '@screens/TopicExamResultScreen';
 import { LessonResultScreen } from '@screens/LessonResultScreen';
 import { ReviewAnswersScreen } from '@screens/ReviewAnswersScreen';
 import { LessonsScreen } from '@screens/LessonsScreen';
@@ -66,6 +68,8 @@ export function LessonsStackNavigator() {
         component={LessonResultScreen}
         options={{ headerShown: false, gestureEnabled: false }}
       />
+      <Stack.Screen name="TopicExam" component={TopicExamScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="TopicExamResult" component={TopicExamResultScreen} options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="ReviewLessonAnswers" component={ReviewAnswersScreen} options={{ title: t.nav.yourAnswers }} />
       <Stack.Screen name="Browse" component={LessonsScreen} options={{ title: t.nav.browse }} />
       <Stack.Screen name="Flashcard" component={FlashcardScreen} options={{ title: t.nav.flashcards }} />

@@ -96,6 +96,7 @@ import { exampleTranslationOf, localized, meaningOf, pick } from '@utils/localiz
 import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
 import { fromSqlBool, getDatabase, runInTransaction, toDate, toMillis, toSqlBool } from './databaseService';
 import { shuffle } from '@utils/randomizers';
+import type { TopicExamRoute } from '@utils/topicExam';
 import { caseDistractors } from '@utils/caseDistractors';
 import { PERFECT_QUIZ_BONUS_XP } from '@utils/xpCalculator';
 import { QUESTIONS_PER_QUIZ, WORD_MATCH_BLOCK_SIZE, QUIZ_HISTORY_MAX_AGE_DAYS } from '@utils/constants';
@@ -188,7 +189,7 @@ function buildTranslateChoiceQuestion(word: VocabularyItem, pool: VocabularyItem
  * Boşluklu soruda önerme cümlenin kendisidir ("mi govorim"); boşluksuz soruda
  * kelimeye iliştirilen iddiadır ("Kafa = kahve", "Kafa → eril").
  */
-function toTrueFalse(source: QuizQuestion, t: Messages): QuizQuestion | null {
+export function toTrueFalse(source: QuizQuestion, t: Messages): QuizQuestion | null {
   const wrong = source.options.filter((option) => option !== source.correctAnswer);
   if (wrong.length === 0) return null;
   const isTrue = Math.random() < 0.5;
@@ -1767,6 +1768,21 @@ export function generateLessonFlow(words: VocabularyItem[], options: QuizGenerat
 
 /** Dilbilgisi dersinin sonundaki konu testinin uzunluğu. */
 export const GRAMMAR_QUIZ_LENGTH = 12;
+
+/**
+ * Konu sınavının (Ö1) ham malzemesi: konunun hâl sorusu, uygun her kelime için
+ * bir tane, karışık sırayla. Sınavın planı ve dönüşümleri utils/topicExam'de.
+ */
+export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[] {
+  const build: Record<TopicExamRoute, (word: VocabularyItem) => QuizQuestion | null> = {
+    Accusative: (word) => buildAccusativeQuestion(word, t),
+    Locative: (word) => buildLocativeQuestion(word, t),
+    Genitive: (word) => buildGenitiveQuestion(word, t),
+  };
+  return shuffle(INITIAL_VOCABULARY)
+    .map((word) => build[route](word))
+    .filter((question): question is QuizQuestion => question !== null);
+}
 /** Genitiv konu testinde her kalıptan (yokluk, köken, kişi, gün) en az bu kadar soru. */
 export const GENITIVE_QUIZ_MIN_PER_KIND = 2;
 /** İnstrumental konu testinde her kalıptan en az bu kadar soru (ulaşımda yalnızca üç kelime var). */

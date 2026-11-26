@@ -1,3 +1,4 @@
+import type { TopicExamRoute } from '@utils/topicExam';
 import type { CompositeScreenProps, NavigatorScreenParams, ParamListBase } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
@@ -54,6 +55,9 @@ export type LessonsStackParamList = {
   LessonResult: { lessonId: string; summary: QuizResultSummary; mode?: LessonSessionMode; level?: number };
   /** Ders quizinin cevap dökümü. */
   ReviewLessonAnswers: { answers: QuizAnswerRecord[] };
+  /** Konu sınavı (Ö1): 20 soru, geri bildirimsiz; sonu döküm ekranı. */
+  TopicExam: { route: TopicExamRoute };
+  TopicExamResult: { route: TopicExamRoute; answers: QuizAnswerRecord[] };
   /** Müfredat dışı serbest gezinme: kategoriler, arama, dilbilgisi kısayolları. */
   Browse: { categoryId?: string } | undefined;
   Flashcard: FlashcardScreenParams;
