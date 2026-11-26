@@ -38,7 +38,7 @@ export const CATEGORIES: VocabularyCategory[] = [
     name_en: 'Numbers and Time',
     icon: 'calculator-outline',
     color: '#47586B',
-    wordCount: 30,
+    wordCount: 31,
     description_tr: 'Sayılar, saat, gün ve zaman ifadeleri',
     description_en: 'Numbers, the clock, days and time expressions',
   },

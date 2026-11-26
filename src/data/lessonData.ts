@@ -202,7 +202,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Temel sayılar.',
         descriptionEn: 'The basic numbers.',
         kind: 'vocabulary',
-        wordIds: range('numbers', 1, 11),
+        // 26 Kasım (D1): koliko je sati? eklendi.
+        wordIds: [...range('numbers', 1, 11), 'numbers_031'],
       },
       {
         id: 'u3_l2',
@@ -230,7 +231,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Sayılar ve zaman ifadeleri.',
         descriptionEn: 'Numbers and time expressions.',
         kind: 'review',
-        wordIds: range('numbers', 1, 30),
+        wordIds: range('numbers', 1, 31),
       },
     ],
   },

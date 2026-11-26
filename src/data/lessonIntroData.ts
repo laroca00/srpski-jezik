@@ -115,6 +115,62 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Laku noć! Vidimo se!', turkish: 'İyi geceler! Görüşürüz!', english: 'Good night! See you!' },
     ],
   },
+  // u3: Sıfırdan Ona (numbers 1-11, 31)
+  u3_l1: {
+    introTr:
+      'Sıfırdan ona kadar sayılar her gün lazım: telefon numarası, fiyat, saat. "Jedan" ve "dva" sonradan isme göre biçim değiştirir, şimdilik sözlük biçimlerini öğren. Saati sormanın kalıbı tek: "Koliko je sati?"',
+    introEn:
+      'You need zero to ten every day: phone numbers, prices, the time. "Jedan" and "dva" later change their form with the noun; for now learn the dictionary forms. There is one set phrase for asking the time: "Koliko je sati?"',
+    examples: [
+      { serbian: 'Jedan, dva, tri, četiri, pet!', turkish: 'Bir, iki, üç, dört, beş!', english: 'One, two, three, four, five!' },
+      { serbian: 'Dva i dva su četiri.', turkish: 'İki iki daha dört eder.', english: 'Two and two make four.' },
+      { serbian: 'Koliko je sati? — Osam.', turkish: 'Saat kaç? — Sekiz.', english: 'What time is it? — Eight.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Izvini, Marko, koliko je sati?', turkish: 'Pardon Marko, saat kaç?', english: 'Sorry, Marko, what time is it?' },
+      { ...MARKO, serbian: 'Devet.', turkish: 'Dokuz.', english: 'Nine.' },
+      { ...ANA, serbian: 'Devet? Hvala! Ja idem.', turkish: 'Dokuz mu? Teşekkürler! Ben gidiyorum.', english: 'Nine? Thanks! I\'m off.' },
+      { ...MARKO, serbian: 'Ćao, vidimo se!', turkish: 'Hoşça kal, görüşürüz!', english: 'Bye, see you!' },
+    ],
+  },
+  // u3: Büyük Sayılar ve Süre (numbers 12-20)
+  u3_l2: {
+    introTr:
+      'Büyük sayılar küçüklerden kurulur: dvadeset (20), dvadeset pet (25), sto (100), hiljada (1000). Zaman birimleri sat, minut, dan, nedelja, mesec, godina; "nedelja" hem "hafta" hem "pazar" demektir. Yaş "imati" ile söylenir: "Imam dvadeset godina".',
+    introEn:
+      'Big numbers are built from small ones: dvadeset (20), dvadeset pet (25), sto (100), hiljada (1000). The units of time are sat, minut, dan, nedelja, mesec, godina; "nedelja" means both "week" and "Sunday". Age is told with "imati": "Imam dvadeset godina".',
+    examples: [
+      { serbian: 'Jedan dan, jedan sat, jedan minut.', turkish: 'Bir gün, bir saat, bir dakika.', english: 'One day, one hour, one minute.' },
+      { serbian: 'Nedelja je dobar dan.', turkish: 'Pazar güzel bir gün.', english: 'Sunday is a good day.' },
+      { serbian: 'Radim osam sati, a spavam sedam.', turkish: 'Sekiz saat çalışıyorum, yedi saat uyuyorum.', english: 'I work eight hours and sleep seven.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, koliko imaš godina?', turkish: 'Ana, kaç yaşındasın?', english: 'Ana, how old are you?' },
+      { ...ANA, serbian: 'Imam dvadeset godina. A ti?', turkish: 'Yirmi yaşındayım. Ya sen?', english: 'I\'m twenty. And you?' },
+      { ...MARKO, serbian: 'Dvadeset pet. Ja radim, a ti?', turkish: 'Yirmi beş. Ben çalışıyorum, ya sen?', english: 'Twenty-five. I work, and you?' },
+      { ...ANA, serbian: 'I ja radim, osam sati.', turkish: 'Ben de çalışıyorum, sekiz saat.', english: 'I work too, eight hours.' },
+    ],
+  },
+  // u3: Günün Bölümleri (numbers 21-30)
+  u3_l3: {
+    introTr:
+      'Zaman sözcükleri çoğunlukla cümlenin başına gelir: "Danas radim", "Sutra spavam". Planlanmış yarın için de şimdiki zaman kullanılır, gelecek zaman sonra gelecek. "Ujutru" sabahleyin, "uveče" akşamleyin demektir.',
+    introEn:
+      'Time words usually open the sentence: "Danas radim", "Sutra spavam". The present tense is also used for a planned tomorrow; the future tense comes later. "Ujutru" means in the morning, "uveče" in the evening.',
+    examples: [
+      { serbian: 'Danas radim, a sutra spavam.', turkish: 'Bugün çalışıyorum, yarın ise uyuyorum.', english: 'Today I work, and tomorrow I sleep.' },
+      { serbian: 'Ujutru radim, a uveče jedem i pijem.', turkish: 'Sabahleyin çalışıyorum, akşamleyin yiyip içiyorum.', english: 'In the morning I work, and in the evening I eat and drink.' },
+      { serbian: 'Trenutak, molim!', turkish: 'Bir dakika, lütfen!', english: 'One moment, please!' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kako si danas?', turkish: 'Ana, bugün nasılsın?', english: 'Ana, how are you today?' },
+      { ...ANA, serbian: 'Dobro, hvala. Sada radim.', turkish: 'İyiyim, teşekkürler. Şimdi çalışıyorum.', english: 'Fine, thanks. I\'m working now.' },
+      { ...MARKO, serbian: 'A uveče?', turkish: 'Ya akşam?', english: 'And in the evening?' },
+      { ...ANA, serbian: 'Uveče jedem i spavam. Sutra radim ujutru.', turkish: 'Akşam yemek yiyip uyuyorum. Yarın sabah çalışıyorum.', english: 'In the evening I eat and sleep. Tomorrow I work in the morning.' },
+      { ...MARKO, serbian: 'Dobro. Vidimo se sutra!', turkish: 'Tamam. Yarın görüşürüz!', english: 'OK. See you tomorrow!' },
+      { ...ANA, serbian: 'Vidimo se! Ćao!', turkish: 'Görüşürüz! Hoşça kal!', english: 'See you! Bye!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

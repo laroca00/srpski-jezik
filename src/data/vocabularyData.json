@@ -29,7 +29,7 @@
       "name_en": "Numbers and Time",
       "icon": "calculator-outline",
       "color": "#47586B",
-      "wordCount": 30,
+      "wordCount": 31,
       "description_tr": "Sayılar, saat, gün ve zaman ifadeleri",
       "description_en": "Numbers, the clock, days and time expressions"
     },
@@ -573,6 +573,7 @@
     { "id": "numbers_028", "serbian": "Ponoć", "turkish": "Gece yarısı", "english": "Midnight", "pronunciation": "ˈpɔnɔtɕ", "exampleSerbianFull": "Film počinje u ponoć.", "exampleTurkishFull": "Film gece yarısı başlıyor.", "exampleEnglishFull": "The film starts at midnight.", "category": "numbers", "level": "A1", "difficulty": 2, "tags": ["time", "unit"] },
     { "id": "numbers_029", "serbian": "Vreme", "turkish": "Zaman", "english": "Time", "pronunciation": "ˈvrɛmɛ", "exampleSerbianFull": "Nemam vremena danas.", "exampleTurkishFull": "Bugün zamanım yok.", "exampleEnglishFull": "I don’t have time today.", "category": "numbers", "level": "A1", "difficulty": 2, "tags": ["time", "noun"] },
     { "id": "numbers_030", "serbian": "Trenutak", "turkish": "An", "english": "Moment", "pronunciation": "ˈtrɛnutak", "exampleSerbianFull": "Sačekaj jedan trenutak.", "exampleTurkishFull": "Bir an bekle.", "exampleEnglishFull": "Wait a moment.", "category": "numbers", "level": "A1", "difficulty": 2, "tags": ["time", "noun"] },
+    { "id": "numbers_031", "serbian": "Koliko je sati?", "turkish": "Saat kaç?", "english": "What time is it?", "pronunciation": "ˈkɔlikɔ jɛ ˈsati", "exampleSerbianFull": "Marko, koliko je sati?", "exampleTurkishFull": "Marko, saat kaç?", "exampleEnglishFull": "Marko, what time is it?", "category": "numbers", "level": "A1", "difficulty": 1, "tags": ["time", "question", "phrase"] },
 
     { "id": "food_001", "serbian": "Hleb", "turkish": "Ekmek", "english": "Bread", "pronunciation": "xlɛb", "exampleSerbianFull": "Kupujem sveži hleb.", "exampleTurkishFull": "Taze ekmek alıyorum.", "exampleEnglishFull": "I am buying fresh bread.", "category": "food", "level": "A1", "difficulty": 1, "tags": ["food", "staple"] },
     { "id": "food_002", "serbian": "Voda", "turkish": "Su", "english": "Water", "pronunciation": "ˈvɔda", "exampleSerbianFull": "Molim čašu vode.", "exampleTurkishFull": "Bir bardak su rica ederim.", "exampleEnglishFull": "A glass of water, please.", "category": "food", "level": "A1", "difficulty": 1, "tags": ["drink", "basic"] },
