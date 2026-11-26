@@ -422,6 +422,18 @@ export const CONJUGATIONS: VerbConjugation[] = [
     regularity: 'regular',
     forms: { ja: 'plivam', ti: 'plivaš', on: 'pliva', mi: 'plivamo', vi: 'plivate', oni: 'plivaju' },
   },
+  {
+    // 26 Kasım (D1): sedeti / stajati ile üçlü.
+    wordId: 'verbs_041',
+    infinitive: 'Ležati',
+    turkish: 'Uzanmak, yatmak',
+    english: 'To lie (down)',
+    verbClass: 'i',
+    regularity: 'stem_change',
+    forms: { ja: 'ležim', ti: 'ležiš', on: 'leži', mi: 'ležimo', vi: 'ležite', oni: 'leže' },
+    noteTr: 'Mastarda -ati var ama şimdiki zaman -im sınıfı gibi çekilir: ležim, ležiš, leže (stajati → stojim gibi).',
+    noteEn: 'The infinitive ends in -ati, but the present tense conjugates like the -im class: ležim, ležiš, leže (like stajati → stojim).',
+  },
   // ---- 3. madde, 2. parti: "Günlük Eylemler" (actions_001-050) ----
   {
     wordId: 'actions_001',

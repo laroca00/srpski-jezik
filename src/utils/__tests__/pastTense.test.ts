@@ -52,6 +52,7 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   verbs_038: { mSg: 'stajao', fSg: 'stajala' },
   verbs_039: { mSg: 'kuvao', fSg: 'kuvala' },
   verbs_040: { mSg: 'plivao', fSg: 'plivala' },
+  verbs_041: { mSg: 'ležao', fSg: 'ležala' },
   actions_001: { mSg: 'trčao', fSg: 'trčala' },
   actions_002: { mSg: 'hodao', fSg: 'hodala' },
   actions_003: { mSg: 'šetao', fSg: 'šetala' },

@@ -94,7 +94,7 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   places_001: 'grad', places_002: 'selo', places_003: 'školu', places_004: 'posao',
   places_005: 'kancelariju', places_006: 'park', places_007: 'banku', places_008: 'poštu',
   places_009: 'kafić', places_010: 'bioskop', places_011: 'muzej', places_012: 'univerzitet',
-  places_013: 'more', places_014: 'reku',
+  places_013: 'more', places_014: 'reku', places_015: 'vrtić', places_016: 'bazen',
 
   adjectives_019: 'boju',
 

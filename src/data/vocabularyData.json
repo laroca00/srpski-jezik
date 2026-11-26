@@ -18,7 +18,7 @@
       "name_en": "Basic Verbs",
       "icon": "flash-outline",
       "color": "#9C5A3C",
-      "wordCount": 40,
+      "wordCount": 41,
       "description_tr": "En sık kullanılan A1 seviyesi fiiller",
       "description_en": "The most common A1 verbs"
     },
@@ -163,7 +163,7 @@
       "color": "#8A5A2E",
       "description_tr": "Şehirde, okulda ve işte geçen yerler",
       "description_en": "Places in town, at school and at work",
-      "wordCount": 14
+      "wordCount": 16
     },
     {
       "id": "produce",
@@ -542,6 +542,7 @@
     { "id": "verbs_038", "serbian": "Stajati", "turkish": "Ayakta durmak", "english": "To stand", "pronunciation": "ˈstajati", "exampleSerbianFull": "Stojim ispred škole.", "exampleTurkishFull": "Okulun önünde duruyorum.", "exampleEnglishFull": "I am standing in front of the school.", "category": "verbs", "level": "A1", "difficulty": 2, "tags": ["verb", "daily-life"] },
     { "id": "verbs_039", "serbian": "Kuvati", "turkish": "Yemek pişirmek", "english": "To cook", "pronunciation": "ˈkuvati", "exampleSerbianFull": "Moja majka kuva ručak.", "exampleTurkishFull": "Annem öğle yemeği pişiriyor.", "exampleEnglishFull": "My mother is cooking lunch.", "category": "verbs", "level": "A1", "difficulty": 1, "tags": ["verb", "daily-routine"] },
     { "id": "verbs_040", "serbian": "Plivati", "turkish": "Yüzmek", "english": "To swim", "pronunciation": "ˈplivati", "exampleSerbianFull": "Leti plivam u moru.", "exampleTurkishFull": "Yazın denizde yüzerim.", "exampleEnglishFull": "In summer I swim in the sea.", "category": "verbs", "level": "A1", "difficulty": 1, "tags": ["verb", "leisure"] },
+    { "id": "verbs_041", "serbian": "Ležati", "turkish": "Uzanmak, yatmak", "english": "To lie (down)", "pronunciation": "ˈlɛʒati", "exampleSerbianFull": "Mačka leži na krevetu.", "exampleTurkishFull": "Kedi yatağın üstünde yatıyor.", "exampleEnglishFull": "The cat is lying on the bed.", "category": "verbs", "level": "A1", "difficulty": 1, "tags": ["verb", "daily-life"] },
 
     { "id": "numbers_001", "serbian": "Nula", "turkish": "Sıfır", "english": "Zero", "pronunciation": "ˈnula", "exampleSerbianFull": "Rezultat je nula.", "exampleTurkishFull": "Sonuç sıfır.", "exampleEnglishFull": "The result is zero.", "category": "numbers", "level": "A1", "difficulty": 1, "tags": ["number", "cardinal"] },
     { "id": "numbers_002", "serbian": "Jedan", "turkish": "Bir", "english": "One", "pronunciation": "ˈjɛdan", "exampleSerbianFull": "Imam jedan brat.", "exampleTurkishFull": "Bir erkek kardeşim var.", "exampleEnglishFull": "I have one brother.", "category": "numbers", "level": "A1", "difficulty": 1, "tags": ["number", "cardinal"] },
@@ -812,6 +813,8 @@
     { "id": "places_012", "serbian": "Univerzitet", "turkish": "Üniversite", "english": "University", "pronunciation": "univɛrziˈtɛt", "exampleSerbianFull": "Studiram na univerzitetu u Beogradu.", "exampleTurkishFull": "Belgrad’da üniversitede okuyorum.", "exampleEnglishFull": "I study at the university in Belgrade.", "category": "places", "level": "A1", "difficulty": 2, "tags": ["noun", "place", "study"] },
     { "id": "places_013", "serbian": "More", "turkish": "Deniz", "english": "Sea", "pronunciation": "ˈmɔrɛ", "exampleSerbianFull": "More je toplo u avgustu.", "exampleTurkishFull": "Ağustosta deniz sıcak.", "exampleEnglishFull": "The sea is warm in August.", "category": "places", "level": "A1", "difficulty": 1, "tags": ["noun", "place"] },
     { "id": "places_014", "serbian": "Reka", "turkish": "Nehir", "english": "River", "pronunciation": "ˈrɛka", "exampleSerbianFull": "Dunav je velika reka.", "exampleTurkishFull": "Tuna büyük bir nehir.", "exampleEnglishFull": "The Danube is a big river.", "category": "places", "level": "A1", "difficulty": 1, "tags": ["noun", "place"] },
+    { "id": "places_015", "serbian": "Vrtić", "turkish": "Anaokulu", "english": "Kindergarten", "pronunciation": "ˈʋrtitɕ", "exampleSerbianFull": "Sin ide u vrtić.", "exampleTurkishFull": "Oğlum anaokuluna gidiyor.", "exampleEnglishFull": "My son goes to kindergarten.", "category": "places", "level": "A1", "difficulty": 1, "tags": ["noun", "place"] },
+    { "id": "places_016", "serbian": "Bazen", "turkish": "Havuz", "english": "Swimming pool", "pronunciation": "ˈbazɛn", "exampleSerbianFull": "Bazen je zatvoren nedeljom.", "exampleTurkishFull": "Havuz pazar günleri kapalı.", "exampleEnglishFull": "The pool is closed on Sundays.", "category": "places", "level": "A1", "difficulty": 1, "tags": ["noun", "place"] },
 
     { "id": "produce_001", "serbian": "Kruška", "turkish": "Armut", "english": "Pear", "pronunciation": "ˈkruʃka", "exampleSerbianFull": "Ova kruška je slatka.", "exampleTurkishFull": "Bu armut tatlı.", "exampleEnglishFull": "This pear is sweet.", "category": "produce", "level": "A1", "difficulty": 1, "tags": ["noun", "food", "fruit"] },
     { "id": "produce_002", "serbian": "Šljiva", "turkish": "Erik", "english": "Plum", "pronunciation": "ˈʃʎiva", "exampleSerbianFull": "Šljiva raste u Srbiji.", "exampleTurkishFull": "Erik Sırbistan’da yetişir.", "exampleEnglishFull": "The plum grows in Serbia.", "category": "produce", "level": "A1", "difficulty": 1, "tags": ["noun", "food", "fruit"] },

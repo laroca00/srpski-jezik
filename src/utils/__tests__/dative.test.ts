@@ -77,7 +77,7 @@ const TRUTH: Record<string, string> = {
 
   places_001: 'gradu', places_002: 'selu', places_003: 'školi', places_004: 'poslu', places_005: 'kancelariji',
   places_006: 'parku', places_007: 'banci', places_008: 'pošti', places_009: 'kafiću', places_010: 'bioskopu',
-  places_011: 'muzeju', places_012: 'univerzitetu', places_013: 'moru', places_014: 'reci',
+  places_011: 'muzeju', places_012: 'univerzitetu', places_013: 'moru', places_014: 'reci', places_015: 'vrtiću', places_016: 'bazenu',
 
   produce_001: 'krušci', produce_002: 'šljivi', produce_003: 'breskvi', produce_004: 'kajsiji', produce_005: 'trešnji',
   produce_006: 'višnji', produce_007: 'jagodi', produce_008: 'malini', produce_009: 'grožđu', produce_010: 'lubenici',

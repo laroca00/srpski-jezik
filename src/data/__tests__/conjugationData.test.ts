@@ -51,6 +51,7 @@ describe('fiil çekimi (şimdiki zaman)', () => {
       ['verbs_030', 'uzmem', 'uzmu'], // Uzeti — gövdeye -m- girer
       ['verbs_034', 'putujem', 'putuju'], // Putovati — -ovati → -uj-
       ['verbs_038', 'stojim', 'stoje'], // Stajati
+      ['verbs_041', 'ležim', 'leže'], // Ležati
       ['actions_001', 'trčim', 'trče'], // Trčati — -ati ama -im sınıfı
       ['actions_006', 'ustajem', 'ustaju'], // Ustajati
       ['actions_009', 'perem', 'peru'], // Prati — gövde per-

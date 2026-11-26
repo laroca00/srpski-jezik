@@ -16,7 +16,7 @@ const FUSED_JA: Record<string, string> = {
   'Igrati se': 'igraću se', Doći: 'doći ću', 'Videti se': 'videću se', Želeti: 'želeću', Moći: 'moći ću',
   Praviti: 'praviću', Hteti: 'hteću', Morati: 'moraću', Reći: 'reći ću', Dati: 'daću', Uzeti: 'uzeću',
   Pitati: 'pitaću', Čekati: 'čekaću', Misliti: 'misliću', Putovati: 'putovaću', Otvoriti: 'otvoriću',
-  Zatvoriti: 'zatvoriću', Sedeti: 'sedeću', Stajati: 'stajaću', Kuvati: 'kuvaću', Plivati: 'plivaću',
+  Zatvoriti: 'zatvoriću', Sedeti: 'sedeću', Stajati: 'stajaću', Kuvati: 'kuvaću', Plivati: 'plivaću', Ležati: 'ležaću',
   Trčati: 'trčaću', Hodati: 'hodaću', Šetati: 'šetaću', Voziti: 'voziću', Leteti: 'leteću', Ustajati: 'ustajaću',
   'Oblačiti se': 'oblačiću se', 'Tuširati se': 'tuširaću se', Prati: 'praću', Čistiti: 'čistiću',
   Pomagati: 'pomagaću', Plaćati: 'plaćaću', Prodavati: 'prodavaću', Nositi: 'nosiću', Tražiti: 'tražiću',

@@ -43,7 +43,7 @@ const TRUTH: Record<string, Gender> = {
 
   places_001: 'm', places_002: 'n', places_003: 'f', places_004: 'm', places_005: 'f',
   places_006: 'm', places_007: 'f', places_008: 'f', places_009: 'm', places_010: 'm',
-  places_011: 'm', places_012: 'm', places_013: 'n', places_014: 'f',
+  places_011: 'm', places_012: 'm', places_013: 'n', places_014: 'f', places_015: 'm', places_016: 'm',
 
   adjectives_019: 'f',
 
@@ -250,8 +250,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('850 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(850);
+    it('852 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(852);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -265,7 +265,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(820);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(822);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

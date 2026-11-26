@@ -100,6 +100,7 @@ const STEM_NOT_IN_EXAMPLE = new Set([
   // fiiller: gövde mastardan farklı
   "verbs_003", "verbs_004", "verbs_005", "verbs_008", "verbs_009", "verbs_015", "verbs_016", "verbs_019", "verbs_021",
   "verbs_023", "verbs_024", "verbs_026", "verbs_028", "verbs_029", "verbs_030", "verbs_034", "verbs_037", "verbs_038",
+  "verbs_041", // ležati → ležim (26 Kasım, D1)
   "actions_001", "actions_009", "actions_011", "actions_016", "actions_018", "actions_021", "actions_024", "actions_031",
   "actions_033", "actions_034", "actions_037", "actions_042", "actions_044", "moreverbs_015", "moreverbs_026",
   "moreverbs_034", "moreverbs_047", "errands_039", "feelings_037",

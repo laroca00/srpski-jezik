@@ -647,6 +647,85 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Hvala! Koliko košta?', turkish: 'Teşekkürler! Kaç para?', english: 'Thank you! How much is it?' },
     ],
   },
+  // u10: Şehir, Okul, İş (places 1-7, 15)
+  u10_l1: {
+    introTr:
+      'Bu derste şehrin ve günlük hayatın yerleri var: okul, iş, ofis, banka. "Gde je...?" ile yerini sorar, "levo", "desno" ya da "tamo" ile cevaplarsın. "Posao" hem "iş" hem "işyeri" demektir.',
+    introEn:
+      'This lesson has the places of the city and of daily life: school, work, office, bank. You ask where they are with "Gde je...?" and answer with "levo", "desno" or "tamo". "Posao" means both "job" and "workplace".',
+    examples: [
+      { serbian: 'Gde je banka? — Tamo, levo.', turkish: 'Banka nerede? — Orada, solda.', english: 'Where is the bank? — Over there, on the left.' },
+      { serbian: 'Grad je veliki, a selo je malo.', turkish: 'Şehir büyük, köy ise küçük.', english: 'The city is big, and the village is small.' },
+      { serbian: 'Ovo je škola, a ovo je vrtić.', turkish: 'Bu okul, bu da anaokulu.', english: 'This is the school, and this is the kindergarten.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Izvinite, gde je vrtić?', turkish: 'Affedersiniz, anaokulu nerede?', english: 'Excuse me, where is the kindergarten?' },
+      { ...PASSERBY, serbian: 'Vrtić? Tamo, desno. Park je levo.', turkish: 'Anaokulu mu? Orada, sağda. Park ise solda.', english: 'The kindergarten? Over there, on the right. The park is on the left.' },
+      { ...ANA, serbian: 'A banka? Banka je ovde?', turkish: 'Ya banka? Banka burada mı?', english: 'And the bank? Is the bank here?' },
+      { ...PASSERBY, serbian: 'Da, banka je ovde, a škola je tamo.', turkish: 'Evet, banka burada, okul ise orada.', english: 'Yes, the bank is here, and the school is over there.' },
+      { ...ANA, serbian: 'Hvala! Grad je veliki.', turkish: 'Teşekkürler! Şehir büyükmüş.', english: 'Thank you! The city is big.' },
+      { ...PASSERBY, serbian: 'Nema na čemu!', turkish: 'Bir şey değil!', english: 'You\'re welcome!' },
+    ],
+  },
+  // u10: Gezilecek Yerler (places 8-14, 16)
+  u10_l2: {
+    introTr:
+      'Boş zamanın yerleri: kafe, sinema, müze, havuz. "More" ve "reka" sudur; Sırbistan\'ın denizi yoktur ama büyük nehirleri vardır. Bu yerlere gitmeyi ("u" + akuzatif) lokativ dersinde öğreneceksin.',
+    introEn:
+      'Places for free time: café, cinema, museum, pool. "More" and "reka" are water: Serbia has no sea, but it has big rivers. Going to these places ("u" + accusative) comes in the locative lesson.',
+    examples: [
+      { serbian: 'Kafić je mali, ali lep.', turkish: 'Kafe küçük ama güzel.', english: 'The café is small, but nice.' },
+      { serbian: 'Muzej je ovde, a bioskop je tamo.', turkish: 'Müze burada, sinema ise orada.', english: 'The museum is here, and the cinema is over there.' },
+      { serbian: 'Volim more, a Marko voli bazen.', turkish: 'Ben denizi severim, Marko ise havuzu.', english: 'I love the sea, and Marko loves the pool.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, voliš more?', turkish: 'Ana, denizi sever misin?', english: 'Ana, do you like the sea?' },
+      { ...ANA, serbian: 'Volim more i reku.', turkish: 'Denizi de nehri de severim.', english: 'I love the sea and the river.' },
+      { ...MARKO, serbian: 'Ja volim bazen. Bazen je ovde, levo.', turkish: 'Ben havuzu severim. Havuz burada, solda.', english: 'I like the pool. The pool is here, on the left.' },
+      { ...ANA, serbian: 'A kafić? Gde je kafić?', turkish: 'Ya kafe? Kafe nerede?', english: 'And a café? Where is the café?' },
+      { ...MARKO, serbian: 'Kafić je tamo. Kafa je dobra!', turkish: 'Kafe orada. Kahvesi güzel!', english: 'The café is over there. The coffee is good!' },
+      { ...ANA, serbian: 'Može kafa!', turkish: 'Kahve olur!', english: 'Coffee it is!' },
+    ],
+  },
+  // u10: Sık Kullanılan Fiiller (verbs 26-33)
+  u10_l3: {
+    introTr:
+      'Bu fiiller konuşmanın iskeletidir. "Hteti" ve "morati" ikinci bir fiil alır: "Hoću da idem", "Moram da radim". "Hteti" düzensizdir: hoću, hoćeš, hoće.',
+    introEn:
+      'These verbs are the backbone of conversation. "Hteti" and "morati" take a second verb: "Hoću da idem", "Moram da radim". "Hteti" is irregular: hoću, hoćeš, hoće.',
+    examples: [
+      { serbian: 'Moram da radim danas.', turkish: 'Bugün çalışmam lazım.', english: 'I have to work today.' },
+      { serbian: 'Čekam autobus.', turkish: 'Otobüsü bekliyorum.', english: 'I\'m waiting for the bus.' },
+      { serbian: 'Mislim da je ovo dobro.', turkish: 'Bence bu iyi.', english: 'I think this is good.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, hoćeš kafu?', turkish: 'Marko, kahve ister misin?', english: 'Marko, do you want coffee?' },
+      { ...MARKO, serbian: 'Hoću, hvala! Ali moram da idem.', turkish: 'İsterim, teşekkürler! Ama gitmem lazım.', english: 'I do, thanks! But I have to go.' },
+      { ...ANA, serbian: 'Zašto?', turkish: 'Neden?', english: 'Why?' },
+      { ...MARKO, serbian: 'Sestra čeka autobus, a ja imam kartu.', turkish: 'Kız kardeşim otobüs bekliyor, bilet de bende.', english: 'My sister is waiting for the bus, and I have the ticket.' },
+      { ...ANA, serbian: 'Dobro! Mislim da je autobus tamo.', turkish: 'Tamam! Bence otobüs orada.', english: 'OK! I think the bus is over there.' },
+      { ...MARKO, serbian: 'Hvala, Ana! Ćao!', turkish: 'Teşekkürler, Ana! Hoşça kal!', english: 'Thanks, Ana! Bye!' },
+    ],
+  },
+  // u10: Evde ve Yolda (verbs 34-41)
+  u10_l4: {
+    introTr:
+      '"Sedeti", "stajati" ve "ležati" bir durumu anlatır: oturmak, ayakta durmak, uzanmak. "Stajati" ve "ležati" -ati ile bitse de -im sınıfı gibi çekilir: stojim, ležim. "Putovati" -uje- alır: putujem, putuješ.',
+    introEn:
+      '"Sedeti", "stajati" and "ležati" describe a position: sitting, standing, lying. Although "stajati" and "ležati" end in -ati, they conjugate like the -im class: stojim, ležim. "Putovati" takes -uje-: putujem, putuješ.',
+    examples: [
+      { serbian: 'Deda sedi, a baka stoji.', turkish: 'Büyükbaba oturuyor, büyükanne ise ayakta.', english: 'Grandpa is sitting, and grandma is standing.' },
+      { serbian: 'Marko mnogo putuje.', turkish: 'Marko çok seyahat eder.', english: 'Marko travels a lot.' },
+      { serbian: 'Marko je otvorio prozor.', turkish: 'Marko pencereyi açtı.', english: 'Marko opened the window.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta radiš?', turkish: 'Ana, ne yapıyorsun?', english: 'Ana, what are you doing?' },
+      { ...ANA, serbian: 'Ležim. Umorna sam.', turkish: 'Uzanıyorum. Yorgunum.', english: 'I\'m lying down. I\'m tired.' },
+      { ...MARKO, serbian: 'Ja kuvam supu. Hoćeš supu?', turkish: 'Ben çorba pişiriyorum. Çorba ister misin?', english: 'I\'m cooking soup. Do you want some soup?' },
+      { ...ANA, serbian: 'Hoću! A sutra? Plivamo?', turkish: 'İsterim! Peki yarın? Yüzüyor muyuz?', english: 'Yes! And tomorrow? Are we swimming?' },
+      { ...MARKO, serbian: 'Može! Ujutru plivamo, a uveče kuvam.', turkish: 'Olur! Sabah yüzeriz, akşam da ben yemek pişiririm.', english: 'Sure! We swim in the morning, and in the evening I cook.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

@@ -57,7 +57,7 @@ const TRUTH: Record<string, string> = {
 
   places_001: 'grada', places_002: 'sela', places_003: 'škole', places_004: 'posla', places_005: 'kancelarije',
   places_006: 'parka', places_007: 'banke', places_008: 'pošte', places_009: 'kafića', places_010: 'bioskopa',
-  places_011: 'muzeja', places_012: 'univerziteta', places_013: 'mora', places_014: 'reke',
+  places_011: 'muzeja', places_012: 'univerziteta', places_013: 'mora', places_014: 'reke', places_015: 'vrtića', places_016: 'bazena',
 
   adjectives_019: 'boje',
 

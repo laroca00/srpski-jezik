@@ -658,7 +658,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Şehir, köy, okul, iş, ofis, park, banka.',
         descriptionEn: 'City, village, school, work, office, park, bank.',
         kind: 'vocabulary',
-        wordIds: range('places', 1, 7),
+        // 26 Kasım (D1): vrtić eklendi (ders 7 kelimeydi).
+        wordIds: [...range('places', 1, 7), 'places_015'],
       },
       {
         id: 'u10_l2',
@@ -667,7 +668,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Postane, kafe, sinema, müze, üniversite, deniz, nehir.',
         descriptionEn: 'Post office, cafe, cinema, museum, university, sea, river.',
         kind: 'vocabulary',
-        wordIds: range('places', 8, 14),
+        // 26 Kasım (D1): bazen eklendi (ders 7 kelimeydi).
+        wordIds: [...range('places', 8, 14), 'places_016'],
       },
       {
         id: 'u10_l3',
@@ -685,7 +687,8 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Seyahat etmek, açmak, kapatmak, oturmak, durmak, pişirmek, yüzmek.',
         descriptionEn: 'To travel, to open, to close, to sit, to stand, to cook, to swim.',
         kind: 'vocabulary',
-        wordIds: range('verbs', 34, 40),
+        // 26 Kasım (D1): ležati eklendi (ders 7 kelimeydi; sedeti / stajati / ležati üçlüsü).
+        wordIds: range('verbs', 34, 41),
       },
       storyLesson('u10_story', 's_new_city', ['places_001', 'places_006', 'places_007', 'places_009', 'places_011', 'places_014', 'verbs_032', 'verbs_033', 'verbs_034', 'verbs_037', 'adjectives_002']),
       {
@@ -695,7 +698,7 @@ const UNIT_SPECS: UnitSpec[] = [
         descriptionTr: 'Yerler ve yeni fiiller karışık sorularla.',
         descriptionEn: 'Places and the new verbs, mixed together.',
         kind: 'review',
-        wordIds: [...range('places', 1, 14), ...range('verbs', 26, 40)],
+        wordIds: [...range('places', 1, 16), ...range('verbs', 26, 41)],
       },
     ],
   },
