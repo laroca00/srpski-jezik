@@ -426,8 +426,8 @@ export const CONJUGATIONS: VerbConjugation[] = [
     // 26 Kasım (D1): sedeti / stajati ile üçlü.
     wordId: 'verbs_041',
     infinitive: 'Ležati',
-    turkish: 'Uzanmak, yatmak',
-    english: 'To lie (down)',
+    turkish: 'Yatmak (yatar durumda olmak)',
+    english: 'To lie, to be lying down',
     verbClass: 'i',
     regularity: 'stem_change',
     forms: { ja: 'ležim', ti: 'ležiš', on: 'leži', mi: 'ležimo', vi: 'ležite', oni: 'leže' },

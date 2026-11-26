@@ -208,7 +208,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
     ],
     dialogue: [
       { ...ANA, serbian: 'Marko, jedeš meso?', turkish: 'Marko, et yer misin?', english: 'Marko, do you eat meat?' },
-      { ...MARKO, serbian: 'Ne. Jedem povrće, sir i jaje. A ti?', turkish: 'Hayır. Sebze, peynir ve yumurta yerim. Ya sen?', english: 'No. I eat vegetables, cheese and eggs. And you?' },
+      { ...MARKO, serbian: 'Ne. Jedem povrće, sir i jaje. A ti?', turkish: 'Hayır. Sebze, peynir ve bir yumurta yiyorum. Ya sen?', english: 'No. I\'m having vegetables, cheese and an egg. And you?' },
       { ...ANA, serbian: 'Ja jedem meso i krompir.', turkish: 'Ben et ve patates yiyorum.', english: 'I\'m having meat and potatoes.' },
       { ...MARKO, serbian: 'Svinjetina?', turkish: 'Domuz eti mi?', english: 'Pork?' },
       { ...ANA, serbian: 'Ne, govedina!', turkish: 'Hayır, sığır eti!', english: 'No, beef!' },
@@ -711,7 +711,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
   // u10: Evde ve Yolda (verbs 34-41)
   u10_l4: {
     introTr:
-      '"Sedeti", "stajati" ve "ležati" bir durumu anlatır: oturmak, ayakta durmak, uzanmak. "Stajati" ve "ležati" -ati ile bitse de -im sınıfı gibi çekilir: stojim, ležim. "Putovati" -uje- alır: putujem, putuješ.',
+      '"Sedeti", "stajati" ve "ležati" bir durumu anlatır: oturmak, ayakta durmak, yatmak. "Stajati" ve "ležati" -ati ile bitse de -im sınıfı gibi çekilir: stojim, ležim. "Putovati" -uje- alır: putujem, putuješ.',
     introEn:
       '"Sedeti", "stajati" and "ležati" describe a position: sitting, standing, lying. Although "stajati" and "ležati" end in -ati, they conjugate like the -im class: stojim, ležim. "Putovati" takes -uje-: putujem, putuješ.',
     examples: [
@@ -721,7 +721,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
     ],
     dialogue: [
       { ...MARKO, serbian: 'Ana, šta radiš?', turkish: 'Ana, ne yapıyorsun?', english: 'Ana, what are you doing?' },
-      { ...ANA, serbian: 'Ležim. Umorna sam.', turkish: 'Uzanıyorum. Yorgunum.', english: 'I\'m lying down. I\'m tired.' },
+      { ...ANA, serbian: 'Ležim. Umorna sam.', turkish: 'Yatıyorum. Yorgunum.', english: 'I\'m lying down. I\'m tired.' },
       { ...MARKO, serbian: 'Ja kuvam supu. Hoćeš supu?', turkish: 'Ben çorba pişiriyorum. Çorba ister misin?', english: 'I\'m cooking soup. Do you want some soup?' },
       { ...ANA, serbian: 'Hoću! A sutra? Plivamo?', turkish: 'İsterim! Peki yarın? Yüzüyor muyuz?', english: 'Yes! And tomorrow? Are we swimming?' },
       { ...MARKO, serbian: 'Može! Ujutru plivamo, a uveče kuvam.', turkish: 'Olur! Sabah yüzeriz, akşam da ben yemek pişiririm.', english: 'Sure! We swim in the morning, and in the evening I cook.' },
@@ -781,7 +781,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Marko, kuvaš danas?', turkish: 'Marko, bugün yemek pişiriyor musun?', english: 'Marko, are you cooking today?' },
       { ...MARKO, serbian: 'Da! Kuvam supu. Imam šargarepu i krompir.', turkish: 'Evet! Çorba pişiriyorum. Havucum ve patatesim var.', english: 'Yes! I\'m making soup. I have carrots and potatoes.' },
       { ...ANA, serbian: 'A papriku?', turkish: 'Ya biber?', english: 'And a pepper?' },
-      { ...MARKO, serbian: 'Paprika? Skupo je. Ali imam tikvicu.', turkish: 'Biber mi? Pahalı. Ama kabağım var.', english: 'Peppers? Too expensive. But I have a courgette.' },
+      { ...MARKO, serbian: 'Paprika? Skupo je. Ali imam tikvicu.', turkish: 'Biber mi? Pahalı. Ama kabağım var.', english: 'Peppers? They\'re expensive. But I have a courgette.' },
       { ...ANA, serbian: 'Dobro! Ja kupujem karfiol.', turkish: 'Güzel! Ben de karnabahar alıyorum.', english: 'Great! I\'ll buy cauliflower.' },
     ],
   },
@@ -1028,9 +1028,9 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
   // u47: Günaydın! (routine: uyanmak, çalar saat, sıralama)
   u47_l1: {
     introTr:
-      'Sabah iki fiil karışmasın: buditi se kendin uyanmaktır, probuditi birini uyandırmak (Probudi me u sedam). Sırayı prvo (önce), pa / onda (sonra) ve čim (... yapar yapmaz) kurar: Čim se probudim, umivam se. Tačno saatin tam olduğunu söyler: tačno u sedam.',
+      'Sabah şu ayrım karışmasın: se ile kendin uyanırsın (budim se, probudim se), se olmadan birini uyandırırsın (Probudi me u sedam). Sırayı prvo (önce), pa / onda (sonra) ve čim (... yapar yapmaz) kurar: Čim se probudim, umivam se. Tačno saatin tam olduğunu söyler: tačno u sedam.',
     introEn:
-      'Keep two morning verbs apart: buditi se is waking up yourself, probuditi is waking someone else (Probudi me u sedam). The order of things comes with prvo (first), pa / onda (then) and čim (as soon as): Čim se probudim, umivam se. Tačno says the time is sharp: tačno u sedam.',
+      'Keep one morning difference apart: with se you wake up yourself (budim se, probudim se), without se you wake someone else (Probudi me u sedam). The order of things comes with prvo (first), pa / onda (then) and čim (as soon as): Čim se probudim, umivam se. Tačno says the time is sharp: tačno u sedam.',
     examples: [
       { serbian: 'Budilnik zvoni tačno u sedam.', turkish: 'Çalar saat tam yedide çalıyor.', english: 'The alarm clock rings at seven sharp.' },
       { serbian: 'Čim se probudim, umivam se.', turkish: 'Uyanır uyanmaz yüzümü yıkarım.', english: 'As soon as I wake up, I wash my face.' },
@@ -1041,7 +1041,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Koliko je sati?', turkish: 'Saat kaç?', english: 'What time is it?' },
       { ...ANA, serbian: 'Tačno sedam. Ti si podesio budilnik.', turkish: 'Tam yedi. Çalar saati sen kurdun.', english: 'Seven sharp. You set the alarm.' },
       { ...MARKO, serbian: 'Probudi me za deset minuta!', turkish: 'Beni on dakika sonra uyandır!', english: 'Wake me up in ten minutes!' },
-      { ...ANA, serbian: 'Ne može. Prepodne idemo kod bake.', turkish: 'Olmaz. Öğleden önce babaanneye gidiyoruz.', english: 'No way. Before noon we are going to Grandma\'s.' },
+      { ...ANA, serbian: 'Ne može. Prepodne idemo kod bake.', turkish: 'Olmaz. Öğleden önce büyükanneye gidiyoruz.', english: 'No way. Before noon we are going to Grandma\'s.' },
       { ...MARKO, serbian: 'Dobro, dobro. Prvo kafa!', turkish: 'Tamam, tamam. Önce kahve!', english: 'All right, all right. Coffee first!' },
     ],
   },
@@ -1078,7 +1078,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
     ],
     dialogue: [
       { ...ANA, serbian: 'Marko, da li se spremaš?', turkish: 'Marko, hazırlanıyor musun?', english: 'Marko, are you getting ready?' },
-      { ...MARKO, serbian: 'Da, samo se obujem.', turkish: 'Evet, ayakkabılarımı giyiyorum, o kadar.', english: 'Yes, I am just putting on my shoes.' },
+      { ...MARKO, serbian: 'Da, samo da se obujem.', turkish: 'Evet, bir ayakkabılarımı giyeyim.', english: 'Yes, just let me put on my shoes.' },
       { ...ANA, serbian: 'Da li si hranio mačku?', turkish: 'Kediyi besledin mi?', english: 'Did you feed the cat?' },
       { ...MARKO, serbian: 'Da. I zaključao sam prozor.', turkish: 'Evet. Pencereyi de kilitledim.', english: 'Yes. And I locked the window.' },
       { ...ANA, serbian: 'Dobro. A raspored danas?', turkish: 'İyi. Peki bugünkü program?', english: 'Good. And today\'s schedule?' },
