@@ -38,6 +38,9 @@ export interface LessonIntro {
 const ANA = { speakerTr: 'Ana', speakerEn: 'Ana' };
 const MARKO = { speakerTr: 'Marko', speakerEn: 'Marko' };
 const WAITER = { speakerTr: 'Garson', speakerEn: 'Waiter' };
+const DOCTOR = { speakerTr: 'Doktor', speakerEn: 'Doctor' };
+const SELLER = { speakerTr: 'Satıcı', speakerEn: 'Seller' };
+const PASSERBY = { speakerTr: 'Yoldan geçen', speakerEn: 'Passer-by' };
 
 const LESSON_INTROS: Record<string, LessonIntro> = {
   // u1: Merhaba ve Hoşça Kal (greetings 1-8)
@@ -325,6 +328,86 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Može!', turkish: 'Olur!', english: 'Sure!' },
       { ...MARKO, serbian: 'Vidimo se sutra!', turkish: 'Yarın görüşürüz!', english: 'See you tomorrow!' },
       { ...ANA, serbian: 'Vidimo se!', turkish: 'Görüşürüz!', english: 'See you!' },
+    ],
+  },
+  // u7: Restoranda (restaurant 1-12)
+  u7_l1: {
+    introTr:
+      'Restoranda en çok bu kelimeler gerekir: menü, hesap, bahşiş. Garsona "Izvinite!" diye seslenir, istediğini isim ve "molim" ile söylersin: "Jelovnik, molim." Hesap için de "Račun, molim." yeter.',
+    introEn:
+      'At a restaurant you mostly need these words: menu, bill, tip. You call the waiter with "Izvinite!" and ask for things with the noun and "molim": "Jelovnik, molim." For the bill, "Račun, molim." is enough.',
+    examples: [
+      { serbian: 'Izvinite! Jelovnik, molim.', turkish: 'Affedersiniz! Menü, lütfen.', english: 'Excuse me! The menu, please.' },
+      { serbian: 'Predjelo je supa, a glavno jelo riba.', turkish: 'Başlangıç çorba, ana yemek ise balık.', english: 'The starter is soup, and the main course is fish.' },
+      { serbian: 'Ja sam vegetarijanac. Imate povrće?', turkish: 'Ben vejetaryenim. Sebze var mı?', english: 'I\'m a vegetarian. Do you have vegetables?' },
+    ],
+    dialogue: [
+      { ...WAITER, serbian: 'Dobar dan! Izvolite jelovnik.', turkish: 'İyi günler! Buyurun menü.', english: 'Good afternoon! Here is the menu.' },
+      { ...ANA, serbian: 'Hvala. Imate preporuku?', turkish: 'Teşekkürler. Bir tavsiyeniz var mı?', english: 'Thank you. Do you have a recommendation?' },
+      { ...WAITER, serbian: 'Riba i krompir. Ukusno!', turkish: 'Balık ve patates. Çok lezzetli!', english: 'Fish and potatoes. Delicious!' },
+      { ...ANA, serbian: 'Dobro, riba. I voda, molim.', turkish: 'Tamam, balık. Bir de su, lütfen.', english: 'OK, the fish. And water, please.' },
+      { ...WAITER, serbian: 'Izvolite! A dezert?', turkish: 'Buyurun! Tatlı?', english: 'Here you are! And dessert?' },
+      { ...ANA, serbian: 'Ne, hvala. Račun, molim.', turkish: 'Hayır, teşekkürler. Hesap, lütfen.', english: 'No, thanks. The bill, please.' },
+    ],
+  },
+  // u7: Doktorda (health 1-12)
+  u7_l2: {
+    introTr:
+      'Doktorda ve eczanede derdini kısa cümlelerle anlatırsın. "Boli me glava" kalıp bir sözdür: "başım ağrıyor". "Bolestan" sıfattır, erkek "Bolestan sam" der; kadının söyleyişi sıfat uyumu dersinde gelecek.',
+    introEn:
+      'At the doctor\'s and the pharmacy you explain the problem in short sentences. "Boli me glava" is a set phrase: "I have a headache". "Bolestan" is an adjective, a man says "Bolestan sam"; what a woman says comes in the adjective agreement lesson.',
+    examples: [
+      { serbian: 'Marko je bolestan.', turkish: 'Marko hasta.', english: 'Marko is sick.' },
+      { serbian: 'Boli me glava. Imam temperaturu.', turkish: 'Başım ağrıyor. Ateşim var.', english: 'I have a headache. I have a fever.' },
+      { serbian: 'Imate recept? — Imam.', turkish: 'Reçeteniz var mı? — Var.', english: 'Do you have a prescription? — I do.' },
+    ],
+    dialogue: [
+      { ...DOCTOR, serbian: 'Dobar dan! Izvolite.', turkish: 'İyi günler! Buyurun.', english: 'Good afternoon! Come in.' },
+      { ...MARKO, serbian: 'Dobar dan. Boli me glava.', turkish: 'İyi günler. Başım ağrıyor.', english: 'Good afternoon. I have a headache.' },
+      { ...DOCTOR, serbian: 'Imate temperaturu?', turkish: 'Ateşiniz var mı?', english: 'Do you have a fever?' },
+      { ...MARKO, serbian: 'Da. Bolestan sam.', turkish: 'Evet. Hastayım.', english: 'Yes. I\'m sick.' },
+      { ...DOCTOR, serbian: 'Izvolite recept.', turkish: 'Buyurun reçete.', english: 'Here is the prescription.' },
+      { ...MARKO, serbian: 'Hvala. Doviđenja!', turkish: 'Teşekkürler. Hoşça kalın!', english: 'Thank you. Goodbye!' },
+    ],
+  },
+  // u7: Alışveriş (shopping 1-12)
+  u7_l3: {
+    introTr:
+      'Fiyat sormanın en kısa yolu "Koliko košta?" sorusudur; neyi sorduğunu sona eklersin: "Koliko košta sir?" diye. "Skupo" ve "jeftino" tek başına da kullanılır, örneğin "Skupo je!" Kasada kartla ("kartica") ya da nakit ("gotovina") ödersin.',
+    introEn:
+      'The shortest way to ask a price is "Koliko košta?"; you add the thing at the end, as in "Koliko košta sir?" for the cheese. "Skupo" and "jeftino" also work on their own, for example "Skupo je!" At the checkout you pay by card ("kartica") or in cash ("gotovina").',
+    examples: [
+      { serbian: 'Koliko košta sir?', turkish: 'Peynir kaç para?', english: 'How much is the cheese?' },
+      { serbian: 'Ovo je skupo! Imate popust?', turkish: 'Bu pahalı! İndirim var mı?', english: 'This is expensive! Is there a discount?' },
+      { serbian: 'Imam gotovinu, a Marko ima karticu.', turkish: 'Bende nakit var, Marko\'da ise kart.', english: 'I have cash, and Marko has a card.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Dobar dan! Koliko košta sir?', turkish: 'İyi günler! Peynir kaç para?', english: 'Good afternoon! How much is the cheese?' },
+      { ...SELLER, serbian: 'Danas je jeftino. Imamo popust!', turkish: 'Bugün ucuz. İndirimimiz var!', english: 'It\'s cheap today. We have a discount!' },
+      { ...ANA, serbian: 'Dobro. I kesa, molim.', turkish: 'Tamam. Bir de poşet, lütfen.', english: 'OK. And a bag, please.' },
+      { ...SELLER, serbian: 'Izvolite. Kartica?', turkish: 'Buyurun. Kartla mı?', english: 'Here you are. By card?' },
+      { ...ANA, serbian: 'Ne, gotovina. Izvolite.', turkish: 'Hayır, nakit. Buyurun.', english: 'No, cash. Here you are.' },
+      { ...SELLER, serbian: 'Hvala! Prijatno!', turkish: 'Teşekkürler! İyi günler!', english: 'Thank you! Have a nice day!' },
+    ],
+  },
+  // u7: Yol ve Ulaşım (travel 1-12)
+  u7_l4: {
+    introTr:
+      'Yol sormak için "Gde je...?" kalıbı yeter: "Gde je stanica?" Cevapta "levo" (solda), "desno" (sağda) ve "pravo" (düz) duyarsın. Bilet "karta"dır; gişede "Karta, molim." dersin.',
+    introEn:
+      'To ask the way, "Gde je...?" is enough: "Gde je stanica?" In the answer you hear "levo" (on the left), "desno" (on the right) and "pravo" (straight ahead). A ticket is "karta"; at the counter you say "Karta, molim."',
+    examples: [
+      { serbian: 'Izvinite, gde je stanica?', turkish: 'Affedersiniz, istasyon nerede?', english: 'Excuse me, where is the station?' },
+      { serbian: 'Hotel je levo, a stanica desno.', turkish: 'Otel solda, istasyon ise sağda.', english: 'The hotel is on the left, and the station on the right.' },
+      { serbian: 'Imam kartu i mapu.', turkish: 'Biletim ve haritam var.', english: 'I have a ticket and a map.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Izvinite! Gde je hotel?', turkish: 'Affedersiniz! Otel nerede?', english: 'Excuse me! Where is the hotel?' },
+      { ...PASSERBY, serbian: 'Hotel je levo.', turkish: 'Otel solda.', english: 'The hotel is on the left.' },
+      { ...ANA, serbian: 'A gde je stanica?', turkish: 'Peki istasyon nerede?', english: 'And where is the station?' },
+      { ...PASSERBY, serbian: 'Stanica je desno. Imate mapu?', turkish: 'İstasyon sağda. Haritanız var mı?', english: 'The station is on the right. Do you have a map?' },
+      { ...ANA, serbian: 'Imam. Hvala!', turkish: 'Var. Teşekkürler!', english: 'I do. Thank you!' },
+      { ...PASSERBY, serbian: 'Nema na čemu!', turkish: 'Bir şey değil!', english: 'You\'re welcome!' },
     ],
   },
 };
