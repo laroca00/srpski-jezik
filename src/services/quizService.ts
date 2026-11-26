@@ -1778,7 +1778,17 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     Accusative: (word) => buildAccusativeQuestion(word, t),
     Locative: (word) => buildLocativeQuestion(word, t),
     Genitive: (word) => buildGenitiveQuestion(word, t),
+    Instrumental: (word) => buildInstrumentalQuestion(word, t),
+    Dative: (word) => buildDativeQuestion(word, t),
+    Vocative: (word) => buildVocativeQuestion(word, t),
+    CaseAgreement: () => null,
   };
+  // Sıfat + isim öbekleri kelimeden değil elle yazılmış öbek listesinden kurulur.
+  if (route === 'CaseAgreement') {
+    return shuffle(AGREEMENT_ITEMS)
+      .map((item) => buildAgreementQuestion(item, t))
+      .filter((question): question is QuizQuestion => question !== null);
+  }
   return shuffle(INITIAL_VOCABULARY)
     .map((word) => build[route](word))
     .filter((question): question is QuizQuestion => question !== null);

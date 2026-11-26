@@ -291,4 +291,4 @@ Konu testi (12 soru) alıştırmadır; konu sınavı ölçer. 20 soru, beş bece
 
 Sınav sırasında hiçbir işaret yok: panel, doğru/yanlış sesi, titreşim ve "üst üste doğru" serisi kapalı, çünkü hepsi cevabı ele verir. Yanlış soru yeniden sorulmaz (oturum motorunda `retryWrong: false`). Can harcamaz, ders tamamlamaz. Öğreten kısım sonuç ekranı: beceri başına doğru/toplam ve her yanlışın doğrusu, kural açıklamasıyla. Geçme %80. Sonuçlar `topic_exam_result` tablosunda (şema v7), kural ekranındaki giriş kartı en iyi ve son sonucu gösterir.
 
-Şimdilik akuzatif, lokativ, genitiv; yeni konu için `TOPIC_EXAM_ROUTES` ve `quizService.topicExamPool`'a üretici eklenir.
+Konular (Ö2'den sonra): akuzatif, lokativ, genitiv, instrumental, datif, vokativ, hâllerde sıfat + isim. Yeni konu için `TOPIC_EXAM_ROUTES` ve `quizService.topicExamPool`'a üretici eklenir. Sıfat + isimde üretim öbeğin tamamını yazdırır (konunun kendisi öbek); öteki konularda iki kelimelik isim yazdırılmaz. Hata bulma cümlelerinden öbek ipucu ("(lepo selo)") atılır.

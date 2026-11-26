@@ -15,6 +15,7 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
   const questions = assembleTopicExam(topicExamPool(route, t), {
     toStatement: (question) => toTrueFalse(question, t),
     explainErrorSpot: t.topicExam.errorSpotExplain,
+    phraseProduction: route === 'CaseAgreement',
   });
   return questions.map((question) => ({ type: question.type, questions: [question] }));
 }

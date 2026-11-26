@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { CaseAgreementSection } from '@components/grammar/CaseAgreementSection';
 import { CaseFormRow, CaseSection, CaseSentenceRow, exampleFor, examplesFor, type NounExample } from '@components/grammar/CaseParts';
 import { fontFamily, fontSize } from '@design/typography';
@@ -90,6 +91,7 @@ export function InstrumentalScreen(_props: LessonsStackScreenProps<'Instrumental
         <CaseAgreementSection singularCase="instrumental" />
 
         <GrammarTestButton route="Instrumental" />
+        <TopicExamButton route="Instrumental" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

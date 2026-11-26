@@ -7,7 +7,7 @@ import { shuffle } from '@utils/randomizers';
  * ölçer ve sonucu saklanır. Saf kurgu burada; hâl sorularının kendisi
  * quizService'teki üreticilerden gelir (topicExamService birleştirir).
  */
-export const TOPIC_EXAM_ROUTES = ['Accusative', 'Locative', 'Genitive'] as const;
+export const TOPIC_EXAM_ROUTES = ['Accusative', 'Locative', 'Genitive', 'Instrumental', 'Dative', 'Vocative', 'CaseAgreement'] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 
 /** Beceri başına soru sayısı (toplam 20; sahibin isteği: soruya boğmasın). */
@@ -32,10 +32,16 @@ export interface TopicExamParts {
   toStatement: (question: QuizQuestion) => QuizQuestion | null;
   /** Hata bulma açıklaması: yanlış cümle ve doğrusu. */
   explainErrorSpot: (wrong: string, right: string) => string;
+  /**
+   * Üretimde öbek de yazdırılır mı. Hâllerde sıfat + isim konusunda evet (Ö2: konunun
+   * kendisi öbek); öteki konularda iki kelimelik isim yazdırılmaz.
+   */
+  phraseProduction?: boolean;
 }
 
 const fill = (frame: string, form: string) => {
-  const sentence = frame.replace('___', form);
+  // Öbek sorularının "(lepo selo)" ipucu hata bulmada gereksiz: cümle kendi başına okunur.
+  const sentence = frame.replace('___', form).replace(/\s*\([^)]*\)\s*$/, '');
   return sentence.charAt(0).toUpperCase() + sentence.slice(1);
 };
 
@@ -82,11 +88,15 @@ export function assembleTopicExam(pool: readonly QuizQuestion[], parts: TopicExa
     let count = 0;
     for (const question of available()) {
       if (count >= TOPIC_EXAM_PLAN[skill]) break;
+      // Liste döngü başında alındı: bu turda kullanılan kelime (hata bulmanın dolgusu ya da
+      // aynı ismi paylaşan başka öbek) burada elenir, yoksa kelime iki kez sorulurdu.
+      if (used.has(question.word.id)) continue;
       let built: QuizQuestion | null = null;
       if (skill === 'recognition') built = { ...question, hideCase: false };
       else if (skill === 'context') built = { ...question, hideCase: true };
       else if (skill === 'statement') built = parts.toStatement(question);
-      else if (skill === 'production') built = question.correctAnswer.includes(' ') ? null : { ...question, hideCase: true, typed: true, options: [] };
+      else if (skill === 'production')
+        built = question.correctAnswer.includes(' ') && !parts.phraseProduction ? null : { ...question, hideCase: true, typed: true, options: [] };
       else {
         const fillers = available().filter((other) => other.word.id !== question.word.id).slice(0, 3);
         built = buildErrorSpot(question, fillers, parts.explainErrorSpot);

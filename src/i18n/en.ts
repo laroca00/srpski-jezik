@@ -556,6 +556,7 @@ export const en: Messages = {
     typingA11y: (meaning: string) => `Serbian for ${meaning}`,
     conjugationTyping: 'Conjugate the verb for the subject',
     caseTyping: 'Type the right form of the noun',
+    phraseTyping: 'Type the phrase in the right form',
     caseTypingA11y: (noun: string, prompt: string) => `Type the right form of ${noun}: ${prompt.replace('___', 'blank')}`,
     conjugationTypingA11y: (verb: string, prompt: string) => `Conjugate ${verb}: ${prompt.replace('___', 'blank')}`,
     insertLetter: (letter: string) => `Insert the letter ${letter}`,
