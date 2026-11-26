@@ -97,6 +97,12 @@ const NOUN_IDS_IN_FEELINGS = new Set(Array.from({ length: 20 }, (_, index) => `f
  */
 const NOUN_IDS_IN_DIRECTIONS = new Set(Array.from({ length: 21 }, (_, index) => `directions_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * routine (gün düzeni, 26 Kasım): 14 isim (routine_001-014), 18 fiil, 5 sıfat, 8 zarf / bağlaç.
+ * Öbekler (U koliko sati?, pola osam, četvrt do devet, slobodno vreme, pasta za zube) isim sayılmaz.
+ */
+const NOUN_IDS_IN_ROUTINE = new Set(Array.from({ length: 14 }, (_, index) => `routine_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -413,6 +419,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   feelings_007: 'poljupcu', // kayan a + b → p (poljubac)
   directions_009: 'kilometru', // kayan a: kilometar → kilometra
   directions_010: 'metru', // kayan a: metar → metra
+  routine_008: 'češlju', // kayan a: češalj → češlja
 };
 
 /**
@@ -477,6 +484,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   feelings_007: 'poljupca', // kayan a + b → p
   directions_009: 'kilometra', // kayan a: kilometar → kilometra
   directions_010: 'metra', // kayan a: metar → metra
+  routine_008: 'češlja', // kayan a: češalj → češlja
 };
 
 /**
@@ -548,6 +556,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   feelings_007: 'poljupcem', // kayan a + b → p
   directions_009: 'kilometrom', // kayan a: kilometar → kilometra
   directions_010: 'metrom', // kayan a: metar → metra
+  routine_008: 'češljem', // kayan a + yumuşak gövde: češlj-em
 };
 
 function isNoun(wordId: string, category: string): boolean {
@@ -559,7 +568,8 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_WEATHER.has(wordId) ||
     NOUN_IDS_IN_ERRANDS.has(wordId) ||
     NOUN_IDS_IN_FEELINGS.has(wordId) ||
-    NOUN_IDS_IN_DIRECTIONS.has(wordId)
+    NOUN_IDS_IN_DIRECTIONS.has(wordId) ||
+    NOUN_IDS_IN_ROUTINE.has(wordId)
   );
 }
 

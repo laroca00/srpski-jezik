@@ -241,6 +241,11 @@ const TRUTH: Record<string, string> = {
   directions_013: 'predgrađu', directions_014: 'stajalištu', directions_015: 'pruzi', directions_016: 'prolazu',
   directions_017: 'vožnji', directions_018: 'odredištu', directions_019: 'bulevaru', directions_020: 'spomeniku',
   directions_021: 'prevozu',
+  // 26 Kasım: routine (gün düzeni), 47. ünite. Elle yazıldı, kuraldan türetilmedi.
+  routine_001: 'jutru', routine_002: 'budilniku', routine_003: 'rasporedu', routine_004: 'navici',
+  routine_005: 'obroku', routine_006: 'kalendaru', routine_007: 'podsetniku', routine_008: 'češlju',
+  routine_009: 'brijaču', routine_010: 'šamponu', routine_011: 'kremi', routine_012: 'parfemu',
+  routine_013: 'dezodoransu', routine_014: 'frizuri',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -272,7 +277,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(71);
+    expect(overridden).toHaveLength(72);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

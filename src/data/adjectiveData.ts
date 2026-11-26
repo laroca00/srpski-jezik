@@ -94,6 +94,12 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   directions_038: ['travel_001', 'places_006', 'directions_021', 'directions_003'], // Gradski: gradski autobus, gradski park, gradski prevoz
   directions_039: ['journeys_003', 'travel_001', 'travel_002', 'directions_003'], // Direktan: direktan let, direktan voz, direktna linija
   directions_040: ['travel_009', 'city_012', 'journeys_019', 'directions_019', 'city_006'], // Prometan: prometna ulica, prometna raskrsnica, prometan bulevar
+  // 26 Kasım: routine. Yalnızca zamana ve güne bağlı isimlerle ("jutarnja kafa", "noćni autobus", "radni dan").
+  routine_033: ['food_003', 'freetime_012', 'travel_002', 'schoolwork_038'], // Jutarnji: jutarnja kafa, jutarnja šetnja, jutarnji voz, jutarnja smena
+  routine_034: ['freetime_012', 'schoolwork_038', 'travel_002', 'body_013'], // Večernji: večernja šetnja, večernja smena, večernji voz, večernja haljina
+  routine_035: ['travel_001', 'schoolwork_038', 'travel_002', 'life_011'], // Noćni: noćni autobus, noćna smena, noćni voz, noćni život
+  routine_036: ['routine_004', 'household_048', 'life_011', 'routine_005'], // Svakodnevni: svakodnevna navika, svakodnevna obaveza, svakodnevni život, svakodnevni obrok
+  routine_037: ['numbers_017', 'numbers_029', 'home_001', 'objects_006'], // Radni: radni dan, radno vreme, radna soba, radni sto
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -405,6 +411,12 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   directions_038: { kind: 'thing' }, // Gradski
   directions_039: { kind: 'thing' }, // Direktan
   directions_040: { kind: 'thing' }, // Prometan
+  // 26 Kasım: routine. Hepsi -i'li biçim (glavni gibi); jutarnji / večernji yumuşak gövde: orta cins -e (jutarnje, večernje).
+  routine_033: { kind: 'thing' }, // Jutarnji
+  routine_034: { kind: 'thing' }, // Večernji
+  routine_035: { kind: 'thing' }, // Noćni
+  routine_036: { kind: 'thing' }, // Svakodnevni
+  routine_037: { kind: 'thing' }, // Radni
 };
 
 export function isAdjective(wordId: string): boolean {

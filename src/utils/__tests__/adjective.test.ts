@@ -161,6 +161,12 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   directions_038: ['gradski', 'gradska', 'gradsko'],
   directions_039: ['direktan', 'direktna', 'direktno'],
   directions_040: ['prometan', 'prometna', 'prometno'],
+  // 26 Kasım: routine sıfatları (jutarnji / večernji yumuşak gövde: orta cins -e).
+  routine_033: ['jutarnji', 'jutarnja', 'jutarnje'],
+  routine_034: ['večernji', 'večernja', 'večernje'],
+  routine_035: ['noćni', 'noćna', 'noćno'],
+  routine_036: ['svakodnevni', 'svakodnevna', 'svakodnevno'],
+  routine_037: ['radni', 'radna', 'radno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

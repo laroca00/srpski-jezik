@@ -293,6 +293,11 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   directions_013: 'predgrađe', directions_014: 'stajalište', directions_015: 'prugu', directions_016: 'prolaz',
   directions_017: 'vožnju', directions_018: 'odredište', directions_019: 'bulevar', directions_020: 'spomenik',
   directions_021: 'prevoz',
+  // 26 Kasım: routine (gün düzeni), 47. ünite. Elle yazıldı, kuraldan türetilmedi.
+  routine_001: 'jutro', routine_002: 'budilnik', routine_003: 'raspored', routine_004: 'naviku',
+  routine_005: 'obrok', routine_006: 'kalendar', routine_007: 'podsetnik', routine_008: 'češalj',
+  routine_009: 'brijač', routine_010: 'šampon', routine_011: 'kremu', routine_012: 'parfem',
+  routine_013: 'dezodorans', routine_014: 'frizuru',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

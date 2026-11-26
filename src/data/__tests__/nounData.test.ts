@@ -226,6 +226,10 @@ const TRUTH: Record<string, Gender> = {
   directions_011: 'n', directions_012: 'n', directions_013: 'n', directions_014: 'n', directions_015: 'f',
   directions_016: 'm', directions_017: 'f', directions_018: 'n', directions_019: 'm', directions_020: 'm',
   directions_021: 'm',
+  // 26 Kasım: routine isimleri (gün düzeni); hepsi kuralla (jutro orta, navika / krema / frizura dişil).
+  routine_001: 'n', routine_002: 'm', routine_003: 'm', routine_004: 'f', routine_005: 'm',
+  routine_006: 'm', routine_007: 'm', routine_008: 'm', routine_009: 'm', routine_010: 'm',
+  routine_011: 'f', routine_012: 'm', routine_013: 'm', routine_014: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -258,8 +262,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('889 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(889);
+    it('903 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(903);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -273,7 +277,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(859);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(873);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
     });
   });

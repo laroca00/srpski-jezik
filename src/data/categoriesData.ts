@@ -496,6 +496,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Sağa dön, karşıya geç, aktarma yap; durak, tabela, yaya geçidi',
     description_en: 'Turn right, cross, change buses; stop, sign, pedestrian crossing',
   },
+  {
+    // 26 Kasım (2000 kelime planı, 4. A1 partisi): gün düzeni ve saat.
+    id: 'routine',
+    name_sr: 'Moj dan',
+    name_tr: 'Gün Düzeni',
+    name_en: 'Daily Routine',
+    icon: 'alarm-outline',
+    color: '#6A5A8A',
+    wordCount: 50,
+    description_tr: 'Uyanmak, hazırlanmak, saat kaçta; yedi buçuk, dokuza çeyrek var; hafta sonları',
+    description_en: 'Waking up, getting ready, at what time; half past seven, a quarter to nine; at weekends',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

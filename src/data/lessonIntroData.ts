@@ -1024,6 +1024,107 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Da, ali naselje je lepo.', turkish: 'Evet, ama semt güzel.', english: 'Yes, but the neighbourhood is nice.' },
     ],
   },
+  // 26 Kasım (08:00 turu): u47 gün düzeni dersleri kelime partisiyle birlikte yazıldı (D1 sırasının ötesinde; test girişi olan her dersi sınar).
+  // u47: Günaydın! (routine: uyanmak, çalar saat, sıralama)
+  u47_l1: {
+    introTr:
+      'Sabah iki fiil karışmasın: buditi se kendin uyanmaktır, probuditi birini uyandırmak (Probudi me u sedam). Sırayı prvo (önce), pa / onda (sonra) ve čim (... yapar yapmaz) kurar: Čim se probudim, umivam se. Tačno saatin tam olduğunu söyler: tačno u sedam.',
+    introEn:
+      'Keep two morning verbs apart: buditi se is waking up yourself, probuditi is waking someone else (Probudi me u sedam). The order of things comes with prvo (first), pa / onda (then) and čim (as soon as): Čim se probudim, umivam se. Tačno says the time is sharp: tačno u sedam.',
+    examples: [
+      { serbian: 'Budilnik zvoni tačno u sedam.', turkish: 'Çalar saat tam yedide çalıyor.', english: 'The alarm clock rings at seven sharp.' },
+      { serbian: 'Čim se probudim, umivam se.', turkish: 'Uyanır uyanmaz yüzümü yıkarım.', english: 'As soon as I wake up, I wash my face.' },
+      { serbian: 'Prvo nameštam krevet, pa pijem kafu.', turkish: 'Önce yatağımı toplarım, sonra kahve içerim.', english: 'First I make the bed, then I drink coffee.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, budilnik zvoni!', turkish: 'Marko, çalar saat çalıyor!', english: 'Marko, the alarm clock is ringing!' },
+      { ...MARKO, serbian: 'Koliko je sati?', turkish: 'Saat kaç?', english: 'What time is it?' },
+      { ...ANA, serbian: 'Tačno sedam. Ti si podesio budilnik.', turkish: 'Tam yedi. Çalar saati sen kurdun.', english: 'Seven sharp. You set the alarm.' },
+      { ...MARKO, serbian: 'Probudi me za deset minuta!', turkish: 'Beni on dakika sonra uyandır!', english: 'Wake me up in ten minutes!' },
+      { ...ANA, serbian: 'Ne može. Prepodne idemo kod bake.', turkish: 'Olmaz. Öğleden önce babaanneye gidiyoruz.', english: 'No way. Before noon we are going to Grandma\'s.' },
+      { ...MARKO, serbian: 'Dobro, dobro. Prvo kafa!', turkish: 'Tamam, tamam. Önce kahve!', english: 'All right, all right. Coffee first!' },
+    ],
+  },
+  // u47: Banyoda (routine: banyo eşyaları, dönüşlü fiiller)
+  u47_l2: {
+    introTr:
+      'Banyo fiillerinin çoğu dönüşlüdür: se, işi kişinin kendine yaptığını gösterir (češljam se, brijem se, šminkam se). Se olmadan iş başkasına yapılır: Mama češlja sestru. Brijati, piti gibi -ati ile bitse de -em alır: brijem, briješ.',
+    introEn:
+      'Most bathroom verbs are reflexive: se shows you do it to yourself (češljam se, brijem se, šminkam se). Without se you do it to someone else: Mama češlja sestru. Brijati ends in -ati but, like piti, takes -em: brijem, briješ.',
+    examples: [
+      { serbian: 'Marko se brije ujutru.', turkish: 'Marko sabahları tıraş olur.', english: 'Marko shaves in the morning.' },
+      { serbian: 'Majka češlja sestru ispred ogledala.', turkish: 'Annem aynanın önünde kız kardeşimin saçını tarıyor.', english: 'Mother is combing my sister\'s hair in front of the mirror.' },
+      { serbian: 'Nema više šampona.', turkish: 'Şampuanımız kalmadı.', english: 'We have run out of shampoo.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je brijač?', turkish: 'Ana, tıraş makinesi nerede?', english: 'Ana, where is the razor?' },
+      { ...ANA, serbian: 'U kupatilu, pored šampona.', turkish: 'Banyoda, şampuanın yanında.', english: 'In the bathroom, next to the shampoo.' },
+      { ...MARKO, serbian: 'A češalj?', turkish: 'Ya tarak?', english: 'And the comb?' },
+      { ...ANA, serbian: 'I češalj je tamo. Zašto pitaš?', turkish: 'Tarak da orada. Neden soruyorsun?', english: 'The comb is there too. Why do you ask?' },
+      { ...MARKO, serbian: 'Imam sastanak. Brijem se i češljam se.', turkish: 'Toplantım var. Tıraş olup saçımı tarıyorum.', english: 'I have a meeting. I am shaving and combing my hair.' },
+      { ...ANA, serbian: 'Lepa frizura! I malo parfema!', turkish: 'Güzel saç! Biraz da parfüm!', english: 'Nice hairstyle! And a little perfume!' },
+    ],
+  },
+  // u47: Hazırlanıyorum (routine: hazırlanmak, kilitlemek, sabah ve iş sıfatları)
+  u47_l3: {
+    introTr:
+      'Hafta içi sabahları acele geçer: spremam se (hazırlanırım), obujem se (ayakkabımı giyerim), zaključam vrata (kapıyı kilitlerim). Radni ve jutarnji sıfattır, ismin cinsine uyar: radni dan, jutarnja kafa, radno vreme.',
+    introEn:
+      'Weekday mornings are a rush: spremam se (I get ready), obujem se (I put on my shoes), zaključam vrata (I lock the door). Radni and jutarnji are adjectives and follow the gender of the noun: radni dan, jutarnja kafa, radno vreme.',
+    examples: [
+      { serbian: 'Spremam se za posao pola sata.', turkish: 'İşe yarım saat hazırlanırım.', english: 'I spend half an hour getting ready for work.' },
+      { serbian: 'Pre posla hranim mačku i zaključam vrata.', turkish: 'İşten önce kediyi besler, kapıyı kilitlerim.', english: 'Before work I feed the cat and lock the door.' },
+      { serbian: 'Doručak je važan obrok.', turkish: 'Kahvaltı önemli bir öğündür.', english: 'Breakfast is an important meal.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li se spremaš?', turkish: 'Marko, hazırlanıyor musun?', english: 'Marko, are you getting ready?' },
+      { ...MARKO, serbian: 'Da, samo se obujem.', turkish: 'Evet, ayakkabılarımı giyiyorum, o kadar.', english: 'Yes, I am just putting on my shoes.' },
+      { ...ANA, serbian: 'Da li si hranio mačku?', turkish: 'Kediyi besledin mi?', english: 'Did you feed the cat?' },
+      { ...MARKO, serbian: 'Da. I zaključao sam prozor.', turkish: 'Evet. Pencereyi de kilitledim.', english: 'Yes. And I locked the window.' },
+      { ...ANA, serbian: 'Dobro. A raspored danas?', turkish: 'İyi. Peki bugünkü program?', english: 'Good. And today\'s schedule?' },
+      { ...MARKO, serbian: 'Pun. Imam sastanak u devet.', turkish: 'Dolu. Dokuzda toplantım var.', english: 'Full. I have a meeting at nine.' },
+    ],
+  },
+  // u47: Saat Kaçta? (routine: buçuk, çeyrek, sıklık)
+  u47_l4: {
+    introTr:
+      'Dikkat: pola osam "sekizin yarısı", yani yedi buçuktur (sekiz buçuk değil!). Çeyrekte i (geçe) ve do (var) kullanılır: osam i četvrt (sekizi çeyrek geçe), četvrt do devet (dokuza çeyrek var). Sıklığı jednom / dvaput nedeljno (haftada bir / iki kez) söyler.',
+    introEn:
+      'Careful: pola osam is "half of eight", so it means half past seven (not half past eight!). Quarters use i (past) and do (to): osam i četvrt (a quarter past eight), četvrt do devet (a quarter to nine). How often is jednom / dvaput nedeljno (once / twice a week).',
+    examples: [
+      { serbian: 'Čas je u pola osam.', turkish: 'Ders yedi buçukta.', english: 'The lesson is at half past seven.' },
+      { serbian: 'Ručak traje pola sata.', turkish: 'Öğle yemeği yarım saat sürüyor.', english: 'Lunch lasts half an hour.' },
+      { serbian: 'Dvaput nedeljno idem na bazen.', turkish: 'Haftada iki kez yüzme havuzuna giderim.', english: 'I go to the swimming pool twice a week.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'U koliko sati je film?', turkish: 'Film saat kaçta?', english: 'What time is the film?' },
+      { ...ANA, serbian: 'U pola osam.', turkish: 'Yedi buçukta.', english: 'At half past seven.' },
+      { ...MARKO, serbian: 'Pola osam? Ali sada je već sedam!', turkish: 'Yedi buçuk mu? Ama şimdi saat zaten yedi!', english: 'Half past seven? But it is already seven now!' },
+      { ...ANA, serbian: 'Znam. Imam podsetnik u kalendaru.', turkish: 'Biliyorum. Takvimde hatırlatıcım var.', english: 'I know. I have a reminder in my calendar.' },
+      { ...MARKO, serbian: 'Koliko traje film?', turkish: 'Film ne kadar sürüyor?', english: 'How long is the film?' },
+      { ...ANA, serbian: 'Dva sata. Kod kuće smo u pola deset.', turkish: 'İki saat. Dokuz buçukta evdeyiz.', english: 'Two hours. We will be home at half past nine.' },
+    ],
+  },
+  // u47: Akşam ve Hafta Sonu (routine: dışarı çıkmak, yatmak, uykuya dalmak)
+  u47_l5: {
+    introTr:
+      'Vikendom "hafta sonları" demektir: düzenli olarak her hafta sonu. Leći (yatmak) ve zaspati (uykuya dalmak) bir anı anlatır, ama alışkanlıkta da şimdiki zamanla söylenir: Uveče legnem u deset i odmah zaspim. Zaspati -ati ile bitse de -im alır: zaspim, zaspiš.',
+    introEn:
+      'Vikendom means "at weekends": every weekend, as a habit. Leći (to go to bed) and zaspati (to fall asleep) describe a moment, but for habits they are still used in the present: Uveče legnem u deset i odmah zaspim. Zaspati ends in -ati but takes -im: zaspim, zaspiš.',
+    examples: [
+      { serbian: 'Vikendom izlazimo u grad.', turkish: 'Hafta sonları şehre çıkarız.', english: 'At weekends we go out into town.' },
+      { serbian: 'Posle ručka beba odspava.', turkish: 'Öğle yemeğinden sonra bebek biraz kestirir.', english: 'After lunch the baby has a nap.' },
+      { serbian: 'Uveče legnem u deset i odmah zaspim.', turkish: 'Akşam onda yatarım ve hemen uykuya dalarım.', english: 'In the evening I go to bed at ten and fall asleep straight away.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Kako provodiš slobodno vreme?', turkish: 'Boş zamanını nasıl geçiriyorsun?', english: 'How do you spend your free time?' },
+      { ...MARKO, serbian: 'Vikendom izlazim u grad. A ti?', turkish: 'Hafta sonları şehre çıkıyorum. Ya sen?', english: 'At weekends I go out into town. And you?' },
+      { ...ANA, serbian: 'Ja uveče volim šetnju pored reke.', turkish: 'Ben akşamları nehir kenarında yürüyüşü severim.', english: 'In the evening I love a walk by the river.' },
+      { ...MARKO, serbian: 'A posle šetnje?', turkish: 'Peki yürüyüşten sonra?', english: 'And after the walk?' },
+      { ...ANA, serbian: 'Gledam film i brzo zaspim.', turkish: 'Film izlerim ve çabucak uykuya dalarım.', english: 'I watch a film and soon fall asleep.' },
+      { ...MARKO, serbian: 'I ja! Uvek zaspim pre kraja filma.', turkish: 'Ben de! Hep film bitmeden uyuyakalırım.', english: 'Me too! I always fall asleep before the end of the film.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

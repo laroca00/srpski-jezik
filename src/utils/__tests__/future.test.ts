@@ -47,6 +47,11 @@ const FUSED_JA: Record<string, string> = {
   Skrenuti: 'skrenuću', Presesti: 'presešću', Preći: 'preći ću', Proći: 'proći ću', 'Izgubiti se': 'izgubiću se',
   Stati: 'staću', Sići: 'sići ću', Stići: 'stići ću', 'Okrenuti se': 'okrenuću se', Odvesti: 'odvešću',
   Pratiti: 'pratiću', 'Nalaziti se': 'nalaziću se', Pešačiti: 'pešačiću', Propustiti: 'propustiću', Uhvatiti: 'uhvatiću',
+  // 26 Kasım: routine (leći → leći ću, -ći fiili ayrı yazılır).
+  Probuditi: 'probudiću', Odspavati: 'odspavaću', 'Umivati se': 'umivaću se', 'Spremati se': 'spremaću se', 'Svlačiti se': 'svlačiću se',
+  'Češljati se': 'češljaću se', 'Brijati se': 'brijaću se', 'Šminkati se': 'šminkaću se', Leći: 'leći ću', Zaspati: 'zaspaću',
+  Nameštati: 'nameštaću', Hraniti: 'hraniću', Izlaziti: 'izlaziću', Podesiti: 'podesiću', Trajati: 'trajaću', Provoditi: 'provodiću',
+  Zaključati: 'zaključaću', 'Obuti se': 'obuću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

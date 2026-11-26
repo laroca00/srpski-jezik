@@ -249,6 +249,11 @@ const TRUTH: Record<string, string> = {
   directions_013: 'predgrađa', directions_014: 'stajališta', directions_015: 'pruge', directions_016: 'prolaza',
   directions_017: 'vožnje', directions_018: 'odredišta', directions_019: 'bulevara', directions_020: 'spomenika',
   directions_021: 'prevoza',
+  // 26 Kasım: routine (gün düzeni), 47. ünite. Elle yazıldı, kuraldan türetilmedi.
+  routine_001: 'jutra', routine_002: 'budilnika', routine_003: 'rasporeda', routine_004: 'navike',
+  routine_005: 'obroka', routine_006: 'kalendara', routine_007: 'podsetnika', routine_008: 'češlja',
+  routine_009: 'brijača', routine_010: 'šampona', routine_011: 'kreme', routine_012: 'parfema',
+  routine_013: 'dezodoransa', routine_014: 'frizure',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {
