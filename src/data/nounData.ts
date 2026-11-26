@@ -91,6 +91,12 @@ const NOUN_IDS_IN_ERRANDS = new Set(Array.from({ length: 33 }, (_, index) => `er
 /** feelings (duygular, 26 Kasım): 20 isim (feelings_001-020), 15 sıfat, 12 fiil, 3 zarf. */
 const NOUN_IDS_IN_FEELINGS = new Set(Array.from({ length: 20 }, (_, index) => `feelings_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * directions (yol tarifi, 26 Kasım): 21 isim (directions_001-021), 15 fiil, 4 sıfat, 5 zarf.
+ * Öbekler (red vožnje, pešački prelaz, povratna karta) isim sayılmaz: hâl sorusuna girmezler.
+ */
+const NOUN_IDS_IN_DIRECTIONS = new Set(Array.from({ length: 21 }, (_, index) => `directions_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -299,6 +305,7 @@ const ANIMATE_IDS = new Set([
   ...['026', '028', '029', '031', '032', '033', '036'].map((n) => `life_${n}`), // mladić, momak, rođak, ujak, stric, unuk, suprug
   'errands_013', // Službenik
   'errands_022', // Kurir
+  ...['004', '005', '006'].map((n) => `directions_${n}`), // putnik, pešak, kontrolor
 ]);
 
 /**
@@ -404,6 +411,8 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   life_049: 'početku', // kayan a
   errands_005: 'ličnoj karti', // sıfat da çekilir
   feelings_007: 'poljupcu', // kayan a + b → p (poljubac)
+  directions_009: 'kilometru', // kayan a: kilometar → kilometra
+  directions_010: 'metru', // kayan a: metar → metra
 };
 
 /**
@@ -466,6 +475,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   life_049: 'početka', // kayan a
   errands_005: 'lične karte', // sıfat da çekilir
   feelings_007: 'poljupca', // kayan a + b → p
+  directions_009: 'kilometra', // kayan a: kilometar → kilometra
+  directions_010: 'metra', // kayan a: metar → metra
 };
 
 /**
@@ -535,6 +546,8 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   life_049: 'početkom', // kayan a
   errands_005: 'ličnom kartom', // sıfat da çekilir
   feelings_007: 'poljupcem', // kayan a + b → p
+  directions_009: 'kilometrom', // kayan a: kilometar → kilometra
+  directions_010: 'metrom', // kayan a: metar → metra
 };
 
 function isNoun(wordId: string, category: string): boolean {
@@ -545,7 +558,8 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_SITUATIONS.has(wordId) ||
     NOUN_IDS_IN_WEATHER.has(wordId) ||
     NOUN_IDS_IN_ERRANDS.has(wordId) ||
-    NOUN_IDS_IN_FEELINGS.has(wordId)
+    NOUN_IDS_IN_FEELINGS.has(wordId) ||
+    NOUN_IDS_IN_DIRECTIONS.has(wordId)
   );
 }
 

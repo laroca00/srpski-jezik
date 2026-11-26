@@ -55,8 +55,12 @@ function lexiconByLesson(): Map<string, Set<string>> {
 
 const LEXICON = lexiconByLesson();
 
+/**
+ * Sınırın içindeki her kelime dersi, sınırın ötesinde girişi önceden yazılmış dersler de
+ * (26 Kasım: u46 yeni kelime partisiyle birlikte geldi) aynı kurallarla sınanır.
+ */
 function doneLessons(): Lesson[] {
-  return UNITS.filter((unit) => unit.order <= D1_DONE_THROUGH_UNIT).flatMap((unit) => unit.lessons).filter((lesson) => lesson.kind === 'vocabulary');
+  return UNITS.flatMap((unit) => unit.lessons.filter((lesson) => lesson.kind === 'vocabulary' && (unit.order <= D1_DONE_THROUGH_UNIT || getLessonIntro(lesson.id) !== undefined)));
 }
 
 const sentenceCount = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜĆČĐŠŽ"“])/).filter((part) => part.trim()).length;

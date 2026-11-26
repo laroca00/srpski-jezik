@@ -41,6 +41,7 @@ const WAITER = { speakerTr: 'Garson', speakerEn: 'Waiter' };
 const DOCTOR = { speakerTr: 'Doktor', speakerEn: 'Doctor' };
 const SELLER = { speakerTr: 'Satıcı', speakerEn: 'Seller' };
 const PASSERBY = { speakerTr: 'Yoldan geçen', speakerEn: 'Passer-by' };
+const TAXI_DRIVER = { speakerTr: 'Taksici', speakerEn: 'Taxi driver' };
 
 const LESSON_INTROS: Record<string, LessonIntro> = {
   // u1: Merhaba ve Hoşça Kal (greetings 1-8)
@@ -921,6 +922,106 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'U kafani? Volim kafanu!', turkish: 'Meyhanede mi? Meyhaneleri severim!', english: 'At a tavern? I love taverns!' },
       { ...MARKO, serbian: 'Možeš u petak? Kafana je ovde, desno.', turkish: 'Cuma müsait misin? Meyhane burada, sağda.', english: 'Are you free on Friday? The tavern is right here, on the right.' },
       { ...ANA, serbian: 'Može! Vidimo se u petak.', turkish: 'Olur! Cuma görüşürüz.', english: 'Sure! See you on Friday.' },
+    ],
+  },
+  // 26 Kasım (07:00 turu): u46 yol tarifi dersleri kelime partisiyle birlikte yazıldı (D1 sırasının ötesinde; test girişi olan her dersi sınar).
+  // u46: Sola, Sağa, Düz (directions: dönmek, geçmek, tabela)
+  u46_l1: {
+    introTr:
+      'Yol tarifinde fiiller çoğu zaman siz biçimindedir: skrenete (dönersiniz), pređete (geçersiniz), prođete (yanından geçersiniz). Kibar emir de aynı sese yakındır: Skrenite levo, Pređite ulicu. Yer için kod ve preko puta genitif ister: kod semafora, preko puta pošte.',
+    introEn:
+      'In directions the verbs are usually in the polite you form: skrenete (you turn), pređete (you cross), prođete (you go past). The polite command sounds almost the same: Skrenite levo, Pređite ulicu. For places, kod and preko puta take the genitive: kod semafora, preko puta pošte.',
+    examples: [
+      { serbian: 'Morate da skrenete levo kod semafora.', turkish: 'Işıklarda sola dönmeniz gerekiyor.', english: 'You have to turn left at the traffic lights.' },
+      { serbian: 'Banka je preko puta pošte.', turkish: 'Banka postanenin karşısında.', english: 'The bank is opposite the post office.' },
+      { serbian: 'Pratite znak za centar.', turkish: 'Merkez tabelasını takip edin.', english: 'Follow the sign for the centre.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Izvinite, gde je muzej?', turkish: 'Affedersiniz, müze nerede?', english: 'Excuse me, where is the museum?' },
+      { ...PASSERBY, serbian: 'Pređete ulicu kod semafora i skrenete levo.', turkish: 'Işıklardan karşıya geçip sola dönüyorsunuz.', english: 'You cross the street at the traffic lights and turn left.' },
+      { ...ANA, serbian: 'Levo? Pa onda pravo?', turkish: 'Sola mı? Sonra da düz mü?', english: 'Left? And then straight on?' },
+      { ...PASSERBY, serbian: 'Da. Pratite znak za muzej. Muzej je preko puta crkve.', turkish: 'Evet. Müze tabelasını takip edin. Müze kilisenin karşısında.', english: 'Yes. Follow the sign for the museum. The museum is opposite the church.' },
+      { ...ANA, serbian: 'Hvala!', turkish: 'Teşekkürler!', english: 'Thank you!' },
+      { ...PASSERBY, serbian: 'Nema na čemu.', turkish: 'Bir şey değil.', english: 'You\'re welcome.' },
+    ],
+  },
+  // u46: Nasıl Giderim? (directions: yol sormak, mesafe)
+  u46_l2: {
+    introTr:
+      'Yol sormanın en kolay yolu Kako da stignem do...? kalıbıdır. Do edatı genitif ister: do stanice, do muzeja, do centra. Mesafeyi Da li je daleko? diye sorarsın; cevap metre, kilometre ya da peške (yürüyerek) kaç dakika olarak gelir.',
+    introEn:
+      'The easiest way to ask the way is Kako da stignem do...? The preposition do takes the genitive: do stanice, do muzeja, do centra. You ask about the distance with Da li je daleko?, and the answer comes in metres, kilometres or minutes peške (on foot).',
+    examples: [
+      { serbian: 'Kako da stignem do stanice?', turkish: 'İstasyona nasıl giderim?', english: 'How do I get to the station?' },
+      { serbian: 'Do centra ima otprilike dva kilometra.', turkish: 'Merkeze yaklaşık iki kilometre var.', english: 'It is about two kilometres to the centre.' },
+      { serbian: 'Gde se nalazi muzej?', turkish: 'Müze nerede bulunuyor?', english: 'Where is the museum located?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Izvinite, kako da stignem do muzeja?', turkish: 'Affedersiniz, müzeye nasıl giderim?', english: 'Excuse me, how do I get to the museum?' },
+      { ...PASSERBY, serbian: 'Idete pravo, pa levo.', turkish: 'Düz gidiyorsunuz, sonra sola.', english: 'You go straight on, then left.' },
+      { ...MARKO, serbian: 'Da li je daleko?', turkish: 'Uzak mı?', english: 'Is it far?' },
+      { ...PASSERBY, serbian: 'Ne, blizu je. Otprilike deset minuta peške.', turkish: 'Hayır, yakın. Yürüyerek yaklaşık on dakika.', english: 'No, it is close. About ten minutes on foot.' },
+      { ...MARKO, serbian: 'Dobro, volim da pešačim.', turkish: 'İyi, yürümeyi severim.', english: 'Good, I like walking.' },
+      { ...PASSERBY, serbian: 'Ulica ide uzbrdo, ali je blizu.', turkish: 'Cadde yokuş yukarı çıkıyor ama yakın.', english: 'The street goes uphill, but it is close.' },
+    ],
+  },
+  // u46: Durakta (directions: toplu taşıma)
+  u46_l3: {
+    introTr:
+      'Beograd\'da otobüs, tramvay ve troleybüs var; hepsinin bir hat numarası (linija) vardır. Durakta sefer saatleri (red vožnje) asılıdır. Aktarma yapmak presesti, araçtan inmek sići, otobüsü kaçırmak propustiti demektir.',
+    introEn:
+      'Belgrade has buses, trams and trolleybuses, and each has a line number (linija). The timetable (red vožnje) hangs at the stop. To change is presesti, to get off is sići, and to miss the bus is propustiti.',
+    examples: [
+      { serbian: 'Linija broj dva ide do centra.', turkish: 'İki numaralı hat merkeze gidiyor.', english: 'Line number two goes to the centre.' },
+      { serbian: 'Red vožnje je na stajalištu.', turkish: 'Sefer saatleri durakta.', english: 'The timetable is at the stop.' },
+      { serbian: 'Treba da presednem na trgu.', turkish: 'Meydanda aktarma yapmam lazım.', english: 'I need to change at the square.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kako da stignem do stanice?', turkish: 'Marko, istasyona nasıl giderim?', english: 'Marko, how do I get to the station?' },
+      { ...MARKO, serbian: 'Trolejbus broj dva. Stajalište je preko puta.', turkish: 'İki numaralı troleybüs. Durak karşıda.', english: 'Trolleybus number two. The stop is across the road.' },
+      { ...ANA, serbian: 'Moram da presednem?', turkish: 'Aktarma yapmam gerekiyor mu?', english: 'Do I have to change?' },
+      { ...MARKO, serbian: 'Ne, nema presedanja. Siđeš kod mosta.', turkish: 'Hayır, aktarma yok. Köprünün orada inersin.', english: 'No, there is no change. You get off by the bridge.' },
+      { ...ANA, serbian: 'Brzo, trolejbus je ovde! Ne želim da propustim trolejbus.', turkish: 'Çabuk, troleybüs burada! Troleybüsü kaçırmak istemiyorum.', english: 'Quick, the trolleybus is here! I don\'t want to miss the trolleybus.' },
+      { ...MARKO, serbian: 'Imaš kartu? Kontrolor je u trolejbusu.', turkish: 'Biletin var mı? Kontrolör troleybüste.', english: 'Do you have a ticket? The inspector is on the trolleybus.' },
+    ],
+  },
+  // u46: Yolcular ve Yayalar (directions: taksi, varış)
+  u46_l4: {
+    introTr:
+      'Taksiye binince şoför önce nereye gittiğini sorar. Odvesti birini bir yere götürmek, stići bir yere varmak demektir. İkisi de bitmiş fiildir ve çoğu zaman da ile gelir: Možete li da me odvedete do hotela?',
+    introEn:
+      'When you get into a taxi, the driver first asks where you are going. Odvesti means to take someone somewhere, and stići means to arrive. Both are completed verbs and usually come after da: Možete li da me odvedete do hotela?',
+    examples: [
+      { serbian: 'Možete li da stanete ovde?', turkish: 'Burada durabilir misiniz?', english: 'Can you stop here?' },
+      { serbian: 'U autobusu ima mnogo putnika.', turkish: 'Otobüste çok yolcu var.', english: 'There are many passengers on the bus.' },
+      { serbian: 'Usput kupujem hleb.', turkish: 'Yolda ekmek alıyorum.', english: 'I buy bread on the way.' },
+    ],
+    dialogue: [
+      { ...TAXI_DRIVER, serbian: 'Dobar dan, izvolite!', turkish: 'İyi günler, buyurun!', english: 'Good afternoon, go ahead!' },
+      { ...ANA, serbian: 'Do aerodroma, molim. Možete li da stanete usput kod banke?', turkish: 'Havalimanına, lütfen. Yolda bankanın önünde durabilir misiniz?', english: 'To the airport, please. Can you stop at the bank on the way?' },
+      { ...TAXI_DRIVER, serbian: 'Može. Danas nema gužve.', turkish: 'Olur. Bugün trafik yok.', english: 'Sure. There is no traffic today.' },
+      { ...ANA, serbian: 'Dobro. Plaćam karticom.', turkish: 'İyi. Kartla ödüyorum.', english: 'Good. I am paying by card.' },
+      { ...TAXI_DRIVER, serbian: 'Nema problema.', turkish: 'Sorun değil.', english: 'No problem.' },
+    ],
+  },
+  // u46: Ana Cadde (directions: şehir, semt)
+  u46_l5: {
+    introTr:
+      'Şehir merkezden, semtlerden (naselje) ve banliyöden (predgrađe) oluşur. Glavni ve gradski -i ile biten sıfatlardır: glavna ulica, gradski prevoz. Direktan autobus aktarmasız gider.',
+    introEn:
+      'A city is made of the centre, neighbourhoods (naselje) and the suburbs (predgrađe). Glavni and gradski are adjectives in -i: glavna ulica, gradski prevoz. A direktan autobus goes without a change.',
+    examples: [
+      { serbian: 'Živim u naselju blizu centra.', turkish: 'Merkeze yakın bir semtte yaşıyorum.', english: 'I live in a neighbourhood near the centre.' },
+      { serbian: 'Glavna ulica je veoma prometna.', turkish: 'Ana cadde çok işlek.', english: 'The main street is very busy.' },
+      { serbian: 'Gradski autobus ide do predgrađa.', turkish: 'Şehir otobüsü banliyöye kadar gidiyor.', english: 'The city bus goes to the suburbs.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde živiš?', turkish: 'Ana, nerede yaşıyorsun?', english: 'Ana, where do you live?' },
+      { ...ANA, serbian: 'U predgrađu. Ima direktan autobus do centra.', turkish: 'Banliyöde. Merkeze direkt otobüs var.', english: 'In the suburbs. There is a direct bus to the centre.' },
+      { ...MARKO, serbian: 'A gde je naselje?', turkish: 'Peki semt nerede?', english: 'And where is the neighbourhood?' },
+      { ...ANA, serbian: 'Blizu bulevara. Kod spomenika je stajalište.', turkish: 'Bulvarın yakınında. Anıtın yanında durak var.', english: 'Near the boulevard. There is a stop by the monument.' },
+      { ...MARKO, serbian: 'Znam, bulevar je prometan!', turkish: 'Biliyorum, bulvar işlek!', english: 'I know, the boulevard is busy!' },
+      { ...ANA, serbian: 'Da, ali naselje je lepo.', turkish: 'Evet, ama semt güzel.', english: 'Yes, but the neighbourhood is nice.' },
     ],
   },
 };

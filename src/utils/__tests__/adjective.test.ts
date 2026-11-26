@@ -156,6 +156,11 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   feelings_033: ['srdačan', 'srdačna', 'srdačno'],
   feelings_034: ['iskren', 'iskrena', 'iskreno'],
   feelings_035: ['ozbiljan', 'ozbiljna', 'ozbiljno'],
+  // 26 Kasım: directions sıfatları.
+  directions_037: ['glavni', 'glavna', 'glavno'],
+  directions_038: ['gradski', 'gradska', 'gradsko'],
+  directions_039: ['direktan', 'direktna', 'direktno'],
+  directions_040: ['prometan', 'prometna', 'prometno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

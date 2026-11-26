@@ -234,6 +234,13 @@ const TRUTH: Record<string, string> = {
   feelings_009: 'mržnji', feelings_010: 'zavisti', feelings_011: 'ponosu', feelings_012: 'sramoti',
   feelings_013: 'stidu', feelings_014: 'hrabrosti', feelings_015: 'strpljenju', feelings_016: 'šali',
   feelings_017: 'vicu', feelings_018: 'zabavi', feelings_019: 'uzbuđenju', feelings_020: 'iznenađenju',
+  // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
+  directions_001: 'presedanju', directions_002: 'trolejbusu', directions_003: 'liniji', directions_004: 'putniku',
+  directions_005: 'pešaku', directions_006: 'kontroloru', directions_007: 'znaku', directions_008: 'putokazu',
+  directions_009: 'kilometru', directions_010: 'metru', directions_011: 'skretanju', directions_012: 'naselju',
+  directions_013: 'predgrađu', directions_014: 'stajalištu', directions_015: 'pruzi', directions_016: 'prolazu',
+  directions_017: 'vožnji', directions_018: 'odredištu', directions_019: 'bulevaru', directions_020: 'spomeniku',
+  directions_021: 'prevozu',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -265,7 +272,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(69);
+    expect(overridden).toHaveLength(71);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
@@ -293,6 +300,10 @@ describe('lokativ', () => {
     ['errands_018', 'u ambasadi'],
     ['errands_025', 'u policiji'],
     ['errands_029', 'u čekaonici'],
+    // 46. ünite (26 Kasım): semt ve banliyö "u", durak "na" (na stanici gibi).
+    ['directions_012', 'u naselju'],
+    ['directions_013', 'u predgrađu'],
+    ['directions_014', 'na stajalištu'],
   ])('resmî işler yeri %s → %s', (id, phrase) => {
     expect(`${locativePreposition(id)} ${ruleLocative(id)}`).toBe(phrase);
     expect(SITUATION_PLACE_IDS.has(id)).toBe(true);

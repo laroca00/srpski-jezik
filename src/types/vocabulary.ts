@@ -41,7 +41,8 @@ export type VocabularyCategoryId =
   | 'moreverbs'
   | 'descriptions'
   | 'errands'
-  | 'feelings';
+  | 'feelings'
+  | 'directions';
 
 export type VocabularyLevel = 'A1';
 

@@ -179,6 +179,22 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   feelings_045: { mSg: 'plašio se', fSg: 'plašila se' },
   feelings_046: { mSg: 'stideo se', fSg: 'stidela se' },
   feelings_047: { mSg: 'tešio', fSg: 'tešila' },
+  // 26 Kasım: directions fiilleri (elle; -ći fiilleri -šao / -šla, stići → stigao).
+  directions_022: { mSg: 'skrenuo', fSg: 'skrenula' },
+  directions_023: { mSg: 'preseo', fSg: 'presela' },
+  directions_024: { mSg: 'prešao', fSg: 'prešla' },
+  directions_025: { mSg: 'prošao', fSg: 'prošla' },
+  directions_026: { mSg: 'izgubio se', fSg: 'izgubila se' },
+  directions_027: { mSg: 'stao', fSg: 'stala' },
+  directions_028: { mSg: 'sišao', fSg: 'sišla' },
+  directions_029: { mSg: 'stigao', fSg: 'stigla' },
+  directions_030: { mSg: 'okrenuo se', fSg: 'okrenula se' },
+  directions_031: { mSg: 'odveo', fSg: 'odvela' },
+  directions_032: { mSg: 'pratio', fSg: 'pratila' },
+  directions_033: { mSg: 'nalazio se', fSg: 'nalazila se' },
+  directions_034: { mSg: 'pešačio', fSg: 'pešačila' },
+  directions_035: { mSg: 'propustio', fSg: 'propustila' },
+  directions_036: { mSg: 'uhvatio', fSg: 'uhvatila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -200,14 +216,20 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 9 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 15 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(9);
+    expect(irregular).toHaveLength(15);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
       'actions_032', // Izaći
       'actions_033', // Otići
+      'directions_023', // Presesti → preseo
+      'directions_024', // Preći → prešao
+      'directions_025', // Proći → prošao
+      'directions_028', // Sići → sišao
+      'directions_029', // Stići → stigao
+      'directions_031', // Odvesti → odveo
       'verbs_003',
       'verbs_004',
       'verbs_021',
@@ -298,7 +320,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(9);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(15);
   });
 });
 

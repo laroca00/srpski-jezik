@@ -46,6 +46,13 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   actions_031: { mSg: 'ušao', fSg: 'ušla', nSg: 'ušlo', mPl: 'ušli', fPl: 'ušle', nPl: 'ušla' }, // Ući
   actions_032: { mSg: 'izašao', fSg: 'izašla', nSg: 'izašlo', mPl: 'izašli', fPl: 'izašle', nPl: 'izašla' }, // Izaći
   actions_033: { mSg: 'otišao', fSg: 'otišla', nSg: 'otišlo', mPl: 'otišli', fPl: 'otišle', nPl: 'otišla' }, // Otići
+  // 26 Kasım (directions): -ći fiilleri (preći, proći, sići, stići) ve -sti fiilleri (presesti → preseo, odvesti → odveo).
+  directions_023: { mSg: 'preseo', fSg: 'presela', nSg: 'preselo', mPl: 'preseli', fPl: 'presele', nPl: 'presela' }, // Presesti
+  directions_024: { mSg: 'prešao', fSg: 'prešla', nSg: 'prešlo', mPl: 'prešli', fPl: 'prešle', nPl: 'prešla' }, // Preći
+  directions_025: { mSg: 'prošao', fSg: 'prošla', nSg: 'prošlo', mPl: 'prošli', fPl: 'prošle', nPl: 'prošla' }, // Proći
+  directions_028: { mSg: 'sišao', fSg: 'sišla', nSg: 'sišlo', mPl: 'sišli', fPl: 'sišle', nPl: 'sišla' }, // Sići
+  directions_029: { mSg: 'stigao', fSg: 'stigla', nSg: 'stiglo', mPl: 'stigli', fPl: 'stigle', nPl: 'stigla' }, // Stići
+  directions_031: { mSg: 'odveo', fSg: 'odvela', nSg: 'odvelo', mPl: 'odveli', fPl: 'odvele', nPl: 'odvela' }, // Odvesti
 };
 
 /**

@@ -247,6 +247,13 @@ const TRUTH: Record<string, string> = {
   feelings_009: 'mržnji', feelings_010: 'zavisti', feelings_011: 'ponosu', feelings_012: 'sramoti',
   feelings_013: 'stidu', feelings_014: 'hrabrosti', feelings_015: 'strpljenju', feelings_016: 'šali',
   feelings_017: 'vicu', feelings_018: 'zabavi', feelings_019: 'uzbuđenju', feelings_020: 'iznenađenju',
+  // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
+  directions_001: 'presedanju', directions_002: 'trolejbusu', directions_003: 'liniji', directions_004: 'putniku',
+  directions_005: 'pešaku', directions_006: 'kontroloru', directions_007: 'znaku', directions_008: 'putokazu',
+  directions_009: 'kilometru', directions_010: 'metru', directions_011: 'skretanju', directions_012: 'naselju',
+  directions_013: 'predgrađu', directions_014: 'stajalištu', directions_015: 'pruzi', directions_016: 'prolazu',
+  directions_017: 'vožnji', directions_018: 'odredištu', directions_019: 'bulevaru', directions_020: 'spomeniku',
+  directions_021: 'prevozu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

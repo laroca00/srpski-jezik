@@ -9,7 +9,8 @@ import { CONJUGATIONS, PERSONS } from '@data/conjugationData';
  * sutra", "Putovaćemo sutra" (yazımda bitişik).
  *
  * Kural yine kazandı: 90 fiilin 81'i yalnızca "-ti at, ću ekle" ile çözülür.
- * Elle yazılan tek biçim: jesti → ješću (s + ć → šć, kural *jesću verirdi).
+ * Elle yazılan biçimler: jesti → ješću (s + ć → šć, kural *jesću verirdi); 26 Kasım'dan
+ * beri aynı olayla presesti → presešću ve odvesti → odvešću.
  * -ći ile biten sekiz fiil (ići, doći, moći, reći, naći, ući, izaći, otići)
  * kaynaşmaz, ayrı yazılır: "Ići ću", "Doći ćemo" — kural bunu ayrı dal olarak
  * bilir, istisna listesine girmez.
@@ -21,6 +22,8 @@ import { CONJUGATIONS, PERSONS } from '@data/conjugationData';
 /** Kaynaşık biçimi kuraldan farklı olan fiiller, wordId ile. Değer: 1. tekil gövdesi ("ješ" + ću). */
 const FUSED_STEM_EXCEPTIONS: Readonly<Record<string, string>> = {
   verbs_004: 'ješ', // Jesti → ješću (*jesću)
+  directions_023: 'preseš', // Presesti → presešću (*presesću), jesti gibi
+  directions_031: 'odveš', // Odvesti → odvešću (*odvesću)
 };
 
 const HTETI_ID = 'verbs_026';

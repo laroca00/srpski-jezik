@@ -89,6 +89,11 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   errands_047: ['errands_010', 'schoolwork_010', 'life_043'], // Lični: lični dokument, lično pitanje
   errands_048: ['countries_016', 'errands_010', 'travel_005'], // Važeći: važeći pasoš, važeća karta
   errands_049: ['travel_005', 'health_008', 'food_003'], // Besplatan: besplatna karta, besplatan pregled
+  // 26 Kasım: directions. Yalnızca şehir ve yolculuk isimleriyle ("glavna ulica", "direktan let", "prometna raskrsnica").
+  directions_037: ['travel_009', 'city_007', 'travel_003', 'city_016', 'city_018', 'directions_019'], // Glavni: glavna ulica, glavni trg, glavni ulaz
+  directions_038: ['travel_001', 'places_006', 'directions_021', 'directions_003'], // Gradski: gradski autobus, gradski park, gradski prevoz
+  directions_039: ['journeys_003', 'travel_001', 'travel_002', 'directions_003'], // Direktan: direktan let, direktan voz, direktna linija
+  directions_040: ['travel_009', 'city_012', 'journeys_019', 'directions_019', 'city_006'], // Prometan: prometna ulica, prometna raskrsnica, prometan bulevar
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -395,6 +400,11 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   feelings_033: { kind: 'person' }, // Srdačan
   feelings_034: { kind: 'person' }, // Iskren
   feelings_035: { kind: 'person' }, // Ozbiljan
+  // 26 Kasım: directions. Glavni, gradski -i'li biçim (lični gibi); direktan, prometan kayan a ile kuralla (direktna, prometna).
+  directions_037: { kind: 'thing' }, // Glavni
+  directions_038: { kind: 'thing' }, // Gradski
+  directions_039: { kind: 'thing' }, // Direktan
+  directions_040: { kind: 'thing' }, // Prometan
 };
 
 export function isAdjective(wordId: string): boolean {

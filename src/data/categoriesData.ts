@@ -484,6 +484,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Endişeli, heyecanlı, utangaç; öfke, gurur, sabır; sarılmak, affetmek',
     description_en: 'Worried, excited, shy; anger, pride, patience; to hug, to forgive',
   },
+  {
+    // 26 Kasım (2000 kelime planı, 3. A1 partisi): yol tarifi ve şehir içi ulaşım.
+    id: 'directions',
+    name_sr: 'Snalaženje u gradu',
+    name_tr: 'Yol Tarifi',
+    name_en: 'Directions',
+    icon: 'trail-sign-outline',
+    color: '#4E6A8A',
+    wordCount: 50,
+    description_tr: 'Sağa dön, karşıya geç, aktarma yap; durak, tabela, yaya geçidi',
+    description_en: 'Turn right, cross, change buses; stop, sign, pedestrian crossing',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

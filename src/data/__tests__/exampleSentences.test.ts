@@ -104,6 +104,7 @@ const STEM_NOT_IN_EXAMPLE = new Set([
   "actions_001", "actions_009", "actions_011", "actions_016", "actions_018", "actions_021", "actions_024", "actions_031",
   "actions_033", "actions_034", "actions_037", "actions_042", "actions_044", "moreverbs_015", "moreverbs_026",
   "moreverbs_034", "moreverbs_047", "errands_039", "feelings_037",
+  "directions_028", "directions_031", // sići → siđem, odvesti → odvedem
   // isim ve sıfatlar: kayan a, ses değişimi, düzensiz çoğul
   "adjectives_023", "body_004", "animals_001", "qualities_006", "qualities_037", "journeys_026", "furniture_042",
   "household_024",

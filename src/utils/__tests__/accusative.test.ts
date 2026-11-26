@@ -286,6 +286,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   feelings_009: 'mržnju', feelings_010: 'zavist', feelings_011: 'ponos', feelings_012: 'sramotu',
   feelings_013: 'stid', feelings_014: 'hrabrost', feelings_015: 'strpljenje', feelings_016: 'šalu',
   feelings_017: 'vic', feelings_018: 'zabavu', feelings_019: 'uzbuđenje', feelings_020: 'iznenađenje',
+  // 26 Kasım: directions (yol tarifi), 46. ünite. Elle yazıldı, kuraldan türetilmedi.
+  directions_001: 'presedanje', directions_002: 'trolejbus', directions_003: 'liniju', directions_004: 'putnika',
+  directions_005: 'pešaka', directions_006: 'kontrolora', directions_007: 'znak', directions_008: 'putokaz',
+  directions_009: 'kilometar', directions_010: 'metar', directions_011: 'skretanje', directions_012: 'naselje',
+  directions_013: 'predgrađe', directions_014: 'stajalište', directions_015: 'prugu', directions_016: 'prolaz',
+  directions_017: 'vožnju', directions_018: 'odredište', directions_019: 'bulevar', directions_020: 'spomenik',
+  directions_021: 'prevoz',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');
