@@ -1872,7 +1872,7 @@ export function unitExamQuestions(
   }
 
   type Builder = (word: VocabularyItem) => QuizQuestion | null;
-  const plan: Array<[Builder, number]> = [
+  const plan: [Builder, number][] = [
     [(word) => buildMultipleChoiceQuestion(word, pool, 4, language), 3],
     [(word) => buildTranslateChoiceQuestion(word, pool, language), 2],
     [(word) => buildTrueFalseQuestion(word, pool, t), 1],

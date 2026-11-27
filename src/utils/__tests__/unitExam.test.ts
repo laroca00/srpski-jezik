@@ -69,7 +69,7 @@ describe('öğretilmiş konular', () => {
 });
 
 describe('ünite sınavı, her ünite × iki dil × 6 üretim', () => {
-  const exams: Array<{ unitId: string; questions: QuizQuestion[] }> = [];
+  const exams: { unitId: string; questions: QuizQuestion[] }[] = [];
   for (const unit of UNIT_EXAM_UNITS) {
     for (const language of ['tr', 'en'] as const) {
       for (let i = 0; i < 3; i++) {
