@@ -124,6 +124,8 @@ Kelime, en az bir kez yanlış cevaplandıysa ya da atlandıysa zayıftır; **ar
 
 `utils/confusions.ts` + `learningSignalsService`. Yanlış cevapta seçilen şık başka bir kelimenin Sırpçası ya da **aktif dildeki** anlamıysa o kelime "karıştırılan"dır; yalnızca şıkları kelime olan tiplerde (çoktan seçmeli, ters çeviri, dinle-seç, boşluk) — çekim/cinsiyet şıkları aynı kelimenin biçimleri. Yönlü kayıtlar ekranda yönsüz çifte toplanır (kafa→voda + voda→kafa = bir çift).
 
+**Hâl karışıklıkları** (`utils/caseConfusions.ts`, 27 Kasım): hâl sorusunda (akuzatif, lokativ, genitiv, instrumental, datif) seçilen yanlış biçim aynı ismin hangi hâliydi: yalın, başka bir hâl ya da hiçbir hâle uymayan ek. Ayrı tablo yok; kaynak hata defteri (soru + son yanlış cevap), bu yüzden doğru bilinip defterden çıkan hata listeden de düşer. Yönlüdür ("lokativ yerine akuzatif" ≠ tersi), `wrongCount` ile ağırlıklanır, İlerleme'deki karışıklık kartında en çok 3 satır. Biçim iki hâle uyuyorsa (oca: akuzatif + genitiv) ikisi birlikte tek grup. Tekilde datif = lokativ olduğu için bu çift hiç görünmez; çoğul hâl soruları (`plural`) henüz dahil değil.
+
 - İlerleme panelinde ilk 3 çift, `MistakesScreen`'de ilk 10. **Çiftler herkese görünür, "Hatalarını çalış" Pro** (`MISTAKES_QUIZ_ID`): çiftlerin iki tarafı + zayıf kelimeler, can harcamaz, can ödülü yok (can ödülü yalnızca Kişisel Pratik'te).
 - Sinyaller (beceri, karıştırma, konuşma) oturum sonunda tek transaction'da `recordLearningSignals` ile yazılır; can bitse de yazılır.
 

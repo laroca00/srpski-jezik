@@ -5,8 +5,10 @@ import { Ionicons } from '@expo/vector-icons';
 import type { HomeStackScreenProps } from '@navigation/types';
 import { ScreenContainer } from '@components/layout/ScreenContainer';
 import { Button } from '@components/common/Button';
+import { Label } from '@components/common/Label';
 import { SkillBar } from '@components/progress/SkillBar';
 import { ConfusionPairRow } from '@components/progress/ConfusionPairRow';
+import { CaseConfusionRow } from '@components/progress/CaseConfusionRow';
 import { buildSkillRows } from '@components/progress/skillRows';
 import { useProgressDashboard } from '@hooks/useProgressDashboard';
 import { fontFamily, fontSize } from '@design/typography';
@@ -137,12 +139,18 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
               </Pressable>
             )}
           </View>
-          {dashboard.confusions.length === 0 ? (
+          {dashboard.confusions.length === 0 && dashboard.caseConfusions.length === 0 ? (
             <Text style={styles.cardBody}>{copy.mistakesEmpty}</Text>
           ) : (
             <>
               {dashboard.confusions.slice(0, PREVIEW_PAIRS).map((pair) => (
                 <ConfusionPairRow key={pair.wordIds.join('|')} pair={pair} />
+              ))}
+              {dashboard.caseConfusions.length > 0 && (
+                <Label style={styles.caseHeading}>{copy.caseConfusion.heading}</Label>
+              )}
+              {dashboard.caseConfusions.map((confusion) => (
+                <CaseConfusionRow key={`${confusion.asked}>${confusion.chosen.join('+')}`} confusion={confusion} />
               ))}
               <Pressable style={styles.practiceButton} onPress={practiceMistakes} accessibilityRole="button">
                 {!hasFullAccess && <Ionicons name="lock-closed" size={14} color={colors.brand.primary} />}
@@ -242,6 +250,7 @@ function createStyles(colors: Colors) {
 
     link: { minHeight: minTouchSize, justifyContent: 'center' as const },
     linkText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.brand.primary },
+    caseHeading: { marginTop: spacing.sm },
     practiceButton: {
       minHeight: minTouchSize,
       flexDirection: 'row' as const,

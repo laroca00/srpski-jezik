@@ -122,7 +122,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - [x] **Sözlükte iki hâl** — aynı biçim iki hâle uyuyorsa (majci: datif + lokativ; brata: akuzatif + genitiv) satır yalnızca ilkini söylüyor; ikisini de göster (`utils/dictionary.ts`). Test: bilinen çakışmaların tablosu.
 - [ ] **Roleplay XP ve beceri** — sahne sonunda XP (tamamlanan replik başına) ve konuşma becerisine kayıt; learning.md'deki "bilinçli olarak yok" notu güncellenir.
 - [ ] **Sıra sayıları sıfat kuralı** — prvi/druga/treće… sıfat uyum tablolarına (`adjectiveData`), "Na drugom spratu" gibi lokativ kalıpları.
-- [ ] **Hâl karışıklık çiftleri** — hata defteri bir hâl sorusunda yanlış seçilen biçimin hangi hâl olduğunu kaydeder (datif ↔ lokativ, akuzatif ↔ genitiv); İlerleme'deki karışıklık kartında kelime çiftleri yanında hâl çiftleri de görünür. Saf kural `utils/` altında, testli.
+- [x] **Hâl karışıklık çiftleri** — hata defteri bir hâl sorusunda yanlış seçilen biçimin hangi hâl olduğunu kaydeder (datif ↔ lokativ, akuzatif ↔ genitiv); İlerleme'deki karışıklık kartında kelime çiftleri yanında hâl çiftleri de görünür. Saf kural `utils/` altında, testli.
 
 ## Elle yapılacaklar (gece turu almaz)
 

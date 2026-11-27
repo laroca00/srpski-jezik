@@ -837,7 +837,21 @@ export const tr = {
     reviewWeek: 'Bu hafta',
     reviewNow: (count: number) => `${count} kelimeyi şimdi tekrarla`,
     mistakesTitle: 'Sık karıştırdıkların',
-    mistakesEmpty: 'Henüz karıştırdığın kelime yok. Bir soruda başka bir kelimenin şıkkını seçtiğinde burada görünür.',
+    mistakesEmpty: 'Henüz karıştırdığın kelime ya da hâl yok. Bir soruda başka bir kelimenin şıkkını ya da ismin yanlış hâlini seçtiğinde burada görünür.',
+    /** Hata defterindeki hâl sorularından: seçilen yanlış biçim hangi hâldi. */
+    caseConfusion: {
+      heading: 'Hâller',
+      instead: (asked: string, chosen: string) => `${asked} yerine ${chosen}`,
+      names: {
+        nominative: 'yalın hâl',
+        accusative: 'akuzatif',
+        locative: 'lokativ',
+        genitive: 'genitiv',
+        instrumental: 'instrumental',
+        dative: 'datif',
+        ending: 'yanlış ek',
+      },
+    },
     seeAll: 'Tümünü gör',
     practiceMistakes: 'Hatalarını çalış',
     timesConfused: (count: number) => `${count} kez`,
