@@ -899,6 +899,7 @@ export const tr = {
       count: 'Sayılar',
       plural: 'Çoğul',
       negation: 'Olumsuzluk ve soru',
+      case_agreement: 'Hâllerde sıfat ve zamir',
       reading: 'Okuma ve dinleme',
     },
   },

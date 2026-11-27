@@ -885,6 +885,7 @@ export const en: Messages = {
       pronoun: 'Pronouns',
       count: 'Numbers',
       plural: 'Plural',
+      case_agreement: 'Adjectives and pronouns in cases',
       negation: 'Negation and questions',
       reading: 'Reading and listening',
     },

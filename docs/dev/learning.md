@@ -412,3 +412,12 @@ Kararlar:
 - **Ünite listesi:** `groupByLevel` ardışık bölümler; birden çok bölüm varsa her birinin üstünde başlık ("A1 · Başlangıç" / "A2 · Temel", ekran okuyucuda `header`). Yalnızca A1 varken başlık yok, liste eskisi gibi. u48 eklenince başlık kendiliğinden çıkar.
 - **u48 "Na Poslu" (27 Kasım 08:00 turu):** A2'nin ilk ünitesi geldi, ünite listesinde bölüm başlığı artık görünüyor. Seviye testi u1-u32'yi kaplar; u48 da dışarıda (u37-u47 gibi). Seviye testini sonuna kadar geçen öğrencinin başlangıç ünitesi artık u48 (`placementStartUnitId('u47')` → u48); son ünite yine "başlangıç yok".
 - **İlerleme panelinde A2 (27 Kasım 08:00 turu):** hâkimiyet yüzdesi A1'e göre: `levelProgress`'in kelime ve müfredat payı yalnızca A1 kelime ve derslerinden (`utils/cefr.levelCoverage`), A2 eklendikçe A1 oranı düşmesin. Dilbilgisi / dinleme / okuma / konuşma seviyeye ayrılmaz (cevaplar seviye taşımıyor), ortak kalır. Beceri çubuklarındaki kelime oranı bilerek bütün listeden (1703). A2 kutusunda "İçerik yakında" yerine "0/6 ders bitti"; A2 dersi yoksa eski yazı döner. Türkçede sayıya ek getirmemek için "N/M ders bitti" biçimi (0'ı / 6'sı ünlü uyumu yardımcı ister). Henüz yok: A1 bitince "Şu anki seviye"nin A2'ye geçmesi (A2 hâkimiyetini ölçecek yeterli içerik gelince).
+
+## Ustalık ve tekrar döngüsü (Ö7, 28 Kasım)
+
+### Sınav yanlışları hata defterinde (01:00 turu)
+
+- Sınav soruları konusunu taşır: `QuizQuestion.examRoute` (generateTopicExam her soruya yazar). Defterin konusu `questionTopic(question)`: sınav sorusunda sınavın konusu (`TOPIC_OF_ROUTE`, `Record` olduğu için yeni sınav konusu eklenince tsc sorar), öteki sorularda tip. Önceden sınavın doğru/yanlış önermesi "Kelimeler"e düşüyor, hata bulma ve dönüştürme hiç yazılmıyordu; zamir sınavının cümle kurması "Cümle kurma"daydı.
+- Yeni defter başlığı `case_agreement` ("Hâllerde sıfat ve zamir"): öbek soruları beş hâlin tipinde gelir ama ölçülen şey öbeğin uyumu. Çoğulda hâller "Çoğul"a, çoğul sıfat "Sıfatlar"a yazılır (ayrı başlık açmak defteri bölerdi).
+- Anahtar (`mistakeKey`) değişmedi: aynı soru sınavda da alıştırmada da bir satır; eski satırlar geçerli. Kayıttaki geçersiz `examRoute` yok sayılır, konu tipten gelir.
+- Ünite sınavı sorularında `examRoute` yok (karma sınav): konu tipten.

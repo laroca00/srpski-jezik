@@ -36,7 +36,7 @@ export function topicExamKeyOf(route: TopicExamRoute): (question: QuizQuestion) 
 export function generateTopicExam(route: TopicExamRoute, language: AppLanguage): QuizQuestionGroup[] {
   const t = getMessages(language);
   // Kiril sınavı boşluklu cümle kurmaz: harf, okuma, yazma, hata bulma doğrudan (alphabetExam).
-  if (route === 'Alphabet') return alphabetExam(t).map((question) => ({ type: question.type, questions: [question] }));
+  if (route === 'Alphabet') return alphabetExam(t).map((question) => toGroup(question, route));
   const orderSentences = new Set<string>();
   const questions = assembleTopicExam(topicExamPool(route, t), {
     toStatement: (question) => toTrueFalse(question, t),
@@ -72,8 +72,14 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
     // Zamirde sıra kalıbının üretimi öznesiz cümle kurmadır: "Daješ li mi ga?" (Ö5).
     toSentenceOrder: route === 'Pronouns' ? (question) => pronounSentenceOrder(question, t, orderSentences) : undefined,
   });
-  return questions.map((question) => ({ type: question.type, questions: [question] }));
+  return questions.map((question) => toGroup(question, route));
 }
+
+/** Her soru konusunu taşır: hata defteri sınav yanlışını konusuna yazar (Ö7). */
+const toGroup = (question: QuizQuestion, route: TopicExamRoute): QuizQuestionGroup => ({
+  type: question.type,
+  questions: [{ ...question, examRoute: route }],
+});
 
 /**
  * Sonuç tablosu konu sınavıyla ünite sınavında ortak (Ö6): `route` sütunu konu adı

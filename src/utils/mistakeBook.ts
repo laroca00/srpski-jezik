@@ -1,6 +1,7 @@
 import type { QuizAnswerRecord, QuizQuestion, QuizQuestionGroup, QuizQuestionType } from '@/types/quiz';
 import type { VocabularyItem } from '@/types/vocabulary';
 import { AUDIO_TYPES } from './difficulty';
+import { isTopicExamRoute, type TopicExamRoute } from './topicExam';
 
 /**
  * Hata defteri — saf kurallar; kalıcı kayıt mistakeBookService'te.
@@ -32,6 +33,7 @@ export type MistakeTopic =
   | 'count'
   | 'negation'
   | 'plural'
+  | 'case_agreement'
   | 'reading';
 
 export const MISTAKE_TOPIC_ORDER: readonly MistakeTopic[] = [
@@ -53,6 +55,7 @@ export const MISTAKE_TOPIC_ORDER: readonly MistakeTopic[] = [
   'count',
   'negation',
   'plural',
+  'case_agreement',
   'reading',
 ];
 
@@ -84,9 +87,9 @@ const TOPIC_OF_TYPE: Record<QuizQuestionType, MistakeTopic | null> = {
   gender: 'gender',
   adjective: 'adjective',
   accusative: 'accusative',
-  // Konu sınavının hata bulma sorusu üç hâlden birinde olabilir; tipten konu çıkmaz (Ö7'de hâl etiketiyle).
+  // Konu sınavının hata bulma sorusu her konuda olabilir; tipten konu çıkmaz, sınavın konusu yazılır (questionTopic).
   error_spot: null,
-  // Dönüştürme (Ö3) üç fiil konusundan birinde; konu etiketi Ö7'de.
+  // Dönüştürme (Ö3) fiil konularında ve olumsuzlukta; konu sınavdan gelir (questionTopic).
   transform: null,
   past_tense: 'past_tense',
   locative: 'locative',
@@ -106,6 +109,44 @@ const TOPIC_OF_TYPE: Record<QuizQuestionType, MistakeTopic | null> = {
 
 export function mistakeTopic(type: QuizQuestionType): MistakeTopic | null {
   return TOPIC_OF_TYPE[type];
+}
+
+/**
+ * Konu sınavının konusu → defter konusu (Ö7). `Record` bilerek: yeni sınav konusu
+ * eklenince tsc burada defter konusunu sorar. Hâllerde sıfat + zamirin kendi konusu
+ * var: öbek soruları beş hâlin tipinde gelir, ama ölçülen şey öbeğin uyumu.
+ */
+const TOPIC_OF_ROUTE: Record<TopicExamRoute, MistakeTopic> = {
+  Accusative: 'accusative',
+  Locative: 'locative',
+  Genitive: 'genitive',
+  Instrumental: 'instrumental',
+  Dative: 'dative',
+  Vocative: 'vocative',
+  CaseAgreement: 'case_agreement',
+  Conjugation: 'present',
+  PastTense: 'past_tense',
+  Future: 'future',
+  Negation: 'negation',
+  Plural: 'plural',
+  PluralCases: 'plural',
+  Adjective: 'adjective',
+  AdjectivePlural: 'adjective',
+  Gender: 'gender',
+  Pronouns: 'pronoun',
+  Numbers: 'count',
+  Alphabet: 'alphabet',
+};
+
+/**
+ * Sorunun defter konusu: sınav sorusunda sınavın konusu (doğru/yanlış önermesi
+ * "kelimeler"e, hata bulma ve dönüştürme hiçbir yere düşmesin), öteki sorularda tip.
+ * Eşleştirme ve konuşma sınavda da yok, sınav dışında da deftere girmez.
+ */
+export function questionTopic(question: Pick<QuizQuestion, 'type' | 'examRoute'>): MistakeTopic | null {
+  if (question.type === 'word_match' || question.type === 'speak') return null;
+  if (question.examRoute !== undefined && isTopicExamRoute(question.examRoute)) return TOPIC_OF_ROUTE[question.examRoute];
+  return TOPIC_OF_TYPE[question.type];
 }
 
 /** Defterde en fazla bu kadar soru tutulur; taşınca en eski görülen silinir. */
@@ -163,7 +204,7 @@ export function collectSessionMistakes(records: QuizAnswerRecord[], questionsByI
   for (const record of records) {
     const question = questionsById.get(record.questionId);
     if (!question) continue;
-    const topic = mistakeTopic(question.type);
+    const topic = questionTopic(question);
     if (!topic) continue;
     const key = mistakeKey(question);
 
