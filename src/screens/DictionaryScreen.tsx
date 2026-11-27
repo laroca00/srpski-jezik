@@ -19,8 +19,10 @@ import { useProgress, type ProgressStatus } from '@hooks/useProgress';
 import { useScriptPreference } from '@hooks/useScriptPreference';
 import { CATEGORIES } from '@data/categoriesData';
 import { getNounGender } from '@data/nounData';
+import { PronounHitRow } from '@components/dictionary/PronounHitRow';
 import {
   findInflectedMatch,
+  findPronounForms,
   groupByInitial,
   matchesHeadword,
   searchDictionary,
@@ -59,6 +61,8 @@ export function DictionaryScreen({ navigation }: LessonsStackScreenProps<'Dictio
   );
   const trimmed = query.trim();
   const results = useMemo(() => (trimmed ? searchDictionary(filtered, trimmed, language) : []), [filtered, language, trimmed]);
+  // Zamirler kelime listesinde değil; kategori filtresinden bağımsız, sonuçların üstünde.
+  const pronounHits = useMemo(() => (trimmed ? findPronounForms(trimmed) : []), [trimmed]);
   const sections = useMemo(() => groupByInitial(filtered, preference === 'cyrillic' ? 'cyrillic' : 'latin'), [filtered, preference]);
 
   const openWord = (word: VocabularyItem) => navigation.navigate('WordDetail', { wordId: word.id });
@@ -109,17 +113,24 @@ export function DictionaryScreen({ navigation }: LessonsStackScreenProps<'Dictio
           ))}
         </ScrollView>
 
-        <Label style={styles.count}>{trimmed ? copy.results(results.length) : copy.count(filtered.length)}</Label>
+        <Label style={styles.count}>{trimmed ? copy.results(results.length + pronounHits.length) : copy.count(filtered.length)}</Label>
       </View>
 
       {trimmed ? (
-        results.length === 0 ? (
+        results.length === 0 && pronounHits.length === 0 ? (
           <NoResults query={trimmed} />
         ) : (
           <FlatList
             data={results}
             keyExtractor={(word) => word.id}
             renderItem={renderRow}
+            ListHeaderComponent={
+              <>
+                {pronounHits.map((match) => (
+                  <PronounHitRow key={match.pronouns.join('-')} form={trimmed} match={match} onPress={() => navigation.navigate('Pronouns')} />
+                ))}
+              </>
+            }
             contentContainerStyle={[styles.list, listPadding]}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
@@ -203,6 +214,7 @@ function DictionaryRow({ word, status, form, onPress }: DictionaryRowProps) {
 }
 
 function describeForm(t: Messages, form: InflectedForm, shown: string): string {
+  if (form.also) return t.dictionary.formEither(shown, [form.kind, ...form.also].map((kind) => t.dictionary.kindNames[kind]));
   if (form.kind === 'present') return t.dictionary.formPresent(shown, (form.persons ?? []).join(', '));
   if (form.kind === 'past') return t.dictionary.formPast(shown);
   if (form.kind === 'adjective' && form.gender) return t.dictionary.formAdjective(shown, t.grammar.genderLabel[form.gender]);
