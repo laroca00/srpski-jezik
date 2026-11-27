@@ -115,9 +115,108 @@ export const GENERIC_THING_ADJECTIVES: readonly string[] = [
   'qualities_014', 'qualities_015', 'qualities_042', 'qualities_043', 'descriptions_027', 'descriptions_028',
 ];
 
-/** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. */
+/**
+ * Kişi sıfatlarının isimleri (27 Kasım). Eskiden her kişi sıfatı bütün aile
+ * isimleriyle eşleşiyordu: "zavisan brat", "velikodušna beba", "pametna beba".
+ * Gruplar elle; sıfat başına hangisi, aşağıda. Her listede eril ve dişil isim
+ * var, böylece soru eki gerçekten sınar (dete/beba nötr ve dişil ekler ekler).
+ */
+const ADULTS = [
+  'family_002', 'family_003', 'family_005', 'family_006', 'family_007', 'family_008',
+  'family_009', 'family_010', 'family_012', 'family_013', 'family_014', 'family_016',
+] as const; // majka, otac, brat, sestra, sin, ćerka, muž, žena, baka, deda, prijatelj, prijateljica
+/** Torunu değil, kendi yaşıtı olan yetişkinler: "mlada baka", "nezaposlen deda" tuhaf. */
+const YOUNGER_ADULTS = ['family_002', 'family_003', 'family_005', 'family_006', 'family_007', 'family_008', 'family_009', 'family_010', 'family_014', 'family_016'] as const;
+const CHILD = 'family_011'; // dete
+const BABY = 'family_015'; // beba
+const FAMILY = 'family_001'; // porodica: "srećna porodica", "bogata porodica"
+/**
+ * Meslek sahibi kişiler: učitelj, profesor, kuvar, apotekar, frizer, glumac, vozač, radnik, policajac, vatrogasac;
+ * dişil olanlar konobarica, sekretarica, prodavačica, službenica (meslek kategorisindeki isimlerin hepsi eril).
+ */
+const WORKERS = [
+  'jobs_001', 'jobs_002', 'jobs_005', 'jobs_007', 'jobs_009', 'jobs_011', 'jobs_012', 'jobs_013', 'jobs_014', 'jobs_026',
+  'schoolwork_048', 'schoolwork_050', 'clothing_041', 'errands_014',
+] as const;
+
+/** Bedenin ve duygunun hâli: bebeğe de uyar ("gladna beba", "pospana beba"). */
+const EVERYONE = [...ADULTS, CHILD, BABY];
+/** Huy ve karakter: çocuğa uyar, bebeğe değil ("tvrdoglavo dete", *"pametna beba" tuhaf). */
+const WITH_CHILD = [...ADULTS, CHILD];
+
+const PERSON_NOUNS: Record<string, readonly string[]> = {
+  adjectives_008: YOUNGER_ADULTS, // Mlad
+  adjectives_015: [...EVERYONE, FAMILY], // Srećan
+  adjectives_016: EVERYONE, // Umoran
+  adjectives_017: EVERYONE, // Gladan
+  adjectives_018: EVERYONE, // Žedan
+  qualities_009: EVERYONE, // Mršav
+  qualities_010: EVERYONE, // Jak
+  qualities_011: EVERYONE, // Slab
+  qualities_012: [...ADULTS, FAMILY], // Bogat
+  qualities_013: [...ADULTS, FAMILY], // Siromašan
+  qualities_023: EVERYONE, // Tužan
+  qualities_024: EVERYONE, // Ljut
+  qualities_025: EVERYONE, // Miran
+  qualities_026: ADULTS, // Zauzet
+  qualities_028: EVERYONE, // Zdrav
+  qualities_029: [...ADULTS, ...WORKERS], // Ljubazan
+  qualities_030: WITH_CHILD, // Pametan
+  qualities_031: [...ADULTS, ...WORKERS], // Vredan
+  qualities_032: WITH_CHILD, // Hrabar
+  qualities_051: YOUNGER_ADULTS, // Zgodan
+  qualities_052: [...ADULTS, ...WORKERS], // Pošten
+  qualities_053: [...ADULTS, ...WORKERS], // Sposoban
+  descriptions_001: [...ADULTS, ...WORKERS], // Uspešan
+  // Zavisan (od čega?), Siguran (u šta?), Spreman (za šta?) sıfat tamlamasında tümleçsiz tuhaf: sorulmaz.
+  descriptions_002: [], // Zavisan
+  descriptions_006: WITH_CHILD, // Uredan
+  descriptions_007: WITH_CHILD, // Neuredan
+  descriptions_010: [], // Siguran
+  descriptions_011: [], // Spreman
+  descriptions_012: ADULTS, // Zadovoljan
+  descriptions_013: WITH_CHILD, // Nervozan
+  descriptions_014: ADULTS, // Ponosan
+  descriptions_015: YOUNGER_ADULTS, // Zaljubljen
+  descriptions_016: ADULTS, // Usamljen
+  descriptions_017: YOUNGER_ADULTS, // Zaposlen
+  descriptions_037: ['family_005', 'family_006', 'family_007', 'family_008'], // Odrastao: odrastao sin, odrasla ćerka
+  descriptions_038: EVERYONE, // Veseo
+  // Slavan: "slavan glumac" doğal ama dişil karşılığı (glumica, pevačica) listede yok; tek cinsle soru eki sınamaz.
+  descriptions_042: [], // Slavan
+  descriptions_043: EVERYONE, // Radostan
+  descriptions_050: WITH_CHILD, // Lenj
+  feelings_021: ADULTS, // Zabrinut
+  feelings_022: EVERYONE, // Iznenađen
+  feelings_023: EVERYONE, // Uplašen
+  feelings_024: ADULTS, // Razočaran
+  feelings_025: EVERYONE, // Zbunjen
+  feelings_026: WITH_CHILD, // Opušten
+  feelings_027: WITH_CHILD, // Uzbuđen
+  feelings_028: WITH_CHILD, // Ljubomoran
+  feelings_029: WITH_CHILD, // Stidljiv
+  feelings_030: WITH_CHILD, // Nestrpljiv
+  feelings_031: EVERYONE, // Smiren
+  feelings_032: EVERYONE, // Pospan
+  feelings_033: ADULTS, // Srdačan
+  feelings_034: ADULTS, // Iskren
+  feelings_035: WITH_CHILD, // Ozbiljan
+  feelings_051: EVERYONE, // Uznemiren
+  feelings_052: EVERYONE, // Povređen
+  feelings_053: EVERYONE, // Odmoran
+  feelings_054: ADULTS, // Strpljiv
+  feelings_055: WITH_CHILD, // Druželjubiv
+  feelings_056: WITH_CHILD, // Tvrdoglav
+  feelings_057: ADULTS, // Velikodušan
+  work_038: [...ADULTS, ...WORKERS], // Odgovoran
+  work_039: WORKERS, // Stručan
+  work_040: WORKERS, // Profesionalan
+  work_041: YOUNGER_ADULTS, // Nezaposlen
+};
+
+/** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
 export function adjectiveNounIds(wordId: string): readonly string[] | undefined {
-  return THING_NOUNS[wordId];
+  return THING_NOUNS[wordId] ?? PERSON_NOUNS[wordId];
 }
 
 const ADJECTIVES: Record<string, AdjectiveSpec> = {
