@@ -1,7 +1,7 @@
 import { explainFuture, futureAuxiliary, futurePhrase, fusedFuture, isSeparateFuture } from '@utils/future';
 import { CONJUGATIONS, PERSONS } from '@data/conjugationData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
-import { FUTURE_QUIZ_MIN_PER_KIND, canAskFuture, generateGrammarQuiz } from '@services/quizService';
+import { FUTURE_QUIZ_MIN_PER_KIND, canAskFuture, canAskFutureFrame, generateGrammarQuiz } from '@services/quizService';
 import { getMessages } from '@/i18n';
 
 /**
@@ -126,6 +126,30 @@ describe('gelecek zaman (futur I)', () => {
       expect(canAskFuture(word('Igrati se'), 'auxiliary')).toBe(false);
       expect(canAskFuture(word('Igrati se'), 'fused')).toBe(true);
       expect(canAskFuture(word('Kuća'), 'fused')).toBe(false);
+    });
+
+    it('kısa kalıp yalnızca tümleçsiz doğal duran fiillerde (Oni će morati sutra. sorulmaz)', () => {
+      const word = (serbian: string) => INITIAL_VOCABULARY.find((item) => item.serbian === serbian)!;
+      // Elle yazıldı: tümleç isteyen fiiller (modal, geçişli, datifli).
+      for (const serbian of ['Morati', 'Tešiti', 'Čekati', 'Imati', 'Dati', 'Pomagati', 'Trebati', 'Zavisiti']) {
+        expect([serbian, canAskFutureFrame(word(serbian), 'fused')]).toEqual([serbian, false]);
+        expect([serbian, canAskFutureFrame(word(serbian), 'auxiliary')]).toEqual([serbian, false]);
+      }
+      for (const serbian of ['Raditi', 'Putovati', 'Spavati', 'Ići', 'Doći', 'Večerati']) {
+        expect([serbian, canAskFutureFrame(word(serbian), 'auxiliary')]).toEqual([serbian, true]);
+      }
+      expect(canAskFutureFrame(word('Igrati se'), 'fused')).toBe(true);
+      expect(canAskFutureFrame(word('Igrati se'), 'auxiliary')).toBe(false);
+      // Örnek cümleli dönüşüm sorusu için biçim kuralı yeterli; liste onu kısmaz.
+      expect(canAskFuture(word('Morati'), 'auxiliary')).toBe(true);
+    });
+
+    it('konu testi tümleç isteyen fiili kısa kalıpta hiç sormaz', () => {
+      const banned = new Set(['Morati', 'Tešiti', 'Čekati', 'Imati', 'Dati', 'Pomagati', 'Trebati', 'Zavisiti', 'Uzeti', 'Tražiti']);
+      for (let run = 0; run < 30; run++) {
+        const questions = generateGrammarQuiz('Future', { language: 'tr' }).flatMap((group) => group.questions);
+        for (const question of questions) expect(banned.has(question.word.serbian)).toBe(false);
+      }
     });
 
     it('konu testi: 12 soru, iki türden en az 5\'er, cevap tablodaki biçim, şıklar tekil', () => {
