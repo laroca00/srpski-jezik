@@ -382,3 +382,13 @@ Kararlar:
 - Açıklama: sıra kuralı + (soruysa) "li kümenin başına" + "kısa zamirler ilk kelimenin ardından, zarf sonra".
 - Bilinen sınır: cümle kurma tipi istatistikte okuma becerisine, hata defterinde "cümleler" konusuna yazılır (tipten konu; zamir etiketi Ö7'deki konu etiketiyle). Çeviride "ga" = poklon parantezle söylenir: "(Hediye) Onu sana yarın veriyorum."
 - Mutasyon: 9 mutasyonun 8'i kırıldı; alıcı eşleştirmesini kaldırmak sağ kaldı (soru yine kendi içinde tutarlı, yalnız zamir çeşitliliği bozulur; doğruluk açısından eşdeğer).
+
+### Ünite sonu sınavı (Ö6 ilk adım, 27 Kasım 05:00 turu): saf katman + üretici
+
+`utils/unitExam.ts` (uzunluk 15, dilbilgisi en çok 6, konu başına en çok 2, %80), `quizService.unitExamQuestions`, `services/unitExamService.generateUnitExam(unitId, language)`. Ekran, sonuç kaydı ve ünite satırındaki en iyi puan henüz yok (sonraki tur).
+
+Kararlar:
+- **Sınavı olan ünite = tekrar dersi olan ünite** (bugün 47'nin hepsi). Kelimeler ünitenin kelime + tekrar derslerinden; her kelime sınavda bir kez.
+- **Dilbilgisi yalnız öğretilmiş konudan:** `taughtRoutesThrough(unitId)` ünitenin son dersine kadar (dahil) gelen dilbilgisi derslerinin konuları. Sorular kelime tabanlı dilbilgisi üreticilerinden (`GRAMMAR_BUILDERS`: çekim, geçmiş, cinsiyet, sıfat, beş hâl, vokativ), ünitenin kendi kelimeleriyle; tipin konusu `GRAMMAR_TYPE_ROUTE` ile sınanır. Hâlin adı söylenmez (A1 sınavındaki gibi). Kelime tabanlı olmayan konular (zamir, sayı, olumsuzluk, çoğul) bu adımda yok: kendi kalıpları ünitenin kelimelerini kullanmıyor; ekranla birlikte, konunun kendi ünitesinde 2 soru olarak eklenebilir.
+- **Plan, kolaydan zora:** 3 tanıma (Sırpça → anlam), 2 ters tanıma, 1 doğru/yanlış, 2 boşluk (örnek cümle), en çok 6 dilbilgisi, 1 yazma. Dilbilgisi az çıkarsa (erken üniteler) yer tanıma ve ters tanımayla dolar; kıt tipler (yazma, boşluk) önce kelime alır.
+- Test: konu → ünite tablosu müfredattan elle; 47 ünite × iki dil × 3 üretimde 15 soru, öğretilmemiş konu yok, kelimeler ünitenin, tekrar yok, hâl adı gizli, şıklar temiz. 7 mutasyon, hepsi kırıldı (biri ancak test sentetik tekrarsız üniteyle güçlendirilince).

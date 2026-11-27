@@ -1822,6 +1822,91 @@ export function generateLessonFlow(words: VocabularyItem[], options: QuizGenerat
   return groups;
 }
 
+/** Kelime tabanlı dilbilgisi tipinin konusu: ünite sınavı yalnızca öğretilmiş konuyu sorar (Ö6). */
+export const GRAMMAR_TYPE_ROUTE: Record<GrammarType, GrammarRoute> = {
+  past_tense: 'PastTense',
+  conjugation: 'Conjugation',
+  adjective: 'Adjective',
+  locative: 'Locative',
+  genitive: 'Genitive',
+  instrumental: 'Instrumental',
+  dative: 'Dative',
+  vocative: 'Vocative',
+  accusative: 'Accusative',
+  gender: 'Gender',
+};
+
+const UNIT_EXAM_CASE_TYPES: ReadonlySet<string> = new Set(['accusative', 'locative', 'genitive', 'instrumental', 'dative', 'vocative']);
+
+/**
+ * Ünite sonu sınavının soruları (Ö6), kolaydan zora: tanıma (Sırpça → anlam), ters
+ * tanıma, doğru/yanlış, cümlede boşluk, dilbilgisi (yalnız öğretilmiş konular, ünitenin
+ * kelimeleriyle; hâlin adı söylenmez), yazma. Her kelime sınavda bir kez. Dilbilgisi
+ * kurulamazsa yeri kelime sorusuyla dolar.
+ */
+export function unitExamQuestions(
+  words: VocabularyItem[],
+  taught: ReadonlySet<GrammarRoute>,
+  language: AppLanguage,
+  { length, grammarMax, perType }: { length: number; grammarMax: number; perType: number },
+): QuizQuestion[] {
+  const t = getMessages(language);
+  const pool = words.length >= 4 ? words : INITIAL_VOCABULARY;
+  const used = new Set<string>();
+  const order = shuffle(words);
+
+  const types = shuffle((Object.keys(GRAMMAR_BUILDERS) as GrammarType[]).filter((type) => taught.has(GRAMMAR_TYPE_ROUTE[type])));
+  const grammar: QuizQuestion[] = [];
+  for (let round = 0; round < perType; round++) {
+    for (const type of types) {
+      if (grammar.length >= grammarMax) break;
+      for (const word of order) {
+        if (used.has(word.id)) continue;
+        const question = GRAMMAR_BUILDERS[type](word, t);
+        if (!question) continue;
+        used.add(word.id);
+        grammar.push(UNIT_EXAM_CASE_TYPES.has(question.type) ? { ...question, hideCase: true } : question);
+        break;
+      }
+    }
+  }
+
+  type Builder = (word: VocabularyItem) => QuizQuestion | null;
+  const plan: Array<[Builder, number]> = [
+    [(word) => buildMultipleChoiceQuestion(word, pool, 4, language), 3],
+    [(word) => buildTranslateChoiceQuestion(word, pool, language), 2],
+    [(word) => buildTrueFalseQuestion(word, pool, t), 1],
+    [(word) => buildFillBlankQuestion(word, pool, language), 2],
+    [buildTypingQuestion, 1],
+  ];
+  const vocabulary = new Map<Builder, QuizQuestion[]>(plan.map(([build]) => [build, []]));
+  const take = (build: Builder, count: number) => {
+    const picked = vocabulary.get(build) ?? [];
+    for (const word of order) {
+      if (picked.length >= count) break;
+      if (used.has(word.id)) continue;
+      const question = build(word);
+      if (!question || question.options.length === 1) continue;
+      used.add(word.id);
+      picked.push(question);
+    }
+  };
+  // Kıt tipler önce (yazma ve boşluk her kelimeye uymaz), gösterim yine kolaydan zora.
+  for (const index of [4, 3, 2, 1, 0]) take(plan[index][0], plan[index][1]);
+  // Dilbilgisi az çıktıysa eksik tanıma ve ters tanımayla dolar.
+  const count = () => grammar.length + [...vocabulary.values()].reduce((sum, items) => sum + items.length, 0);
+  for (const index of [0, 1]) if (count() < length) take(plan[index][0], (vocabulary.get(plan[index][0])?.length ?? 0) + (length - count()));
+  const shown = [
+    ...(vocabulary.get(plan[0][0]) ?? []),
+    ...(vocabulary.get(plan[1][0]) ?? []),
+    ...(vocabulary.get(plan[2][0]) ?? []),
+    ...(vocabulary.get(plan[3][0]) ?? []),
+    ...grammar,
+    ...(vocabulary.get(plan[4][0]) ?? []),
+  ];
+  return shown.slice(0, length);
+}
+
 /** Dilbilgisi dersinin sonundaki konu testinin uzunluğu. */
 export const GRAMMAR_QUIZ_LENGTH = 12;
 
