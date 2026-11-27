@@ -1,4 +1,5 @@
 import type { Lesson, Unit } from '@/types/lesson';
+import { levelAtIndex } from '@utils/cefr';
 import { getDialogueById } from './dialogueData';
 import { getStoryById } from './storyData';
 import { getRoleplaySceneById } from './roleplayData';
@@ -2160,7 +2161,7 @@ const UNIT_SPECS: UnitSpec[] = [
     ],
   },
   {
-    // Çoğul (A2 kapısı; kullanıcıya "A2" denmez). Rol yapma ünitesinden sonra:
+    // Çoğul (A2 kapısı, ama A1 bölümünde: A2 bölümü 48. üniteden başlar, bkz. A2_FIRST_UNIT_ID). Rol yapma ünitesinden sonra:
     // önceye konsaydı, u33'ü bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
     // Örnekler yalnızca öğretilmiş fiillerle (imam, vidim, kupujem, volim, perem, učim, radim).
     id: 'u34',
@@ -3156,9 +3157,20 @@ const UNIT_SPECS: UnitSpec[] = [
   },
 ];
 
+/**
+ * A2 bölümünün ilk ünitesi (27 Kasım kararı, learning.md "A1 / A2 bölümleri").
+ * Bu üniteden itibaren her ünite A2; öncekiler A1. Ünite henüz yoksa hepsi A1.
+ * Sıradan türetilir ki bir ünitenin seviyesi ile yeri çelişemesin.
+ */
+export const A2_FIRST_UNIT_ID = 'u48';
+
+const A2_FIRST_INDEX = UNIT_SPECS.findIndex((spec) => spec.id === A2_FIRST_UNIT_ID);
+
+
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({
   id: spec.id,
   order: unitIndex + 1,
+  level: levelAtIndex(unitIndex, A2_FIRST_INDEX),
   titleTr: spec.titleTr,
   titleEn: spec.titleEn,
   subtitleTr: spec.subtitleTr,

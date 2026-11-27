@@ -1,4 +1,5 @@
 import type { Messages } from './tr';
+import type { VocabularyLevel } from '@/types/vocabulary';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -941,6 +942,7 @@ export const en: Messages = {
     levelMeta: (level: number, max: number) => ` · Level ${level}/${max}`,
     completedA11y: ', completed',
     lockedA11y: ', locked',
+    levelSection: (level: VocabularyLevel) => (level === 'A1' ? 'A1 · Beginner' : 'A2 · Elementary'),
   },
 
   browse: {

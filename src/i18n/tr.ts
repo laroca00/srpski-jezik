@@ -8,6 +8,7 @@
 import type { Gender, VerbClass, VerbRegularity } from '@/types/grammar';
 import type { ScriptPreference } from '@/types/alphabet';
 import type { AppLanguage } from '@/types/profile';
+import type { VocabularyLevel } from '@/types/vocabulary';
 import type { LessonStage } from '@/types/quiz';
 import { levelWithDative } from '@utils/difficulty';
 
@@ -953,6 +954,7 @@ export const tr = {
     levelMeta: (level: number, max: number) => ` · Seviye ${level}/${max}`,
     completedA11y: ', tamamlandı',
     lockedA11y: ', kilitli',
+    levelSection: (level: VocabularyLevel): string => (level === 'A1' ? 'A1 · Başlangıç' : 'A2 · Temel'),
   },
 
   browse: {

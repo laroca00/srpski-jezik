@@ -1,4 +1,4 @@
-import { ALL_LESSONS, UNITS, getLessonById, getUnitById } from '@data/lessonData';
+import { A2_FIRST_UNIT_ID, ALL_LESSONS, UNITS, getLessonById, getUnitById } from '@data/lessonData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { DIALOGUES } from '@data/dialogueData';
 import { STORIES } from '@data/storyData';
@@ -7,6 +7,29 @@ import { ROLEPLAY_SCENES } from '@data/roleplayData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
+  it('A1 / A2 bölümü: u1-u47 A1, A2 bölümü A2_FIRST_UNIT_ID ile başlar ve geri A1 dönmez', () => {
+    expect(A2_FIRST_UNIT_ID).toBe('u48');
+    const firstA2 = UNITS.findIndex((unit) => unit.id === A2_FIRST_UNIT_ID);
+    UNITS.forEach((unit, index) => {
+      const n = Number(unit.id.slice(1));
+      if (n <= 47) expect(unit.level).toBe('A1');
+      expect(unit.level).toBe(firstA2 >= 0 && index >= firstA2 ? 'A2' : 'A1');
+    });
+    expect(UNITS.find((unit) => unit.id === 'u34')?.level).toBe('A1');
+  });
+
+  it('kelimenin seviyesi ilk öğretildiği ünitenin seviyesidir', () => {
+    const firstLevel = new Map<string, string>();
+    for (const unit of UNITS) {
+      for (const lesson of unit.lessons) {
+        if (lesson.kind !== 'vocabulary') continue;
+        for (const id of lesson.wordIds) if (!firstLevel.has(id)) firstLevel.set(id, unit.level);
+      }
+    }
+    const mismatched = INITIAL_VOCABULARY.filter((word) => firstLevel.has(word.id) && firstLevel.get(word.id) !== word.level).map((word) => word.id);
+    expect(mismatched).toEqual([]);
+  });
+
   it('47 ünite ve 293 ders içerir', () => {
     expect(UNITS).toHaveLength(47);
     expect(ALL_LESSONS).toHaveLength(293);

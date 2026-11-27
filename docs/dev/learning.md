@@ -401,3 +401,10 @@ Kararlar:
 - **Ünite satırı:** Dersler ekranında ünite satırının altyazısına " · Sınav %85" (en iyi puan; `getUnitExamBests` tek sorgu, `bestExamScores` saf: oran, eşitse çok sorulu, boş sınav sayılmaz).
 - Bilinçli olarak yapılmadı: tekrar dersinin sonuç ekranından doğrudan sınava giriş (ünite sayfası zaten oraya dönüyor); kelime tabanlı olmayan konulardan (zamir, sayı, olumsuzluk, çoğul) 2 soru (isteğe bağlıydı, sıradaki tur alabilir).
 - Test: durum için elle 10 satırlık tablo, en iyi puan için 2 test; 5 mutasyon, hepsi kırıldı.
+
+## A1 / A2 bölümleri (27 Kasım, A2 iskeleti)
+
+- **Sınır u48.** Backlog maddesi "44+ üniteler A2" diyordu, ama 44-47. üniteler (errands, feelings, directions, routine) sonradan A1 boşlukları olarak `level: 'A1'` kelimelerle yazıldı. Bu yüzden A2 bölümü ilk A2 kelime ünitesiyle (`work`, u48) başlar: `A2_FIRST_UNIT_ID` (lessonData). Çoğul üniteleri (u34-36, "A2 kapısı") A1 bölümünde kalır; öğrenci onları zaten A1 sırasında görüyor, bölüm başlığını ortadan bölmek sırayı bozardı.
+- **Seviye sıradan türetilir**, ünite başına elle yazılmaz (`utils/cefr.levelAtIndex`): bir ünitenin seviyesi ile listedeki yeri çelişemez. Test: u1-u47 A1, A2 bölümünden sonra A1 gelmez, her kelimenin `level`'ı ilk öğretildiği ünitenin seviyesidir (A2 partileri `level: 'A2'` yazmak zorunda).
+- **Ünite listesi:** `groupByLevel` ardışık bölümler; birden çok bölüm varsa her birinin üstünde başlık ("A1 · Başlangıç" / "A2 · Temel", ekran okuyucuda `header`). Yalnızca A1 varken başlık yok, liste eskisi gibi. u48 eklenince başlık kendiliğinden çıkar.
+- **Sonraya (work partisiyle):** İlerleme panelinde A2 satırı. Bugünkü `levelProgress` bütün kelime ve derslerin ortalaması; A2 kelimeleri gelince A1 hâkimiyeti A2 kelimeleriyle sulanmasın diye beceri ve müfredat oranı seviyeye göre ayrılmalı, "İçerik yakında" yazısı A2 içerik var olunca kalkmalı.

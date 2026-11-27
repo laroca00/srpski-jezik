@@ -45,7 +45,14 @@ export type VocabularyCategoryId =
   | 'directions'
   | 'routine';
 
-export type VocabularyLevel = 'A1';
+/**
+ * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler
+ * (çoğul, içerik genişlemesi, A1 boşlukları) A1 bölümünde kalır.
+ */
+export type VocabularyLevel = 'A1' | 'A2';
+
+/** Seviyeler, öğretim sırasıyla. */
+export const VOCABULARY_LEVELS: readonly VocabularyLevel[] = ['A1', 'A2'];
 
 export type VocabularyDifficulty = 1 | 2 | 3;
 
