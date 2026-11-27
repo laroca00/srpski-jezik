@@ -101,7 +101,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 **Küçük artıklar** (kelime partileri bitince):
 - [ ] `numeralWord` 100'ün üstü (fiyatlar 101-9999) + `count` fiyat kalıpları; bağımsız tablo testi.
 - [x] Sözlükte kısa zamir araması: "ga / mu / je / joj / im" → on / ona / oni.
-- [ ] Gelecek zamanın kısa yardımcı kalıbı ("Ona ___ raditi sutra.") her fiile uygulanıyor; tümleçsiz kalınca tuhaf ("Oni će morati sutra.", "Mi ćemo tešiti sutra."). Gelecek konu testi ve sınavın yedek havuzu bundan. Öneri: modal / geçişli fiillerde kaynaşık kalıp ya da örnek cümle (Ö3 gecesinde görüldü, dokunulmadı).
+- [x] Gelecek zamanın kısa yardımcı kalıbı ("Ona ___ raditi sutra.") her fiile uygulanıyor; tümleçsiz kalınca tuhaf ("Oni će morati sutra.", "Mi ćemo tešiti sutra."). Gelecek konu testi ve sınavın yedek havuzu bundan. Öneri: modal / geçişli fiillerde kaynaşık kalıp ya da örnek cümle (Ö3 gecesinde görüldü, dokunulmadı).
 - [ ] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt).
 
 ## 2300 kelime (26 Kasım, sahibin kararı: hedef 2000 → 2300)

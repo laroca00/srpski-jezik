@@ -1459,6 +1459,58 @@ export const PRONOUN_QUIZ_MIX: Record<PronounKind, number> = { short: 5, long: 5
 export type FutureKind = 'auxiliary' | 'fused';
 const FUTURE_SKIP_IDS = new Set(['verbs_024', 'verbs_026']);
 
+/**
+ * Kısa kalıpta ("Ona ___ raditi sutra.", "___ sutra. (mi)") sorulan fiiller:
+ * tümleçsiz de doğal duranlar, elle seçildi. Kural yok, bilinçli: geçişlilik
+ * veride tutulmuyor ve "Kupovaćemo sutra" doğalken "Tešićemo sutra" değil.
+ * Listede olmayan fiil (morati, tešiti, čekati…) kısa kalıpta sorulmaz;
+ * sınavda kendi örnek cümlesiyle sorulur (`buildFutureExamQuestion`).
+ */
+const FUTURE_FRAME_VERB_IDS: ReadonlySet<string> = new Set([
+  'verbs_003', // Ići
+  'verbs_006', // Spavati
+  'verbs_007', // Raditi
+  'verbs_013', // Učiti
+  'verbs_014', // Čitati
+  'verbs_015', // Pisati
+  'verbs_034', // Putovati
+  'verbs_039', // Kuvati
+  'verbs_040', // Plivati
+  'actions_001', // Trčati
+  'actions_002', // Hodati
+  'actions_003', // Šetati
+  'actions_004', // Voziti
+  'actions_005', // Leteti
+  'verbs_020', // Igrati se
+  'verbs_021', // Doći
+  'verbs_022', // Videti se
+  'actions_023', // Pevati
+  'actions_024', // Plesati
+  'actions_025', // Crtati
+  'actions_026', // Svirati
+  'actions_027', // Odmarati se
+  'actions_029', // Ostati
+  'actions_030', // Vratiti se
+  'actions_033', // Otići
+  'actions_046', // Vežbati
+  'actions_047', // Studirati
+  'actions_048', // Doručkovati
+  'actions_049', // Ručati
+  'actions_050', // Večerati
+  'moreverbs_027', // Kupati se
+  'moreverbs_010', // Seliti se
+  'moreverbs_007', // Slaviti
+  'actions_010', // Čistiti
+  'moreverbs_013', // Usisavati
+  'moreverbs_014', // Peglati
+  'moreverbs_044', // Kasniti
+  'directions_029', // Stići
+  'directions_034', // Pešačiti
+  'routine_027', // Izlaziti
+  'actions_008', // Tuširati se
+  'verbs_019', // Kupovati
+]);
+
 export function canAskFuture(word: VocabularyItem, kind: FutureKind): boolean {
   const entry = CONJUGATIONS.find((item) => item.wordId === word.id);
   if (!entry || FUTURE_SKIP_IDS.has(word.id)) return false;
@@ -1466,8 +1518,13 @@ export function canAskFuture(word: VocabularyItem, kind: FutureKind): boolean {
   return fusedFuture(entry.wordId, entry.infinitive, 'ja') !== null;
 }
 
+/** Kısa kalıplı gelecek zaman sorusu sorulabilir mi: biçim kuralı + tümleçsiz doğallık listesi. */
+export function canAskFutureFrame(word: VocabularyItem, kind: FutureKind): boolean {
+  return FUTURE_FRAME_VERB_IDS.has(word.id) && canAskFuture(word, kind);
+}
+
 function buildFutureQuestion(word: VocabularyItem, t: Messages, kind: FutureKind): QuizQuestion | null {
-  if (!canAskFuture(word, kind)) return null;
+  if (!canAskFutureFrame(word, kind)) return null;
   const entry = CONJUGATIONS.find((item) => item.wordId === word.id)!;
   const personLabel = PERSONS[Math.floor(Math.random() * PERSONS.length)];
   const person = personLabel.person;
@@ -2148,8 +2205,8 @@ function verbExamPool(route: VerbExamRoute, t: Messages): QuizQuestion[] {
   const short =
     route === 'Future'
       ? rest
-          .filter((word) => canAskFuture(word, 'fused'))
-          .map((word, index) => buildFutureQuestion(word, t, index % 2 === 0 || !canAskFuture(word, 'auxiliary') ? 'fused' : 'auxiliary'))
+          .filter((word) => canAskFutureFrame(word, 'fused'))
+          .map((word, index) => buildFutureQuestion(word, t, index % 2 === 0 || !canAskFutureFrame(word, 'auxiliary') ? 'fused' : 'auxiliary'))
           .filter((question): question is QuizQuestion => question !== null)
       : rest
           .map((word) => (route === 'Conjugation' ? buildConjugationQuestion(word, t) : buildPastTenseQuestion(word, t)))
@@ -2367,7 +2424,7 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
     }
     case 'Future': {
       // İki tür yarı yarıya, her fiil bir kez: yalnızca "ja ću ___" sormak kaynaşık biçimi hiç göstermezdi.
-      const verbs = pool.filter((word) => canAskFuture(word, 'fused'));
+      const verbs = pool.filter((word) => canAskFutureFrame(word, 'fused'));
       const first = firstQuestions(verbs, FUTURE_QUIZ_MIN_PER_KIND, (word) => buildFutureQuestion(word, t, 'fused'));
       const asked = new Set(first.map((question) => question.word.id));
       questions = [
