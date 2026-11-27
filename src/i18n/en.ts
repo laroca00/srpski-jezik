@@ -797,6 +797,7 @@ export const en: Messages = {
     currentLevel: 'Current level',
     nextLevel: 'Next level',
     comingSoon: 'Content coming soon',
+    lessonsDone: (done: number, total: number) => `${done} of ${total} lessons done`,
     mastery: (percent: number) => `${percent}% mastered`,
     levelDone: 'Completed',
     skills: { vocabulary: 'Vocabulary', grammar: 'Grammar', listening: 'Listening', speaking: 'Speaking', reading: 'Reading' },

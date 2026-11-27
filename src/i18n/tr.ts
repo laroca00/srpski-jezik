@@ -810,6 +810,7 @@ export const tr = {
     currentLevel: 'Şu anki seviye',
     nextLevel: 'Sonraki seviye',
     comingSoon: 'İçerik yakında',
+    lessonsDone: (done: number, total: number) => `${done}/${total} ders bitti`,
     mastery: (percent: number) => `%${percent} hâkimiyet`,
     levelDone: 'Tamamlandı',
     skills: { vocabulary: 'Kelime', grammar: 'Dilbilgisi', listening: 'Dinleme', speaking: 'Konuşma', reading: 'Okuma' },

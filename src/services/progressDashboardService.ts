@@ -3,7 +3,7 @@ import { getConfusionPairs, getSkillCounters, getSpokenWordCount } from './learn
 import { getMistakeBookCount } from './mistakeBookService';
 import { getReviewForecast } from './progressService';
 import { getWeeklySummary } from './weeklySummaryService';
-import { ALL_LESSONS } from '@data/lessonData';
+import { ALL_LESSONS, UNITS } from '@data/lessonData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import {
   levelProgress,
@@ -15,6 +15,7 @@ import {
   type SkillSnapshot,
   type WeeklyFeedback,
 } from '@utils/skills';
+import { levelCoverage, type LevelCoverage } from '@utils/cefr';
 import type { ReviewForecast } from '@utils/memory';
 import type { ConfusionPair } from '@utils/confusions';
 
@@ -30,8 +31,13 @@ export interface ProgressDashboard {
   /** Puanlanan becerilerde verilen cevap sayısı — "henüz veri yok" göstermek için. */
   answered: Record<ScoredSkill, number>;
   spokenSentences: number;
-  /** Şu anki CEFR seviyesinin (içerik yalnızca A1) hâkimiyet oranı, 0-1. */
+  /**
+   * A1 hâkimiyet oranı, 0-1. Kelime ve müfredat payı yalnızca A1 kelime ve
+   * derslerinden: A2 içeriği eklendikçe A1 oranı düşmesin.
+   */
   levelProgress: number;
+  /** Sonraki seviyenin (A2) kelime ve ders sayımı; totalLessons 0 ise içerik yok. */
+  nextLevel: LevelCoverage;
   feedback: WeeklyFeedback[];
   forecast: ReviewForecast;
   confusions: ConfusionPair[];
@@ -41,12 +47,12 @@ export interface ProgressDashboard {
 
 export async function getProgressDashboard(now: Date = new Date()): Promise<ProgressDashboard> {
   const db = await getDatabase();
-  const [learnedRow, lessonRow, counters, spoken, weekly, forecast, confusions, mistakeBookCount] = await Promise.all([
-    db.getFirstAsync<{ count: number }>(
-      "SELECT COUNT(*) AS count FROM user_progress WHERE status = 'known' OR confidence_level >= ?",
+  const [learnedRows, lessonRows, counters, spoken, weekly, forecast, confusions, mistakeBookCount] = await Promise.all([
+    db.getAllAsync<{ word_id: string }>(
+      "SELECT word_id FROM user_progress WHERE status = 'known' OR confidence_level >= ?",
       LEARNED_CONFIDENCE,
     ),
-    db.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM lesson_progress'),
+    db.getAllAsync<{ lesson_id: string }>('SELECT lesson_id FROM lesson_progress'),
     getSkillCounters(),
     getSpokenWordCount(),
     getWeeklySummary(now),
@@ -56,7 +62,10 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
   ]);
 
   const totalWords = INITIAL_VOCABULARY.length;
-  const learnedWords = learnedRow?.count ?? 0;
+  const learnedWords = learnedRows.length;
+  const learnedIds = learnedRows.map((row) => row.word_id);
+  const lessonIds = lessonRows.map((row) => row.lesson_id);
+  const a1 = levelCoverage('A1', INITIAL_VOCABULARY, UNITS, learnedIds, lessonIds);
   const skills: SkillSnapshot = {
     vocabulary: ratio(learnedWords, totalWords),
     grammar: skillScore(counters.grammar),
@@ -64,7 +73,7 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
     reading: skillScore(counters.reading),
     // Her kelimenin bir örnek cümlesi var; konuşma kapsamı bunlar üzerinden.
     speaking: ratio(spoken, totalWords),
-    curriculum: ratio(lessonRow?.count ?? 0, ALL_LESSONS.length),
+    curriculum: ratio(lessonRows.length, ALL_LESSONS.length),
   };
 
   const advisable = (['grammar', 'listening', 'reading'] as const)
@@ -78,7 +87,8 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
     skills,
     answered: { grammar: counters.grammar.answered, listening: counters.listening.answered, reading: counters.reading.answered },
     spokenSentences: spoken,
-    levelProgress: levelProgress(skills),
+    levelProgress: levelProgress({ ...skills, vocabulary: ratio(a1.learnedWords, a1.totalWords), curriculum: ratio(a1.completedLessons, a1.totalLessons) }),
+    nextLevel: levelCoverage('A2', INITIAL_VOCABULARY, UNITS, learnedIds, lessonIds),
     feedback: pickWeeklyFeedback({
       newWordsThisWeek: weekly.newWords,
       activeDaysThisWeek: weekly.activeDays,

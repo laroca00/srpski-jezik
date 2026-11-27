@@ -20,9 +20,8 @@ import { LEVEL_COMPLETE_THRESHOLD, type WeeklyFeedback } from '@utils/skills';
 import type { Colors } from '@design/colors';
 import type { Messages } from '@/i18n';
 
-/** İçerik şu an yalnızca A1; A2+ yol haritasında (bkz. hafıza: roadmap-cefr-levels). */
+/** Hâkimiyet A1 üzerinden ölçülür; A2 kutusu A2 ünitelerinin ders sayımını gösterir (27 Kasım). */
 const CURRENT_LEVEL = 'A1';
-const NEXT_LEVEL = 'A2';
 const PREVIEW_PAIRS = 3;
 
 function feedbackText(t: Messages, feedback: WeeklyFeedback): string {
@@ -79,8 +78,12 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
             <Ionicons name="arrow-forward" size={20} color={colors.text.onAccent} />
             <View style={[styles.levelBlock, styles.levelNext]}>
               <Text style={styles.levelCaption}>{copy.nextLevel}</Text>
-              <Text style={[styles.levelCode, styles.levelCodeNext]}>{NEXT_LEVEL}</Text>
-              <Text style={styles.levelMeta}>{copy.comingSoon}</Text>
+              <Text style={[styles.levelCode, styles.levelCodeNext]}>{dashboard.nextLevel.level}</Text>
+              <Text style={styles.levelMeta}>
+                {dashboard.nextLevel.totalLessons > 0
+                  ? copy.lessonsDone(dashboard.nextLevel.completedLessons, dashboard.nextLevel.totalLessons)
+                  : copy.comingSoon}
+              </Text>
             </View>
           </View>
           <View style={styles.levelTrack}>
