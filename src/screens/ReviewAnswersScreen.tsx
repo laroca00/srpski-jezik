@@ -50,6 +50,9 @@ export function ReviewAnswersScreen({ route }: ReviewAnswersScreenProps) {
               {answer.type === 'script_match' ? (
                 // Soru kökü Kiril'di; Latin yazımını göstermek satırı anlamsızlaştırır.
                 <ScriptText style={styles.serbian}>{toCyrillic(answer.serbian)}</ScriptText>
+              ) : answer.type === 'script_write' ? (
+                // Soru kökü Latin'di; SerbianText Kiril tercihinde cevabı (Kiril yazımı) gösterirdi.
+                <ScriptText style={styles.serbian}>{answer.serbian}</ScriptText>
               ) : (
                 <SerbianText style={styles.serbian}>{answer.serbian}</SerbianText>
               )}

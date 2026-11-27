@@ -4,6 +4,7 @@ import {
   LONG_FRAMES,
   MI_EXAMPLES,
   ORDER_FRAMES,
+  ORDER_SENTENCES,
   PRONOUNS,
   SHORT_EXAMPLES,
   SHORT_FRAMES,
@@ -15,6 +16,8 @@ import {
   giveItCluster,
   giveItDistractors,
   joinClitics,
+  explainOrderSentence,
+  orderSentence,
   pronounAsWord,
   pronounDistractors,
   pronounForm,
@@ -169,6 +172,40 @@ describe('klitik sırası', () => {
       expect(giveItDistractors(id)).not.toContain(giveItCluster(id));
     }
   });
+
+  it('cümle kurma kalıpları (Ö5): elle yazılmış tam cümleler, sırada', () => {
+    // Fiil önde, li → datif → ga ikinci yerde, zarf sonda; ekavski Latin.
+    expect(ORDER_SENTENCES.map(orderSentence)).toEqual([
+      'Daješ li mi ga?',
+      'Dajem ti ga sutra.',
+      'Kupujem mu ga danas.',
+      'Dajem joj ga danas.',
+      'Kupuješ li nam ga?',
+      'Dajemo vam ga sutra.',
+      'Kupujemo im ga danas.',
+      'Daješ li mu ga sutra?',
+    ]);
+  });
+
+  it('cümle kurma açıklaması: li yalnız soruda, zarf notu yalnız zarflı cümlede', () => {
+    const en = getMessages('en');
+    expect(explainOrderSentence(en, ORDER_SENTENCES[0])).toBe(
+      'When two short pronouns meet, the dative (to whom: mi) comes first, then the accusative (what: ga): mi ga. The question word li goes at the very start of the cluster: li mi ga. Short pronouns sit in second place, right after the first word (Daješ).',
+    );
+    expect(explainOrderSentence(en, ORDER_SENTENCES[1])).toBe(
+      'When two short pronouns meet, the dative (to whom: ti) comes first, then the accusative (what: ga): ti ga. Short pronouns sit in second place, right after the first word (Dajem); the adverb comes after them.',
+    );
+  });
+
+  it('cümle kurma kalıpları öznesiz ve iki dilde çevirili', () => {
+    for (const entry of ORDER_SENTENCES) {
+      expect(['ja', 'ti', 'on', 'ona', 'mi', 'vi', 'oni']).not.toContain(entry.verb.toLowerCase());
+      expect(entry.turkish.length).toBeGreaterThan(0);
+      expect(entry.english.length).toBeGreaterThan(0);
+      expect(entry.turkish.endsWith('?')).toBe(entry.question);
+      expect(entry.english.endsWith('?')).toBe(entry.question);
+    }
+  });
 });
 
 describe('zamir soruları', () => {
@@ -210,7 +247,11 @@ describe('zamir soruları', () => {
     };
     expect(fill('Mama ___ zove.', 'ja')).toBe('Mama me zove.');
     expect(fill('Dajem ___ poklon.', 'ona')).toBe('Dajem joj poklon.');
-    expect(fill('Baka ___ piše pismo.', 'mi')).toBe('Baka nam piše pismo.');
+    // "mi" (biz) kısa datif kalıbında sorulmaz: yalın "mi" şıkkı "Baka mi piše pismo." (bana) kurar,
+    // o da doğru; geriye tek yanlış biçim (nas) kalır (Ö5).
+    expect(fill('Baka ___ piše pismo.', 'mi')).toBeNull();
+    expect(pronounDistractors('mi', { case: 'dative', form: 'short' })).not.toContain('mi');
+    expect(pronounDistractors('mi', { case: 'accusative', form: 'short' })).toContain('mi');
     expect(fill('Oni ___ pomažu.', 'vi')).toBe('Oni vam pomažu.');
     expect(fill('Idem kod ___.', 'ona')).toBe('Idem kod nje.');
     expect(fill('Ovaj poklon je za ___.', 'ona')).toBe('Ovaj poklon je za nju.');

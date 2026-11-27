@@ -8,6 +8,7 @@
 import type { Gender, VerbClass, VerbRegularity } from '@/types/grammar';
 import type { ScriptPreference } from '@/types/alphabet';
 import type { AppLanguage } from '@/types/profile';
+import type { VocabularyLevel } from '@/types/vocabulary';
 import type { LessonStage } from '@/types/quiz';
 import { levelWithDative } from '@utils/difficulty';
 
@@ -180,6 +181,7 @@ export const tr = {
   grammar: {
     genderLabel: { m: 'eril', f: 'dişil', n: 'nötr' } as Record<Gender, string>,
     genderRuleExplain: (word: string, label: string) => `Son harfinden çözülür: "${word}" → ${label}.`,
+    genderPronounExplain: (noun: string, label: string, pronoun: string) => `${label.charAt(0).toUpperCase()}${label.slice(1)} isim "${pronoun}" ile anılır: ${noun} → ${pronoun}.`,
     accusative: {
       pluralOnly: (nom: string, acc: string) => `Çoğul-only isim: akuzatifte değişmez (${nom} → ${acc}).`,
       feminineA: (nom: string, acc: string) => `Dişil ve -a ile bitiyor: -a yerine -u gelir (${nom} → ${acc}).`,
@@ -281,6 +283,9 @@ export const tr = {
         `Edattan sonra uzun biçim gelir: ${preposition} ${long} (${nom}, ${caseName}).${short && short !== long ? ` Kısa biçim (${short}) edattan sonra kullanılmaz.` : ''}`,
       order: (dative: string, accusative: string, cluster: string) =>
         `İki kısa zamir yan yana gelince önce datif (kime: ${dative}), sonra akuzatif (neyi: ${accusative}) gelir: ${cluster}.`,
+      orderLi: (cluster: string) => `Soru eki li kümenin en başına gelir: ${cluster}.`,
+      secondPlace: (verb: string, adverb: boolean) =>
+        `Kısa zamirler cümlenin ikinci yerinde, ilk kelimenin (${verb}) hemen ardından durur${adverb ? '; zarf onlardan sonra gelir' : ''}.`,
     },
     vocative: {
       unchanged: (nom: string) => `Bu isim hitapta değişmez: ${nom}. Nötr isimler ve -a ile biten eriller (deda) böyledir.`,
@@ -528,12 +533,24 @@ export const tr = {
     continue: 'Devam',
     pronunciation: 'Duyduğun kelimenin anlamını seç',
     errorSpot: 'Hangi cümlede hata var?',
+    errorSpotScript: 'Hangi kelime Kiril harfleriyle yanlış yazılmış?',
     fillBlank: 'Boşluğu doldur',
     scriptMatch: 'Bu kelimenin Latin yazımını seç',
+    scriptWrite: 'Bu kelime Kiril harfleriyle nasıl yazılır?',
     cyrillicA11y: (cyrillic: string) => `Kiril yazımı: ${cyrillic}`,
     pastTense: 'Özneye uyan geçmiş zaman biçimini seç',
     accusative: 'İsmin nesne hâlini (akuzatif) seç',
     caseBlind: 'Cümleyi tamamla: ismin hangi biçimi?',
+    pronounBlind: 'Cümleyi tamamla: zamirin hangi biçimi?',
+    verbBlind: 'Cümleyi tamamla: fiilin hangi biçimi?',
+    adjectiveBlind: 'Tamamla: sıfatın hangi biçimi?',
+    transform: {
+      person: 'Özne değişti: fiili yeni özneye uydur',
+      past: 'Cümleyi geçmiş zamana çevir',
+      future: 'Cümleyi gelecek zamana çevir',
+      negative: 'Cümleyi olumsuz yap',
+    },
+    transformFromA11y: (sentence: string) => `Şu cümleden: ${sentence}`,
     locative: 'İsmin bulunma hâlini (lokativ) seç',
     genitive: 'İsmin genitif hâlini seç',
     instrumental: 'İsmin instrumental hâlini seç',
@@ -547,6 +564,7 @@ export const tr = {
     adjective: 'Sıfatı isme uydur',
     conjugation: 'Doğru çekimi seç',
     gender: 'Bu ismin cinsiyeti hangisi?',
+    genderPronoun: 'Boşluğa hangi zamir gelir?',
     meaning: 'Türkçe karşılığını seç',
     translateChoice: 'Sırpçasını seç',
     trueFalse: 'Doğru mu, yanlış mı?',
@@ -566,8 +584,15 @@ export const tr = {
     dictationA11y: 'Duyduğun kelime',
     typingA11y: (meaning: string) => `${meaning} kelimesinin Sırpçası`,
     conjugationTyping: 'Fiili özneye göre çekip yaz',
+    negationTyping: 'Fiilin olumsuz biçimini yaz',
+    pluralTyping: 'Boşluğa ismin çoğulunu doğru hâliyle yaz',
+    adjectiveTyping: 'Boşluğa sıfatın doğru biçimini yaz',
+    genderTyping: 'Boşluğa zamiri yaz: on, ona ya da ono',
     caseTyping: 'Boşluğa ismin doğru biçimini yaz',
+    pronounTyping: 'Boşluğa zamirin doğru biçimini yaz',
+    pronounOrderTyping: 'Boşluğa iki kısa zamiri doğru sırayla yaz',
     phraseTyping: 'Boşluğa öbeği doğru biçimiyle yaz',
+    pronounTypingA11y: (pronoun: string, prompt: string) => `${pronoun} zamirinin doğru biçimini yaz: ${prompt.replace('___', 'boşluk')}`,
     caseTypingA11y: (noun: string, prompt: string) => `${noun} isminin doğru biçimini yaz: ${prompt.replace('___', 'boşluk')}`,
     conjugationTypingA11y: (verb: string, prompt: string) => `${verb} fiilini çek: ${prompt.replace('___', 'boşluk')}`,
     insertLetter: (letter: string) => `${letter} harfini ekle`,
@@ -785,6 +810,7 @@ export const tr = {
     currentLevel: 'Şu anki seviye',
     nextLevel: 'Sonraki seviye',
     comingSoon: 'İçerik yakında',
+    lessonsDone: (done: number, total: number) => `${done}/${total} ders bitti`,
     mastery: (percent: number) => `%${percent} hâkimiyet`,
     levelDone: 'Tamamlandı',
     skills: { vocabulary: 'Kelime', grammar: 'Dilbilgisi', listening: 'Dinleme', speaking: 'Konuşma', reading: 'Okuma' },
@@ -929,6 +955,7 @@ export const tr = {
     levelMeta: (level: number, max: number) => ` · Seviye ${level}/${max}`,
     completedA11y: ', tamamlandı',
     lockedA11y: ', kilitli',
+    levelSection: (level: VocabularyLevel): string => (level === 'A1' ? 'A1 · Başlangıç' : 'A2 · Temel'),
   },
 
   browse: {
@@ -1681,7 +1708,7 @@ export const tr = {
     failed: 'Geçme sınırı %80',
     score: (correct: number, total: number) => `${total} sorudan ${correct} doğru`,
     skills: 'Becerilere göre',
-    skill: { recognition: 'Tanıma', context: 'Cümlede bulma', statement: 'Doğru mu, yanlış mı', production: 'Yazma', error_spot: 'Hata bulma' },
+    skill: { recognition: 'Tanıma', context: 'Cümlede bulma', statement: 'Doğru mu, yanlış mı', transform: 'Dönüştürme', production: 'Yazma', error_spot: 'Hata bulma' },
     review: 'Bunları tekrar et',
     reviewEmpty: 'Hiç yanlışın yok.',
     yourAnswer: 'Senin cevabın',
@@ -1690,6 +1717,21 @@ export const tr = {
     retake: 'Yeniden gir',
     done: 'Bitir',
     errorSpotExplain: (wrong: string, right: string) => `Hatalı cümle: "${wrong}". Doğrusu: "${right}".`,
+    transformExplain: (from: string, to: string) => `"${from}" → "${to}".`,
+    scriptExplain: (cyrillic: string, latin: string, letters: string) => `${cyrillic} = ${latin}.${letters ? ` Dikkat: ${letters}.` : ''}`,
+    scriptSpotExplain: (wrong: string, right: string) => `Yanlış yazım: "${wrong}". Doğrusu: "${right}".`,
+    scriptSwap: (right: string, rightLatin: string, wrong: string, wrongLatin: string) => `${wrong} = ${wrongLatin}; burada ${right} = ${rightLatin} gerekir.`,
+  },
+
+  unitExam: {
+    title: 'Ünite sınavı',
+    subtitle: (count: number) => `${count} soru: ünitenin kelimeleri ve şimdiye kadar öğrendiğin dilbilgisi. Sınav sırasında doğru/yanlış gösterilmez.`,
+    locked: 'Ünite sınavı tekrar dersini bitirince açılır.',
+    never: 'Henüz girmedin.',
+    stats: (best: number, last: number) => `En iyi %${best} · son %${last}`,
+    retryHint: 'Geçme sınırı %80. Ünitenin tekrar dersini bir kez daha yap, sonra yeniden gir.',
+    goReview: 'Tekrar dersine git',
+    unitRow: (best: number) => ` · Sınav %${best}`,
   },
 
   /** Dil seçicide her dil kendi adıyla yazılır: dili bilmeyen de kendi dilini bulabilsin. */

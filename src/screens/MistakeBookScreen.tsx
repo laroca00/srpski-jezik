@@ -138,6 +138,8 @@ function MistakeRow({ entry, t, styles }: { entry: MistakeEntry; t: Messages; st
         (question.type === 'script_match' ? (
           // Soru kökü Kiril'di; Latin yazımını göstermek satırı anlamsızlaştırır (bkz. ReviewAnswersScreen).
           <ScriptText style={styles.word}>{toCyrillic(question.word.serbian)}</ScriptText>
+        ) : question.type === 'script_write' ? (
+          <ScriptText style={styles.word}>{question.word.serbian}</ScriptText>
         ) : (
           <SerbianText style={styles.word}>{question.word.serbian}</SerbianText>
         ))}

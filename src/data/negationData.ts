@@ -49,12 +49,19 @@ export const BITI_QUESTION: Readonly<Record<Person, string>> = {
  */
 export type NegationKind = 'negative' | 'li' | 'da_li' | 'wh';
 
-export interface NegationFrame {
+/**
+ * Kuralların ihtiyaç duyduğu kısım: tür, fiil, kişi, boşluklu cümle. Konu sınavı
+ * (Ö3) bunu örnek cümleden de kurar ("Ja ___ autobus." → ne čekam); çevirisi yok.
+ */
+export interface NegationSlot {
   kind: NegationKind;
   verbId: string;
   person: Person;
   /** Boşluklu cümle; boşluk cümle başındaysa cevap büyük harfle başlar. */
   sentence: string;
+}
+
+export interface NegationFrame extends NegationSlot {
   turkish: string;
   english: string;
 }

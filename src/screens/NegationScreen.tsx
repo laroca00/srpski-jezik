@@ -4,6 +4,7 @@ import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import type { Person } from '@/types/grammar';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { CaseSection, CaseSentenceRow } from '@components/grammar/CaseParts';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
@@ -81,6 +82,8 @@ export function NegationScreen(_props: LessonsStackScreenProps<'Negation'>) {
         </CaseSection>
 
         <GrammarTestButton route="Negation" />
+
+        <TopicExamButton route="Negation" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

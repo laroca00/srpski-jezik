@@ -254,6 +254,12 @@ const TRUTH: Record<string, string> = {
   routine_005: 'obrokom', routine_006: 'kalendarom', routine_007: 'podsetnikom', routine_008: 'češljem',
   routine_009: 'brijačem', routine_010: 'šamponom', routine_011: 'kremom', routine_012: 'parfemom',
   routine_013: 'dezodoransom', routine_014: 'frizurom',
+  // 27 Kasım: work (iş ve ofis), 48. ünite. Elle yazıldı, kuraldan türetilmedi. Yumuşak gövde -em: poslodavcem, izveštajem.
+  work_001: 'kolegom', work_002: 'poslodavcem', work_003: 'kandidatom', work_004: 'menadžerom', work_005: 'vlasnikom',
+  work_006: 'timom', work_007: 'intervjuom', work_008: 'izveštajem', work_009: 'konkursom', work_010: 'rezultatom',
+  work_011: 'uslovom', work_012: 'biografijom', work_013: 'karijerom', work_014: 'povišicom', work_015: 'praksom',
+  work_016: 'obukom', work_017: 'prezentacijom', work_018: 'fasciklom', work_019: 'beleškom', work_020: 'unapređenjem',
+  work_021: 'bolovanjem', work_022: 'odeljenjem',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

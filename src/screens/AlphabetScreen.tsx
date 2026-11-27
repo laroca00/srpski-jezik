@@ -8,6 +8,7 @@ import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { AudioButton } from '@components/flashcard/AudioButton';
 import { ScriptToggle } from '@components/ScriptToggle';
 import { fontFamily, fontSize } from '@design/typography';
@@ -51,6 +52,8 @@ export function AlphabetScreen(_props: LessonsStackScreenProps<'Alphabet'>) {
         ))}
 
         <GrammarTestButton route="Alphabet" />
+
+        <TopicExamButton route="Alphabet" />
 
         <View style={{ height: DETAIL_PANEL_HEIGHT + tabBarHeight }} />
       </ScrollView>

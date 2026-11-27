@@ -298,6 +298,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   routine_005: 'obrok', routine_006: 'kalendar', routine_007: 'podsetnik', routine_008: 'češalj',
   routine_009: 'brijač', routine_010: 'šampon', routine_011: 'kremu', routine_012: 'parfem',
   routine_013: 'dezodorans', routine_014: 'frizuru',
+  // 27 Kasım: work (iş ve ofis), 48. ünite. Elle yazıldı, kuraldan türetilmedi. Kişiler canlı: poslodavca, kandidata; kolega -a ile: kolegu.
+  work_001: 'kolegu', work_002: 'poslodavca', work_003: 'kandidata', work_004: 'menadžera', work_005: 'vlasnika',
+  work_006: 'tim', work_007: 'intervju', work_008: 'izveštaj', work_009: 'konkurs', work_010: 'rezultat',
+  work_011: 'uslov', work_012: 'biografiju', work_013: 'karijeru', work_014: 'povišicu', work_015: 'praksu',
+  work_016: 'obuku', work_017: 'prezentaciju', work_018: 'fasciklu', work_019: 'belešku', work_020: 'unapređenje',
+  work_021: 'bolovanje', work_022: 'odeljenje',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

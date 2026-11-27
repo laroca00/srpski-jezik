@@ -1,4 +1,5 @@
 import type { Messages } from './tr';
+import type { VocabularyLevel } from '@/types/vocabulary';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -168,6 +169,7 @@ export const en: Messages = {
   grammar: {
     genderLabel: { m: 'masculine', f: 'feminine', n: 'neuter' },
     genderRuleExplain: (word: string, label: string) => `Read it from the last letter: "${word}" → ${label}.`,
+    genderPronounExplain: (noun: string, label: string, pronoun: string) => `A ${label} noun is referred to as "${pronoun}": ${noun} → ${pronoun}.`,
     accusative: {
       pluralOnly: (nom: string, acc: string) => `Plural-only noun: no change in the accusative (${nom} → ${acc}).`,
       feminineA: (nom: string, acc: string) => `Feminine and ends in -a: -a becomes -u (${nom} → ${acc}).`,
@@ -269,6 +271,9 @@ export const en: Messages = {
         `After a preposition the long form is used: ${preposition} ${long} (${nom}, ${caseName}).${short && short !== long ? ` The short form (${short}) never follows a preposition.` : ''}`,
       order: (dative: string, accusative: string, cluster: string) =>
         `When two short pronouns meet, the dative (to whom: ${dative}) comes first, then the accusative (what: ${accusative}): ${cluster}.`,
+      orderLi: (cluster: string) => `The question word li goes at the very start of the cluster: ${cluster}.`,
+      secondPlace: (verb: string, adverb: boolean) =>
+        `Short pronouns sit in second place, right after the first word (${verb})${adverb ? '; the adverb comes after them' : ''}.`,
     },
     vocative: {
       unchanged: (nom: string) => `This noun doesn’t change when you call someone: ${nom}. Neuter nouns and masculine nouns in -a (deda) work like this.`,
@@ -515,12 +520,24 @@ export const en: Messages = {
     continue: 'Continue',
     pronunciation: 'Choose the meaning of the word you hear',
     errorSpot: 'Which sentence has a mistake?',
+    errorSpotScript: 'Which word is spelled wrong in Cyrillic?',
     fillBlank: 'Fill in the blank',
+    scriptWrite: 'How is this word written in Cyrillic?',
     scriptMatch: 'Choose the Latin spelling of this word',
     cyrillicA11y: (cyrillic: string) => `Cyrillic spelling: ${cyrillic}`,
     pastTense: 'Choose the past tense form that agrees with the subject',
     accusative: 'Choose the object form (accusative) of the noun',
     caseBlind: 'Complete the sentence: which form of the noun?',
+    pronounBlind: 'Complete the sentence: which form of the pronoun?',
+    verbBlind: 'Complete the sentence: which form of the verb?',
+    adjectiveBlind: 'Complete it: which form of the adjective?',
+    transform: {
+      person: 'The subject changed: make the verb agree',
+      past: 'Put the sentence in the past tense',
+      future: 'Put the sentence in the future tense',
+      negative: 'Make the sentence negative',
+    },
+    transformFromA11y: (sentence: string) => `From this sentence: ${sentence}`,
     locative: 'Choose the location form (locative) of the noun',
     genitive: 'Choose the genitive form of the noun',
     instrumental: 'Choose the instrumental form of the noun',
@@ -534,6 +551,7 @@ export const en: Messages = {
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
+    genderPronoun: 'Which pronoun fills the gap?',
     meaning: 'Choose the English meaning',
     translateChoice: 'Choose the Serbian word',
     trueFalse: 'True or false?',
@@ -553,8 +571,15 @@ export const en: Messages = {
     dictationA11y: 'The word you heard',
     typingA11y: (meaning: string) => `Serbian for ${meaning}`,
     conjugationTyping: 'Conjugate the verb for the subject',
+    negationTyping: 'Type the negative form of the verb',
+    pluralTyping: 'Type the plural of the noun in the right case',
+    adjectiveTyping: 'Type the right form of the adjective',
+    genderTyping: 'Type the pronoun: on, ona or ono',
     caseTyping: 'Type the right form of the noun',
+    pronounTyping: 'Type the right form of the pronoun',
+    pronounOrderTyping: 'Type the two short pronouns in the right order',
     phraseTyping: 'Type the phrase in the right form',
+    pronounTypingA11y: (pronoun: string, prompt: string) => `Type the right form of the pronoun ${pronoun}: ${prompt.replace('___', 'blank')}`,
     caseTypingA11y: (noun: string, prompt: string) => `Type the right form of ${noun}: ${prompt.replace('___', 'blank')}`,
     conjugationTypingA11y: (verb: string, prompt: string) => `Conjugate ${verb}: ${prompt.replace('___', 'blank')}`,
     insertLetter: (letter: string) => `Insert the letter ${letter}`,
@@ -772,6 +797,7 @@ export const en: Messages = {
     currentLevel: 'Current level',
     nextLevel: 'Next level',
     comingSoon: 'Content coming soon',
+    lessonsDone: (done: number, total: number) => `${done} of ${total} lessons done`,
     mastery: (percent: number) => `${percent}% mastered`,
     levelDone: 'Completed',
     skills: { vocabulary: 'Vocabulary', grammar: 'Grammar', listening: 'Listening', speaking: 'Speaking', reading: 'Reading' },
@@ -917,6 +943,7 @@ export const en: Messages = {
     levelMeta: (level: number, max: number) => ` · Level ${level}/${max}`,
     completedA11y: ', completed',
     lockedA11y: ', locked',
+    levelSection: (level: VocabularyLevel) => (level === 'A1' ? 'A1 · Beginner' : 'A2 · Elementary'),
   },
 
   browse: {
@@ -1668,7 +1695,7 @@ export const en: Messages = {
     failed: 'Pass mark is 80%',
     score: (correct: number, total: number) => `${correct} of ${total} correct`,
     skills: 'By skill',
-    skill: { recognition: 'Recognition', context: 'In a sentence', statement: 'True or false', production: 'Writing', error_spot: 'Spot the mistake' },
+    skill: { recognition: 'Recognition', context: 'In a sentence', statement: 'True or false', transform: 'Transforming', production: 'Writing', error_spot: 'Spot the mistake' },
     review: 'Go over these',
     reviewEmpty: 'No mistakes at all.',
     yourAnswer: 'Your answer',
@@ -1677,6 +1704,21 @@ export const en: Messages = {
     retake: 'Take it again',
     done: 'Done',
     errorSpotExplain: (wrong: string, right: string) => `The wrong sentence: "${wrong}". Correct: "${right}".`,
+    scriptExplain: (cyrillic: string, latin: string, letters: string) => `${cyrillic} = ${latin}.${letters ? ` Watch: ${letters}.` : ''}`,
+    scriptSpotExplain: (wrong: string, right: string) => `Wrong spelling: "${wrong}". Correct: "${right}".`,
+    scriptSwap: (right: string, rightLatin: string, wrong: string, wrongLatin: string) => `${wrong} = ${wrongLatin}; this word needs ${right} = ${rightLatin}.`,
+    transformExplain: (from: string, to: string) => `"${from}" → "${to}".`,
+  },
+
+  unitExam: {
+    title: 'Unit exam',
+    subtitle: (count: number) => `${count} questions: this unit's words and the grammar you have learned so far. Right and wrong are not shown during the exam.`,
+    locked: 'The unit exam opens once you finish the review lesson.',
+    never: 'Not taken yet.',
+    stats: (best: number, last: number) => `Best ${best}% · last ${last}%`,
+    retryHint: 'Pass mark is 80%. Do the unit review lesson once more, then take the exam again.',
+    goReview: 'Go to the review lesson',
+    unitRow: (best: number) => ` · Exam ${best}%`,
   },
 
   languageNames: { tr: 'Türkçe', en: 'English' },

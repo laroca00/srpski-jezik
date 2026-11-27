@@ -1,4 +1,4 @@
-import { ALL_LESSONS, UNITS, getLessonById, getUnitById } from '@data/lessonData';
+import { A2_FIRST_UNIT_ID, ALL_LESSONS, UNITS, getLessonById, getUnitById } from '@data/lessonData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { DIALOGUES } from '@data/dialogueData';
 import { STORIES } from '@data/storyData';
@@ -7,9 +7,32 @@ import { ROLEPLAY_SCENES } from '@data/roleplayData';
 const VALID_WORD_IDS = new Set(INITIAL_VOCABULARY.map((word) => word.id));
 
 describe('müfredat', () => {
-  it('47 ünite ve 293 ders içerir', () => {
-    expect(UNITS).toHaveLength(47);
-    expect(ALL_LESSONS).toHaveLength(293);
+  it('A1 / A2 bölümü: u1-u47 A1, A2 bölümü A2_FIRST_UNIT_ID ile başlar ve geri A1 dönmez', () => {
+    expect(A2_FIRST_UNIT_ID).toBe('u48');
+    const firstA2 = UNITS.findIndex((unit) => unit.id === A2_FIRST_UNIT_ID);
+    UNITS.forEach((unit, index) => {
+      const n = Number(unit.id.slice(1));
+      if (n <= 47) expect(unit.level).toBe('A1');
+      expect(unit.level).toBe(firstA2 >= 0 && index >= firstA2 ? 'A2' : 'A1');
+    });
+    expect(UNITS.find((unit) => unit.id === 'u34')?.level).toBe('A1');
+  });
+
+  it('kelimenin seviyesi ilk öğretildiği ünitenin seviyesidir', () => {
+    const firstLevel = new Map<string, string>();
+    for (const unit of UNITS) {
+      for (const lesson of unit.lessons) {
+        if (lesson.kind !== 'vocabulary') continue;
+        for (const id of lesson.wordIds) if (!firstLevel.has(id)) firstLevel.set(id, unit.level);
+      }
+    }
+    const mismatched = INITIAL_VOCABULARY.filter((word) => firstLevel.has(word.id) && firstLevel.get(word.id) !== word.level).map((word) => word.id);
+    expect(mismatched).toEqual([]);
+  });
+
+  it('48 ünite ve 299 ders içerir', () => {
+    expect(UNITS).toHaveLength(48);
+    expect(ALL_LESSONS).toHaveLength(299);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -48,8 +71,8 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('A1 listesi 1653 kelime', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(1653);
+    it('kelime listesi 1703 kelime (A1 1653 + A2 50)', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(1703);
     });
 
     it('aynı kelime iki kez eklenmez (yazılış + anlam); eşsesliler ayrı anlamla ayrı kimlik alır', () => {
@@ -117,9 +140,9 @@ describe('müfredat', () => {
       // u34 (çoğul) sonradan eklendi ve u33'ün ARDINDA: önüne konsaydı u33'ü
       // bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
       // u35 (çoğulda hâller) ve u36 (çoğulda sıfat) da aynı nedenle sonda;
-      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de; 25 Kasım'da resmî işler u44, 26 Kasım'da duygular u45, yol tarifi u46 ve gün düzeni u47.
-      expect(UNITS.map((unit) => unit.id).slice(-15)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47']);
-      const last = UNITS[UNITS.length - 15];
+      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de; 25 Kasım'da resmî işler u44, 26 Kasım'da duygular u45, yol tarifi u46 ve gün düzeni u47; 27 Kasım'da A2'nin ilk ünitesi iş hayatı u48.
+      expect(UNITS.map((unit) => unit.id).slice(-16)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48']);
+      const last = UNITS[UNITS.length - 16];
       expect(last.lessons.map((l) => l.id)).toEqual([
         'u33_rp_cafe',
         'u33_rp_market',
@@ -168,7 +191,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 47 }, (_, index) => index + 1));
+      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 48 }, (_, index) => index + 1));
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

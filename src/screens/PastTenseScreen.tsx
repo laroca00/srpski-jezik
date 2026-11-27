@@ -6,6 +6,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { SerbianText } from '@components/SerbianText';
 import { SectionHeader } from '@components/common/ListGroup';
 import { genderColor } from '@components/GenderBadge';
@@ -105,6 +106,8 @@ export function PastTenseScreen(_props: LessonsStackScreenProps<'PastTense'>) {
         </View>
 
         <GrammarTestButton route="PastTense" />
+
+        <TopicExamButton route="PastTense" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

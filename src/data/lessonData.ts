@@ -1,4 +1,5 @@
 import type { Lesson, Unit } from '@/types/lesson';
+import { levelAtIndex } from '@utils/cefr';
 import { getDialogueById } from './dialogueData';
 import { getStoryById } from './storyData';
 import { getRoleplaySceneById } from './roleplayData';
@@ -2160,7 +2161,7 @@ const UNIT_SPECS: UnitSpec[] = [
     ],
   },
   {
-    // Çoğul (A2 kapısı; kullanıcıya "A2" denmez). Rol yapma ünitesinden sonra:
+    // Çoğul (A2 kapısı, ama A1 bölümünde: A2 bölümü 48. üniteden başlar, bkz. A2_FIRST_UNIT_ID). Rol yapma ünitesinden sonra:
     // önceye konsaydı, u33'ü bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
     // Örnekler yalnızca öğretilmiş fiillerle (imam, vidim, kupujem, volim, perem, učim, radim).
     id: 'u34',
@@ -3154,11 +3155,88 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // 27 Kasım (2000 kelime planı, A2 bloğunun ilk ünitesi): iş ve ofis. Dersler 9-11 kelime (D1 ölçüsü).
+    id: 'u48',
+    titleTr: 'Na Poslu',
+    titleEn: 'Na Poslu',
+    subtitleTr: 'İş hayatı: iş aramak, mülakat, ofis, patron ve şirket; zam, terfi, kariyer; hastalık izni ve istifa',
+    subtitleEn: 'Working life: looking for a job, the interview, the office, the boss and the company; pay rise, promotion, career; sick leave and quitting',
+    icon: 'briefcase-outline',
+    color: '#5A6E5A',
+    lessons: [
+      {
+        id: 'u48_l1',
+        titleTr: 'Tražim Posao',
+        titleEn: 'Looking for a Job',
+        descriptionTr: 'Açık pozisyon, özgeçmiş, mülakat, aday, işveren, pozisyon; başvurmak, işe girmek; kalıcı, geçici.',
+        descriptionEn: 'Job opening, CV, interview, candidate, employer, position; to apply, to get a job; permanent, temporary.',
+        kind: 'vocabulary',
+        wordIds: ['work_009', 'work_012', 'work_007', 'work_003', 'work_002', 'work_033', 'work_023', 'work_036', 'work_037', 'work_050'],
+      },
+      {
+        id: 'u48_l2',
+        titleTr: 'U Kancelariji',
+        titleEn: 'At the Office',
+        descriptionTr: 'İş arkadaşı, ekip, departman, dosya, not, rapor, sunum; sunmak, düzenlemek.',
+        descriptionEn: 'Colleague, team, department, folder, note, report, presentation; to present, to organise.',
+        kind: 'vocabulary',
+        wordIds: ['work_001', 'work_006', 'work_022', 'work_018', 'work_019', 'work_008', 'work_017', 'work_029', 'work_027'],
+      },
+      {
+        id: 'u48_l3',
+        titleTr: 'Šef i Firma',
+        titleEn: 'The Boss and the Company',
+        descriptionTr: 'Yönetici, sahip; yönetmek, iş birliği yapmak, müzakere etmek, anlaşmak, haber vermek, onaylamak; iş seyahati, iş için.',
+        descriptionEn: 'Manager, owner; to run, to work together, to negotiate, to agree, to let know, to approve; business trip, on business.',
+        kind: 'vocabulary',
+        wordIds: ['work_004', 'work_005', 'work_028', 'work_026', 'work_035', 'work_030', 'work_032', 'work_031', 'work_042', 'work_047', 'work_046'],
+      },
+      {
+        id: 'u48_l4',
+        titleTr: 'Plata i Karijera',
+        titleEn: 'Pay and Career',
+        descriptionTr: 'Kariyer, zam, terfi, sonuç, koşul; yükselmek, kazanmak; fazla mesai, tam zamanlı, ek iş olarak.',
+        descriptionEn: 'Career, pay rise, promotion, result, condition; to move up, to earn; overtime, full time, part-time.',
+        kind: 'vocabulary',
+        wordIds: ['work_013', 'work_014', 'work_020', 'work_034', 'work_025', 'work_010', 'work_011', 'work_043', 'work_048', 'work_045'],
+      },
+      {
+        id: 'u48_l5',
+        titleTr: 'Dobar Radnik',
+        titleEn: 'A Good Worker',
+        descriptionTr: 'Hastalık izni, staj, eğitim; işten çıkarmak, istifa etmek; işsiz, sorumlu, işinin ehli, profesyonel, çok emek isteyen.',
+        descriptionEn: 'Sick leave, internship, training; to fire, to quit; unemployed, responsible, skilled, professional, demanding.',
+        kind: 'vocabulary',
+        wordIds: ['work_021', 'work_015', 'work_016', 'work_024', 'work_049', 'work_041', 'work_038', 'work_039', 'work_040', 'work_044'],
+      },
+      {
+        id: 'u48_l6',
+        titleTr: 'Ünite 48 Tekrarı',
+        titleEn: 'Unit 48 Review',
+        descriptionTr: 'İş hayatının bütün kelimeleri karışık sorularla; fiil çekimi ve sıfat uyumu da soruluyor.',
+        descriptionEn: 'All the work words mixed together, with verb and adjective agreement questions.',
+        kind: 'review',
+        wordIds: range('work', 1, 50),
+      },
+    ],
+  },
 ];
+
+/**
+ * A2 bölümünün ilk ünitesi (27 Kasım kararı, learning.md "A1 / A2 bölümleri").
+ * Bu üniteden itibaren her ünite A2; öncekiler A1. Ünite henüz yoksa hepsi A1.
+ * Sıradan türetilir ki bir ünitenin seviyesi ile yeri çelişemesin.
+ */
+export const A2_FIRST_UNIT_ID = 'u48';
+
+const A2_FIRST_INDEX = UNIT_SPECS.findIndex((spec) => spec.id === A2_FIRST_UNIT_ID);
+
 
 export const UNITS: Unit[] = UNIT_SPECS.map((spec, unitIndex) => ({
   id: spec.id,
   order: unitIndex + 1,
+  level: levelAtIndex(unitIndex, A2_FIRST_INDEX),
   titleTr: spec.titleTr,
   titleEn: spec.titleEn,
   subtitleTr: spec.subtitleTr,

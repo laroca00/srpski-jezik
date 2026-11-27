@@ -5,7 +5,7 @@ import { FUTURE_QUIZ_MIN_PER_KIND, canAskFuture, generateGrammarQuiz } from '@se
 import { getMessages } from '@/i18n';
 
 /**
- * Bağımsız doğruluk tablosu: 153 fiilin kaynaşık gelecek zaman 1. tekili (fiil
+ * Bağımsız doğruluk tablosu: 166 fiilin kaynaşık gelecek zaman 1. tekili (fiil
  * cümle başında: "Radiću sutra"). Kuraldan türetilmedi, dil bilgisinden
  * yazıldı. -ći fiilleri ayrı yazılır (ići ću), jesti → ješću.
  */
@@ -54,6 +54,9 @@ const FUSED_JA: Record<string, string> = {
   'Češljati se': 'češljaću se', 'Brijati se': 'brijaću se', 'Šminkati se': 'šminkaću se', Leći: 'leći ću', Zaspati: 'zaspaću',
   Nameštati: 'nameštaću', Hraniti: 'hraniću', Izlaziti: 'izlaziću', Podesiti: 'podesiću', Trajati: 'trajaću', Provoditi: 'provodiću',
   Zaključati: 'zaključaću', 'Obuti se': 'obuću se',
+  // 27 Kasım: work (hepsi kaynaşık; dönüşlüde se sonda).
+  'Zaposliti se': 'zaposliću se', Otpustiti: 'otpustiću', Zarađivati: 'zarađivaću', Sarađivati: 'sarađivaću', Organizovati: 'organizovaću', Upravljati: 'upravljaću', Predstaviti: 'predstaviću',
+  'Dogovoriti se': 'dogovoriću se', Odobriti: 'odobriću', Obavestiti: 'obavestiću', 'Prijaviti se': 'prijaviću se', Napredovati: 'napredovaću', Pregovarati: 'pregovaraću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */
@@ -74,7 +77,7 @@ describe('gelecek zaman (futur I)', () => {
     expect(PERSONS.map((item) => futureAuxiliary(item.person))).toEqual(['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će']);
   });
 
-  it('tablo 153 fiilin tamamını kapsar', () => {
+  it('tablo 166 fiilin tamamını kapsar', () => {
     expect(Object.keys(FUSED_JA).sort()).toEqual(CONJUGATIONS.map((entry) => entry.infinitive).sort());
   });
 

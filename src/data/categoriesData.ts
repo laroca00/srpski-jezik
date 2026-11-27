@@ -508,6 +508,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Uyanmak, hazırlanmak, saat kaçta; yedi buçuk, dokuza çeyrek var; hafta sonları',
     description_en: 'Waking up, getting ready, at what time; half past seven, a quarter to nine; at weekends',
   },
+  {
+    // 27 Kasım (2000 kelime planı, A2 bloğunun ilk partisi): iş ve ofis.
+    id: 'work',
+    name_sr: 'Posao',
+    name_tr: 'İş Hayatı',
+    name_en: 'Work and the Office',
+    icon: 'briefcase-outline',
+    color: '#5A6E5A',
+    wordCount: 50,
+    description_tr: 'İş görüşmesi, toplantı, rapor, zam; işe girmek, başvurmak, istifa etmek',
+    description_en: 'Job interview, meeting, report, pay rise; getting a job, applying, quitting',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

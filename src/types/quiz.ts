@@ -6,6 +6,8 @@ export type QuizQuestionType =
   | 'pronunciation'
   | 'fill_blank'
   | 'script_match'
+  /** Latin kelime gösterilir, doğru Kiril yazımı seçilir; şıklar bir harfi benzeriyle değişmiş yazımlar (Ö5 sınavı). */
+  | 'script_write'
   | 'conjugation'
   /** Zamir + mastar gösterilir, çekimli biçim klavyeyle yazılır ("ja ___" → govorim). */
   | 'conjugation_typing'
@@ -56,10 +58,18 @@ export type QuizQuestionType =
   /** Dinleyerek anlama: metin GÖSTERİLMEZ, hikâye yeniden dinlenebilir; aynı anlama sorusu. */
   | 'listening_comprehension'
   /** Konu sınavı (Ö1): dört cümleden hâl biçimi yanlış olanı seçilir; şıklar tam cümle. */
-  | 'error_spot';
+  | 'error_spot'
+  /**
+   * Konu sınavı (Ö3): tam bir cümle verilir, dönüştürülmüş hâlinde boşluk doldurulur
+   * ("Ja čekam autobus." → "Mi ___ autobus."). Şıklı; neye dönüştüğü `transformTo`.
+   */
+  | 'transform';
 
-/** Konu sınavının alt becerileri (Ö1, bkz. utils/topicExam). */
-export type TopicExamSkill = 'recognition' | 'context' | 'production' | 'statement' | 'error_spot';
+/** Konu sınavının alt becerileri (Ö1, bkz. utils/topicExam). `transform` yalnız fiil konularında (Ö3). */
+export type TopicExamSkill = 'recognition' | 'context' | 'production' | 'statement' | 'transform' | 'error_spot';
+
+/** Dönüştürme sorusunun yönü: özne (tekil ↔ çoğul), geçmiş zaman, gelecek zaman, olumsuz. */
+export type TransformKind = 'person' | 'past' | 'future' | 'negative';
 
 /**
  * Oturumun aşama etiketleri. Kelime dersi akışı (bkz. quizService.generateLessonFlow)
@@ -108,6 +118,8 @@ export interface QuizQuestion {
    * önceki hâllerin karıştığı modül testinde öğrenci hâli edattan/fiilden çıkarmalı.
    */
   hideCase?: boolean;
+  /** Hata bulmanın şıkları cümle değil "voda = вода" yazım çiftleri (Kiril sınavı, Ö5). */
+  scriptSpot?: boolean;
   /** Hâl sorusunun üretim hâli: şık yok, biçim yazılır (puanlama gradeConjugatedForm). Seviye 4-5. */
   typed?: boolean;
   /** Okuma sorularında: diyalogun önceki replikleri ya da hikâyenin tamamı. */
@@ -118,6 +130,14 @@ export interface QuizQuestion {
   listeningText?: string;
   /** Konu sınavında sorunun ölçtüğü alt beceri; sonuç dökümü buna göre. */
   examSkill?: TopicExamSkill;
+  /**
+   * transform sorusunda: kaynak cümle, doğru biçimle ("Ja čekam autobus na stanici.").
+   * Olumsuzluk sınavının havuzunda örnek cümleden kurulan negation sorusu da taşır
+   * (dönüştürmeye çevrilebilir demek); öteki tipler bu alanı göstermez.
+   */
+  transformFrom?: string;
+  /** transform sorusunda dönüşümün yönü (talimat buna göre). */
+  transformTo?: TransformKind;
 }
 
 /** word_match'in 4'lü blok halinde işlenmesi dışında her grup tek bir soru içerir. */

@@ -1,3 +1,5 @@
+import type { VocabularyLevel } from './vocabulary';
+
 /**
  * Ders türü, dersin nasıl çalışılacağını ve nasıl "tamamlandı" sayılacağını belirler.
  *
@@ -52,6 +54,8 @@ export interface Unit {
   icon: string;
   /** hex renk kodu — kategori renkleriyle aynı dilde. */
   color: string;
+  /** CEFR bölümü; sıradan türetilir (bkz. lessonData `A2_FIRST_UNIT_ID`). */
+  level: VocabularyLevel;
   lessons: Lesson[];
 }
 

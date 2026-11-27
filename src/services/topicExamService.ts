@@ -1,37 +1,96 @@
-import type { QuizAnswerRecord, QuizQuestionGroup, TopicExamSkill } from '@/types/quiz';
+import type { QuizAnswerRecord, QuizQuestion, QuizQuestionGroup, TopicExamSkill } from '@/types/quiz';
 import type { AppLanguage } from '@/types/profile';
 import { getMessages } from '@/i18n';
-import { assembleTopicExam, examBreakdown, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
+import { assembleTopicExam, examBreakdown, isVerbExamRoute, topicExamPlan, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
 import { getDatabase, toDate } from './databaseService';
-import { toTrueFalse, topicExamPool } from './quizService';
+import {
+  alphabetExam,
+  buildGenderQuestion,
+  buildVerbTransform,
+  isPronounOrderQuestion,
+  negationExamKey,
+  negationExamKind,
+  pronounExamKey,
+  pronounSentenceOrder,
+  pronounTypeable,
+  toNegativeTransform,
+  toTrueFalse,
+  topicExamPool,
+} from './quizService';
 
 /** Quiz geçmişinde ve oturumda konu sınavının kimliği: `topic_exam:Accusative`. */
 export const TOPIC_EXAM_ID_PREFIX = 'topic_exam:';
 export const topicExamQuizId = (route: TopicExamRoute) => `${TOPIC_EXAM_ID_PREFIX}${route}`;
 
+/** Sınavda bir kez geçebilecek birim: kelime; olumsuzlukta fiil + kalıp türü, çoğul sıfatta çift. */
+export function topicExamKeyOf(route: TopicExamRoute): (question: QuizQuestion) => string {
+  if (route === 'Negation') return negationExamKey;
+  // Zamirde birim kalıp: "Volim ___." bir kez (Ö5).
+  if (route === 'Pronouns') return pronounExamKey;
+  // Çoğul sıfatta birim elle yazılmış çift (kalıp cümlesi): "nov" hem "novi telefoni" hem "nove knjige"de.
+  if (route === 'AdjectivePlural') return (question) => question.contextSentence ?? question.word.id;
+  return (question) => question.word.id;
+}
+
 /** Her açılışta yeni seçim: havuz quizService'te karıştırılır. */
 export function generateTopicExam(route: TopicExamRoute, language: AppLanguage): QuizQuestionGroup[] {
   const t = getMessages(language);
+  // Kiril sınavı boşluklu cümle kurmaz: harf, okuma, yazma, hata bulma doğrudan (alphabetExam).
+  if (route === 'Alphabet') return alphabetExam(t).map((question) => ({ type: question.type, questions: [question] }));
+  const orderSentences = new Set<string>();
   const questions = assembleTopicExam(topicExamPool(route, t), {
     toStatement: (question) => toTrueFalse(question, t),
     explainErrorSpot: t.topicExam.errorSpotExplain,
     phraseProduction: route === 'CaseAgreement',
+    plan: topicExamPlan(route),
+    toTransform: isVerbExamRoute(route)
+      ? (question) => buildVerbTransform(route, question.word, t)
+      : route === 'Negation'
+        ? (question) => toNegativeTransform(question, t)
+        : undefined,
+    // Kaynaşık gelecek ("___ sutra. (mi)") ipucu atılınca her kişiyle doğru olur.
+    // Zamirde sıra kalıbı hata bulmaya girmez: havuzun başındaki sıra kalıbı üretimde cümle kurmaya ayrılır (Ö5).
+    spotable:
+      route === 'Future'
+        ? (question) => !question.contextSentence?.startsWith('___')
+        : route === 'Pronouns'
+          ? (question) => !isPronounOrderQuestion(question)
+          : undefined,
+    // Gelecekte yanlış cümle yanlış yardımcı fiille kurulur (ću, ćeš…); şimdiki zaman şıkkı doğru bir cümle verirdi.
+    spotForms: route === 'Future' ? (question) => question.options.filter((option) => option.startsWith('ć')) : undefined,
+    keyOf: topicExamKeyOf(route),
+    // Soru kalıbını yazdırmak iki doğru verir (Govorite li / Da li govorite); yalnız olumsuz biçim yazılır.
+    // Zamirde kısa kalıp yazdırılmaz: "Volim tebe" de doğru (pronounTypeable).
+    typeable:
+      route === 'Negation'
+        ? (question) => negationExamKind(question) === 'negative'
+        : route === 'Pronouns'
+          ? pronounTypeable
+          : undefined,
+    // Cinsiyette tanıma konunun adını sorar: eril / dişil / nötr.
+    toRecognition: route === 'Gender' ? (question) => buildGenderQuestion(question.word, t) : undefined,
+    // Zamirde sıra kalıbının üretimi öznesiz cümle kurmadır: "Daješ li mi ga?" (Ö5).
+    toSentenceOrder: route === 'Pronouns' ? (question) => pronounSentenceOrder(question, t, orderSentences) : undefined,
   });
   return questions.map((question) => ({ type: question.type, questions: [question] }));
 }
 
-export interface TopicExamResult {
-  route: TopicExamRoute;
+/**
+ * Sonuç tablosu konu sınavıyla ünite sınavında ortak (Ö6): `route` sütunu konu adı
+ * ("Accusative") ya da ünite sınavı kimliği ("unit_exam:u5"). Şema değişmedi.
+ */
+export interface ExamResult {
+  key: string;
   takenAt: Date;
   correct: number;
   total: number;
   breakdown: Partial<Record<TopicExamSkill, SkillScore>>;
 }
 
-export async function saveTopicExamResult(route: TopicExamRoute, records: readonly QuizAnswerRecord[]): Promise<TopicExamResult> {
+export async function saveExamResult(key: string, records: readonly QuizAnswerRecord[]): Promise<ExamResult> {
   const firstAttempts = records.filter((record) => !record.isRetry);
-  const result: TopicExamResult = {
-    route,
+  const result: ExamResult = {
+    key,
     takenAt: new Date(),
     correct: firstAttempts.filter((record) => record.outcome === 'correct').length,
     total: firstAttempts.length,
@@ -40,7 +99,7 @@ export async function saveTopicExamResult(route: TopicExamRoute, records: readon
   const db = await getDatabase();
   await db.runAsync(
     'INSERT INTO topic_exam_result (route, taken_at, correct, total, breakdown_json) VALUES (?, ?, ?, ?, ?)',
-    route,
+    key,
     result.takenAt.getTime(),
     result.correct,
     result.total,
@@ -48,6 +107,8 @@ export async function saveTopicExamResult(route: TopicExamRoute, records: readon
   );
   return result;
 }
+
+export const saveTopicExamResult = (route: TopicExamRoute, records: readonly QuizAnswerRecord[]): Promise<ExamResult> => saveExamResult(route, records);
 
 interface ResultRow {
   route: string;
@@ -75,21 +136,29 @@ function parseBreakdown(json: string): Partial<Record<TopicExamSkill, SkillScore
   }
 }
 
-const toResult = (row: ResultRow): TopicExamResult => ({
-  route: row.route as TopicExamRoute,
+const toResult = (row: ResultRow): ExamResult => ({
+  key: row.route,
   takenAt: toDate(row.taken_at),
   correct: row.correct,
   total: row.total,
   breakdown: parseBreakdown(row.breakdown_json),
 });
 
-/** Kural ekranındaki giriş için: en iyi ve son sonuç (hiç girilmediyse null). */
-export async function getTopicExamStats(route: TopicExamRoute): Promise<{ best: TopicExamResult | null; last: TopicExamResult | null }> {
+export interface ExamStats {
+  best: ExamResult | null;
+  last: ExamResult | null;
+}
+
+/** Giriş kartı için: en iyi ve son sonuç (hiç girilmediyse null). */
+export async function getExamStats(key: string): Promise<ExamStats> {
   const db = await getDatabase();
-  const last = await db.getFirstAsync<ResultRow>('SELECT * FROM topic_exam_result WHERE route = ? ORDER BY taken_at DESC LIMIT 1', route);
+  const last = await db.getFirstAsync<ResultRow>('SELECT * FROM topic_exam_result WHERE route = ? ORDER BY taken_at DESC LIMIT 1', key);
   const best = await db.getFirstAsync<ResultRow>(
     'SELECT * FROM topic_exam_result WHERE route = ? AND total > 0 ORDER BY CAST(correct AS REAL) / total DESC, taken_at DESC LIMIT 1',
-    route,
+    key,
   );
   return { best: best ? toResult(best) : null, last: last ? toResult(last) : null };
 }
+
+/** Kural ekranındaki giriş için. */
+export const getTopicExamStats = (route: TopicExamRoute): Promise<ExamStats> => getExamStats(route);

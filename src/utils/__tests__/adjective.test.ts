@@ -178,6 +178,16 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   routine_035: ['noćni', 'noćna', 'noćno'],
   routine_036: ['svakodnevni', 'svakodnevna', 'svakodnevno'],
   routine_037: ['radni', 'radna', 'radno'],
+  // 27 Kasım: work sıfatları (kayan a: stalna, odgovorna, stručna, profesionalna, zahtevna).
+  work_036: ['stalan', 'stalna', 'stalno'],
+  work_037: ['privremen', 'privremena', 'privremeno'],
+  work_038: ['odgovoran', 'odgovorna', 'odgovorno'],
+  work_039: ['stručan', 'stručna', 'stručno'],
+  work_040: ['profesionalan', 'profesionalna', 'profesionalno'],
+  work_041: ['nezaposlen', 'nezaposlena', 'nezaposleno'],
+  work_042: ['poslovni', 'poslovna', 'poslovno'],
+  work_043: ['prekovremeni', 'prekovremena', 'prekovremeno'],
+  work_044: ['zahtevan', 'zahtevna', 'zahtevno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

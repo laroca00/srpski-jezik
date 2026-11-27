@@ -27,9 +27,11 @@ import type { QuizGenerationOptions } from '@services/quizService';
 const CHOICE_TYPES = new Set([
   'multiple_choice',
   'error_spot',
+  'transform',
   'pronunciation',
   'fill_blank',
   'script_match',
+  'script_write',
   'conjugation',
   'past_tense',
   'accusative',
@@ -114,7 +116,7 @@ export function ExerciseSession({ categoryId, words, options, groups, heartsMode
           <CheckFooter
             canCheck={answer !== null && answer.trim().length > 0}
             feedback={feedback}
-            solutionIsSerbian={isSerbianAnswer(question.type)}
+            solutionIsSerbian={isSerbianAnswer(question.type, question.contextSentence)}
             onCheck={session.check}
             onContinue={session.next}
             onDisableAudio={AUDIO_TYPES.has(question.type) ? session.disableAudio : undefined}

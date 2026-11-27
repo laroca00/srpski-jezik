@@ -5,6 +5,7 @@ import {
   type PronounCase,
   type PronounFrame,
   type PronounId,
+  type PronounOrderSentence,
   PRONOUN_CASES,
   PRONOUNS,
 } from '@data/pronounData';
@@ -94,6 +95,20 @@ export function giveItCluster(recipient: PronounId): string {
 }
 
 /**
+ * Sınavın cümle kurma kalıbı (Ö5): "Daješ li mi ga?", "Dajem ti ga sutra." Küme kuraldan:
+ * li, datif ve "ga" orderClitics ile dizilir, fiil önde, zarf sonda.
+ */
+export function orderSentence(entry: PronounOrderSentence): string {
+  const clitics: Clitic[] = [
+    { form: pronounForm('on', 'accusative', 'short'), role: 'accusative' },
+    { form: pronounForm(entry.recipient, 'dative', 'short'), role: 'dative' },
+    ...(entry.question ? [{ form: 'li', role: 'li' as const }] : []),
+  ];
+  const words = [entry.verb, joinClitics(clitics), ...(entry.tail ? [entry.tail] : [])];
+  return `${words.join(' ')}${entry.question ? '?' : '.'}`;
+}
+
+/**
  * Sıra sorusunun yanlış şıkları: ters sıra (*ga ti), kısa yerine uzun datif
  * (*tebi ga — "ga" ikinci yerden kayar), datif yerine akuzatif (*te ga).
  * Aynı kelimeyi iki kez içeren şık ("ga ga") atılır.
@@ -135,7 +150,15 @@ export function pronounDistractors(id: PronounId, frame: Pick<PronounFrame, 'cas
           ...others.map((forms) => forms.long),
           pronoun.nominative,
         ];
-  return [...new Set(candidates)].filter((option) => !banned.has(option));
+  // Başka bir zamirin aynı yerdeki doğru biçimi şık olmaz: "mi" (biz) sorusunda yalın "mi"
+  // şıkkı "Oni mi pomažu." kurar, o da doğru bir cümle ("bana yardım ediyorlar"; Ö5'te görüldü).
+  const validHere = new Set(
+    PRONOUNS.flatMap((item) => {
+      const forms = item.forms[frame.case];
+      return frame.form === 'short' ? [forms.short ?? '', forms.long] : [forms.long];
+    }),
+  );
+  return [...new Set(candidates)].filter((option) => !banned.has(option) && !validHere.has(option));
 }
 
 /** Soru motoruna giden zamir kaydı (`letter_` gibi sahte kimlik: istatistik ve tekrar kaydına yazılmaz). */
@@ -173,6 +196,18 @@ export function explainPronoun(t: Messages, id: PronounId, frame: Pick<PronounFr
   // Akuzatifte edattan sonra kısa biçim de standarttır (za me, na te, uza nj): "kullanılmaz" denmez.
   const shortAfterPreposition = frame.case === 'accusative' ? undefined : forms.short;
   return copy.long(pronoun.nominative, caseName, framePreposition(frame.sentence), forms.long, shortAfterPreposition);
+}
+
+/** Cümle kurma açıklaması: sıra kuralı, sorudaysa li'nin yeri, kümenin fiilin hemen ardında oluşu. */
+export function explainOrderSentence(t: Messages, entry: PronounOrderSentence): string {
+  const copy = t.grammar.pronoun;
+  const dative = pronounForm(entry.recipient, 'dative', 'short');
+  const it = pronounForm('on', 'accusative', 'short');
+  return [
+    copy.order(dative, it, giveItCluster(entry.recipient)),
+    ...(entry.question ? [copy.orderLi(`li ${giveItCluster(entry.recipient)}`)] : []),
+    copy.secondPlace(entry.verb, entry.tail !== undefined),
+  ].join(' ');
 }
 
 export function explainGiveIt(t: Messages, recipient: PronounId): string {

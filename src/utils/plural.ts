@@ -195,6 +195,28 @@ function obliqueDistractors(item: PluralNoun, pluralCase: 'dativeLocative' | 'in
 }
 
 /** Geri bildirim: hangi kural, akuzatifte ne değişir, düzensizse ezber notu. */
+/**
+ * Konu sınavının (Ö4) şıkları: kalıba konunca yine doğru bir Sırpça cümle veren
+ * biçim çıkar. Konu testinde yönerge "çoğul" der, tekil şık tuzaktır; sınavın
+ * bağlam, önerme ve hata bulma sorularında yönerge yok, "Vidim sto." ya da
+ * "Živimo u gradu." doğru cümle olurdu (tek doğru cevap ilkesi).
+ * - akuzatif kalıbı (Vidim, Kupujem, Volim…): tekil yalın ve akuzatif, çoğul
+ *   genitif ("Kupujem jabuka" kısmî genitif okunabilir);
+ * - datif-lokativ / instrumental: aynı hâlin tekili (prijatelju, sa prijateljem);
+ * - yalın kalıbı (Ovo su, Gde su): çoğul fiil tekil ismi kabul etmez, hepsi kalır.
+ */
+export function examPluralDistractors(item: PluralNoun, pluralCase: PluralCase): string[] {
+  const lower = item.noun.toLowerCase();
+  const grammatical = new Set<string>();
+  if (pluralCase === 'accusative') {
+    grammatical.add(lower);
+    grammatical.add(toAccusative(lower, item.info).toLowerCase());
+    grammatical.add(toGenitivePlural(lower, { gender: item.info.gender, genitivePlural: GENITIVE_PLURAL_OVERRIDES[item.info.wordId] }));
+  } else if (pluralCase === 'dativeLocative') grammatical.add(toDative(lower, item.info).toLowerCase());
+  else if (pluralCase === 'instrumental') grammatical.add(toInstrumental(lower, item.info).toLowerCase());
+  return pluralDistractors(item, pluralCase).filter((form) => !grammatical.has(form));
+}
+
 export function explainPlural(t: Messages, item: PluralNoun, pluralCase: PluralCase): string {
   const copy = t.grammar.plural;
   const forms = toPlural(item.noun, item.plural);

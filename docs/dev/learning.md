@@ -292,3 +292,120 @@ Konu testi (12 soru) alıştırmadır; konu sınavı ölçer. 20 soru, beş bece
 Sınav sırasında hiçbir işaret yok: panel, doğru/yanlış sesi, titreşim ve "üst üste doğru" serisi kapalı, çünkü hepsi cevabı ele verir. Yanlış soru yeniden sorulmaz (oturum motorunda `retryWrong: false`). Can harcamaz, ders tamamlamaz. Öğreten kısım sonuç ekranı: beceri başına doğru/toplam ve her yanlışın doğrusu, kural açıklamasıyla. Geçme %80. Sonuçlar `topic_exam_result` tablosunda (şema v7), kural ekranındaki giriş kartı en iyi ve son sonucu gösterir.
 
 Konular (Ö2'den sonra): akuzatif, lokativ, genitiv, instrumental, datif, vokativ, hâllerde sıfat + isim. Yeni konu için `TOPIC_EXAM_ROUTES` ve `quizService.topicExamPool`'a üretici eklenir. Sıfat + isimde üretim öbeğin tamamını yazdırır (konunun kendisi öbek); öteki konularda iki kelimelik isim yazdırılmaz. Hata bulma cümlelerinden öbek ipucu ("(lepo selo)") atılır.
+
+### Fiil konuları (Ö3, 27 Kasım gecesi)
+
+Şimdiki zaman (`Conjugation`), geçmiş zaman (`PastTense`) ve gelecek zaman (`Future`) sınavı. Plan fiilde farklı (`VERB_EXAM_PLAN`): tanıma 5, bağlam 4, önerme 2, **dönüştürme 3**, üretim 4, hata bulma 2 = 20. Yeni tip `transform`: tam cümle verilir, dönüştürülmüş hâlindeki boşluk şıktan seçilir. Üç yön: özne (tekil ↔ çoğul, aynı kişi: "Ja čekam autobus." → "Mi ___ autobus."), geçmiş ("Ona pije vodu." → "Ona je ___ vodu."), gelecek ("Mi jedemo večeru." → "Mi ___ večeru." = ćemo jesti; şıklardan biri kaynak cümlenin şimdiki biçimi, "zaman değişmedi" tuzağı).
+
+Kararlar:
+- **Cümleler örnek cümleden** (`utils/verbExam.ts`), kalıp uydurulmaz. Tek doğru cevap için özne açık olmalı: öznesiz 1./2. kişide zamir başa eklenir ("Ustajem…" → "Ja ustajem…"), 3. kişide özne isim olmalı ("Mama pravi ručak."), olmazsa cümle kullanılmaz. Zamir eklemek cümleyi bozuyorsa (virgül ya da yan cümle fiilden önce: "Izvini, kasnim"; fiilden sonra klitik: *"Ti nedostaješ mi") kullanılmaz. Soru cümlesi, iki kişide aynı biçim (mogu), dönüşlü fiil kullanılmaz.
+- **Dönüşüm yalnız düz cümlede** (`simple`): yan cümle / ikinci fiil varsa ("Ja mrzim da čekam") özne değişince ikinci fiil eski öznede kalırdı. Geçmişte cinsiyet zamirden (on/ona/ono/oni/one) ya da fiilin hemen önündeki isimden okunur; ja / ti / mi / vi'de radio da radila da doğru olduğu için geçmişe çevrilmez. Olumsuz cümle ("Ja ne znam") geçmişe ve geleceğe çevrilmez (nisam znao, neću znati: olumsuzluk sınavının işi).
+- Gelecekte durum fiilleri dönüşüme girmez (imati, voleti, znati, želeti: "Ja ću voleti kafu" tuhaf), wordId ile.
+- Havuzda önce örnek cümleli sorular, sonra kısa kalıp ("ja ___", "Ona je ___", "___ sutra. (mi)"). Yazma becerisi tek kelimelik cevap ister: gelecekte çoğunlukla kaynaşık biçim (radićemo) yazdırılır.
+- **Dağıtım sırası gösterim sırasından ayrı:** kıt beceriler (dönüştürme yalnız bazı cümlelerden kurulur) önce kelime alır, gösterim yine kolaydan zora. Yoksa tanıma uygun cümleleri tüketip plan dolmuyordu.
+- Gelecekte hata bulma: kaynaşık kalıp girmez ("Radićeš sutra." ipucu atılınca her kişiyle doğru), yanlış cümle yalnız yanlış yardımcı fiille kurulur (şimdiki zaman şıkkı "Mi jedemo večeru." doğru bir cümle olurdu; ilk üretimde bu hata çıktı, test yakaladı).
+- Konu söylenmeyen bağlam sorusunda fiil için talimat "fiilin hangi biçimi?" (`verbBlind`), yazmada "fiili çekip yaz".
+- Olumsuzluk ve soru sınavı aşağıda (27 Kasım 02:00 turu).
+
+### Olumsuzluk ve soru sınavı (Ö3 sonu, 27 Kasım gecesi)
+
+`Negation` konusu fiil planıyla (dönüştürme 3). Havuz iki kaynaktan: `negationData`'daki 36 elle yazılmış kalıp (olumsuz, li, da li, soru kelimesi) ve fiillerin örnek cümlelerinin olumsuzu ("Ja čekam autobus na stanici." → "Ja ___ autobus na stanici." = ne čekam). Şıklar ve açıklama ikisinde de aynı kuraldan (`negationDistractors`, `explainNegation`): bitişik yazım (*nečekam), *nisam čekam, yanlış kişi; kaynaşan fiilde *ne sam.
+
+Kararlar:
+- **Birim fiil değil, fiil + kalıp türü** (`keyOf`, `negationExamKey`): konunun kendisi biti / imati / hteti'nin biçimleri; biti hem "nisam" hem "Jesi li" sorusunda geçebilir. Her (fiil, tür) en çok bir kez, bir fiil en çok dört soruda.
+- **Dönüştürme olumlu → olumsuz** (`transformTo: 'negative'`) yalnız örnek cümleden; kaynağı olumlu tam cümle. Elle kalıpların olumlu hâli doğal değil ("Ne, ja sam umoran").
+- **Yazdırılan yalnız olumsuz biçim** (`typeable`): soru kalıbını yazdırmak iki doğru verir (Govorite li / Da li govorite; şıklı soruda öteki biçim bilerek yok); öznesiz "Gde ___?"de si da je de doğru. Yazmada *neznam yanlış sayılır (yazım toleransı fiil biçiminde yok), başa yazılan "ja" atılır.
+- **Havuz sırası:** yarısı soru kurma, yarısı olumsuz (elle kalıp ve örnek cümle sırayla). Örnek cümleler (~65) kalıplardan çok; düz karıştırınca sınavda soru kurma neredeyse hiç çıkmıyordu. Test: her sınavda en az 3 soru kurma sorusu.
+- Talimat: tanımada "Olumsuz ya da soru biçimini seç", bağlamda "fiilin hangi biçimi?", yazmada "Fiilin olumsuz biçimini yaz", dönüştürmede "Cümleyi olumsuz yap".
+
+### Çoğul ve çoğulda hâller sınavı (Ö4 ilk adım, 27 Kasım gecesi)
+
+`Plural` (yalın + akuzatif çoğul) ve `PluralCases` (datif-lokativ / instrumental çoğul) hâl planıyla. Havuz her (kalıp, isim) çifti; her isim sınavda bir kez.
+
+Kararlar:
+- **Sınav şıkları ayrı** (`examPluralDistractors`): konu testinde yönerge "çoğul" der, tekil şık tuzaktır; sınavın bağlam / önerme / hata bulma sorusunda yönerge yok ve "Vidim sto.", "Kupujem knjigu.", "Živimo u gradu.", "Pričam sa prijateljem." doğru cümle olurdu. Akuzatif kalıbında tekil yalın / akuzatif ve çoğul genitif (kısmî genitif okunabilir), eğik kalıplarda aynı hâlin tekili çıkar. Yalın kalıbında ("Ovo su ___.") tekil kalır: çoğul fiille yanlış. Yeterli şık kalmayan çift düşer (dişil isim akuzatif kalıbında: knjige = knjige, yalnız knjigom kalıyor); dişiller yalın ve eğik kalıplarda sorulur.
+- **Yazmada talimat çoğulu söyler** ("Boşluğa ismin çoğulunu doğru hâliyle yaz"): "Vidim ___." kalıbına "sto" da uyardı.
+- **Çoğulda hâller 15 soru** (`PLURAL_CASES_EXAM_PLAN`: tanıma 4, bağlam 4, önerme 2, üretim 4, hata bulma 1). Kalıplarda 21 isim var; 20 soru + iki hata bulmanın dolguları 26 isim isterdi. İsim tekrarı yerine kısa sınav; giriş kartındaki sayı konudan (`topicExamLength`). Kalıplara yeni isim (kişi, yer) eklenirse plan 20'ye çıkarılır.
+
+### Sıfat uyumu ve çoğul sıfat sınavı (Ö4 ikinci adım)
+
+`Adjective` (tekil, "___ kuća" öbeği; sıfat isimle elle izin listesinden eşleşir) hâl planıyla, `AdjectivePlural` (25 elle çift, "Ovo su ___ telefoni.") kısa planla (`SHORT_EXAM_PLAN`, 15). Şıkların hepsi o yerde yanlış (öteki cinsler, tekil, yalın / akuzatif, *-ima), ayrı sınav şıkkı gerekmedi.
+
+Kararlar:
+- Çoğul sıfatta birim çift (kalıp cümlesi), kelime değil: "nov" hem "novi telefoni" hem "nove krevete"de; ikisi farklı kuralı sınar.
+- Bağlam sorusunda talimat "sıfatın hangi biçimi?" (`adjectiveBlind`), yazmada "Boşluğa sıfatın doğru biçimini yaz"; ismi sormuyor.
+- Öbek önermesinde ("zbunjeno žena" yanlış) düzeltme artık noktayla biter: noktasız öbek açıklamayla birleşip "zbunjena žena žena (…)" okunuyordu (`toTrueFalse`, bütün konularda).
+- (Sonra yapıldı, aşağıda.) cinsiyet (`Gender`) sorusu cümlesiz (şıklar eril / dişil / nötr), assembleTopicExam boşluklu cümle istiyor; ayrı tasarım.
+
+### Cinsiyet sınavı (Ö4 son adım, 27 Kasım 03:00 turu)
+
+`Gender` hâl planıyla (20). Cinsiyet ekranı (4. ünite) on / ona / ono'yu "neden önemli" bölümünde öğretiyor; sıfat (6. ünite sonrası) ve iyelik zamiri bu noktada öğretilmemiş. O yüzden bağlam cümlesi yalnız zamirle: **"Gde je hleb? ___ je ovde / tamo."**, şıklar On / Ona / Ono (`buildGenderPronounQuestion`).
+
+Kararlar:
+- **Tanıma konunun adını sorar** (eski cinsiyet sorusu: eril / dişil / nötr, cümlesiz). `TopicExamParts.toRecognition` yeni kanca; öteki beceriler (bağlam, önerme, yazma, hata bulma) zamirli cümleden. Yazmada talimat "Boşluğa zamiri yaz: on, ona ya da ono"; zamir 3-4 harf, yazım toleransı yok (ona / ono tek harf).
+- **Havuz elle sınırlı:** "Gde je ___?" somut bir şey ister. Kategoriler food, produce, objects, family, animals, places, city, home; posao, saobraćaj, put, gužva, adresa, životinja kimlikle dışarıda; çoğul-only (vrata) ve çoğul biçimli (roditelji) yok. Mutfak / giyim / ev eşyası kategorileri soyut isim taşıdığı için (ukus, moda, kvalitet, red, obaveza) bilerek alınmadı; ~230 isim yetiyor.
+- **Tuzaklar kalıpta kalır:** so → Ona, auto / sto / deda / komšija → On; açıklama istisnanın notunu ekler.
+- Doğallık: "On je ovde." cansız isim için Sırpçada "Ovde je." ya da "Evo ga." kadar doğal değil ama dilbilgisel ve öğretim kalıbı olarak yaygın; zamir konunun ta kendisi. Sabah dil denetimi bakabilir.
+- Geri bildirimde çözüm Sırpça sayılır (`isSerbianAnswer(type, contextSentence)`): cümleli cinsiyet sorusunun cevabı zamir, Kiril tercihinde çevrilir; cümlesiz sorunun cevabı etiket, çevrilmez.
+
+
+### Zamir ve sayı sınavı (Ö5 ilk adım, 27 Kasım 04:00 turu)
+
+**Zamirler (`Pronouns`), kısa sınav (15).** Havuz kalıp × zamir (`pronounExamPool`): 9 kısa, 9 uzun, 3 sıra kalıbı, yedi zamir. Birim **kalıp cümlesi** (`pronounExamKey`): birim zamir olsaydı sınav yedi soruda tükenirdi; 21 kalıp 20 soru + 3 hata bulma dolgusunu karşılamadığı için kısa plan. Her kalıbın öndeki zamiri o ana kadar en az kullanılan izinli zamir, böylece bir sınavda en az beş farklı zamir.
+
+Kararlar:
+- **Yazma yalnız tek doğru cevaplı kalıpta** (`pronounTypeable`): edattan sonra (kod nje, sa njom, o tebi, prema vama) ve sıra kalıbı ("ti ga"). Kısa kalıp yazdırılmaz: "Volim ___." boşluğuna vurgulu "tebe" de doğru. Edattan sonra akuzatif yazdırılmaz ("za me" eski ama geçerli); "sa mnom" yazdırılmaz ("sa mnome" de standart, yazım alternatif kabul etmiyor).
+- **Başka zamirin doğru biçimi şık olmaz** (`pronounDistractors`, bütün zamir sorularında): "mi" (biz) sorusunda yalın "mi" şıkkı "Oni mi pomažu." kuruyordu; bu doğru bir cümle (bana yardım ediyorlar), sınav onu "yanlış" sayıyordu. Sonuç: "mi" kısa datif kalıplarında artık sorulmuyor (geriye tek yanlış biçim "nas" kalıyor). Konu testinde de geçerli.
+- Talimat "zamirin hangi biçimi" (`pronounBlind`, `pronounTyping`, sıra için `pronounOrderTyping`); eski "ismin" demesi yanlıştı.
+
+**Sayı + isim (`Numbers`), 20 soru.** Havuz isim başına bir (kalıp, sayı) üçlüsü (`countExamPool`), biçimler sırayla dönüşür (5+, 2-4, 5+, 2-4, 1); başta bir fiyat (dinar / evro) ve bir 11-14 tuzağı, ikisi de her sınavda çıkıyor (genellikle hata bulma hedefi ve dolgusu olarak). Her sınavda üç biçim de cevap olarak geçer. Kalıplar konu testinin kalıpları (akuzatif kalıbında 1 yok, bkz. countData).
+
+### Kiril alfabesi sınavı (Ö5 ikinci adım, 27 Kasım 04:00 turu)
+
+`Alphabet`, 15 soru (`ALPHABET_EXAM_PLAN`). Boşluklu cümle olmadığı için `assembleTopicExam` kullanılmaz; sorular `quizService.alphabetExam`'dan, kolaydan zora:
+- **Tanıma (5):** 3 Kiril → Latin, 2 Latin → Kiril harf; yalnız tuzak ve yeni harfler (А, Е, Ј, К, М, О, Т sorulmaz, bir şey ölçmez).
+- **Bağlam = kelime okuma (5):** Kiril kelime, Latin yazımı seçilir. Şıklar **tipik yanlış okuma** (`CYRILLIC_MISREADINGS`, elle): В → b, Н → h, Р → p, С → c, П → n, И → n, ч ↔ ћ, ђ ↔ џ, љ ↔ њ, ж ↔ ш ("Стадион" → Stadioh, Ctadion). Eski `script_match` şıkları rastgele başka kelimeydi, ilk harfe bakıp cevaplanıyordu; sınavda bu yüzden yeni şık. İki yanlış okuması çıkmayan kelime (кућа: yalnız kuča) okumaya girmez.
+- **Yazma (4):** yeni tip `script_write`: Latin kelime ve anlamı, doğru Kiril yazımı seçilir; şıklar bir harfi benzeriyle değişmiş yazım (`cyrillicBuilder.LOOKALIKES`: бода, Поклоп). **Klavyeyle yazdırılmaz:** telefonda Kiril klavye beklenmez; Kiril'le kurma oyunu (CyrillicBuilder) ayrı duruyor.
+- **Hata bulma (1):** dört "voda = вода" çifti, biri bir harfi yanlış yazılmış; talimat "Hangi kelime Kiril harfleriyle yanlış yazılmış?" (`scriptSpot` bayrağı), açıklama yanlış harfi söyler ("н = n; burada и = i gerekir").
+- Önerme ve dönüştürme yok. Açıklama kelimedeki tuzak / yeni harfleri sayar ("в = v, д = d").
+- Kelime 4-8 harf, tek kelime, zorluk ≤ 2. Hizalama harf harf (`toLatin` birleşimi kelimeyi vermezse şık kurulmaz).
+- `script_write` istatistikte okuma becerisine, hata defterinde alfabe konusuna yazılır; inceleme ve hata defteri satırında Latin yazım düz metin (SerbianText Kiril tercihinde cevabı gösterirdi).
+
+### Klitik sırası için cümle kurma (Ö5 son adım, 27 Kasım 05:00 turu)
+
+Zamir sınavında sıra kalıbının ("Poklon? Dajem ___ sutra.") **üretimi** artık "ti ga" yazmak değil, öznesiz bir cümleyi kutucuklarla kurmak (`sentence_order`): "Daješ li mi ga?", "Dajem ti ga sutra.", "Kupujem mu ga danas." Sekiz kalıp `pronounData.ORDER_SENTENCES`'ta (fiil, alıcı, li, zarf, TR/EN çeviri elle); küme `utils/pronouns.orderSentence` ile `orderClitics` kuralından kurulur.
+
+Kararlar:
+- **Tek doğru sıra:** kalıp öznesiz, ilk kelime fiil (büyük harfli kutucuk başlangıcı verir), klitikler ikinci yerde (li → datif → ga), zarf sonda. "Dajem sutra ti ga", "Daješ mi li ga" yanlış; başka doğru diziliş yok. Özneli kalıp ("Mama mu ga daje sutra.") bilerek yok: "Mama mu ga sutra daje" de doğru. Fazla kutucuk yok; tesadüfen doğru sırada gelen dizi yeniden karıştırılır.
+- **Her sınavda en az bir tane:** havuzda bir sıra kalıbı en öne alınır ve zamirde sıra kalıbı hata bulmaya girmez (`spotable`), böylece üretim onu ilk alır. Aynı cümle bir sınavda iki kez kurulmaz (sınav başına küme); alıcının cümlesi kullanıldıysa ikinci sıra kalıbı eski yazma yoluna ("ti ga") düşer.
+- `TopicExamParts.toSentenceOrder` yeni kanca: üretimde önce denenir, null ise varsayılan yazma.
+- Açıklama: sıra kuralı + (soruysa) "li kümenin başına" + "kısa zamirler ilk kelimenin ardından, zarf sonra".
+- Bilinen sınır: cümle kurma tipi istatistikte okuma becerisine, hata defterinde "cümleler" konusuna yazılır (tipten konu; zamir etiketi Ö7'deki konu etiketiyle). Çeviride "ga" = poklon parantezle söylenir: "(Hediye) Onu sana yarın veriyorum."
+- Mutasyon: 9 mutasyonun 8'i kırıldı; alıcı eşleştirmesini kaldırmak sağ kaldı (soru yine kendi içinde tutarlı, yalnız zamir çeşitliliği bozulur; doğruluk açısından eşdeğer).
+
+### Ünite sonu sınavı (Ö6 ilk adım, 27 Kasım 05:00 turu): saf katman + üretici
+
+`utils/unitExam.ts` (uzunluk 15, dilbilgisi en çok 6, konu başına en çok 2, %80), `quizService.unitExamQuestions`, `services/unitExamService.generateUnitExam(unitId, language)`. Ekran, sonuç kaydı ve ünite satırındaki en iyi puan henüz yok (sonraki tur).
+
+Kararlar:
+- **Sınavı olan ünite = tekrar dersi olan ünite** (bugün 47'nin hepsi). Kelimeler ünitenin kelime + tekrar derslerinden; her kelime sınavda bir kez.
+- **Dilbilgisi yalnız öğretilmiş konudan:** `taughtRoutesThrough(unitId)` ünitenin son dersine kadar (dahil) gelen dilbilgisi derslerinin konuları. Sorular kelime tabanlı dilbilgisi üreticilerinden (`GRAMMAR_BUILDERS`: çekim, geçmiş, cinsiyet, sıfat, beş hâl, vokativ), ünitenin kendi kelimeleriyle; tipin konusu `GRAMMAR_TYPE_ROUTE` ile sınanır. Hâlin adı söylenmez (A1 sınavındaki gibi). Kelime tabanlı olmayan konular (zamir, sayı, olumsuzluk, çoğul) bu adımda yok: kendi kalıpları ünitenin kelimelerini kullanmıyor; ekranla birlikte, konunun kendi ünitesinde 2 soru olarak eklenebilir.
+- **Plan, kolaydan zora:** 3 tanıma (Sırpça → anlam), 2 ters tanıma, 1 doğru/yanlış, 2 boşluk (örnek cümle), en çok 6 dilbilgisi, 1 yazma. Dilbilgisi az çıkarsa (erken üniteler) yer tanıma ve ters tanımayla dolar; kıt tipler (yazma, boşluk) önce kelime alır.
+- Test: konu → ünite tablosu müfredattan elle; 47 ünite × iki dil × 3 üretimde 15 soru, öğretilmemiş konu yok, kelimeler ünitenin, tekrar yok, hâl adı gizli, şıklar temiz. 7 mutasyon, hepsi kırıldı (biri ancak test sentetik tekrarsız üniteyle güçlendirilince).
+
+### Ünite sonu sınavı (Ö6 ikinci adım, 27 Kasım 06:00 turu): kayıt, ekran, ünite satırı
+
+- **Kayıt şemasız:** sonuç `topic_exam_result` tablosunda `route = 'unit_exam:u5'` ile (quiz kimliğiyle aynı). `topicExamService.saveExamResult(key)` / `getExamStats(key)` ortak; konu sınavı fonksiyonları bunlara sarılı. Ö7 bu tablodan konu ustalığı okurken `unit_exam:` önekli satırları ayırmalı (konu adı değiller).
+- **Ekran:** `UnitExamScreen` konu sınavının sınav modunu aynen kullanır (geri bildirim, ses, titreşim, seri, can, ders hakkı yok; yanlış yeniden sorulmaz). Sonuç ekranı ortak bileşen `components/exam/ExamResultView` (konu sınavı da artık bunu kullanıyor). Ünite sınavı sorularında `examSkill` yok, bu yüzden beceri dökümü bölümü boşsa hiç gösterilmez.
+- **Giriş ve durum:** ünite sayfasında derslerin altında kart (`UnitExamButton`, ortak `ExamEntryCard`). Saf karar `unitExamStatus(tekrarBitti, enIyi)`: puan varsa %80 ve üstü geçti, altı "tekrar et" (kartta ikinci satır + sonuç ekranında ilk düğme "Tekrar dersine git"); puan yoksa tekrar dersi bittiyse açık, bitmediyse kartın yerinde tek satır not ("tekrar dersini bitirince açılır"). Kilitliyken kart hiç çizilmez: basılınca bir şey olmayan kart kafa karıştırır.
+- **Ünite satırı:** Dersler ekranında ünite satırının altyazısına " · Sınav %85" (en iyi puan; `getUnitExamBests` tek sorgu, `bestExamScores` saf: oran, eşitse çok sorulu, boş sınav sayılmaz).
+- Bilinçli olarak yapılmadı: tekrar dersinin sonuç ekranından doğrudan sınava giriş (ünite sayfası zaten oraya dönüyor); kelime tabanlı olmayan konulardan (zamir, sayı, olumsuzluk, çoğul) 2 soru (isteğe bağlıydı, sıradaki tur alabilir).
+- Test: durum için elle 10 satırlık tablo, en iyi puan için 2 test; 5 mutasyon, hepsi kırıldı.
+
+## A1 / A2 bölümleri (27 Kasım, A2 iskeleti)
+
+- **Sınır u48.** Backlog maddesi "44+ üniteler A2" diyordu, ama 44-47. üniteler (errands, feelings, directions, routine) sonradan A1 boşlukları olarak `level: 'A1'` kelimelerle yazıldı. Bu yüzden A2 bölümü ilk A2 kelime ünitesiyle (`work`, u48) başlar: `A2_FIRST_UNIT_ID` (lessonData). Çoğul üniteleri (u34-36, "A2 kapısı") A1 bölümünde kalır; öğrenci onları zaten A1 sırasında görüyor, bölüm başlığını ortadan bölmek sırayı bozardı.
+- **Seviye sıradan türetilir**, ünite başına elle yazılmaz (`utils/cefr.levelAtIndex`): bir ünitenin seviyesi ile listedeki yeri çelişemez. Test: u1-u47 A1, A2 bölümünden sonra A1 gelmez, her kelimenin `level`'ı ilk öğretildiği ünitenin seviyesidir (A2 partileri `level: 'A2'` yazmak zorunda).
+- **Ünite listesi:** `groupByLevel` ardışık bölümler; birden çok bölüm varsa her birinin üstünde başlık ("A1 · Başlangıç" / "A2 · Temel", ekran okuyucuda `header`). Yalnızca A1 varken başlık yok, liste eskisi gibi. u48 eklenince başlık kendiliğinden çıkar.
+- **u48 "Na Poslu" (27 Kasım 08:00 turu):** A2'nin ilk ünitesi geldi, ünite listesinde bölüm başlığı artık görünüyor. Seviye testi u1-u32'yi kaplar; u48 da dışarıda (u37-u47 gibi). Seviye testini sonuna kadar geçen öğrencinin başlangıç ünitesi artık u48 (`placementStartUnitId('u47')` → u48); son ünite yine "başlangıç yok".
+- **İlerleme panelinde A2 (27 Kasım 08:00 turu):** hâkimiyet yüzdesi A1'e göre: `levelProgress`'in kelime ve müfredat payı yalnızca A1 kelime ve derslerinden (`utils/cefr.levelCoverage`), A2 eklendikçe A1 oranı düşmesin. Dilbilgisi / dinleme / okuma / konuşma seviyeye ayrılmaz (cevaplar seviye taşımıyor), ortak kalır. Beceri çubuklarındaki kelime oranı bilerek bütün listeden (1703). A2 kutusunda "İçerik yakında" yerine "0/6 ders bitti"; A2 dersi yoksa eski yazı döner. Türkçede sayıya ek getirmemek için "N/M ders bitti" biçimi (0'ı / 6'sı ünlü uyumu yardımcı ister). Henüz yok: A1 bitince "Şu anki seviye"nin A2'ye geçmesi (A2 hâkimiyetini ölçecek yeterli içerik gelince).

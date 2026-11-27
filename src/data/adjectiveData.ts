@@ -100,6 +100,12 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   routine_035: ['travel_001', 'schoolwork_038', 'travel_002', 'life_011'], // Noćni: noćni autobus, noćna smena, noćni voz, noćni život
   routine_036: ['routine_004', 'household_048', 'life_011', 'routine_005'], // Svakodnevni: svakodnevna navika, svakodnevna obaveza, svakodnevni život, svakodnevni obrok
   routine_037: ['numbers_017', 'numbers_029', 'home_001', 'objects_006'], // Radni: radni dan, radno vreme, radna soba, radni sto
+  // 27 Kasım: work. Yalnızca işe bağlı isimlerle ("stalan posao", "poslovni ručak", "prekovremena smena").
+  work_036: ['places_004', 'schoolwork_033', 'schoolwork_032'], // Stalan: stalan posao, stalan ugovor, stalna plata
+  work_037: ['places_004', 'schoolwork_033', 'life_044'], // Privremen: privremen posao, privremen ugovor, privremeno rešenje
+  work_042: ['schoolwork_031', 'kitchen_039', 'city_008', 'life_040'], // Poslovni: poslovni sastanak, poslovni ručak, poslovna zgrada, poslovni plan
+  work_043: ['schoolwork_038', 'numbers_015'], // Prekovremeni: prekovremena smena, prekovremeni sat
+  work_044: ['places_004', 'schoolwork_007', 'schoolwork_036'], // Zahtevan: zahtevan posao, zahtevan zadatak, zahtevan projekat
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -429,6 +435,16 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   routine_035: { kind: 'thing' }, // Noćni
   routine_036: { kind: 'thing' }, // Svakodnevni
   routine_037: { kind: 'thing' }, // Radni
+  // 27 Kasım: work. Kayan a kuralla (stalna, odgovorna, stručna, profesionalna, zahtevna); privremen, nezaposlen a'sız; poslovni, prekovremeni -i'li biçim.
+  work_036: { kind: 'thing' }, // Stalan
+  work_037: { kind: 'thing' }, // Privremen
+  work_038: { kind: 'person' }, // Odgovoran
+  work_039: { kind: 'person' }, // Stručan
+  work_040: { kind: 'person' }, // Profesionalan
+  work_041: { kind: 'person' }, // Nezaposlen
+  work_042: { kind: 'thing' }, // Poslovni
+  work_043: { kind: 'thing' }, // Prekovremeni
+  work_044: { kind: 'thing' }, // Zahtevan
 };
 
 export function isAdjective(wordId: string): boolean {

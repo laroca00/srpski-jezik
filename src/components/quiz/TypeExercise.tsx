@@ -44,17 +44,33 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
   };
 
   const isDictation = question.type === 'dictation';
-  const isCase = question.typed === true;
+  // Konu sınavında fiil sorusu da yazdırılır (Ö3): talimat ismi değil fiili söyler.
+  const isVerb = question.type === 'conjugation' || question.type === 'past_tense' || question.type === 'future' || question.type === 'negation';
+  const isCase = question.typed === true && !isVerb;
   // Hâl yazma da çekim yazmayla aynı düzende: kelime pill'i + boşluklu cümle.
-  const isConjugation = question.type === 'conjugation_typing' || isCase;
+  const isConjugation = question.type === 'conjugation_typing' || question.typed === true;
   const instruction = isDictation
     ? t.exercise.dictation
-    : isCase
+    : isCase && question.type === 'pronoun'
+      ? // Zamir sınavında (Ö5) sıra kalıbı iki kısa zamir yazdırır: "ti ga".
+        question.correctAnswer.includes(' ')
+        ? t.exercise.pronounOrderTyping
+        : t.exercise.pronounTyping
+      : isCase
       ? // Öbek cevapta (sıfat + isim, Ö2) sıfat da çekilir: "ismin" demek yanıltırdı.
         question.correctAnswer.includes(' ')
         ? t.exercise.phraseTyping
-        : t.exercise.caseTyping
-      : isConjugation
+        : // Çoğul sınavında (Ö4) "Vidim ___." kalıbına tekil "sto" da uyardı: yönerge çoğulu söyler.
+          question.type === 'plural'
+          ? t.exercise.pluralTyping
+          : question.type === 'adjective'
+            ? t.exercise.adjectiveTyping
+            : question.type === 'gender'
+              ? t.exercise.genderTyping
+              : t.exercise.caseTyping
+      : question.type === 'negation'
+        ? t.exercise.negationTyping
+        : isConjugation
         ? t.exercise.conjugationTyping
         : t.exercise.typing;
 
@@ -108,7 +124,9 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
           isDictation
             ? t.exercise.dictationA11y
             : isConjugation
-              ? isCase
+              ? isCase && question.type === 'pronoun'
+                ? t.exercise.pronounTypingA11y(question.word.serbian, question.contextSentence ?? '')
+                : isCase
                 ? t.exercise.caseTypingA11y(question.word.serbian, question.contextSentence ?? '')
                 : t.exercise.conjugationTypingA11y(question.word.serbian, question.contextSentence ?? '')
               : t.exercise.typingA11y(meaning(question.word))

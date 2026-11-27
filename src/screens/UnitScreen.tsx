@@ -5,6 +5,7 @@ import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { ListGroup } from '@components/common/ListGroup';
 import { LessonRow } from '@components/lessons/LessonRow';
+import { UnitExamButton } from '@components/exam/UnitExamButton';
 import { identityGlyph, identityTone, ledgeOf } from '@design/identity';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { radius, spacing } from '@design/spacing';
@@ -12,6 +13,7 @@ import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { useLessons } from '@hooks/useLessons';
 import { localized } from '@utils/localize';
+import { hasUnitExam } from '@utils/unitExam';
 import type { Colors } from '@design/colors';
 
 /**
@@ -83,6 +85,10 @@ export function UnitScreen({ route, navigation }: LessonsStackScreenProps<'Unit'
           />
         ))}
       </ListGroup>
+
+      {hasUnitExam(unit) && (
+        <UnitExamButton unitId={unit.id} reviewCompleted={lessons.some((state) => state.lesson.kind === 'review' && state.isCompleted)} />
+      )}
     </ScrollView>
   );
 }

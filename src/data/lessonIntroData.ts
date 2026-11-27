@@ -3664,6 +3664,107 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'I ja! Uvek zaspim pre kraja filma.', turkish: 'Ben de! Hep film bitmeden uyuyakalırım.', english: 'Me too! I always fall asleep before the end of the film.' },
     ],
   },
+  // 27 Kasım (08:00 turu): u48 iş hayatı dersleri, A2'nin ilk ünitesi, kelime partisiyle birlikte yazıldı.
+  // u48: İş Arıyorum (work: başvuru, mülakat)
+  u48_l1: {
+    introTr:
+      'A2 bölümünün ilk ünitesi iş hayatı. İş ararken bir konkurs (açık pozisyon) bulursun, biografija (özgeçmiş) gönderirsin, sonra intervju (mülakat) olursun. Başvurmak ve işe girmek dönüşlüdür: prijaviti se na konkurs, zaposliti se u banci; geçmişte se yerinde kalır: Prijavio sam se.',
+    introEn:
+      'The first unit of the A2 section is about working life. Looking for a job, you find a konkurs (job opening), send your biografija (CV) and then go to an intervju (interview). Applying and getting a job are reflexive: prijaviti se na konkurs, zaposliti se u banci; in the past the se stays: Prijavio sam se.',
+    examples: [
+      { serbian: 'Prijavio sam se na konkurs.', turkish: 'Açık pozisyona başvurdum.', english: 'I applied for the job opening.' },
+      { serbian: 'Sutra imam intervju u banci.', turkish: 'Yarın bankada mülakatım var.', english: 'Tomorrow I have an interview at the bank.' },
+      { serbian: 'Tražim stalan posao, ne privremen.', turkish: 'Geçici değil, kalıcı bir iş arıyorum.', english: 'I am looking for a permanent job, not a temporary one.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li tražiš posao?', turkish: 'Marko, iş arıyor musun?', english: 'Marko, are you looking for a job?' },
+      { ...MARKO, serbian: 'Da. Imam intervju u petak.', turkish: 'Evet. Cuma günü mülakatım var.', english: 'Yes. I have an interview on Friday.' },
+      { ...ANA, serbian: 'Lepo! Koliko ima kandidata?', turkish: 'Güzel! Kaç aday var?', english: 'Nice! How many candidates are there?' },
+      { ...MARKO, serbian: 'Pet. Poslao sam biografiju prošle nedelje.', turkish: 'Beş. Özgeçmişimi geçen hafta gönderdim.', english: 'Five. I sent my CV last week.' },
+      { ...ANA, serbian: 'Da li je posao stalan?', turkish: 'İş kalıcı mı?', english: 'Is the job permanent?' },
+      { ...MARKO, serbian: 'Da. I radno mesto je u centru.', turkish: 'Evet. Üstelik iş yeri merkezde.', english: 'Yes. And the workplace is in the centre.' },
+    ],
+  },
+  // u48: Ofiste (work: iş arkadaşı, rapor, sunum)
+  u48_l2: {
+    introTr:
+      'Kolega (iş arkadaşı) -a ile bitse de eril bir isimdir: moj kolega, dobar kolega. Çekimde -a isimleri gibi davranır: sa kolegom, pomažem kolegi (*kolezi değil); kadın iş arkadaşı koleginica. Organizovati, kupovati gibi -uj- alır: organizujem sastanak.',
+    introEn:
+      'Kolega (colleague) ends in -a but is a masculine noun: moj kolega, dobar kolega. It declines like -a nouns: sa kolegom, pomažem kolegi (not *kolezi); a female colleague is koleginica. Organizovati takes -uj-, like kupovati: organizujem sastanak.',
+    examples: [
+      { serbian: 'Kolega piše izveštaj.', turkish: 'İş arkadaşım rapor yazıyor.', english: 'My colleague is writing a report.' },
+      { serbian: 'Izveštaj je u fascikli na stolu.', turkish: 'Rapor masanın üstündeki dosyada.', english: 'The report is in the folder on the desk.' },
+      { serbian: 'Ko organizuje sastanak u ponedeljak?', turkish: 'Pazartesi toplantıyı kim düzenliyor?', english: 'Who is organising the meeting on Monday?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je izveštaj?', turkish: 'Ana, rapor nerede?', english: 'Ana, where is the report?' },
+      { ...ANA, serbian: 'U fascikli, na stolu.', turkish: 'Dosyada, masanın üstünde.', english: 'In the folder, on the desk.' },
+      { ...MARKO, serbian: 'Hvala. Danas moram da predstavim projekat.', turkish: 'Teşekkürler. Bugün projeyi sunmam gerek.', english: 'Thanks. Today I have to present the project.' },
+      { ...ANA, serbian: 'Koliko traje prezentacija?', turkish: 'Sunum ne kadar sürüyor?', english: 'How long is the presentation?' },
+      { ...MARKO, serbian: 'Deset minuta. Da li pišeš beleške?', turkish: 'On dakika. Not alır mısın?', english: 'Ten minutes. Will you take notes?' },
+      { ...ANA, serbian: 'Naravno. I ceo tim.', turkish: 'Tabii. Bütün ekip de.', english: 'Of course. So will the whole team.' },
+    ],
+  },
+  // u48: Patron ve Şirket (work: yönetmek, iş birliği, müzakere)
+  u48_l3: {
+    introTr:
+      'Upravljati (yönetmek) yönetilen şeyi instrumentalde ister: upravljam firmom, *firmu değil. Sarađivati -ivati → -uj- alır ve "kiminle?" sorusuna sa + instrumental cevap verir: sarađujem sa kolegom. Poslovni sıfattır (poslovni ručak), poslovno zarftır: putujem poslovno.',
+    introEn:
+      'Upravljati (to run, to manage) puts what you run in the instrumental: upravljam firmom, not *firmu. Sarađivati changes -ivati to -uj- and answers "with whom?" with sa + instrumental: sarađujem sa kolegom. Poslovni is an adjective (poslovni ručak), poslovno an adverb: putujem poslovno.',
+    examples: [
+      { serbian: 'Vlasnik upravlja firmom dvadeset godina.', turkish: 'Sahip şirketi yirmi yıldır yönetiyor.', english: 'The owner has been running the company for twenty years.' },
+      { serbian: 'Menadžer ide na službeni put.', turkish: 'Yönetici iş seyahatine gidiyor.', english: 'The manager is going on a business trip.' },
+      { serbian: 'Šef je odobrio ugovor.', turkish: 'Patron sözleşmeyi onayladı.', english: 'The boss approved the contract.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Gde je menadžer danas?', turkish: 'Yönetici bugün nerede?', english: 'Where is the manager today?' },
+      { ...MARKO, serbian: 'Putuje poslovno, u Nemačku.', turkish: 'İş için Almanya\'ya gidiyor.', english: 'He is travelling to Germany on business.' },
+      { ...ANA, serbian: 'Opet? Šta radi tamo?', turkish: 'Yine mi? Orada ne yapıyor?', english: 'Again? What is he doing there?' },
+      { ...MARKO, serbian: 'Pregovara o novom ugovoru.', turkish: 'Yeni sözleşmeyi müzakere ediyor.', english: 'He is negotiating a new contract.' },
+      { ...ANA, serbian: 'Obavesti me kada se vrati.', turkish: 'Döndüğünde bana haber ver.', english: 'Let me know when he gets back.' },
+      { ...MARKO, serbian: 'Dobro, nema problema.', turkish: 'Tamam, sorun değil.', english: 'All right, no problem.' },
+    ],
+  },
+  // u48: Maaş ve Kariyer (work: zam, terfi, tam zamanlı)
+  u48_l4: {
+    introTr:
+      'Maaş artışına povišica, terfiye unapređenje denir. Napredovati (yükselmek) ve zarađivati (kazanmak) yine -uj- alır: napredujem, zarađujem. Puno radno vreme tam zamanlı çalışmaktır; honorarno ise ek iş ya da serbest çalışmayı anlatır: radim honorarno.',
+    introEn:
+      'A pay rise is povišica and a promotion is unapređenje. Napredovati (to move up) and zarađivati (to earn) also take -uj-: napredujem, zarađujem. Puno radno vreme means working full time; honorarno describes extra or freelance work: radim honorarno.',
+    examples: [
+      { serbian: 'Posle godinu dana dobio sam povišicu.', turkish: 'Bir yıl sonra zam aldım.', english: 'After a year I got a pay rise.' },
+      { serbian: 'Radim puno radno vreme, a uveče honorarno.', turkish: 'Tam zamanlı çalışıyorum, akşamları da ek iş yapıyorum.', english: 'I work full time, and part-time in the evenings.' },
+      { serbian: 'Ona brzo napreduje i dobro zarađuje.', turkish: 'Hızla yükseliyor ve iyi kazanıyor.', english: 'She is moving up fast and earns well.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, dobila sam unapređenje!', turkish: 'Marko, terfi aldım!', english: 'Marko, I got a promotion!' },
+      { ...MARKO, serbian: 'Lepo! A povišicu?', turkish: 'Güzel! Peki zam?', english: 'Nice! And a pay rise?' },
+      { ...ANA, serbian: 'I povišicu. Rezultat je bio dobar.', turkish: 'Zam da. Sonuç iyiydi.', english: 'A pay rise too. The result was good.' },
+      { ...MARKO, serbian: 'Ja još radim honorarno.', turkish: 'Ben hâlâ ek iş olarak çalışıyorum.', english: 'I still work part-time.' },
+      { ...ANA, serbian: 'Zašto ne radiš puno radno vreme?', turkish: 'Neden tam zamanlı çalışmıyorsun?', english: 'Why don\'t you work full time?' },
+      { ...MARKO, serbian: 'Volim slobodno vreme!', turkish: 'Boş zamanımı seviyorum!', english: 'I love my free time!' },
+    ],
+  },
+  // u48: İyi Bir Çalışan (work: hastalık izni, istifa, sıfatlar)
+  u48_l5: {
+    introTr:
+      'Dati otkaz kendi isteğinle işten ayrılmaktır (Dala je otkaz); patron birini çıkarırsa otpustiti kullanılır (Firma je otpustila deset radnika). Hasta olan bolovanje\'ye çıkar: na bolovanju sam (lokativ). Odgovoran, stručan, zahtevan ve profesionalan dişilde a\'yı düşürür: odgovorna, stručna.',
+    introEn:
+      'Dati otkaz means leaving a job of your own will (Dala je otkaz); when the boss lets someone go, the verb is otpustiti (Firma je otpustila deset radnika). When you are ill you go on bolovanje: na bolovanju sam (locative). Odgovoran, stručan, zahtevan and profesionalan drop the a in the feminine: odgovorna, stručna.',
+    examples: [
+      { serbian: 'Kolega je na bolovanju ceo mesec.', turkish: 'İş arkadaşım bütün ay hastalık izninde.', english: 'My colleague is on sick leave for the whole month.' },
+      { serbian: 'Dobar radnik je stručan i odgovoran.', turkish: 'İyi bir çalışan işinin ehli ve sorumludur.', english: 'A good worker is skilled and responsible.' },
+      { serbian: 'Posle prakse imamo obuku.', turkish: 'Stajdan sonra eğitimimiz var.', english: 'After the internship we have training.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, zašto si dao otkaz?', turkish: 'Marko, neden istifa ettin?', english: 'Marko, why did you quit?' },
+      { ...MARKO, serbian: 'Posao je bio previše zahtevan.', turkish: 'İş çok fazla emek istiyordu.', english: 'The job was too demanding.' },
+      { ...ANA, serbian: 'A šef?', turkish: 'Ya patron?', english: 'And the boss?' },
+      { ...MARKO, serbian: 'Bio je loš šef. Otpustio je dva kolege.', turkish: 'Kötü bir patrondu. İki iş arkadaşımı işten çıkardı.', english: 'He was a bad boss. He fired two colleagues.' },
+      { ...ANA, serbian: 'Da li si sada nezaposlen?', turkish: 'Şimdi işsiz misin?', english: 'Are you unemployed now?' },
+      { ...MARKO, serbian: 'Ne, od ponedeljka sam na praksi u banci.', turkish: 'Hayır, pazartesiden itibaren bankada stajdayım.', english: 'No, from Monday I am on an internship at a bank.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

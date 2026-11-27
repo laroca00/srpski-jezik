@@ -103,6 +103,12 @@ const NOUN_IDS_IN_DIRECTIONS = new Set(Array.from({ length: 21 }, (_, index) => 
  */
 const NOUN_IDS_IN_ROUTINE = new Set(Array.from({ length: 14 }, (_, index) => `routine_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * work (iş ve ofis, 27 Kasım, A2'nin ilk partisi): 22 isim (work_001-022), 13 fiil, 9 sıfat, 2 zarf.
+ * Öbekler (službeni put, puno radno vreme, dati otkaz, radno mesto) isim sayılmaz.
+ */
+const NOUN_IDS_IN_WORK = new Set(Array.from({ length: 22 }, (_, index) => `work_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -187,6 +193,11 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     gender: 'm',
     noteTr: '-a ile bitmesine rağmen ERİL: erkek komşu. Kadın komşu komšinica. Deda gibi -a isimler gibi çekilir: komšiju, komšiji.',
     noteEn: 'Ends in -a but is MASCULINE: a male neighbour (a woman is komšinica). Like deda, it declines like -a nouns: komšiju, komšiji.',
+  },
+  work_001: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: erkek iş arkadaşı (kadın koleginica). Komšija gibi -a isimler gibi çekilir: kolegu, kolegi, kolegom.',
+    noteEn: 'Ends in -a but is MASCULINE: a male colleague (a woman is koleginica). Like komšija, it declines like -a nouns: kolegu, kolegi, kolegom.',
   },
   schoolwork_012: {
     gender: 'f',
@@ -324,6 +335,7 @@ const ANIMATE_IDS = new Set([
   'errands_013', // Službenik
   'errands_022', // Kurir
   ...['004', '005', '006'].map((n) => `directions_${n}`), // putnik, pešak, kontrolor
+  ...['001', '002', '003', '004', '005'].map((n) => `work_${n}`), // kolega, poslodavac, kandidat, menadžer, vlasnik (27 Kasım)
 ]);
 
 /**
@@ -347,6 +359,7 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   furniture_001: 'dnevnu sobu', // sıfat da çekilir
   furniture_002: 'spavaću sobu', // sıfat da çekilir
   furniture_046: 'stanodavca', // kayan a
+  work_002: 'poslodavca', // kayan a (stanodavac gibi, 27 Kasım)
   life_019: 'Novu godinu', // sıfat da çekilir
   life_028: 'momka', // kayan a
   // 25 Kasım: resmî işler
@@ -435,6 +448,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   household_056: 'lepku', // kayan a: lepak → lepka
   directions_010: 'metru', // kayan a: metar → metra
   routine_008: 'češlju', // kayan a: češalj → češlja
+  work_001: 'kolegi', // kişi adında ses değişimi yok (*kolezi); datif de bu
 };
 
 /**
@@ -592,6 +606,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_FEELINGS.has(wordId) ||
     NOUN_IDS_IN_DIRECTIONS.has(wordId) ||
     NOUN_IDS_IN_ROUTINE.has(wordId) ||
+    NOUN_IDS_IN_WORK.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

@@ -227,6 +227,20 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   routine_030: { mSg: 'provodio', fSg: 'provodila' },
   routine_031: { mSg: 'zaključao', fSg: 'zaključala' },
   routine_032: { mSg: 'obuo se', fSg: 'obula se' },
+  // 27 Kasım: work fiilleri (elle).
+  work_023: { mSg: 'zaposlio se', fSg: 'zaposlila se' },
+  work_024: { mSg: 'otpustio', fSg: 'otpustila' },
+  work_025: { mSg: 'zarađivao', fSg: 'zarađivala' },
+  work_026: { mSg: 'sarađivao', fSg: 'sarađivala' },
+  work_027: { mSg: 'organizovao', fSg: 'organizovala' },
+  work_028: { mSg: 'upravljao', fSg: 'upravljala' },
+  work_029: { mSg: 'predstavio', fSg: 'predstavila' },
+  work_030: { mSg: 'dogovorio se', fSg: 'dogovorila se' },
+  work_031: { mSg: 'odobrio', fSg: 'odobrila' },
+  work_032: { mSg: 'obavestio', fSg: 'obavestila' },
+  work_033: { mSg: 'prijavio se', fSg: 'prijavila se' },
+  work_034: { mSg: 'napredovao', fSg: 'napredovala' },
+  work_035: { mSg: 'pregovarao', fSg: 'pregovarala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

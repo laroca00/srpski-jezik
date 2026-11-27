@@ -30,6 +30,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('errands', ['013', '014', '022', '028']),
   // 46. ünite (26 Kasım): yolcu, yaya, kontrolör.
   ...ids('directions', ['004', '005', '006']),
+  // 48. ünite (27 Kasım): kolega, poslodavac, kandidat, menadžer, vlasnik.
+  ...ids('work', ['001', '002', '003', '004', '005']),
 ]);
 
 /**
@@ -63,6 +65,8 @@ export const NEW_THING_IDS = new Set([
   ...ids('errands', ['006', '008']),
   // 47. ünite (26 Kasım): taşınabilir banyo ve masa eşyaları (budilnik, kalendar, češalj, brijač, šampon, krema, parfem, dezodorans).
   ...ids('routine', ['002', '006', '008', '009', '010', '011', '012', '013']),
+  // 48. ünite (27 Kasım): yalnızca fascikla; rapor, sözleşme gibi belgeler konu ("Kupujem izveštaj" olmaz).
+  'work_018',
 ]);
 
 /**
@@ -87,6 +91,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('directions', ['017', '018', '021']),
   // 47. ünite (26 Kasım): program, alışkanlık.
   ...ids('routine', ['003', '004']),
+  // 48. ünite (27 Kasım): mülakat, rapor, ilan, sonuç, kariyer, zam, staj, eğitim, sunum, terfi.
+  ...ids('work', ['007', '008', '009', '010', '013', '014', '015', '016', '017', '020']),
 ]);
 
 /**
