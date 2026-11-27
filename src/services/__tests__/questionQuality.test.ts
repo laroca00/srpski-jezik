@@ -309,6 +309,55 @@ describe('sıfat + isim eşleşmesi (anlamlı öbek)', () => {
   });
 });
 
+describe('kişi sıfatı + isim eşleşmesi', () => {
+  const personAdjectives = ADJECTIVE_IDS.filter((id) => adjectiveKind(id) === 'person');
+  const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+  const serbianOf = (id: string) => byId.get(id)!.serbian;
+
+  it('her kişi sıfatının elle seçilmiş isimleri var; boş olmayan listede eril ve dişil isim', () => {
+    expect(personAdjectives.filter((id) => adjectiveNounIds(id) === undefined)).toEqual([]);
+    const oneGender: string[] = [];
+    for (const id of personAdjectives) {
+      const nouns = adjectiveNounIds(id) ?? [];
+      if (nouns.length === 0) continue;
+      const genders = new Set(nouns.map((nounId) => getNounGender(nounId, serbianOf(nounId), byId.get(nounId)!.category)?.gender));
+      if (!genders.has('m') || !genders.has('f')) oneGender.push(serbianOf(id));
+    }
+    expect(oneGender).toEqual([]);
+  });
+
+  // Elle yazıldı: tümleçsiz tuhaf (zavisan od…) ya da bebeğe/yaşlıya uymayan öbekler.
+  const NONSENSE: [string, string][] = [
+    ['Zavisan', 'Brat'],
+    ['Siguran', 'Otac'],
+    ['Spreman', 'Sestra'],
+    ['Velikodušan', 'Beba'],
+    ['Pametan', 'Beba'],
+    ['Lenj', 'Beba'],
+    ['Mlad', 'Baka'],
+    ['Zaposlen', 'Beba'],
+    ['Stručan', 'Brat'],
+    ['Odrastao', 'Beba'],
+  ];
+  it.each(NONSENSE)('%s + %s eşleşmez', (adjective, noun) => {
+    const adjectiveId = INITIAL_VOCABULARY.find((word) => word.serbian === adjective)!.id;
+    const nounId = INITIAL_VOCABULARY.find((word) => word.serbian === noun)!.id;
+    expect(adjectiveNounIds(adjectiveId) ?? []).not.toContain(nounId);
+  });
+
+  it('doğal öbekler listede (gladna beba, tvrdoglavo dete, stručna konobarica, srećna porodica)', () => {
+    const allowed = (adjective: string, noun: string) =>
+      (adjectiveNounIds(INITIAL_VOCABULARY.find((word) => word.serbian === adjective)!.id) ?? []).includes(
+        INITIAL_VOCABULARY.find((word) => word.serbian === noun)!.id,
+      );
+    expect(allowed('Gladan', 'Beba')).toBe(true);
+    expect(allowed('Tvrdoglav', 'Dete')).toBe(true);
+    expect(allowed('Stručan', 'Konobarica')).toBe(true);
+    expect(allowed('Profesionalan', 'Kuvar')).toBe(true);
+    expect(allowed('Srećan', 'Porodica')).toBe(true);
+  });
+});
+
 describe('çekim ve geçmiş zaman açıklamaları', () => {
   const tr = getMessages('tr');
   const en = getMessages('en');
