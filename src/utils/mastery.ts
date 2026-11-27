@@ -1,4 +1,5 @@
 import type { TopicExamSkill } from '@/types/quiz';
+import type { Messages } from '@/i18n';
 import {
   examPercent,
   isTopicExamRoute,
@@ -131,4 +132,54 @@ export function skillDrillPlan(skill: TopicExamSkill): Readonly<Record<TopicExam
   const plan: Record<TopicExamSkill, number> = { recognition: 0, context: 0, statement: 0, transform: 0, production: 0, error_spot: 0 };
   plan[skill] = SKILL_DRILL_LENGTH;
   return plan;
+}
+
+/**
+ * Hedefli alıştırmanın quiz kimliği: Quiz ekranı soruları hazır alır (hata defteri
+ * gibi), sonuç ekranındaki "Yeni quiz" aynı konudan yeni bir alıştırma kurar.
+ */
+export const SKILL_DRILL_ID_PREFIX = 'skill_drill:';
+
+export const skillDrillQuizId = (route: TopicExamRoute, skill: TopicExamSkill) => `${SKILL_DRILL_ID_PREFIX}${route}:${skill}`;
+
+export function parseSkillDrillQuizId(id: string): { route: TopicExamRoute; skill: TopicExamSkill } | null {
+  if (!id.startsWith(SKILL_DRILL_ID_PREFIX)) return null;
+  const [route, skill, ...rest] = id.slice(SKILL_DRILL_ID_PREFIX.length).split(':');
+  if (rest.length > 0 || !isTopicExamRoute(route)) return null;
+  const found = TOPIC_EXAM_SKILL_ORDER.find((item) => item === skill);
+  return found ? { route, skill: found } : null;
+}
+
+/** Konunun ekrandaki adı: kural ekranının başlığıyla aynı ("Akuzatif", "Sayı ve İsim"). */
+const TITLE_KEY: Record<TopicExamRoute, keyof Messages['nav']> = {
+  Accusative: 'accusative',
+  Locative: 'locative',
+  Genitive: 'genitive',
+  Instrumental: 'instrumental',
+  Dative: 'dative',
+  Vocative: 'vocative',
+  CaseAgreement: 'caseAgreement',
+  Conjugation: 'conjugation',
+  PastTense: 'pastTense',
+  Future: 'future',
+  Negation: 'negation',
+  Plural: 'plural',
+  PluralCases: 'pluralCases',
+  Adjective: 'adjective',
+  AdjectivePlural: 'adjectivePlural',
+  Gender: 'gender',
+  Pronouns: 'pronouns',
+  Numbers: 'numbers',
+  Alphabet: 'alphabet',
+};
+
+export function topicTitle(t: Messages, route: TopicExamRoute): string {
+  const title = t.nav[TITLE_KEY[route]];
+  return typeof title === 'string' ? title : route;
+}
+
+/** Hedefli alıştırmanın adı (sonuç ekranı, quiz geçmişi): "Akuzatif · Yazma". */
+export function skillDrillName(t: Messages, id: string): string | undefined {
+  const drill = parseSkillDrillQuizId(id);
+  return drill ? t.quizNames.skillDrill(topicTitle(t, drill.route), t.topicExam.skill[drill.skill]) : undefined;
 }

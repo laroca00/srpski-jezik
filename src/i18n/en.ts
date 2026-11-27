@@ -346,6 +346,7 @@ export const en: Messages = {
     timedMatch: 'Speed Match',
     weakWords: 'Weak Words',
     present: 'Present tense',
+    skillDrill: (topic: string, skill: string) => `${topic} · ${skill}`,
   },
 
   hearts: {
@@ -842,6 +843,19 @@ export const en: Messages = {
     practiceMistakes: 'Practice your mistakes',
     timesConfused: (count: number) => `${count}×`,
     detailedStats: 'Detailed statistics',
+    masteryTitle: 'Topic mastery',
+    masteryMeta: 'Best exam score',
+    percent: (value: number) => `${value}%`,
+    masteryEmpty: 'When you take a grammar topic exam, your best score shows up here. Each topic’s exam is on its rule screen.',
+    masteryRowA11y: (topic: string, best: number, mastered: boolean) => `${topic}: best ${best}%${mastered ? ', passed' : ''}`,
+    weakTitle: 'Weak topics',
+    weakBody: 'Topics whose best score is under 80%. Do a short drill on the skill you miss most, then retake the exam.',
+    weakRow: (best: number, skill: string) => `Best ${best}% · weakest skill: ${skill}`,
+    weakRowNoSkill: (best: number) => `Best ${best}%`,
+    drill: 'Practice',
+    drillA11y: (topic: string, skill: string) => `${topic}, ${skill}: practice`,
+    takeExam: 'Take the exam',
+    takeExamA11y: (topic: string) => `${topic}: take the exam`,
   },
 
   mistakes: {

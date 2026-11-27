@@ -51,7 +51,7 @@ Sahibin kararı (22 Kasım): sunucu olmadan yayın yok. Ayrıntı `server.md`.
 **Quiz ve ölçme**
 - Hâl çerçeve bankası: her hâl ve tür için 10-15 tam cümle ("Posle posla idem kod ___ na kafu"). Öğrenci anlamdan hâl çıkarır. M, gece kuyruğuna uygun (dil denetimiyle)
 - Karışık quiz'e eksik tipler: zamir, sayı, olumsuzluk, sıfat + isim öbekleri; seviye testine de. M
-- Biçim düzeyinde zayıflık: SRS bugün kelimeyi tutuyor; "kuća'nın lokativini bilmiyor" ayrı ölçülmeli. Hata defteri + beceri paneli buna bağlanır, İlerleme'de "padež ustalığı" görünür. M
+- Biçim düzeyinde zayıflık: SRS bugün kelimeyi tutuyor; "kuća'nın lokativini bilmiyor" ayrı ölçülmeli. Hata defteri + beceri paneli buna bağlanır, İlerleme'de "padež ustalığı" görünür. M (28 Kasım, Ö7: İlerleme'de "Konu ustalığı" ve "Zayıf konular" kartları, sınav yanlışları defterde konusuyla, zayıf beceriden alıştırma. Ölçü konu düzeyinde; "kuća'nın lokativi" gibi kelime × hâl düzeyi henüz yok, hata defteri soruyu tutuyor.)
 - Karışıklık çiftleri hâl düzeyinde: lokativ ↔ datif (aynı biçim, farklı anlam) gibi. S
 - Cevap ekranı yeniden tasarımı (sahiple, cihazda). M
 

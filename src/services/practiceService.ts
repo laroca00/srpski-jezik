@@ -5,6 +5,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 import { activeLapses, rankForPractice } from '@utils/memory';
 import { isWeak } from '@utils/weakWords';
 import { shuffle } from '@utils/randomizers';
+import { skillDrillName } from '@utils/mastery';
 import { QUESTIONS_PER_QUIZ } from '@utils/constants';
 import type { Messages } from '@/i18n';
 import { MISTAKE_BOOK_QUIZ_ID } from './mistakeBookService';
@@ -62,6 +63,8 @@ export function specialQuizName(t: Messages, categoryId: string): string | undef
   if (categoryId === 'timed_match') return t.quizNames.timedMatch;
   if (categoryId === PRESENT_QUIZ_ID) return t.quizNames.present;
   if (categoryId === 'a1_exam') return t.quizNames.exam;
+  const drill = skillDrillName(t, categoryId);
+  if (drill) return drill;
   // 29 Eylül'deki ara sürümün kimliği; geçmiş kayıtlarda kalmış olabilir.
   if (categoryId === 'weak_words') return t.quizNames.weakWords;
   return undefined;

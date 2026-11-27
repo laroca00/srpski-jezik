@@ -1,6 +1,19 @@
 import type { TopicExamSkill } from '@/types/quiz';
 import { generateSkillDrill } from '@services/topicExamService';
-import { skillDrillPlan, topicMastery, weakestSkill, weakTopics, SKILL_DRILL_LENGTH, type ExamAttempt } from '@utils/mastery';
+import { getMessages } from '@/i18n';
+import { specialQuizName } from '@services/practiceService';
+import {
+  parseSkillDrillQuizId,
+  skillDrillName,
+  skillDrillPlan,
+  skillDrillQuizId,
+  topicMastery,
+  topicTitle,
+  weakestSkill,
+  weakTopics,
+  SKILL_DRILL_LENGTH,
+  type ExamAttempt,
+} from '@utils/mastery';
 import { mistakeKey } from '@utils/mistakeBook';
 import { topicExamPlan, TOPIC_EXAM_ROUTES, TOPIC_EXAM_SKILL_ORDER, type SkillScore } from '@utils/topicExam';
 
@@ -143,5 +156,48 @@ describe('hedefli alıştırma (Ö7)', () => {
         expect(new Set(questions.map(mistakeKey)).size).toBe(questions.length);
       }
     }
+  });
+});
+
+describe('hedefli alıştırma kimliği ve adı (Ö7)', () => {
+  it('kimlik gidiş-dönüş: her konu × beceri', () => {
+    for (const route of TOPIC_EXAM_ROUTES) {
+      for (const skill of TOPIC_EXAM_SKILL_ORDER) {
+        expect(parseSkillDrillQuizId(skillDrillQuizId(route, skill))).toEqual({ route, skill });
+      }
+    }
+  });
+
+  it.each([
+    ['mistake_book'],
+    ['skill_drill:'],
+    ['skill_drill:Accusative'],
+    ['skill_drill:Accusative:writing'],
+    ['skill_drill:Nope:production'],
+    ['skill_drill:Accusative:production:x'],
+    ['topic_exam:Accusative'],
+  ])('%s alıştırma değil', (id) => {
+    expect(parseSkillDrillQuizId(id)).toBeNull();
+  });
+
+  it('konu adı kural ekranının başlığı (elle)', () => {
+    const tr = getMessages('tr');
+    const en = getMessages('en');
+    expect(topicTitle(tr, 'Accusative')).toBe('Akuzatif');
+    expect(topicTitle(tr, 'Numbers')).toBe('Sayı ve İsim');
+    expect(topicTitle(tr, 'CaseAgreement')).toBe('Hâllerde Sıfat ve Zamir');
+    expect(topicTitle(en, 'Alphabet')).toBe('Cyrillic Alphabet');
+    expect(topicTitle(en, 'Numbers')).toBe('Numbers and Nouns');
+    // Türkçe başlık hiçbir konuda koddaki adı değil (sözlükte anahtar unutulmadı).
+    for (const route of TOPIC_EXAM_ROUTES) {
+      expect(topicTitle(tr, route)).not.toBe(route);
+      expect(topicTitle(en, route).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('sonuç ekranındaki ad', () => {
+    expect(specialQuizName(getMessages('tr'), skillDrillQuizId('Accusative', 'production'))).toBe('Akuzatif · Yazma');
+    expect(specialQuizName(getMessages('en'), skillDrillQuizId('Negation', 'error_spot'))).toBe('Negation and Questions · Spot the mistake');
+    expect(skillDrillName(getMessages('tr'), 'mistake_book')).toBeUndefined();
   });
 });

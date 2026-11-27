@@ -358,6 +358,7 @@ export const tr = {
     timedMatch: 'Hızlı Eşleştirme',
     weakWords: 'Zayıf Kelimeler',
     present: 'Şimdiki zaman (prezent)',
+    skillDrill: (topic: string, skill: string) => `${topic} · ${skill}`,
   },
 
   hearts: {
@@ -856,6 +857,20 @@ export const tr = {
     practiceMistakes: 'Hatalarını çalış',
     timesConfused: (count: number) => `${count} kez`,
     detailedStats: 'Ayrıntılı istatistikler',
+    /** Ö7: konu sınavlarında en iyi puan ve zayıf konular. */
+    masteryTitle: 'Konu ustalığı',
+    masteryMeta: 'Sınavda en iyi puan',
+    percent: (value: number) => `%${value}`,
+    masteryEmpty: 'Bir dilbilgisi konusunun sınavına girdiğinde en iyi puanın burada görünür. Sınav her konunun kural ekranında.',
+    masteryRowA11y: (topic: string, best: number, mastered: boolean) => `${topic}: en iyi %${best}${mastered ? ', geçtin' : ''}`,
+    weakTitle: 'Zayıf konular',
+    weakBody: 'En iyi puanı %80’in altında kalan konular. En çok yanlış yaptığın beceriden kısa bir alıştırma çöz, sonra sınava yeniden gir.',
+    weakRow: (best: number, skill: string) => `En iyi %${best} · en zayıf beceri: ${skill}`,
+    weakRowNoSkill: (best: number) => `En iyi %${best}`,
+    drill: 'Alıştırma yap',
+    drillA11y: (topic: string, skill: string) => `${topic}, ${skill}: alıştırma yap`,
+    takeExam: 'Sınava gir',
+    takeExamA11y: (topic: string) => `${topic}: sınava gir`,
   },
 
   mistakes: {

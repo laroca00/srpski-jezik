@@ -9,6 +9,8 @@ import { Label } from '@components/common/Label';
 import { SkillBar } from '@components/progress/SkillBar';
 import { ConfusionPairRow } from '@components/progress/ConfusionPairRow';
 import { CaseConfusionRow } from '@components/progress/CaseConfusionRow';
+import { TopicMasteryCard, WeakTopicsCard } from '@components/progress/TopicMasteryCards';
+import { skillDrillQuizId } from '@utils/mastery';
 import { buildSkillRows } from '@components/progress/skillRows';
 import { useProgressDashboard } from '@hooks/useProgressDashboard';
 import { fontFamily, fontSize } from '@design/typography';
@@ -107,6 +109,15 @@ export function ProgressScreen({ navigation }: HomeStackScreenProps<'Progress'>)
             <SkillBar key={row.skill} label={row.label} value={row.value} ratio={row.ratio} color={row.color} hint={row.hint} />
           ))}
         </View>
+
+        <WeakTopicsCard
+          mastery={dashboard.topicMastery}
+          onDrill={(route, skill) =>
+            navigation.navigate('QuizTab', { screen: 'Quiz', params: { categoryId: skillDrillQuizId(route, skill) }, initial: false })
+          }
+          onExam={(route) => navigation.navigate('LessonsTab', { screen: 'TopicExam', params: { route }, initial: false })}
+        />
+        <TopicMasteryCard mastery={dashboard.topicMastery} />
 
         <View style={styles.card}>
           <CardMark icon="calendar-sync" />
