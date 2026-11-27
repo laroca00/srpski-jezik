@@ -30,9 +30,9 @@ describe('müfredat', () => {
     expect(mismatched).toEqual([]);
   });
 
-  it('48 ünite ve 299 ders içerir', () => {
-    expect(UNITS).toHaveLength(48);
-    expect(ALL_LESSONS).toHaveLength(299);
+  it('49 ünite ve 305 ders içerir', () => {
+    expect(UNITS).toHaveLength(49);
+    expect(ALL_LESSONS).toHaveLength(305);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -71,8 +71,8 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('kelime listesi 1703 kelime (A1 1653 + A2 50)', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(1703);
+    it('kelime listesi 1753 kelime (A1 1653 + A2 100)', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(1753);
     });
 
     it('aynı kelime iki kez eklenmez (yazılış + anlam); eşsesliler ayrı anlamla ayrı kimlik alır', () => {
@@ -140,9 +140,9 @@ describe('müfredat', () => {
       // u34 (çoğul) sonradan eklendi ve u33'ün ARDINDA: önüne konsaydı u33'ü
       // bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
       // u35 (çoğulda hâller) ve u36 (çoğulda sıfat) da aynı nedenle sonda;
-      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de; 25 Kasım'da resmî işler u44, 26 Kasım'da duygular u45, yol tarifi u46 ve gün düzeni u47; 27 Kasım'da A2'nin ilk ünitesi iş hayatı u48.
-      expect(UNITS.map((unit) => unit.id).slice(-16)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48']);
-      const last = UNITS[UNITS.length - 16];
+      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de; 25 Kasım'da resmî işler u44, 26 Kasım'da duygular u45, yol tarifi u46 ve gün düzeni u47; 27 Kasım'da A2'nin ilk ünitesi iş hayatı u48; 28 Kasım'da okul ve üniversite u49.
+      expect(UNITS.map((unit) => unit.id).slice(-17)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48', 'u49']);
+      const last = UNITS[UNITS.length - 17];
       expect(last.lessons.map((l) => l.id)).toEqual([
         'u33_rp_cafe',
         'u33_rp_market',
@@ -191,7 +191,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 48 }, (_, index) => index + 1));
+      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 49 }, (_, index) => index + 1));
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

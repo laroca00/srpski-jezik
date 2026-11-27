@@ -57,6 +57,9 @@ const FUSED_JA: Record<string, string> = {
   // 27 Kasım: work (hepsi kaynaşık; dönüşlüde se sonda).
   'Zaposliti se': 'zaposliću se', Otpustiti: 'otpustiću', Zarađivati: 'zarađivaću', Sarađivati: 'sarađivaću', Organizovati: 'organizovaću', Upravljati: 'upravljaću', Predstaviti: 'predstaviću',
   'Dogovoriti se': 'dogovoriću se', Odobriti: 'odobriću', Obavestiti: 'obavestiću', 'Prijaviti se': 'prijaviću se', Napredovati: 'napredovaću', Pregovarati: 'pregovaraću',
+  // 28 Kasım: education (pasti → pašću, jesti gibi s + ć → šć).
+  Polagati: 'polagaću', Položiti: 'položiću', Pasti: 'pašću', Upisati: 'upisaću', Diplomirati: 'diplomiraću', Prepisivati: 'prepisivaću',
+  Predavati: 'predavaću', Pohađati: 'pohađaću', Zapamtiti: 'zapamtiću', Oceniti: 'oceniću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

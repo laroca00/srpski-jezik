@@ -260,6 +260,13 @@ const TRUTH: Record<string, string> = {
   work_011: 'uslovom', work_012: 'biografijom', work_013: 'karijerom', work_014: 'povišicom', work_015: 'praksom',
   work_016: 'obukom', work_017: 'prezentacijom', work_018: 'fasciklom', work_019: 'beleškom', work_020: 'unapređenjem',
   work_021: 'bolovanjem', work_022: 'odeljenjem',
+  // 28 Kasım: education (okul ve üniversite), 49. ünite. Elle yazıldı, kuraldan türetilmedi. Yumuşak ünsüzden sonra -em: esejem, brucošem, predavanjem; -ost: književnosti (hrabrosti gibi; književnošću da doğru, uygulama -i biçimini öğretiyor).
+  education_001: 'predavanjem', education_002: 'semestrom', education_003: 'indeksom', education_004: 'stipendijom', education_005: 'školarinom',
+  education_006: 'menzom', education_007: 'amfiteatrom', education_008: 'smerom', education_009: 'esejem', education_010: 'udžbenikom',
+  education_011: 'lektirom', education_012: 'kredom', education_013: 'prosekom', education_014: 'znanjem', education_015: 'obrazovanjem',
+  education_016: 'čitaonicom', education_017: 'književnosti', education_018: 'pernicom', education_019: 'takmičenjem', education_020: 'nagradom',
+  education_021: 'gimnazijom', education_022: 'maturom', education_023: 'brucošem', education_024: 'izostankom', education_025: 'kolokvijumom',
+  education_026: 'eksperimentom', education_027: 'ekskurzijom', education_028: 'gradivom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

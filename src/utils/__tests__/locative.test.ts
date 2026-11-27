@@ -252,6 +252,13 @@ const TRUTH: Record<string, string> = {
   work_011: 'uslovu', work_012: 'biografiji', work_013: 'karijeri', work_014: 'povišici', work_015: 'praksi',
   work_016: 'obuci', work_017: 'prezentaciji', work_018: 'fascikli', work_019: 'belešci', work_020: 'unapređenju',
   work_021: 'bolovanju', work_022: 'odeljenju',
+  // 28 Kasım: education (okul ve üniversite), 49. ünite. Elle yazıldı, kuraldan türetilmedi. Lokativ datifle aynı.
+  education_001: 'predavanju', education_002: 'semestru', education_003: 'indeksu', education_004: 'stipendiji', education_005: 'školarini',
+  education_006: 'menzi', education_007: 'amfiteatru', education_008: 'smeru', education_009: 'eseju', education_010: 'udžbeniku',
+  education_011: 'lektiri', education_012: 'kredi', education_013: 'proseku', education_014: 'znanju', education_015: 'obrazovanju',
+  education_016: 'čitaonici', education_017: 'književnosti', education_018: 'pernici', education_019: 'takmičenju', education_020: 'nagradi',
+  education_021: 'gimnaziji', education_022: 'maturi', education_023: 'brucošu', education_024: 'izostanku', education_025: 'kolokvijumu',
+  education_026: 'eksperimentu', education_027: 'ekskurziji', education_028: 'gradivu',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -283,7 +290,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(75);
+    expect(overridden).toHaveLength(78);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

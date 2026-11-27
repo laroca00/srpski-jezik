@@ -24,6 +24,7 @@ const FUSED_STEM_EXCEPTIONS: Readonly<Record<string, string>> = {
   verbs_004: 'ješ', // Jesti → ješću (*jesću)
   directions_023: 'preseš', // Presesti → presešću (*presesću), jesti gibi
   directions_031: 'odveš', // Odvesti → odvešću (*odvesću)
+  education_031: 'paš', // Pasti → pašću (*pasću), jesti gibi (28 Kasım)
 };
 
 const HTETI_ID = 'verbs_026';

@@ -1,5 +1,5 @@
 import { adjectivePhrase, adjectiveStem, agreeAdjective } from '@utils/adjective';
-import { ADJECTIVE_EXCEPTION_IDS, ADJECTIVE_IDS, getAdjectiveForms, isAdjective } from '@data/adjectiveData';
+import { ADJECTIVE_EXCEPTION_IDS, ADJECTIVE_IDS, adjectiveNounIds, getAdjectiveForms, isAdjective } from '@data/adjectiveData';
 import { getNounGender } from '@data/nounData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { buildQuizOptions, generateGrammarQuiz, generateQuizGroups } from '@services/quizService';
@@ -188,6 +188,14 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   work_042: ['poslovni', 'poslovna', 'poslovno'],
   work_043: ['prekovremeni', 'prekovremena', 'prekovremeno'],
   work_044: ['zahtevan', 'zahtevna', 'zahtevno'],
+  // 28 Kasım: education (elle).
+  education_039: ['odličan', 'odlična', 'odlično'],
+  education_040: ['obavezan', 'obavezna', 'obavezno'],
+  education_041: ['izborni', 'izborna', 'izborno'],
+  education_042: ['pismeni', 'pismena', 'pismeno'],
+  education_043: ['usmeni', 'usmena', 'usmeno'],
+  education_044: ['školski', 'školska', 'školsko'],
+  education_045: ['studentski', 'studentska', 'studentsko'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -326,5 +334,29 @@ describe('sıfat uyumu', () => {
         expect(asked.filter((id) => ADJECTIVE_EXCEPTION_IDS.includes(id)).length).toBeGreaterThanOrEqual(2);
       }
     });
+  });
+});
+
+describe('education sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca okula yakışan öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    education_039: ['odlična ocena', 'odličan rezultat', 'odličan prosek', 'odličan esej'],
+    education_040: ['obavezan predmet', 'obavezna lektira', 'obavezno predavanje'],
+    education_041: ['izborni predmet', 'izborno predavanje'],
+    education_042: ['pismeni ispit', 'pismeni zadatak', 'pismeni kolokvijum'],
+    education_043: ['usmeni ispit', 'usmeni kolokvijum'],
+    education_044: ['školska godina', 'školska torba', 'školski raspust', 'školsko dvorište'],
+    education_045: ['studentska menza', 'studentska stipendija', 'studentski život', 'studentski indeks'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
   });
 });

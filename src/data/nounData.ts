@@ -109,6 +109,12 @@ const NOUN_IDS_IN_ROUTINE = new Set(Array.from({ length: 14 }, (_, index) => `ro
  */
 const NOUN_IDS_IN_WORK = new Set(Array.from({ length: 22 }, (_, index) => `work_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * education (okul ve üniversite, 28 Kasım, A2'nin ikinci partisi): 28 isim (education_001-028), 10 fiil, 7 sıfat.
+ * Öbekler (prijemni ispit, studentski dom, Na kojoj si godini?…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_EDUCATION = new Set(Array.from({ length: 28 }, (_, index) => `education_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -284,6 +290,11 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, mladost): velika hrabrost.',
     noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, mladost): velika hrabrost.',
   },
+  education_017: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): srpska književnost.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): srpska književnost.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -336,6 +347,7 @@ const ANIMATE_IDS = new Set([
   'errands_022', // Kurir
   ...['004', '005', '006'].map((n) => `directions_${n}`), // putnik, pešak, kontrolor
   ...['001', '002', '003', '004', '005'].map((n) => `work_${n}`), // kolega, poslodavac, kandidat, menadžer, vlasnik (27 Kasım)
+  'education_023', // Brucoš (28 Kasım): Vidim brucoša
 ]);
 
 /**
@@ -449,6 +461,9 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   directions_010: 'metru', // kayan a: metar → metra
   routine_008: 'češlju', // kayan a: češalj → češlja
   work_001: 'kolegi', // kişi adında ses değişimi yok (*kolezi); datif de bu
+  education_002: 'semestru', // kayan a: semestar → semestra (28 Kasım)
+  education_007: 'amfiteatru', // kayan a: amfiteatar → amfiteatra
+  education_024: 'izostanku', // kayan a: izostanak → izostanka
 };
 
 /**
@@ -516,6 +531,9 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   household_056: 'lepka', // kayan a: lepak → lepka
   directions_010: 'metra', // kayan a: metar → metra
   routine_008: 'češlja', // kayan a: češalj → češlja
+  education_002: 'semestra', // kayan a (28 Kasım)
+  education_007: 'amfiteatra', // kayan a
+  education_024: 'izostanka', // kayan a
 };
 
 /**
@@ -590,6 +608,9 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   household_056: 'lepkom', // kayan a: lepak → lepka
   directions_010: 'metrom', // kayan a: metar → metra
   routine_008: 'češljem', // kayan a + yumuşak gövde: češlj-em
+  education_002: 'semestrom', // kayan a (28 Kasım)
+  education_007: 'amfiteatrom', // kayan a
+  education_024: 'izostankom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -607,6 +628,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_DIRECTIONS.has(wordId) ||
     NOUN_IDS_IN_ROUTINE.has(wordId) ||
     NOUN_IDS_IN_WORK.has(wordId) ||
+    NOUN_IDS_IN_EDUCATION.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

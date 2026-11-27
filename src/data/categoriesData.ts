@@ -520,6 +520,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'İş görüşmesi, toplantı, rapor, zam; işe girmek, başvurmak, istifa etmek',
     description_en: 'Job interview, meeting, report, pay rise; getting a job, applying, quitting',
   },
+  {
+    // 28 Kasım (2000 kelime planı, A2 bloğunun ikinci partisi): okul ve üniversite.
+    id: 'education',
+    name_sr: 'Obrazovanje',
+    name_tr: 'Okul ve Üniversite',
+    name_en: 'School and University',
+    icon: 'school-outline',
+    color: '#5A6B3A',
+    wordCount: 50,
+    description_tr: 'Ders, dönem, burs, sınava girmek, sınavı geçmek; yazılı, sözlü; öğrenci yurdu',
+    description_en: 'Lectures, semesters, scholarships, taking and passing exams; written, oral; student halls',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

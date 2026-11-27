@@ -304,6 +304,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   work_011: 'uslov', work_012: 'biografiju', work_013: 'karijeru', work_014: 'povišicu', work_015: 'praksu',
   work_016: 'obuku', work_017: 'prezentaciju', work_018: 'fasciklu', work_019: 'belešku', work_020: 'unapređenje',
   work_021: 'bolovanje', work_022: 'odeljenje',
+  // 28 Kasım: education (okul ve üniversite), 49. ünite. Elle yazıldı, kuraldan türetilmedi. Brucoš canlı: brucoša; ötekiler cansız, yalın gibi.
+  education_001: 'predavanje', education_002: 'semestar', education_003: 'indeks', education_004: 'stipendiju', education_005: 'školarinu',
+  education_006: 'menzu', education_007: 'amfiteatar', education_008: 'smer', education_009: 'esej', education_010: 'udžbenik',
+  education_011: 'lektiru', education_012: 'kredu', education_013: 'prosek', education_014: 'znanje', education_015: 'obrazovanje',
+  education_016: 'čitaonicu', education_017: 'književnost', education_018: 'pernicu', education_019: 'takmičenje', education_020: 'nagradu',
+  education_021: 'gimnaziju', education_022: 'maturu', education_023: 'brucoša', education_024: 'izostanak', education_025: 'kolokvijum',
+  education_026: 'eksperiment', education_027: 'ekskurziju', education_028: 'gradivo',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

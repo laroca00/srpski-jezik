@@ -255,3 +255,27 @@ describe('22-27. ünitelerin hâl rolleri', () => {
     }
   });
 });
+
+describe('49. ünitenin (education) hâl rolleri', () => {
+  // Elle: okul yerleri hepsi "u" alır (u menzi, u amfiteatru, u čitaonici, u gimnaziji), köken "iz".
+  const PLACES: Record<string, [string, string]> = {
+    education_006: ['menzi', 'menze'],
+    education_007: ['amfiteatru', 'amfiteatra'],
+    education_016: ['čitaonici', 'čitaonice'],
+    education_021: ['gimnaziji', 'gimnazije'],
+  };
+
+  it('okul yerleri lokativ ve genitiv yer kalıplarına "u" / "iz" ile girer', () => {
+    for (const [id, [locative, genitive]] of Object.entries(PLACES)) {
+      const item = word(id);
+      expect([id, SITUATION_PLACE_IDS.has(id), locativeKind(item), genitiveKind(item), locativePreposition(id), originPreposition(id)]).toEqual([id, true, 'place', 'place', 'u', 'iz']);
+      expect([id, toLocative(item.serbian, noun(id)).toLowerCase(), toGenitive(item.serbian, noun(id)).toLowerCase()]).toEqual([id, locative, genitive]);
+    }
+  });
+
+  it('brucoş kişi, ders kitabı / tebeşir / kalem kutusu eşya, belgeler (indeks, lektira) hâl sorusuna eşya olarak girmez', () => {
+    expect(NEW_PERSON_IDS.has('education_023')).toBe(true);
+    expect(['education_010', 'education_012', 'education_018'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    expect(['education_003', 'education_011'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
+  });
+});

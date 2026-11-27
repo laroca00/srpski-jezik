@@ -45,6 +45,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Glavni: 'glavni', Gradski: 'gradski', Direktan: 'direktni', Prometan: 'prometni',
   Jutarnji: 'jutarnji', Večernji: 'večernji', Noćni: 'noćni', Svakodnevni: 'svakodnevni', Radni: 'radni',
   Stalan: 'stalni', Privremen: 'privremeni', Odgovoran: 'odgovorni', Stručan: 'stručni', Profesionalan: 'profesionalni', Nezaposlen: 'nezaposleni', Poslovni: 'poslovni', Prekovremeni: 'prekovremeni', Zahtevan: 'zahtevni',
+  // 28 Kasım: education.
+  Odličan: 'odlični', Obavezan: 'obavezni', Izborni: 'izborni', Pismeni: 'pismeni', Usmeni: 'usmeni', Školski: 'školski', Studentski: 'studentski',
 };
 
 /**

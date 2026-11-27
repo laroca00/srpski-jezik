@@ -55,6 +55,8 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   directions_031: { mSg: 'odveo', fSg: 'odvela', nSg: 'odvelo', mPl: 'odveli', fPl: 'odvele', nPl: 'odvela' }, // Odvesti
   // 26 Kasım (routine): leći → legao (gövde -g-, reći → rekao gibi; *leo değil).
   routine_023: { mSg: 'legao', fSg: 'legla', nSg: 'leglo', mPl: 'legli', fPl: 'legle', nPl: 'legla' }, // Leći
+  // 28 Kasım (education): pasti → pao (gövde pad-, d ortaçta düşer; kural *paso verirdi).
+  education_031: { mSg: 'pao', fSg: 'pala', nSg: 'palo', mPl: 'pali', fPl: 'pale', nPl: 'pala' }, // Pasti
 };
 
 /**

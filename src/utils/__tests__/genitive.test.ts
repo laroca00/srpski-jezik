@@ -260,6 +260,13 @@ const TRUTH: Record<string, string> = {
   work_011: 'uslova', work_012: 'biografije', work_013: 'karijere', work_014: 'povišice', work_015: 'prakse',
   work_016: 'obuke', work_017: 'prezentacije', work_018: 'fascikle', work_019: 'beleške', work_020: 'unapređenja',
   work_021: 'bolovanja', work_022: 'odeljenja',
+  // 28 Kasım: education (okul ve üniversite), 49. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: semestra, amfiteatra, izostanka.
+  education_001: 'predavanja', education_002: 'semestra', education_003: 'indeksa', education_004: 'stipendije', education_005: 'školarine',
+  education_006: 'menze', education_007: 'amfiteatra', education_008: 'smera', education_009: 'eseja', education_010: 'udžbenika',
+  education_011: 'lektire', education_012: 'krede', education_013: 'proseka', education_014: 'znanja', education_015: 'obrazovanja',
+  education_016: 'čitaonice', education_017: 'književnosti', education_018: 'pernice', education_019: 'takmičenja', education_020: 'nagrade',
+  education_021: 'gimnazije', education_022: 'mature', education_023: 'brucoša', education_024: 'izostanka', education_025: 'kolokvijuma',
+  education_026: 'eksperimenta', education_027: 'ekskurzije', education_028: 'gradiva',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

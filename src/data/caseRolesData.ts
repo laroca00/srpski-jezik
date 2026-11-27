@@ -32,6 +32,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('directions', ['004', '005', '006']),
   // 48. ünite (27 Kasım): kolega, poslodavac, kandidat, menadžer, vlasnik.
   ...ids('work', ['001', '002', '003', '004', '005']),
+  // 49. ünite (28 Kasım): brucoš.
+  'education_023',
 ]);
 
 /**
@@ -67,6 +69,8 @@ export const NEW_THING_IDS = new Set([
   ...ids('routine', ['002', '006', '008', '009', '010', '011', '012', '013']),
   // 48. ünite (27 Kasım): yalnızca fascikla; rapor, sözleşme gibi belgeler konu ("Kupujem izveštaj" olmaz).
   'work_018',
+  // 49. ünite (28 Kasım): taşınabilir okul eşyası (udžbenik, kreda, pernica); indeks ve lektira dışarıda ("Kupujem indeks" olmaz).
+  ...ids('education', ['010', '012', '018']),
 ]);
 
 /**
@@ -93,6 +97,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('routine', ['003', '004']),
   // 48. ünite (27 Kasım): mülakat, rapor, ilan, sonuç, kariyer, zam, staj, eğitim, sunum, terfi.
   ...ids('work', ['007', '008', '009', '010', '013', '014', '015', '016', '017', '020']),
+  // 49. ünite (28 Kasım): ders, burs, kompozisyon, edebiyat, öğrenim, yarışma, ödül, bitirme sınavı, deney, gezi.
+  ...ids('education', ['001', '004', '009', '015', '017', '019', '020', '022', '026', '027']),
 ]);
 
 /**

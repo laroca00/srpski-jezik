@@ -106,6 +106,14 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   work_042: ['schoolwork_031', 'kitchen_039', 'city_008', 'life_040'], // Poslovni: poslovni sastanak, poslovni ručak, poslovna zgrada, poslovni plan
   work_043: ['schoolwork_038', 'numbers_015'], // Prekovremeni: prekovremena smena, prekovremeni sat
   work_044: ['places_004', 'schoolwork_007', 'schoolwork_036'], // Zahtevan: zahtevan posao, zahtevan zadatak, zahtevan projekat
+  // 28 Kasım: education. Yalnızca okula bağlı isimlerle ("pismeni ispit", "obavezna lektira", "školsko dvorište").
+  education_039: ['schoolwork_009', 'work_010', 'education_013', 'education_009'], // Odličan: odlična ocena, odličan rezultat, odličan prosek, odličan esej
+  education_040: ['schoolwork_022', 'education_011', 'education_001'], // Obavezan: obavezan predmet, obavezna lektira, obavezno predavanje
+  education_041: ['schoolwork_022', 'education_001'], // Izborni: izborni predmet, izborno predavanje
+  education_042: ['schoolwork_008', 'schoolwork_007', 'education_025'], // Pismeni: pismeni ispit, pismeni zadatak, pismeni kolokvijum
+  education_043: ['schoolwork_008', 'education_025'], // Usmeni: usmeni ispit, usmeni kolokvijum
+  education_044: ['numbers_020', 'objects_012', 'schoolwork_021', 'home_005'], // Školski: školska godina, školska torba, školski raspust, školsko dvorište
+  education_045: ['education_006', 'education_004', 'life_011', 'education_003'], // Studentski: studentska menza, studentska stipendija, studentski život, studentski indeks
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -544,6 +552,14 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   work_042: { kind: 'thing' }, // Poslovni
   work_043: { kind: 'thing' }, // Prekovremeni
   work_044: { kind: 'thing' }, // Zahtevan
+  // 28 Kasım: education. Kayan a kuralla (odlična, obavezna); izborni, pismeni, usmeni, školski, studentski -i'li biçim.
+  education_039: { kind: 'thing' }, // Odličan
+  education_040: { kind: 'thing' }, // Obavezan
+  education_041: { kind: 'thing' }, // Izborni
+  education_042: { kind: 'thing' }, // Pismeni
+  education_043: { kind: 'thing' }, // Usmeni
+  education_044: { kind: 'thing' }, // Školski
+  education_045: { kind: 'thing' }, // Studentski
 };
 
 export function isAdjective(wordId: string): boolean {

@@ -3765,6 +3765,105 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Ne, od ponedeljka sam na praksi u banci.', turkish: 'Hayır, pazartesiden itibaren bankada stajdayım.', english: 'No, from Monday I am on an internship at a bank.' },
     ],
   },
+  // 28 Kasım (02:00 turu): u49 okul ve üniversite dersleri, A2'nin ikinci ünitesi, kelime partisiyle birlikte yazıldı.
+  // u49: Fakülteye Kayıt (education: giriş sınavı, kayıt, burs)
+  u49_l1: {
+    introTr:
+      'A2 bölümünün ikinci ünitesi okul ve üniversite. Fakülteye girmek için önce prijemni ispit (giriş sınavı) olunur, sonra fakülteye kaydolunur: upisati fakultet (upišem, pisati → pišem gibi). Birinci sınıf öğrencisine brucoš denir; dönem semestar, harç školarina, burs stipendija.',
+    introEn:
+      'The second unit of the A2 section is about school and university. To get in you first sit the prijemni ispit (entrance exam), then you enrol: upisati fakultet (upišem, like pisati → pišem). A first-year student is a brucoš; the term is a semestar, the fee is školarina and a grant is a stipendija.',
+    examples: [
+      { serbian: 'Sestra želi da upiše fakultet.', turkish: 'Kız kardeşim bir fakülteye kaydolmak istiyor.', english: 'My sister wants to enrol at a university.' },
+      { serbian: 'Prijemni ispit je težak, ali važan.', turkish: 'Giriş sınavı zor ama önemli.', english: 'The entrance exam is hard but important.' },
+      { serbian: 'Svaki semestar plaćam školarinu.', turkish: 'Her dönem harç ödüyorum.', english: 'I pay the tuition fee every semester.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, koji smer studiraš?', turkish: 'Marko, hangi bölümde okuyorsun?', english: 'Marko, what are you studying?' },
+      { ...MARKO, serbian: 'Hemiju. Ja sam brucoš.', turkish: 'Kimya. Birinci sınıftayım.', english: 'Chemistry. I am a fresher.' },
+      { ...ANA, serbian: 'Da li je školarina skupa?', turkish: 'Harç pahalı mı?', english: 'Is the tuition fee expensive?' },
+      { ...MARKO, serbian: 'Da, ali imam stipendiju. A ti, na kojoj si godini?', turkish: 'Evet, ama bursum var. Ya sen, kaçıncı sınıftasın?', english: 'It is, but I have a scholarship. And you, what year are you in?' },
+      { ...ANA, serbian: 'Ja studiram engleski. Imam još dva semestra.', turkish: 'Ben İngilizce okuyorum. İki dönemim daha var.', english: 'I study English. I have two more semesters.' },
+    ],
+  },
+  // u49: Derste (education: amfi, zorunlu / seçmeli, devamsızlık)
+  u49_l2: {
+    introTr:
+      'Üniversitede ders predavanje\'dir ve çoğu zaman amfiteatar\'da (amfi) olur. Dersi veren predaje: predavati → predajem (davati → dajem gibi). Bir ders obavezan (zorunlu) ya da izborni (seçmeli) olur; gelmediğin her ders bir izostanak (devamsızlık).',
+    introEn:
+      'At university a lecture is a predavanje, usually held in the amfiteatar (lecture hall). The lecturer predaje: predavati → predajem (like davati → dajem). A course is obavezan (compulsory) or izborni (elective); every class you miss is an izostanak (absence).',
+    examples: [
+      { serbian: 'Profesor predaje istoriju.', turkish: 'Profesör tarih dersi veriyor.', english: 'The professor teaches history.' },
+      { serbian: 'Predavanje je u amfiteatru.', turkish: 'Ders amfide.', english: 'The lecture is in the lecture hall.' },
+      { serbian: 'Ovo predavanje je obavezno.', turkish: 'Bu ders zorunlu.', english: 'This lecture is compulsory.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li je hemija obavezan predmet?', turkish: 'Ana, kimya zorunlu ders mi?', english: 'Ana, is chemistry a compulsory subject?' },
+      { ...ANA, serbian: 'Ne, izborni je. Ali ja uvek pohađam predavanja.', turkish: 'Hayır, seçmeli. Ama ben derslere hep devam ediyorum.', english: 'No, it is an elective. But I always attend the lectures.' },
+      { ...MARKO, serbian: 'Ja imam dva izostanka.', turkish: 'Benim iki devamsızlığım var.', english: 'I have two absences.' },
+      { ...ANA, serbian: 'Onda moraš da čitaš udžbenik.', turkish: 'O zaman ders kitabını okuman lazım.', english: 'Then you have to read the textbook.' },
+      { ...MARKO, serbian: 'Znam. Gradivo je teško.', turkish: 'Biliyorum. Konular zor.', english: 'I know. The material is hard.' },
+    ],
+  },
+  // u49: Sınavlar (education: polagati / položiti / pasti, yazılı / sözlü)
+  u49_l3: {
+    introTr:
+      'Sınava girmek polagati (polažem), sınavı geçmek položiti, sınavda kalmak pasti na ispitu (padnem; geçmişte pao sam). Sınav pismeni (yazılı) ya da usmeni (sözlü) olur, ara sınava kolokvijum denir.',
+    introEn:
+      'To take an exam is polagati (polažem), to pass it is položiti, to fail it is pasti na ispitu (padnem; in the past pao sam). An exam is pismeni (written) or usmeni (oral), and a midterm is a kolokvijum.',
+    examples: [
+      { serbian: 'Sutra polažem usmeni ispit.', turkish: 'Yarın sözlü sınava giriyorum.', english: 'Tomorrow I am taking an oral exam.' },
+      { serbian: 'Položila je ispit iz hemije.', turkish: 'Kimya sınavını geçti.', english: 'She passed the chemistry exam.' },
+      { serbian: 'Marko je pao na kolokvijumu.', turkish: 'Marko ara sınavda kaldı.', english: 'Marko failed the midterm.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Sutra polažem pismeni ispit iz hemije.', turkish: 'Yarın kimyadan yazılı sınava giriyorum.', english: 'Tomorrow I am taking a written chemistry exam.' },
+      { ...MARKO, serbian: 'Srećno na ispitu! Ja sam položio ispit prošle nedelje.', turkish: 'Sınavda başarılar! Ben sınavı geçen hafta geçtim.', english: 'Good luck in the exam! I passed the exam last week.' },
+      { ...ANA, serbian: 'Lepo! A ocena?', turkish: 'Güzel! Ya not?', english: 'Nice! And the grade?' },
+      { ...MARKO, serbian: 'Pet! Sada imam dobar prosek.', turkish: 'Beş! Şimdi ortalamam iyi.', english: 'A five! Now I have a good average.' },
+      { ...ANA, serbian: 'Da li ti prepisuješ?', turkish: 'Sen kopya çekiyor musun?', english: 'Do you cheat?' },
+      { ...MARKO, serbian: 'Ne! Profesor sve vidi.', turkish: 'Hayır! Profesör her şeyi görüyor.', english: 'No! The professor sees everything.' },
+    ],
+  },
+  // u49: Lisede (education: gimnazija, matura, lektira)
+  u49_l4: {
+    introTr:
+      'Sırbistan\'da genel liseye gimnazija denir; dört yılın sonunda matura (bitirme sınavı) vardır. Derste lektira (zorunlu okuma kitabı) okunur ve onun hakkında esej yazılır.',
+    introEn:
+      'In Serbia a general secondary school is a gimnazija, and after four years comes the matura (leaving exam). In class you read the lektira (set book) and write an esej about it.',
+    examples: [
+      { serbian: 'Pišem esej o lektiri.', turkish: 'Okuma kitabı hakkında kompozisyon yazıyorum.', english: 'I am writing an essay about the set book.' },
+      { serbian: 'Učitelj nema kredu.', turkish: 'Öğretmenin tebeşiri yok.', english: 'The teacher has no chalk.' },
+      { serbian: 'Pernica je u torbi.', turkish: 'Kalem kutusu çantada.', english: 'The pencil case is in the bag.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta radiš?', turkish: 'Ana, ne yapıyorsun?', english: 'Ana, what are you doing?' },
+      { ...ANA, serbian: 'Čitam lektiru. Sutra pišemo esej.', turkish: 'Okuma kitabını okuyorum. Yarın kompozisyon yazıyoruz.', english: 'I am reading the set book. Tomorrow we are writing an essay.' },
+      { ...MARKO, serbian: 'Kada je matura?', turkish: 'Bitirme sınavı ne zaman?', english: 'When is the leaving exam?' },
+      { ...ANA, serbian: 'Za dva meseca. Ali prvo idemo na ekskurziju.', turkish: 'İki ay sonra. Ama önce okul gezisine gidiyoruz.', english: 'In two months. But first we are going on a school trip.' },
+      { ...MARKO, serbian: 'Lepo! Gde idete?', turkish: 'Güzel! Nereye gidiyorsunuz?', english: 'Nice! Where are you going?' },
+      { ...ANA, serbian: 'Na more.', turkish: 'Denize.', english: 'To the seaside.' },
+    ],
+  },
+  // u49: Öğrenci Hayatı (education: yurt, yemekhane, okuma salonu, mezun olmak)
+  u49_l5: {
+    introTr:
+      'Pek çok öğrenci studentski dom\'da (öğrenci yurdu) kalır, menza\'da yemek yer, čitaonica\'da ders çalışır. Mezun olmak diplomirati: Diplomirala sam prošle godine.',
+    introEn:
+      'Many students live in a studentski dom (student hall), eat in the menza and study in the čitaonica (reading room). To graduate is diplomirati: Diplomirala sam prošle godine.',
+    examples: [
+      { serbian: 'Studentski dom je blizu fakulteta.', turkish: 'Öğrenci yurdu fakülteye yakın.', english: 'The student hall is near the faculty.' },
+      { serbian: 'Hrana u menzi je jeftina.', turkish: 'Yemekhanede yemek ucuz.', english: 'The food in the canteen is cheap.' },
+      { serbian: 'Dobila je nagradu na takmičenju.', turkish: 'Yarışmada ödül kazandı.', english: 'She won a prize in the competition.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li je studentski dom daleko?', turkish: 'Marko, öğrenci yurdu uzak mı?', english: 'Marko, is the student hall far?' },
+      { ...MARKO, serbian: 'Ne, blizu je. Ručam u menzi.', turkish: 'Hayır, yakın. Öğle yemeğini yemekhanede yiyorum.', english: 'No, it is close. I have lunch in the canteen.' },
+      { ...ANA, serbian: 'A gde učiš?', turkish: 'Peki nerede ders çalışıyorsun?', english: 'And where do you study?' },
+      { ...MARKO, serbian: 'U čitaonici. Tamo je tiho.', turkish: 'Okuma salonunda. Orası sessiz.', english: 'In the reading room. It is quiet there.' },
+      { ...ANA, serbian: 'Kada diplomiraš?', turkish: 'Ne zaman mezun oluyorsun?', english: 'When do you graduate?' },
+      { ...MARKO, serbian: 'Sledeće godine.', turkish: 'Gelecek yıl.', english: 'Next year.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

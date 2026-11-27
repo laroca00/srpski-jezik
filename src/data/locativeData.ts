@@ -71,6 +71,8 @@ export const SITUATION_PLACE_IDS = new Set([
   ...['001', '002', '009', '018', '025', '029'].map((n) => `errands_${n}`),
   // 46. ünite (26 Kasım): u naselju, u predgrađu, na stajalištu.
   ...['012', '013', '014'].map((n) => `directions_${n}`),
+  // 49. ünite (28 Kasım): u menzi, u amfiteatru, u čitaonici, u gimnaziji (hepsi "u").
+  ...['006', '007', '016', '021'].map((n) => `education_${n}`),
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */
