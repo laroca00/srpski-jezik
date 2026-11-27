@@ -45,7 +45,7 @@ function createStyles(colors: Colors) {
     card: {
       borderRadius: radius.lg,
       borderWidth: 1,
-      borderColor: colors.border.default,
+      borderColor: colors.border.card,
       padding: spacing.md,
       gap: spacing.sm,
     },

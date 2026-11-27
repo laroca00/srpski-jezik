@@ -153,4 +153,6 @@ Fiil sayfasının dilbilgisi kartında, geçmiş zaman satırının altında "G�
 
 ## Koyu tema: sahibin referansıyla nötr siyah (28 Kasım)
 
-Sahip kendi seçtiği bir referans ekranın (shadcn tarzı nötr gösterge paneli) renklerini istedi; değerler görüntüden piksel örneklenerek alındı. Zemin #0A0A0A, kart #171717, kart içi yüzey/chip #212121, ayırıcı #262626, güçlü kenarlık #404040, metin #FAFAFA / #A1A1A1, placeholder #737373, marka yeşili #00BC7D (yumuşak zemin %10), hata #FF6467. 27 Kasım denemesinden farkı: yeşil seçili dolgular duruyor, kilim vurgu renkleri (kırmızı, çivit, mürdüm, sarı) değişmedi. Açık tema dokunulmadı.
+Sahip kendi seçtiği bir referans ekranın (shadcn tarzı nötr gösterge paneli) renklerini istedi; değerler görüntüden piksel örneklenerek alındı. Zemin #0A0A0A, kart #171717, kart içi yüzey/chip #212121, kontrol kenarlığı / ayırıcı #2E2E2E, güçlü kenarlık #424242, eşik #262626, metin #FAFAFA / #A1A1A1, placeholder #737373, marka yeşili #00BC7D (yumuşak zemin %10), hata #FF6467. 27 Kasım denemesinden farkı: yeşil seçili dolgular duruyor, kilim vurgu renkleri (kırmızı, çivit, mürdüm, sarı) değişmedi. Açık tema dokunulmadı.
+
+Kenarlık kuralı (referanstaki gibi): sayfa zeminindeki kartın dış çizgisi `border.card` ile çizilir; koyu temada şeffaf, kart zeminden yalnızca tonuyla ayrılır. Kart içindeki chip, kutu, şık gibi kontroller `border.default` / `border.strong` ile 1 px çizgili kalır. Yeni bir kart yazarken dış çizgi için `border.default` değil `border.card` kullanılır.

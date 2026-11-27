@@ -47,8 +47,8 @@ export const darkPalette = {
   charcoal: '#171717',
   stone600: '#A1A1A1', // ikincil metin
   stone400: '#737373', // placeholder / eksen
-  stone300: '#404040', // güçlü kenarlık (açılır kutu), nötr eşik
-  stone200: '#262626', // varsayılan kenarlık / ayırıcı
+  stone300: '#424242', // güçlü kenarlık (referanstaki açılır kutu)
+  stone200: '#2E2E2E', // kontrol kenarlığı / ayırıcı (referanstaki ikon düğmesi)
   stone100: '#212121', // ikincil yüzey (kart içindeki chip/açılır kutu)
 
   bone: '#FAFAFA', // birincil metin
@@ -136,11 +136,17 @@ function buildColors(palette: Palette, isDark: boolean) {
       errorSoft: isDark ? 'rgba(255, 100, 103, 0.12)' : '#F8E1DE',
     },
     border: {
-      subtle: isDark ? 'rgba(250, 250, 250, 0.08)' : 'rgba(20, 23, 43, 0.08)',
+      subtle: isDark ? 'rgba(250, 250, 250, 0.09)' : 'rgba(20, 23, 43, 0.08)',
       default: palette.stone200,
       strong: palette.stone300,
+      /**
+       * Sayfa zeminindeki kartın dış çizgisi. Koyu temada çizgi yok: kart
+       * zeminden yalnızca tonuyla ayrılır (sahibin referansı, 28 Kasım). Kartın
+       * İÇİNDEKİ kontroller (chip, kutu) `default`/`strong` kullanmaya devam eder.
+       */
+      card: isDark ? 'transparent' : palette.stone200,
       /** Basılabilen nötr yüzeylerin (şık, kutucuk, kart) alt eşiği. */
-      ledge: palette.stone300,
+      ledge: isDark ? '#262626' : palette.stone300,
       glass: isDark ? 'rgba(23, 23, 23, 0.6)' : 'rgba(255, 255, 255, 0.6)',
       focus: palette.emerald600,
     },

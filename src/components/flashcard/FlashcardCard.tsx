@@ -186,7 +186,7 @@ function createStyles(colors: Colors) {
       borderRadius: radius.xl,
       backgroundColor: colors.background.surface,
       borderWidth: 1,
-      borderColor: colors.border.default,
+      borderColor: colors.border.card,
       overflow: 'hidden' as const,
     },
     face: {

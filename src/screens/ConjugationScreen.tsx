@@ -210,7 +210,7 @@ function createStyles(colors: Colors) {
     row: {
       borderRadius: radius.xl,
       borderWidth: 1,
-      borderColor: colors.border.default,
+      borderColor: colors.border.card,
       backgroundColor: colors.background.secondary,
       overflow: 'hidden' as const,
     },
