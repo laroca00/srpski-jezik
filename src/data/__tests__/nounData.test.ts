@@ -230,6 +230,12 @@ const TRUTH: Record<string, Gender> = {
   routine_001: 'n', routine_002: 'm', routine_003: 'm', routine_004: 'f', routine_005: 'm',
   routine_006: 'm', routine_007: 'm', routine_008: 'm', routine_009: 'm', routine_010: 'm',
   routine_011: 'f', routine_012: 'm', routine_013: 'm', routine_014: 'f',
+  // 27 Kasım: work isimleri. kolega -a ile ama eril (komšija gibi).
+  work_001: 'm', work_002: 'm', work_003: 'm', work_004: 'm', work_005: 'm',
+  work_006: 'm', work_007: 'm', work_008: 'm', work_009: 'm', work_010: 'm',
+  work_011: 'm', work_012: 'f', work_013: 'f', work_014: 'f', work_015: 'f',
+  work_016: 'f', work_017: 'f', work_018: 'f', work_019: 'f', work_020: 'n',
+  work_021: 'n', work_022: 'n',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -262,8 +268,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('989 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(989);
+    it('1011 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1011);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -277,14 +283,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(959);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(30);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(980);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(31);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 30 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(30);
+    it('tam olarak 31 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(31);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

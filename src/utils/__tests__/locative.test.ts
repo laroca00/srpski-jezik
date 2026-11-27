@@ -246,6 +246,12 @@ const TRUTH: Record<string, string> = {
   routine_005: 'obroku', routine_006: 'kalendaru', routine_007: 'podsetniku', routine_008: 'češlju',
   routine_009: 'brijaču', routine_010: 'šamponu', routine_011: 'kremi', routine_012: 'parfemu',
   routine_013: 'dezodoransu', routine_014: 'frizuri',
+  // 27 Kasım: work (iş ve ofis), 48. ünite. Elle yazıldı, kuraldan türetilmedi. kolegi (*kolezi değil), belešci, obuci.
+  work_001: 'kolegi', work_002: 'poslodavcu', work_003: 'kandidatu', work_004: 'menadžeru', work_005: 'vlasniku',
+  work_006: 'timu', work_007: 'intervjuu', work_008: 'izveštaju', work_009: 'konkursu', work_010: 'rezultatu',
+  work_011: 'uslovu', work_012: 'biografiji', work_013: 'karijeri', work_014: 'povišici', work_015: 'praksi',
+  work_016: 'obuci', work_017: 'prezentaciji', work_018: 'fascikli', work_019: 'belešci', work_020: 'unapređenju',
+  work_021: 'bolovanju', work_022: 'odeljenju',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -277,7 +283,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(74);
+    expect(overridden).toHaveLength(75);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
