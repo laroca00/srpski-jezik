@@ -40,30 +40,32 @@ export const lightPalette = {
   rust: '#C0352B', // hata
 } as const;
 
+// Koyu tema: sahibin referans ekranından (28 Kasım) örneklenmiş tam nötr
+// siyah/gri rampa. Lacivert ton yok; zemin #0A0A0A, kart #171717.
 export const darkPalette = {
-  ink: '#0E1020', // birincil zemin: gece laciverdi
-  charcoal: '#1B1E33',
-  stone600: '#A4A8BC', // ikincil metin
-  stone400: '#6B6F85', // placeholder
-  stone300: '#3A3E57', // güçlü kenarlık, nötr eşik
-  stone200: '#282B42', // varsayılan kenarlık
-  stone100: '#15172A', // ikincil yüzey
+  ink: '#0A0A0A', // birincil zemin
+  charcoal: '#171717',
+  stone600: '#A1A1A1', // ikincil metin
+  stone400: '#737373', // placeholder / eksen
+  stone300: '#404040', // güçlü kenarlık (açılır kutu), nötr eşik
+  stone200: '#262626', // varsayılan kenarlık / ayırıcı
+  stone100: '#212121', // ikincil yüzey (kart içindeki chip/açılır kutu)
 
-  bone: '#F1F2F6', // birincil metin
-  surface: '#1A1D33', // kartlar
+  bone: '#FAFAFA', // birincil metin
+  surface: '#171717', // kartlar
   white: '#FFFFFF',
 
-  emerald700: '#2A8A67', // dolu butonun eşiği (yüzden koyu)
-  emerald600: '#3FB98D', // birincil marka
-  emerald400: '#0F7355',
-  emerald100: 'rgba(63, 185, 141, 0.16)',
+  emerald700: '#009966', // dolu butonun eşiği (yüzden koyu)
+  emerald600: '#00BC7D', // birincil marka
+  emerald400: '#007A55',
+  emerald100: 'rgba(0, 188, 125, 0.10)', // referanstaki yeşil hap zemini
 
   clay: '#DD6A4B',
   slateBlue: '#6C89D6',
   wine: '#B4608C',
   brass: '#D9A23A',
 
-  rust: '#E06A5C',
+  rust: '#FF6467',
 } as const;
 
 export type Palette = Record<keyof typeof lightPalette, string>;
@@ -128,22 +130,22 @@ function buildColors(palette: Palette, isDark: boolean) {
       success: palette.emerald600,
       successPressed: palette.emerald700,
       error: palette.rust,
-      errorPressed: isDark ? '#B24C40' : '#962119',
+      errorPressed: isDark ? '#C9363C' : '#962119',
       /** Geri bildirim panellerinin yumuşak zemini. */
       successSoft: palette.emerald100,
-      errorSoft: isDark ? 'rgba(224, 106, 92, 0.16)' : '#F8E1DE',
+      errorSoft: isDark ? 'rgba(255, 100, 103, 0.12)' : '#F8E1DE',
     },
     border: {
-      subtle: isDark ? 'rgba(241, 242, 246, 0.08)' : 'rgba(20, 23, 43, 0.08)',
+      subtle: isDark ? 'rgba(250, 250, 250, 0.08)' : 'rgba(20, 23, 43, 0.08)',
       default: palette.stone200,
       strong: palette.stone300,
       /** Basılabilen nötr yüzeylerin (şık, kutucuk, kart) alt eşiği. */
       ledge: palette.stone300,
-      glass: isDark ? 'rgba(26, 29, 51, 0.6)' : 'rgba(255, 255, 255, 0.6)',
+      glass: isDark ? 'rgba(23, 23, 23, 0.6)' : 'rgba(255, 255, 255, 0.6)',
       focus: palette.emerald600,
     },
     overlay: {
-      glass: isDark ? 'rgba(14, 16, 32, 0.55)' : 'rgba(243, 244, 247, 0.55)',
+      glass: isDark ? 'rgba(10, 10, 10, 0.55)' : 'rgba(243, 244, 247, 0.55)',
       scrim: isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(20, 23, 43, 0.5)',
     },
     /** `brand.secondary` (brass) ve `brand.primary` (emerald) dışında kalan,
@@ -163,10 +165,10 @@ function buildColors(palette: Palette, isDark: boolean) {
      * `highlight` camın üst kenarındaki ince ışık çizgisi.
      */
     glass: {
-      fill: isDark ? 'rgba(26, 29, 51, 0.55)' : 'rgba(255, 255, 255, 0.62)',
-      fillAndroid: isDark ? 'rgba(26, 29, 51, 0.97)' : 'rgba(255, 255, 255, 0.97)',
+      fill: isDark ? 'rgba(23, 23, 23, 0.55)' : 'rgba(255, 255, 255, 0.62)',
+      fillAndroid: isDark ? 'rgba(23, 23, 23, 0.97)' : 'rgba(255, 255, 255, 0.97)',
       fillOpaque: palette.surface,
-      border: isDark ? 'rgba(241, 242, 246, 0.10)' : 'rgba(20, 23, 43, 0.08)',
+      border: isDark ? 'rgba(250, 250, 250, 0.10)' : 'rgba(20, 23, 43, 0.08)',
       highlight: isDark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(255, 255, 255, 0.85)',
     },
   } as const;

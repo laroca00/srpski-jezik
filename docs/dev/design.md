@@ -150,3 +150,7 @@ Lacivert koyu tema yerine unslop referansının tam nötr grafit rampası (#1616
 ## Kelime sayfasında görünüş eşi (29 Kasım)
 
 Fiil sayfasının dilbilgisi kartında, geçmiş zaman satırının altında "Görünüş eşi" alt başlığı, eşin kutucuğu ve tek satırlık açıklama (`components/lessons/AspectPartner.tsx`). Kutucuk "Aynı konudan" kutucuğunun aynısı (düz yüzey + 1 px çerçeve, en az 44 × 44, basınca soluklaşır): bir eylem değil, başka bir sözlük sayfasına bağlantı olduğu için eşik (`LedgePressable`) ve titreşim yok. Eşi olmayan fiilde (sesti) ve fiil olmayan kelimede hiçbir şey çizilmez. Cihazda görülmedi.
+
+## Koyu tema: sahibin referansıyla nötr siyah (28 Kasım)
+
+Sahip kendi seçtiği bir referans ekranın (shadcn tarzı nötr gösterge paneli) renklerini istedi; değerler görüntüden piksel örneklenerek alındı. Zemin #0A0A0A, kart #171717, kart içi yüzey/chip #212121, ayırıcı #262626, güçlü kenarlık #404040, metin #FAFAFA / #A1A1A1, placeholder #737373, marka yeşili #00BC7D (yumuşak zemin %10), hata #FF6467. 27 Kasım denemesinden farkı: yeşil seçili dolgular duruyor, kilim vurgu renkleri (kırmızı, çivit, mürdüm, sarı) değişmedi. Açık tema dokunulmadı.
