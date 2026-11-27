@@ -65,6 +65,7 @@ const TOPIC_OF_TYPE: Record<QuizQuestionType, MistakeTopic | null> = {
   word_match: null,
   speak: null,
   script_match: 'alphabet',
+  script_write: 'alphabet',
   letter_to_latin: 'alphabet',
   letter_to_cyrillic: 'alphabet',
   multiple_choice: 'vocabulary',

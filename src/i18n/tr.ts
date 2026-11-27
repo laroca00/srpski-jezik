@@ -529,8 +529,10 @@ export const tr = {
     continue: 'Devam',
     pronunciation: 'Duyduğun kelimenin anlamını seç',
     errorSpot: 'Hangi cümlede hata var?',
+    errorSpotScript: 'Hangi kelime Kiril harfleriyle yanlış yazılmış?',
     fillBlank: 'Boşluğu doldur',
     scriptMatch: 'Bu kelimenin Latin yazımını seç',
+    scriptWrite: 'Bu kelime Kiril harfleriyle nasıl yazılır?',
     cyrillicA11y: (cyrillic: string) => `Kiril yazımı: ${cyrillic}`,
     pastTense: 'Özneye uyan geçmiş zaman biçimini seç',
     accusative: 'İsmin nesne hâlini (akuzatif) seç',
@@ -1710,6 +1712,9 @@ export const tr = {
     done: 'Bitir',
     errorSpotExplain: (wrong: string, right: string) => `Hatalı cümle: "${wrong}". Doğrusu: "${right}".`,
     transformExplain: (from: string, to: string) => `"${from}" → "${to}".`,
+    scriptExplain: (cyrillic: string, latin: string, letters: string) => `${cyrillic} = ${latin}.${letters ? ` Dikkat: ${letters}.` : ''}`,
+    scriptSpotExplain: (wrong: string, right: string) => `Yanlış yazım: "${wrong}". Doğrusu: "${right}".`,
+    scriptSwap: (right: string, rightLatin: string, wrong: string, wrongLatin: string) => `${wrong} = ${wrongLatin}; burada ${right} = ${rightLatin} gerekir.`,
   },
 
   /** Dil seçicide her dil kendi adıyla yazılır: dili bilmeyen de kendi dilini bulabilsin. */

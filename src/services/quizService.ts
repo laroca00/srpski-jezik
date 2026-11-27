@@ -32,6 +32,8 @@ import { AGREEMENT_ITEMS, type AgreementCase, type AgreementItem } from '@data/c
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { ALPHABET_GROUPS, ALPHABET_LETTERS } from '@data/alphabetData';
 import { buildLetterQuestionSpec, letterAsWord, type LetterQuestionSpec } from '@utils/alphabetQuiz';
+import { toCyrillic as cyrillicOf, toLatin as latinOf } from '@utils/transliterate';
+import { firstDifference, isScriptExamWord, readingDistractors, writingDistractors } from '@utils/cyrillicExam';
 import type { GrammarRoute } from '@/types/lesson';
 import type { Dialogue, Story } from '@/types/reading';
 import { getDialogueById } from '@data/dialogueData';
@@ -1843,6 +1845,7 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     Gender: (word) => buildGenderPronounQuestion(word, t),
     Pronouns: () => null,
     Numbers: () => null,
+    Alphabet: () => null,
   };
   if (isVerbExamRoute(route)) return verbExamPool(route, t);
   if (route === 'Plural' || route === 'PluralCases') return pluralExamPool(route === 'Plural' ? PLURAL_FRAMES : PLURAL_OBLIQUE_FRAMES, t);
@@ -1855,6 +1858,7 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
   if (route === 'Negation') return negationExamPool(t);
   if (route === 'Pronouns') return pronounExamPool(t);
   if (route === 'Numbers') return countExamPool(t);
+  if (route === 'Alphabet') return alphabetExam(t);
   // Sıfat + isim öbekleri kelimeden değil elle yazılmış öbek listesinden kurulur.
   if (route === 'CaseAgreement') {
     return shuffle(AGREEMENT_ITEMS)
@@ -2964,4 +2968,129 @@ function countExamPool(t: Messages): QuizQuestion[] {
     if (out.length === before) break;
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Kiril alfabesi konu sınavı (Ö5): harf, okuma, yazma, hata bulma
+// ---------------------------------------------------------------------------
+
+/** Tuzak ve yeni harfler (küçük Kiril → küçük Latin): açıklama kelimedeki bu harfleri söyler. */
+const TRICKY_LETTERS: ReadonlyMap<string, string> = new Map(
+  ALPHABET_GROUPS.filter((group) => group.id !== 'same').flatMap((group) =>
+    group.letters.map((letter) => [letter.cyrillic.toLowerCase(), letter.latin.toLowerCase()] as const),
+  ),
+);
+
+/** "вода" → "в = v, д = d" (yalnız tuzak ve yeni harfler, her biri bir kez). */
+export function trickyLetterNote(cyrillic: string): string {
+  const seen = new Set<string>();
+  const parts: string[] = [];
+  for (const letter of Array.from(cyrillic.toLowerCase())) {
+    const latin = TRICKY_LETTERS.get(letter);
+    if (!latin || seen.has(letter)) continue;
+    seen.add(letter);
+    parts.push(`${letter} = ${latin}`);
+  }
+  return parts.join(', ');
+}
+
+/** Okuma: Kiril kelime → Latin yazımı; şıklar tipik yanlış okumalar ("вода" → boda). */
+export function buildScriptReadQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  if (!isScriptExamWord(word)) return null;
+  const distractors = shuffle(readingDistractors(word.serbian)).slice(0, 3);
+  if (distractors.length < 2) return null;
+  const cyrillic = cyrillicOf(word.serbian);
+  return {
+    id: nextQuestionId('script'),
+    type: 'script_match',
+    word,
+    options: shuffle([word.serbian, ...distractors]),
+    correctAnswer: word.serbian,
+    contextSentence: cyrillic,
+    explanation: t.topicExam.scriptExplain(cyrillic, word.serbian, trickyLetterNote(cyrillic)),
+  };
+}
+
+/** Yazma: Latin kelime → doğru Kiril yazımı; şıklar bir harfi benzeriyle değişmiş ("бода"). */
+export function buildScriptWriteQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  if (!isScriptExamWord(word)) return null;
+  const distractors = shuffle(writingDistractors(word.serbian)).slice(0, 3);
+  if (distractors.length < 2) return null;
+  const cyrillic = cyrillicOf(word.serbian);
+  return {
+    id: nextQuestionId('script'),
+    type: 'script_write',
+    word,
+    options: shuffle([cyrillic, ...distractors]),
+    correctAnswer: cyrillic,
+    contextSentence: word.serbian,
+    explanation: t.topicExam.scriptExplain(cyrillic, word.serbian, trickyLetterNote(cyrillic)),
+  };
+}
+
+/** Kiril sınavının planı (15): hâl planındaki önerme ve dönüştürme bu konuda yok. */
+export const ALPHABET_EXAM_SPLIT = { toLatin: 3, toCyrillic: 2, read: 5, write: 4, spot: 1 } as const;
+
+/**
+ * Sınav, kolaydan zora: harf tanıma (Kiril → Latin tuzak / yeni harf, Latin → Kiril),
+ * kelime okuma, kelime yazma, hata bulma (dört "voda = вода" çiftinden biri yanlış
+ * yazılmış). Her kelime ve harf bir kez.
+ */
+export function alphabetExam(t: Messages): QuizQuestion[] {
+  const split = ALPHABET_EXAM_SPLIT;
+  const hard = shuffle(ALPHABET_GROUPS.filter((group) => group.id !== 'same').flatMap((group) => group.letters));
+  const letters = [
+    ...hard.slice(0, split.toLatin).map((letter) => letterQuestion(buildLetterQuestionSpec(letter, 'to_latin', ALPHABET_LETTERS), t)),
+    ...hard
+      .slice(split.toLatin, split.toLatin + split.toCyrillic)
+      .map((letter) => letterQuestion(buildLetterQuestionSpec(letter, 'to_cyrillic', ALPHABET_LETTERS), t)),
+  ].map((question) => ({ ...question, examSkill: 'recognition' as const, hideCase: false }));
+
+  const words = shuffle(INITIAL_VOCABULARY.filter(isScriptExamWord));
+  const used = new Set<string>();
+  const take = (count: number, build: (word: VocabularyItem) => QuizQuestion | null): QuizQuestion[] => {
+    const out: QuizQuestion[] = [];
+    for (const word of words) {
+      if (out.length >= count) break;
+      if (used.has(word.id)) continue;
+      const question = build(word);
+      if (!question) continue;
+      used.add(word.id);
+      out.push(question);
+    }
+    return out;
+  };
+  // Kıt olan önce: hata bulma dört kelime, okuma tuzak harfli kelime ister.
+  const spot = take(split.spot, (word) => {
+    const target = buildScriptWriteQuestion(word, t);
+    if (!target) return null;
+    const fillers = words.filter((other) => other.id !== word.id && !used.has(other.id)).slice(0, 3);
+    if (fillers.length < 3) return null;
+    const wrongSpelling = target.options.find((option) => option !== target.correctAnswer);
+    if (!wrongSpelling) return null;
+    const pair = (latin: string, cyrillic: string) => `${latin} = ${cyrillic}`;
+    const wrong = pair(word.serbian, wrongSpelling);
+    const right = pair(word.serbian, target.correctAnswer);
+    fillers.forEach((filler) => used.add(filler.id));
+    const difference = firstDifference(target.correctAnswer, wrongSpelling);
+    const swap = difference ? t.topicExam.scriptSwap(difference[0], latinOf(difference[0]).toLowerCase(), difference[1], latinOf(difference[1]).toLowerCase()) : '';
+    return {
+      ...target,
+      id: `${target.id}_spot`,
+      type: 'error_spot',
+      options: shuffle([wrong, ...fillers.map((filler) => pair(filler.serbian, cyrillicOf(filler.serbian)))]),
+      correctAnswer: wrong,
+      contextSentence: undefined,
+      scriptSpot: true,
+      explanation: [t.topicExam.scriptSpotExplain(wrong, right), swap].filter(Boolean).join(' '),
+    };
+  });
+  const read = take(split.read, (word) => buildScriptReadQuestion(word, t));
+  const write = take(split.write, (word) => buildScriptWriteQuestion(word, t));
+  return [
+    ...letters,
+    ...read.map((question) => ({ ...question, examSkill: 'context' as const, hideCase: true })),
+    ...write.map((question) => ({ ...question, examSkill: 'production' as const })),
+    ...spot.map((question) => ({ ...question, examSkill: 'error_spot' as const })),
+  ];
 }

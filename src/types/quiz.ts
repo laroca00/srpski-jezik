@@ -6,6 +6,8 @@ export type QuizQuestionType =
   | 'pronunciation'
   | 'fill_blank'
   | 'script_match'
+  /** Latin kelime gösterilir, doğru Kiril yazımı seçilir; şıklar bir harfi benzeriyle değişmiş yazımlar (Ö5 sınavı). */
+  | 'script_write'
   | 'conjugation'
   /** Zamir + mastar gösterilir, çekimli biçim klavyeyle yazılır ("ja ___" → govorim). */
   | 'conjugation_typing'
@@ -116,6 +118,8 @@ export interface QuizQuestion {
    * önceki hâllerin karıştığı modül testinde öğrenci hâli edattan/fiilden çıkarmalı.
    */
   hideCase?: boolean;
+  /** Hata bulmanın şıkları cümle değil "voda = вода" yazım çiftleri (Kiril sınavı, Ö5). */
+  scriptSpot?: boolean;
   /** Hâl sorusunun üretim hâli: şık yok, biçim yazılır (puanlama gradeConjugatedForm). Seviye 4-5. */
   typed?: boolean;
   /** Okuma sorularında: diyalogun önceki replikleri ya da hikâyenin tamamı. */

@@ -360,4 +360,15 @@ Kararlar:
 
 **Sayı + isim (`Numbers`), 20 soru.** Havuz isim başına bir (kalıp, sayı) üçlüsü (`countExamPool`), biçimler sırayla dönüşür (5+, 2-4, 5+, 2-4, 1); başta bir fiyat (dinar / evro) ve bir 11-14 tuzağı, ikisi de her sınavda çıkıyor (genellikle hata bulma hedefi ve dolgusu olarak). Her sınavda üç biçim de cevap olarak geçer. Kalıplar konu testinin kalıpları (akuzatif kalıbında 1 yok, bkz. countData).
 
-Kalan: Kiril alfabesi sınavı (okuma ve yazma); harf ve kelime soruları hâl sorusu değil, plan ve beceri eşlemesi ayrı düşünülmeli.
+### Kiril alfabesi sınavı (Ö5 ikinci adım, 27 Kasım 04:00 turu)
+
+`Alphabet`, 15 soru (`ALPHABET_EXAM_PLAN`). Boşluklu cümle olmadığı için `assembleTopicExam` kullanılmaz; sorular `quizService.alphabetExam`'dan, kolaydan zora:
+- **Tanıma (5):** 3 Kiril → Latin, 2 Latin → Kiril harf; yalnız tuzak ve yeni harfler (А, Е, Ј, К, М, О, Т sorulmaz, bir şey ölçmez).
+- **Bağlam = kelime okuma (5):** Kiril kelime, Latin yazımı seçilir. Şıklar **tipik yanlış okuma** (`CYRILLIC_MISREADINGS`, elle): В → b, Н → h, Р → p, С → c, П → n, И → n, ч ↔ ћ, ђ ↔ џ, љ ↔ њ, ж ↔ ш ("Стадион" → Stadioh, Ctadion). Eski `script_match` şıkları rastgele başka kelimeydi, ilk harfe bakıp cevaplanıyordu; sınavda bu yüzden yeni şık. İki yanlış okuması çıkmayan kelime (кућа: yalnız kuča) okumaya girmez.
+- **Yazma (4):** yeni tip `script_write`: Latin kelime ve anlamı, doğru Kiril yazımı seçilir; şıklar bir harfi benzeriyle değişmiş yazım (`cyrillicBuilder.LOOKALIKES`: бода, Поклоп). **Klavyeyle yazdırılmaz:** telefonda Kiril klavye beklenmez; Kiril'le kurma oyunu (CyrillicBuilder) ayrı duruyor.
+- **Hata bulma (1):** dört "voda = вода" çifti, biri bir harfi yanlış yazılmış; talimat "Hangi kelime Kiril harfleriyle yanlış yazılmış?" (`scriptSpot` bayrağı), açıklama yanlış harfi söyler ("н = n; burada и = i gerekir").
+- Önerme ve dönüştürme yok. Açıklama kelimedeki tuzak / yeni harfleri sayar ("в = v, д = d").
+- Kelime 4-8 harf, tek kelime, zorluk ≤ 2. Hizalama harf harf (`toLatin` birleşimi kelimeyi vermezse şık kurulmaz).
+- `script_write` istatistikte okuma becerisine, hata defterinde alfabe konusuna yazılır; inceleme ve hata defteri satırında Latin yazım düz metin (SerbianText Kiril tercihinde cevabı gösterirdi).
+
+Kalan (Ö5): klitik sırası için `sentence_order`. Tek doğru sıra için öznesiz kalıp gerekir: "Dajem ti ga." doğru, "Mama mu ga daje sutra." ise "Mama mu ga sutra daje" / "Daje mu ga mama" ile de doğru. Öneri: fiil + datif + akuzatif ("Dajem ti ga.", "Kupujem mu ga.") ve "Daješ li mi ga?".

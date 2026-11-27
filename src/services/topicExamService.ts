@@ -4,6 +4,7 @@ import { getMessages } from '@/i18n';
 import { assembleTopicExam, examBreakdown, isVerbExamRoute, topicExamPlan, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
 import { getDatabase, toDate } from './databaseService';
 import {
+  alphabetExam,
   buildGenderQuestion,
   buildVerbTransform,
   negationExamKey,
@@ -32,6 +33,8 @@ export function topicExamKeyOf(route: TopicExamRoute): (question: QuizQuestion) 
 /** Her açılışta yeni seçim: havuz quizService'te karıştırılır. */
 export function generateTopicExam(route: TopicExamRoute, language: AppLanguage): QuizQuestionGroup[] {
   const t = getMessages(language);
+  // Kiril sınavı boşluklu cümle kurmaz: harf, okuma, yazma, hata bulma doğrudan (alphabetExam).
+  if (route === 'Alphabet') return alphabetExam(t).map((question) => ({ type: question.type, questions: [question] }));
   const questions = assembleTopicExam(topicExamPool(route, t), {
     toStatement: (question) => toTrueFalse(question, t),
     explainErrorSpot: t.topicExam.errorSpotExplain,

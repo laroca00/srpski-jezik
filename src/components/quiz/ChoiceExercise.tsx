@@ -74,7 +74,7 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
       // Kelime gösterilmez: hangi cümlenin sorulduğunu ele verirdi.
       return (
         <View style={styles.prompt}>
-          <ScriptText style={styles.instruction}>{copy.errorSpot}</ScriptText>
+          <ScriptText style={styles.instruction}>{question.scriptSpot ? copy.errorSpotScript : copy.errorSpot}</ScriptText>
         </View>
       );
     case 'transform':
@@ -105,6 +105,15 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
             {question.type === 'letter_to_latin' ? t.alphabetQuiz.toLatin : t.alphabetQuiz.toCyrillic}
           </ScriptText>
           <ScriptText style={styles.bigWord}>{question.contextSentence}</ScriptText>
+        </View>
+      );
+    case 'script_write':
+      // Latin yazım düz metin (ScriptText): Kiril tercihli kullanıcıda SerbianText cevabı gösterirdi.
+      return (
+        <View style={styles.prompt}>
+          <ScriptText style={styles.instruction}>{copy.scriptWrite}</ScriptText>
+          <ScriptText style={styles.bigWord}>{word.serbian}</ScriptText>
+          <ScriptText style={styles.subtle}>{meaning(word)}</ScriptText>
         </View>
       );
     case 'script_match':

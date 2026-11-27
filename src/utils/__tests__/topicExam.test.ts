@@ -33,7 +33,7 @@ describe('konu sınavı (Ö1)', () => {
 
     it('plandaki sayıda soru, beceri başına plan kadar', () => {
       expect(exam).toHaveLength(topicExamLength(route));
-      expect(topicExamLength(route)).toBe(route === 'PluralCases' || route === 'AdjectivePlural' || route === 'Pronouns' ? 15 : 20);
+      expect(topicExamLength(route)).toBe(route === 'PluralCases' || route === 'AdjectivePlural' || route === 'Pronouns' || route === 'Alphabet' ? 15 : 20);
       for (const skill of TOPIC_EXAM_SKILL_ORDER) {
         expect([skill, exam.filter((question) => question.examSkill === skill).length]).toEqual([skill, topicExamPlan(route)[skill]]);
       }
@@ -66,7 +66,9 @@ describe('konu sınavı (Ö1)', () => {
       for (const question of exam) {
         if (question.examSkill === 'recognition') expect(question.hideCase).toBe(false);
         if (question.examSkill === 'context') expect([question.hideCase, question.options.length > 1]).toEqual([true, true]);
-        if (question.examSkill === 'production') expect([question.typed, question.options]).toEqual([true, []]);
+        // Kiril sınavında yazma şıklı (script_write): telefonda Kiril klavye beklenmez.
+        if (question.examSkill === 'production' && route === 'Alphabet') expect(question.type).toBe('script_write');
+        else if (question.examSkill === 'production') expect([question.typed, question.options]).toEqual([true, []]);
         if (question.examSkill === 'statement') expect(question.type).toBe('true_false');
         if (question.examSkill === 'error_spot') expect(question.type).toBe('error_spot');
         if (question.examSkill === 'transform') expect(question.type).toBe('transform');

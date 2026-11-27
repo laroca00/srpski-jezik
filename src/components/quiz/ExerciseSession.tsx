@@ -31,6 +31,7 @@ const CHOICE_TYPES = new Set([
   'pronunciation',
   'fill_blank',
   'script_match',
+  'script_write',
   'conjugation',
   'past_tense',
   'accusative',

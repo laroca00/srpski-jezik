@@ -43,6 +43,7 @@ const SKILL_BY_TYPE: Partial<Record<QuizQuestionType, ScoredSkill>> = {
   dictation: 'listening',
   listen_order: 'listening',
   script_match: 'reading',
+  script_write: 'reading',
   letter_to_latin: 'reading',
   letter_to_cyrillic: 'reading',
   sentence_order: 'reading',

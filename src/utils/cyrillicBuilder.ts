@@ -15,7 +15,7 @@ const DISTRACTOR_COUNT = 3;
  * Karışan çiftler: hem görünüş (в/б, р/п, н/и) hem Türk kulağı (ц/ч, ћ/ч, ђ/џ). Yalnızca
  * Sırpça alfabenin 30 harfi: Rusçadaki й, щ, ь, ы gibi harfler öğrenciye gösterilmez.
  */
-const LOOKALIKES: Record<string, readonly string[]> = {
+export const LOOKALIKES: Readonly<Record<string, readonly string[]>> = {
   в: ['б', 'д'],
   б: ['в', 'д'],
   р: ['п', 'ф'],

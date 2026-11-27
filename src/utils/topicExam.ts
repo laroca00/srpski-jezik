@@ -26,6 +26,7 @@ export const TOPIC_EXAM_ROUTES = [
   'Gender',
   'Pronouns',
   'Numbers',
+  'Alphabet',
 ] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 
@@ -78,10 +79,25 @@ export const SHORT_EXAM_PLAN: TopicExamPlan = {
 };
 
 /**
+ * Kiril alfabesi (Ö5): harf tanıma, kelime okuma (bağlam), kelime yazma (şıklı:
+ * telefonda Kiril klavye beklenmez), bir hata bulma. Önerme ve dönüştürme yok.
+ * Sorular assembleTopicExam'dan değil quizService.alphabetExam'dan (boşluklu cümle yok).
+ */
+export const ALPHABET_EXAM_PLAN: TopicExamPlan = {
+  recognition: 5,
+  context: 5,
+  statement: 0,
+  transform: 0,
+  production: 4,
+  error_spot: 1,
+};
+
+/**
  * Olumsuzluk ve soru (Ö3) de fiil planını kullanır: dönüştürme olumlu → olumsuz
  * ("Ja čekam autobus." → "Ja ___ autobus." = ne čekam).
  */
 export function topicExamPlan(route: TopicExamRoute): TopicExamPlan {
+  if (route === 'Alphabet') return ALPHABET_EXAM_PLAN;
   // Zamirde birim kalıp (21 kalıp): 20 soru + hata bulma dolguları 23 birim isterdi (Ö5).
   if (route === 'PluralCases' || route === 'AdjectivePlural' || route === 'Pronouns') return SHORT_EXAM_PLAN;
   return isVerbExamRoute(route) || route === 'Negation' ? VERB_EXAM_PLAN : TOPIC_EXAM_PLAN;
