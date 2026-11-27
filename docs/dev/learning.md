@@ -371,4 +371,14 @@ Kararlar:
 - Kelime 4-8 harf, tek kelime, zorluk ≤ 2. Hizalama harf harf (`toLatin` birleşimi kelimeyi vermezse şık kurulmaz).
 - `script_write` istatistikte okuma becerisine, hata defterinde alfabe konusuna yazılır; inceleme ve hata defteri satırında Latin yazım düz metin (SerbianText Kiril tercihinde cevabı gösterirdi).
 
-Kalan (Ö5): klitik sırası için `sentence_order`. Tek doğru sıra için öznesiz kalıp gerekir: "Dajem ti ga." doğru, "Mama mu ga daje sutra." ise "Mama mu ga sutra daje" / "Daje mu ga mama" ile de doğru. Öneri: fiil + datif + akuzatif ("Dajem ti ga.", "Kupujem mu ga.") ve "Daješ li mi ga?".
+### Klitik sırası için cümle kurma (Ö5 son adım, 27 Kasım 05:00 turu)
+
+Zamir sınavında sıra kalıbının ("Poklon? Dajem ___ sutra.") **üretimi** artık "ti ga" yazmak değil, öznesiz bir cümleyi kutucuklarla kurmak (`sentence_order`): "Daješ li mi ga?", "Dajem ti ga sutra.", "Kupujem mu ga danas." Sekiz kalıp `pronounData.ORDER_SENTENCES`'ta (fiil, alıcı, li, zarf, TR/EN çeviri elle); küme `utils/pronouns.orderSentence` ile `orderClitics` kuralından kurulur.
+
+Kararlar:
+- **Tek doğru sıra:** kalıp öznesiz, ilk kelime fiil (büyük harfli kutucuk başlangıcı verir), klitikler ikinci yerde (li → datif → ga), zarf sonda. "Dajem sutra ti ga", "Daješ mi li ga" yanlış; başka doğru diziliş yok. Özneli kalıp ("Mama mu ga daje sutra.") bilerek yok: "Mama mu ga sutra daje" de doğru. Fazla kutucuk yok; tesadüfen doğru sırada gelen dizi yeniden karıştırılır.
+- **Her sınavda en az bir tane:** havuzda bir sıra kalıbı en öne alınır ve zamirde sıra kalıbı hata bulmaya girmez (`spotable`), böylece üretim onu ilk alır. Aynı cümle bir sınavda iki kez kurulmaz (sınav başına küme); alıcının cümlesi kullanıldıysa ikinci sıra kalıbı eski yazma yoluna ("ti ga") düşer.
+- `TopicExamParts.toSentenceOrder` yeni kanca: üretimde önce denenir, null ise varsayılan yazma.
+- Açıklama: sıra kuralı + (soruysa) "li kümenin başına" + "kısa zamirler ilk kelimenin ardından, zarf sonra".
+- Bilinen sınır: cümle kurma tipi istatistikte okuma becerisine, hata defterinde "cümleler" konusuna yazılır (tipten konu; zamir etiketi Ö7'deki konu etiketiyle). Çeviride "ga" = poklon parantezle söylenir: "(Hediye) Onu sana yarın veriyorum."
+- Mutasyon: 9 mutasyonun 8'i kırıldı; alıcı eşleştirmesini kaldırmak sağ kaldı (soru yine kendi içinde tutarlı, yalnız zamir çeşitliliği bozulur; doğruluk açısından eşdeğer).

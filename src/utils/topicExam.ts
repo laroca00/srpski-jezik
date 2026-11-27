@@ -169,6 +169,11 @@ export interface TopicExamParts {
    * zamirli cümleden ("Gde je hleb? ___ je ovde.").
    */
   toRecognition?: (question: QuizQuestion) => QuizQuestion | null;
+  /**
+   * Üretimde cümle kurma (Ö5, zamirde klitik sırası): soru için kutucuklu cümle
+   * döndürürse o sorulur, null ise varsayılan yazma yolu (typeable).
+   */
+  toSentenceOrder?: (question: QuizQuestion) => QuizQuestion | null;
 }
 
 const fill = (frame: string, form: string) => {
@@ -240,7 +245,10 @@ export function assembleTopicExam(pool: readonly QuizQuestion[], parts: TopicExa
       else if (skill === 'context') built = { ...question, hideCase: true };
       else if (skill === 'statement') built = parts.toStatement(question);
       else if (skill === 'transform') built = parts.toTransform?.(question) ?? null;
-      else if (skill === 'production') built = typeable(question) ? { ...question, hideCase: true, typed: true, options: [] } : null;
+      else if (skill === 'production') {
+        built =
+          parts.toSentenceOrder?.(question) ?? (typeable(question) ? { ...question, hideCase: true, typed: true, options: [] } : null);
+      }
       else if (spotable(question)) {
         const fillers = available()
           .filter((other) => keyOf(other) !== keyOf(question) && spotable(other))

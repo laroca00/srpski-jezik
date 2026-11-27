@@ -270,6 +270,8 @@ export const en: Messages = {
         `After a preposition the long form is used: ${preposition} ${long} (${nom}, ${caseName}).${short && short !== long ? ` The short form (${short}) never follows a preposition.` : ''}`,
       order: (dative: string, accusative: string, cluster: string) =>
         `When two short pronouns meet, the dative (to whom: ${dative}) comes first, then the accusative (what: ${accusative}): ${cluster}.`,
+      orderLi: (cluster: string) => `The question word li goes at the very start of the cluster: ${cluster}.`,
+      secondPlace: (verb: string) => `Short pronouns sit in second place, right after the first word (${verb}); an adverb comes after them.`,
     },
     vocative: {
       unchanged: (nom: string) => `This noun doesn’t change when you call someone: ${nom}. Neuter nouns and masculine nouns in -a (deda) work like this.`,

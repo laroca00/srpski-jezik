@@ -56,6 +56,20 @@ const TYPEABLE = new Set([
   'Poklon? Kupujem ___ danas.',
 ]);
 
+/**
+ * Klitik sırası için cümle kurma (sıra kalıbının üretimi): alıcı → kabul edilen tek dizilişler,
+ * elle yazıldı. Fiil önde, li → datif → "ga" ikinci yerde, zarf sonda.
+ */
+const ORDER_SENTENCE_TRUTH: Record<string, string[]> = {
+  ja: ['Daješ li mi ga'],
+  ti: ['Dajem ti ga sutra'],
+  on: ['Kupujem mu ga danas', 'Daješ li mu ga sutra'],
+  ona: ['Dajem joj ga danas'],
+  mi: ['Kupuješ li nam ga'],
+  vi: ['Dajemo vam ga sutra'],
+  oni: ['Kupujemo im ga danas'],
+};
+
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const pronounOf = (question: QuizQuestion) => question.word.id.replace('pronoun_', '');
 
@@ -122,7 +136,8 @@ describe('zamir sınavı (Ö5), 200 üretim × iki dil', () => {
             return (question.contextSentence ?? '').startsWith(before) && (question.contextSentence ?? '').endsWith(after);
           });
           frames.push(frame ?? `?${question.contextSentence}`);
-        } else frames.push(question.contextSentence ?? '?');
+        } else if (question.type === 'sentence_order') frames.push(`order:${question.correctAnswer}`);
+        else frames.push(question.contextSentence ?? '?');
       }
       expect(frames.length - new Set(frames).size).toBe(0);
     }
@@ -145,12 +160,36 @@ describe('zamir sınavı (Ö5), 200 üretim × iki dil', () => {
   it('yazma yalnız tek doğru cevaplı kalıpta; sa mnom (sa mnome da doğru) yazdırılmaz', () => {
     const production = exams.flat().filter((question) => question.examSkill === 'production');
     expect(production.length).toBe(200 * 4);
-    for (const question of production) {
+    for (const question of production.filter((item) => item.type !== 'sentence_order')) {
+      expect(question.typed).toBe(true);
       expect(TYPEABLE.has(question.contextSentence ?? '')).toBe(true);
       expect(question.correctAnswer).not.toBe('mnom');
     }
-    // Sıra kalıbı da yazmada çıkar ("ti ga").
-    expect(production.some((question) => question.correctAnswer.endsWith(' ga'))).toBe(true);
+  });
+
+  it('klitik sırası: her sınavın üretiminde en az bir cümle kurma, cevap elle tabloda', () => {
+    for (const exam of exams) {
+      const ordered = exam.filter((question) => question.type === 'sentence_order');
+      expect(ordered.length).toBeGreaterThanOrEqual(1);
+      expect(new Set(ordered.map((question) => question.correctAnswer)).size).toBe(ordered.length);
+      for (const question of ordered) {
+        expect(question.examSkill).toBe('production');
+        expect(ORDER_SENTENCE_TRUTH[pronounOf(question)]).toContain(question.correctAnswer);
+        // Kutucuklar cümlenin kelimeleri, fazla yok, karışık gelir.
+        expect([...question.options].sort()).toEqual(question.correctAnswer.split(' ').sort());
+        expect(question.options.join(' ')).not.toBe(question.correctAnswer);
+        expect(question.explanation).toBeTruthy();
+        expect(question.word.exampleTurkishFull).toBeTruthy();
+        expect(question.word.exampleEnglishFull).toBeTruthy();
+      }
+    }
+  });
+
+  it('sıra kalıbı hata bulmaya girmez (üretimde cümle kurmaya ayrılır)', () => {
+    const orderFrames = Object.keys(PRONOUN_TRUTH).filter((frame) => PRONOUN_TRUTH[frame] === ORDER);
+    for (const question of exams.flat().filter((item) => item.type === 'error_spot')) {
+      for (const option of question.options) expect(orderFrames.some((frame) => option.startsWith(frame.split('___')[0]))).toBe(false);
+    }
   });
 
   it('pronounTypeable: elle tablo', () => {
@@ -168,11 +207,12 @@ describe('zamir sınavı (Ö5), 200 üretim × iki dil', () => {
 
   it('zamirler dağılır: her sınavda en az 5 farklı zamir; kısa, uzun ve sıra kalıbı birlikte', () => {
     for (const exam of exams) {
-      const asked = exam.filter((question) => question.type === 'pronoun');
+      const asked = exam.filter((question) => question.type === 'pronoun' || question.type === 'sentence_order');
       expect(new Set(asked.map(pronounOf)).size).toBeGreaterThanOrEqual(5);
     }
     const kinds = (exam: QuizQuestion[]) =>
-      new Set(exam.filter((question) => question.type === 'pronoun').map((question) => {
+      new Set(exam.filter((question) => question.type === 'pronoun' || question.type === 'sentence_order').map((question) => {
+        if (question.type === 'sentence_order') return 'order';
         const forms = PRONOUN_TRUTH[question.contextSentence ?? ''];
         return forms === ORDER ? 'order' : forms === SHORT_ACC || forms === SHORT_DAT ? 'short' : 'long';
       }));

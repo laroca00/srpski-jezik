@@ -4,6 +4,7 @@ import {
   LONG_FRAMES,
   MI_EXAMPLES,
   ORDER_FRAMES,
+  ORDER_SENTENCES,
   PRONOUNS,
   SHORT_EXAMPLES,
   SHORT_FRAMES,
@@ -15,6 +16,7 @@ import {
   giveItCluster,
   giveItDistractors,
   joinClitics,
+  orderSentence,
   pronounAsWord,
   pronounDistractors,
   pronounForm,
@@ -167,6 +169,30 @@ describe('klitik sırası', () => {
     expect(giveItDistractors('on').sort()).toEqual(['ga mu', 'njemu ga']);
     for (const id of ['ja', 'ti', 'on', 'ona', 'mi', 'vi', 'oni'] as PronounId[]) {
       expect(giveItDistractors(id)).not.toContain(giveItCluster(id));
+    }
+  });
+
+  it('cümle kurma kalıpları (Ö5): elle yazılmış tam cümleler, sırada', () => {
+    // Fiil önde, li → datif → ga ikinci yerde, zarf sonda; ekavski Latin.
+    expect(ORDER_SENTENCES.map(orderSentence)).toEqual([
+      'Daješ li mi ga?',
+      'Dajem ti ga sutra.',
+      'Kupujem mu ga danas.',
+      'Dajem joj ga danas.',
+      'Kupuješ li nam ga?',
+      'Dajemo vam ga sutra.',
+      'Kupujemo im ga danas.',
+      'Daješ li mu ga sutra?',
+    ]);
+  });
+
+  it('cümle kurma kalıpları öznesiz ve iki dilde çevirili', () => {
+    for (const entry of ORDER_SENTENCES) {
+      expect(['ja', 'ti', 'on', 'ona', 'mi', 'vi', 'oni']).not.toContain(entry.verb.toLowerCase());
+      expect(entry.turkish.length).toBeGreaterThan(0);
+      expect(entry.english.length).toBeGreaterThan(0);
+      expect(entry.turkish.endsWith('?')).toBe(entry.question);
+      expect(entry.english.endsWith('?')).toBe(entry.question);
     }
   });
 });

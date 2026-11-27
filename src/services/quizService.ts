@@ -66,9 +66,11 @@ import { examPluralDistractors, explainPlural, pluralDistractors, pluralNounFor,
 import { explainNegation, negationAnswer, negationDistractors } from '@utils/negation';
 import {
   explainGiveIt,
+  explainOrderSentence,
   explainPronoun,
   giveItCluster,
   giveItDistractors,
+  orderSentence,
   pronounAsWord,
   pronounDistractors,
   pronounForm,
@@ -77,11 +79,13 @@ import {
   ASKED_PRONOUN_IDS,
   LONG_FRAMES as PRONOUN_LONG_FRAMES,
   ORDER_FRAMES as PRONOUN_ORDER_FRAMES,
+  ORDER_SENTENCES as PRONOUN_ORDER_SENTENCES,
   SHORT_FRAMES as PRONOUN_SHORT_FRAMES,
   canAskInFrame,
   type PronounFrame,
   type PronounId,
   type PronounOrderFrame,
+  type PronounOrderSentence,
 } from '@data/pronounData';
 import {
   FAMILY_FRAMES as VOCATIVE_FAMILY_FRAMES,
@@ -2884,7 +2888,7 @@ function pluralExamPool(frames: readonly PluralFrame[], t: Messages): QuizQuesti
 export const pronounExamKey = (question: QuizQuestion) => question.contextSentence ?? question.word.id;
 
 const PRONOUN_LONG_BY_SENTENCE = new Map(PRONOUN_LONG_FRAMES.map((frame) => [frame.sentence, frame]));
-const PRONOUN_ORDER_SENTENCES = new Set(PRONOUN_ORDER_FRAMES.map((frame) => frame.sentence));
+const PRONOUN_ORDER_SENTENCES_SET = new Set(PRONOUN_ORDER_FRAMES.map((frame) => frame.sentence));
 
 /**
  * Zamir sınavında yazdırılabilir mi (üretim). Kısa kalıpta hayır: "Volim ___." boşluğuna
@@ -2894,10 +2898,58 @@ const PRONOUN_ORDER_SENTENCES = new Set(PRONOUN_ORDER_FRAMES.map((frame) => fram
  */
 export function pronounTypeable(question: QuizQuestion): boolean {
   const sentence = question.contextSentence ?? '';
-  if (PRONOUN_ORDER_SENTENCES.has(sentence)) return true;
+  if (PRONOUN_ORDER_SENTENCES_SET.has(sentence)) return true;
   const frame = PRONOUN_LONG_BY_SENTENCE.get(sentence);
   if (!frame || frame.case === 'accusative') return false;
   return !(frame.case === 'instrumental' && question.word.id === 'pronoun_ja');
+}
+
+/**
+ * Klitik sırası için cümle kurma (Ö5): "Daješ li mi ga?" kutucukları karışık gelir.
+ * Fazla kutucuk yok; ilk kelime büyük harfle başladığı için başlangıç belli, kalan
+ * dizilişlerden yalnız biri doğru (klitikler ikinci yerde, li → datif → akuzatif).
+ * Kutucuklar tesadüfen doğru sırada gelirse yeniden karıştırılır.
+ */
+export function buildPronounSentenceOrder(entry: PronounOrderSentence, t: Messages): QuizQuestion | null {
+  const sentence = orderSentence(entry);
+  const tokens = tokenizeSentence(sentence);
+  const correctAnswer = joinTokens(tokens);
+  let options = shuffle(tokens);
+  for (let attempt = 0; attempt < 10 && joinTokens(options) === correctAnswer; attempt++) options = shuffle(tokens);
+  if (joinTokens(options) === correctAnswer) return null;
+  return {
+    id: nextQuestionId('sentence_order'),
+    type: 'sentence_order',
+    word: {
+      ...pronounAsWord(entry.recipient),
+      exampleSerbianFull: sentence,
+      exampleTurkishFull: entry.turkish,
+      exampleEnglishFull: entry.english,
+    },
+    options,
+    correctAnswer,
+    explanation: explainOrderSentence(t, entry),
+  };
+}
+
+/** Sıra kalıbı sorusu mu ("Poklon? Dajem ___ sutra."): sınavda üretimi cümle kurmadır. */
+export const isPronounOrderQuestion = (question: QuizQuestion) => PRONOUN_ORDER_SENTENCES_SET.has(question.contextSentence ?? '');
+
+/**
+ * Sınavda sıra kalıbının üretimi: aynı alıcıyla öznesiz cümle kurma. Kalıp cümlesi
+ * kurdurulmaz: "Mama mu ga daje sutra." başka sıralarla da doğru.
+ */
+export function pronounSentenceOrder(question: QuizQuestion, t: Messages, used: Set<string>): QuizQuestion | null {
+  if (!isPronounOrderQuestion(question)) return null;
+  // Aynı cümle bir sınavda iki kez kurulmaz; alıcının cümlesi kullanıldıysa yazma yoluna düşer ("ti ga").
+  const matches = PRONOUN_ORDER_SENTENCES.filter(
+    (entry) => `pronoun_${entry.recipient}` === question.word.id && !used.has(orderSentence(entry)),
+  );
+  if (matches.length === 0) return null;
+  const entry = matches[Math.floor(Math.random() * matches.length)];
+  const built = buildPronounSentenceOrder(entry, t);
+  if (built) used.add(orderSentence(entry));
+  return built;
 }
 
 /**
@@ -2930,6 +2982,9 @@ function pronounExamPool(t: Messages): QuizQuestion[] {
       }
     }
   }
+  // Bir sıra kalıbı en önde: üretimde cümle kurmaya döner (hata bulma onu almaz, bkz. topicExamService).
+  const orderIndex = first.findIndex(isPronounOrderQuestion);
+  if (orderIndex > 0) first.unshift(...first.splice(orderIndex, 1));
   return [...first, ...shuffle(spare)];
 }
 

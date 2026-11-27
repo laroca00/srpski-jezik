@@ -282,6 +282,8 @@ export const tr = {
         `Edattan sonra uzun biçim gelir: ${preposition} ${long} (${nom}, ${caseName}).${short && short !== long ? ` Kısa biçim (${short}) edattan sonra kullanılmaz.` : ''}`,
       order: (dative: string, accusative: string, cluster: string) =>
         `İki kısa zamir yan yana gelince önce datif (kime: ${dative}), sonra akuzatif (neyi: ${accusative}) gelir: ${cluster}.`,
+      orderLi: (cluster: string) => `Soru eki li kümenin en başına gelir: ${cluster}.`,
+      secondPlace: (verb: string) => `Kısa zamirler cümlenin ikinci yerinde, ilk kelimenin (${verb}) hemen ardından durur; zarf sonra gelir.`,
     },
     vocative: {
       unchanged: (nom: string) => `Bu isim hitapta değişmez: ${nom}. Nötr isimler ve -a ile biten eriller (deda) böyledir.`,

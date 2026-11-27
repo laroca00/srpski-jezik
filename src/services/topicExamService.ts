@@ -7,9 +7,11 @@ import {
   alphabetExam,
   buildGenderQuestion,
   buildVerbTransform,
+  isPronounOrderQuestion,
   negationExamKey,
   negationExamKind,
   pronounExamKey,
+  pronounSentenceOrder,
   pronounTypeable,
   toNegativeTransform,
   toTrueFalse,
@@ -35,6 +37,7 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
   const t = getMessages(language);
   // Kiril sınavı boşluklu cümle kurmaz: harf, okuma, yazma, hata bulma doğrudan (alphabetExam).
   if (route === 'Alphabet') return alphabetExam(t).map((question) => ({ type: question.type, questions: [question] }));
+  const orderSentences = new Set<string>();
   const questions = assembleTopicExam(topicExamPool(route, t), {
     toStatement: (question) => toTrueFalse(question, t),
     explainErrorSpot: t.topicExam.errorSpotExplain,
@@ -46,7 +49,13 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
         ? (question) => toNegativeTransform(question, t)
         : undefined,
     // Kaynaşık gelecek ("___ sutra. (mi)") ipucu atılınca her kişiyle doğru olur.
-    spotable: route === 'Future' ? (question) => !question.contextSentence?.startsWith('___') : undefined,
+    // Zamirde sıra kalıbı hata bulmaya girmez: havuzun başındaki sıra kalıbı üretimde cümle kurmaya ayrılır (Ö5).
+    spotable:
+      route === 'Future'
+        ? (question) => !question.contextSentence?.startsWith('___')
+        : route === 'Pronouns'
+          ? (question) => !isPronounOrderQuestion(question)
+          : undefined,
     // Gelecekte yanlış cümle yanlış yardımcı fiille kurulur (ću, ćeš…); şimdiki zaman şıkkı doğru bir cümle verirdi.
     spotForms: route === 'Future' ? (question) => question.options.filter((option) => option.startsWith('ć')) : undefined,
     keyOf: topicExamKeyOf(route),
@@ -60,6 +69,8 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
           : undefined,
     // Cinsiyette tanıma konunun adını sorar: eril / dişil / nötr.
     toRecognition: route === 'Gender' ? (question) => buildGenderQuestion(question.word, t) : undefined,
+    // Zamirde sıra kalıbının üretimi öznesiz cümle kurmadır: "Daješ li mi ga?" (Ö5).
+    toSentenceOrder: route === 'Pronouns' ? (question) => pronounSentenceOrder(question, t, orderSentences) : undefined,
   });
   return questions.map((question) => ({ type: question.type, questions: [question] }));
 }

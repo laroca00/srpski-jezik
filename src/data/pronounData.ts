@@ -219,6 +219,38 @@ export const ORDER_FRAMES: PronounOrderFrame[] = [
   { sentence: 'Poklon? Kupujem ___ danas.', exclude: FIRST },
 ];
 
+/**
+ * Konu sınavında klitik sırası için cümle kurma (`sentence_order`, Ö5). Kalıplar
+ * ÖZNESİZ ve tek sıralı: ilk kelime fiil (kutucukta büyük harfle başlangıcı verir),
+ * klitikler ikinci yerde sabit sırayla (li → datif → akuzatif), varsa zarf en sonda.
+ * "Mama mu ga daje sutra." bilerek yok: "Mama mu ga sutra daje" de doğru olurdu.
+ * Kümeyi `utils/pronouns.orderSentence` kuraldan kurar; burada yalnız fiil, alıcı,
+ * li ve zarf yazılır. Bağlam "poklon" (eril, akuzatif kısası ga); çeviri parantezle söyler.
+ */
+export interface PronounOrderSentence {
+  /** Cümlenin ilk kelimesi, şimdiki zaman: Dajem, Daješ, Kupujemo… */
+  verb: string;
+  /** Soru mu: "li" fiilin hemen ardından, kümenin başında. */
+  question: boolean;
+  /** Alıcı (datif kısası). */
+  recipient: PronounId;
+  /** Cümle sonundaki zarf (sutra, danas) ya da yok. */
+  tail?: string;
+  turkish: string;
+  english: string;
+}
+
+export const ORDER_SENTENCES: PronounOrderSentence[] = [
+  { verb: 'Daješ', question: true, recipient: 'ja', turkish: '(Hediye) Onu bana veriyor musun?', english: '(The present) Are you giving it to me?' },
+  { verb: 'Dajem', question: false, recipient: 'ti', tail: 'sutra', turkish: '(Hediye) Onu sana yarın veriyorum.', english: '(The present) I am giving it to you tomorrow.' },
+  { verb: 'Kupujem', question: false, recipient: 'on', tail: 'danas', turkish: '(Hediye) Onu ona bugün alıyorum.', english: '(The present) I am buying it for him today.' },
+  { verb: 'Dajem', question: false, recipient: 'ona', tail: 'danas', turkish: '(Hediye) Onu ona bugün veriyorum.', english: '(The present) I am giving it to her today.' },
+  { verb: 'Kupuješ', question: true, recipient: 'mi', turkish: '(Hediye) Onu bize alıyor musun?', english: '(The present) Are you buying it for us?' },
+  { verb: 'Dajemo', question: false, recipient: 'vi', tail: 'sutra', turkish: '(Hediye) Onu size yarın veriyoruz.', english: '(The present) We are giving it to you tomorrow.' },
+  { verb: 'Kupujemo', question: false, recipient: 'oni', tail: 'danas', turkish: '(Hediye) Onu onlara bugün alıyoruz.', english: '(The present) We are buying it for them today.' },
+  { verb: 'Daješ', question: true, recipient: 'on', tail: 'sutra', turkish: '(Hediye) Onu ona yarın mı veriyorsun?', english: '(The present) Are you giving it to him tomorrow?' },
+];
+
 /** Sorularda kullanılan zamirler: ono ve one, on ve oni ile aynı biçimleri tekrar sorar. */
 export const ASKED_PRONOUN_IDS: PronounId[] = ['ja', 'ti', 'on', 'ona', 'mi', 'vi', 'oni'];
 

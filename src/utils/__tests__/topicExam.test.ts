@@ -68,6 +68,8 @@ describe('konu sınavı (Ö1)', () => {
         if (question.examSkill === 'context') expect([question.hideCase, question.options.length > 1]).toEqual([true, true]);
         // Kiril sınavında yazma şıklı (script_write): telefonda Kiril klavye beklenmez.
         if (question.examSkill === 'production' && route === 'Alphabet') expect(question.type).toBe('script_write');
+        // Zamir sınavında sıra kalıbının üretimi cümle kurma (kutucuklu, Ö5).
+        else if (question.examSkill === 'production' && route === 'Pronouns' && question.type === 'sentence_order') expect(question.options.length).toBeGreaterThanOrEqual(3);
         else if (question.examSkill === 'production') expect([question.typed, question.options]).toEqual([true, []]);
         if (question.examSkill === 'statement') expect(question.type).toBe('true_false');
         if (question.examSkill === 'error_spot') expect(question.type).toBe('error_spot');
