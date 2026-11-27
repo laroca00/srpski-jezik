@@ -283,7 +283,8 @@ export const tr = {
       order: (dative: string, accusative: string, cluster: string) =>
         `İki kısa zamir yan yana gelince önce datif (kime: ${dative}), sonra akuzatif (neyi: ${accusative}) gelir: ${cluster}.`,
       orderLi: (cluster: string) => `Soru eki li kümenin en başına gelir: ${cluster}.`,
-      secondPlace: (verb: string) => `Kısa zamirler cümlenin ikinci yerinde, ilk kelimenin (${verb}) hemen ardından durur; zarf sonra gelir.`,
+      secondPlace: (verb: string, adverb: boolean) =>
+        `Kısa zamirler cümlenin ikinci yerinde, ilk kelimenin (${verb}) hemen ardından durur${adverb ? '; zarf onlardan sonra gelir' : ''}.`,
     },
     vocative: {
       unchanged: (nom: string) => `Bu isim hitapta değişmez: ${nom}. Nötr isimler ve -a ile biten eriller (deda) böyledir.`,

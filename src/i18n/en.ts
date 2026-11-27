@@ -271,7 +271,8 @@ export const en: Messages = {
       order: (dative: string, accusative: string, cluster: string) =>
         `When two short pronouns meet, the dative (to whom: ${dative}) comes first, then the accusative (what: ${accusative}): ${cluster}.`,
       orderLi: (cluster: string) => `The question word li goes at the very start of the cluster: ${cluster}.`,
-      secondPlace: (verb: string) => `Short pronouns sit in second place, right after the first word (${verb}); an adverb comes after them.`,
+      secondPlace: (verb: string, adverb: boolean) =>
+        `Short pronouns sit in second place, right after the first word (${verb})${adverb ? '; the adverb comes after them' : ''}.`,
     },
     vocative: {
       unchanged: (nom: string) => `This noun doesn’t change when you call someone: ${nom}. Neuter nouns and masculine nouns in -a (deda) work like this.`,

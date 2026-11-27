@@ -206,7 +206,7 @@ export function explainOrderSentence(t: Messages, entry: PronounOrderSentence): 
   return [
     copy.order(dative, it, giveItCluster(entry.recipient)),
     ...(entry.question ? [copy.orderLi(`li ${giveItCluster(entry.recipient)}`)] : []),
-    copy.secondPlace(entry.verb),
+    copy.secondPlace(entry.verb, entry.tail !== undefined),
   ].join(' ');
 }
 

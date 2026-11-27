@@ -16,6 +16,7 @@ import {
   giveItCluster,
   giveItDistractors,
   joinClitics,
+  explainOrderSentence,
   orderSentence,
   pronounAsWord,
   pronounDistractors,
@@ -184,6 +185,16 @@ describe('klitik sırası', () => {
       'Kupujemo im ga danas.',
       'Daješ li mu ga sutra?',
     ]);
+  });
+
+  it('cümle kurma açıklaması: li yalnız soruda, zarf notu yalnız zarflı cümlede', () => {
+    const en = getMessages('en');
+    expect(explainOrderSentence(en, ORDER_SENTENCES[0])).toBe(
+      'When two short pronouns meet, the dative (to whom: mi) comes first, then the accusative (what: ga): mi ga. The question word li goes at the very start of the cluster: li mi ga. Short pronouns sit in second place, right after the first word (Daješ).',
+    );
+    expect(explainOrderSentence(en, ORDER_SENTENCES[1])).toBe(
+      'When two short pronouns meet, the dative (to whom: ti) comes first, then the accusative (what: ga): ti ga. Short pronouns sit in second place, right after the first word (Dajem); the adverb comes after them.',
+    );
   });
 
   it('cümle kurma kalıpları öznesiz ve iki dilde çevirili', () => {
