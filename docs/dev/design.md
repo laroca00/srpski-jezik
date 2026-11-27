@@ -156,3 +156,9 @@ Fiil sayfasının dilbilgisi kartında, geçmiş zaman satırının altında "G�
 Sahip kendi seçtiği bir referans ekranın (shadcn tarzı nötr gösterge paneli) renklerini istedi; değerler görüntüden piksel örneklenerek alındı. Zemin #0A0A0A, kart #171717, kart içi yüzey/chip #212121, kontrol kenarlığı / ayırıcı #2E2E2E, güçlü kenarlık #424242, eşik #262626, metin #FAFAFA / #A1A1A1, placeholder #737373, marka yeşili #00BC7D (yumuşak zemin %10), hata #FF6467. 27 Kasım denemesinden farkı: yeşil seçili dolgular duruyor, kilim vurgu renkleri (kırmızı, çivit, mürdüm, sarı) değişmedi. Açık tema dokunulmadı.
 
 Kenarlık kuralı (referanstaki gibi): sayfa zeminindeki kartın dış çizgisi `border.card` ile çizilir; koyu temada şeffaf, kart zeminden yalnızca tonuyla ayrılır. Kart içindeki chip, kutu, şık gibi kontroller `border.default` / `border.strong` ile 1 px çizgili kalır. Yeni bir kart yazarken dış çizgi için `border.default` değil `border.card` kullanılır.
+
+## Sekme çubuğu: kaydırınca küçülür, Android'de gerçek cam (28 Kasım)
+
+Instagram / iOS 26 gibi: aşağı kaydırınca kapsül %72 genişliğe ve 50 px yüksekliğe iner, etiketler söner, yalnızca ikonlar kalır; yukarı kaydırınca, sayfanın tepesine dönünce, sekme değişince ya da küçük çubukta aktif sekmeye dokununca açılır. Değer `TabBarScrollContext`'te tek bir shared value; ekranlar `TabScrollView` (Animated.ScrollView) ile sürer. Şimdilik dört ana sekme ekranı ve `SettingsPage` bağlı; yeni uzun sekme ekranı `ScrollView` yerine `TabScrollView` kullanır. "Hareketi azalt"ta çubuk küçülmez.
+
+Cam: Android 12+'da expo-blur `dimezisBlurViewSdk31Plus` ile gerçek bulanıklık. Bulanıklık yalnızca bir `BlurTargetView`'ın içeriğini görür; her sekme yığını kendi hedefine sarılı (`BottomTabNavigator`), çubuk aktif sekmeninkini kullanır. Dolgu %42-48 saydam, kenar açık bir çizgi, dışında ince koyu hat (`glass.outline`). Android 11 ve altında eskisi gibi opak dolgu.

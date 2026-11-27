@@ -1,5 +1,6 @@
+import { TabScrollView } from '@components/layout/TabScrollView';
 import { useEffect, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -63,7 +64,7 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView
+      <TabScrollView
         contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}
         showsVerticalScrollIndicator={false}
       >
@@ -203,7 +204,7 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
         <View style={styles.noteRow}>
           <Text style={styles.note}>{copy.curriculumNote}</Text>
         </View>
-      </ScrollView>
+      </TabScrollView>
     </SafeAreaView>
   );
 }

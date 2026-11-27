@@ -171,11 +171,14 @@ function buildColors(palette: Palette, isDark: boolean) {
      * `highlight` camın üst kenarındaki ince ışık çizgisi.
      */
     glass: {
-      fill: isDark ? 'rgba(23, 23, 23, 0.55)' : 'rgba(255, 255, 255, 0.62)',
+      fill: isDark ? 'rgba(23, 23, 23, 0.42)' : 'rgba(255, 255, 255, 0.48)',
       fillAndroid: isDark ? 'rgba(23, 23, 23, 0.97)' : 'rgba(255, 255, 255, 0.97)',
       fillOpaque: palette.surface,
-      border: isDark ? 'rgba(250, 250, 250, 0.10)' : 'rgba(20, 23, 43, 0.08)',
-      highlight: isDark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(255, 255, 255, 0.85)',
+      // Camın kenarı: içerikten ayrılan ince, aydınlık bir çizgi (malzemenin kalınlığı).
+      border: isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.9)',
+      highlight: isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 1)',
+      /** Açık zeminde camın dış hattı: beyaz kenar beyaz içerikte kaybolmasın. */
+      outline: isDark ? 'rgba(0, 0, 0, 0.5)' : 'rgba(20, 23, 43, 0.10)',
     },
   } as const;
 }

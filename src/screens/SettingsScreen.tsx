@@ -1,5 +1,6 @@
+import { TabScrollView } from '@components/layout/TabScrollView';
 import { useCallback, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -72,7 +73,7 @@ export function SettingsScreen({ navigation }: SettingsStackScreenProps<'Setting
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]} showsVerticalScrollIndicator={false}>
+      <TabScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]} showsVerticalScrollIndicator={false}>
         <ScriptText style={[textStyles.heading1, styles.title]}>{copy.title}</ScriptText>
 
         <ListGroup>
@@ -136,7 +137,7 @@ export function SettingsScreen({ navigation }: SettingsStackScreenProps<'Setting
             onPress={() => navigation.navigate('SettingsPrivacy')}
           />
         </ListGroup>
-      </ScrollView>
+      </TabScrollView>
     </SafeAreaView>
   );
 }

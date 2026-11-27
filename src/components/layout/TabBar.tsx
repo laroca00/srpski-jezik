@@ -1,10 +1,20 @@
-import { useEffect, useState } from 'react';
-import { Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
+import { useEffect } from 'react';
+import { Pressable, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { GlassSurface } from '@components/common/GlassSurface';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
-import Animated, { Easing, cubicBezier, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  Extrapolation,
+  cubicBezier,
+  interpolate,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { COLLAPSE_TIMING, useTabBarScroll } from '@context/TabBarScrollContext';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { fontFamily, fontSize } from '@design/typography';
@@ -21,6 +31,11 @@ type IoniconName = keyof typeof Ionicons.glyphMap;
 const CAPSULE_HEIGHT = 64;
 const CAPSULE_GAP = spacing.sm;
 const CAPSULE_SIDE = spacing.md;
+/** Küçük hâl (aşağı kaydırınca): genişliğin oranı ve yükseklik. 4 × ~62 px sekme, 44 px dokunma alanının üstünde. */
+const COLLAPSED_WIDTH = 0.72;
+const COLLAPSED_HEIGHT = 50;
+/** Etiket satırının yüksekliği; küçülünce sıfıra iner, ikon ortaya oturur. */
+const LABEL_HEIGHT = 16;
 
 /**
  * Çubuğun kapladığı yükseklik (güvenli alan hariç): kapsül + altındaki boşluk.
@@ -70,38 +85,55 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const reduceMotion = useReducedMotion();
-  const [barWidth, setBarWidth] = useState(0);
-  const indicatorX = useSharedValue(0);
-
-  const tabWidth = barWidth / state.routes.length;
-  const targetX = tabWidth * state.index + (tabWidth - INDICATOR_WIDTH) / 2;
+  const { width: windowWidth } = useWindowDimensions();
+  const { collapse, target, blurTargets } = useTabBarScroll();
+  const indicatorIndex = useSharedValue(state.index);
+  const tabCount = state.routes.length;
+  const fullWidth = windowWidth - CAPSULE_SIDE * 2;
 
   useEffect(() => {
-    if (barWidth === 0) return;
-    // İlk ölçümde kaymadan yerine otursun; sonraki değişimlerde kayar.
-    indicatorX.set(reduceMotion || indicatorX.get() === 0 ? targetX : withTiming(targetX, SLIDE));
-  }, [barWidth, targetX, reduceMotion, indicatorX]);
+    indicatorIndex.set(reduceMotion ? state.index : withTiming(state.index, SLIDE));
+    // Yeni sekmede çubuk her zaman tam açılır: kullanıcı yerini görsün.
+    target.set(0);
+    collapse.set(reduceMotion ? 0 : withTiming(0, COLLAPSE_TIMING));
+  }, [state.index, reduceMotion, indicatorIndex, target, collapse]);
 
-  const indicatorStyle = useAnimatedStyle(() => ({ transform: [{ translateX: indicatorX.get() }] }));
+  // Küçülme: kapsül daralır ve alçalır, etiketler söner, ikonlar ortaya iner.
+  const capsuleStyle = useAnimatedStyle(() => {
+    const width = interpolate(collapse.get(), [0, 1], [fullWidth, fullWidth * COLLAPSED_WIDTH]);
+    return {
+      width,
+      height: interpolate(collapse.get(), [0, 1], [CAPSULE_HEIGHT, COLLAPSED_HEIGHT]),
+      left: (windowWidth - width) / 2,
+    };
+  });
+
+  const indicatorStyle = useAnimatedStyle(() => {
+    const width = interpolate(collapse.get(), [0, 1], [fullWidth, fullWidth * COLLAPSED_WIDTH]);
+    const tabWidth = width / tabCount;
+    return { transform: [{ translateX: tabWidth * indicatorIndex.get() + (tabWidth - INDICATOR_WIDTH) / 2 }] };
+  });
+
+  const labelStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(collapse.get(), [0, 0.5], [1, 0], Extrapolation.CLAMP),
+    height: interpolate(collapse.get(), [0, 1], [LABEL_HEIGHT, 0]),
+  }));
 
   const nestedRoute = getFocusedRouteNameFromRoute(state.routes[state.index]);
   if (nestedRoute && FULLSCREEN_ROUTES.has(nestedRoute)) return null;
 
-  const onLayout = (event: LayoutChangeEvent) => setBarWidth(event.nativeEvent.layout.width);
-
   return (
-    <View style={[styles.capsule, { bottom: insets.bottom + CAPSULE_GAP }]} onLayout={onLayout}>
+    <Animated.View style={[styles.capsule, { bottom: insets.bottom + CAPSULE_GAP }, capsuleStyle]}>
+      <View style={styles.outline} pointerEvents="none" />
       <View style={styles.glass} pointerEvents="none">
-        <GlassSurface />
+        <GlassSurface blurTarget={blurTargets[state.index]} />
         <View style={styles.highlight} />
       </View>
 
-      {barWidth > 0 && (
-        <Animated.View style={[styles.indicator, indicatorStyle]} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <View style={[styles.indicatorBar, { backgroundColor: colors.brand.primary }]} />
-          <IndicatorDiamond outer={colors.brand.primary} inner={colors.brand.secondary} />
-        </Animated.View>
-      )}
+      <Animated.View style={[styles.indicator, indicatorStyle]} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <View style={[styles.indicatorBar, { backgroundColor: colors.brand.primary }]} />
+        <IndicatorDiamond outer={colors.brand.primary} inner={colors.brand.secondary} />
+      </Animated.View>
 
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;
@@ -113,6 +145,10 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
           if (!isFocused && !event.defaultPrevented) {
             tapFeedback();
             navigation.navigate(route.name);
+          } else if (isFocused && target.get() === 1) {
+            // Küçük çubukta aktif sekmeye dokunmak çubuğu açar.
+            target.set(0);
+            collapse.set(withTiming(0, COLLAPSE_TIMING));
           }
         };
 
@@ -131,13 +167,15 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
                 <Animated.View style={[styles.iconWrap, pressed && styles.iconPressed]}>
                   <Ionicons name={isFocused ? icon.active : icon.inactive} size={24} color={isFocused ? colors.brand.primary : colors.text.secondary} />
                 </Animated.View>
-                <Text style={[styles.label, isFocused && styles.labelActive]}>{t.nav.tabs[routeName]}</Text>
+                <Animated.Text numberOfLines={1} style={[styles.label, isFocused && styles.labelActive, labelStyle]}>
+                  {t.nav.tabs[routeName]}
+                </Animated.Text>
               </>
             )}
           </Pressable>
         );
       })}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -172,10 +210,19 @@ function createStyles(colors: Colors) {
   return {
     capsule: {
       position: 'absolute' as const,
-      left: CAPSULE_SIDE,
-      right: CAPSULE_SIDE,
       height: CAPSULE_HEIGHT,
       flexDirection: 'row' as const,
+    },
+    // Camın dışındaki ince koyu hat: açık kenar açık içerikte de seçilsin.
+    outline: {
+      position: 'absolute' as const,
+      top: -1,
+      left: -1,
+      right: -1,
+      bottom: -1,
+      borderRadius: radius.full,
+      borderWidth: 1,
+      borderColor: colors.glass.outline,
     },
     glass: {
       position: 'absolute' as const,
@@ -202,7 +249,7 @@ function createStyles(colors: Colors) {
       transitionTimingFunction: cubicBezier(0.23, 1, 0.32, 1),
     },
     iconPressed: { transform: [{ scale: 0.9 }] },
-    label: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.secondary },
+    label: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, lineHeight: LABEL_HEIGHT, color: colors.text.secondary },
     labelActive: { fontFamily: fontFamily.bold, color: colors.brand.primary },
   };
 }
