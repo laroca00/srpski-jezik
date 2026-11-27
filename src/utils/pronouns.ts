@@ -135,7 +135,15 @@ export function pronounDistractors(id: PronounId, frame: Pick<PronounFrame, 'cas
           ...others.map((forms) => forms.long),
           pronoun.nominative,
         ];
-  return [...new Set(candidates)].filter((option) => !banned.has(option));
+  // Başka bir zamirin aynı yerdeki doğru biçimi şık olmaz: "mi" (biz) sorusunda yalın "mi"
+  // şıkkı "Oni mi pomažu." kurar, o da doğru bir cümle ("bana yardım ediyorlar"; Ö5'te görüldü).
+  const validHere = new Set(
+    PRONOUNS.flatMap((item) => {
+      const forms = item.forms[frame.case];
+      return frame.form === 'short' ? [forms.short ?? '', forms.long] : [forms.long];
+    }),
+  );
+  return [...new Set(candidates)].filter((option) => !banned.has(option) && !validHere.has(option));
 }
 
 /** Soru motoruna giden zamir kaydı (`letter_` gibi sahte kimlik: istatistik ve tekrar kaydına yazılmaz). */

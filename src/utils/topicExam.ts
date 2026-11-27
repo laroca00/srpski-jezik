@@ -24,6 +24,8 @@ export const TOPIC_EXAM_ROUTES = [
   'Adjective',
   'AdjectivePlural',
   'Gender',
+  'Pronouns',
+  'Numbers',
 ] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 
@@ -80,7 +82,8 @@ export const SHORT_EXAM_PLAN: TopicExamPlan = {
  * ("Ja čekam autobus." → "Ja ___ autobus." = ne čekam).
  */
 export function topicExamPlan(route: TopicExamRoute): TopicExamPlan {
-  if (route === 'PluralCases' || route === 'AdjectivePlural') return SHORT_EXAM_PLAN;
+  // Zamirde birim kalıp (21 kalıp): 20 soru + hata bulma dolguları 23 birim isterdi (Ö5).
+  if (route === 'PluralCases' || route === 'AdjectivePlural' || route === 'Pronouns') return SHORT_EXAM_PLAN;
   return isVerbExamRoute(route) || route === 'Negation' ? VERB_EXAM_PLAN : TOPIC_EXAM_PLAN;
 }
 

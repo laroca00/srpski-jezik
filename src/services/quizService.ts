@@ -1841,6 +1841,8 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     Adjective: (word) => buildAdjectiveQuestion(word, t),
     AdjectivePlural: () => null,
     Gender: (word) => buildGenderPronounQuestion(word, t),
+    Pronouns: () => null,
+    Numbers: () => null,
   };
   if (isVerbExamRoute(route)) return verbExamPool(route, t);
   if (route === 'Plural' || route === 'PluralCases') return pluralExamPool(route === 'Plural' ? PLURAL_FRAMES : PLURAL_OBLIQUE_FRAMES, t);
@@ -1851,6 +1853,8 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
       .filter((question): question is QuizQuestion => question !== null);
   }
   if (route === 'Negation') return negationExamPool(t);
+  if (route === 'Pronouns') return pronounExamPool(t);
+  if (route === 'Numbers') return countExamPool(t);
   // Sıfat + isim öbekleri kelimeden değil elle yazılmış öbek listesinden kurulur.
   if (route === 'CaseAgreement') {
     return shuffle(AGREEMENT_ITEMS)
@@ -2863,4 +2867,101 @@ function pluralExamPool(frames: readonly PluralFrame[], t: Messages): QuizQuesti
   return shuffle(frames.flatMap((frame) => frame.ids.map((id) => ({ frame, id }))))
     .map(({ frame, id }) => buildPluralQuestion(frame, id, t, examPluralDistractors))
     .filter((question): question is QuizQuestion => question !== null);
+}
+
+// ---------------------------------------------------------------------------
+// Zamir ve sayı konu sınavları (Ö5)
+// ---------------------------------------------------------------------------
+
+/**
+ * Zamir sınavında birim kalıp cümlesidir: "Volim ___." bir kez (te, ga ya da vas ile).
+ * Yedi zamir ve 21 kalıp var; birim zamir olsaydı sınav yedi soruda tükenirdi.
+ */
+export const pronounExamKey = (question: QuizQuestion) => question.contextSentence ?? question.word.id;
+
+const PRONOUN_LONG_BY_SENTENCE = new Map(PRONOUN_LONG_FRAMES.map((frame) => [frame.sentence, frame]));
+const PRONOUN_ORDER_SENTENCES = new Set(PRONOUN_ORDER_FRAMES.map((frame) => frame.sentence));
+
+/**
+ * Zamir sınavında yazdırılabilir mi (üretim). Kısa kalıpta hayır: "Volim ___." boşluğuna
+ * vurgulu "tebe" de doğru olur (şıklı soruda o biçim bilerek yok). Edattan sonra akuzatifte
+ * hayır: "za me" eski ama geçerli. "sa mnom" da hayır: "sa mnome" de standart. Sıra
+ * kalıbında evet: "ti ga" tek doğru sıra.
+ */
+export function pronounTypeable(question: QuizQuestion): boolean {
+  const sentence = question.contextSentence ?? '';
+  if (PRONOUN_ORDER_SENTENCES.has(sentence)) return true;
+  const frame = PRONOUN_LONG_BY_SENTENCE.get(sentence);
+  if (!frame || frame.case === 'accusative') return false;
+  return !(frame.case === 'instrumental' && question.word.id === 'pronoun_ja');
+}
+
+/**
+ * Havuz: her kalıp bir kez önde, zamiri o ana kadar en az kullanılan izinli zamir
+ * (eşitlikte rastgele); ardından kalıpların öteki zamirleri yedek olarak. Kısa, uzun ve
+ * sıra kalıpları karışık, böylece sınavın her becerisinde üçü de çıkabilir.
+ */
+function pronounExamPool(t: Messages): QuizQuestion[] {
+  type Entry = { sentence: string; exclude: PronounId[]; build: (id: PronounId) => QuizQuestion | null };
+  const entries: Entry[] = shuffle([
+    ...PRONOUN_SHORT_FRAMES.map((frame) => ({ ...frame, build: (id: PronounId) => buildPronounQuestion(id, frame, t) })),
+    ...PRONOUN_LONG_FRAMES.map((frame) => ({ ...frame, build: (id: PronounId) => buildPronounQuestion(id, frame, t) })),
+    ...PRONOUN_ORDER_FRAMES.map((frame) => ({ ...frame, build: (id: PronounId) => buildPronounOrderQuestion(id, frame, t) })),
+  ]);
+  const usage = new Map<PronounId, number>(ASKED_PRONOUN_IDS.map((id) => [id, 0]));
+  const first: QuizQuestion[] = [];
+  const spare: QuizQuestion[] = [];
+  for (const entry of entries) {
+    const allowed = shuffle(ASKED_PRONOUN_IDS.filter((id) => canAskInFrame(id, entry)));
+    allowed.sort((a, b) => (usage.get(a) ?? 0) - (usage.get(b) ?? 0));
+    let placed = false;
+    for (const id of allowed) {
+      const question = entry.build(id);
+      if (!question) continue;
+      if (placed) spare.push(question);
+      else {
+        first.push(question);
+        usage.set(id, (usage.get(id) ?? 0) + 1);
+        placed = true;
+      }
+    }
+  }
+  return [...first, ...shuffle(spare)];
+}
+
+const isTeenCount = (n: number) => n % 100 >= 11 && n % 100 <= 14;
+
+/**
+ * Sayı sınavı havuzu: isim başına bir (kalıp, sayı); biçimler sırayla dönüşür
+ * (5+, 2-4, 5+, 2-4, 1) ki sınavın her becerisinde çoğul genitif de 2-4 de çıksın.
+ * Başta bir fiyat (dinar / evro) ve bir 11-14 tuzağı.
+ */
+function countExamPool(t: Messages): QuizQuestion[] {
+  const triples = shuffle(
+    COUNT_FRAMES.flatMap((frame) => frame.ids.flatMap((id) => frame.numbers.map((n) => ({ frame, id, n })))),
+  );
+  const usedIds = new Set<string>();
+  const out: QuizQuestion[] = [];
+  const takeFirst = (match: (triple: (typeof triples)[number]) => boolean): boolean => {
+    for (const triple of triples) {
+      if (usedIds.has(triple.id) || !match(triple)) continue;
+      const question = buildCountQuestion(triple.frame, triple.id, triple.n, t);
+      if (!question) continue;
+      usedIds.add(triple.id);
+      out.push(question);
+      return true;
+    }
+    return false;
+  };
+  takeFirst(({ frame }) => frame.key.startsWith('price_'));
+  takeFirst(({ n }) => isTeenCount(n));
+  const cycle: CountForm[] = ['genitive_plural', 'paucal', 'genitive_plural', 'paucal', 'nominative'];
+  for (let step = 0; ; step++) {
+    const before = out.length;
+    // Sıradaki biçim tükendiyse öteki biçimlerden biri: havuz yine de bütün isimleri dener.
+    const form = cycle[step % cycle.length];
+    if (!takeFirst(({ n }) => countForm(n) === form) && !takeFirst(() => true)) break;
+    if (out.length === before) break;
+  }
+  return out;
 }

@@ -348,3 +348,16 @@ Kararlar:
 - Doğallık: "On je ovde." cansız isim için Sırpçada "Ovde je." ya da "Evo ga." kadar doğal değil ama dilbilgisel ve öğretim kalıbı olarak yaygın; zamir konunun ta kendisi. Sabah dil denetimi bakabilir.
 - Geri bildirimde çözüm Sırpça sayılır (`isSerbianAnswer(type, contextSentence)`): cümleli cinsiyet sorusunun cevabı zamir, Kiril tercihinde çevrilir; cümlesiz sorunun cevabı etiket, çevrilmez.
 
+
+### Zamir ve sayı sınavı (Ö5 ilk adım, 27 Kasım 04:00 turu)
+
+**Zamirler (`Pronouns`), kısa sınav (15).** Havuz kalıp × zamir (`pronounExamPool`): 9 kısa, 9 uzun, 3 sıra kalıbı, yedi zamir. Birim **kalıp cümlesi** (`pronounExamKey`): birim zamir olsaydı sınav yedi soruda tükenirdi; 21 kalıp 20 soru + 3 hata bulma dolgusunu karşılamadığı için kısa plan. Her kalıbın öndeki zamiri o ana kadar en az kullanılan izinli zamir, böylece bir sınavda en az beş farklı zamir.
+
+Kararlar:
+- **Yazma yalnız tek doğru cevaplı kalıpta** (`pronounTypeable`): edattan sonra (kod nje, sa njom, o tebi, prema vama) ve sıra kalıbı ("ti ga"). Kısa kalıp yazdırılmaz: "Volim ___." boşluğuna vurgulu "tebe" de doğru. Edattan sonra akuzatif yazdırılmaz ("za me" eski ama geçerli); "sa mnom" yazdırılmaz ("sa mnome" de standart, yazım alternatif kabul etmiyor).
+- **Başka zamirin doğru biçimi şık olmaz** (`pronounDistractors`, bütün zamir sorularında): "mi" (biz) sorusunda yalın "mi" şıkkı "Oni mi pomažu." kuruyordu; bu doğru bir cümle (bana yardım ediyorlar), sınav onu "yanlış" sayıyordu. Sonuç: "mi" kısa datif kalıplarında artık sorulmuyor (geriye tek yanlış biçim "nas" kalıyor). Konu testinde de geçerli.
+- Talimat "zamirin hangi biçimi" (`pronounBlind`, `pronounTyping`, sıra için `pronounOrderTyping`); eski "ismin" demesi yanlıştı.
+
+**Sayı + isim (`Numbers`), 20 soru.** Havuz isim başına bir (kalıp, sayı) üçlüsü (`countExamPool`), biçimler sırayla dönüşür (5+, 2-4, 5+, 2-4, 1); başta bir fiyat (dinar / evro) ve bir 11-14 tuzağı, ikisi de her sınavda çıkıyor (genellikle hata bulma hedefi ve dolgusu olarak). Her sınavda üç biçim de cevap olarak geçer. Kalıplar konu testinin kalıpları (akuzatif kalıbında 1 yok, bkz. countData).
+
+Kalan: Kiril alfabesi sınavı (okuma ve yazma); harf ve kelime soruları hâl sorusu değil, plan ve beceri eşlemesi ayrı düşünülmeli.

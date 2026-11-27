@@ -522,6 +522,7 @@ export const en: Messages = {
     pastTense: 'Choose the past tense form that agrees with the subject',
     accusative: 'Choose the object form (accusative) of the noun',
     caseBlind: 'Complete the sentence: which form of the noun?',
+    pronounBlind: 'Complete the sentence: which form of the pronoun?',
     verbBlind: 'Complete the sentence: which form of the verb?',
     adjectiveBlind: 'Complete it: which form of the adjective?',
     transform: {
@@ -569,7 +570,10 @@ export const en: Messages = {
     adjectiveTyping: 'Type the right form of the adjective',
     genderTyping: 'Type the pronoun: on, ona or ono',
     caseTyping: 'Type the right form of the noun',
+    pronounTyping: 'Type the right form of the pronoun',
+    pronounOrderTyping: 'Type the two short pronouns in the right order',
     phraseTyping: 'Type the phrase in the right form',
+    pronounTypingA11y: (pronoun: string, prompt: string) => `Type the right form of the pronoun ${pronoun}: ${prompt.replace('___', 'blank')}`,
     caseTypingA11y: (noun: string, prompt: string) => `Type the right form of ${noun}: ${prompt.replace('___', 'blank')}`,
     conjugationTypingA11y: (verb: string, prompt: string) => `Conjugate ${verb}: ${prompt.replace('___', 'blank')}`,
     insertLetter: (letter: string) => `Insert the letter ${letter}`,

@@ -3,7 +3,17 @@ import type { AppLanguage } from '@/types/profile';
 import { getMessages } from '@/i18n';
 import { assembleTopicExam, examBreakdown, isVerbExamRoute, topicExamPlan, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
 import { getDatabase, toDate } from './databaseService';
-import { buildGenderQuestion, buildVerbTransform, negationExamKey, negationExamKind, toNegativeTransform, toTrueFalse, topicExamPool } from './quizService';
+import {
+  buildGenderQuestion,
+  buildVerbTransform,
+  negationExamKey,
+  negationExamKind,
+  pronounExamKey,
+  pronounTypeable,
+  toNegativeTransform,
+  toTrueFalse,
+  topicExamPool,
+} from './quizService';
 
 /** Quiz geçmişinde ve oturumda konu sınavının kimliği: `topic_exam:Accusative`. */
 export const TOPIC_EXAM_ID_PREFIX = 'topic_exam:';
@@ -12,6 +22,8 @@ export const topicExamQuizId = (route: TopicExamRoute) => `${TOPIC_EXAM_ID_PREFI
 /** Sınavda bir kez geçebilecek birim: kelime; olumsuzlukta fiil + kalıp türü, çoğul sıfatta çift. */
 export function topicExamKeyOf(route: TopicExamRoute): (question: QuizQuestion) => string {
   if (route === 'Negation') return negationExamKey;
+  // Zamirde birim kalıp: "Volim ___." bir kez (Ö5).
+  if (route === 'Pronouns') return pronounExamKey;
   // Çoğul sıfatta birim elle yazılmış çift (kalıp cümlesi): "nov" hem "novi telefoni" hem "nove knjige"de.
   if (route === 'AdjectivePlural') return (question) => question.contextSentence ?? question.word.id;
   return (question) => question.word.id;
@@ -36,7 +48,13 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
     spotForms: route === 'Future' ? (question) => question.options.filter((option) => option.startsWith('ć')) : undefined,
     keyOf: topicExamKeyOf(route),
     // Soru kalıbını yazdırmak iki doğru verir (Govorite li / Da li govorite); yalnız olumsuz biçim yazılır.
-    typeable: route === 'Negation' ? (question) => negationExamKind(question) === 'negative' : undefined,
+    // Zamirde kısa kalıp yazdırılmaz: "Volim tebe" de doğru (pronounTypeable).
+    typeable:
+      route === 'Negation'
+        ? (question) => negationExamKind(question) === 'negative'
+        : route === 'Pronouns'
+          ? pronounTypeable
+          : undefined,
     // Cinsiyette tanıma konunun adını sorar: eril / dişil / nötr.
     toRecognition: route === 'Gender' ? (question) => buildGenderQuestion(question.word, t) : undefined,
   });

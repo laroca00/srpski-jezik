@@ -33,7 +33,7 @@ describe('konu sınavı (Ö1)', () => {
 
     it('plandaki sayıda soru, beceri başına plan kadar', () => {
       expect(exam).toHaveLength(topicExamLength(route));
-      expect(topicExamLength(route)).toBe(route === 'PluralCases' || route === 'AdjectivePlural' ? 15 : 20);
+      expect(topicExamLength(route)).toBe(route === 'PluralCases' || route === 'AdjectivePlural' || route === 'Pronouns' ? 15 : 20);
       for (const skill of TOPIC_EXAM_SKILL_ORDER) {
         expect([skill, exam.filter((question) => question.examSkill === skill).length]).toEqual([skill, topicExamPlan(route)[skill]]);
       }
@@ -53,7 +53,8 @@ describe('konu sınavı (Ö1)', () => {
       // Tek üretim nadir tekrarı kaçırıyordu (26 Kasım: CaseAgreement'ta aynı isim iki öbekte).
       // Olumsuzlukta birim fiil + kalıp türü: biti "nisam" ve "Jesi li"de ayrı geçer (aşağıda ayrı test).
       // Çoğul sıfatta birim elle yazılmış çift; bir sıfat birkaç çiftte geçer (aşağıda ayrı test).
-      if (route === 'Negation' || route === 'AdjectivePlural') return;
+      // Zamirde birim kalıp; aynı zamir birkaç kalıpta geçer (pronounCountExam.test.ts).
+      if (route === 'Negation' || route === 'AdjectivePlural' || route === 'Pronouns') return;
       for (let run = 0; run < 40; run++) {
         const questions = run === 0 ? exam : flat(route);
         const ids = questions.map((question) => question.word.id);

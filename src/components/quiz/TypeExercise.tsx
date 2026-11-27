@@ -51,7 +51,12 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
   const isConjugation = question.type === 'conjugation_typing' || question.typed === true;
   const instruction = isDictation
     ? t.exercise.dictation
-    : isCase
+    : isCase && question.type === 'pronoun'
+      ? // Zamir sınavında (Ö5) sıra kalıbı iki kısa zamir yazdırır: "ti ga".
+        question.correctAnswer.includes(' ')
+        ? t.exercise.pronounOrderTyping
+        : t.exercise.pronounTyping
+      : isCase
       ? // Öbek cevapta (sıfat + isim, Ö2) sıfat da çekilir: "ismin" demek yanıltırdı.
         question.correctAnswer.includes(' ')
         ? t.exercise.phraseTyping
@@ -119,7 +124,9 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
           isDictation
             ? t.exercise.dictationA11y
             : isConjugation
-              ? isCase
+              ? isCase && question.type === 'pronoun'
+                ? t.exercise.pronounTypingA11y(question.word.serbian, question.contextSentence ?? '')
+                : isCase
                 ? t.exercise.caseTypingA11y(question.word.serbian, question.contextSentence ?? '')
                 : t.exercise.conjugationTypingA11y(question.word.serbian, question.contextSentence ?? '')
               : t.exercise.typingA11y(meaning(question.word))

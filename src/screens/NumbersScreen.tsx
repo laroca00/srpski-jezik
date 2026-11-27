@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { CaseSection, CaseSentenceRow } from '@components/grammar/CaseParts';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
@@ -100,6 +101,8 @@ export function NumbersScreen(_props: LessonsStackScreenProps<'Numbers'>) {
         </CaseSection>
 
         <GrammarTestButton route="Numbers" />
+
+        <TopicExamButton route="Numbers" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

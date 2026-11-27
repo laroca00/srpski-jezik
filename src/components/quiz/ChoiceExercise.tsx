@@ -138,7 +138,9 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
                 ? copy.verbBlind
                 : question.type === 'adjective'
                   ? copy.adjectiveBlind
-                  : copy.caseBlind
+                  : question.type === 'pronoun'
+                    ? copy.pronounBlind
+                    : copy.caseBlind
               : question.type === 'past_tense'
               ? copy.pastTense
               : question.type === 'accusative'

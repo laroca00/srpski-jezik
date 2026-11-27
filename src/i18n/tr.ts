@@ -535,6 +535,7 @@ export const tr = {
     pastTense: 'Özneye uyan geçmiş zaman biçimini seç',
     accusative: 'İsmin nesne hâlini (akuzatif) seç',
     caseBlind: 'Cümleyi tamamla: ismin hangi biçimi?',
+    pronounBlind: 'Cümleyi tamamla: zamirin hangi biçimi?',
     verbBlind: 'Cümleyi tamamla: fiilin hangi biçimi?',
     adjectiveBlind: 'Tamamla: sıfatın hangi biçimi?',
     transform: {
@@ -582,7 +583,10 @@ export const tr = {
     adjectiveTyping: 'Boşluğa sıfatın doğru biçimini yaz',
     genderTyping: 'Boşluğa zamiri yaz: on, ona ya da ono',
     caseTyping: 'Boşluğa ismin doğru biçimini yaz',
+    pronounTyping: 'Boşluğa zamirin doğru biçimini yaz',
+    pronounOrderTyping: 'Boşluğa iki kısa zamiri doğru sırayla yaz',
     phraseTyping: 'Boşluğa öbeği doğru biçimiyle yaz',
+    pronounTypingA11y: (pronoun: string, prompt: string) => `${pronoun} zamirinin doğru biçimini yaz: ${prompt.replace('___', 'boşluk')}`,
     caseTypingA11y: (noun: string, prompt: string) => `${noun} isminin doğru biçimini yaz: ${prompt.replace('___', 'boşluk')}`,
     conjugationTypingA11y: (verb: string, prompt: string) => `${verb} fiilini çek: ${prompt.replace('___', 'boşluk')}`,
     insertLetter: (letter: string) => `${letter} harfini ekle`,

@@ -210,7 +210,11 @@ describe('zamir soruları', () => {
     };
     expect(fill('Mama ___ zove.', 'ja')).toBe('Mama me zove.');
     expect(fill('Dajem ___ poklon.', 'ona')).toBe('Dajem joj poklon.');
-    expect(fill('Baka ___ piše pismo.', 'mi')).toBe('Baka nam piše pismo.');
+    // "mi" (biz) kısa datif kalıbında sorulmaz: yalın "mi" şıkkı "Baka mi piše pismo." (bana) kurar,
+    // o da doğru; geriye tek yanlış biçim (nas) kalır (Ö5).
+    expect(fill('Baka ___ piše pismo.', 'mi')).toBeNull();
+    expect(pronounDistractors('mi', { case: 'dative', form: 'short' })).not.toContain('mi');
+    expect(pronounDistractors('mi', { case: 'accusative', form: 'short' })).toContain('mi');
     expect(fill('Oni ___ pomažu.', 'vi')).toBe('Oni vam pomažu.');
     expect(fill('Idem kod ___.', 'ona')).toBe('Idem kod nje.');
     expect(fill('Ovaj poklon je za ___.', 'ona')).toBe('Ovaj poklon je za nju.');
