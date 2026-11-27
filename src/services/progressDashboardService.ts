@@ -1,6 +1,6 @@
 import { getDatabase } from './databaseService';
 import { getConfusionPairs, getSkillCounters, getSpokenWordCount } from './learningSignalsService';
-import { getMistakeBookCount } from './mistakeBookService';
+import { getMistakeBook } from './mistakeBookService';
 import { getReviewForecast } from './progressService';
 import { getWeeklySummary } from './weeklySummaryService';
 import { ALL_LESSONS, UNITS } from '@data/lessonData';
@@ -18,6 +18,7 @@ import {
 import { levelCoverage, type LevelCoverage } from '@utils/cefr';
 import type { ReviewForecast } from '@utils/memory';
 import type { ConfusionPair } from '@utils/confusions';
+import { rankCaseConfusions, type CaseConfusion } from '@utils/caseConfusions';
 
 /** Bu kutudan itibaren kelime "öğrenildi" sayılır (en az iki kez tekrarda bilinmiş: 1 → 2 → 3). */
 export const LEARNED_CONFIDENCE = 3;
@@ -41,13 +42,15 @@ export interface ProgressDashboard {
   feedback: WeeklyFeedback[];
   forecast: ReviewForecast;
   confusions: ConfusionPair[];
+  /** Hata defterindeki hâl sorularından yönlü hâl karışıklıkları (lokativ yerine yalın…). */
+  caseConfusions: CaseConfusion[];
   /** Hata defterindeki soru sayısı. */
   mistakeBookCount: number;
 }
 
 export async function getProgressDashboard(now: Date = new Date()): Promise<ProgressDashboard> {
   const db = await getDatabase();
-  const [learnedRows, lessonRows, counters, spoken, weekly, forecast, confusions, mistakeBookCount] = await Promise.all([
+  const [learnedRows, lessonRows, counters, spoken, weekly, forecast, confusions, mistakeBook] = await Promise.all([
     db.getAllAsync<{ word_id: string }>(
       "SELECT word_id FROM user_progress WHERE status = 'known' OR confidence_level >= ?",
       LEARNED_CONFIDENCE,
@@ -58,7 +61,8 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
     getWeeklySummary(now),
     getReviewForecast(now),
     getConfusionPairs(10),
-    getMistakeBookCount(),
+    // Defter en fazla MISTAKE_BOOK_LIMIT satır; sayı ve hâl karışıklıkları tek okumadan.
+    getMistakeBook(),
   ]);
 
   const totalWords = INITIAL_VOCABULARY.length;
@@ -96,6 +100,7 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
     }),
     forecast,
     confusions,
-    mistakeBookCount,
+    caseConfusions: rankCaseConfusions(mistakeBook, 3),
+    mistakeBookCount: mistakeBook.length,
   };
 }

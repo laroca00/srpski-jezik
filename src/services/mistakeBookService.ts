@@ -89,13 +89,6 @@ export async function recordMistakeBook(records: QuizAnswerRecord[], questions: 
   });
 }
 
-/** İlerleme panelindeki kartın sayısı — JSON okumadan. */
-export async function getMistakeBookCount(): Promise<number> {
-  const db = await getDatabase();
-  const row = await db.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM mistake_book');
-  return row?.count ?? 0;
-}
-
 export async function getMistakeBook(): Promise<MistakeEntry[]> {
   return readEntries();
 }
