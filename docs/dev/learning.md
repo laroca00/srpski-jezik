@@ -421,3 +421,13 @@ Kararlar:
 - Yeni defter başlığı `case_agreement` ("Hâllerde sıfat ve zamir"): öbek soruları beş hâlin tipinde gelir ama ölçülen şey öbeğin uyumu. Çoğulda hâller "Çoğul"a, çoğul sıfat "Sıfatlar"a yazılır (ayrı başlık açmak defteri bölerdi).
 - Anahtar (`mistakeKey`) değişmedi: aynı soru sınavda da alıştırmada da bir satır; eski satırlar geçerli. Kayıttaki geçersiz `examRoute` yok sayılır, konu tipten gelir.
 - Ünite sınavı sorularında `examRoute` yok (karma sınav): konu tipten.
+
+### Ustalık kuralları ve hedefli alıştırma üreticisi (01:00 turu, saf katman)
+
+`utils/mastery.ts` + `topicExamService.getAllExamAttempts` / `generateSkillDrill`. Ekran (İlerleme satırı, Zayıf konular kartı, alıştırma ekranı) henüz yok.
+
+- **Ustalık = en iyi puan** (`topicMastery`): konu başına en iyi ve son yüzde, deneme sayısı, `mastered` (en iyi ≥ %80, sınavın geçme eşiğiyle aynı). Ünite sınavı satırları (`unit_exam:`), 0 soruluk kayıt ve bilinmeyen anahtar elenir. Bir kez geçilen konu sonraki düşük denemeyle "zayıf"a dönmez: unutma tekrar döngüsünü hata defteri ve aralıklı tekrar yürütür, ustalık satırı "en iyi"yi söyler.
+- **Zayıf konular** (`weakTopics`): en iyi puanı %80 altı, en düşük önce, eşitlikte müfredat sırası (TOPIC_EXAM_ROUTES).
+- **Zayıf beceri** (`weakestSkill`): son 3 denemenin beceri dökümü toplanır (tek sınavda beceri başına 1-6 soru, tek deneme az kanıt). Yanlışı olan beceriler arasında: önce en az 2 soruda görülenler (tek hata bulma yanlışı 5/15 üretimden "zayıf" sayılmasın), sonra oran, sonra yanlış sayısı, sonra kolay beceri (önce temel). Hiç yanlış yoksa null.
+- **Hedefli alıştırma** (`generateSkillDrill`): sınavın üreticisi `skillDrillPlan(skill)` planıyla (tek beceri 10 soru); alfabede sınav sabit planlı olduğu için 4 sınavdan o becerinin soruları toplanır. Ölçüm: her konu × sınavda olan beceri 10 soru verir; yalnız hata bulma küçük havuzlarda 4-8 (dört birim yer: çoğulda hâller 5, zamir 5, çoğul sıfat 6, Kiril 4). Sorular `examRoute` taşır, yanlışlar defterde konusuna gider. Alıştırma sınav değildir: geri bildirimli açılacak.
+- Mutasyon: 10 mutasyonun 9'u kırıldı; konu adı süzgecini kaldırmak sağ kaldı (eşdeğer: satırlar zaten TOPIC_EXAM_ROUTES üzerinden kurulur, süzgeç tip daraltması için).
