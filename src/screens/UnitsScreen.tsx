@@ -1,4 +1,6 @@
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -14,6 +16,9 @@ import { useLessons } from '@hooks/useLessons';
 import { localized } from '@utils/localize';
 import { useLocale } from '@context/LocaleContext';
 import { INITIAL_VOCABULARY } from '@data/initialData';
+import { getUnitExamBests } from '@services/unitExamService';
+import { examPercent } from '@utils/topicExam';
+import type { ExamScore } from '@utils/unitExam';
 
 /**
  * Dersler kökü: sıradaki ders, araçlar (sözlük, serbest çalışma) ve üniteler.
@@ -29,7 +34,24 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
   const { units, nextLesson, completedCount, totalCount, isLoading } = useLessons();
   const { t, language } = useLocale();
   const copy = t.units;
+  // Ünite satırında ünite sınavının en iyi puanı (Ö6); ekrana her dönüşte yeniden okunur.
+  const [examBests, setExamBests] = useState<Map<string, ExamScore>>(new Map());
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      getUnitExamBests()
+        .then((value) => {
+          if (!cancelled) setExamBests(value);
+        })
+        .catch((error) => console.warn('Ünite sınavı puanları okunamadı:', error));
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
   const nextUnit = nextLesson ? units.find((state) => state.lessons.includes(nextLesson)) : undefined;
+
+  const examMeta = (best: ExamScore | undefined) => (best ? t.unitExam.unitRow(examPercent(best.correct, best.total)) : '');
 
   if (isLoading) {
     return (
@@ -84,7 +106,7 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
               icon={(isLocked ? 'lock-closed' : unit.icon) as keyof typeof Ionicons.glyphMap}
               badgeColor={isLocked ? colors.border.strong : identityTone(colors, unit.order - 1)}
               title={`${unit.order}. ${localized(unit, 'title', language)}`}
-              meta={localized(unit, 'subtitle', language)}
+              meta={localized(unit, 'subtitle', language) + examMeta(examBests.get(unit.id))}
               trailing={
                 <View style={styles.trailing}>
                   <Text style={styles.count}>

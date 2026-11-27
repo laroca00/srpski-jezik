@@ -1707,6 +1707,17 @@ export const en: Messages = {
     transformExplain: (from: string, to: string) => `"${from}" → "${to}".`,
   },
 
+  unitExam: {
+    title: 'Unit exam',
+    subtitle: (count: number) => `${count} questions: this unit's words and the grammar you have learned so far. Right and wrong are not shown during the exam.`,
+    locked: 'The unit exam opens once you finish the review lesson.',
+    never: 'Not taken yet.',
+    stats: (best: number, last: number) => `Best ${best}% · last ${last}%`,
+    retryHint: 'Pass mark is 80%. Do the unit review lesson once more, then take the exam again.',
+    goReview: 'Go to the review lesson',
+    unitRow: (best: number) => ` · Exam ${best}%`,
+  },
+
   languageNames: { tr: 'Türkçe', en: 'English' },
   languageDescriptions: { tr: 'Menüler ve karşılıklar Türkçe', en: 'Menus and meanings in English' },
   otherLanguageName: 'Turkish',

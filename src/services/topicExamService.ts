@@ -75,18 +75,22 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
   return questions.map((question) => ({ type: question.type, questions: [question] }));
 }
 
-export interface TopicExamResult {
-  route: TopicExamRoute;
+/**
+ * Sonuç tablosu konu sınavıyla ünite sınavında ortak (Ö6): `route` sütunu konu adı
+ * ("Accusative") ya da ünite sınavı kimliği ("unit_exam:u5"). Şema değişmedi.
+ */
+export interface ExamResult {
+  key: string;
   takenAt: Date;
   correct: number;
   total: number;
   breakdown: Partial<Record<TopicExamSkill, SkillScore>>;
 }
 
-export async function saveTopicExamResult(route: TopicExamRoute, records: readonly QuizAnswerRecord[]): Promise<TopicExamResult> {
+export async function saveExamResult(key: string, records: readonly QuizAnswerRecord[]): Promise<ExamResult> {
   const firstAttempts = records.filter((record) => !record.isRetry);
-  const result: TopicExamResult = {
-    route,
+  const result: ExamResult = {
+    key,
     takenAt: new Date(),
     correct: firstAttempts.filter((record) => record.outcome === 'correct').length,
     total: firstAttempts.length,
@@ -95,7 +99,7 @@ export async function saveTopicExamResult(route: TopicExamRoute, records: readon
   const db = await getDatabase();
   await db.runAsync(
     'INSERT INTO topic_exam_result (route, taken_at, correct, total, breakdown_json) VALUES (?, ?, ?, ?, ?)',
-    route,
+    key,
     result.takenAt.getTime(),
     result.correct,
     result.total,
@@ -103,6 +107,8 @@ export async function saveTopicExamResult(route: TopicExamRoute, records: readon
   );
   return result;
 }
+
+export const saveTopicExamResult = (route: TopicExamRoute, records: readonly QuizAnswerRecord[]): Promise<ExamResult> => saveExamResult(route, records);
 
 interface ResultRow {
   route: string;
@@ -130,21 +136,29 @@ function parseBreakdown(json: string): Partial<Record<TopicExamSkill, SkillScore
   }
 }
 
-const toResult = (row: ResultRow): TopicExamResult => ({
-  route: row.route as TopicExamRoute,
+const toResult = (row: ResultRow): ExamResult => ({
+  key: row.route,
   takenAt: toDate(row.taken_at),
   correct: row.correct,
   total: row.total,
   breakdown: parseBreakdown(row.breakdown_json),
 });
 
-/** Kural ekranındaki giriş için: en iyi ve son sonuç (hiç girilmediyse null). */
-export async function getTopicExamStats(route: TopicExamRoute): Promise<{ best: TopicExamResult | null; last: TopicExamResult | null }> {
+export interface ExamStats {
+  best: ExamResult | null;
+  last: ExamResult | null;
+}
+
+/** Giriş kartı için: en iyi ve son sonuç (hiç girilmediyse null). */
+export async function getExamStats(key: string): Promise<ExamStats> {
   const db = await getDatabase();
-  const last = await db.getFirstAsync<ResultRow>('SELECT * FROM topic_exam_result WHERE route = ? ORDER BY taken_at DESC LIMIT 1', route);
+  const last = await db.getFirstAsync<ResultRow>('SELECT * FROM topic_exam_result WHERE route = ? ORDER BY taken_at DESC LIMIT 1', key);
   const best = await db.getFirstAsync<ResultRow>(
     'SELECT * FROM topic_exam_result WHERE route = ? AND total > 0 ORDER BY CAST(correct AS REAL) / total DESC, taken_at DESC LIMIT 1',
-    route,
+    key,
   );
   return { best: best ? toResult(best) : null, last: last ? toResult(last) : null };
 }
+
+/** Kural ekranındaki giriş için. */
+export const getTopicExamStats = (route: TopicExamRoute): Promise<ExamStats> => getExamStats(route);

@@ -1,6 +1,6 @@
 import { UNITS } from '@data/lessonData';
 import { generateUnitExam } from '@services/unitExamService';
-import { UNIT_EXAM_UNITS, hasUnitExam, taughtRoutesThrough, unitExamPassed, unitExamWordIds } from '@utils/unitExam';
+import { UNIT_EXAM_UNITS, bestExamScores, hasUnitExam, taughtRoutesThrough, unitExamPassed, unitExamStatus, unitExamWordIds } from '@utils/unitExam';
 import type { QuizQuestion } from '@/types/quiz';
 
 /**
@@ -151,5 +151,49 @@ describe('geçme', () => {
     expect(unitExamPassed(12, 15)).toBe(true);
     expect(unitExamPassed(11, 15)).toBe(false);
     expect(unitExamPassed(0, 0)).toBe(false);
+  });
+});
+
+describe('sınav kartı durumu', () => {
+  // Elle tablo: [tekrar dersi bitti mi, en iyi puan, beklenen durum].
+  const TABLE: [boolean, { correct: number; total: number } | null, string][] = [
+    [false, null, 'locked'],
+    [true, null, 'open'],
+    [true, { correct: 15, total: 15 }, 'passed'],
+    [true, { correct: 12, total: 15 }, 'passed'],
+    [true, { correct: 11, total: 15 }, 'retry'],
+    [true, { correct: 0, total: 15 }, 'retry'],
+    // Puan varsa tekrar dersi bilgisi önemsiz (sıfırlanmış ilerleme, eski kayıt).
+    [false, { correct: 13, total: 15 }, 'passed'],
+    [false, { correct: 3, total: 15 }, 'retry'],
+    // Boş sınav puan sayılmaz.
+    [true, { correct: 0, total: 0 }, 'open'],
+    [false, { correct: 0, total: 0 }, 'locked'],
+  ];
+  it.each(TABLE)('tekrar bitti=%s, en iyi=%j → %s', (reviewCompleted, best, expected) => {
+    expect(unitExamStatus(reviewCompleted, best)).toBe(expected);
+  });
+});
+
+describe('en iyi puanlar', () => {
+  it('kimlik başına en yüksek oran; boş sınav atlanır', () => {
+    const best = bestExamScores([
+      { id: 'u5', correct: 9, total: 15 },
+      { id: 'u5', correct: 14, total: 15 },
+      { id: 'u5', correct: 12, total: 15 },
+      { id: 'u7', correct: 0, total: 0 },
+      { id: 'u7', correct: 4, total: 15 },
+      { id: 'u9', correct: 0, total: 0 },
+    ]);
+    expect(best.get('u5')).toEqual({ correct: 14, total: 15 });
+    expect(best.get('u7')).toEqual({ correct: 4, total: 15 });
+    expect(best.has('u9')).toBe(false);
+    expect(best.size).toBe(2);
+  });
+
+  it('oran eşitse çok sorulu sonuç; oran sayıdan önce gelir', () => {
+    expect(bestExamScores([{ id: 'u1', correct: 4, total: 5 }, { id: 'u1', correct: 12, total: 15 }]).get('u1')).toEqual({ correct: 12, total: 15 });
+    expect(bestExamScores([{ id: 'u1', correct: 12, total: 15 }, { id: 'u1', correct: 4, total: 5 }]).get('u1')).toEqual({ correct: 12, total: 15 });
+    expect(bestExamScores([{ id: 'u1', correct: 5, total: 5 }, { id: 'u1', correct: 14, total: 15 }]).get('u1')).toEqual({ correct: 5, total: 5 });
   });
 });

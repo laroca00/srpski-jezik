@@ -1720,6 +1720,17 @@ export const tr = {
     scriptSwap: (right: string, rightLatin: string, wrong: string, wrongLatin: string) => `${wrong} = ${wrongLatin}; burada ${right} = ${rightLatin} gerekir.`,
   },
 
+  unitExam: {
+    title: 'Ünite sınavı',
+    subtitle: (count: number) => `${count} soru: ünitenin kelimeleri ve şimdiye kadar öğrendiğin dilbilgisi. Sınav sırasında doğru/yanlış gösterilmez.`,
+    locked: 'Ünite sınavı tekrar dersini bitirince açılır.',
+    never: 'Henüz girmedin.',
+    stats: (best: number, last: number) => `En iyi %${best} · son %${last}`,
+    retryHint: 'Geçme sınırı %80. Ünitenin tekrar dersini bir kez daha yap, sonra yeniden gir.',
+    goReview: 'Tekrar dersine git',
+    unitRow: (best: number) => ` · Sınav %${best}`,
+  },
+
   /** Dil seçicide her dil kendi adıyla yazılır: dili bilmeyen de kendi dilini bulabilsin. */
   languageNames: { tr: 'Türkçe', en: 'English' },
   languageDescriptions: { tr: 'Menüler ve karşılıklar Türkçe', en: 'Menus and meanings in English' },

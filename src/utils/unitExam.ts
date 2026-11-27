@@ -42,3 +42,32 @@ export function taughtRoutesThrough(unitId: string): Set<GrammarRoute> {
 export function unitExamPassed(correct: number, total: number): boolean {
   return total > 0 && Math.round((correct / total) * 100) >= UNIT_EXAM_PASS_PERCENT;
 }
+
+export interface ExamScore {
+  correct: number;
+  total: number;
+}
+
+/**
+ * Ünite sayfasındaki sınav kartının durumu: puan varsa geçti / tekrar et (%80 altı),
+ * yoksa tekrar dersi bittiyse açık, bitmediyse kilitli. Seviye testiyle atlanan
+ * ünitede tekrar dersi tamamlanmış sayıldığı için sınav açıktır.
+ */
+export type UnitExamStatus = 'locked' | 'open' | 'passed' | 'retry';
+
+export function unitExamStatus(reviewCompleted: boolean, best: ExamScore | null): UnitExamStatus {
+  if (best && best.total > 0) return unitExamPassed(best.correct, best.total) ? 'passed' : 'retry';
+  return reviewCompleted ? 'open' : 'locked';
+}
+
+/** Kimlik başına en iyi sonuç (oran, eşitse çok soru). Boş sınav (total 0) sayılmaz. */
+export function bestExamScores(rows: readonly (ExamScore & { id: string })[]): Map<string, ExamScore> {
+  const best = new Map<string, ExamScore>();
+  for (const { id, correct, total } of rows) {
+    if (total <= 0) continue;
+    const current = best.get(id);
+    const better = !current || correct * current.total > current.correct * total || (correct * current.total === current.correct * total && total > current.total);
+    if (better) best.set(id, { correct, total });
+  }
+  return best;
+}

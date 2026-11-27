@@ -58,6 +58,9 @@ export type LessonsStackParamList = {
   /** Konu sınavı (Ö1): 20 soru, geri bildirimsiz; sonu döküm ekranı. */
   TopicExam: { route: TopicExamRoute };
   TopicExamResult: { route: TopicExamRoute; answers: QuizAnswerRecord[] };
+  /** Ünite sonu sınavı (Ö6): 15 soru, konu sınavının sınav modu; sonu döküm ekranı. */
+  UnitExam: { unitId: string };
+  UnitExamResult: { unitId: string; answers: QuizAnswerRecord[] };
   /** Müfredat dışı serbest gezinme: kategoriler, arama, dilbilgisi kısayolları. */
   Browse: { categoryId?: string } | undefined;
   Flashcard: FlashcardScreenParams;

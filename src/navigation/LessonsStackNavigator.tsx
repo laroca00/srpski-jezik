@@ -5,6 +5,8 @@ import { LessonDetailScreen } from '@screens/LessonDetailScreen';
 import { LessonQuizScreen } from '@screens/LessonQuizScreen';
 import { TopicExamScreen } from '@screens/TopicExamScreen';
 import { TopicExamResultScreen } from '@screens/TopicExamResultScreen';
+import { UnitExamScreen } from '@screens/UnitExamScreen';
+import { UnitExamResultScreen } from '@screens/UnitExamResultScreen';
 import { LessonResultScreen } from '@screens/LessonResultScreen';
 import { ReviewAnswersScreen } from '@screens/ReviewAnswersScreen';
 import { LessonsScreen } from '@screens/LessonsScreen';
@@ -70,6 +72,8 @@ export function LessonsStackNavigator() {
       />
       <Stack.Screen name="TopicExam" component={TopicExamScreen} options={{ headerShown: false }} />
       <Stack.Screen name="TopicExamResult" component={TopicExamResultScreen} options={{ headerShown: false, gestureEnabled: false }} />
+      <Stack.Screen name="UnitExam" component={UnitExamScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="UnitExamResult" component={UnitExamResultScreen} options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="ReviewLessonAnswers" component={ReviewAnswersScreen} options={{ title: t.nav.yourAnswers }} />
       <Stack.Screen name="Browse" component={LessonsScreen} options={{ title: t.nav.browse }} />
       <Stack.Screen name="Flashcard" component={FlashcardScreen} options={{ title: t.nav.flashcards }} />
