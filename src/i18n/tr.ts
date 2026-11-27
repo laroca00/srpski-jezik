@@ -1017,6 +1017,25 @@ export const tr = {
     formDative: (form: string) => `${form} · datif (kime?)`,
     formVocative: (form: string) => `${form} · hitap (vokativ)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} biçim`,
+    /** Aynı biçim iki hâle uyuyor: "brata · akuzatif (nesne) ya da genitiv". */
+    formEither: (form: string, kinds: string[]) => `${form} · ${kinds.join(' ya da ')}`,
+    kindNames: {
+      present: 'şimdiki zaman',
+      past: 'geçmiş zaman',
+      adjective: 'sıfat',
+      accusative: 'akuzatif (nesne)',
+      locative: 'lokativ',
+      genitive: 'genitiv',
+      instrumental: 'instrumental',
+      dative: 'datif',
+      vocative: 'vokativ',
+    },
+    either: (items: string[]) => items.join(' ya da '),
+    /** Zamir biçimi eşleşmesi: zamirler sözlükte kelime değil, satır Zamirler tablosunu açar. */
+    pronounOf: (pronouns: string) => `Zamir: ${pronouns}`,
+    pronounNominative: 'yalın hâl (özne)',
+    pronounShort: (cases: string) => `${cases}, kısa biçim`,
+    pronounA11y: (form: string, pronouns: string, uses: string) => `${form}: zamir ${pronouns}, ${uses}. Zamir tablosunu aç`,
   },
 
   wordDetail: {

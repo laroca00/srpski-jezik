@@ -1005,6 +1005,23 @@ export const en: Messages = {
     formDative: (form: string) => `${form} · dative (to whom?)`,
     formVocative: (form: string) => `${form} · calling someone (vocative)`,
     formAdjective: (form: string, gender: string) => `${form} · ${gender} form`,
+    formEither: (form: string, kinds: string[]) => `${form} · ${kinds.join(' or ')}`,
+    kindNames: {
+      present: 'present tense',
+      past: 'past tense',
+      adjective: 'adjective',
+      accusative: 'accusative (object)',
+      locative: 'locative',
+      genitive: 'genitive',
+      instrumental: 'instrumental',
+      dative: 'dative',
+      vocative: 'vocative',
+    },
+    either: (items: string[]) => items.join(' or '),
+    pronounOf: (pronouns: string) => `Pronoun: ${pronouns}`,
+    pronounNominative: 'nominative (subject)',
+    pronounShort: (cases: string) => `${cases}, short form`,
+    pronounA11y: (form: string, pronouns: string, uses: string) => `${form}: pronoun ${pronouns}, ${uses}. Open the pronoun table`,
   },
 
   wordDetail: {

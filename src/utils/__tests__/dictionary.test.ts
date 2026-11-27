@@ -1,6 +1,7 @@
 import {
   compareSerbian,
   findInflectedMatch,
+  findPronounForms,
   groupByInitial,
   inflectedForms,
   initialOf,
@@ -205,5 +206,60 @@ describe('çekimli biçimle arama', () => {
   it('değişmeyen biçimler listelenmez (hleb akuzatifte hleb)', () => {
     const hleb = INITIAL_VOCABULARY.find((word) => word.serbian === 'Hleb')!;
     expect(inflectedForms(hleb).filter((entry) => entry.kind === 'accusative')).toEqual([]);
+  });
+
+  it('iki hâle uyan biçim ikisini de söyler (brata, oca: akuzatif + genitiv)', () => {
+    expect(findInflectedMatch(byWord('Brat'), 'brata')).toEqual({ form: 'brata', kind: 'accusative', also: ['genitive'] });
+    expect(findInflectedMatch(byWord('Otac'), 'oca')).toEqual({ form: 'oca', kind: 'accusative', also: ['genitive'] });
+    // Tek hâle uyan biçimde alan yok.
+    expect(findInflectedMatch(byWord('Kafa'), 'kafu')?.also).toBeUndefined();
+    expect(findInflectedMatch(byWord('Knjiga'), 'knjige')?.also).toBeUndefined();
+    // Önbellekteki biçim listesi değişmez.
+    expect(inflectedForms(byWord('Brat')).some((entry) => entry.also)).toBe(false);
+  });
+});
+
+describe('zamir biçimi araması', () => {
+  const summary = (query: string) =>
+    findPronounForms(query).map((match) => `${match.pronouns.join('/')}: ${match.uses.map((use) => `${use.case}${use.short ? '-kısa' : ''}`).join(', ')}`);
+
+  // Dil bilgisinden elle yazılmış tablo, pronounData'dan türetilmedi.
+  const table: [string, string[]][] = [
+    ['ga', ['on/ono: accusative-kısa, genitive-kısa']],
+    ['mu', ['on/ono: dative-kısa']],
+    ['je', ['ona: accusative-kısa, genitive-kısa']],
+    ['joj', ['ona: dative-kısa']],
+    ['nju', ['ona: accusative']],
+    ['nje', ['ona: genitive']],
+    ['njoj', ['ona: dative, locative']],
+    ['njom', ['ona: instrumental']],
+    ['njemu', ['on/ono: dative, locative']],
+    ['njega', ['on/ono: accusative, genitive']],
+    ['ih', ['oni/one: accusative-kısa, genitive-kısa']],
+    ['im', ['oni/one: dative-kısa']],
+    ['njima', ['oni/one: dative, instrumental, locative']],
+    ['me', ['ja: accusative-kısa, genitive-kısa']],
+    ['mnom', ['ja: instrumental']],
+    ['mi', ['ja: dative-kısa', 'mi: nominative']],
+    ['ti', ['ti: nominative, dative-kısa']],
+    ['te', ['ti: accusative-kısa, genitive-kısa']],
+    ['tobom', ['ti: instrumental']],
+    ['nas', ['mi: accusative, genitive']],
+    ['nam', ['mi: dative-kısa']],
+    ['vama', ['vi: dative, instrumental, locative']],
+    ['se', ['sebe: accusative-kısa, genitive-kısa']],
+    ['si', ['sebe: dative-kısa']],
+  ];
+  it.each(table)('%s', (query, expected) => {
+    expect(summary(query)).toEqual(expected);
+  });
+
+  it('alfabe ve büyük harf duyarsız; önek ve cümle eşleşmez', () => {
+    expect(summary('Њој')).toEqual(['ona: dative, locative']);
+    expect(summary('GA')).toEqual(['on/ono: accusative-kısa, genitive-kısa']);
+    expect(findPronounForms('nj')).toEqual([]);
+    expect(findPronounForms('njeg')).toEqual([]);
+    expect(findPronounForms('ga je')).toEqual([]);
+    expect(findPronounForms('kafa')).toEqual([]);
   });
 });

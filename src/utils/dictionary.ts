@@ -14,6 +14,7 @@ import { getNounGender } from '@data/nounData';
 import { getAdjectiveForms } from '@data/adjectiveData';
 import { VOCATIVE_PERSON_IDS, vocativeInput } from '@data/vocativeData';
 import type { Gender } from '@/types/grammar';
+import { PRONOUNS, PRONOUN_CASES, type PronounCase, type PronounId } from '@data/pronounData';
 
 /**
  * Sözlük ekranının saf mantığı: arama, sıralama, harfe göre gruplama.
@@ -95,6 +96,12 @@ export interface InflectedForm {
   persons?: string[];
   /** Sıfatta biçimin cinsi (nova → dişil). */
   gender?: Gender;
+  /**
+   * Aynı biçimin uyduğu öbür hâller (yalnızca eşleşme sonucunda): brata hem
+   * akuzatif hem genitiv. Satır ikisini birden söyler; yalnızca ilkini
+   * söylemek öğrenciyi yanlış hâle yönlendirirdi.
+   */
+  also?: InflectedKind[];
 }
 
 /** Bir çekimli biçim eşleşmesinin sırası: tam biçim, sözlük biçiminin baştan eşleşmesinden önce gelir. */
@@ -161,11 +168,13 @@ export function findInflectedMatch(word: VocabularyItem, query: string): Inflect
   const needle = normalizeForSearch(query);
   if (!needle) return null;
   const forms = inflectedForms(word);
-  return (
+  const match =
     forms.find((entry) => normalizeForSearch(entry.form) === needle) ??
-    (needle.length >= INFLECTED_PREFIX_MIN ? forms.find((entry) => normalizeForSearch(entry.form).startsWith(needle)) : undefined) ??
-    null
-  );
+    (needle.length >= INFLECTED_PREFIX_MIN ? forms.find((entry) => normalizeForSearch(entry.form).startsWith(needle)) : undefined);
+  if (!match) return null;
+  const also = forms.filter((entry) => entry !== match && entry.form === match.form && entry.kind !== match.kind).map((entry) => entry.kind);
+  // Önbellekteki nesne değiştirilmez: `also` yalnızca bu sonuca ait.
+  return also.length > 0 ? { ...match, also } : match;
 }
 
 function inflectedRank(word: VocabularyItem, needle: string): number | null {
@@ -202,6 +211,59 @@ export function searchDictionary(words: VocabularyItem[], query: string, languag
   return ranked
     .sort((a, b) => a.rank - b.rank || compareSerbian(a.word.serbian, b.word.serbian, 'latin'))
     .map((entry) => entry.word);
+}
+
+// ---------------------------------------------------------------------------
+// Zamir biçimleri: "ga", "joj", "njima" sözlükte kelime değil, ama metinde en sık görülenler
+// ---------------------------------------------------------------------------
+
+export type PronounFormCase = PronounCase | 'nominative';
+
+export interface PronounFormUse {
+  case: PronounFormCase;
+  /** Klitik (kısa) biçim mi. Yalın hâlde ve uzun biçimde false. */
+  short: boolean;
+}
+
+export interface PronounMatch {
+  /** Aynı biçimi aynı hâllerde alan zamirler birlikte: ga → on, ono. */
+  pronouns: PronounId[];
+  uses: PronounFormUse[];
+}
+
+/**
+ * Sorgu bir şahıs zamirinin biçimiyse hangi zamir ve hangi hâl. Yalnızca tam
+ * eşleşme: "n" ya da "nj" yazana njega/njoj/njima dökülmez. Kaynak elle yazılmış
+ * zamir tablosu (`pronounData`); burada biçim yazılmaz.
+ *
+ * Aynı biçim farklı zamirlerde farklı hâlse (mi: "ja"nın kısa datifi ve "biz")
+ * ayrı eşleşme döner. Bir hâlin uzun ve kısa biçimi aynıysa (nas) uzun sayılır.
+ */
+export function findPronounForms(query: string): PronounMatch[] {
+  const needle = normalizeForSearch(query);
+  if (!needle) return [];
+
+  const perPronoun: { id: PronounId; uses: PronounFormUse[] }[] = [];
+  for (const pronoun of PRONOUNS) {
+    const uses: PronounFormUse[] = [];
+    // "sebe"nin yalını yok; tablodaki sözlük biçimi aynı zamanda genitiv/akuzatif, orada sayılır.
+    if (pronoun.id !== 'sebe' && normalizeForSearch(pronoun.nominative) === needle) uses.push({ case: 'nominative', short: false });
+    for (const caseName of PRONOUN_CASES) {
+      const { long, short } = pronoun.forms[caseName];
+      if (normalizeForSearch(long) === needle) uses.push({ case: caseName, short: false });
+      else if (short && normalizeForSearch(short) === needle) uses.push({ case: caseName, short: true });
+    }
+    if (uses.length > 0) perPronoun.push({ id: pronoun.id, uses });
+  }
+
+  const key = (uses: PronounFormUse[]) => uses.map((use) => `${use.case}:${use.short}`).join('|');
+  const matches: PronounMatch[] = [];
+  for (const { id, uses } of perPronoun) {
+    const same = matches.find((match) => key(match.uses) === key(uses));
+    if (same) same.pronouns.push(id);
+    else matches.push({ pronouns: [id], uses });
+  }
+  return matches;
 }
 
 // ---------------------------------------------------------------------------
