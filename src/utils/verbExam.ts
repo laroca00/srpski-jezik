@@ -102,6 +102,10 @@ export function presentFrame(example: string, forms: VerbForms, nounGender: Noun
 
   const explicit = tokens.slice(0, index).map(bare).find((token) => token in SUBJECTS);
   if (explicit && SUBJECTS[explicit].person !== person) return null;
+  // Öznesiz 2. çoğul örnek cümle emirdir: -iti fiillerinde emir şimdiki zamanla aynı yazılır
+  // ("Obavestite nas do petka.", "Pratite znakove za centar."). "Vi" eklemek emri bildirime
+  // çevirir; tamamlanmış fiilde ("*Vi ne obavestite nas") cümle de bozulur.
+  if (!explicit && person === 'vi') return null;
 
   const out = [...tokens];
   out[index] = `___${tail(tokens[index])}`;
@@ -209,6 +213,13 @@ const NEGATION_BLOCKERS = new Set([
   'uvek', 'često', 'obično', 'ponekad', 'retko', 'svaki', 'svako', 'svaka', 'svakog', 'svakoga', 'svakim',
 ]);
 
+/**
+ * Tarz / miktar zarfı fiilin önündeyse "ne" araya giremez: *"On dobro ne zarađuje",
+ * *"Ja malo ne govorim" (doğal olanı "On ne zarađuje dobro"). Yalnız fiilden önce
+ * engeller: "Ja ne radim puno radno vreme" doğru.
+ */
+const PRE_VERB_NEGATION_BLOCKERS = new Set(['dobro', 'loše', 'brzo', 'sporo', 'mnogo', 'puno', 'malo', 'lepo']);
+
 /** Zaten olumsuz cümle: "Ja ne znam", "Niko ne zna", "Nikad ne pijem". */
 const NEGATIVE_TOKENS = new Set(['ne', 'ništa', 'ničega', 'niko', 'nikoga', 'nikome', 'nikad', 'nikada', 'nigde', 'nijedan', 'nijedna', 'nijedno']);
 
@@ -222,5 +233,6 @@ export function negativeFrame(present: PresentFrame): { frame: string } | null {
   if (!present.simple) return null;
   const tokens = present.frame.split(' ').map(bare);
   if (tokens.some((token) => NEGATION_BLOCKERS.has(token) || NEGATIVE_TOKENS.has(token))) return null;
+  if (tokens.slice(0, present.verbIndex).some((token) => PRE_VERB_NEGATION_BLOCKERS.has(token))) return null;
   return { frame: present.frame };
 }

@@ -17,6 +17,10 @@ const MRZETI: VerbForms = { ja: 'mrzim', ti: 'mrziš', on: 'mrzi', mi: 'mrzimo',
 const IGRATI_SE: VerbForms = { ja: 'igram se', ti: 'igraš se', on: 'igra se', mi: 'igramo se', vi: 'igrate se', oni: 'igraju se' };
 const TEŠITI: VerbForms = { ja: 'tešim', ti: 'tešiš', on: 'teši', mi: 'tešimo', vi: 'tešite', oni: 'teše' };
 const NOSITI: VerbForms = { ja: 'nosim', ti: 'nosiš', on: 'nosi', mi: 'nosimo', vi: 'nosite', oni: 'nose' };
+const OBAVESTITI: VerbForms = { ja: 'obavestim', ti: 'obavestiš', on: 'obavesti', mi: 'obavestimo', vi: 'obavestite', oni: 'obaveste' };
+const PRATITI: VerbForms = { ja: 'pratim', ti: 'pratiš', on: 'prati', mi: 'pratimo', vi: 'pratite', oni: 'prate' };
+const ZARAĐIVATI: VerbForms = { ja: 'zarađujem', ti: 'zarađuješ', on: 'zarađuje', mi: 'zarađujemo', vi: 'zarađujete', oni: 'zarađuju' };
+const GOVORITI: VerbForms = { ja: 'govorim', ti: 'govoriš', on: 'govori', mi: 'govorimo', vi: 'govorite', oni: 'govore' };
 
 const NOUNS: Record<string, Gender> = { majka: 'f', prijateljica: 'f', otac: 'm', dete: 'n' };
 const nouns = (token: string) => NOUNS[token] ?? null;
@@ -61,6 +65,12 @@ describe('presentFrame', () => {
   it('zamir eklemek cümleyi bozacaksa null', () => {
     expect(presentFrame('Izvini, kasnim deset minuta.', KASNITI, nouns)).toBeNull(); // *Ja izvini, kasnim
     expect(presentFrame('Nedostaješ mi.', NEDOSTAJATI, nouns)).toBeNull(); // *Ti nedostaješ mi (doğrusu Ti mi nedostaješ)
+  });
+
+  it('öznesiz 2. çoğul emirdir, bildirime çevrilmez', () => {
+    expect(presentFrame('Obavestite nas do petka.', OBAVESTITI, nouns)).toBeNull(); // *Vi ne obavestite nas do petka
+    expect(presentFrame('Pratite znakove za centar.', PRATITI, nouns)).toBeNull(); // emir, "Vi pratite" bildirim olurdu
+    expect(presentFrame('Vi pratite znakove.', PRATITI, nouns)?.frame).toBe('Vi ___ znakove.');
   });
 
   it('ikinci fiil ya da yan cümle varsa düz cümle sayılmaz', () => {
@@ -164,6 +174,12 @@ describe('negativeFrame (olumsuzluk sınavı) — elle yazılmış tablo', () =>
     expect(negative('Svaki dan radim.', RADITI)).toBeNull();
     expect(negative('Svako jutro čekam autobus.', ČEKATI)).toBeNull();
     expect(negative('Često kuvam.', KUVATI)).toBeNull();
+  });
+
+  it('tarz / miktar zarfı fiilin önündeyse dönüşmez (*On dobro ne zarađuje)', () => {
+    expect(negative('On dobro zarađuje.', ZARAĐIVATI)).toBeNull();
+    expect(negative('Ja malo govorim srpski.', GOVORITI)).toBeNull();
+    expect(negative('Ja radim puno radno vreme.', RADITI)).toBe('Ja ___ puno radno vreme.');
   });
 
   it('iki yüklemli cümle dönüşmez', () => {
