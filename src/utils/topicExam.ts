@@ -23,6 +23,7 @@ export const TOPIC_EXAM_ROUTES = [
   'PluralCases',
   'Adjective',
   'AdjectivePlural',
+  'Gender',
 ] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 
@@ -143,6 +144,12 @@ export interface TopicExamParts {
    * doğru olurdu (şıklı soruda o biçim bilerek yok).
    */
   typeable?: (question: QuizQuestion) => boolean;
+  /**
+   * Tanıma sorusu (varsayılan: havuz sorusu konunun adıyla). Cinsiyette tanıma
+   * "Bu ismin cinsiyeti hangisi?" sorusudur (eril / dişil / nötr); öteki beceriler
+   * zamirli cümleden ("Gde je hleb? ___ je ovde.").
+   */
+  toRecognition?: (question: QuizQuestion) => QuizQuestion | null;
 }
 
 const fill = (frame: string, form: string) => {
@@ -207,7 +214,10 @@ export function assembleTopicExam(pool: readonly QuizQuestion[], parts: TopicExa
       // aynı ismi paylaşan başka öbek) burada elenir, yoksa kelime iki kez sorulurdu.
       if (used.has(keyOf(question))) continue;
       let built: QuizQuestion | null = null;
-      if (skill === 'recognition') built = { ...question, hideCase: false };
+      if (skill === 'recognition') {
+        const named = parts.toRecognition ? parts.toRecognition(question) : question;
+        built = named && { ...named, hideCase: false };
+      }
       else if (skill === 'context') built = { ...question, hideCase: true };
       else if (skill === 'statement') built = parts.toStatement(question);
       else if (skill === 'transform') built = parts.toTransform?.(question) ?? null;

@@ -335,4 +335,16 @@ Kararlar:
 - Çoğul sıfatta birim çift (kalıp cümlesi), kelime değil: "nov" hem "novi telefoni" hem "nove krevete"de; ikisi farklı kuralı sınar.
 - Bağlam sorusunda talimat "sıfatın hangi biçimi?" (`adjectiveBlind`), yazmada "Boşluğa sıfatın doğru biçimini yaz"; ismi sormuyor.
 - Öbek önermesinde ("zbunjeno žena" yanlış) düzeltme artık noktayla biter: noktasız öbek açıklamayla birleşip "zbunjena žena žena (…)" okunuyordu (`toTrueFalse`, bütün konularda).
-- Kalan: cinsiyet (`Gender`) sorusu cümlesiz (şıklar eril / dişil / nötr), assembleTopicExam boşluklu cümle istiyor; ayrı tasarım.
+- (Sonra yapıldı, aşağıda.) cinsiyet (`Gender`) sorusu cümlesiz (şıklar eril / dişil / nötr), assembleTopicExam boşluklu cümle istiyor; ayrı tasarım.
+
+### Cinsiyet sınavı (Ö4 son adım, 27 Kasım 03:00 turu)
+
+`Gender` hâl planıyla (20). Cinsiyet ekranı (4. ünite) on / ona / ono'yu "neden önemli" bölümünde öğretiyor; sıfat (6. ünite sonrası) ve iyelik zamiri bu noktada öğretilmemiş. O yüzden bağlam cümlesi yalnız zamirle: **"Gde je hleb? ___ je ovde / tamo."**, şıklar On / Ona / Ono (`buildGenderPronounQuestion`).
+
+Kararlar:
+- **Tanıma konunun adını sorar** (eski cinsiyet sorusu: eril / dişil / nötr, cümlesiz). `TopicExamParts.toRecognition` yeni kanca; öteki beceriler (bağlam, önerme, yazma, hata bulma) zamirli cümleden. Yazmada talimat "Boşluğa zamiri yaz: on, ona ya da ono"; zamir 3-4 harf, yazım toleransı yok (ona / ono tek harf).
+- **Havuz elle sınırlı:** "Gde je ___?" somut bir şey ister. Kategoriler food, produce, objects, family, animals, places, city, home; posao, saobraćaj, put, gužva, adresa, životinja kimlikle dışarıda; çoğul-only (vrata) ve çoğul biçimli (roditelji) yok. Mutfak / giyim / ev eşyası kategorileri soyut isim taşıdığı için (ukus, moda, kvalitet, red, obaveza) bilerek alınmadı; ~230 isim yetiyor.
+- **Tuzaklar kalıpta kalır:** so → Ona, auto / sto / deda / komšija → On; açıklama istisnanın notunu ekler.
+- Doğallık: "On je ovde." cansız isim için Sırpçada "Ovde je." ya da "Evo ga." kadar doğal değil ama dilbilgisel ve öğretim kalıbı olarak yaygın; zamir konunun ta kendisi. Sabah dil denetimi bakabilir.
+- Geri bildirimde çözüm Sırpça sayılır (`isSerbianAnswer(type, contextSentence)`): cümleli cinsiyet sorusunun cevabı zamir, Kiril tercihinde çevrilir; cümlesiz sorunun cevabı etiket, çevrilmez.
+

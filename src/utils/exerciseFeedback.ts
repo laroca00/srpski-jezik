@@ -106,6 +106,7 @@ const SERBIAN_ANSWER_TYPES = new Set([
   'transform',
 ]);
 
-export function isSerbianAnswer(type: QuizQuestion['type']): boolean {
-  return SERBIAN_ANSWER_TYPES.has(type);
+export function isSerbianAnswer(type: QuizQuestion['type'], contextSentence?: string): boolean {
+  // Cinsiyet sorusunun cevabı etikettir (eril); cümleli biçiminde (Ö4 sınavı) zamirdir (On).
+  return SERBIAN_ANSWER_TYPES.has(type) || (type === 'gender' && contextSentence !== undefined);
 }

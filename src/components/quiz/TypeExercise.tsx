@@ -60,7 +60,9 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
           ? t.exercise.pluralTyping
           : question.type === 'adjective'
             ? t.exercise.adjectiveTyping
-            : t.exercise.caseTyping
+            : question.type === 'gender'
+              ? t.exercise.genderTyping
+              : t.exercise.caseTyping
       : question.type === 'negation'
         ? t.exercise.negationTyping
         : isConjugation

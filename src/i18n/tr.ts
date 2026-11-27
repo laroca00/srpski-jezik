@@ -180,6 +180,7 @@ export const tr = {
   grammar: {
     genderLabel: { m: 'eril', f: 'dişil', n: 'nötr' } as Record<Gender, string>,
     genderRuleExplain: (word: string, label: string) => `Son harfinden çözülür: "${word}" → ${label}.`,
+    genderPronounExplain: (noun: string, label: string, pronoun: string) => `${label.charAt(0).toUpperCase()}${label.slice(1)} isim "${pronoun}" ile anılır: ${noun} → ${pronoun}.`,
     accusative: {
       pluralOnly: (nom: string, acc: string) => `Çoğul-only isim: akuzatifte değişmez (${nom} → ${acc}).`,
       feminineA: (nom: string, acc: string) => `Dişil ve -a ile bitiyor: -a yerine -u gelir (${nom} → ${acc}).`,
@@ -556,6 +557,7 @@ export const tr = {
     adjective: 'Sıfatı isme uydur',
     conjugation: 'Doğru çekimi seç',
     gender: 'Bu ismin cinsiyeti hangisi?',
+    genderPronoun: 'Boşluğa hangi zamir gelir?',
     meaning: 'Türkçe karşılığını seç',
     translateChoice: 'Sırpçasını seç',
     trueFalse: 'Doğru mu, yanlış mı?',
@@ -578,6 +580,7 @@ export const tr = {
     negationTyping: 'Fiilin olumsuz biçimini yaz',
     pluralTyping: 'Boşluğa ismin çoğulunu doğru hâliyle yaz',
     adjectiveTyping: 'Boşluğa sıfatın doğru biçimini yaz',
+    genderTyping: 'Boşluğa zamiri yaz: on, ona ya da ono',
     caseTyping: 'Boşluğa ismin doğru biçimini yaz',
     phraseTyping: 'Boşluğa öbeği doğru biçimiyle yaz',
     caseTypingA11y: (noun: string, prompt: string) => `${noun} isminin doğru biçimini yaz: ${prompt.replace('___', 'boşluk')}`,

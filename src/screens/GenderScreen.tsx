@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { GrammarTestButton } from '@components/GrammarTestButton';
+import { TopicExamButton } from '@components/TopicExamButton';
 import { SerbianText } from '@components/SerbianText';
 import { GenderBadge, genderColor } from '@components/GenderBadge';
 import { fontFamily, fontSize } from '@design/typography';
@@ -102,6 +103,8 @@ export function GenderScreen(_props: LessonsStackScreenProps<'Gender'>) {
         </View>
 
         <GrammarTestButton route="Gender" />
+
+        <TopicExamButton route="Gender" />
 
         <View style={{ height: tabBarHeight + spacing.xl }} />
       </ScrollView>

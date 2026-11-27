@@ -3,7 +3,7 @@ import type { AppLanguage } from '@/types/profile';
 import { getMessages } from '@/i18n';
 import { assembleTopicExam, examBreakdown, isVerbExamRoute, topicExamPlan, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
 import { getDatabase, toDate } from './databaseService';
-import { buildVerbTransform, negationExamKey, negationExamKind, toNegativeTransform, toTrueFalse, topicExamPool } from './quizService';
+import { buildGenderQuestion, buildVerbTransform, negationExamKey, negationExamKind, toNegativeTransform, toTrueFalse, topicExamPool } from './quizService';
 
 /** Quiz geçmişinde ve oturumda konu sınavının kimliği: `topic_exam:Accusative`. */
 export const TOPIC_EXAM_ID_PREFIX = 'topic_exam:';
@@ -37,6 +37,8 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
     keyOf: topicExamKeyOf(route),
     // Soru kalıbını yazdırmak iki doğru verir (Govorite li / Da li govorite); yalnız olumsuz biçim yazılır.
     typeable: route === 'Negation' ? (question) => negationExamKind(question) === 'negative' : undefined,
+    // Cinsiyette tanıma konunun adını sorar: eril / dişil / nötr.
+    toRecognition: route === 'Gender' ? (question) => buildGenderQuestion(question.word, t) : undefined,
   });
   return questions.map((question) => ({ type: question.type, questions: [question] }));
 }

@@ -212,6 +212,23 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
         </View>
       );
     case 'gender':
+      // Cinsiyet sınavında (Ö4) cinsiyet zamirli cümlede sorulur: "Gde je hleb? ___ je ovde."
+      if (question.contextSentence) {
+        return (
+          <View style={styles.prompt}>
+            <ScriptText style={styles.instruction}>{copy.genderPronoun}</ScriptText>
+            <View style={styles.pill}>
+              <SerbianText style={styles.pillWord} inline>
+                {word.serbian}
+              </SerbianText>
+              <ScriptText style={styles.pillTr}>{meaning(word)}</ScriptText>
+            </View>
+            <SerbianText style={styles.bigWord} inline>
+              {question.contextSentence.replace('___', answer ?? '___')}
+            </SerbianText>
+          </View>
+        );
+      }
       return (
         <View style={styles.prompt}>
           <ScriptText style={styles.instruction}>{copy.gender}</ScriptText>

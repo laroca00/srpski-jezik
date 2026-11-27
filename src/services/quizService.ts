@@ -25,6 +25,7 @@ import {
   type AdjectivePluralItem,
 } from '@data/adjectiveData';
 import { adjectivePhrase } from '@utils/adjective';
+import { GENDER_PRONOUN } from '@utils/gender';
 import { solveAdjectivePlural } from '@utils/adjectivePlural';
 import { solveAgreement } from '@utils/caseAgreement';
 import { AGREEMENT_ITEMS, type AgreementCase, type AgreementItem } from '@data/caseAgreementData';
@@ -324,7 +325,7 @@ function buildConjugationTypingQuestion(word: VocabularyItem, t: Messages): Quiz
  * gerek yok, alan zaten üç elemanlı. Doğru cevap kuraldan ya da istisna
  * listesinden gelir; ikisi de `getNounGender` içinde çözülür.
  */
-function buildGenderQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+export function buildGenderQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
   const noun = getNounGender(word.id, word.serbian, word.category);
   if (!noun) {
     return null;
@@ -344,6 +345,46 @@ function buildGenderQuestion(word: VocabularyItem, t: Messages): QuizQuestion | 
           ? noun.noteEn
           : noun.noteTr
         : t.grammar.genderRuleExplain(word.serbian, t.grammar.genderLabel[noun.gender]),
+  };
+}
+
+/**
+ * Cinsiyet sınavı (Ö4): cinsiyet cümlede zamirle görünür ("Gde je hleb? On je ovde.").
+ * Cinsiyet ekranı on / ona / ono'yu öğretiyor; sıfat ve iyelik 4. üniteden sonra gelir,
+ * o yüzden kalıp yalnız zamirle kurulur. "Gde je ___?" sorusu somut bir şey ister:
+ * kategoriler elle seçildi, soyut ya da yer soran isimler kimlikle dışarıda.
+ */
+const GENDER_EXAM_CATEGORIES = new Set(['food', 'produce', 'objects', 'family', 'animals', 'places', 'city', 'home']);
+
+/** "Gde je posao / saobraćaj / gužva / put / adresa / životinja?" doğal bir soru değil. */
+const GENDER_EXAM_EXCLUDED_IDS = new Set(['places_004', 'city_014', 'city_018', 'city_019', 'home_020', 'animals_020']);
+
+const GENDER_EXAM_PLACES = ['ovde', 'tamo'] as const;
+
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Cinsiyet sınavının cümleli sorusu; kalıba uymayan isimde null. */
+export function buildGenderPronounQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  if (!GENDER_EXAM_CATEGORIES.has(word.category) || GENDER_EXAM_EXCLUDED_IDS.has(word.id)) return null;
+  // Çoğul-only (vrata) ve iki kelimelik isimde "Gde je ___?" kurulmaz.
+  if (word.serbian.includes(' ') || isPluralNoun(word.id)) return null;
+  const noun = getNounGender(word.id, word.serbian, word.category);
+  if (!noun) return null;
+  const nounText = word.serbian.toLowerCase();
+  const pronoun = GENDER_PRONOUN[noun.gender];
+  const label = t.grammar.genderLabel[noun.gender];
+  const place = GENDER_EXAM_PLACES[Math.floor(Math.random() * GENDER_EXAM_PLACES.length)];
+  return {
+    id: nextQuestionId('genderpro'),
+    type: 'gender',
+    word,
+    options: shuffle((['m', 'f', 'n'] as const).map((gender) => capitalized(GENDER_PRONOUN[gender]))),
+    correctAnswer: capitalized(pronoun),
+    contextSentence: `Gde je ${nounText}? ___ je ${place}.`,
+    explanation: [
+      t.grammar.genderPronounExplain(nounText, label, pronoun),
+      noun.source === 'exception' ? (t.language === 'en' ? noun.noteEn : noun.noteTr) : t.grammar.genderRuleExplain(nounText, label),
+    ].join(' '),
   };
 }
 
@@ -1799,6 +1840,7 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     PluralCases: () => null,
     Adjective: (word) => buildAdjectiveQuestion(word, t),
     AdjectivePlural: () => null,
+    Gender: (word) => buildGenderPronounQuestion(word, t),
   };
   if (isVerbExamRoute(route)) return verbExamPool(route, t);
   if (route === 'Plural' || route === 'PluralCases') return pluralExamPool(route === 'Plural' ? PLURAL_FRAMES : PLURAL_OBLIQUE_FRAMES, t);

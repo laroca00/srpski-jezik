@@ -168,6 +168,7 @@ export const en: Messages = {
   grammar: {
     genderLabel: { m: 'masculine', f: 'feminine', n: 'neuter' },
     genderRuleExplain: (word: string, label: string) => `Read it from the last letter: "${word}" → ${label}.`,
+    genderPronounExplain: (noun: string, label: string, pronoun: string) => `A ${label} noun is referred to as "${pronoun}": ${noun} → ${pronoun}.`,
     accusative: {
       pluralOnly: (nom: string, acc: string) => `Plural-only noun: no change in the accusative (${nom} → ${acc}).`,
       feminineA: (nom: string, acc: string) => `Feminine and ends in -a: -a becomes -u (${nom} → ${acc}).`,
@@ -543,6 +544,7 @@ export const en: Messages = {
     adjective: 'Make the adjective agree with the noun',
     conjugation: 'Choose the correct conjugation',
     gender: 'What is the gender of this noun?',
+    genderPronoun: 'Which pronoun fills the gap?',
     meaning: 'Choose the English meaning',
     translateChoice: 'Choose the Serbian word',
     trueFalse: 'True or false?',
@@ -565,6 +567,7 @@ export const en: Messages = {
     negationTyping: 'Type the negative form of the verb',
     pluralTyping: 'Type the plural of the noun in the right case',
     adjectiveTyping: 'Type the right form of the adjective',
+    genderTyping: 'Type the pronoun: on, ona or ono',
     caseTyping: 'Type the right form of the noun',
     phraseTyping: 'Type the phrase in the right form',
     caseTypingA11y: (noun: string, prompt: string) => `Type the right form of ${noun}: ${prompt.replace('___', 'blank')}`,
