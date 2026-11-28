@@ -152,4 +152,13 @@ describe('ders girişi ve mini diyalog (D1)', () => {
     // Çekimli biçim: u6'dan sonra "imam" (imati) bilinir.
     expect(LEXICON.get('u1_l3')!.has('imam')).toBe(false);
   });
+
+  it('dil incelemesinde düzeltilen cümleler (28 Kasım) elle yazılan biçimde kalır', () => {
+    // Elle: tek, tamamlanmış eylem bitmiş görünüşle (pisala değil); at evcil hayvan, yabani hayvan örneği kurt.
+    const lines = (id: string) => [...getLessonIntro(id)!.examples, ...getLessonIntro(id)!.dialogue].map((item) => item.serbian);
+    expect(lines('u50_l4')).toContain('Da, i komentarisala sam.');
+    expect(lines('u50_l4')).not.toContain('Da, i pisala sam komentar.');
+    expect(lines('u53_l5')).toContain('Vuk je divlja životinja.');
+    expect(lines('u53_l5').some((line) => line.startsWith('Konj je divlja'))).toBe(false);
+  });
 });

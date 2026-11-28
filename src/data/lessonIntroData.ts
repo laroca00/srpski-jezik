@@ -3935,7 +3935,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
     ],
     dialogue: [
       { ...MARKO, serbian: 'Ana, da li si videla objavu?', turkish: 'Ana, gönderiyi gördün mü?', english: 'Ana, did you see the post?' },
-      { ...ANA, serbian: 'Da, i pisala sam komentar.', turkish: 'Evet, yorum da yazdım.', english: 'Yes, and I wrote a comment.' },
+      { ...ANA, serbian: 'Da, i komentarisala sam.', turkish: 'Evet, yorum da yaptım.', english: 'Yes, and I commented on it.' },
       { ...MARKO, serbian: 'Hvala! Možeš li da je podeliš?', turkish: 'Teşekkürler! Paylaşabilir misin?', english: 'Thanks! Can you share it?' },
       { ...ANA, serbian: 'Mogu. Javi se sutra!', turkish: 'Olur. Yarın haber ver!', english: 'Sure. Get in touch tomorrow!' },
     ],
@@ -4237,7 +4237,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
     examples: [
       { serbian: 'U proleće sadimo cveće.', turkish: 'İlkbaharda çiçek dikiyoruz.', english: 'In spring we plant flowers.' },
       { serbian: 'Ptica je zaštićena vrsta.', turkish: 'Kuş koruma altındaki bir tür.', english: 'The bird is a protected species.' },
-      { serbian: 'Konj je divlja životinja.', turkish: 'At yabani bir hayvan.', english: 'The horse is a wild animal.' },
+      { serbian: 'Vuk je divlja životinja.', turkish: 'Kurt yabani bir hayvan.', english: 'The wolf is a wild animal.' },
     ],
     dialogue: [
       { ...ANA, serbian: 'Marko, šta radiš u vrtu?', turkish: 'Marko, bahçede ne yapıyorsun?', english: 'Marko, what are you doing in the garden?' },
