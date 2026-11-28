@@ -276,6 +276,19 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   relationships_038: { mSg: 'ćutao', fSg: 'ćutala' },
   relationships_039: { mSg: 'pozdravio', fSg: 'pozdravila' },
   relationships_040: { mSg: 'verio se', fSg: 'verila se' },
+  // 28 Kasım: sport fiilleri (elle). Hepsi kuralın düzenli -o / -la ortacı; istisna yok.
+  sport_029: { mSg: 'trenirao', fSg: 'trenirala' },
+  sport_030: { mSg: 'pobedio', fSg: 'pobedila' },
+  sport_031: { mSg: 'šutirao', fSg: 'šutirala' },
+  sport_032: { mSg: 'skijao se', fSg: 'skijala se' },
+  sport_033: { mSg: 'navijao', fSg: 'navijala' },
+  sport_034: { mSg: 'takmičio se', fSg: 'takmičila se' },
+  sport_035: { mSg: 'borio se', fSg: 'borila se' },
+  sport_036: { mSg: 'oporavio se', fSg: 'oporavila se' },
+  sport_037: { mSg: 'smršao', fSg: 'smršala' },
+  sport_038: { mSg: 'ugojio se', fSg: 'ugojila se' },
+  sport_039: { mSg: 'povredio se', fSg: 'povredila se' },
+  sport_040: { mSg: 'zagrejao se', fSg: 'zagrejala se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

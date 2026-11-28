@@ -556,6 +556,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Tanıdık, arkadaşlık, flört, nişan, kayınvalide; kavga etmek, barışmak, boşanmak; sadık, bencil',
     description_en: 'Acquaintances, friendship, dating, engagement, in-laws; to argue, to make peace, to divorce; loyal, selfish',
   },
+  {
+    // 28 Kasım (2000 kelime planı, A2 bloğunun beşinci partisi): spor ve sağlıklı yaşam.
+    id: 'sport',
+    name_sr: 'Sport',
+    name_tr: 'Spor ve Sağlıklı Yaşam',
+    name_en: 'Sport and Fitness',
+    icon: 'barbell-outline',
+    color: '#3E6E5A',
+    wordCount: 50,
+    description_tr: 'Antrenman, maç, gol, taraftar, hakem; antrenman yapmak, kazanmak, ısınmak, kilo vermek; aktif, dayanıklı',
+    description_en: 'Training, matches, goals, fans, referees; to train, to win, to warm up, to lose weight; active, tough',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

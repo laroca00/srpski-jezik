@@ -127,6 +127,12 @@ const NOUN_IDS_IN_MEDIA = new Set(Array.from({ length: 30 }, (_, index) => `medi
  */
 const NOUN_IDS_IN_RELATIONSHIPS = new Set(Array.from({ length: 28 }, (_, index) => `relationships_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * sport (spor ve sağlıklı yaşam, 28 Kasım, A2'nin beşinci partisi): 28 isim (sport_001-028), 12 fiil, 7 sıfat.
+ * Öbekler (Ko vodi?, Koji je rezultat?, Idemo!) isim sayılmaz.
+ */
+const NOUN_IDS_IN_SPORT = new Set(Array.from({ length: 28 }, (_, index) => `sport_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -333,6 +339,16 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika vernost, iz vernosti.',
     noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika vernost, iz vernosti.',
   },
+  sport_008: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: hakem, yargıç. Kolega ve komšija gibi -a isimler gibi çekilir: sudiju, sudiji, sudijom; sıfat eril: dobar sudija.',
+    noteEn: 'Ends in -a but is MASCULINE: a referee or judge. Like kolega and komšija, it declines like -a nouns: sudiju, sudiji, sudijom; the adjective is masculine: dobar sudija.',
+  },
+  sport_022: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: erkek sporcu (kadın sportistkinja). -ista isimleri hep böyledir (turista gibi): sportistu, sportisti, sportistom.',
+    noteEn: 'Ends in -a but is MASCULINE: a male athlete (a woman is sportistkinja). Nouns in -ista are all like this: sportistu, sportisti, sportistom.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -388,6 +404,7 @@ const ANIMATE_IDS = new Set([
   'education_023', // Brucoš (28 Kasım): Vidim brucoša
   ...['009', '010', '011', '012', '027'].map((n) => `media_${n}`), // voditelj, gledalac, slušalac, čitalac, urednik (28 Kasım)
   ...['002', '012', '013', '014', '016', '021', '023', '026'].map((n) => `relationships_${n}`), // poznanik, svedok, kum, mladoženja, svekar, samac, udovac, partner (28 Kasım)
+  ...['005', '006', '007', '008', '015', '022', '025'].map((n) => `sport_${n}`), // igrač, trener, navijač, sudija, šampion, sportista, kapiten (28 Kasım)
 ]);
 
 /**
@@ -520,6 +537,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   media_020: 'snimku', // kayan a: snimak → snimka
   relationships_016: 'svekru', // kayan a: svekar → svekra (28 Kasım)
   relationships_025: 'izlasku', // kayan a: izlazak → izlaska
+  sport_024: 'poluvremenu', // -men- genişlemesi: poluvreme → poluvremena (vreme gibi; 28 Kasım)
 };
 
 /**
@@ -598,6 +616,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   media_020: 'snimka', // kayan a
   relationships_016: 'svekra', // kayan a (28 Kasım)
   relationships_025: 'izlaska', // kayan a
+  sport_024: 'poluvremena', // -men- genişlemesi (28 Kasım)
 };
 
 /**
@@ -683,6 +702,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   media_020: 'snimkom', // kayan a
   relationships_016: 'svekrom', // kayan a (28 Kasım)
   relationships_025: 'izlaskom', // kayan a
+  sport_024: 'poluvremenom', // -men- genişlemesi (28 Kasım)
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -703,6 +723,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_EDUCATION.has(wordId) ||
     NOUN_IDS_IN_MEDIA.has(wordId) ||
     NOUN_IDS_IN_RELATIONSHIPS.has(wordId) ||
+    NOUN_IDS_IN_SPORT.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

@@ -325,6 +325,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   relationships_016: 'svekra', relationships_017: 'vernost', relationships_018: 'izdaju', relationships_019: 'druženje', relationships_020: 'posetu',
   relationships_021: 'samca', relationships_022: 'udovicu', relationships_023: 'udovca', relationships_024: 'simpatiju', relationships_025: 'izlazak',
   relationships_026: 'partnera', relationships_027: 'veridbu', relationships_028: 'godišnjicu',
+  // 28 Kasım: sport (spor), 52. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: igrača, trenera, navijača, šampiona, kapitena; -a ile eril isimler -u: sudiju, sportistu; poluvreme nötr, değişmez.
+  sport_001: 'trening', sport_002: 'pobedu', sport_003: 'poraz', sport_004: 'gol', sport_005: 'igrača',
+  sport_006: 'trenera', sport_007: 'navijača', sport_008: 'sudiju', sport_009: 'teren', sport_010: 'plivanje',
+  sport_011: 'trčanje', sport_012: 'odbojku', sport_013: 'rukomet', sport_014: 'skijanje', sport_015: 'šampiona',
+  sport_016: 'medalju', sport_017: 'kondiciju', sport_018: 'mišić', sport_019: 'maraton', sport_020: 'prvenstvo',
+  sport_021: 'sezonu', sport_022: 'sportistu', sport_023: 'rekord', sport_024: 'poluvreme', sport_025: 'kapitena',
+  sport_026: 'dres', sport_027: 'reket', sport_028: 'snagu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

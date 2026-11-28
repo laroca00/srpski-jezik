@@ -38,6 +38,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('media', ['009', '010', '011', '012', '027']),
   // 51. ünite (28 Kasım): tanıdık, tanık, sağdıç, kayınvalide, kayınpeder, partner. mladoženja (-a ile eril) ve dul / bekâr (durum adı) dışarıda.
   ...ids('relationships', ['002', '012', '013', '015', '016', '026']),
+  // 52. ünite (28 Kasım): oyuncu, antrenör, şampiyon, kaptan. sudija / sportista (-a ile eril) ve navijač ("Imam navijača" tuhaf) dışarıda.
+  ...ids('sport', ['005', '006', '015', '025']),
 ]);
 
 /**
@@ -77,6 +79,8 @@ export const NEW_THING_IDS = new Set([
   ...ids('education', ['010', '012', '018']),
   // 50. ünite (28 Kasım): dergi ve anten ("Kupujem časopis"); novine çoğul-only olduğu için dışarıda, haber ve yayınlar konu.
   ...ids('media', ['005', '021']),
+  // 52. ünite (28 Kasım): forma ve raket ("Kupujem dres / reket"); madalya satın alınmaz, dışarıda.
+  ...ids('sport', ['026', '027']),
 ]);
 
 /**
@@ -109,6 +113,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('media', ['001', '002', '006', '008', '014', '024', '025', '026', '028', '029']),
   // 51. ünite (28 Kasım): boşanma, kavga, arkadaşlık, anlaşma, çatışma, yanlış anlaşılma, ihanet, ziyaret, nişan, yıldönümü.
   ...ids('relationships', ['001', '003', '004', '009', '010', '011', '018', '020', '027', '028']),
+  // 52. ünite (28 Kasım): antrenman, galibiyet, yenilgi, gol, maraton, şampiyona, sezon, rekor.
+  ...ids('sport', ['001', '002', '003', '004', '019', '020', '021', '023']),
 ]);
 
 /**

@@ -273,6 +273,13 @@ const TRUTH: Record<string, string> = {
   relationships_016: 'svekru', relationships_017: 'vernosti', relationships_018: 'izdaji', relationships_019: 'druženju', relationships_020: 'poseti',
   relationships_021: 'samcu', relationships_022: 'udovici', relationships_023: 'udovcu', relationships_024: 'simpatiji', relationships_025: 'izlasku',
   relationships_026: 'partneru', relationships_027: 'veridbi', relationships_028: 'godišnjici',
+  // 28 Kasım: sport, 52. ünite. Elle yazıldı. Lokativ datifle aynı: na terenu, u drugom poluvremenu, o snazi.
+  sport_001: 'treningu', sport_002: 'pobedi', sport_003: 'porazu', sport_004: 'golu', sport_005: 'igraču',
+  sport_006: 'treneru', sport_007: 'navijaču', sport_008: 'sudiji', sport_009: 'terenu', sport_010: 'plivanju',
+  sport_011: 'trčanju', sport_012: 'odbojci', sport_013: 'rukometu', sport_014: 'skijanju', sport_015: 'šampionu',
+  sport_016: 'medalji', sport_017: 'kondiciji', sport_018: 'mišiću', sport_019: 'maratonu', sport_020: 'prvenstvu',
+  sport_021: 'sezoni', sport_022: 'sportisti', sport_023: 'rekordu', sport_024: 'poluvremenu', sport_025: 'kapitenu',
+  sport_026: 'dresu', sport_027: 'reketu', sport_028: 'snazi',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -304,7 +311,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(86);
+    expect(overridden).toHaveLength(87);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

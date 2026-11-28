@@ -51,6 +51,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Popularan: 'popularni', Aktuelan: 'aktuelni', Lokalni: 'lokalni', Svetski: 'svetski', Javni: 'javni', Zvaničan: 'zvanični',
   // 28 Kasım: relationships.
   Veran: 'verni', Grub: 'grubi', Sebičan: 'sebični', Nežan: 'nežni', Razveden: 'razvedeni', Zajednički: 'zajednički', Ljubavni: 'ljubavni',
+  // 28 Kasım: sport.
+  Sportski: 'sportski', Fizički: 'fizički', Aktivan: 'aktivni', Izdržljiv: 'izdržljivi', Olimpijski: 'olimpijski', Timski: 'timski', Nerešen: 'nerešeni',
 };
 
 /**

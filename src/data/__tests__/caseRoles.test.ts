@@ -327,3 +327,27 @@ describe('51. ünitenin (relationships) hâl rolleri', () => {
     expect(['relationships_014', 'relationships_017', 'relationships_021', 'relationships_022', 'relationships_023', 'relationships_024'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
   });
 });
+
+describe('52. ünitenin (sport) hâl rolleri', () => {
+  it('sporcular kişi kalıbına girer', () => {
+    // Elle: Idem kod trenera, Pričam sa kapitenom, Pomažem igraču.
+    const PEOPLE: Record<string, [string, string, string]> = {
+      sport_005: ['igrača', 'igračem', 'igraču'],
+      sport_006: ['trenera', 'trenerom', 'treneru'],
+      sport_015: ['šampiona', 'šampionom', 'šampionu'],
+      sport_025: ['kapitena', 'kapitenom', 'kapitenu'],
+    };
+    for (const [id, [genitive, instrumental, dative]] of Object.entries(PEOPLE)) {
+      const item = word(id);
+      expect([id, NEW_PERSON_IDS.has(id)]).toEqual([id, true]);
+      expect([id, toGenitive(item.serbian, noun(id)).toLowerCase(), toInstrumental(item.serbian, noun(id)).toLowerCase(), toDative(item.serbian, noun(id)).toLowerCase()]).toEqual([id, genitive, instrumental, dative]);
+    }
+  });
+
+  it('dres ve reket eşya, maç olayları konu, teren "na" ile yer; -a ile eril kişiler ve soyut isimler hiçbir kalıpta değil', () => {
+    expect(['sport_026', 'sport_027'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    expect(['sport_001', 'sport_002', 'sport_003', 'sport_004', 'sport_019', 'sport_020', 'sport_021', 'sport_023'].every((id) => NEW_TOPIC_IDS.has(id))).toBe(true);
+    expect([SITUATION_PLACE_IDS.has('sport_009'), locativePreposition('sport_009')]).toEqual([true, 'na']);
+    expect(['sport_008', 'sport_016', 'sport_017', 'sport_022', 'sport_028'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});

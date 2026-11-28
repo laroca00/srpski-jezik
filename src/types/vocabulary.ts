@@ -47,7 +47,8 @@ export type VocabularyCategoryId =
   | 'work'
   | 'education'
   | 'media'
-  | 'relationships';
+  | 'relationships'
+  | 'sport';
 
 /**
  * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler

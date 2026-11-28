@@ -124,6 +124,12 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   // 28 Kasım: relationships. Paylaşılan yer ve hayat (zajednička kuhinja), aşk öbekleri (ljubavno pismo).
   relationships_046: ['home_002', 'objects_002', 'home_003', 'life_039', 'life_011'], // Zajednički: zajednička kuhinja, zajednički stan, zajedničko kupatilo, zajednički cilj, zajednički život
   relationships_047: ['errands_007', 'freetime_004', 'freetime_005', 'technology_011', 'life_011'], // Ljubavni: ljubavno pismo, ljubavni film, ljubavna pesma, ljubavna poruka, ljubavni život
+  // 28 Kasım: sport. Spor eşyası ve yeri (sportska torba, sportski teren), beden (fizička snaga), yarışma (olimpijska medalja), skor (nerešen rezultat).
+  sport_041: ['objects_012', 'body_010', 'clothing_028', 'technology_053', 'sport_009'], // Sportski: sportska torba, sportska odeća, sportska patika, sportski kanal, sportski teren
+  sport_042: ['wellbeing_043', 'sport_028', 'places_004', 'health_012', 'sport_017'], // Fizički: fizička vežba, fizička snaga, fizički posao, fizičko zdravlje, fizička kondicija
+  sport_045: ['places_016', 'sport_016', 'sport_015', 'sport_023'], // Olimpijski: olimpijski bazen, olimpijska medalja, olimpijski šampion, olimpijski rekord
+  sport_046: ['freetime_011', 'freetime_007', 'sport_001'], // Timski: timski sport, timska igra, timski trening
+  sport_047: ['work_010', 'freetime_008', 'life_043'], // Nerešen: nerešen rezultat, nerešena utakmica, nerešen problem
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -237,6 +243,9 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   relationships_043: WITH_CHILD, // Sebičan
   relationships_044: ['family_002', 'family_003', 'family_009', 'family_010', 'family_012', 'family_013'], // Nežan
   relationships_045: ['family_002', 'family_003', 'family_005', 'family_006', 'family_014', 'family_016'], // Razveden
+  // 28 Kasım: sport. Aktivan huy gibi çocuğa da uyar (aktivno dete, aktivan deda); izdržljiv sporcuya ve kardeşe.
+  sport_043: WITH_CHILD, // Aktivan
+  sport_044: ['sport_005', 'sport_022', 'sport_015', 'family_005', 'family_006'], // Izdržljiv: izdržljiv igrač / sportista / šampion, izdržljiv brat, izdržljiva sestra
 };
 
 /** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
@@ -592,6 +601,14 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   relationships_045: { kind: 'person' }, // Razveden
   relationships_046: { kind: 'thing' }, // Zajednički
   relationships_047: { kind: 'thing' }, // Ljubavni
+  // 28 Kasım: sport. Kayan a kuralla (aktivna); izdržljiv, nerešen a'sız (izdržljiva, nerešena); sportski, fizički, olimpijski, timski -i'li biçim.
+  sport_041: { kind: 'thing' }, // Sportski
+  sport_042: { kind: 'thing' }, // Fizički
+  sport_043: { kind: 'person' }, // Aktivan
+  sport_044: { kind: 'person' }, // Izdržljiv
+  sport_045: { kind: 'thing' }, // Olimpijski
+  sport_046: { kind: 'thing' }, // Timski
+  sport_047: { kind: 'thing' }, // Nerešen
 };
 
 export function isAdjective(wordId: string): boolean {

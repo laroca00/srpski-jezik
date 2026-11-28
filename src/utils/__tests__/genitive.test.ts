@@ -281,6 +281,13 @@ const TRUTH: Record<string, string> = {
   relationships_016: 'svekra', relationships_017: 'vernosti', relationships_018: 'izdaje', relationships_019: 'druženja', relationships_020: 'posete',
   relationships_021: 'samca', relationships_022: 'udovice', relationships_023: 'udovca', relationships_024: 'simpatije', relationships_025: 'izlaska',
   relationships_026: 'partnera', relationships_027: 'veridbe', relationships_028: 'godišnjice',
+  // 28 Kasım: sport, 52. ünite. Elle yazıldı. poluvreme → poluvremena (-men- genişlemesi, vreme gibi).
+  sport_001: 'treninga', sport_002: 'pobede', sport_003: 'poraza', sport_004: 'gola', sport_005: 'igrača',
+  sport_006: 'trenera', sport_007: 'navijača', sport_008: 'sudije', sport_009: 'terena', sport_010: 'plivanja',
+  sport_011: 'trčanja', sport_012: 'odbojke', sport_013: 'rukometa', sport_014: 'skijanja', sport_015: 'šampiona',
+  sport_016: 'medalje', sport_017: 'kondicije', sport_018: 'mišića', sport_019: 'maratona', sport_020: 'prvenstva',
+  sport_021: 'sezone', sport_022: 'sportiste', sport_023: 'rekorda', sport_024: 'poluvremena', sport_025: 'kapitena',
+  sport_026: 'dresa', sport_027: 'reketa', sport_028: 'snage',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

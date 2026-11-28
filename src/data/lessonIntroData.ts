@@ -4055,6 +4055,102 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Uvek imaš podršku!', turkish: 'Desteğim hep seninle!', english: 'You always have support here!' },
     ],
   },
+  // 28 Kasım (07:00 turu): u52 spor dersleri, A2'nin beşinci ünitesi, kelime partisiyle birlikte yazıldı.
+  // u52: Antrenman ve Kondisyon (sport: trening, trenirati, zagrejati se, kondicija, snaga)
+  u52_l1: {
+    introTr:
+      'A2 bölümünün beşinci ünitesi spor: antrenman trening, antrenman yapmak trenirati (treniram), koşu trčanje. Antrenmandan önce ısınmak zagrejati se -em sınıfındadır: zagrejem se, zagreju se. Kondisyon kondicija, kas mišić, güç snaga (datif ve lokativ snazi: g → z); aktif aktivan (aktivna), dayanıklı izdržljiv, fiziksel fizički.',
+    introEn:
+      'The fifth unit of the A2 section is about sport: a training session is a trening, to train is trenirati (treniram), and running is trčanje. To warm up before training is zagrejati se, which belongs to the -em class: zagrejem se, zagreju se. Fitness is kondicija, a muscle mišić, strength snaga (dative and locative snazi: g → z); active is aktivan (aktivna), tough izdržljiv, physical fizički.',
+    examples: [
+      { serbian: 'Treniram svaki dan.', turkish: 'Her gün antrenman yapıyorum.', english: 'I train every day.' },
+      { serbian: 'Pre trčanja se zagrejem.', turkish: 'Koşudan önce ısınırım.', english: 'I warm up before running.' },
+      { serbian: 'Deda je aktivan i izdržljiv.', turkish: 'Dedem aktif ve dayanıklı.', english: 'Grandpa is active and tough.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li treniraš?', turkish: 'Marko, antrenman yapıyor musun?', english: 'Marko, do you train?' },
+      { ...MARKO, serbian: 'Da, imam trening svaki dan.', turkish: 'Evet, her gün antrenmanım var.', english: 'Yes, I have training every day.' },
+      { ...ANA, serbian: 'Ti si veoma aktivan!', turkish: 'Çok aktifsin!', english: 'You are very active!' },
+      { ...MARKO, serbian: 'Pre trčanja se uvek zagrejem.', turkish: 'Koşudan önce hep ısınırım.', english: 'I always warm up before running.' },
+      { ...ANA, serbian: 'Ja treniram samo vikendom.', turkish: 'Ben sadece hafta sonları antrenman yapıyorum.', english: 'I only train at weekends.' },
+    ],
+  },
+  // u52: Maç (sport: gol, teren, poluvreme, sudija, nerešen, Ko vodi?)
+  u52_l2: {
+    introTr:
+      'Maçta gol gol, saha teren (na terenu), devre poluvreme; poluvreme, vreme gibi gövdeye -en- alır: u drugom poluvremenu. Hakem sudija -a ile biter ama eril: dobar sudija; galibiyet pobeda, yenilgi poraz, berabere nerešen (nerešen rezultat). Maçı izlerken Ko vodi? (Kim önde?) ve Koji je rezultat? (Skor ne?) diye sorulur, takıma Idemo! (Hadi!) diye bağırılır.',
+    introEn:
+      'In a match there are goals (gol), the pitch (teren, na terenu) and halves (poluvreme); like vreme, poluvreme adds -en- to the stem: u drugom poluvremenu. The referee, sudija, ends in -a but is masculine: dobar sudija; a win is pobeda, a defeat poraz, and drawn is nerešen (nerešen rezultat). While watching you ask Ko vodi? (Who is leading?) and Koji je rezultat? (What is the score?), and you shout Idemo! (Come on!) to your team.',
+    examples: [
+      { serbian: 'Marko šutira loptu.', turkish: 'Marko topa şut çekiyor.', english: 'Marko shoots the ball.' },
+      { serbian: 'Rezultat je nerešen.', turkish: 'Skor berabere.', english: 'The score is level.' },
+      { serbian: 'Sudija je dobar.', turkish: 'Hakem iyi.', english: 'The referee is good.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, koji je rezultat?', turkish: 'Marko, skor ne?', english: 'Marko, what is the score?' },
+      { ...MARKO, serbian: 'Nerešen je, jedan-jedan.', turkish: 'Berabere, bire bir.', english: 'It is a draw, one all.' },
+      { ...ANA, serbian: 'Gol! Ko vodi sada?', turkish: 'Gol! Şimdi kim önde?', english: 'Goal! Who is leading now?' },
+      { ...MARKO, serbian: 'Mi! Idemo!', turkish: 'Biz! Hadi!', english: 'We are! Come on!' },
+      { ...ANA, serbian: 'Pobeda je blizu!', turkish: 'Galibiyet yakın!', english: 'The win is close!' },
+    ],
+  },
+  // u52: Takım ve Taraftarlar (sport: igrač, trener, kapiten, navijati, pobediti, boriti se)
+  u52_l3: {
+    introTr:
+      'Takımda oyuncu igrač, antrenör trener, kaptan kapiten, forma dres. Taraftar navijač, bir takımı tutmak navijati za + akuzatif (Za koji tim navijaš?); kazanmak pobediti (pobedim, pobede), mücadele etmek boriti se (borim se, bore se). Takım sporu timski sport, takım oyunu timska igra.',
+    introEn:
+      'In a team there are players (igrač), the coach (trener), the captain (kapiten) and the kit (dres). A fan is a navijač, and to support a team is navijati za + accusative (Za koji tim navijaš?); to win is pobediti (pobedim, pobede), to fight hard boriti se (borim se, bore se). A team sport is a timski sport, a team game a timska igra.',
+    examples: [
+      { serbian: 'Za koji tim navijaš?', turkish: 'Hangi takımı tutuyorsun?', english: 'Which team do you support?' },
+      { serbian: 'Trener je sa kapitenom.', turkish: 'Antrenör kaptanla birlikte.', english: 'The coach is with the captain.' },
+      { serbian: 'Košarka je timski sport.', turkish: 'Basketbol bir takım sporudur.', english: 'Basketball is a team sport.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li si ti kapiten?', turkish: 'Marko, kaptan sen misin?', english: 'Marko, are you the captain?' },
+      { ...MARKO, serbian: 'Da, ja sam kapiten tima.', turkish: 'Evet, takımın kaptanıyım.', english: 'Yes, I am the team captain.' },
+      { ...ANA, serbian: 'A ko je trener?', turkish: 'Peki antrenör kim?', english: 'And who is the coach?' },
+      { ...MARKO, serbian: 'Otac. Mi se uvek borimo.', turkish: 'Babam. Biz hep mücadele ederiz.', english: 'My father. We always fight hard.' },
+      { ...ANA, serbian: 'Ja navijam za tim! Želim da pobedite!', turkish: 'Ben takımı tutuyorum! Kazanmanızı istiyorum!', english: 'I am cheering for the team! I want you to win!' },
+    ],
+  },
+  // u52: Spor Dalları (sport: plivanje, odbojka, rukomet, skijati se, sportista, takmičiti se)
+  u52_l4: {
+    introTr:
+      'Spor dalları: yüzme plivanje, voleybol odbojka (datif odbojci: k → c), hentbol rukomet, kayak skijanje; kayak yapmak skijati se (skijam se). Sporcu sportista -a ile biter ama eril (dobar sportista), yarışmak takmičiti se (takmičim se). Spor çantası sportska torba, tenis raketi reket za tenis.',
+    introEn:
+      'Sports: swimming is plivanje, volleyball odbojka (dative odbojci: k → c), handball rukomet, skiing skijanje; to ski is skijati se (skijam se). An athlete, sportista, ends in -a but is masculine (dobar sportista), and to compete is takmičiti se (takmičim se). A sports bag is a sportska torba, a tennis racket a reket za tenis.',
+    examples: [
+      { serbian: 'Volim da se skijam.', turkish: 'Kayak yapmayı severim.', english: 'I like skiing.' },
+      { serbian: 'Brat igra rukomet.', turkish: 'Erkek kardeşim hentbol oynuyor.', english: 'My brother plays handball.' },
+      { serbian: 'Marko je dobar sportista.', turkish: 'Marko iyi bir sporcu.', english: 'Marko is a good athlete.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, koji sport voliš?', turkish: 'Marko, hangi sporu seversin?', english: 'Marko, which sport do you like?' },
+      { ...MARKO, serbian: 'Volim plivanje i rukomet.', turkish: 'Yüzmeyi ve hentbolu severim.', english: 'I like swimming and handball.' },
+      { ...ANA, serbian: 'Ja volim skijanje. Da li se takmičiš?', turkish: 'Ben kayağı severim. Yarışıyor musun?', english: 'I like skiing. Do you compete?' },
+      { ...MARKO, serbian: 'Da, takmičim se u plivanju.', turkish: 'Evet, yüzmede yarışıyorum.', english: 'Yes, I compete in swimming.' },
+      { ...ANA, serbian: 'Lepo! Ti si dobar sportista.', turkish: 'Ne güzel! Sen iyi bir sporcusun.', english: 'Nice! You are a good athlete.' },
+    ],
+  },
+  // u52: Şampiyonlar ve Sağlık (sport: šampion, medalja, rekord, povrediti se, oporaviti se, smršati)
+  u52_l5: {
+    introTr:
+      'Şampiyon šampion, madalya medalja, şampiyona prvenstvo, sezon sezona, rekor rekord; olimpik olimpijski (olimpijski bazen). Sakatlanmak povrediti se, iyileşmek oporaviti se: Treba mu mesec dana da se oporavi. Kilo vermek smršati (smršam), kilo almak ugojiti se (ugojim se).',
+    introEn:
+      'A champion is a šampion, a medal medalja, a championship prvenstvo, a season sezona, a record rekord; Olympic is olimpijski (olimpijski bazen). To get injured is povrediti se, to recover oporaviti se: Treba mu mesec dana da se oporavi (He needs a month to recover). To lose weight is smršati (smršam), to put on weight ugojiti se (ugojim se).',
+    examples: [
+      { serbian: 'Bazen je olimpijski.', turkish: 'Havuz olimpik.', english: 'The pool is Olympic-size.' },
+      { serbian: 'Prvenstvo je sutra.', turkish: 'Şampiyona yarın.', english: 'The championship is tomorrow.' },
+      { serbian: 'Želim da smršam.', turkish: 'Kilo vermek istiyorum.', english: 'I want to lose weight.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ti si šampion!', turkish: 'Marko, sen bir şampiyonsun!', english: 'Marko, you are a champion!' },
+      { ...MARKO, serbian: 'Hvala! Imam rekord.', turkish: 'Teşekkürler! Rekor bende.', english: 'Thanks! I hold the record.' },
+      { ...ANA, serbian: 'I medalju?', turkish: 'Madalya da mı?', english: 'And a medal?' },
+      { ...MARKO, serbian: 'Da, ali sam se povredio.', turkish: 'Evet, ama sakatlandım.', english: 'Yes, but I got injured.' },
+      { ...ANA, serbian: 'Želim da se brzo oporaviš!', turkish: 'Umarım çabuk iyileşirsin!', english: 'I hope you recover quickly!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

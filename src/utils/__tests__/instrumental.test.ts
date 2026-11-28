@@ -281,6 +281,13 @@ const TRUTH: Record<string, string> = {
   relationships_016: 'svekrom', relationships_017: 'vernosti', relationships_018: 'izdajom', relationships_019: 'druženjem', relationships_020: 'posetom',
   relationships_021: 'samcem', relationships_022: 'udovicom', relationships_023: 'udovcem', relationships_024: 'simpatijom', relationships_025: 'izlaskom',
   relationships_026: 'partnerom', relationships_027: 'veridbom', relationships_028: 'godišnjicom',
+  // 28 Kasım: sport, 52. ünite. Elle yazıldı. Yumuşak ünsüzden sonra -em: igračem, navijačem, mišićem; poluvremenom; sudijom, sportistom.
+  sport_001: 'treningom', sport_002: 'pobedom', sport_003: 'porazom', sport_004: 'golom', sport_005: 'igračem',
+  sport_006: 'trenerom', sport_007: 'navijačem', sport_008: 'sudijom', sport_009: 'terenom', sport_010: 'plivanjem',
+  sport_011: 'trčanjem', sport_012: 'odbojkom', sport_013: 'rukometom', sport_014: 'skijanjem', sport_015: 'šampionom',
+  sport_016: 'medaljom', sport_017: 'kondicijom', sport_018: 'mišićem', sport_019: 'maratonom', sport_020: 'prvenstvom',
+  sport_021: 'sezonom', sport_022: 'sportistom', sport_023: 'rekordom', sport_024: 'poluvremenom', sport_025: 'kapitenom',
+  sport_026: 'dresom', sport_027: 'reketom', sport_028: 'snagom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

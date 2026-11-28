@@ -211,6 +211,14 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   relationships_045: ['razveden', 'razvedena', 'razvedeno'],
   relationships_046: ['zajednički', 'zajednička', 'zajedničko'],
   relationships_047: ['ljubavni', 'ljubavna', 'ljubavno'],
+  // 28 Kasım: sport (elle).
+  sport_041: ['sportski', 'sportska', 'sportsko'],
+  sport_042: ['fizički', 'fizička', 'fizičko'],
+  sport_043: ['aktivan', 'aktivna', 'aktivno'],
+  sport_044: ['izdržljiv', 'izdržljiva', 'izdržljivo'],
+  sport_045: ['olimpijski', 'olimpijska', 'olimpijsko'],
+  sport_046: ['timski', 'timska', 'timsko'],
+  sport_047: ['nerešen', 'nerešena', 'nerešeno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -409,6 +417,30 @@ describe('relationships sıfatlarının elle seçilmiş isimleri (28 Kasım)', (
     relationships_045: ['razvedena majka', 'razveden otac', 'razveden brat', 'razvedena sestra', 'razveden prijatelj', 'razvedena prijateljica'],
     relationships_046: ['zajednička kuhinja', 'zajednički stan', 'zajedničko kupatilo', 'zajednički cilj', 'zajednički život'],
     relationships_047: ['ljubavno pismo', 'ljubavni film', 'ljubavna pesma', 'ljubavna poruka', 'ljubavni život'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('sport sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    sport_041: ['sportska torba', 'sportska odeća', 'sportska patika', 'sportski kanal', 'sportski teren'],
+    sport_042: ['fizička vežba', 'fizička snaga', 'fizički posao', 'fizičko zdravlje', 'fizička kondicija'],
+    sport_043: ['aktivna majka', 'aktivan otac', 'aktivan brat', 'aktivna sestra', 'aktivan sin', 'aktivna ćerka', 'aktivan muž', 'aktivna žena', 'aktivna baka', 'aktivan deda', 'aktivan prijatelj', 'aktivna prijateljica', 'aktivno dete'],
+    sport_044: ['izdržljiv igrač', 'izdržljiv sportista', 'izdržljiv šampion', 'izdržljiv brat', 'izdržljiva sestra'],
+    sport_045: ['olimpijski bazen', 'olimpijska medalja', 'olimpijski šampion', 'olimpijski rekord'],
+    sport_046: ['timski sport', 'timska igra', 'timski trening'],
+    sport_047: ['nerešen rezultat', 'nerešena utakmica', 'nerešen problem'],
   };
   const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
 

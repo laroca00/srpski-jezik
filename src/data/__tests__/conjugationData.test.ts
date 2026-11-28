@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
 const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs']);
 /** Karışık kategoriler (isim, fiil, sıfat bir arada): yalnızca "verb" etiketliler fiil. */
-const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships']);
+const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport']);
 const VERBS = INITIAL_VOCABULARY.filter(
   (word) => VERB_CATEGORIES.has(word.category) || (MIXED_CATEGORIES.has(word.category) && word.tags.includes('verb')),
 );
@@ -167,6 +167,21 @@ describe('relationships fiillerinin şimdiki zamanı (28 Kasım, elle)', () => {
     relationships_035: ['raskinem', 'raskineš', 'raskine', 'raskinemo', 'raskinete', 'raskinu'],
     relationships_036: ['sretnem', 'sretneš', 'sretne', 'sretnemo', 'sretnete', 'sretnu'],
     relationships_038: ['ćutim', 'ćutiš', 'ćuti', 'ćutimo', 'ćutite', 'ćute'],
+  };
+
+  it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {
+    const entry = getConjugation(id);
+    expect(PERSONS.map(({ person }) => entry?.forms[person])).toEqual(forms);
+  });
+});
+
+describe('sport fiillerinin şimdiki zamanı (28 Kasım, elle)', () => {
+  // Bağımsız tablo: -em sınıfına giren zagrejati se ve şaşırtıcı kısa gövdeli smršati, altı kişi.
+  // Örnek cümle yalnızca bir kişiyi sınar (zagrejemo se, smršam).
+  const TABLE: Record<string, [string, string, string, string, string, string]> = {
+    sport_037: ['smršam', 'smršaš', 'smrša', 'smršamo', 'smršate', 'smršaju'],
+    sport_040: ['zagrejem se', 'zagreješ se', 'zagreje se', 'zagrejemo se', 'zagrejete se', 'zagreju se'],
+    sport_035: ['borim se', 'boriš se', 'bori se', 'borimo se', 'borite se', 'bore se'],
   };
 
   it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {
