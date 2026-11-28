@@ -351,3 +351,29 @@ describe('52. ünitenin (sport) hâl rolleri', () => {
     expect(['sport_008', 'sport_016', 'sport_017', 'sport_022', 'sport_028'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
   });
 });
+
+describe('53. ünitenin (environment) hâl rolleri', () => {
+  it('karton ve tohum eşya, afetler ve çevre konuları konu kalıbına girer', () => {
+    // Elle: Tražim karton, Kupujem seme; Pričamo o zagađenju / o zemljotresu / o požaru.
+    const TOPICS: Record<string, string> = {
+      environment_001: 'zagađenju',
+      environment_008: 'reciklaži',
+      environment_012: 'energiji',
+      environment_016: 'suši',
+      environment_017: 'poplavi',
+      environment_018: 'zemljotresu',
+      environment_019: 'požaru',
+    };
+    expect(['environment_011', 'environment_025'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+    expect(['environment_002', 'environment_006', 'environment_013', 'environment_020'].every((id) => NEW_TOPIC_IDS.has(id))).toBe(true);
+  });
+
+  it('elektrana "u" ile yer; malzemeler, hayvanlar ve soyut isimler hiçbir kalıpta değil', () => {
+    expect([SITUATION_PLACE_IDS.has('environment_014'), locativePreposition('environment_014')]).toEqual([true, 'u']);
+    const outside = ['environment_004', 'environment_009', 'environment_010', 'environment_015', 'environment_023', 'environment_026', 'environment_027', 'environment_028'];
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});

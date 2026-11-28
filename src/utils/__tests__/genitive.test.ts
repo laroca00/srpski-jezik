@@ -288,6 +288,13 @@ const TRUTH: Record<string, string> = {
   sport_016: 'medalje', sport_017: 'kondicije', sport_018: 'mišića', sport_019: 'maratona', sport_020: 'prvenstva',
   sport_021: 'sezone', sport_022: 'sportiste', sport_023: 'rekorda', sport_024: 'poluvremena', sport_025: 'kapitena',
   sport_026: 'dresa', sport_027: 'reketa', sport_028: 'snage',
+  // 28 Kasım: environment, 53. ünite. Elle yazıldı. seme → semena (-men- genişlemesi, vreme gibi).
+  environment_001: 'zagađenja', environment_002: 'smoga', environment_003: 'dima', environment_004: 'buke', environment_005: 'atmosfere',
+  environment_006: 'ekologije', environment_007: 'otpada', environment_008: 'reciklaže', environment_009: 'plastike', environment_010: 'ambalaže',
+  environment_011: 'kartona', environment_012: 'energije', environment_013: 'nafte', environment_014: 'elektrane', environment_015: 'toplote',
+  environment_016: 'suše', environment_017: 'poplave', environment_018: 'zemljotresa', environment_019: 'požara', environment_020: 'vulkana',
+  environment_021: 'mraza', environment_022: 'munje', environment_023: 'zaštite', environment_024: 'vrste', environment_025: 'semena',
+  environment_026: 'insekta', environment_027: 'mrava', environment_028: 'zmije',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

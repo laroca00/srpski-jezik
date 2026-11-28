@@ -219,6 +219,14 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   sport_045: ['olimpijski', 'olimpijska', 'olimpijsko'],
   sport_046: ['timski', 'timska', 'timsko'],
   sport_047: ['nerešen', 'nerešena', 'nerešeno'],
+  // 28 Kasım: environment (elle).
+  environment_041: ['ekološki', 'ekološka', 'ekološko'],
+  environment_042: ['zagađen', 'zagađena', 'zagađeno'],
+  environment_043: ['organski', 'organska', 'organsko'],
+  environment_044: ['obnovljiv', 'obnovljiva', 'obnovljivo'],
+  environment_045: ['prirodan', 'prirodna', 'prirodno'],
+  environment_046: ['divlji', 'divlja', 'divlje'],
+  environment_047: ['zaštićen', 'zaštićena', 'zaštićeno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -441,6 +449,30 @@ describe('sport sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
     sport_045: ['olimpijski bazen', 'olimpijska medalja', 'olimpijski šampion', 'olimpijski rekord'],
     sport_046: ['timski sport', 'timska igra', 'timski trening'],
     sport_047: ['nerešen rezultat', 'nerešena utakmica', 'nerešen problem'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('environment sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    environment_041: ['ekološki problem', 'ekološka kesa', 'ekološka hrana'],
+    environment_042: ['zagađen vazduh', 'zagađena voda', 'zagađena reka', 'zagađen grad', 'zagađeno more', 'zagađeno jezero'],
+    environment_043: ['organski otpad', 'organska hrana', 'organsko voće', 'organsko povrće', 'organsko mleko'],
+    environment_044: ['obnovljiva energija', 'obnovljiv izvor'],
+    environment_045: ['prirodan sok', 'prirodna hrana', 'prirodno sredstvo'],
+    environment_046: ['divlja životinja', 'divlji konj', 'divlja mačka', 'divlje cveće'],
+    environment_047: ['zaštićena vrsta', 'zaštićena životinja', 'zaštićena šuma', 'zaštićena biljka'],
   };
   const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
 

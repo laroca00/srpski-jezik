@@ -130,6 +130,14 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   sport_045: ['places_016', 'sport_016', 'sport_015', 'sport_023'], // Olimpijski: olimpijski bazen, olimpijska medalja, olimpijski šampion, olimpijski rekord
   sport_046: ['freetime_011', 'freetime_007', 'sport_001'], // Timski: timski sport, timska igra, timski trening
   sport_047: ['work_010', 'freetime_008', 'life_043'], // Nerešen: nerešen rezultat, nerešena utakmica, nerešen problem
+  // 28 Kasım: environment. Çevre sorunu (ekološki problem), kirli hava ve su, organik yiyecek, yenilenebilir enerji, vahşi hayvan, koruma altındaki tür.
+  environment_041: ['life_043', 'shopping_010', 'kitchen_048'], // Ekološki: ekološki problem, ekološka kesa, ekološka hrana
+  environment_042: ['nature_017', 'food_002', 'places_014', 'places_001', 'places_013', 'nature_005'], // Zagađen: zagađen vazduh, zagađena voda / reka, zagađen grad, zagađeno more / jezero
+  environment_043: ['environment_007', 'kitchen_048', 'food_017', 'food_018', 'food_005'], // Organski: organski otpad, organska hrana, organsko voće / povrće / mleko
+  environment_044: ['environment_012', 'media_022'], // Obnovljiv: obnovljiva energija, obnovljiv izvor
+  environment_045: ['food_006', 'kitchen_048', 'household_050'], // Prirodan: prirodan sok, prirodna hrana, prirodno sredstvo
+  environment_046: ['animals_020', 'animals_004', 'animals_002', 'nature_020'], // Divlji: divlja životinja, divlji konj, divlja mačka, divlje cveće
+  environment_047: ['environment_024', 'animals_020', 'nature_003', 'furniture_029'], // Zaštićen: zaštićena vrsta / životinja / šuma / biljka
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -609,6 +617,14 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   sport_045: { kind: 'thing' }, // Olimpijski
   sport_046: { kind: 'thing' }, // Timski
   sport_047: { kind: 'thing' }, // Nerešen
+  // 28 Kasım: environment. Kayan a kuralla (prirodna); zagađen, zaštićen, obnovljiv a'sız; divlji gövdesi -j: nötr divlje (kuralla).
+  environment_041: { kind: 'thing' }, // Ekološki
+  environment_042: { kind: 'thing' }, // Zagađen
+  environment_043: { kind: 'thing' }, // Organski
+  environment_044: { kind: 'thing' }, // Obnovljiv
+  environment_045: { kind: 'thing' }, // Prirodan
+  environment_046: { kind: 'thing' }, // Divlji
+  environment_047: { kind: 'thing' }, // Zaštićen
 };
 
 export function isAdjective(wordId: string): boolean {

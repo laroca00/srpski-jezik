@@ -69,6 +69,9 @@ const FUSED_JA: Record<string, string> = {
   // 28 Kasım: sport. Hepsi kaynaşık (-ti düşer + ću); dönüşlüde se sonda.
   Trenirati: 'treniraću', Pobediti: 'pobediću', Šutirati: 'šutiraću', 'Skijati se': 'skijaću se', Navijati: 'navijaću', 'Takmičiti se': 'takmičiću se',
   'Boriti se': 'boriću se', 'Oporaviti se': 'oporaviću se', Smršati: 'smršaću', 'Ugojiti se': 'ugojiću se', 'Povrediti se': 'povrediću se', 'Zagrejati se': 'zagrejaću se',
+  // 28 Kasım: environment. Hepsi kaynaşık (-ti düşer + ću); dönüşlüde se sonda.
+  Zagađivati: 'zagađivaću', Disati: 'disaću', Reciklirati: 'recikliraću', Razvrstavati: 'razvrstavaću', Bacati: 'bacaću', Sakupljati: 'sakupljaću',
+  Štedeti: 'štedeću', Trošiti: 'trošiću', 'Topiti se': 'topiću se', Uništiti: 'uništiću', Saditi: 'sadiću', Zaštititi: 'zaštitiću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

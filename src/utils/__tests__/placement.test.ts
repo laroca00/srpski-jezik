@@ -60,9 +60,9 @@ describe('seviye testi — yerleştirme ünitesi', () => {
 });
 
 describe('seviye testi — kuşaklar müfredatla uyumlu', () => {
-  it('kuşaklar u1-u32 arasını boşluksuz ve sırayla kaplar; rol yapma, çoğul ve u37-u52 üniteleri dışarıda', () => {
+  it('kuşaklar u1-u32 arasını boşluksuz ve sırayla kaplar; rol yapma, çoğul ve u37-u53 üniteleri dışarıda', () => {
     const covered = PLACEMENT_BANDS.flatMap((band) => band.unitIds);
-    const expected = UNITS.map((unit) => unit.id).filter((id) => !['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48', 'u49', 'u50', 'u51', 'u52'].includes(id));
+    const expected = UNITS.map((unit) => unit.id).filter((id) => !['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48', 'u49', 'u50', 'u51', 'u52', 'u53'].includes(id));
     expect(covered).toEqual(expected);
   });
 
@@ -111,7 +111,7 @@ describe('seviye testi — sonuç ekranındaki başlangıç ünitesi', () => {
   });
 
   it('son ünite ya da bilinmeyen ünite: başlangıç yok', () => {
-    expect(placementStartUnitId('u52', ids)).toBeNull();
+    expect(placementStartUnitId('u53', ids)).toBeNull();
     expect(placementStartUnitId('u999', ids)).toBeNull();
     expect(placementStartUnitId(null, [])).toBeNull();
   });

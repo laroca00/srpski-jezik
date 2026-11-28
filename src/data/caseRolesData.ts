@@ -81,6 +81,8 @@ export const NEW_THING_IDS = new Set([
   ...ids('media', ['005', '021']),
   // 52. ünite (28 Kasım): forma ve raket ("Kupujem dres / reket"); madalya satın alınmaz, dışarıda.
   ...ids('sport', ['026', '027']),
+  // 53. ünite (28 Kasım): karton ve tohum ("Tražim karton", "Kupujem seme"); plastik, ambalaj gibi malzemeler dışarıda.
+  ...ids('environment', ['011', '025']),
 ]);
 
 /**
@@ -115,6 +117,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('relationships', ['001', '003', '004', '009', '010', '011', '018', '020', '027', '028']),
   // 52. ünite (28 Kasım): antrenman, galibiyet, yenilgi, gol, maraton, şampiyona, sezon, rekor.
   ...ids('sport', ['001', '002', '003', '004', '019', '020', '021', '023']),
+  // 53. ünite (28 Kasım): kirlilik, smog, ekoloji, geri dönüşüm, enerji, petrol, kuraklık, sel, deprem, yangın, yanardağ.
+  ...ids('environment', ['001', '002', '006', '008', '012', '013', '016', '017', '018', '019', '020']),
 ]);
 
 /**

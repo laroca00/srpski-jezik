@@ -4151,6 +4151,102 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Želim da se brzo oporaviš!', turkish: 'Umarım çabuk iyileşirsin!', english: 'I hope you recover quickly!' },
     ],
   },
+  // 28 Kasım (08:00 turu): u53 çevre dersleri, A2'nin altıncı ünitesi, kelime partisiyle birlikte yazıldı.
+  // u53: Kirlilik (environment: zagađenje, smog, dim, buka, disati, životna sredina)
+  u53_l1: {
+    introTr:
+      'A2 bölümünün altıncı ünitesi çevre: çevre životna sredina, kirlilik zagađenje, kirletmek zagađivati (-uj-: zagađujem, zagađuju). Şehirde smog, duman dim ve gürültü buka (datif ve lokativ buci: k → c) olur; hava kirliyse zagađen vazduh denir. Nefes almak disati s → š olur (dišem, dišu); ekoloji ekologija, çevre sorunu ekološki problem.',
+    introEn:
+      'The sixth unit of the A2 section is about the environment: the environment is životna sredina, pollution zagađenje, and to pollute zagađivati (with -uj-: zagađujem, zagađuju). A city has smog, smoke (dim) and noise (buka; dative and locative buci: k → c); polluted air is zagađen vazduh. To breathe is disati, where s becomes š (dišem, dišu); ecology is ekologija, and an environmental problem is an ekološki problem.',
+    examples: [
+      { serbian: 'Fabrika zagađuje vazduh.', turkish: 'Fabrika havayı kirletiyor.', english: 'The factory pollutes the air.' },
+      { serbian: 'U gradu ima mnogo smoga.', turkish: 'Şehirde çok smog var.', english: 'There is a lot of smog in the city.' },
+      { serbian: 'Ne mogu da dišem od dima.', turkish: 'Dumandan nefes alamıyorum.', english: 'I cannot breathe because of the smoke.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, vazduh je danas zagađen.', turkish: 'Marko, bugün hava kirli.', english: 'Marko, the air is polluted today.' },
+      { ...MARKO, serbian: 'Da, ima mnogo smoga i dima.', turkish: 'Evet, çok smog ve duman var.', english: 'Yes, there is a lot of smog and smoke.' },
+      { ...ANA, serbian: 'Ne mogu da dišem.', turkish: 'Nefes alamıyorum.', english: 'I cannot breathe.' },
+      { ...MARKO, serbian: 'Zagađenje je veliki ekološki problem.', turkish: 'Kirlilik büyük bir çevre sorunu.', english: 'Pollution is a big environmental problem.' },
+      { ...ANA, serbian: 'Životna sredina je važna.', turkish: 'Çevre önemli.', english: 'The environment is important.' },
+    ],
+  },
+  // u53: Atık ve Geri Dönüşüm (environment: otpad, reciklaža, plastika, karton, reciklirati, razvrstavati)
+  u53_l2: {
+    introTr:
+      'Atık otpad, geri dönüşüm reciklaža, geri dönüştürmek reciklirati (recikliram). Evde atık ayrıştırılır, razvrstavati otpad: plastik plastika (datif ve lokativ plastici: k → c), karton karton ve ambalaj ambalaža ayrı kutuya gider. Atmak bacati (bacam), toplamak sakupljati (sakupljam); organik atık organski otpad.',
+    introEn:
+      'Waste is otpad, recycling reciklaža, and to recycle reciklirati (recikliram). At home you sort your waste, razvrstavati otpad: plastic (plastika; dative and locative plastici: k → c), cardboard (karton) and packaging (ambalaža) go into separate bins. To throw away is bacati (bacam), to collect sakupljati (sakupljam); organic waste is organski otpad.',
+    examples: [
+      { serbian: 'Mi recikliramo plastiku.', turkish: 'Biz plastiği geri dönüştürüyoruz.', english: 'We recycle plastic.' },
+      { serbian: 'Karton bacam u kantu.', turkish: 'Kartonu çöp kutusuna atıyorum.', english: 'I throw the cardboard into the bin.' },
+      { serbian: 'Ana sakuplja plastiku.', turkish: 'Ana plastik topluyor.', english: 'Ana is collecting plastic.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li razvrstavaš otpad?', turkish: 'Ana, atıkları ayrıştırıyor musun?', english: 'Ana, do you sort your waste?' },
+      { ...ANA, serbian: 'Da, recikliram plastiku i karton.', turkish: 'Evet, plastiği ve kartonu geri dönüştürüyorum.', english: 'Yes, I recycle plastic and cardboard.' },
+      { ...MARKO, serbian: 'A organski otpad?', turkish: 'Peki organik atık?', english: 'And organic waste?' },
+      { ...ANA, serbian: 'Organski otpad je za vrt.', turkish: 'Organik atık bahçe için.', english: 'Organic waste is for the garden.' },
+      { ...MARKO, serbian: 'Mi imamo mnogo ambalaže u kući.', turkish: 'Evde çok ambalajımız var.', english: 'We have a lot of packaging at home.' },
+    ],
+  },
+  // u53: Enerji (environment: energija, nafta, elektrana, štedeti, trošiti, klimatske promene)
+  u53_l3: {
+    introTr:
+      'Enerji energija, ham petrol nafta, elektrik santrali elektrana (u elektrani), ısı toplota. Tasarruf etmek štedeti (štedim, geçmiş štedeo), harcamak trošiti (trošim); güneş yenilenebilir bir kaynaktır, obnovljiv izvor. İklim değişikliği klimatske promene, küresel ısınma globalno zagrevanje.',
+    introEn:
+      'Energy is energija, crude oil nafta, a power station elektrana (u elektrani), and heat toplota. To save is štedeti (štedim, past štedeo), to use up trošiti (trošim); the sun is a renewable source, an obnovljiv izvor. Climate change is klimatske promene, and global warming globalno zagrevanje.',
+    examples: [
+      { serbian: 'Štedimo struju.', turkish: 'Elektriği idareli kullanıyoruz.', english: 'We save electricity.' },
+      { serbian: 'Sunce je obnovljiv izvor energije.', turkish: 'Güneş yenilenebilir bir enerji kaynağıdır.', english: 'The sun is a renewable source of energy.' },
+      { serbian: 'Otac radi u elektrani.', turkish: 'Babam elektrik santralinde çalışıyor.', english: 'Father works at a power station.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, mi trošimo mnogo struje.', turkish: 'Marko, çok elektrik harcıyoruz.', english: 'Marko, we use a lot of electricity.' },
+      { ...MARKO, serbian: 'Da, moramo da štedimo energiju.', turkish: 'Evet, enerji tasarrufu yapmamız gerekiyor.', english: 'Yes, we must save energy.' },
+      { ...ANA, serbian: 'Sunce je obnovljiv izvor.', turkish: 'Güneş yenilenebilir bir kaynak.', english: 'The sun is a renewable source.' },
+      { ...MARKO, serbian: 'Tačno. Klimatske promene su veliki problem.', turkish: 'Doğru. İklim değişikliği büyük bir sorun.', english: 'Exactly. Climate change is a big problem.' },
+      { ...ANA, serbian: 'I globalno zagrevanje.', turkish: 'Küresel ısınma da.', english: 'And global warming.' },
+    ],
+  },
+  // u53: Doğal Afetler (environment: suša, poplava, zemljotres, požar, topiti se, uništiti)
+  u53_l4: {
+    introTr:
+      'Doğal afetler: kuraklık suša, sel poplava, deprem zemljotres, yangın požar, yanardağ vulkan. Kışın ayaz mraz olur, fırtınada şimşek munja çakar; kar güneşte erir: Sneg se topi (topiti se, topim se). Yok etmek uništiti (uništim): Požar je uništio šumu.',
+    introEn:
+      'Natural disasters: a drought is suša, a flood poplava, an earthquake zemljotres, a fire požar, a volcano vulkan. In winter there is frost (mraz), in a storm there is lightning (munja); snow melts in the sun: Sneg se topi (topiti se, topim se). To destroy is uništiti (uništim): Požar je uništio šumu (The fire destroyed the forest).',
+    examples: [
+      { serbian: 'Sneg se topi.', turkish: 'Kar eriyor.', english: 'The snow is melting.' },
+      { serbian: 'Požar je uništio šumu.', turkish: 'Yangın ormanı yok etti.', english: 'The fire destroyed the forest.' },
+      { serbian: 'Danas je mraz.', turkish: 'Bugün ayaz var.', english: 'There is frost today.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, u selu je bila poplava.', turkish: 'Ana, köyde sel oldu.', english: 'Ana, there was a flood in the village.' },
+      { ...ANA, serbian: 'Opet? Leti je bila suša.', turkish: 'Yine mi? Yazın kuraklık vardı.', english: 'Again? In summer there was a drought.' },
+      { ...MARKO, serbian: 'Da, i požar u šumi.', turkish: 'Evet, bir de ormanda yangın.', english: 'Yes, and a fire in the forest.' },
+      { ...ANA, serbian: 'Požar je uništio šumu?', turkish: 'Yangın ormanı yok etti mi?', english: 'Did the fire destroy the forest?' },
+      { ...MARKO, serbian: 'Ne. Sada pada kiša.', turkish: 'Hayır. Şimdi yağmur yağıyor.', english: 'No. Now it is raining.' },
+    ],
+  },
+  // u53: Doğayı Korumak (environment: zaštita, vrsta, seme, saditi, zaštititi, divlji)
+  u53_l5: {
+    introTr:
+      'Doğayı korumak zaštititi (zaštitim), koruma zaštita: zaštita prirode. Tür vrsta, koruma altındaki tür zaštićena vrsta; yabani divlji nötrde divlje olur (divlje cveće), doğal prirodan dişilde prirodna. Tohum seme, vreme gibi gövdeye -en- alır (semena, semenom); böcek insekt, karınca mrav, yılan zmija, dikmek saditi (sadim).',
+    introEn:
+      'To protect nature is zaštititi (zaštitim), and protection zaštita: zaštita prirode. A species is a vrsta, a protected species a zaštićena vrsta; wild is divlji, neuter divlje (divlje cveće), and natural prirodan, feminine prirodna. A seed is seme, which adds -en- to the stem like vreme (semena, semenom); an insect is insekt, an ant mrav, a snake zmija, and to plant saditi (sadim).',
+    examples: [
+      { serbian: 'U proleće sadimo cveće.', turkish: 'İlkbaharda çiçek dikiyoruz.', english: 'In spring we plant flowers.' },
+      { serbian: 'Ptica je zaštićena vrsta.', turkish: 'Kuş koruma altındaki bir tür.', english: 'The bird is a protected species.' },
+      { serbian: 'Konj je divlja životinja.', turkish: 'At yabani bir hayvan.', english: 'The horse is a wild animal.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta radiš u vrtu?', turkish: 'Marko, bahçede ne yapıyorsun?', english: 'Marko, what are you doing in the garden?' },
+      { ...MARKO, serbian: 'Sadim seme i cveće.', turkish: 'Tohum ve çiçek dikiyorum.', english: 'I am planting seeds and flowers.' },
+      { ...ANA, serbian: 'Vidim mrava i zmiju!', turkish: 'Bir karınca ve bir yılan görüyorum!', english: 'I can see an ant and a snake!' },
+      { ...MARKO, serbian: 'Zmija je mala. Zaštićena je.', turkish: 'Yılan küçük. Koruma altında.', english: 'The snake is small. It is protected.' },
+      { ...ANA, serbian: 'Dobro. Moramo da zaštitimo prirodu.', turkish: 'Tamam. Doğayı korumamız gerekiyor.', english: 'All right. We must protect nature.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

@@ -288,6 +288,13 @@ const TRUTH: Record<string, string> = {
   sport_016: 'medaljom', sport_017: 'kondicijom', sport_018: 'mišićem', sport_019: 'maratonom', sport_020: 'prvenstvom',
   sport_021: 'sezonom', sport_022: 'sportistom', sport_023: 'rekordom', sport_024: 'poluvremenom', sport_025: 'kapitenom',
   sport_026: 'dresom', sport_027: 'reketom', sport_028: 'snagom',
+  // 28 Kasım: environment, 53. ünite. Elle yazıldı. požarom (r'den sonra -om), semenom.
+  environment_001: 'zagađenjem', environment_002: 'smogom', environment_003: 'dimom', environment_004: 'bukom', environment_005: 'atmosferom',
+  environment_006: 'ekologijom', environment_007: 'otpadom', environment_008: 'reciklažom', environment_009: 'plastikom', environment_010: 'ambalažom',
+  environment_011: 'kartonom', environment_012: 'energijom', environment_013: 'naftom', environment_014: 'elektranom', environment_015: 'toplotom',
+  environment_016: 'sušom', environment_017: 'poplavom', environment_018: 'zemljotresom', environment_019: 'požarom', environment_020: 'vulkanom',
+  environment_021: 'mrazom', environment_022: 'munjom', environment_023: 'zaštitom', environment_024: 'vrstom', environment_025: 'semenom',
+  environment_026: 'insektom', environment_027: 'mravom', environment_028: 'zmijom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -133,6 +133,12 @@ const NOUN_IDS_IN_RELATIONSHIPS = new Set(Array.from({ length: 28 }, (_, index) 
  */
 const NOUN_IDS_IN_SPORT = new Set(Array.from({ length: 28 }, (_, index) => `sport_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * environment (çevre ve iklim, 28 Kasım, A2'nin altıncı partisi): 28 isim (environment_001-028), 12 fiil, 7 sıfat.
+ * Öbekler (Životna sredina, Klimatske promene, Globalno zagrevanje) isim sayılmaz.
+ */
+const NOUN_IDS_IN_ENVIRONMENT = new Set(Array.from({ length: 28 }, (_, index) => `environment_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -405,6 +411,7 @@ const ANIMATE_IDS = new Set([
   ...['009', '010', '011', '012', '027'].map((n) => `media_${n}`), // voditelj, gledalac, slušalac, čitalac, urednik (28 Kasım)
   ...['002', '012', '013', '014', '016', '021', '023', '026'].map((n) => `relationships_${n}`), // poznanik, svedok, kum, mladoženja, svekar, samac, udovac, partner (28 Kasım)
   ...['005', '006', '007', '008', '015', '022', '025'].map((n) => `sport_${n}`), // igrač, trener, navijač, sudija, šampion, sportista, kapiten (28 Kasım)
+  ...['026', '027'].map((n) => `environment_${n}`), // insekt, mrav: Vidim insekta / mrava (28 Kasım)
 ]);
 
 /**
@@ -538,6 +545,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   relationships_016: 'svekru', // kayan a: svekar → svekra (28 Kasım)
   relationships_025: 'izlasku', // kayan a: izlazak → izlaska
   sport_024: 'poluvremenu', // -men- genişlemesi: poluvreme → poluvremena (vreme gibi; 28 Kasım)
+  environment_025: 'semenu', // -men- genişlemesi: seme → semena (vreme gibi; 28 Kasım)
 };
 
 /**
@@ -617,6 +625,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   relationships_016: 'svekra', // kayan a (28 Kasım)
   relationships_025: 'izlaska', // kayan a
   sport_024: 'poluvremena', // -men- genişlemesi (28 Kasım)
+  environment_025: 'semena', // -men- genişlemesi (28 Kasım)
 };
 
 /**
@@ -703,6 +712,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   relationships_016: 'svekrom', // kayan a (28 Kasım)
   relationships_025: 'izlaskom', // kayan a
   sport_024: 'poluvremenom', // -men- genişlemesi (28 Kasım)
+  environment_025: 'semenom', // -men- genişlemesi (28 Kasım)
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -724,6 +734,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_MEDIA.has(wordId) ||
     NOUN_IDS_IN_RELATIONSHIPS.has(wordId) ||
     NOUN_IDS_IN_SPORT.has(wordId) ||
+    NOUN_IDS_IN_ENVIRONMENT.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

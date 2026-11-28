@@ -568,6 +568,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Antrenman, maç, gol, taraftar, hakem; antrenman yapmak, kazanmak, ısınmak, kilo vermek; aktif, dayanıklı',
     description_en: 'Training, matches, goals, fans, referees; to train, to win, to warm up, to lose weight; active, tough',
   },
+  {
+    // 28 Kasım (2000 kelime planı, A2 bloğunun altıncı partisi): çevre, iklim, doğa 2.
+    id: 'environment',
+    name_sr: 'Životna sredina',
+    name_tr: 'Çevre ve İklim',
+    name_en: 'Environment and Climate',
+    icon: 'leaf-outline',
+    color: '#4E7A3C',
+    wordCount: 50,
+    description_tr: 'Kirlilik, atık, geri dönüşüm, enerji, sel, deprem; kirletmek, geri dönüştürmek, tasarruf etmek, korumak; organik, yenilenebilir',
+    description_en: 'Pollution, waste, recycling, energy, floods, earthquakes; to pollute, to recycle, to save, to protect; organic, renewable',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

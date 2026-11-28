@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
 const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs']);
 /** Karışık kategoriler (isim, fiil, sıfat bir arada): yalnızca "verb" etiketliler fiil. */
-const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport']);
+const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport', 'environment']);
 const VERBS = INITIAL_VOCABULARY.filter(
   (word) => VERB_CATEGORIES.has(word.category) || (MIXED_CATEGORIES.has(word.category) && word.tags.includes('verb')),
 );
@@ -182,6 +182,21 @@ describe('sport fiillerinin şimdiki zamanı (28 Kasım, elle)', () => {
     sport_037: ['smršam', 'smršaš', 'smrša', 'smršamo', 'smršate', 'smršaju'],
     sport_040: ['zagrejem se', 'zagreješ se', 'zagreje se', 'zagrejemo se', 'zagrejete se', 'zagreju se'],
     sport_035: ['borim se', 'boriš se', 'bori se', 'borimo se', 'borite se', 'bore se'],
+  };
+
+  it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {
+    const entry = getConjugation(id);
+    expect(PERSONS.map(({ person }) => entry?.forms[person])).toEqual(forms);
+  });
+});
+
+describe('environment fiillerinin şimdiki zamanı (28 Kasım, elle)', () => {
+  // Bağımsız tablo: -uj- alan zagađivati, s → š olan disati ve -eti ile biten štedeti, altı kişi.
+  const TABLE: Record<string, [string, string, string, string, string, string]> = {
+    environment_029: ['zagađujem', 'zagađuješ', 'zagađuje', 'zagađujemo', 'zagađujete', 'zagađuju'],
+    environment_030: ['dišem', 'dišeš', 'diše', 'dišemo', 'dišete', 'dišu'],
+    environment_035: ['štedim', 'štediš', 'štedi', 'štedimo', 'štedite', 'štede'],
+    environment_037: ['topim se', 'topiš se', 'topi se', 'topimo se', 'topite se', 'tope se'],
   };
 
   it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {

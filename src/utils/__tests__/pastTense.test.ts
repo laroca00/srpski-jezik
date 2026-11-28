@@ -289,6 +289,19 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   sport_038: { mSg: 'ugojio se', fSg: 'ugojila se' },
   sport_039: { mSg: 'povredio se', fSg: 'povredila se' },
   sport_040: { mSg: 'zagrejao se', fSg: 'zagrejala se' },
+  // 28 Kasım: environment fiilleri (elle). štedeti ekavski -eo (štedeo, videti → video gibi); istisna yok.
+  environment_029: { mSg: 'zagađivao', fSg: 'zagađivala' },
+  environment_030: { mSg: 'disao', fSg: 'disala' },
+  environment_031: { mSg: 'reciklirao', fSg: 'reciklirala' },
+  environment_032: { mSg: 'razvrstavao', fSg: 'razvrstavala' },
+  environment_033: { mSg: 'bacao', fSg: 'bacala' },
+  environment_034: { mSg: 'sakupljao', fSg: 'sakupljala' },
+  environment_035: { mSg: 'štedeo', fSg: 'štedela' },
+  environment_036: { mSg: 'trošio', fSg: 'trošila' },
+  environment_037: { mSg: 'topio se', fSg: 'topila se' },
+  environment_038: { mSg: 'uništio', fSg: 'uništila' },
+  environment_039: { mSg: 'sadio', fSg: 'sadila' },
+  environment_040: { mSg: 'zaštitio', fSg: 'zaštitila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

@@ -332,6 +332,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   sport_016: 'medalju', sport_017: 'kondiciju', sport_018: 'mišić', sport_019: 'maraton', sport_020: 'prvenstvo',
   sport_021: 'sezonu', sport_022: 'sportistu', sport_023: 'rekord', sport_024: 'poluvreme', sport_025: 'kapitena',
   sport_026: 'dres', sport_027: 'reket', sport_028: 'snagu',
+  // 28 Kasım: environment (çevre), 53. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: insekta, mrava; seme nötr, değişmez.
+  environment_001: 'zagađenje', environment_002: 'smog', environment_003: 'dim', environment_004: 'buku', environment_005: 'atmosferu',
+  environment_006: 'ekologiju', environment_007: 'otpad', environment_008: 'reciklažu', environment_009: 'plastiku', environment_010: 'ambalažu',
+  environment_011: 'karton', environment_012: 'energiju', environment_013: 'naftu', environment_014: 'elektranu', environment_015: 'toplotu',
+  environment_016: 'sušu', environment_017: 'poplavu', environment_018: 'zemljotres', environment_019: 'požar', environment_020: 'vulkan',
+  environment_021: 'mraz', environment_022: 'munju', environment_023: 'zaštitu', environment_024: 'vrstu', environment_025: 'seme',
+  environment_026: 'insekta', environment_027: 'mrava', environment_028: 'zmiju',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

@@ -264,6 +264,13 @@ const TRUTH: Record<string, Gender> = {
   sport_016: 'f', sport_017: 'f', sport_018: 'm', sport_019: 'm', sport_020: 'n',
   sport_021: 'f', sport_022: 'm', sport_023: 'm', sport_024: 'n', sport_025: 'm',
   sport_026: 'm', sport_027: 'm', sport_028: 'f',
+  // 28 Kasım: environment isimleri. Hepsi kuraldan: -e nötr (zagađenje, seme), -a dişil, ünsüz eril.
+  environment_001: 'n', environment_002: 'm', environment_003: 'm', environment_004: 'f', environment_005: 'f',
+  environment_006: 'f', environment_007: 'm', environment_008: 'f', environment_009: 'f', environment_010: 'f',
+  environment_011: 'm', environment_012: 'f', environment_013: 'f', environment_014: 'f', environment_015: 'f',
+  environment_016: 'f', environment_017: 'f', environment_018: 'm', environment_019: 'm', environment_020: 'm',
+  environment_021: 'm', environment_022: 'f', environment_023: 'f', environment_024: 'f', environment_025: 'n',
+  environment_026: 'm', environment_027: 'm', environment_028: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -296,8 +303,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1125 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1125);
+    it('1153 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1153);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -311,7 +318,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1086);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1114);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(39);
     });
   });

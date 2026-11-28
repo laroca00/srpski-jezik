@@ -76,6 +76,8 @@ export const SITUATION_PLACE_IDS = new Set([
   ...['006', '007', '016', '021'].map((n) => `education_${n}`),
   // 52. ünite (28 Kasım): na terenu ("na" alır, NA_PLACE_IDS).
   'sport_009',
+  // 53. ünite (28 Kasım): u elektrani ("u").
+  'environment_014',
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */

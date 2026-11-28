@@ -280,6 +280,13 @@ const TRUTH: Record<string, string> = {
   sport_016: 'medalji', sport_017: 'kondiciji', sport_018: 'mišiću', sport_019: 'maratonu', sport_020: 'prvenstvu',
   sport_021: 'sezoni', sport_022: 'sportisti', sport_023: 'rekordu', sport_024: 'poluvremenu', sport_025: 'kapitenu',
   sport_026: 'dresu', sport_027: 'reketu', sport_028: 'snazi',
+  // 28 Kasım: environment, 53. ünite. Elle yazıldı. Lokativ datifle aynı: u elektrani, o zagađenju, u semenu.
+  environment_001: 'zagađenju', environment_002: 'smogu', environment_003: 'dimu', environment_004: 'buci', environment_005: 'atmosferi',
+  environment_006: 'ekologiji', environment_007: 'otpadu', environment_008: 'reciklaži', environment_009: 'plastici', environment_010: 'ambalaži',
+  environment_011: 'kartonu', environment_012: 'energiji', environment_013: 'nafti', environment_014: 'elektrani', environment_015: 'toploti',
+  environment_016: 'suši', environment_017: 'poplavi', environment_018: 'zemljotresu', environment_019: 'požaru', environment_020: 'vulkanu',
+  environment_021: 'mrazu', environment_022: 'munji', environment_023: 'zaštiti', environment_024: 'vrsti', environment_025: 'semenu',
+  environment_026: 'insektu', environment_027: 'mravu', environment_028: 'zmiji',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -311,7 +318,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(87);
+    expect(overridden).toHaveLength(88);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
