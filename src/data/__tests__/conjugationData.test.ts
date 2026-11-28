@@ -2,7 +2,7 @@ import { CONJUGATIONS, PERSONS, getConjugation, getIrregularVerbs, hasConjugatio
 import { INITIAL_VOCABULARY } from '@data/initialData';
 
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
-const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs']);
+const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs', 'aspect']);
 /** Karışık kategoriler (isim, fiil, sıfat bir arada): yalnızca "verb" etiketliler fiil. */
 const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport', 'environment', 'celebrations']);
 const VERBS = INITIAL_VOCABULARY.filter(
@@ -213,6 +213,34 @@ describe('celebrations fiillerinin şimdiki zamanı (29 Kasım, elle)', () => {
     celebrations_038: ['mesim', 'mesiš', 'mesi', 'mesimo', 'mesite', 'mese'],
     celebrations_039: ['postim', 'postiš', 'posti', 'postimo', 'postite', 'poste'],
     celebrations_040: ['molim se', 'moliš se', 'moli se', 'molimo se', 'molite se', 'mole se'],
+  };
+
+  it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {
+    const entry = getConjugation(id);
+    expect(PERSONS.map(({ person }) => entry?.forms[person])).toEqual(forms);
+  });
+});
+
+describe('aspect fiillerinin şimdiki zamanı (29 Kasım, elle)', () => {
+  // Bağımsız tablo: gövde değiştiren ve düzensiz üyeler (s → š, -gn-, -dn-, -n-, -aje-, -uj-, obuku), dönüşlüler dâhil, altı kişi.
+  const TABLE: Record<string, [string, string, string, string, string, string]> = {
+    aspect_001: ['napišem', 'napišeš', 'napiše', 'napišemo', 'napišete', 'napišu'],
+    aspect_005: ['prevedem', 'prevedeš', 'prevede', 'prevedemo', 'prevedete', 'prevedu'],
+    aspect_011: ['pojedem', 'pojedeš', 'pojede', 'pojedemo', 'pojedete', 'pojedu'],
+    aspect_012: ['popijem', 'popiješ', 'popije', 'popijemo', 'popijete', 'popiju'],
+    aspect_014: ['operem', 'opereš', 'opere', 'operemo', 'operete', 'operu'],
+    aspect_021: ['dajem', 'daješ', 'daje', 'dajemo', 'dajete', 'daju'],
+    aspect_024: ['šaljem', 'šalješ', 'šalje', 'šaljemo', 'šaljete', 'šalju'],
+    aspect_031: ['počinjem', 'počinješ', 'počinje', 'počinjemo', 'počinjete', 'počinju'],
+    aspect_033: ['odlučujem', 'odlučuješ', 'odlučuje', 'odlučujemo', 'odlučujete', 'odlučuju'],
+    aspect_035: ['setim se', 'setiš se', 'seti se', 'setimo se', 'setite se', 'sete se'],
+    aspect_041: ['pomognem', 'pomogneš', 'pomogne', 'pomognemo', 'pomognete', 'pomognu'],
+    aspect_044: ['posećujem', 'posećuješ', 'posećuje', 'posećujemo', 'posećujete', 'posećuju'],
+    aspect_045: ['pokazujem', 'pokazuješ', 'pokazuje', 'pokazujemo', 'pokazujete', 'pokazuju'],
+    aspect_046: ['sednem', 'sedneš', 'sedne', 'sednemo', 'sednete', 'sednu'],
+    aspect_047: ['ustanem', 'ustaneš', 'ustane', 'ustanemo', 'ustanete', 'ustanu'],
+    aspect_048: ['obučem se', 'obučeš se', 'obuče se', 'obučemo se', 'obučete se', 'obuku se'],
+    aspect_049: ['istuširam se', 'istuširaš se', 'istušira se', 'istuširamo se', 'istuširate se', 'istuširaju se'],
   };
 
   it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {

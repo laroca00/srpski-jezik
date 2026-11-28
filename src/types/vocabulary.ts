@@ -50,7 +50,8 @@ export type VocabularyCategoryId =
   | 'relationships'
   | 'sport'
   | 'environment'
-  | 'celebrations';
+  | 'celebrations'
+  | 'aspect';
 
 /**
  * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler

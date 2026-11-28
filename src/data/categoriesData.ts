@@ -592,6 +592,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Davetiye, tebrik kartı, havai fişek, sofra, sarma, česnica, Bayram, oruç; süslemek, hediye etmek, kadeh kaldırmak, oruç tutmak; geleneksel, yılbaşı',
     description_en: 'Invitations, greeting cards, fireworks, the festive table, sarma, česnica, Eid, fasting; to decorate, to give, to toast, to fast; traditional, New Year',
   },
+  {
+    // 29 Kasım (2000 kelime planı, A2 bloğunun sekizinci partisi): fiil görünüş çiftlerinin eksik üyeleri.
+    id: 'aspect',
+    name_sr: 'Vid Glagola',
+    name_tr: 'Fiil Görünüşü',
+    name_en: 'Verb Aspect',
+    icon: 'swap-horizontal-outline',
+    color: '#5A4E7A',
+    wordCount: 50,
+    description_tr: 'Fiil çiftleri: pisati / napisati, kupovati / kupiti, davati / dati; süren ya da tekrarlanan iş ve bitmiş iş',
+    description_en: 'Verb pairs: pisati / napisati, kupovati / kupiti, davati / dati; ongoing or repeated actions and completed ones',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

@@ -107,6 +107,7 @@ import { shuffle } from '@utils/randomizers';
 import { isVerbExamRoute, type TopicExamRoute, type VerbExamRoute } from '@utils/topicExam';
 import { futureFrame, negativeFrame, pastFrame, personSwapFrame, presentFrame, type PresentFrame } from '@utils/verbExam';
 import { caseDistractors } from '@utils/caseDistractors';
+import { aspectPairKey } from '@utils/aspect';
 import { PERFECT_QUIZ_BONUS_XP } from '@utils/xpCalculator';
 import { QUESTIONS_PER_QUIZ, WORD_MATCH_BLOCK_SIZE, QUIZ_HISTORY_MAX_AGE_DAYS } from '@utils/constants';
 
@@ -119,17 +120,22 @@ const QUIZ_TYPE = 'mixed_a1';
 /**
  * Aynı anlama gelen iki kelime aynı soruda şık olamaz — ikisi de "doğru" olurdu. Anlam aktif dilde karşılaştırılır.
  * Yazılışı aynı iki kelime de olamaz ("Sto" masa/yüz, "Nedelja" hafta/pazar): Sırpça şıklı soruda aynı şık iki kez görünürdü.
+ * Bir görünüş çiftinin iki üyesi de (pisati / napisati) aynı soruda yer almaz: karşılıkları yalnızca "(bitmiş)" notuyla ayrılır.
  */
 function pickDistractors(pool: VocabularyItem[], exclude: VocabularyItem, count: number, language: AppLanguage): VocabularyItem[] {
   const usedMeanings = new Set([meaningOf(exclude, language)]);
   const usedSpellings = new Set([exclude.serbian]);
+  const excludePair = aspectPairKey(exclude);
+  const usedPairs = new Set(excludePair ? [excludePair] : []);
   const picked: VocabularyItem[] = [];
   for (const item of shuffle(pool)) {
     if (picked.length >= count) break;
     const meaning = meaningOf(item, language);
-    if (item.id === exclude.id || usedMeanings.has(meaning) || usedSpellings.has(item.serbian)) continue;
+    const pair = aspectPairKey(item);
+    if (item.id === exclude.id || usedMeanings.has(meaning) || usedSpellings.has(item.serbian) || (pair !== null && usedPairs.has(pair))) continue;
     usedMeanings.add(meaning);
     usedSpellings.add(item.serbian);
+    if (pair !== null) usedPairs.add(pair);
     picked.push(item);
   }
   return picked;
@@ -967,17 +973,21 @@ function buildSpeakQuestion(word: VocabularyItem): QuizQuestion | null {
  * Eşleştirme bloğu için sıralama: ilk WORD_MATCH_BLOCK_SIZE kelimenin anlamı (arayüz
  * dilinde) birbirinden farklı olsun. Sözlükte aynı anlamlı çiftler var (Yüz: Sto / Lice,
  * Tatlı: Dezert / Sladak); ikisi aynı bloğa düşünce sağ sütunda iki "Yüz" çıkıyor ve hangisinin
- * hangisi olduğu bilinemiyordu. Aynı anlamlı ikinci kelime atılmaz, sıranın gerisine kayar.
+ * hangisi olduğu bilinemiyordu. Aynı anlamlı ikinci kelime atılmaz, sıranın gerisine kayar. Görünüş çiftinin
+ * ikinci üyesi de (pisati / napisati, karşılıkları yalnızca "(bitmiş)" notuyla ayrılır) aynı yolla geriye kayar.
  */
 export function orderForWordMatch(words: VocabularyItem[], language: AppLanguage): VocabularyItem[] {
   const block: VocabularyItem[] = [];
   const rest: VocabularyItem[] = [];
   const meanings = new Set<string>();
+  const pairs = new Set<string>();
   for (const word of words) {
     const meaning = meaningOf(word, language);
-    if (block.length < WORD_MATCH_BLOCK_SIZE && !meanings.has(meaning)) {
+    const pair = aspectPairKey(word);
+    if (block.length < WORD_MATCH_BLOCK_SIZE && !meanings.has(meaning) && (pair === null || !pairs.has(pair))) {
       block.push(word);
       meanings.add(meaning);
+      if (pair !== null) pairs.add(pair);
     } else {
       rest.push(word);
     }

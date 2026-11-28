@@ -5,7 +5,7 @@ import { FUTURE_QUIZ_MIN_PER_KIND, canAskFuture, canAskFutureFrame, generateGram
 import { getMessages } from '@/i18n';
 
 /**
- * Bağımsız doğruluk tablosu: 166 fiilin kaynaşık gelecek zaman 1. tekili (fiil
+ * Bağımsız doğruluk tablosu: 216 fiilin kaynaşık gelecek zaman 1. tekili (fiil
  * cümle başında: "Radiću sutra"). Kuraldan türetilmedi, dil bilgisinden
  * yazıldı. -ći fiilleri ayrı yazılır (ići ću), jesti → ješću.
  */
@@ -75,6 +75,16 @@ const FUSED_JA: Record<string, string> = {
   // 29 Kasım: celebrations. Hepsi kaynaşık (-ti düşer + ću); dönüşlüde se sonda.
   Ukrasiti: 'ukrasiću', Pokloniti: 'pokloniću', Nazdraviti: 'nazdraviću', Ugostiti: 'ugostiću', 'Okupiti se': 'okupiću se', Ispratiti: 'ispratiću',
   Obeležiti: 'obeležiću', Duvati: 'duvaću', Farbati: 'farbaću', Mesiti: 'mesiću', Postiti: 'postiću', 'Moliti se': 'moliću se',
+  // 29 Kasım: aspect. prevešću / poješću / sešću s + ć → šć; pomoći ću ve obući ću se ayrı (-ći).
+  Napisati: 'napisaću', Pročitati: 'pročitaću', Naučiti: 'naučiću', Nacrtati: 'nacrtaću', Prevesti: 'prevešću', Objašnjavati: 'objašnjavaću',
+  Odgovarati: 'odgovaraću', Rešavati: 'rešavaću', Ispričati: 'ispričaću', Pričati: 'pričaću', Pojesti: 'poješću', Popiti: 'popiću',
+  Skuvati: 'skuvaću', Oprati: 'opraću', Spremiti: 'spremiću', Kupiti: 'kupiću', Prodati: 'prodaću', Napraviti: 'napraviću',
+  Uraditi: 'uradiću', Popravljati: 'popravljaću', Davati: 'davaću', Uzimati: 'uzimaću', Stavljati: 'stavljaću', Slati: 'slaću',
+  Vraćati: 'vraćaću', Dobijati: 'dobijaću', Ostaviti: 'ostaviću', Ostavljati: 'ostavljaću', Nalaziti: 'nalaziću', Gubiti: 'gubiću',
+  Počinjati: 'počinjaću', Završavati: 'završavaću', Odlučivati: 'odlučivaću', Zaboravljati: 'zaboravljaću', 'Setiti se': 'setiću se', Otvarati: 'otvaraću',
+  Zatvarati: 'zatvaraću', Pogledati: 'pogledaću', Sačekati: 'sačekaću', Zakasniti: 'zakasniću', Pomoći: 'pomoći ću', Dolaziti: 'dolaziću',
+  Pozivati: 'pozivaću', Posećivati: 'posećivaću', Pokazivati: 'pokazivaću', Sesti: 'sešću', Ustati: 'ustaću', 'Obući se': 'obući ću se',
+  'Istuširati se': 'istuširaću se', Otpevati: 'otpevaću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */
@@ -95,7 +105,7 @@ describe('gelecek zaman (futur I)', () => {
     expect(PERSONS.map((item) => futureAuxiliary(item.person))).toEqual(['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će']);
   });
 
-  it('tablo 166 fiilin tamamını kapsar', () => {
+  it('tablo 216 fiilin tamamını kapsar', () => {
     expect(Object.keys(FUSED_JA).sort()).toEqual(CONJUGATIONS.map((entry) => entry.infinitive).sort());
   });
 

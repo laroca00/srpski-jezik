@@ -315,6 +315,57 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   celebrations_038: { mSg: 'mesio', fSg: 'mesila' },
   celebrations_039: { mSg: 'postio', fSg: 'postila' },
   celebrations_040: { mSg: 'molio se', fSg: 'molila se' },
+  // 29 Kasım: aspect fiilleri (elle). İstisna: preveo, pojeo, pomogao, seo, obukao se.
+  aspect_001: { mSg: 'napisao', fSg: 'napisala' },
+  aspect_002: { mSg: 'pročitao', fSg: 'pročitala' },
+  aspect_003: { mSg: 'naučio', fSg: 'naučila' },
+  aspect_004: { mSg: 'nacrtao', fSg: 'nacrtala' },
+  aspect_005: { mSg: 'preveo', fSg: 'prevela' },
+  aspect_006: { mSg: 'objašnjavao', fSg: 'objašnjavala' },
+  aspect_007: { mSg: 'odgovarao', fSg: 'odgovarala' },
+  aspect_008: { mSg: 'rešavao', fSg: 'rešavala' },
+  aspect_009: { mSg: 'ispričao', fSg: 'ispričala' },
+  aspect_010: { mSg: 'pričao', fSg: 'pričala' },
+  aspect_011: { mSg: 'pojeo', fSg: 'pojela' },
+  aspect_012: { mSg: 'popio', fSg: 'popila' },
+  aspect_013: { mSg: 'skuvao', fSg: 'skuvala' },
+  aspect_014: { mSg: 'oprao', fSg: 'oprala' },
+  aspect_015: { mSg: 'spremio', fSg: 'spremila' },
+  aspect_016: { mSg: 'kupio', fSg: 'kupila' },
+  aspect_017: { mSg: 'prodao', fSg: 'prodala' },
+  aspect_018: { mSg: 'napravio', fSg: 'napravila' },
+  aspect_019: { mSg: 'uradio', fSg: 'uradila' },
+  aspect_020: { mSg: 'popravljao', fSg: 'popravljala' },
+  aspect_021: { mSg: 'davao', fSg: 'davala' },
+  aspect_022: { mSg: 'uzimao', fSg: 'uzimala' },
+  aspect_023: { mSg: 'stavljao', fSg: 'stavljala' },
+  aspect_024: { mSg: 'slao', fSg: 'slala' },
+  aspect_025: { mSg: 'vraćao', fSg: 'vraćala' },
+  aspect_026: { mSg: 'dobijao', fSg: 'dobijala' },
+  aspect_027: { mSg: 'ostavio', fSg: 'ostavila' },
+  aspect_028: { mSg: 'ostavljao', fSg: 'ostavljala' },
+  aspect_029: { mSg: 'nalazio', fSg: 'nalazila' },
+  aspect_030: { mSg: 'gubio', fSg: 'gubila' },
+  aspect_031: { mSg: 'počinjao', fSg: 'počinjala' },
+  aspect_032: { mSg: 'završavao', fSg: 'završavala' },
+  aspect_033: { mSg: 'odlučivao', fSg: 'odlučivala' },
+  aspect_034: { mSg: 'zaboravljao', fSg: 'zaboravljala' },
+  aspect_035: { mSg: 'setio se', fSg: 'setila se' },
+  aspect_036: { mSg: 'otvarao', fSg: 'otvarala' },
+  aspect_037: { mSg: 'zatvarao', fSg: 'zatvarala' },
+  aspect_038: { mSg: 'pogledao', fSg: 'pogledala' },
+  aspect_039: { mSg: 'sačekao', fSg: 'sačekala' },
+  aspect_040: { mSg: 'zakasnio', fSg: 'zakasnila' },
+  aspect_041: { mSg: 'pomogao', fSg: 'pomogla' },
+  aspect_042: { mSg: 'dolazio', fSg: 'dolazila' },
+  aspect_043: { mSg: 'pozivao', fSg: 'pozivala' },
+  aspect_044: { mSg: 'posećivao', fSg: 'posećivala' },
+  aspect_045: { mSg: 'pokazivao', fSg: 'pokazivala' },
+  aspect_046: { mSg: 'seo', fSg: 'sela' },
+  aspect_047: { mSg: 'ustao', fSg: 'ustala' },
+  aspect_048: { mSg: 'obukao se', fSg: 'obukla se' },
+  aspect_049: { mSg: 'istuširao se', fSg: 'istuširala se' },
+  aspect_050: { mSg: 'otpevao', fSg: 'otpevala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -336,14 +387,19 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 19 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 24 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(19);
+    expect(irregular).toHaveLength(24);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
       'actions_032', // Izaći
       'actions_033', // Otići
+      'aspect_005', // Prevesti → preveo
+      'aspect_011', // Pojesti → pojeo
+      'aspect_041', // Pomoći → pomogao
+      'aspect_046', // Sesti → seo
+      'aspect_048', // Obući se → obukao se
       'directions_023', // Presesti → preseo
       'directions_024', // Preći → prešao
       'directions_025', // Proći → prošao
@@ -444,7 +500,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(19);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(24);
   });
 });
 

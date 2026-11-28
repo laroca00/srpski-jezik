@@ -61,6 +61,13 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   // İstisna biçimi kuralın ' se' ekini almaz: dönüşlü fiilde se elle yazılır.
   relationships_033: { mSg: 'razveo se', fSg: 'razvela se', nSg: 'razvelo se', mPl: 'razveli se', fPl: 'razvele se', nPl: 'razvela se' }, // Razvesti se
   relationships_036: { mSg: 'sreo', fSg: 'srela', nSg: 'srelo', mPl: 'sreli', fPl: 'srele', nPl: 'srela' }, // Sresti
+  // 29 Kasım (aspect): prevesti → preveo (odvesti gibi), pojesti → pojeo (jesti gibi), pomoći → pomogao (moći gibi),
+  // sesti → seo (kural *seso verirdi), obući se → obukao se (gövde -k-, reći → rekao gibi).
+  aspect_005: { mSg: 'preveo', fSg: 'prevela', nSg: 'prevelo', mPl: 'preveli', fPl: 'prevele', nPl: 'prevela' }, // Prevesti
+  aspect_011: { mSg: 'pojeo', fSg: 'pojela', nSg: 'pojelo', mPl: 'pojeli', fPl: 'pojele', nPl: 'pojela' }, // Pojesti
+  aspect_041: { mSg: 'pomogao', fSg: 'pomogla', nSg: 'pomoglo', mPl: 'pomogli', fPl: 'pomogle', nPl: 'pomogla' }, // Pomoći
+  aspect_046: { mSg: 'seo', fSg: 'sela', nSg: 'selo', mPl: 'seli', fPl: 'sele', nPl: 'sela' }, // Sesti
+  aspect_048: { mSg: 'obukao se', fSg: 'obukla se', nSg: 'obuklo se', mPl: 'obukli se', fPl: 'obukle se', nPl: 'obukla se' }, // Obući se
 };
 
 /**

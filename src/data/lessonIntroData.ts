@@ -4345,6 +4345,99 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Lepo. Srećan Bajram!', turkish: 'Ne güzel. Bayramı kutlu olsun!', english: 'Lovely. Happy Eid!' },
     ],
   },
+  // u55: Okul ve anlatma (aspect: napisati, pročitati, naučiti, objašnjavati, pričati / ispričati)
+  u55_l1: {
+    introTr:
+      'Sırpçada çoğu fiilin iki üyesi vardır: süren ya da tekrarlanan iş için bitmemiş fiil (pisati, čitati), bir kez yapılıp biten iş için bitmiş fiil (napisati, pročitati). Bitmiş fiil çoğunlukla geçmiş zamanda ya da "da" ile kullanılır: Napisao sam pismo (yazdım, bitti), Moram da pročitam knjigu. Bu derste okul ve anlatma fiilleri var; pričati ve ispričati çiftinin ikisi de yeni.',
+    introEn:
+      'Most Serbian verbs come in pairs: an imperfective verb for an ongoing or repeated action (pisati, čitati) and a perfective verb for an action done once and finished (napisati, pročitati). The perfective is mostly used in the past or after "da": Napisao sam pismo (I wrote it, it is done), Moram da pročitam knjigu. This lesson has study and storytelling verbs; both pričati and ispričati are new.',
+    examples: [
+      { serbian: 'Juče sam napisao pismo.', turkish: 'Dün mektubu yazdım (bitti).', english: 'Yesterday I wrote the letter (it is finished).' },
+      { serbian: 'Moram da pročitam knjigu.', turkish: 'Kitabı okumam lazım.', english: 'I have to read the book.' },
+      { serbian: 'Profesor uvek polako objašnjava.', turkish: 'Hoca hep yavaş yavaş açıklar.', english: 'The professor always explains slowly.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li si pročitala knjigu?', turkish: 'Ana, kitabı okudun mu?', english: 'Ana, have you read the book?' },
+      { ...ANA, serbian: 'Da. Pročitala sam je za dva dana.', turkish: 'Evet. İki günde okudum.', english: 'Yes. I read it in two days.' },
+      { ...MARKO, serbian: 'Možeš li da mi ispričaš kraj?', turkish: 'Bana sonunu anlatabilir misin?', english: 'Can you tell me the ending?' },
+      { ...ANA, serbian: 'Ne, moraš da je pročitaš.', turkish: 'Hayır, onu okuman lazım.', english: 'No, you have to read it.' },
+      { ...MARKO, serbian: 'Dobro, čitam je sutra.', turkish: 'Peki, yarın okuyorum.', english: 'All right, I am reading it tomorrow.' },
+    ],
+  },
+  // u55: Ev işleri (aspect: skuvati, oprati, pojesti, kupiti, spremiti, uraditi)
+  u55_l2: {
+    introTr:
+      'Ev işlerinde de çiftler var: kuvati / skuvati, prati / oprati, jesti / pojesti. Bitmemiş fiil süreci anlatır (Majka kuva ručak: annem yemek pişiriyor), bitmiş fiil sonucu (Majka je skuvala ručak: annem yemeği pişirdi, hazır).',
+    introEn:
+      'Household jobs come in pairs too: kuvati / skuvati, prati / oprati, jesti / pojesti. The imperfective describes the process (Majka kuva ručak: Mum is cooking lunch), the perfective the result (Majka je skuvala ručak: Mum has cooked lunch, it is ready).',
+    examples: [
+      { serbian: 'Majka je skuvala ručak.', turkish: 'Annem öğle yemeğini pişirdi.', english: 'Mum has cooked lunch.' },
+      { serbian: 'Popio sam kafu i oprao šolju.', turkish: 'Kahvemi içtim ve fincanı yıkadım.', english: 'I drank my coffee and washed the cup.' },
+      { serbian: 'Da li si kupio hleb?', turkish: 'Ekmek aldın mı?', english: 'Did you buy bread?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li si uradio sve?', turkish: 'Marko, her şeyi yaptın mı?', english: 'Marko, have you done everything?' },
+      { ...MARKO, serbian: 'Da. Kupio sam hleb i spremio sobu.', turkish: 'Evet. Ekmek aldım ve odayı topladım.', english: 'Yes. I bought bread and tidied the room.' },
+      { ...ANA, serbian: 'A ručak?', turkish: 'Ya öğle yemeği?', english: 'And lunch?' },
+      { ...MARKO, serbian: 'Skuvao sam supu, ali sam je pojeo.', turkish: 'Çorba pişirdim ama hepsini yedim.', english: 'I cooked soup, but I ate it.' },
+      { ...ANA, serbian: 'Marko! Dobro, onda ja pravim večeru.', turkish: 'Marko! Peki, o zaman akşam yemeğini ben yapıyorum.', english: 'Marko! All right, then I am making dinner.' },
+    ],
+  },
+  // u55: Verme ve alma (aspect: davati, slati, gubiti, ostaviti / ostavljati)
+  u55_l3: {
+    introTr:
+      'Bu derste verme, alma ve koyma fiillerinin bitmemiş üyeleri var: dati → davati, uzeti → uzimati, staviti → stavljati, poslati → slati. Bitmemiş fiil alışkanlığı anlatır ve sık sık uvek, svaki dan, često ile gelir: Svaki dan mi šalje poruku.',
+    introEn:
+      'This lesson has the imperfective partners of giving, taking and putting verbs: dati → davati, uzeti → uzimati, staviti → stavljati, poslati → slati. The imperfective describes a habit and often comes with uvek, svaki dan, često: Svaki dan mi šalje poruku.',
+    examples: [
+      { serbian: 'Svaki dan mi šalje poruku.', turkish: 'Bana her gün mesaj gönderiyor.', english: 'He sends me a message every day.' },
+      { serbian: 'Često gubim ključ.', turkish: 'Anahtarımı sık sık kaybediyorum.', english: 'I often lose my key.' },
+      { serbian: 'Ostavila sam torbu u autu.', turkish: 'Çantamı arabada bıraktım.', english: 'I left my bag in the car.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta tražiš?', turkish: 'Ana, ne arıyorsun?', english: 'Ana, what are you looking for?' },
+      { ...ANA, serbian: 'Telefon. Često gubim telefon!', turkish: 'Telefonumu. Telefonumu sık sık kaybediyorum!', english: 'My phone. I often lose my phone!' },
+      { ...MARKO, serbian: 'Uvek ostavljaš telefon na stolu.', turkish: 'Telefonu hep masada bırakıyorsun.', english: 'You always leave your phone on the table.' },
+      { ...ANA, serbian: 'Da, ovde je! Hvala, Marko!', turkish: 'Evet, burada! Teşekkürler, Marko!', english: 'Yes, here it is! Thanks, Marko!' },
+    ],
+  },
+  // u55: Başlamak ve bitirmek (aspect: počinjati, otvarati, sačekati, pogledati, zakasniti)
+  u55_l4: {
+    introTr:
+      'Başlamak ve bitirmek çiftleri: početi / počinjati, završiti / završavati, otvoriti / otvarati, zatvoriti / zatvarati. Saatli alışkanlıkta bitmemiş fiil kullanılır: Prodavnica otvara u sedam (dükkân her gün yedide açılır); tek bir olay için bitmiş fiil: Otvorio sam prozor.',
+    introEn:
+      'Pairs for starting and finishing: početi / počinjati, završiti / završavati, otvoriti / otvarati, zatvoriti / zatvarati. A habit with a clock time takes the imperfective: Prodavnica otvara u sedam (the shop opens at seven every day); a single event takes the perfective: Otvorio sam prozor.',
+    examples: [
+      { serbian: 'Film počinje u osam.', turkish: 'Film sekizde başlıyor.', english: 'The film starts at eight.' },
+      { serbian: 'Banka zatvara u pet.', turkish: 'Banka beşte kapanıyor.', english: 'The bank closes at five.' },
+      { serbian: 'Pogledao sam sat.', turkish: 'Saate baktım.', english: 'I looked at the clock.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Kada počinje film?', turkish: 'Film ne zaman başlıyor?', english: 'When does the film start?' },
+      { ...ANA, serbian: 'U osam. Možeš da sačekaš ispred bioskopa.', turkish: 'Sekizde. Sinemanın önünde bekleyebilirsin.', english: 'At eight. You can wait in front of the cinema.' },
+      { ...MARKO, serbian: 'Dobro. Ali ti uvek kasniš!', turkish: 'Tamam. Ama sen hep geç kalıyorsun!', english: 'All right. But you are always late!' },
+      { ...ANA, serbian: 'Ne danas. Ne želim da zakasnim!', turkish: 'Bugün değil. Geç kalmak istemiyorum!', english: 'Not today. I do not want to be late!' },
+    ],
+  },
+  // u55: Gelmek ve ziyaret (aspect: dolaziti, pozivati, pomoći, sesti)
+  u55_l5: {
+    introTr:
+      'Gelme ve ziyaret çiftleri: doći / dolaziti, posetiti / posećivati, pozvati / pozivati, pokazati / pokazivati; -ivati ile biten bitmemiş fiiller şimdiki zamanda -uj- alır: posećujem, pokazujem. Sesti (oturmak: sednem) ve ustati (kalkmak: ustanem) bitmiş fiillerdir; sedeti ise oturuyor olma durumudur.',
+    introEn:
+      'Pairs for coming and visiting: doći / dolaziti, posetiti / posećivati, pozvati / pozivati, pokazati / pokazivati; imperfectives in -ivati take -uj- in the present: posećujem, pokazujem. Sesti (to sit down: sednem) and ustati (to get up: ustanem) are perfective; sedeti is the state of being seated.',
+    examples: [
+      { serbian: 'Marko dolazi svaki dan.', turkish: 'Marko her gün geliyor.', english: 'Marko comes every day.' },
+      { serbian: 'Sedi ovde!', turkish: 'Otur buraya!', english: 'Sit here!' },
+      { serbian: 'Možeš li da mi pomogneš?', turkish: 'Bana yardım edebilir misin?', english: 'Can you help me?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, dolaziš li na slavu?', turkish: 'Marko, slavaya geliyor musun?', english: 'Marko, are you coming to the slava?' },
+      { ...MARKO, serbian: 'Dolazim! Da li pozivaš i baku?', turkish: 'Geliyorum! Büyükanneni de çağırıyor musun?', english: 'I am! Are you inviting Grandma too?' },
+      { ...ANA, serbian: 'Da, i baka dolazi.', turkish: 'Evet, büyükannem de geliyor.', english: 'Yes, Grandma is coming too.' },
+      { ...MARKO, serbian: 'Dobro. Mogu da ti pomognem u kuhinji.', turkish: 'Güzel. Mutfakta sana yardım edebilirim.', english: 'Good. I can help you in the kitchen.' },
+      { ...ANA, serbian: 'Hvala, Marko!', turkish: 'Teşekkürler, Marko!', english: 'Thanks, Marko!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {
