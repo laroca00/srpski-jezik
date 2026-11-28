@@ -139,6 +139,12 @@ const NOUN_IDS_IN_SPORT = new Set(Array.from({ length: 28 }, (_, index) => `spor
  */
 const NOUN_IDS_IN_ENVIRONMENT = new Set(Array.from({ length: 28 }, (_, index) => `environment_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * celebrations (bayram ve gelenek, 29 Kasım, A2'nin yedinci partisi): 28 isim (celebrations_001-028), 12 fiil, 6 sıfat.
+ * Öbekler (Srećan rođendan!, Srećna Nova godina!, Živeli!, Srećan Bajram!) isim sayılmaz.
+ */
+const NOUN_IDS_IN_CELEBRATIONS = new Set(Array.from({ length: 28 }, (_, index) => `celebrations_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -355,6 +361,11 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: '-a ile bitmesine rağmen ERİL: erkek sporcu (kadın sportistkinja). -ista isimleri hep böyledir (turista gibi): sportistu, sportisti, sportistom.',
     noteEn: 'Ends in -a but is MASCULINE: a male athlete (a woman is sportistkinja). Nouns in -ista are all like this: sportistu, sportisti, sportistom.',
   },
+  celebrations_023: {
+    gender: 'm',
+    noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: anđeo, anđela (meleğin), o anđelu. Posao ve ugao gibi.',
+    noteEn: 'Ends in -o but is MASCULINE. The final -o is really an -l: anđeo, anđela (of the angel), o anđelu. Like posao and ugao.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -412,6 +423,7 @@ const ANIMATE_IDS = new Set([
   ...['002', '012', '013', '014', '016', '021', '023', '026'].map((n) => `relationships_${n}`), // poznanik, svedok, kum, mladoženja, svekar, samac, udovac, partner (28 Kasım)
   ...['005', '006', '007', '008', '015', '022', '025'].map((n) => `sport_${n}`), // igrač, trener, navijač, sudija, šampion, sportista, kapiten (28 Kasım)
   ...['026', '027'].map((n) => `environment_${n}`), // insekt, mrav: Vidim insekta / mrava (28 Kasım)
+  ...['022', '023', '025'].map((n) => `celebrations_${n}`), // sveštenik, anđeo, muzičar: Vidim sveštenika / anđela / muzičara (29 Kasım)
 ]);
 
 /**
@@ -448,6 +460,8 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   relationships_016: 'svekra',
   relationships_021: 'samca',
   relationships_023: 'udovca',
+  // 29 Kasım: celebrations. anđeo: sondaki -o aslında -l (posao gibi) + canlı: anđela.
+  celebrations_023: 'anđela',
 };
 
 /**
@@ -546,6 +560,9 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   relationships_025: 'izlasku', // kayan a: izlazak → izlaska
   sport_024: 'poluvremenu', // -men- genişlemesi: poluvreme → poluvremena (vreme gibi; 28 Kasım)
   environment_025: 'semenu', // -men- genişlemesi: seme → semena (vreme gibi; 28 Kasım)
+  celebrations_001: 'čestitki', // -tk-: ses değişimi yok (tetka → tetki gibi; 29 Kasım)
+  celebrations_023: 'anđelu', // -o → -l- (posao → poslu gibi)
+  celebrations_026: 'orkestru', // kayan a: orkestar → orkestra
 };
 
 /**
@@ -626,6 +643,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   relationships_025: 'izlaska', // kayan a
   sport_024: 'poluvremena', // -men- genişlemesi (28 Kasım)
   environment_025: 'semena', // -men- genişlemesi (28 Kasım)
+  celebrations_023: 'anđela', // -o → -l- (29 Kasım)
+  celebrations_026: 'orkestra', // kayan a
 };
 
 /**
@@ -713,6 +732,8 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   relationships_025: 'izlaskom', // kayan a
   sport_024: 'poluvremenom', // -men- genişlemesi (28 Kasım)
   environment_025: 'semenom', // -men- genişlemesi (28 Kasım)
+  celebrations_023: 'anđelom', // -o → -l- (29 Kasım)
+  celebrations_026: 'orkestrom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -735,6 +756,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_RELATIONSHIPS.has(wordId) ||
     NOUN_IDS_IN_SPORT.has(wordId) ||
     NOUN_IDS_IN_ENVIRONMENT.has(wordId) ||
+    NOUN_IDS_IN_CELEBRATIONS.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

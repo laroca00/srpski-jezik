@@ -72,6 +72,9 @@ const FUSED_JA: Record<string, string> = {
   // 28 Kasım: environment. Hepsi kaynaşık (-ti düşer + ću); dönüşlüde se sonda.
   Zagađivati: 'zagađivaću', Disati: 'disaću', Reciklirati: 'recikliraću', Razvrstavati: 'razvrstavaću', Bacati: 'bacaću', Sakupljati: 'sakupljaću',
   Štedeti: 'štedeću', Trošiti: 'trošiću', 'Topiti se': 'topiću se', Uništiti: 'uništiću', Saditi: 'sadiću', Zaštititi: 'zaštitiću',
+  // 29 Kasım: celebrations. Hepsi kaynaşık (-ti düşer + ću); dönüşlüde se sonda.
+  Ukrasiti: 'ukrasiću', Pokloniti: 'pokloniću', Nazdraviti: 'nazdraviću', Ugostiti: 'ugostiću', 'Okupiti se': 'okupiću se', Ispratiti: 'ispratiću',
+  Obeležiti: 'obeležiću', Duvati: 'duvaću', Farbati: 'farbaću', Mesiti: 'mesiću', Postiti: 'postiću', 'Moliti se': 'moliću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

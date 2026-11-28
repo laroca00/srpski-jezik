@@ -39,6 +39,7 @@ export const NA_PLACE_IDS = new Set([
   'errands_009', // Blagajna
   'directions_014', // Stajalište: na stajalištu (stanica gibi, 26 Kasım)
   'sport_009', // Teren: na terenu, idem na teren (açık alan, 28 Kasım)
+  'celebrations_006', // Vašar: na vašaru, idem na vašar (etkinlik, 29 Kasım)
 ]);
 
 export type LocativePreposition = 'u' | 'na';
@@ -78,6 +79,9 @@ export const SITUATION_PLACE_IDS = new Set([
   'sport_009',
   // 53. ünite (28 Kasım): u elektrani ("u").
   'environment_014',
+  // 54. ünite (29 Kasım): na vašaru ("na", NA_PLACE_IDS) ve u džamiji ("u").
+  'celebrations_006',
+  'celebrations_019',
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */

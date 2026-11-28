@@ -302,6 +302,19 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   environment_038: { mSg: 'uništio', fSg: 'uništila' },
   environment_039: { mSg: 'sadio', fSg: 'sadila' },
   environment_040: { mSg: 'zaštitio', fSg: 'zaštitila' },
+  // 29 Kasım: celebrations fiilleri (elle). Hepsi düzenli; istisna yok.
+  celebrations_029: { mSg: 'ukrasio', fSg: 'ukrasila' },
+  celebrations_030: { mSg: 'poklonio', fSg: 'poklonila' },
+  celebrations_031: { mSg: 'nazdravio', fSg: 'nazdravila' },
+  celebrations_032: { mSg: 'ugostio', fSg: 'ugostila' },
+  celebrations_033: { mSg: 'okupio se', fSg: 'okupila se' },
+  celebrations_034: { mSg: 'ispratio', fSg: 'ispratila' },
+  celebrations_035: { mSg: 'obeležio', fSg: 'obeležila' },
+  celebrations_036: { mSg: 'duvao', fSg: 'duvala' },
+  celebrations_037: { mSg: 'farbao', fSg: 'farbala' },
+  celebrations_038: { mSg: 'mesio', fSg: 'mesila' },
+  celebrations_039: { mSg: 'postio', fSg: 'postila' },
+  celebrations_040: { mSg: 'molio se', fSg: 'molila se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

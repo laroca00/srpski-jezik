@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
 const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs']);
 /** Karışık kategoriler (isim, fiil, sıfat bir arada): yalnızca "verb" etiketliler fiil. */
-const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport', 'environment']);
+const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport', 'environment', 'celebrations']);
 const VERBS = INITIAL_VOCABULARY.filter(
   (word) => VERB_CATEGORIES.has(word.category) || (MIXED_CATEGORIES.has(word.category) && word.tags.includes('verb')),
 );
@@ -197,6 +197,22 @@ describe('environment fiillerinin şimdiki zamanı (28 Kasım, elle)', () => {
     environment_030: ['dišem', 'dišeš', 'diše', 'dišemo', 'dišete', 'dišu'],
     environment_035: ['štedim', 'štediš', 'štedi', 'štedimo', 'štedite', 'štede'],
     environment_037: ['topim se', 'topiš se', 'topi se', 'topimo se', 'topite se', 'tope se'],
+  };
+
+  it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {
+    const entry = getConjugation(id);
+    expect(PERSONS.map(({ person }) => entry?.forms[person])).toEqual(forms);
+  });
+});
+
+describe('celebrations fiillerinin şimdiki zamanı (29 Kasım, elle)', () => {
+  // Bağımsız tablo: -ati (duvati, farbati) ve -iti (mesiti, postiti) sınıfları, dönüşlü moliti se, altı kişi.
+  const TABLE: Record<string, [string, string, string, string, string, string]> = {
+    celebrations_036: ['duvam', 'duvaš', 'duva', 'duvamo', 'duvate', 'duvaju'],
+    celebrations_037: ['farbam', 'farbaš', 'farba', 'farbamo', 'farbate', 'farbaju'],
+    celebrations_038: ['mesim', 'mesiš', 'mesi', 'mesimo', 'mesite', 'mese'],
+    celebrations_039: ['postim', 'postiš', 'posti', 'postimo', 'postite', 'poste'],
+    celebrations_040: ['molim se', 'moliš se', 'moli se', 'molimo se', 'molite se', 'mole se'],
   };
 
   it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {

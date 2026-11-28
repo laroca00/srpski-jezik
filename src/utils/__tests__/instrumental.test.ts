@@ -295,6 +295,13 @@ const TRUTH: Record<string, string> = {
   environment_016: 'sušom', environment_017: 'poplavom', environment_018: 'zemljotresom', environment_019: 'požarom', environment_020: 'vulkanom',
   environment_021: 'mrazom', environment_022: 'munjom', environment_023: 'zaštitom', environment_024: 'vrstom', environment_025: 'semenom',
   environment_026: 'insektom', environment_027: 'mravom', environment_028: 'zmijom',
+  // 29 Kasım: celebrations, 54. ünite. Elle yazıldı. muzičarom ve vašarom (r'den sonra -om), pečenjem (nj'den sonra -em), orkestrom.
+  celebrations_001: 'čestitkom', celebrations_002: 'pozivnicom', celebrations_003: 'vatrometom', celebrations_004: 'dočekom', celebrations_005: 'karnevalom',
+  celebrations_006: 'vašarom', celebrations_007: 'kostimom', celebrations_008: 'gozbom', celebrations_009: 'trpezom', celebrations_010: 'pečenjem',
+  celebrations_011: 'sarmom', celebrations_012: 'česnicom', celebrations_013: 'badnjakom', celebrations_014: 'žitom', celebrations_015: 'imendanom',
+  celebrations_016: 'bajramom', celebrations_017: 'ramazanom', celebrations_018: 'postom', celebrations_019: 'džamijom', celebrations_020: 'molitvom',
+  celebrations_021: 'ikonom', celebrations_022: 'sveštenikom', celebrations_023: 'anđelom', celebrations_024: 'nevestom', celebrations_025: 'muzičarom',
+  celebrations_026: 'orkestrom', celebrations_027: 'trubom', celebrations_028: 'harmonikom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

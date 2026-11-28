@@ -11,7 +11,7 @@ import type { Lesson } from '@/types/lesson';
  * olan ünitelere uygulanır, madde bitince son üniteye çekilir (geçici izin
  * listesi yerine tek sınır).
  */
-const D1_DONE_THROUGH_UNIT = 53;
+const D1_DONE_THROUGH_UNIT = 54;
 
 /** Ders dışı ama diyalogda kaçınılmaz küçük sözcükler: bağlaçlar (a, i) ve özne zamirleri (u2 çekim dersinde tablo hâlinde). */
 const FUNCTION_WORDS = new Set(['a', 'i', 'ja', 'ti', 'on', 'ona', 'ono', 'mi', 'vi', 'oni', 'one']);

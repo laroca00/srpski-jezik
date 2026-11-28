@@ -287,6 +287,13 @@ const TRUTH: Record<string, string> = {
   environment_016: 'suši', environment_017: 'poplavi', environment_018: 'zemljotresu', environment_019: 'požaru', environment_020: 'vulkanu',
   environment_021: 'mrazu', environment_022: 'munji', environment_023: 'zaštiti', environment_024: 'vrsti', environment_025: 'semenu',
   environment_026: 'insektu', environment_027: 'mravu', environment_028: 'zmiji',
+  // 29 Kasım: celebrations, 54. ünite. Elle yazıldı. Lokativ datifle aynı: na vašaru, u džamiji, o Bajramu.
+  celebrations_001: 'čestitki', celebrations_002: 'pozivnici', celebrations_003: 'vatrometu', celebrations_004: 'dočeku', celebrations_005: 'karnevalu',
+  celebrations_006: 'vašaru', celebrations_007: 'kostimu', celebrations_008: 'gozbi', celebrations_009: 'trpezi', celebrations_010: 'pečenju',
+  celebrations_011: 'sarmi', celebrations_012: 'česnici', celebrations_013: 'badnjaku', celebrations_014: 'žitu', celebrations_015: 'imendanu',
+  celebrations_016: 'bajramu', celebrations_017: 'ramazanu', celebrations_018: 'postu', celebrations_019: 'džamiji', celebrations_020: 'molitvi',
+  celebrations_021: 'ikoni', celebrations_022: 'svešteniku', celebrations_023: 'anđelu', celebrations_024: 'nevesti', celebrations_025: 'muzičaru',
+  celebrations_026: 'orkestru', celebrations_027: 'trubi', celebrations_028: 'harmonici',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -318,7 +325,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(88);
+    expect(overridden).toHaveLength(91);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

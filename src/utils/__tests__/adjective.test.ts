@@ -227,6 +227,13 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   environment_045: ['prirodan', 'prirodna', 'prirodno'],
   environment_046: ['divlji', 'divlja', 'divlje'],
   environment_047: ['zaštićen', 'zaštićena', 'zaštićeno'],
+  // 29 Kasım: celebrations (elle). -šnji yumuşak gövde: nötr -e.
+  celebrations_041: ['svečan', 'svečana', 'svečano'],
+  celebrations_042: ['božićni', 'božićna', 'božićno'],
+  celebrations_043: ['uskršnji', 'uskršnja', 'uskršnje'],
+  celebrations_044: ['novogodišnji', 'novogodišnja', 'novogodišnje'],
+  celebrations_045: ['rođendanski', 'rođendanska', 'rođendansko'],
+  celebrations_046: ['tradicionalan', 'tradicionalna', 'tradicionalno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -242,11 +249,12 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan', () => {
+    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan; sonradan gelen svečan 19. istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
         'adjectives_023', // beo
+        'celebrations_041', // svečan → svečana
         'descriptions_004', // prostran → prostrana
         'descriptions_037', // odrastao → odrasla
         'descriptions_038', // veseo → vesela
@@ -473,6 +481,29 @@ describe('environment sıfatlarının elle seçilmiş isimleri (28 Kasım)', () 
     environment_045: ['prirodan sok', 'prirodna hrana', 'prirodno sredstvo'],
     environment_046: ['divlja životinja', 'divlji konj', 'divlja mačka', 'divlje cveće'],
     environment_047: ['zaštićena vrsta', 'zaštićena životinja', 'zaštićena šuma', 'zaštićena biljka'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('celebrations sıfatlarının elle seçilmiş isimleri (29 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    celebrations_041: ['svečana večera', 'svečan ručak', 'svečana haljina', 'svečano odelo', 'svečan doček', 'svečana atmosfera'],
+    celebrations_042: ['božićni poklon', 'božićna pesma', 'božićni ukras', 'božićna večera', 'božićni post'],
+    celebrations_043: ['uskršnje jaje', 'uskršnji ručak', 'uskršnji post'],
+    celebrations_044: ['novogodišnja žurka', 'novogodišnji poklon', 'novogodišnja čestitka', 'novogodišnji vatromet', 'novogodišnji doček'],
+    celebrations_045: ['rođendanska torta', 'rođendanski poklon', 'rođendanska žurka', 'rođendanska čestitka', 'rođendanska sveća'],
+    celebrations_046: ['tradicionalna nošnja', 'tradicionalno jelo', 'tradicionalna muzika', 'tradicionalan običaj', 'tradicionalan ples', 'tradicionalna kuhinja'],
   };
   const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
 

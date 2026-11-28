@@ -40,6 +40,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('relationships', ['002', '012', '013', '015', '016', '026']),
   // 52. ünite (28 Kasım): oyuncu, antrenör, şampiyon, kaptan. sudija / sportista (-a ile eril) ve navijač ("Imam navijača" tuhaf) dışarıda.
   ...ids('sport', ['005', '006', '015', '025']),
+  // 54. ünite (29 Kasım): papaz, gelin, müzisyen. anđeo dışarıda ("Idem kod anđela" tuhaf).
+  ...ids('celebrations', ['022', '024', '025']),
 ]);
 
 /**
@@ -83,6 +85,9 @@ export const NEW_THING_IDS = new Set([
   ...ids('sport', ['026', '027']),
   // 53. ünite (28 Kasım): karton ve tohum ("Tražim karton", "Kupujem seme"); plastik, ambalaj gibi malzemeler dışarıda.
   ...ids('environment', ['011', '025']),
+  // 54. ünite (29 Kasım): tebrik kartı, davetiye, kostüm, et, sarma, ikona, trompet, akordeon ("Kupujem kostim / harmoniku").
+  // česnica ve badnjak evde yapılır / getirilir, satın alınmaz; gozba, trpeza gibi olaylar dışarıda.
+  ...ids('celebrations', ['001', '002', '007', '010', '011', '021', '027', '028']),
 ]);
 
 /**
@@ -119,6 +124,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('sport', ['001', '002', '003', '004', '019', '020', '021', '023']),
   // 53. ünite (28 Kasım): kirlilik, smog, ekoloji, geri dönüşüm, enerji, petrol, kuraklık, sel, deprem, yangın, yanardağ.
   ...ids('environment', ['001', '002', '006', '008', '012', '013', '016', '017', '018', '019', '020']),
+  // 54. ünite (29 Kasım): havai fişek, yılbaşı gecesi, karnaval, isim günü, Bayram, Ramazan, oruç.
+  ...ids('celebrations', ['003', '004', '005', '015', '016', '017', '018']),
 ]);
 
 /**

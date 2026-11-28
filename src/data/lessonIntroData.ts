@@ -4247,6 +4247,104 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Dobro. Moramo da zaštitimo prirodu.', turkish: 'Tamam. Doğayı korumamız gerekiyor.', english: 'All right. We must protect nature.' },
     ],
   },
+  // 29 Kasım (02:00 turu): u54 bayram ve gelenek dersleri, A2'nin yedinci ünitesi, kelime partisiyle birlikte yazıldı.
+  // u54: Doğum Günü ve Parti (celebrations: čestitka, pozivnica, kostim, ukrasiti, pokloniti, duvati)
+  u54_l1: {
+    introTr:
+      'A2 bölümünün yedinci ünitesi bayram ve gelenekler: doğum günü için tebrik kartı čestitka yazılır (datif ve lokativ čestitki: -tk- değişmez, tetka → tetki gibi), partiye davetiye pozivnica ile çağrılır. Süslemek ukrasiti ve hediye etmek pokloniti bitmiş bir eylem bildirir, şimdiki zamanda "da" ile kullanılır: Šta da poklonim? Mum üflemek duvati (duvam), doğum günü pastası rođendanska torta, tebrik ise Srećan rođendan!',
+    introEn:
+      'The seventh unit of the A2 section is about holidays and traditions: for a birthday you write a greeting card, a čestitka (dative and locative čestitki: -tk- does not change, like tetka → tetki), and you invite people to a party with an invitation, a pozivnica. To decorate (ukrasiti) and to give as a present (pokloniti) describe a finished act, so in the present they come after "da": Šta da poklonim? (What should I give?) To blow out candles is duvati (duvam), a birthday cake is a rođendanska torta, and the greeting is Srećan rođendan!',
+    examples: [
+      { serbian: 'Pišem čestitku za rođendan.', turkish: 'Doğum günü için tebrik kartı yazıyorum.', english: 'I am writing a birthday card.' },
+      { serbian: 'Moramo da ukrasimo sobu.', turkish: 'Odayı süslememiz lazım.', english: 'We have to decorate the room.' },
+      { serbian: 'Na torti je rođendanska sveća.', turkish: 'Pastanın üstünde doğum günü mumu var.', english: 'There is a birthday candle on the cake.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, srećan rođendan!', turkish: 'Ana, doğum günün kutlu olsun!', english: 'Ana, happy birthday!' },
+      { ...ANA, serbian: 'Hvala, Marko! Imaš pozivnicu za žurku?', turkish: 'Teşekkürler, Marko! Parti için davetiyen var mı?', english: 'Thanks, Marko! Have you got an invitation to the party?' },
+      { ...MARKO, serbian: 'Imam. Šta da ti poklonim?', turkish: 'Var. Sana ne hediye edeyim?', english: 'I have. What should I give you?' },
+      { ...ANA, serbian: 'Ništa. Ali moraš da imaš kostim.', turkish: 'Hiçbir şey. Ama bir kostümün olmalı.', english: 'Nothing. But you must have a costume.' },
+      { ...MARKO, serbian: 'Dobro. Mogu da ukrasim sobu.', turkish: 'Tamam. Odayı ben süsleyebilirim.', english: 'All right. I can decorate the room.' },
+    ],
+  },
+  // u54: Yılbaşı ve Panayır (celebrations: vatromet, doček, vašar, ispratiti, orkestar, harmonika)
+  u54_l2: {
+    introTr:
+      'Yılbaşı gecesi kutlaması doček (dočeka, dočeku), gece yarısı havai fişek vatromet atılır ve eski yıl uğurlanır: ispratiti staru godinu. Yılbaşı partisi novogodišnja žurka, tebrik ise Srećna Nova godina! Panayır vašar "na" alır (na vašaru), karnaval karneval; orada müzisyen muzičar, bando orkestar (kayan a: orkestra, u orkestru), trompet truba ve akordeon harmonika (datif harmonici: k → c) çalar.',
+    introEn:
+      'The New Year’s Eve party is doček (dočeka, dočeku); at midnight there are fireworks (vatromet) and the old year is seen off: ispratiti staru godinu. A New Year party is a novogodišnja žurka, and the greeting is Srećna Nova godina! A fair (vašar) takes "na" (na vašaru) and a carnival is a karneval; there a musician (muzičar), a band (orkestar; fleeting a: orkestra, u orkestru), a trumpet (truba) and an accordion (harmonika; dative harmonici: k → c) play.',
+    examples: [
+      { serbian: 'U ponoć gledamo vatromet.', turkish: 'Gece yarısı havai fişek izliyoruz.', english: 'At midnight we watch the fireworks.' },
+      { serbian: 'Na vašaru svira orkestar.', turkish: 'Panayırda bando çalıyor.', english: 'A band is playing at the fair.' },
+      { serbian: 'Deda svira harmoniku.', turkish: 'Dedem akordeon çalıyor.', english: 'Grandpa plays the accordion.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, gde si za doček?', turkish: 'Marko, yılbaşı gecesi neredesin?', english: 'Marko, where are you for New Year’s Eve?' },
+      { ...MARKO, serbian: 'Idem na žurku.', turkish: 'Partiye gidiyorum.', english: 'I am going to a party.' },
+      { ...ANA, serbian: 'Ja idem na trg. Tamo je vatromet u ponoć.', turkish: 'Ben meydana gidiyorum. Orada gece yarısı havai fişek var.', english: 'I am going to the square. There are fireworks there at midnight.' },
+      { ...MARKO, serbian: 'Da li ima muzike?', turkish: 'Müzik var mı?', english: 'Is there any music?' },
+      { ...ANA, serbian: 'Da, svira orkestar. Srećna Nova godina!', turkish: 'Evet, bando çalıyor. Mutlu yıllar!', english: 'Yes, a band is playing. Happy New Year!' },
+    ],
+  },
+  // u54: Sofrada (celebrations: trpeza, gozba, pečenje, sarma, nazdraviti, okupiti se)
+  u54_l3: {
+    introTr:
+      'Bayram sofrası trpeza, ziyafet gozba; masada fırında et pečenje ve sarma olur. Misafir ağırlamak ugostiti, bir araya gelmek okupiti se; kadeh kaldırmak nazdraviti, ardından Živeli! denir. Düğünde gelin nevesta, geleneksel tradicionalan dişilde tradicionalna olur (kayan a): tradicionalna nošnja.',
+    introEn:
+      'The festive table is trpeza and a feast is gozba; on the table there is a roast (pečenje) and sarma. To host guests is ugostiti, to get together okupiti se; to raise a toast is nazdraviti, and then you say Živeli! At a wedding the bride is the nevesta, and traditional (tradicionalan) becomes tradicionalna in the feminine (fleeting a): tradicionalna nošnja.',
+    examples: [
+      { serbian: 'Trpeza je puna hrane.', turkish: 'Sofra yemekle dolu.', english: 'The table is full of food.' },
+      { serbian: 'Baka pravi sarmu i pečenje.', turkish: 'Büyükannem sarma ve fırında et yapıyor.', english: 'Grandma is making sarma and a roast.' },
+      { serbian: 'Kolo je tradicionalan ples.', turkish: 'Kolo geleneksel bir danstır.', english: 'The kolo is a traditional dance.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, sutra imamo slavu.', turkish: 'Ana, yarın slava’mız var.', english: 'Ana, tomorrow we have our slava.' },
+      { ...ANA, serbian: 'Lepo! Šta spremate?', turkish: 'Ne güzel! Ne hazırlıyorsunuz?', english: 'Lovely! What are you making?' },
+      { ...MARKO, serbian: 'Baka sprema pečenje i sarmu.', turkish: 'Büyükannem fırında et ve sarma hazırlıyor.', english: 'Grandma is making a roast and sarma.' },
+      { ...ANA, serbian: 'Divno! Za slavu se okupi cela porodica.', turkish: 'Harika! Slava’da bütün aile bir araya gelir.', english: 'Wonderful! The whole family gets together for the slava.' },
+      { ...MARKO, serbian: 'Da! Nazdravimo: živeli!', turkish: 'Evet! Kadeh kaldıralım: şerefe!', english: 'Yes! Let’s raise a toast: cheers!' },
+      { ...ANA, serbian: 'Živeli!', turkish: 'Şerefe!', english: 'Cheers!' },
+    ],
+  },
+  // u54: Noel ve Paskalya (celebrations: česnica, badnjak, mesiti, farbati, božićni, uskršnji)
+  u54_l4: {
+    introTr:
+      'Ortodoks Noel’i 7 Ocak’ta kutlanır: arife akşamı meşe dalı badnjak yakılır, Noel ekmeği česnica için hamur yoğrulur, mesiti (mesim). Noel yemeği božićna večera; Paskalya’da yumurta boyanır, farbati jaja (farbam), ve uskršnje jaje denir (-šnji gövdesi yumuşak: nötr -e). Slava’da papaz sveštenik gelir ve buğday žito haşlanır; melek anđeo -o ile bitse de eril (anđela, o anđelu), isim günü imendan.',
+    introEn:
+      'Orthodox Christmas is on 7 January: on Christmas Eve an oak branch, the badnjak, is burned, and dough is kneaded (mesiti, mesim) for the Christmas bread, the česnica. Christmas dinner is božićna večera; at Easter eggs are dyed, farbati jaja (farbam), and an Easter egg is an uskršnje jaje (the -šnji stem is soft: neuter -e). At a slava the priest (sveštenik) comes and wheat (žito) is boiled; angel (anđeo) ends in -o but is masculine (anđela, o anđelu), and a name day is an imendan.',
+    examples: [
+      { serbian: 'Ana farba jaje.', turkish: 'Ana yumurta boyuyor.', english: 'Ana is dyeing an egg.' },
+      { serbian: 'Baka mesi česnicu.', turkish: 'Büyükannem česnica hamuru yoğuruyor.', english: 'Grandma is kneading the česnica.' },
+      { serbian: 'Na ikoni je anđeo.', turkish: 'İkonada bir melek var.', english: 'There is an angel on the icon.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta radite za Božić?', turkish: 'Marko, Noel’de ne yapıyorsunuz?', english: 'Marko, what do you do at Christmas?' },
+      { ...MARKO, serbian: 'Otac nosi badnjak u kuću.', turkish: 'Babam badnjak’ı eve getiriyor.', english: 'Father carries the badnjak into the house.' },
+      { ...ANA, serbian: 'A baka mesi česnicu?', turkish: 'Büyükannen de česnica yoğuruyor mu?', english: 'And grandma kneads the česnica?' },
+      { ...MARKO, serbian: 'Da. Božićna večera je kod bake.', turkish: 'Evet. Noel yemeği büyükannemde.', english: 'Yes. Christmas dinner is at grandma’s.' },
+      { ...ANA, serbian: 'Ja za Uskrs farbam crveno jaje.', turkish: 'Ben Paskalya’da kırmızı yumurta boyuyorum.', english: 'At Easter I dye a red egg.' },
+      { ...MARKO, serbian: 'I ja! Uskršnje jaje je lepo.', turkish: 'Ben de! Paskalya yumurtası güzel.', english: 'So do I! An Easter egg is lovely.' },
+    ],
+  },
+  // u54: Bayram ve Ramazan (celebrations: Bajram, Ramazan, post, džamija, postiti, moliti se)
+  u54_l5: {
+    introTr:
+      'Ramazan’da oruç tutulur: postiti (postim, poste), oruç post. Bajram ve Ramazan büyük harfle yazılır; camide, u džamiji, dua edilir: moliti se (molim se), dua molitva. Bir günü anmak obeležiti, tebrik ise Srećan Bajram!',
+    introEn:
+      'During Ramadan people fast: postiti (postim, poste), and the fast is post. Bajram (Eid) and Ramazan are written with a capital letter; people pray in the mosque, u džamiji: moliti se (molim se), and a prayer is a molitva. To mark a day is obeležiti, and the greeting is Srećan Bajram!',
+    examples: [
+      { serbian: 'Za vreme Ramazana komšija posti.', turkish: 'Ramazan boyunca komşum oruç tutuyor.', english: 'During Ramadan my neighbour fasts.' },
+      { serbian: 'Džamija je u centru grada.', turkish: 'Cami şehir merkezinde.', english: 'The mosque is in the city centre.' },
+      { serbian: 'Srećan Bajram, Ana!', turkish: 'Bayramın kutlu olsun, Ana!', english: 'Happy Eid, Ana!' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, sutra je Bajram.', turkish: 'Marko, yarın Bayram.', english: 'Marko, tomorrow is Eid.' },
+      { ...MARKO, serbian: 'Znam. Kolega je postio za vreme Ramazana.', turkish: 'Biliyorum. İş arkadaşım Ramazan boyunca oruç tuttu.', english: 'I know. My colleague fasted during Ramadan.' },
+      { ...ANA, serbian: 'Da li on ide u džamiju?', turkish: 'Camiye gidiyor mu?', english: 'Does he go to the mosque?' },
+      { ...MARKO, serbian: 'Da, ujutru se moli u džamiji.', turkish: 'Evet, sabahleyin camide dua ediyor.', english: 'Yes, in the morning he prays in the mosque.' },
+      { ...ANA, serbian: 'Lepo. Srećan Bajram!', turkish: 'Ne güzel. Bayramı kutlu olsun!', english: 'Lovely. Happy Eid!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

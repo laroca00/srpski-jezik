@@ -55,6 +55,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Sportski: 'sportski', Fizički: 'fizički', Aktivan: 'aktivni', Izdržljiv: 'izdržljivi', Olimpijski: 'olimpijski', Timski: 'timski', Nerešen: 'nerešeni',
   // 28 Kasım: environment.
   Ekološki: 'ekološki', Zagađen: 'zagađeni', Organski: 'organski', Obnovljiv: 'obnovljivi', Prirodan: 'prirodni', Divlji: 'divlji', Zaštićen: 'zaštićeni',
+  // 29 Kasım: celebrations.
+  Svečan: 'svečani', Božićni: 'božićni', Uskršnji: 'uskršnji', Novogodišnji: 'novogodišnji', Rođendanski: 'rođendanski', Tradicionalan: 'tradicionalni',
 };
 
 /**

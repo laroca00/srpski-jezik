@@ -580,6 +580,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Kirlilik, atık, geri dönüşüm, enerji, sel, deprem; kirletmek, geri dönüştürmek, tasarruf etmek, korumak; organik, yenilenebilir',
     description_en: 'Pollution, waste, recycling, energy, floods, earthquakes; to pollute, to recycle, to save, to protect; organic, renewable',
   },
+  {
+    // 29 Kasım (2000 kelime planı, A2 bloğunun yedinci partisi): bayram ve gelenek.
+    id: 'celebrations',
+    name_sr: 'Praznici i Običaji',
+    name_tr: 'Bayramlar ve Gelenekler',
+    name_en: 'Holidays and Traditions',
+    icon: 'gift-outline',
+    color: '#A0523C',
+    wordCount: 50,
+    description_tr: 'Davetiye, tebrik kartı, havai fişek, sofra, sarma, česnica, Bayram, oruç; süslemek, hediye etmek, kadeh kaldırmak, oruç tutmak; geleneksel, yılbaşı',
+    description_en: 'Invitations, greeting cards, fireworks, the festive table, sarma, česnica, Eid, fasting; to decorate, to give, to toast, to fast; traditional, New Year',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

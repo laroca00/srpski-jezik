@@ -339,6 +339,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   environment_016: 'sušu', environment_017: 'poplavu', environment_018: 'zemljotres', environment_019: 'požar', environment_020: 'vulkan',
   environment_021: 'mraz', environment_022: 'munju', environment_023: 'zaštitu', environment_024: 'vrstu', environment_025: 'seme',
   environment_026: 'insekta', environment_027: 'mrava', environment_028: 'zmiju',
+  // 29 Kasım: celebrations (bayram), 54. ünite. Elle yazıldı. Canlılar -a: sveštenika, muzičara, anđela (-o → -l-); orkestar cansız, değişmez.
+  celebrations_001: 'čestitku', celebrations_002: 'pozivnicu', celebrations_003: 'vatromet', celebrations_004: 'doček', celebrations_005: 'karneval',
+  celebrations_006: 'vašar', celebrations_007: 'kostim', celebrations_008: 'gozbu', celebrations_009: 'trpezu', celebrations_010: 'pečenje',
+  celebrations_011: 'sarmu', celebrations_012: 'česnicu', celebrations_013: 'badnjak', celebrations_014: 'žito', celebrations_015: 'imendan',
+  celebrations_016: 'bajram', celebrations_017: 'ramazan', celebrations_018: 'post', celebrations_019: 'džamiju', celebrations_020: 'molitvu',
+  celebrations_021: 'ikonu', celebrations_022: 'sveštenika', celebrations_023: 'anđela', celebrations_024: 'nevestu', celebrations_025: 'muzičara',
+  celebrations_026: 'orkestar', celebrations_027: 'trubu', celebrations_028: 'harmoniku',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

@@ -295,6 +295,13 @@ const TRUTH: Record<string, string> = {
   environment_016: 'suše', environment_017: 'poplave', environment_018: 'zemljotresa', environment_019: 'požara', environment_020: 'vulkana',
   environment_021: 'mraza', environment_022: 'munje', environment_023: 'zaštite', environment_024: 'vrste', environment_025: 'semena',
   environment_026: 'insekta', environment_027: 'mrava', environment_028: 'zmije',
+  // 29 Kasım: celebrations, 54. ünite. Elle yazıldı. Kayan a: orkestra; anđeo → anđela.
+  celebrations_001: 'čestitke', celebrations_002: 'pozivnice', celebrations_003: 'vatrometa', celebrations_004: 'dočeka', celebrations_005: 'karnevala',
+  celebrations_006: 'vašara', celebrations_007: 'kostima', celebrations_008: 'gozbe', celebrations_009: 'trpeze', celebrations_010: 'pečenja',
+  celebrations_011: 'sarme', celebrations_012: 'česnice', celebrations_013: 'badnjaka', celebrations_014: 'žita', celebrations_015: 'imendana',
+  celebrations_016: 'bajrama', celebrations_017: 'ramazana', celebrations_018: 'posta', celebrations_019: 'džamije', celebrations_020: 'molitve',
+  celebrations_021: 'ikone', celebrations_022: 'sveštenika', celebrations_023: 'anđela', celebrations_024: 'neveste', celebrations_025: 'muzičara',
+  celebrations_026: 'orkestra', celebrations_027: 'trube', celebrations_028: 'harmonike',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

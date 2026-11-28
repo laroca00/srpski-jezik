@@ -138,6 +138,13 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   environment_045: ['food_006', 'kitchen_048', 'household_050'], // Prirodan: prirodan sok, prirodna hrana, prirodno sredstvo
   environment_046: ['animals_020', 'animals_004', 'animals_002', 'nature_020'], // Divlji: divlja životinja, divlji konj, divlja mačka, divlje cveće
   environment_047: ['environment_024', 'animals_020', 'nature_003', 'furniture_029'], // Zaštićen: zaštićena vrsta / životinja / šuma / biljka
+  // 29 Kasım: celebrations. Bayram yemeği ve giysisi, Noel / Paskalya / yılbaşı / doğum günü öbekleri, geleneksel kültür.
+  celebrations_041: ['kitchen_040', 'kitchen_039', 'body_013', 'clothing_010', 'celebrations_004', 'environment_005'], // Svečan: svečana večera, svečan ručak, svečana haljina, svečano odelo, svečan doček, svečana atmosfera
+  celebrations_042: ['freetime_019', 'freetime_005', 'furniture_055', 'kitchen_040', 'celebrations_018'], // Božićni: božićni poklon, božićna pesma, božićni ukras, božićna večera, božićni post
+  celebrations_043: ['food_016', 'kitchen_039', 'celebrations_018'], // Uskršnji: uskršnje jaje, uskršnji ručak, uskršnji post
+  celebrations_044: ['freetime_020', 'freetime_019', 'celebrations_001', 'celebrations_003', 'celebrations_004'], // Novogodišnji: novogodišnja žurka, novogodišnji poklon, novogodišnja čestitka, novogodišnji vatromet / doček
+  celebrations_045: ['food_024', 'freetime_019', 'freetime_020', 'celebrations_001', 'technology_042'], // Rođendanski: rođendanska torta, rođendanski poklon, rođendanska žurka / čestitka / sveća
+  celebrations_046: ['life_052', 'kitchen_050', 'freetime_003', 'life_021', 'freetime_016', 'home_002'], // Tradicionalan: tradicionalna nošnja, tradicionalno jelo, tradicionalna muzika, tradicionalan običaj / ples, tradicionalna kuhinja
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -625,6 +632,21 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   environment_045: { kind: 'thing' }, // Prirodan
   environment_046: { kind: 'thing' }, // Divlji
   environment_047: { kind: 'thing' }, // Zaštićen
+  // 29 Kasım: celebrations. tradicionalan kayan a kuralla (tradicionalna); svečan'da a kaymaz (istisna, prostran gibi); -šnji gövdesi yumuşak: nötr uskršnje, novogodišnje.
+  celebrations_041: {
+    kind: 'thing',
+    irregular: {
+      f: 'svečana',
+      n: 'svečano',
+      noteTr: 'Her -an kayan a değildir: svečan → svečana, svečano (*svečna olmaz; prostran gibi). Sözlükten öğrenilir.',
+      noteEn: 'Not every -an has a fleeting a: svečan → svečana, svečano (not *svečna; like prostran). Learn it from the dictionary.',
+    },
+  }, // Svečan
+  celebrations_042: { kind: 'thing' }, // Božićni
+  celebrations_043: { kind: 'thing' }, // Uskršnji
+  celebrations_044: { kind: 'thing' }, // Novogodišnji
+  celebrations_045: { kind: 'thing' }, // Rođendanski
+  celebrations_046: { kind: 'thing' }, // Tradicionalan
 };
 
 export function isAdjective(wordId: string): boolean {
