@@ -68,6 +68,13 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   aspect_041: { mSg: 'pomogao', fSg: 'pomogla', nSg: 'pomoglo', mPl: 'pomogli', fPl: 'pomogle', nPl: 'pomogla' }, // Pomoći
   aspect_046: { mSg: 'seo', fSg: 'sela', nSg: 'selo', mPl: 'seli', fPl: 'sele', nPl: 'sela' }, // Sesti
   aspect_048: { mSg: 'obukao se', fSg: 'obukla se', nSg: 'obuklo se', mPl: 'obukli se', fPl: 'obukle se', nPl: 'obukla se' }, // Obući se
+  // 29 Kasım (motion): -ći fiilleri ići → išao gibi (prići → prišao, obići, poći, zaobići, naići); dovesti → doveo (odvesti gibi).
+  motion_009: { mSg: 'prišao', fSg: 'prišla', nSg: 'prišlo', mPl: 'prišli', fPl: 'prišle', nPl: 'prišla' }, // Prići
+  motion_011: { mSg: 'obišao', fSg: 'obišla', nSg: 'obišlo', mPl: 'obišli', fPl: 'obišle', nPl: 'obišla' }, // Obići
+  motion_013: { mSg: 'pošao', fSg: 'pošla', nSg: 'pošlo', mPl: 'pošli', fPl: 'pošle', nPl: 'pošla' }, // Poći
+  motion_014: { mSg: 'zaobišao', fSg: 'zaobišla', nSg: 'zaobišlo', mPl: 'zaobišli', fPl: 'zaobišle', nPl: 'zaobišla' }, // Zaobići
+  motion_015: { mSg: 'naišao', fSg: 'naišla', nSg: 'naišlo', mPl: 'naišli', fPl: 'naišle', nPl: 'naišla' }, // Naići
+  motion_028: { mSg: 'doveo', fSg: 'dovela', nSg: 'dovelo', mPl: 'doveli', fPl: 'dovele', nPl: 'dovela' }, // Dovesti
 };
 
 /**

@@ -604,6 +604,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Fiil çiftleri: pisati / napisati, kupovati / kupiti, davati / dati; süren ya da tekrarlanan iş ve bitmiş iş',
     description_en: 'Verb pairs: pisati / napisati, kupovati / kupiti, davati / dati; ongoing or repeated actions and completed ones',
   },
+  {
+    // 29 Kasım (2000 kelime planı, A2 bloğunun dokuzuncu partisi): önekli hareket fiilleri.
+    id: 'motion',
+    name_sr: 'Glagoli Kretanja',
+    name_tr: 'Hareket Fiilleri',
+    name_en: 'Verbs of Motion',
+    icon: 'walk-outline',
+    color: '#3C6E7A',
+    wordCount: 40,
+    description_tr: 'Önekli hareket fiilleri: ulaziti, prelaziti, poći, popeti se, odneti, dovesti, sleteti, preplivati; u-, iz-, pre-, pro-, do-, od- önekleri',
+    description_en: 'Prefixed verbs of motion: ulaziti, prelaziti, poći, popeti se, odneti, dovesti, sleteti, preplivati; the prefixes u-, iz-, pre-, pro-, do-, od-',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

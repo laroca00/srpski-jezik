@@ -743,7 +743,8 @@ describe('generatePresentQuiz', () => {
 describe('8-10. ünite kelimeleri', () => {
   it('prezent quizi 40 fiilin hepsini kapsar', () => {
     const asked = new Set<string>();
-    for (let run = 0; run < 200; run++) {
+    // Kapsama rastgele: fiil sayısı 306'ya çıkınca 200 tur her fiili görmeye yetmeyebiliyordu (29 Kasım), 500 tur yeterli pay bırakıyor.
+    for (let run = 0; run < 500; run++) {
       generatePresentQuiz({ language: 'tr' }).forEach((group) => asked.add(group.questions[0].word.id));
     }
     expect(CONJUGATIONS.every((entry) => asked.has(entry.wordId))).toBe(true);

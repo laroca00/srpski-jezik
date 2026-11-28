@@ -5,7 +5,7 @@ import { FUTURE_QUIZ_MIN_PER_KIND, canAskFuture, canAskFutureFrame, generateGram
 import { getMessages } from '@/i18n';
 
 /**
- * Bağımsız doğruluk tablosu: 216 fiilin kaynaşık gelecek zaman 1. tekili (fiil
+ * Bağımsız doğruluk tablosu: 256 fiilin kaynaşık gelecek zaman 1. tekili (fiil
  * cümle başında: "Radiću sutra"). Kuraldan türetilmedi, dil bilgisinden
  * yazıldı. -ći fiilleri ayrı yazılır (ići ću), jesti → ješću.
  */
@@ -85,6 +85,14 @@ const FUSED_JA: Record<string, string> = {
   Zatvarati: 'zatvaraću', Pogledati: 'pogledaću', Sačekati: 'sačekaću', Zakasniti: 'zakasniću', Pomoći: 'pomoći ću', Dolaziti: 'dolaziću',
   Pozivati: 'pozivaću', Posećivati: 'posećivaću', Pokazivati: 'pokazivaću', Sesti: 'sešću', Ustati: 'ustaću', 'Obući se': 'obući ću se',
   'Istuširati se': 'istuširaću se', Otpevati: 'otpevaću',
+  // 29 Kasım: motion. -ći fiilleri ayrı (prići ću, poći ću); dovešću s + ć → šć; -neti → -neću.
+  Ulaziti: 'ulaziću', Odlaziti: 'odlaziću', Prelaziti: 'prelaziću', Prolaziti: 'prolaziću', Silaziti: 'silaziću', Stizati: 'stizaću',
+  'Vraćati se': 'vraćaću se', Prilaziti: 'prilaziću', Prići: 'prići ću', Obilaziti: 'obilaziću', Obići: 'obići ću', Polaziti: 'polaziću',
+  Poći: 'poći ću', Zaobići: 'zaobići ću', Naići: 'naići ću', 'Popeti se': 'popeću se', 'Penjati se': 'penjaću se', 'Spustiti se': 'spustiću se',
+  Prošetati: 'prošetaću', Odšetati: 'odšetaću', Donositi: 'donosiću', Odneti: 'odneću', Odnositi: 'odnosiću', Preneti: 'preneću',
+  Prenositi: 'prenosiću', Uneti: 'uneću', Izneti: 'izneću', Dovesti: 'dovešću', Dovoditi: 'dovodiću', Odvoziti: 'odvoziću',
+  Prevoziti: 'prevoziću', Odleteti: 'odleteću', Doleteti: 'doleteću', Poleteti: 'poleteću', Sleteti: 'sleteću', Preleteti: 'preleteću',
+  Otrčati: 'otrčaću', Dotrčati: 'dotrčaću', Pretrčati: 'pretrčaću', Preplivati: 'preplivaću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */
@@ -105,7 +113,7 @@ describe('gelecek zaman (futur I)', () => {
     expect(PERSONS.map((item) => futureAuxiliary(item.person))).toEqual(['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će']);
   });
 
-  it('tablo 216 fiilin tamamını kapsar', () => {
+  it('tablo 256 fiilin tamamını kapsar', () => {
     expect(Object.keys(FUSED_JA).sort()).toEqual(CONJUGATIONS.map((entry) => entry.infinitive).sort());
   });
 

@@ -30,9 +30,9 @@ describe('müfredat', () => {
     expect(mismatched).toEqual([]);
   });
 
-  it('55 ünite ve 341 ders içerir', () => {
-    expect(UNITS).toHaveLength(55);
-    expect(ALL_LESSONS).toHaveLength(341);
+  it('56 ünite ve 346 ders içerir', () => {
+    expect(UNITS).toHaveLength(56);
+    expect(ALL_LESSONS).toHaveLength(346);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -71,8 +71,8 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('kelime listesi 2053 kelime (A1 1653 + A2 400)', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(2053);
+    it('kelime listesi 2093 kelime (A1 1653 + A2 440)', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(2093);
     });
 
     it('aynı kelime iki kez eklenmez (yazılış + anlam); eşsesliler ayrı anlamla ayrı kimlik alır', () => {
@@ -140,9 +140,9 @@ describe('müfredat', () => {
       // u34 (çoğul) sonradan eklendi ve u33'ün ARDINDA: önüne konsaydı u33'ü
       // bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
       // u35 (çoğulda hâller) ve u36 (çoğulda sıfat) da aynı nedenle sonda;
-      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de; 25 Kasım'da resmî işler u44, 26 Kasım'da duygular u45, yol tarifi u46 ve gün düzeni u47; 27 Kasım'da A2'nin ilk ünitesi iş hayatı u48; 28 Kasım'da okul ve üniversite u49, medya u50, ilişkiler u51, spor u52 ve çevre u53; 29 Kasım'da bayram ve gelenek u54 ve fiil görünüşü u55.
-      expect(UNITS.map((unit) => unit.id).slice(-23)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48', 'u49', 'u50', 'u51', 'u52', 'u53', 'u54', 'u55']);
-      const last = UNITS[UNITS.length - 23];
+      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de; 25 Kasım'da resmî işler u44, 26 Kasım'da duygular u45, yol tarifi u46 ve gün düzeni u47; 27 Kasım'da A2'nin ilk ünitesi iş hayatı u48; 28 Kasım'da okul ve üniversite u49, medya u50, ilişkiler u51, spor u52 ve çevre u53; 29 Kasım'da bayram ve gelenek u54, fiil görünüşü u55 ve hareket fiilleri u56.
+      expect(UNITS.map((unit) => unit.id).slice(-24)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48', 'u49', 'u50', 'u51', 'u52', 'u53', 'u54', 'u55', 'u56']);
+      const last = UNITS[UNITS.length - 24];
       expect(last.lessons.map((l) => l.id)).toEqual([
         'u33_rp_cafe',
         'u33_rp_market',
@@ -191,7 +191,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 55 }, (_, index) => index + 1));
+      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 56 }, (_, index) => index + 1));
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

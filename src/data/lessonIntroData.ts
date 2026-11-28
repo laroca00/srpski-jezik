@@ -4438,6 +4438,78 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Hvala, Marko!', turkish: 'Teşekkürler, Marko!', english: 'Thanks, Marko!' },
     ],
   },
+  // u56: Girmek ve çıkmak (motion: ulaziti, prelaziti, silaziti, stizati, prići / prilaziti)
+  u56_l1: {
+    introTr:
+      'Hareket fiilleri yönünü önekten alır: u- içeri (ući), iz- dışarı (izaći), pre- karşıya (preći), pro- yanından (proći), od- uzağa (otići), do- buraya (doći), si- aşağı (sići). Bu derste bu fiillerin bitmemiş eşleri var; -ći fiilinin eşi -laziti ile biter: ući → ulaziti, preći → prelaziti.',
+    introEn:
+      'Verbs of motion get their direction from a prefix: u- in (ući), iz- out (izaći), pre- across (preći), pro- past (proći), od- away (otići), do- here (doći), si- down (sići). This lesson has their imperfective partners; the partner of a -ći verb ends in -laziti: ući → ulaziti, preći → prelaziti.',
+    examples: [
+      { serbian: 'Marko prelazi ulicu.', turkish: 'Marko caddeyi geçiyor.', english: 'Marko is crossing the street.' },
+      { serbian: 'Ana silazi na stanici.', turkish: 'Ana durakta iniyor.', english: 'Ana is getting off at the stop.' },
+      { serbian: 'Voz stiže u osam.', turkish: 'Tren sekizde varıyor.', english: 'The train arrives at eight.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde si? Voz stiže!', turkish: 'Ana, neredesin? Tren geliyor!', english: 'Ana, where are you? The train is arriving!' },
+      { ...ANA, serbian: 'Prelazim ulicu. Odmah dolazim!', turkish: 'Caddeyi geçiyorum. Hemen geliyorum!', english: 'I am crossing the street. I am coming right away!' },
+      { ...MARKO, serbian: 'Brzo! Ja ulazim u voz.', turkish: 'Çabuk! Ben trene biniyorum.', english: 'Quick! I am getting on the train.' },
+      { ...ANA, serbian: 'Ovde sam! I ja ulazim.', turkish: 'Buradayım! Ben de biniyorum.', english: 'I am here! I am getting on too.' },
+    ],
+  },
+  // u56: Yola çıkmak ve tırmanmak (motion: poći, popeti se / penjati se, spustiti se, prošetati)
+  u56_l2: {
+    introTr:
+      'Bitmiş -ći fiilleri ići gibi çekilir: poći → pođem, obići → obiđem, naići → naiđem; geçmişleri -šao, -šla (pošao, pošla), gelecekleri ayrı yazılır: poći ću. Popeti se (tırmanmak) gövdede -n- alır: popnem se; eşi penjati se → penjem se.',
+    introEn:
+      'Perfective -ći verbs conjugate like ići: poći → pođem, obići → obiđem, naići → naiđem; their past is -šao, -šla (pošao, pošla) and the future is written apart: poći ću. Popeti se (to climb) takes -n- in the stem: popnem se; its partner is penjati se → penjem se.',
+    examples: [
+      { serbian: 'Pošli smo rano ujutru.', turkish: 'Sabah erkenden yola çıktık.', english: 'We set off early in the morning.' },
+      { serbian: 'Popeli smo se na brdo.', turkish: 'Tepeye tırmandık.', english: 'We climbed the hill.' },
+      { serbian: 'Volim da prošetam posle večere.', turkish: 'Akşam yemeğinden sonra biraz yürümeyi severim.', english: 'I like to take a walk after dinner.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta radiš u subotu?', turkish: 'Marko, cumartesi ne yapıyorsun?', english: 'Marko, what are you doing on Saturday?' },
+      { ...MARKO, serbian: 'Idem na planinu. Hoćeš li da pođeš?', turkish: 'Dağa gidiyorum. Gelmek ister misin?', english: 'I am going to the mountains. Do you want to come along?' },
+      { ...ANA, serbian: 'Da! Volim da se penjem.', turkish: 'Evet! Tırmanmayı severim.', english: 'Yes! I love climbing.' },
+      { ...MARKO, serbian: 'Dobro, a posle se spustimo do reke.', turkish: 'Güzel, sonra da nehre ineriz.', english: 'Good, and afterwards we go down to the river.' },
+    ],
+  },
+  // u56: Taşımak ve getirmek (motion: doneti / donositi, odneti / odnositi, dovesti)
+  u56_l3: {
+    introTr:
+      'Nositi (taşımak) ailesinin bitmiş fiilleri -neti ile biter ve şimdiki zamanda -nesem alır: doneti → donesem, odneti → odnesem, uneti → unesem; bitmemiş eşleri -nositi ile biter: donositi, odnositi. Birini yanında getirmek dovesti (dovedem, geçmiş doveo), araçla götürmek odvesti / odvoziti.',
+    introEn:
+      'The perfectives of the nositi (to carry) family end in -neti and take -nesem in the present: doneti → donesem, odneti → odnesem, uneti → unesem; their imperfective partners end in -nositi: donositi, odnositi. To bring someone along is dovesti (dovedem, past doveo); to drive someone somewhere is odvesti / odvoziti.',
+    examples: [
+      { serbian: 'Poštar donosi pisma.', turkish: 'Postacı mektupları getiriyor.', english: 'The postman brings the letters.' },
+      { serbian: 'Odneo sam smeće.', turkish: 'Çöpü götürdüm.', english: 'I took the rubbish out.' },
+      { serbian: 'Mogu li da dovedem sestru?', turkish: 'Kız kardeşimi getirebilir miyim?', english: 'Can I bring my sister?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, mogu li da dovedem prijatelja na žurku?', turkish: 'Ana, partiye bir arkadaşımı getirebilir miyim?', english: 'Ana, can I bring a friend to the party?' },
+      { ...ANA, serbian: 'Može! Možeš li da doneseš sok?', turkish: 'Olur! Meyve suyu getirebilir misin?', english: 'Sure! Can you bring some juice?' },
+      { ...MARKO, serbian: 'Mogu. Ko odnosi smeće posle žurke?', turkish: 'Getiririm. Partiden sonra çöpü kim götürüyor?', english: 'I can. Who takes the rubbish out after the party?' },
+      { ...ANA, serbian: 'Ja odnosim smeće.', turkish: 'Çöpü ben götürüyorum.', english: 'I take the rubbish out.' },
+    ],
+  },
+  // u56: Uçmak, koşmak, yüzmek (motion: sleteti, poleteti, odleteti, otrčati)
+  u56_l4: {
+    introTr:
+      'Leteti (uçmak) ailesi -eti ile biter ama -im alır: odleteti → odletim, sleteti → sletim; geçmiş -leteo, -letela. Trčati ailesi de -im alır (otrčim, dotrčim), plivati ailesi -am (preplivam).',
+    introEn:
+      'The leteti (to fly) family ends in -eti but takes -im: odleteti → odletim, sleteti → sletim; past -leteo, -letela. The trčati family also takes -im (otrčim, dotrčim), the plivati family -am (preplivam).',
+    examples: [
+      { serbian: 'Avion je sleteo u Beograd.', turkish: 'Uçak Belgrad’a indi.', english: 'The plane landed in Belgrade.' },
+      { serbian: 'Ptica je odletela.', turkish: 'Kuş uçup gitti.', english: 'The bird flew away.' },
+      { serbian: 'Pas je otrčao u park.', turkish: 'Köpek koşarak parka gitti.', english: 'The dog ran off to the park.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, gde si?', turkish: 'Marko, neredesin?', english: 'Marko, where are you?' },
+      { ...MARKO, serbian: 'Na aerodromu. Avion je sleteo.', turkish: 'Havalimanındayım. Uçak indi.', english: 'At the airport. The plane has landed.' },
+      { ...ANA, serbian: 'Kada je avion poleteo?', turkish: 'Uçak ne zaman kalktı?', english: 'When did the plane take off?' },
+      { ...MARKO, serbian: 'U osam. Sada idem kući.', turkish: 'Sekizde. Şimdi eve gidiyorum.', english: 'At eight. Now I am going home.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

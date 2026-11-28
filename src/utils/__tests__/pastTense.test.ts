@@ -366,6 +366,47 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   aspect_048: { mSg: 'obukao se', fSg: 'obukla se' },
   aspect_049: { mSg: 'istuširao se', fSg: 'istuširala se' },
   aspect_050: { mSg: 'otpevao', fSg: 'otpevala' },
+  // 29 Kasım: motion fiilleri (elle). İstisna: prišao, obišao, pošao, zaobišao, naišao, doveo.
+  motion_001: { mSg: 'ulazio', fSg: 'ulazila' },
+  motion_002: { mSg: 'odlazio', fSg: 'odlazila' },
+  motion_003: { mSg: 'prelazio', fSg: 'prelazila' },
+  motion_004: { mSg: 'prolazio', fSg: 'prolazila' },
+  motion_005: { mSg: 'silazio', fSg: 'silazila' },
+  motion_006: { mSg: 'stizao', fSg: 'stizala' },
+  motion_007: { mSg: 'vraćao se', fSg: 'vraćala se' },
+  motion_008: { mSg: 'prilazio', fSg: 'prilazila' },
+  motion_009: { mSg: 'prišao', fSg: 'prišla' },
+  motion_010: { mSg: 'obilazio', fSg: 'obilazila' },
+  motion_011: { mSg: 'obišao', fSg: 'obišla' },
+  motion_012: { mSg: 'polazio', fSg: 'polazila' },
+  motion_013: { mSg: 'pošao', fSg: 'pošla' },
+  motion_014: { mSg: 'zaobišao', fSg: 'zaobišla' },
+  motion_015: { mSg: 'naišao', fSg: 'naišla' },
+  motion_016: { mSg: 'popeo se', fSg: 'popela se' },
+  motion_017: { mSg: 'penjao se', fSg: 'penjala se' },
+  motion_018: { mSg: 'spustio se', fSg: 'spustila se' },
+  motion_019: { mSg: 'prošetao', fSg: 'prošetala' },
+  motion_020: { mSg: 'odšetao', fSg: 'odšetala' },
+  motion_021: { mSg: 'donosio', fSg: 'donosila' },
+  motion_022: { mSg: 'odneo', fSg: 'odnela' },
+  motion_023: { mSg: 'odnosio', fSg: 'odnosila' },
+  motion_024: { mSg: 'preneo', fSg: 'prenela' },
+  motion_025: { mSg: 'prenosio', fSg: 'prenosila' },
+  motion_026: { mSg: 'uneo', fSg: 'unela' },
+  motion_027: { mSg: 'izneo', fSg: 'iznela' },
+  motion_028: { mSg: 'doveo', fSg: 'dovela' },
+  motion_029: { mSg: 'dovodio', fSg: 'dovodila' },
+  motion_030: { mSg: 'odvozio', fSg: 'odvozila' },
+  motion_031: { mSg: 'prevozio', fSg: 'prevozila' },
+  motion_032: { mSg: 'odleteo', fSg: 'odletela' },
+  motion_033: { mSg: 'doleteo', fSg: 'doletela' },
+  motion_034: { mSg: 'poleteo', fSg: 'poletela' },
+  motion_035: { mSg: 'sleteo', fSg: 'sletela' },
+  motion_036: { mSg: 'preleteo', fSg: 'preletela' },
+  motion_037: { mSg: 'otrčao', fSg: 'otrčala' },
+  motion_038: { mSg: 'dotrčao', fSg: 'dotrčala' },
+  motion_039: { mSg: 'pretrčao', fSg: 'pretrčala' },
+  motion_040: { mSg: 'preplivao', fSg: 'preplivala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -387,9 +428,9 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 24 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 30 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(24);
+    expect(irregular).toHaveLength(30);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
@@ -407,6 +448,12 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'directions_029', // Stići → stigao
       'directions_031', // Odvesti → odveo
       'education_031', // Pasti → pao
+      'motion_009', // Prići → prišao
+      'motion_011', // Obići → obišao
+      'motion_013', // Poći → pošao
+      'motion_014', // Zaobići → zaobišao
+      'motion_015', // Naići → naišao
+      'motion_028', // Dovesti → doveo
       'relationships_033', // Razvesti se → razveo se
       'relationships_036', // Sresti → sreo
       'routine_023', // Leći → legao
@@ -500,7 +547,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(24);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(30);
   });
 });
 

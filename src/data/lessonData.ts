@@ -3681,6 +3681,63 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // 29 Kasım (2000 kelime planı, A2 bloğunun dokuzuncu ünitesi): önekli hareket fiilleri. Dersler 9-11 kelime (D1 ölçüsü).
+    id: 'u56',
+    titleTr: 'Glagoli Kretanja',
+    titleEn: 'Glagoli Kretanja',
+    subtitleTr: 'Hareket fiilleri: girmek ve çıkmak; yola çıkmak ve tırmanmak; taşımak ve getirmek; uçmak, koşmak, yüzmek',
+    subtitleEn: 'Verbs of motion: going in and out; setting off and climbing; carrying and bringing; flying, running, swimming',
+    icon: 'walk-outline',
+    color: '#3C6E7A',
+    lessons: [
+      {
+        id: 'u56_l1',
+        titleTr: 'Ulazim i Izlazim',
+        titleEn: 'Ulazim i Izlazim',
+        descriptionTr: 'Girmek, gitmek, geçmek, inmek, varmak: ulaziti, odlaziti, prelaziti, prolaziti, silaziti, stizati, vraćati se; prići / prilaziti.',
+        descriptionEn: 'Going in, leaving, crossing, getting off, arriving: ulaziti, odlaziti, prelaziti, prolaziti, silaziti, stizati, vraćati se; prići / prilaziti.',
+        kind: 'vocabulary',
+        wordIds: ['motion_001', 'motion_002', 'motion_003', 'motion_004', 'motion_005', 'motion_006', 'motion_007', 'motion_008', 'motion_009'],
+      },
+      {
+        id: 'u56_l2',
+        titleTr: 'Pođi sa Mnom',
+        titleEn: 'Pođi sa Mnom',
+        descriptionTr: 'Gezmek, yola çıkmak, tırmanmak, inmek, yürümek: obići / obilaziti, poći / polaziti, zaobići, naići, popeti se / penjati se, spustiti se, prošetati, odšetati.',
+        descriptionEn: 'Touring, setting off, climbing, going down, walking: obići / obilaziti, poći / polaziti, zaobići, naići, popeti se / penjati se, spustiti se, prošetati, odšetati.',
+        kind: 'vocabulary',
+        wordIds: ['motion_010', 'motion_011', 'motion_012', 'motion_013', 'motion_014', 'motion_015', 'motion_016', 'motion_017', 'motion_018', 'motion_019', 'motion_020'],
+      },
+      {
+        id: 'u56_l3',
+        titleTr: 'Donesi i Odnesi',
+        titleEn: 'Donesi i Odnesi',
+        descriptionTr: 'Taşımak ve getirmek: donositi, odneti / odnositi, preneti / prenositi, uneti, izneti, dovesti / dovoditi, odvoziti.',
+        descriptionEn: 'Carrying and bringing: donositi, odneti / odnositi, preneti / prenositi, uneti, izneti, dovesti / dovoditi, odvoziti.',
+        kind: 'vocabulary',
+        wordIds: ['motion_021', 'motion_022', 'motion_023', 'motion_024', 'motion_025', 'motion_026', 'motion_027', 'motion_028', 'motion_029', 'motion_030'],
+      },
+      {
+        id: 'u56_l4',
+        titleTr: 'Avion Sleće',
+        titleEn: 'Avion Sleće',
+        descriptionTr: 'Uçmak, koşmak, yüzmek, taşımak: prevoziti, odleteti, doleteti, poleteti, sleteti, preleteti, otrčati, dotrčati, pretrčati, preplivati.',
+        descriptionEn: 'Flying, running, swimming, transporting: prevoziti, odleteti, doleteti, poleteti, sleteti, preleteti, otrčati, dotrčati, pretrčati, preplivati.',
+        kind: 'vocabulary',
+        wordIds: ['motion_031', 'motion_032', 'motion_033', 'motion_034', 'motion_035', 'motion_036', 'motion_037', 'motion_038', 'motion_039', 'motion_040'],
+      },
+      {
+        id: 'u56_l5',
+        titleTr: 'Ünite 56 Tekrarı',
+        titleEn: 'Unit 56 Review',
+        descriptionTr: 'Bütün önekli hareket fiilleri karışık sorularla; şimdiki, geçmiş ve gelecek zaman çekimi de soruluyor.',
+        descriptionEn: 'All the prefixed verbs of motion mixed together, with present, past and future questions.',
+        kind: 'review',
+        wordIds: range('motion', 1, 40),
+      },
+    ],
+  },
 ];
 
 /**

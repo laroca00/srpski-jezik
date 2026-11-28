@@ -55,6 +55,25 @@ const PAIRS: readonly [string, string, string][] = [
   ['aspect_048', 'actions_007', 'obući se / oblačiti se'],
   ['aspect_049', 'actions_008', 'istuširati se / tuširati se'],
   ['aspect_050', 'actions_023', 'otpevati / pevati'],
+  // 29 Kasım: motion partisi (hareket fiillerinin görünüş eşleri).
+  ['motion_001', 'actions_031', 'ulaziti / ući'],
+  ['motion_002', 'actions_033', 'odlaziti / otići'],
+  ['motion_003', 'directions_024', 'prelaziti / preći'],
+  ['motion_004', 'directions_025', 'prolaziti / proći'],
+  ['motion_005', 'directions_028', 'silaziti / sići'],
+  ['motion_006', 'directions_029', 'stizati / stići'],
+  ['motion_007', 'actions_030', 'vraćati se / vratiti se'],
+  ['motion_008', 'motion_009', 'prilaziti / prići'],
+  ['motion_010', 'motion_011', 'obilaziti / obići'],
+  ['motion_012', 'motion_013', 'polaziti / poći'],
+  ['motion_016', 'motion_017', 'popeti se / penjati se'],
+  ['motion_019', 'actions_003', 'prošetati / šetati'],
+  ['motion_021', 'actions_052', 'donositi / doneti'],
+  ['motion_022', 'motion_023', 'odneti / odnositi'],
+  ['motion_024', 'motion_025', 'preneti / prenositi'],
+  ['motion_028', 'motion_029', 'dovesti / dovoditi'],
+  ['motion_030', 'directions_031', 'odvoziti / odvesti'],
+  ['actions_032', 'routine_027', 'izaći / izlaziti'],
 ];
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
