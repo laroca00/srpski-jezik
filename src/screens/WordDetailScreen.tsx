@@ -10,6 +10,7 @@ import { GenderBadge } from '@components/GenderBadge';
 import { AudioButton } from '@components/flashcard/AudioButton';
 import { SaveWordButton } from '@components/lessons/SaveWordButton';
 import { RelatedWords } from '@components/lessons/RelatedWords';
+import { AspectPartner } from '@components/lessons/AspectPartner';
 import { ListGroup, ListRow } from '@components/common/ListGroup';
 import { Label } from '@components/common/Label';
 import { fontFamily, fontSize } from '@design/typography';
@@ -172,6 +173,8 @@ export function WordDetailScreen({ route, navigation }: LessonsStackScreenProps<
                   ))}
                 </View>
                 {participle && <Text style={styles.cardBody}>{copy.past(participle.mSg, participle.fSg)}</Text>}
+                {/* push: geri tuşu bir önceki kelimeye döner (RelatedWords gibi). */}
+                <AspectPartner word={word} onOpenWord={(partnerId) => navigation.push('WordDetail', { wordId: partnerId })} />
               </>
             )}
           </View>

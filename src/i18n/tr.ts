@@ -1088,6 +1088,9 @@ export const tr = {
     progress: 'Senin ilerlemen',
     quizStats: (correct: number, wrong: number) => `Quizlerde ${correct} doğru · ${wrong} yanlış`,
     noQuizStats: 'Bu kelime henüz bir quizde sorulmadı.',
+    aspectPartner: 'Görünüş eşi',
+    aspectHint: 'Çiftin biri süren ya da tekrarlanan işi, öbürü bir kez yapılıp biten işi anlatır.',
+    openAspectPartner: (serbian: string, meaning: string) => `Görünüş eşi ${serbian}: ${meaning}. Kelime sayfasını açar.`,
   },
 
   reading: {

@@ -146,3 +146,7 @@ Sahibin isteği: haftalık hedefler kartındaki dart düzeni bütün bilgi kartl
 ## Koyu tema: grafit denendi, geri alındı (27 Kasım)
 
 Lacivert koyu tema yerine unslop referansının tam nötr grafit rampası (#161616 zemin, #1A1A1A kart, yeşil dolgular nötr) denendi (#93, #94). Sahip cihazda bakınca eskisini daha güzel buldu, iki PR geri alındı; koyu tema gece laciverdi (#0E1020 / #1A1D33) ve yeşil seçili dolgularla kalıyor. Aynı fikir tekrar önerilmeden önce sahibe sorulur.
+
+## Kelime sayfasında görünüş eşi (29 Kasım)
+
+Fiil sayfasının dilbilgisi kartında, geçmiş zaman satırının altında "Görünüş eşi" alt başlığı, eşin kutucuğu ve tek satırlık açıklama (`components/lessons/AspectPartner.tsx`). Kutucuk "Aynı konudan" kutucuğunun aynısı (düz yüzey + 1 px çerçeve, en az 44 × 44, basınca soluklaşır): bir eylem değil, başka bir sözlük sayfasına bağlantı olduğu için eşik (`LedgePressable`) ve titreşim yok. Eşi olmayan fiilde (sesti) ve fiil olmayan kelimede hiçbir şey çizilmez. Cihazda görülmedi.

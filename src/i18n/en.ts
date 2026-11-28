@@ -1072,6 +1072,9 @@ export const en: Messages = {
     progress: 'Your progress',
     quizStats: (correct: number, wrong: number) => `In quizzes: ${correct} right · ${wrong} wrong`,
     noQuizStats: 'This word hasn’t come up in a quiz yet.',
+    aspectPartner: 'Aspect partner',
+    aspectHint: 'One verb of the pair describes an ongoing or repeated action, the other an action done once and finished.',
+    openAspectPartner: (serbian: string, meaning: string) => `Aspect partner ${serbian}: ${meaning}. Opens its word page.`,
   },
 
   reading: {
