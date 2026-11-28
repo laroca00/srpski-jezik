@@ -252,6 +252,17 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   education_036: { mSg: 'pohađao', fSg: 'pohađala' },
   education_037: { mSg: 'zapamtio', fSg: 'zapamtila' },
   education_038: { mSg: 'ocenio', fSg: 'ocenila' },
+  // 28 Kasım: media fiilleri (elle). čuti → čuo (gövdedeki -j- ortaçta yok).
+  media_031: { mSg: 'objavio', fSg: 'objavila' },
+  media_032: { mSg: 'podelio', fSg: 'podelila' },
+  media_033: { mSg: 'emitovao', fSg: 'emitovala' },
+  media_034: { mSg: 'pretplatio se', fSg: 'pretplatila se' },
+  media_035: { mSg: 'snimio', fSg: 'snimila' },
+  media_036: { mSg: 'komentarisao', fSg: 'komentarisala' },
+  media_037: { mSg: 'čuo', fSg: 'čula' },
+  media_038: { mSg: 'izmislio', fSg: 'izmislila' },
+  media_039: { mSg: 'lagao', fSg: 'lagala' },
+  media_040: { mSg: 'javio se', fSg: 'javila se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

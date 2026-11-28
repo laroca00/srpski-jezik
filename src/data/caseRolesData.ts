@@ -34,6 +34,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('work', ['001', '002', '003', '004', '005']),
   // 49. ünite (28 Kasım): brucoš.
   'education_023',
+  // 50. ünite (28 Kasım): sunucu, izleyici, dinleyici, okur, editör.
+  ...ids('media', ['009', '010', '011', '012', '027']),
 ]);
 
 /**
@@ -71,6 +73,8 @@ export const NEW_THING_IDS = new Set([
   'work_018',
   // 49. ünite (28 Kasım): taşınabilir okul eşyası (udžbenik, kreda, pernica); indeks ve lektira dışarıda ("Kupujem indeks" olmaz).
   ...ids('education', ['010', '012', '018']),
+  // 50. ünite (28 Kasım): dergi ve anten ("Kupujem časopis"); novine çoğul-only olduğu için dışarıda, haber ve yayınlar konu.
+  ...ids('media', ['005', '021']),
 ]);
 
 /**
@@ -99,6 +103,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('work', ['007', '008', '009', '010', '013', '014', '015', '016', '017', '020']),
   // 49. ünite (28 Kasım): ders, burs, kompozisyon, edebiyat, öğrenim, yarışma, ödül, bitirme sınavı, deney, gezi.
   ...ids('education', ['001', '004', '009', '015', '017', '019', '020', '022', '026', '027']),
+  // 50. ünite (28 Kasım): haber, yayın, makale, dizi, eleştiri, söylenti, anket, belgesel, skandal, bilgi yarışması.
+  ...ids('media', ['001', '002', '006', '008', '014', '024', '025', '026', '028', '029']),
 ]);
 
 /**

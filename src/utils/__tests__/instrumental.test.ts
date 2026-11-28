@@ -267,6 +267,13 @@ const TRUTH: Record<string, string> = {
   education_016: 'čitaonicom', education_017: 'književnosti', education_018: 'pernicom', education_019: 'takmičenjem', education_020: 'nagradom',
   education_021: 'gimnazijom', education_022: 'maturom', education_023: 'brucošem', education_024: 'izostankom', education_025: 'kolokvijumom',
   education_026: 'eksperimentom', education_027: 'ekskurzijom', education_028: 'gradivom',
+  // 28 Kasım: media, 50. ünite. Elle yazıldı. vest → vešću (tek heceli dişil, so → solju gibi; vesti de duyulur, uygulama -ju biçimini öğretiyor); yumuşak ünsüzden sonra -em: voditeljem, gledaocem, dokumentarcem.
+  media_001: 'vešću', media_002: 'emisijom', media_003: 'pretplatom', media_004: 'novinama', media_005: 'časopisom',
+  media_006: 'člankom', media_007: 'reklamom', media_008: 'serijom', media_009: 'voditeljem', media_010: 'gledaocem',
+  media_011: 'slušaocem', media_012: 'čitaocem', media_013: 'radiom', media_014: 'kritikom', media_015: 'naslovom',
+  media_016: 'izdanjem', media_017: 'štampom', media_018: 'objavom', media_019: 'komentarom', media_020: 'snimkom',
+  media_021: 'antenom', media_022: 'izvorom', media_023: 'istinom', media_024: 'glasinom', media_025: 'anketom',
+  media_026: 'dokumentarcem', media_027: 'urednikom', media_028: 'skandalom', media_029: 'kvizom', media_030: 'tajnom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -60,6 +60,9 @@ const FUSED_JA: Record<string, string> = {
   // 28 Kasım: education (pasti → pašću, jesti gibi s + ć → šć).
   Polagati: 'polagaću', Položiti: 'položiću', Pasti: 'pašću', Upisati: 'upisaću', Diplomirati: 'diplomiraću', Prepisivati: 'prepisivaću',
   Predavati: 'predavaću', Pohađati: 'pohađaću', Zapamtiti: 'zapamtiću', Oceniti: 'oceniću',
+  // 28 Kasım: media (hepsi kaynaşık; dönüşlüde se sonda).
+  Objaviti: 'objaviću', Podeliti: 'podeliću', Emitovati: 'emitovaću', 'Pretplatiti se': 'pretplatiću se', Snimiti: 'snimiću',
+  Komentarisati: 'komentarisaću', Čuti: 'čuću', Izmisliti: 'izmisliću', Lagati: 'lagaću', 'Javiti se': 'javiću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

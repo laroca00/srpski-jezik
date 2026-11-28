@@ -532,6 +532,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Ders, dönem, burs, sınava girmek, sınavı geçmek; yazılı, sözlü; öğrenci yurdu',
     description_en: 'Lectures, semesters, scholarships, taking and passing exams; written, oral; student halls',
   },
+  {
+    // 28 Kasım (2000 kelime planı, A2 bloğunun üçüncü partisi): medya ve iletişim.
+    id: 'media',
+    name_sr: 'Mediji',
+    name_tr: 'Medya ve İletişim',
+    name_en: 'Media and Communication',
+    icon: 'newspaper-outline',
+    color: '#4A5E7A',
+    wordCount: 50,
+    description_tr: 'Haber, gazete, dizi, reklam; yayınlamak, paylaşmak, abone olmak; canlı yayın, sosyal medya',
+    description_en: 'News, newspapers, series, adverts; to broadcast, to share, to subscribe; live shows, social media',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

@@ -45,7 +45,8 @@ export type VocabularyCategoryId =
   | 'directions'
   | 'routine'
   | 'work'
-  | 'education';
+  | 'education'
+  | 'media';
 
 /**
  * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler

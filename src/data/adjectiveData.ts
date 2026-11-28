@@ -114,6 +114,13 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   education_043: ['schoolwork_008', 'education_025'], // Usmeni: usmeni ispit, usmeni kolokvijum
   education_044: ['numbers_020', 'objects_012', 'schoolwork_021', 'home_005'], // Školski: školska godina, školska torba, školski raspust, školsko dvorište
   education_045: ['education_006', 'education_004', 'life_011', 'education_003'], // Studentski: studentska menza, studentska stipendija, studentski život, studentski indeks
+  // 28 Kasım: media. Yalnızca medyaya ve kamuya yakışan isimlerle ("lokalni radio", "zvaničan sajt", "javni prevoz").
+  media_041: ['freetime_005', 'freetime_004', 'media_008', 'media_029'], // Popularan: popularna pesma, popularan film, popularna serija, popularan kviz
+  media_042: ['media_001', 'life_043', 'media_006'], // Aktuelan: aktuelna vest, aktuelan problem, aktuelan članak
+  media_043: ['media_013', 'media_001', 'shopping_002', 'technology_053'], // Lokalni: lokalni radio, lokalna vest, lokalna pijaca, lokalni kanal
+  media_044: ['countries_017', 'places_001', 'media_028', 'media_017'], // Svetski: svetski jezik, svetski grad, svetski skandal, svetska štampa
+  media_045: ['places_006', 'home_021', 'jobs_018', 'directions_021'], // Javni: javni park, javni toalet, javna biblioteka, javni prevoz
+  media_046: ['countries_017', 'technology_021', 'media_022', 'media_018'], // Zvaničan: zvaničan jezik, zvaničan sajt, zvaničan izvor, zvanična objava
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -560,6 +567,13 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   education_043: { kind: 'thing' }, // Usmeni
   education_044: { kind: 'thing' }, // Školski
   education_045: { kind: 'thing' }, // Studentski
+  // 28 Kasım: media. Kayan a kuralla (popularna, aktuelna, zvanična); lokalni, svetski, javni -i'li biçim.
+  media_041: { kind: 'thing' }, // Popularan
+  media_042: { kind: 'thing' }, // Aktuelan
+  media_043: { kind: 'thing' }, // Lokalni
+  media_044: { kind: 'thing' }, // Svetski
+  media_045: { kind: 'thing' }, // Javni
+  media_046: { kind: 'thing' }, // Zvaničan
 };
 
 export function isAdjective(wordId: string): boolean {

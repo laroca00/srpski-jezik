@@ -196,6 +196,13 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   education_043: ['usmeni', 'usmena', 'usmeno'],
   education_044: ['školski', 'školska', 'školsko'],
   education_045: ['studentski', 'studentska', 'studentsko'],
+  // 28 Kasım: media (elle).
+  media_041: ['popularan', 'popularna', 'popularno'],
+  media_042: ['aktuelan', 'aktuelna', 'aktuelno'],
+  media_043: ['lokalni', 'lokalna', 'lokalno'],
+  media_044: ['svetski', 'svetska', 'svetsko'],
+  media_045: ['javni', 'javna', 'javno'],
+  media_046: ['zvaničan', 'zvanična', 'zvanično'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -347,6 +354,29 @@ describe('education sıfatlarının elle seçilmiş isimleri (28 Kasım)', () =>
     education_043: ['usmeni ispit', 'usmeni kolokvijum'],
     education_044: ['školska godina', 'školska torba', 'školski raspust', 'školsko dvorište'],
     education_045: ['studentska menza', 'studentska stipendija', 'studentski život', 'studentski indeks'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('media sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca medyaya ve kamuya yakışan öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    media_041: ['popularna pesma', 'popularan film', 'popularna serija', 'popularan kviz'],
+    media_042: ['aktuelna vest', 'aktuelan problem', 'aktuelan članak'],
+    media_043: ['lokalni radio', 'lokalna vest', 'lokalna pijaca', 'lokalni kanal'],
+    media_044: ['svetski jezik', 'svetski grad', 'svetski skandal', 'svetska štampa'],
+    media_045: ['javni park', 'javni toalet', 'javna biblioteka', 'javni prevoz'],
+    media_046: ['zvaničan jezik', 'zvaničan sajt', 'zvaničan izvor', 'zvanična objava'],
   };
   const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
 

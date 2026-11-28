@@ -272,6 +272,13 @@ const TRUTH: Record<string, string> = {
   education_016: 'čitaonici', education_017: 'književnosti', education_018: 'pernici', education_019: 'takmičenju', education_020: 'nagradi',
   education_021: 'gimnaziji', education_022: 'maturi', education_023: 'brucošu', education_024: 'izostanku', education_025: 'kolokvijumu',
   education_026: 'eksperimentu', education_027: 'ekskurziji', education_028: 'gradivu',
+  // 28 Kasım: media, 50. ünite. Elle yazıldı. kritika → kritici (k → c); gledaocu; radiju; novinama.
+  media_001: 'vesti', media_002: 'emisiji', media_003: 'pretplati', media_004: 'novinama', media_005: 'časopisu',
+  media_006: 'članku', media_007: 'reklami', media_008: 'seriji', media_009: 'voditelju', media_010: 'gledaocu',
+  media_011: 'slušaocu', media_012: 'čitaocu', media_013: 'radiju', media_014: 'kritici', media_015: 'naslovu',
+  media_016: 'izdanju', media_017: 'štampi', media_018: 'objavi', media_019: 'komentaru', media_020: 'snimku',
+  media_021: 'anteni', media_022: 'izvoru', media_023: 'istini', media_024: 'glasini', media_025: 'anketi',
+  media_026: 'dokumentarcu', media_027: 'uredniku', media_028: 'skandalu', media_029: 'kvizu', media_030: 'tajni',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

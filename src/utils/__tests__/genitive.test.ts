@@ -267,6 +267,13 @@ const TRUTH: Record<string, string> = {
   education_016: 'čitaonice', education_017: 'književnosti', education_018: 'pernice', education_019: 'takmičenja', education_020: 'nagrade',
   education_021: 'gimnazije', education_022: 'mature', education_023: 'brucoša', education_024: 'izostanka', education_025: 'kolokvijuma',
   education_026: 'eksperimenta', education_027: 'ekskurzije', education_028: 'gradiva',
+  // 28 Kasım: media, 50. ünite. Elle yazıldı. Kayan a: članka, snimka, dokumentarca; -lac → -oca; radio → radija; novine → novina.
+  media_001: 'vesti', media_002: 'emisije', media_003: 'pretplate', media_004: 'novina', media_005: 'časopisa',
+  media_006: 'članka', media_007: 'reklame', media_008: 'serije', media_009: 'voditelja', media_010: 'gledaoca',
+  media_011: 'slušaoca', media_012: 'čitaoca', media_013: 'radija', media_014: 'kritike', media_015: 'naslova',
+  media_016: 'izdanja', media_017: 'štampe', media_018: 'objave', media_019: 'komentara', media_020: 'snimka',
+  media_021: 'antene', media_022: 'izvora', media_023: 'istine', media_024: 'glasine', media_025: 'ankete',
+  media_026: 'dokumentarca', media_027: 'urednika', media_028: 'skandala', media_029: 'kviza', media_030: 'tajne',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -279,3 +279,27 @@ describe('49. ünitenin (education) hâl rolleri', () => {
     expect(['education_003', 'education_011'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
   });
 });
+
+describe('50. ünitenin (media) hâl rolleri', () => {
+  it('medya kişileri kişi kalıbına, -lac isimleri elle yazılmış -oca biçimiyle girer', () => {
+    // Elle: Vidim gledaoca, Idem kod slušaoca, Pričam sa čitaocem, Pomažem uredniku.
+    const PEOPLE: Record<string, [string, string, string]> = {
+      media_009: ['voditelja', 'voditeljem', 'voditelju'],
+      media_010: ['gledaoca', 'gledaocem', 'gledaocu'],
+      media_011: ['slušaoca', 'slušaocem', 'slušaocu'],
+      media_012: ['čitaoca', 'čitaocem', 'čitaocu'],
+      media_027: ['urednika', 'urednikom', 'uredniku'],
+    };
+    for (const [id, [genitive, instrumental, dative]] of Object.entries(PEOPLE)) {
+      const item = word(id);
+      expect([id, NEW_PERSON_IDS.has(id)]).toEqual([id, true]);
+      expect([id, toGenitive(item.serbian, noun(id)).toLowerCase(), toInstrumental(item.serbian, noun(id)).toLowerCase(), toDative(item.serbian, noun(id)).toLowerCase()]).toEqual([id, genitive, instrumental, dative]);
+    }
+  });
+
+  it('dergi ve anten eşya; haberler ve yayınlar konu; çoğul-only novine ve soyut istina / tajna hiçbir kalıpta değil', () => {
+    expect(['media_005', 'media_021'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    expect(['media_001', 'media_002', 'media_006', 'media_008', 'media_014', 'media_024', 'media_025', 'media_026', 'media_028', 'media_029'].every((id) => NEW_TOPIC_IDS.has(id))).toBe(true);
+    expect(['media_004', 'media_023', 'media_030'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});

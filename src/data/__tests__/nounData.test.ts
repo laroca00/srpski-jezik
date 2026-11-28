@@ -243,6 +243,13 @@ const TRUTH: Record<string, Gender> = {
   education_016: 'f', education_017: 'f', education_018: 'f', education_019: 'n', education_020: 'f',
   education_021: 'f', education_022: 'f', education_023: 'm', education_024: 'm', education_025: 'm',
   education_026: 'm', education_027: 'f', education_028: 'n',
+  // 28 Kasım: media isimleri. vest ünsüzle ama dişil; novine çoğul-only dişil; radio -o ile ama eril.
+  media_001: 'f', media_002: 'f', media_003: 'f', media_004: 'f', media_005: 'm',
+  media_006: 'm', media_007: 'f', media_008: 'f', media_009: 'm', media_010: 'm',
+  media_011: 'm', media_012: 'm', media_013: 'm', media_014: 'f', media_015: 'm',
+  media_016: 'n', media_017: 'f', media_018: 'f', media_019: 'm', media_020: 'm',
+  media_021: 'f', media_022: 'm', media_023: 'f', media_024: 'f', media_025: 'f',
+  media_026: 'm', media_027: 'm', media_028: 'm', media_029: 'm', media_030: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -275,8 +282,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1039 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1039);
+    it('1069 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1069);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -290,14 +297,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1007);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(32);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1034);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(35);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 31 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(32);
+    it('tam olarak 35 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(35);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

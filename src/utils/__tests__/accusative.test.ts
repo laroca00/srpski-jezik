@@ -311,6 +311,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   education_016: 'čitaonicu', education_017: 'književnost', education_018: 'pernicu', education_019: 'takmičenje', education_020: 'nagradu',
   education_021: 'gimnaziju', education_022: 'maturu', education_023: 'brucoša', education_024: 'izostanak', education_025: 'kolokvijum',
   education_026: 'eksperiment', education_027: 'ekskurziju', education_028: 'gradivo',
+  // 28 Kasım: media (medya ve iletişim), 50. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: voditelja, urednika; -lac → -oca: gledaoca, slušaoca, čitaoca. novine çoğul-only.
+  media_001: 'vest', media_002: 'emisiju', media_003: 'pretplatu', media_004: 'novine', media_005: 'časopis',
+  media_006: 'članak', media_007: 'reklamu', media_008: 'seriju', media_009: 'voditelja', media_010: 'gledaoca',
+  media_011: 'slušaoca', media_012: 'čitaoca', media_013: 'radio', media_014: 'kritiku', media_015: 'naslov',
+  media_016: 'izdanje', media_017: 'štampu', media_018: 'objavu', media_019: 'komentar', media_020: 'snimak',
+  media_021: 'antenu', media_022: 'izvor', media_023: 'istinu', media_024: 'glasinu', media_025: 'anketu',
+  media_026: 'dokumentarac', media_027: 'urednika', media_028: 'skandal', media_029: 'kviz', media_030: 'tajnu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

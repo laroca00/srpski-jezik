@@ -108,6 +108,7 @@ const STEM_NOT_IN_EXAMPLE = new Set([
   "routine_023", "routine_024", "routine_029", // leći → legnem, zaspati → zaspim, trajati → traje
   "moreverbs_052", // pozvati → pozovem (D1)
   "education_029", "education_031", "education_032", // polagati → polažem, pasti → padnem, upisati → upišem (28 Kasım)
+  "media_033", "media_037", "media_039", // emitovati → emituje, čuti → čujem, lagati → lažeš (28 Kasım)
   // isim ve sıfatlar: kayan a, ses değişimi, düzensiz çoğul
   "adjectives_023", "body_004", "animals_001", "qualities_006", "qualities_037", "journeys_026", "furniture_042",
   "household_024",

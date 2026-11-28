@@ -115,6 +115,12 @@ const NOUN_IDS_IN_WORK = new Set(Array.from({ length: 22 }, (_, index) => `work_
  */
 const NOUN_IDS_IN_EDUCATION = new Set(Array.from({ length: 28 }, (_, index) => `education_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * media (medya ve iletişim, 28 Kasım, A2'nin üçüncü partisi): 30 isim (media_001-030), 10 fiil, 6 sıfat.
+ * uživo zarf; öbekler (društvene mreže, crtani film, Šta ima novo?) isim sayılmaz.
+ */
+const NOUN_IDS_IN_MEDIA = new Set(Array.from({ length: 30 }, (_, index) => `media_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -295,6 +301,22 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): srpska književnost.',
     noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): srpska književnost.',
   },
+  media_001: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: vest, reč ve noć gibi ünsüzle biten dişil isimlerdendir: dobra vest, loša vest.',
+    noteEn: 'Ends in a consonant but is FEMININE: vest is one of the consonant-final feminine nouns, like reč and noć: dobra vest, loša vest.',
+  },
+  media_004: {
+    gender: 'f',
+    pluralOnly: true,
+    noteTr: 'Çoğul-only: tek bir gazete de "novine". -e ile biter ama DİŞİL çoğuldur (naočare, makaze gibi): Ove novine su nove.',
+    noteEn: 'Plural-only: a single newspaper is still "novine". It ends in -e but is FEMININE plural (like naočare and makaze): Ove novine su nove.',
+  },
+  media_013: {
+    gender: 'm',
+    noteTr: '-o ile bitmesine rağmen ERİL (auto gibi). Çekimde gövdeye -j- girer: radio, radija, radiju, radiom.',
+    noteEn: 'Ends in -o but is MASCULINE (like auto). A -j- joins the stem in the cases: radio, radija, radiju, radiom.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -348,6 +370,7 @@ const ANIMATE_IDS = new Set([
   ...['004', '005', '006'].map((n) => `directions_${n}`), // putnik, pešak, kontrolor
   ...['001', '002', '003', '004', '005'].map((n) => `work_${n}`), // kolega, poslodavac, kandidat, menadžer, vlasnik (27 Kasım)
   'education_023', // Brucoš (28 Kasım): Vidim brucoša
+  ...['009', '010', '011', '012', '027'].map((n) => `media_${n}`), // voditelj, gledalac, slušalac, čitalac, urednik (28 Kasım)
 ]);
 
 /**
@@ -376,6 +399,10 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   life_028: 'momka', // kayan a
   // 25 Kasım: resmî işler
   errands_005: 'ličnu kartu', // sıfat da çekilir
+  // 28 Kasım: media. -lac → -oca (l → o, kayan a): gledalac → gledaoca; kural *gledalaca veriyordu.
+  media_010: 'gledaoca',
+  media_011: 'slušaoca',
+  media_012: 'čitaoca',
 };
 
 /**
@@ -464,6 +491,12 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   education_002: 'semestru', // kayan a: semestar → semestra (28 Kasım)
   education_007: 'amfiteatru', // kayan a: amfiteatar → amfiteatra
   education_024: 'izostanku', // kayan a: izostanak → izostanka
+  media_006: 'članku', // kayan a: članak → članka (28 Kasım)
+  media_010: 'gledaocu', // -lac → -oca
+  media_011: 'slušaocu', // -lac → -oca
+  media_012: 'čitaocu', // -lac → -oca
+  media_013: 'radiju', // gövdeye -j-: radio → radija
+  media_020: 'snimku', // kayan a: snimak → snimka
 };
 
 /**
@@ -534,6 +567,12 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   education_002: 'semestra', // kayan a (28 Kasım)
   education_007: 'amfiteatra', // kayan a
   education_024: 'izostanka', // kayan a
+  media_006: 'članka', // kayan a (28 Kasım)
+  media_010: 'gledaoca', // -lac → -oca
+  media_011: 'slušaoca', // -lac → -oca
+  media_012: 'čitaoca', // -lac → -oca
+  media_013: 'radija', // gövdeye -j-
+  media_020: 'snimka', // kayan a
 };
 
 /**
@@ -611,6 +650,12 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   education_002: 'semestrom', // kayan a (28 Kasım)
   education_007: 'amfiteatrom', // kayan a
   education_024: 'izostankom', // kayan a
+  media_001: 'vešću', // tek heceli dişil: -ju, st + j → šć (so → solju gibi; 28 Kasım)
+  media_006: 'člankom', // kayan a
+  media_010: 'gledaocem', // -lac → -oca, yumuşak c'den sonra -em
+  media_011: 'slušaocem', // -lac → -oca
+  media_012: 'čitaocem', // -lac → -oca
+  media_020: 'snimkom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -629,6 +674,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_ROUTINE.has(wordId) ||
     NOUN_IDS_IN_WORK.has(wordId) ||
     NOUN_IDS_IN_EDUCATION.has(wordId) ||
+    NOUN_IDS_IN_MEDIA.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

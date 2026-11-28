@@ -3864,6 +3864,101 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Sledeće godine.', turkish: 'Gelecek yıl.', english: 'Next year.' },
     ],
   },
+  // 28 Kasım (03:00 turu): u50 medya dersleri, A2'nin üçüncü ünitesi, kelime partisiyle birlikte yazıldı.
+  // u50: Haberler ve Gazeteler (media: vest, novine, časopis, članak)
+  u50_l1: {
+    introTr:
+      'A2 bölümünün üçüncü ünitesi medya: haber vest\'tir ve ünsüzle bitse de dişildir (dobra vest, reč gibi). Gazete novine yalnızca çoğuldur; tek bir gazete de "novine" (Ove novine su nove). Dergi časopis, makale članak (kayan a: članka), başlık naslov.',
+    introEn:
+      'The third unit of the A2 section is about the media: a piece of news is a vest, and although it ends in a consonant it is feminine (dobra vest, like reč). A newspaper, novine, is plural only; one newspaper is still "novine" (Ove novine su nove). A magazine is a časopis, an article a članak (fleeting a: članka), a headline a naslov.',
+    examples: [
+      { serbian: 'Deda čita novine.', turkish: 'Dedem gazete okuyor.', english: 'Grandpa is reading the newspaper.' },
+      { serbian: 'Članak ima dobar naslov.', turkish: 'Makalenin başlığı iyi.', english: 'The article has a good headline.' },
+      { serbian: 'Pretplatila sam se na časopis.', turkish: 'Dergiye abone oldum.', english: 'I subscribed to the magazine.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li čitaš novine?', turkish: 'Marko, gazete okuyor musun?', english: 'Marko, do you read the newspaper?' },
+      { ...MARKO, serbian: 'Ne, ali imam pretplatu na časopis.', turkish: 'Hayır, ama bir dergiye aboneliğim var.', english: 'No, but I have a magazine subscription.' },
+      { ...ANA, serbian: 'Koji časopis?', turkish: 'Hangi dergi?', english: 'Which magazine?' },
+      { ...MARKO, serbian: 'Časopis o istoriji. Svaki članak je zanimljiv.', turkish: 'Tarih dergisi. Her makale ilginç.', english: 'A history magazine. Every article is interesting.' },
+      { ...ANA, serbian: 'I ja!', turkish: 'Ben de!', english: 'Me too!' },
+    ],
+  },
+  // u50: Televizyonda (media: emisija, serija, voditelj, gledalac, radio)
+  u50_l2: {
+    introTr:
+      'Televizyon ya da radyo programı emisija, dizi serija, reklam reklama; sunucu voditelj, izleyici gledalac, dinleyici slušalac. -lac ile bitenlerde l çekimde o olur: gledalac → gledaoca, slušaocu; radio da erildir: na radiju. Yayınlamak emitovati → emitujem, canlı uživo.',
+    introEn:
+      'A TV or radio programme is an emisija, a series a serija, a commercial a reklama; the host is the voditelj, a viewer a gledalac, a listener a slušalac. In nouns in -lac the l turns into o in the cases: gledalac → gledaoca, slušaocu; radio is masculine too: na radiju. To broadcast is emitovati → emitujem, and live is uživo.',
+    examples: [
+      { serbian: 'Gledalac zove voditelja.', turkish: 'İzleyici sunucuyu arıyor.', english: 'A viewer is calling the host.' },
+      { serbian: 'Emisija ide uživo.', turkish: 'Program canlı yayınlanıyor.', english: 'The show goes out live.' },
+      { serbian: 'Uvek slušam radio.', turkish: 'Hep radyo dinlerim.', english: 'I always listen to the radio.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta gledaš?', turkish: 'Ana, ne izliyorsun?', english: 'Ana, what are you watching?' },
+      { ...ANA, serbian: 'Kviz. Voditelj je jako zanimljiv.', turkish: 'Bilgi yarışması. Sunucu çok ilginç.', english: 'A quiz show. The host is really interesting.' },
+      { ...MARKO, serbian: 'Da li je emisija uživo?', turkish: 'Program canlı mı?', english: 'Is the show live?' },
+      { ...ANA, serbian: 'Da, i gledalac može da zove.', turkish: 'Evet, izleyici de arayabiliyor.', english: 'Yes, and a viewer can call in.' },
+      { ...MARKO, serbian: 'Opet reklame! Idem da slušam radio.', turkish: 'Yine reklamlar! Gidip radyo dinleyeceğim.', english: 'Commercials again! I am off to listen to the radio.' },
+    ],
+  },
+  // u50: Filmler ve Kayıtlar (media: dokumentarac, snimak, kritika, čuti)
+  u50_l3: {
+    introTr:
+      'Belgesel dokumentarac (kayan a: dokumentarca), çizgi film crtani film, kayıt snimak (snimka); kaydetmek snimiti: snimim. Duymak čuti → čujem (piti → pijem gibi), geçmişte čuo. Bir arkadaşa ilk soru: Šta ima novo? (Ne var ne yok?)',
+    introEn:
+      'A documentary is a dokumentarac (fleeting a: dokumentarca), a cartoon a crtani film, a recording a snimak (snimka); to record is snimiti: snimim. To hear is čuti → čujem (like piti → pijem), past čuo. The first question to a friend: Šta ima novo? (What\'s new?)',
+    examples: [
+      { serbian: 'Gledamo crtani film.', turkish: 'Çizgi film izliyoruz.', english: 'We are watching a cartoon.' },
+      { serbian: 'Snimio sam koncert telefonom.', turkish: 'Konseri telefonla kaydettim.', english: 'I filmed the concert on my phone.' },
+      { serbian: 'Da li čuješ muziku?', turkish: 'Müziği duyuyor musun?', english: 'Can you hear the music?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Ćao, Marko! Šta ima novo?', turkish: 'Selam Marko! Ne var ne yok?', english: 'Hi, Marko! What\'s new?' },
+      { ...MARKO, serbian: 'Gledao sam dokumentarac o Beogradu.', turkish: 'Belgrad hakkında bir belgesel izledim.', english: 'I watched a documentary about Belgrade.' },
+      { ...ANA, serbian: 'Čula sam da je jako popularan.', turkish: 'Çok popüler olduğunu duydum.', english: 'I heard it is very popular.' },
+      { ...MARKO, serbian: 'Da, i kritika je dobra.', turkish: 'Evet, eleştiriler de iyi.', english: 'Yes, and the reviews are good.' },
+      { ...ANA, serbian: 'Imaš li snimak?', turkish: 'Kaydı var mı sende?', english: 'Do you have a recording?' },
+    ],
+  },
+  // u50: Sosyal Medyada (media: društvene mreže, objava, komentar, podeliti)
+  u50_l4: {
+    introTr:
+      'Sosyal medya društvene mreže; bir gönderi objava, yorum komentar. Yorum yapmak komentarisati → komentarišem (pisati → pišem gibi). Paylaşmak podeliti, duyurmak objaviti, haberleşmek javiti se: Javi se kad stigneš!',
+    introEn:
+      'Social media is društvene mreže; a post is an objava, a comment a komentar. To comment is komentarisati → komentarišem (like pisati → pišem). To share is podeliti, to publish objaviti, to get in touch javiti se: Javi se kad stigneš!',
+    examples: [
+      { serbian: 'Podelila sam objavu.', turkish: 'Gönderiyi paylaştım.', english: 'I shared the post.' },
+      { serbian: 'Ne komentarišem slike.', turkish: 'Fotoğraflara yorum yapmam.', english: 'I do not comment on pictures.' },
+      { serbian: 'Lokalni radio ima anketu.', turkish: 'Yerel radyonun bir anketi var.', english: 'The local radio station has a survey.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li si videla objavu?', turkish: 'Ana, gönderiyi gördün mü?', english: 'Ana, did you see the post?' },
+      { ...ANA, serbian: 'Da, i pisala sam komentar.', turkish: 'Evet, yorum da yazdım.', english: 'Yes, and I wrote a comment.' },
+      { ...MARKO, serbian: 'Hvala! Možeš li da je podeliš?', turkish: 'Teşekkürler! Paylaşabilir misin?', english: 'Thanks! Can you share it?' },
+      { ...ANA, serbian: 'Mogu. Javi se sutra!', turkish: 'Olur. Yarın haber ver!', english: 'Sure. Get in touch tomorrow!' },
+    ],
+  },
+  // u50: Gerçek ve Yalan (media: istina, glasina, lagati, zvaničan)
+  u50_l5: {
+    introTr:
+      'Gerçek istina, sır tajna, söylenti glasina, kaynak izvor. Yalan söylemek lagati → lažem (polagati → polažem gibi); bunu ležati (yatmak) ile karıştırma, uydurmak da izmisliti. Resmi zvaničan (zvanična vest), kamu javni (javni park).',
+    introEn:
+      'The truth is istina, a secret a tajna, a rumour a glasina, a source an izvor. To lie is lagati → lažem (like polagati → polažem); do not mix it up with ležati (to lie down), and to make up is izmisliti. Official is zvaničan (zvanična vest), public is javni (javni park).',
+    examples: [
+      { serbian: 'Istina? Ne, samo glasina.', turkish: 'Gerçek mi? Hayır, sadece söylenti.', english: 'The truth? No, just a rumour.' },
+      { serbian: 'On nikad ne laže.', turkish: 'O asla yalan söylemez.', english: 'He never lies.' },
+      { serbian: 'Ovo je zvaničan sajt grada.', turkish: 'Bu, şehrin resmi sitesi.', english: 'This is the official website of the city.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li je vest istina?', turkish: 'Marko, haber doğru mu?', english: 'Marko, is the news true?' },
+      { ...MARKO, serbian: 'Ne znam. Čuo sam samo glasinu.', turkish: 'Bilmiyorum. Sadece bir söylenti duydum.', english: 'I do not know. I only heard a rumour.' },
+      { ...ANA, serbian: 'Ko je izvor?', turkish: 'Kaynak kim?', english: 'Who is the source?' },
+      { ...MARKO, serbian: 'Možda je novinar izmislio vest.', turkish: 'Belki haberi gazeteci uydurdu.', english: 'Maybe the journalist made the news up.' },
+      { ...ANA, serbian: 'Zvaničan izvor je važan.', turkish: 'Resmi kaynak önemli.', english: 'An official source is what counts.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {
