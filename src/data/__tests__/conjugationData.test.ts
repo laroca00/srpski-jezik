@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
 const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs']);
 /** Karışık kategoriler (isim, fiil, sıfat bir arada): yalnızca "verb" etiketliler fiil. */
-const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media']);
+const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships']);
 const VERBS = INITIAL_VOCABULARY.filter(
   (word) => VERB_CATEGORIES.has(word.category) || (MIXED_CATEGORIES.has(word.category) && word.tags.includes('verb')),
 );
@@ -155,5 +155,22 @@ describe('fiil çekimi (şimdiki zaman)', () => {
       // genişlemesin diye sayısı sabitleniyor.
       expect(EXPECTED_WITHOUT_PRESENT_FORM).toHaveLength(3);
     });
+  });
+});
+
+describe('relationships fiillerinin şimdiki zamanı (28 Kasım, elle)', () => {
+  // Bağımsız tablo: gövde değiştiren beş fiil, altı kişi. Örnek cümle yalnızca bir kişiyi sınadığı için
+  // (slažem se, ćutiš) öteki kişiler ancak burada yakalanır.
+  const TABLE: Record<string, [string, string, string, string, string, string]> = {
+    relationships_032: ['slažem se', 'slažeš se', 'slaže se', 'slažemo se', 'slažete se', 'slažu se'],
+    relationships_033: ['razvedem se', 'razvedeš se', 'razvede se', 'razvedemo se', 'razvedete se', 'razvedu se'],
+    relationships_035: ['raskinem', 'raskineš', 'raskine', 'raskinemo', 'raskinete', 'raskinu'],
+    relationships_036: ['sretnem', 'sretneš', 'sretne', 'sretnemo', 'sretnete', 'sretnu'],
+    relationships_038: ['ćutim', 'ćutiš', 'ćuti', 'ćutimo', 'ćutite', 'ćute'],
+  };
+
+  it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {
+    const entry = getConjugation(id);
+    expect(PERSONS.map(({ person }) => entry?.forms[person])).toEqual(forms);
   });
 });

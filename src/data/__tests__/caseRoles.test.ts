@@ -303,3 +303,27 @@ describe('50. ünitenin (media) hâl rolleri', () => {
     expect(['media_004', 'media_023', 'media_030'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
   });
 });
+
+describe('51. ünitenin (relationships) hâl rolleri', () => {
+  it('ilişki kişileri kişi kalıbına, kayan a ile girer', () => {
+    // Elle: Vidim svekra, Idem kod kuma, Pričam sa svekrvom, Pomažem partneru.
+    const PEOPLE: Record<string, [string, string, string]> = {
+      relationships_002: ['poznanika', 'poznanikom', 'poznaniku'],
+      relationships_012: ['svedoka', 'svedokom', 'svedoku'],
+      relationships_013: ['kuma', 'kumom', 'kumu'],
+      relationships_015: ['svekrve', 'svekrvom', 'svekrvi'],
+      relationships_016: ['svekra', 'svekrom', 'svekru'],
+      relationships_026: ['partnera', 'partnerom', 'partneru'],
+    };
+    for (const [id, [genitive, instrumental, dative]] of Object.entries(PEOPLE)) {
+      const item = word(id);
+      expect([id, NEW_PERSON_IDS.has(id)]).toEqual([id, true]);
+      expect([id, toGenitive(item.serbian, noun(id)).toLowerCase(), toInstrumental(item.serbian, noun(id)).toLowerCase(), toDative(item.serbian, noun(id)).toLowerCase()]).toEqual([id, genitive, instrumental, dative]);
+    }
+  });
+
+  it('olaylar ve ilişki hâlleri konu; mladoženja, dul / bekâr ve soyut duygular hiçbir kalıpta değil', () => {
+    expect(['relationships_001', 'relationships_003', 'relationships_004', 'relationships_009', 'relationships_010', 'relationships_011', 'relationships_018', 'relationships_020', 'relationships_027', 'relationships_028'].every((id) => NEW_TOPIC_IDS.has(id))).toBe(true);
+    expect(['relationships_014', 'relationships_017', 'relationships_021', 'relationships_022', 'relationships_023', 'relationships_024'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});

@@ -274,6 +274,13 @@ const TRUTH: Record<string, string> = {
   media_016: 'izdanja', media_017: 'štampe', media_018: 'objave', media_019: 'komentara', media_020: 'snimka',
   media_021: 'antene', media_022: 'izvora', media_023: 'istine', media_024: 'glasine', media_025: 'ankete',
   media_026: 'dokumentarca', media_027: 'urednika', media_028: 'skandala', media_029: 'kviza', media_030: 'tajne',
+  // 28 Kasım: relationships, 51. ünite. Elle yazıldı. Kayan a: svekra, samca, udovca, izlaska; vernost → vernosti.
+  relationships_001: 'razvoda', relationships_002: 'poznanika', relationships_003: 'svađe', relationships_004: 'prijateljstva', relationships_005: 'poštovanja',
+  relationships_006: 'podrške', relationships_007: 'uvrede', relationships_008: 'izvinjenja', relationships_009: 'dogovora', relationships_010: 'sukoba',
+  relationships_011: 'nesporazuma', relationships_012: 'svedoka', relationships_013: 'kuma', relationships_014: 'mladoženje', relationships_015: 'svekrve',
+  relationships_016: 'svekra', relationships_017: 'vernosti', relationships_018: 'izdaje', relationships_019: 'druženja', relationships_020: 'posete',
+  relationships_021: 'samca', relationships_022: 'udovice', relationships_023: 'udovca', relationships_024: 'simpatije', relationships_025: 'izlaska',
+  relationships_026: 'partnera', relationships_027: 'veridbe', relationships_028: 'godišnjice',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

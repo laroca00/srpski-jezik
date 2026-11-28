@@ -36,6 +36,8 @@ export const NEW_PERSON_IDS = new Set([
   'education_023',
   // 50. ünite (28 Kasım): sunucu, izleyici, dinleyici, okur, editör.
   ...ids('media', ['009', '010', '011', '012', '027']),
+  // 51. ünite (28 Kasım): tanıdık, tanık, sağdıç, kayınvalide, kayınpeder, partner. mladoženja (-a ile eril) ve dul / bekâr (durum adı) dışarıda.
+  ...ids('relationships', ['002', '012', '013', '015', '016', '026']),
 ]);
 
 /**
@@ -105,6 +107,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('education', ['001', '004', '009', '015', '017', '019', '020', '022', '026', '027']),
   // 50. ünite (28 Kasım): haber, yayın, makale, dizi, eleştiri, söylenti, anket, belgesel, skandal, bilgi yarışması.
   ...ids('media', ['001', '002', '006', '008', '014', '024', '025', '026', '028', '029']),
+  // 51. ünite (28 Kasım): boşanma, kavga, arkadaşlık, anlaşma, çatışma, yanlış anlaşılma, ihanet, ziyaret, nişan, yıldönümü.
+  ...ids('relationships', ['001', '003', '004', '009', '010', '011', '018', '020', '027', '028']),
 ]);
 
 /**

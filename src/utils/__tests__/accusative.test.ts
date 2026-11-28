@@ -318,6 +318,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   media_016: 'izdanje', media_017: 'štampu', media_018: 'objavu', media_019: 'komentar', media_020: 'snimak',
   media_021: 'antenu', media_022: 'izvor', media_023: 'istinu', media_024: 'glasinu', media_025: 'anketu',
   media_026: 'dokumentarac', media_027: 'urednika', media_028: 'skandal', media_029: 'kviz', media_030: 'tajnu',
+  // 28 Kasım: relationships (ilişkiler), 51. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: poznanika, svedoka, kuma, partnera; kayan a: svekra, samca, udovca; mladoženja -a ismi gibi: mladoženju.
+  relationships_001: 'razvod', relationships_002: 'poznanika', relationships_003: 'svađu', relationships_004: 'prijateljstvo', relationships_005: 'poštovanje',
+  relationships_006: 'podršku', relationships_007: 'uvredu', relationships_008: 'izvinjenje', relationships_009: 'dogovor', relationships_010: 'sukob',
+  relationships_011: 'nesporazum', relationships_012: 'svedoka', relationships_013: 'kuma', relationships_014: 'mladoženju', relationships_015: 'svekrvu',
+  relationships_016: 'svekra', relationships_017: 'vernost', relationships_018: 'izdaju', relationships_019: 'druženje', relationships_020: 'posetu',
+  relationships_021: 'samca', relationships_022: 'udovicu', relationships_023: 'udovca', relationships_024: 'simpatiju', relationships_025: 'izlazak',
+  relationships_026: 'partnera', relationships_027: 'veridbu', relationships_028: 'godišnjicu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

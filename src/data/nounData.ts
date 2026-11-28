@@ -121,6 +121,12 @@ const NOUN_IDS_IN_EDUCATION = new Set(Array.from({ length: 28 }, (_, index) => `
  */
 const NOUN_IDS_IN_MEDIA = new Set(Array.from({ length: 30 }, (_, index) => `media_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * relationships (ilişkiler ve insanlar, 28 Kasım, A2'nin dördüncü partisi): 28 isim (relationships_001-028), 12 fiil, 7 sıfat.
+ * Öbekler (na prvi pogled, Kako ste se upoznali?, Sve najbolje!) isim sayılmaz.
+ */
+const NOUN_IDS_IN_RELATIONSHIPS = new Set(Array.from({ length: 28 }, (_, index) => `relationships_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -317,6 +323,16 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: '-o ile bitmesine rağmen ERİL (auto gibi). Çekimde gövdeye -j- girer: radio, radija, radiju, radiom.',
     noteEn: 'Ends in -o but is MASCULINE (like auto). A -j- joins the stem in the cases: radio, radija, radiju, radiom.',
   },
+  relationships_014: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: düğündeki damat. Kolega ve komšija gibi -a isimler gibi çekilir: mladoženju, mladoženji, mladoženjom.',
+    noteEn: 'Ends in -a but is MASCULINE: the groom at a wedding. Like kolega and komšija, it declines like -a nouns: mladoženju, mladoženji, mladoženjom.',
+  },
+  relationships_017: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika vernost, iz vernosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika vernost, iz vernosti.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -371,6 +387,7 @@ const ANIMATE_IDS = new Set([
   ...['001', '002', '003', '004', '005'].map((n) => `work_${n}`), // kolega, poslodavac, kandidat, menadžer, vlasnik (27 Kasım)
   'education_023', // Brucoš (28 Kasım): Vidim brucoša
   ...['009', '010', '011', '012', '027'].map((n) => `media_${n}`), // voditelj, gledalac, slušalac, čitalac, urednik (28 Kasım)
+  ...['002', '012', '013', '014', '016', '021', '023', '026'].map((n) => `relationships_${n}`), // poznanik, svedok, kum, mladoženja, svekar, samac, udovac, partner (28 Kasım)
 ]);
 
 /**
@@ -403,6 +420,10 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   media_010: 'gledaoca',
   media_011: 'slušaoca',
   media_012: 'čitaoca',
+  // 28 Kasım: relationships. Kayan a: svekar → svekra; canlı -ac isimleri: samac → samca, udovac → udovca (poslodavac gibi).
+  relationships_016: 'svekra',
+  relationships_021: 'samca',
+  relationships_023: 'udovca',
 };
 
 /**
@@ -497,6 +518,8 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   media_012: 'čitaocu', // -lac → -oca
   media_013: 'radiju', // gövdeye -j-: radio → radija
   media_020: 'snimku', // kayan a: snimak → snimka
+  relationships_016: 'svekru', // kayan a: svekar → svekra (28 Kasım)
+  relationships_025: 'izlasku', // kayan a: izlazak → izlaska
 };
 
 /**
@@ -573,6 +596,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   media_012: 'čitaoca', // -lac → -oca
   media_013: 'radija', // gövdeye -j-
   media_020: 'snimka', // kayan a
+  relationships_016: 'svekra', // kayan a (28 Kasım)
+  relationships_025: 'izlaska', // kayan a
 };
 
 /**
@@ -656,6 +681,8 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   media_011: 'slušaocem', // -lac → -oca
   media_012: 'čitaocem', // -lac → -oca
   media_020: 'snimkom', // kayan a
+  relationships_016: 'svekrom', // kayan a (28 Kasım)
+  relationships_025: 'izlaskom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -675,6 +702,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_WORK.has(wordId) ||
     NOUN_IDS_IN_EDUCATION.has(wordId) ||
     NOUN_IDS_IN_MEDIA.has(wordId) ||
+    NOUN_IDS_IN_RELATIONSHIPS.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

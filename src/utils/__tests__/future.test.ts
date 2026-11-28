@@ -63,6 +63,9 @@ const FUSED_JA: Record<string, string> = {
   // 28 Kasım: media (hepsi kaynaşık; dönüşlüde se sonda).
   Objaviti: 'objaviću', Podeliti: 'podeliću', Emitovati: 'emitovaću', 'Pretplatiti se': 'pretplatiću se', Snimiti: 'snimiću',
   Komentarisati: 'komentarisaću', Čuti: 'čuću', Izmisliti: 'izmisliću', Lagati: 'lagaću', 'Javiti se': 'javiću se',
+  // 28 Kasım: relationships. razvešću se ve srešću: s + ć → šć (jesti → ješću gibi).
+  'Pomiriti se': 'pomiriću se', 'Zaljubiti se': 'zaljubiću se', 'Svađati se': 'svađaću se', 'Slagati se': 'slagaću se', 'Razvesti se': 'razvešću se', 'Zabavljati se': 'zabavljaću se',
+  Raskinuti: 'raskinuću', Sresti: 'srešću', 'Družiti se': 'družiću se', Ćutati: 'ćutaću', Pozdraviti: 'pozdraviću', 'Veriti se': 'veriću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

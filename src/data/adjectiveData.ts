@@ -121,6 +121,9 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   media_044: ['countries_017', 'places_001', 'media_028', 'media_017'], // Svetski: svetski jezik, svetski grad, svetski skandal, svetska štampa
   media_045: ['places_006', 'home_021', 'jobs_018', 'directions_021'], // Javni: javni park, javni toalet, javna biblioteka, javni prevoz
   media_046: ['countries_017', 'technology_021', 'media_022', 'media_018'], // Zvaničan: zvaničan jezik, zvaničan sajt, zvaničan izvor, zvanična objava
+  // 28 Kasım: relationships. Paylaşılan yer ve hayat (zajednička kuhinja), aşk öbekleri (ljubavno pismo).
+  relationships_046: ['home_002', 'objects_002', 'home_003', 'life_039', 'life_011'], // Zajednički: zajednička kuhinja, zajednički stan, zajedničko kupatilo, zajednički cilj, zajednički život
+  relationships_047: ['errands_007', 'freetime_004', 'freetime_005', 'technology_011', 'life_011'], // Ljubavni: ljubavno pismo, ljubavni film, ljubavna pesma, ljubavna poruka, ljubavni život
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -227,6 +230,13 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   work_039: WORKERS, // Stručan
   work_040: WORKERS, // Profesionalan
   work_041: YOUNGER_ADULTS, // Nezaposlen
+  // 28 Kasım: relationships. Veran eşe ve arkadaşa ("veran muž", "verna prijateljica"); razveden eşin kendisine değil
+  // ("razveden muž" çelişkili), anne-babaya, kardeşe ve arkadaşa; nežan anne-babaya, eşe ve büyükanne-büyükbabaya.
+  relationships_041: ['family_009', 'family_010', 'family_014', 'family_016'], // Veran
+  relationships_042: YOUNGER_ADULTS, // Grub
+  relationships_043: WITH_CHILD, // Sebičan
+  relationships_044: ['family_002', 'family_003', 'family_009', 'family_010', 'family_012', 'family_013'], // Nežan
+  relationships_045: ['family_002', 'family_003', 'family_005', 'family_006', 'family_014', 'family_016'], // Razveden
 };
 
 /** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
@@ -574,6 +584,14 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   media_044: { kind: 'thing' }, // Svetski
   media_045: { kind: 'thing' }, // Javni
   media_046: { kind: 'thing' }, // Zvaničan
+  // 28 Kasım: relationships. Kayan a kuralla (verna, sebična, nežna); razveden -en'de a yok (razvedena); zajednički, ljubavni -i'li biçim.
+  relationships_041: { kind: 'person' }, // Veran
+  relationships_042: { kind: 'person' }, // Grub
+  relationships_043: { kind: 'person' }, // Sebičan
+  relationships_044: { kind: 'person' }, // Nežan
+  relationships_045: { kind: 'person' }, // Razveden
+  relationships_046: { kind: 'thing' }, // Zajednički
+  relationships_047: { kind: 'thing' }, // Ljubavni
 };
 
 export function isAdjective(wordId: string): boolean {

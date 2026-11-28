@@ -263,6 +263,19 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   media_038: { mSg: 'izmislio', fSg: 'izmislila' },
   media_039: { mSg: 'lagao', fSg: 'lagala' },
   media_040: { mSg: 'javio se', fSg: 'javila se' },
+  // 28 Kasım: relationships fiilleri (elle). razveo se ve sreo: gövdenin d / t'si ortaçta düşer.
+  relationships_029: { mSg: 'pomirio se', fSg: 'pomirila se' },
+  relationships_030: { mSg: 'zaljubio se', fSg: 'zaljubila se' },
+  relationships_031: { mSg: 'svađao se', fSg: 'svađala se' },
+  relationships_032: { mSg: 'slagao se', fSg: 'slagala se' },
+  relationships_033: { mSg: 'razveo se', fSg: 'razvela se' },
+  relationships_034: { mSg: 'zabavljao se', fSg: 'zabavljala se' },
+  relationships_035: { mSg: 'raskinuo', fSg: 'raskinula' },
+  relationships_036: { mSg: 'sreo', fSg: 'srela' },
+  relationships_037: { mSg: 'družio se', fSg: 'družila se' },
+  relationships_038: { mSg: 'ćutao', fSg: 'ćutala' },
+  relationships_039: { mSg: 'pozdravio', fSg: 'pozdravila' },
+  relationships_040: { mSg: 'verio se', fSg: 'verila se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -284,9 +297,9 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 17 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 19 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(17);
+    expect(irregular).toHaveLength(19);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
@@ -299,6 +312,8 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'directions_029', // Stići → stigao
       'directions_031', // Odvesti → odveo
       'education_031', // Pasti → pao
+      'relationships_033', // Razvesti se → razveo se
+      'relationships_036', // Sresti → sreo
       'routine_023', // Leći → legao
       'verbs_003',
       'verbs_004',
@@ -390,7 +405,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(17);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(19);
   });
 });
 

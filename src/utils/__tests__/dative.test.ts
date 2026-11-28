@@ -279,6 +279,13 @@ const TRUTH: Record<string, string> = {
   media_016: 'izdanju', media_017: 'štampi', media_018: 'objavi', media_019: 'komentaru', media_020: 'snimku',
   media_021: 'anteni', media_022: 'izvoru', media_023: 'istini', media_024: 'glasini', media_025: 'anketi',
   media_026: 'dokumentarcu', media_027: 'uredniku', media_028: 'skandalu', media_029: 'kvizu', media_030: 'tajni',
+  // 28 Kasım: relationships, 51. ünite. Elle yazıldı. podrška → podršci (k → c); svekru, samcu, udovcu, izlasku; mladoženji.
+  relationships_001: 'razvodu', relationships_002: 'poznaniku', relationships_003: 'svađi', relationships_004: 'prijateljstvu', relationships_005: 'poštovanju',
+  relationships_006: 'podršci', relationships_007: 'uvredi', relationships_008: 'izvinjenju', relationships_009: 'dogovoru', relationships_010: 'sukobu',
+  relationships_011: 'nesporazumu', relationships_012: 'svedoku', relationships_013: 'kumu', relationships_014: 'mladoženji', relationships_015: 'svekrvi',
+  relationships_016: 'svekru', relationships_017: 'vernosti', relationships_018: 'izdaji', relationships_019: 'druženju', relationships_020: 'poseti',
+  relationships_021: 'samcu', relationships_022: 'udovici', relationships_023: 'udovcu', relationships_024: 'simpatiji', relationships_025: 'izlasku',
+  relationships_026: 'partneru', relationships_027: 'veridbi', relationships_028: 'godišnjici',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

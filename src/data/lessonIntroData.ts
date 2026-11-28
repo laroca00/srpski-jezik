@@ -3959,6 +3959,102 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Zvaničan izvor je važan.', turkish: 'Resmi kaynak önemli.', english: 'An official source is what counts.' },
     ],
   },
+  // 28 Kasım (06:00 turu): u51 ilişki dersleri, A2'nin dördüncü ünitesi, kelime partisiyle birlikte yazıldı.
+  // u51: Arkadaşlar ve Tanıdıklar (relationships: poznanik, prijateljstvo, družiti se, sresti)
+  u51_l1: {
+    introTr:
+      'A2 bölümünün dördüncü ünitesi ilişkiler: tanıdık poznanik, arkadaşlık prijateljstvo, arkadaşlarla vakit geçirmek družiti se (družim se). Tesadüfen rastlamak sresti → sretnem, geçmişte sreo / srela; selamlamak pozdraviti, ortak zajednički (zajednički prijatelj). Bekâr samac çekimde a\'yı düşürür: samca, samcu.',
+    introEn:
+      'The fourth unit of the A2 section is about relationships: an acquaintance is a poznanik, friendship is prijateljstvo, and to hang out with friends is družiti se (družim se). To run into someone is sresti → sretnem, past sreo / srela; to greet is pozdraviti, and shared is zajednički (zajednički prijatelj). A single person, samac, loses the a in the cases: samca, samcu.',
+    examples: [
+      { serbian: 'Juče sam sreo poznanika.', turkish: 'Dün bir tanıdığa rastladım.', english: 'Yesterday I ran into an acquaintance.' },
+      { serbian: 'Volimo da se družimo vikendom.', turkish: 'Hafta sonları birlikte vakit geçirmeyi severiz.', english: 'We like hanging out at weekends.' },
+      { serbian: 'Marko je zajednički prijatelj.', turkish: 'Marko ortak bir arkadaş.', english: 'Marko is a mutual friend.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta ima novo?', turkish: 'Marko, ne var ne yok?', english: 'Marko, what\'s new?' },
+      { ...MARKO, serbian: 'Juče sam sreo poznanika iz škole.', turkish: 'Dün okuldan bir tanıdığa rastladım.', english: 'Yesterday I ran into an acquaintance from school.' },
+      { ...ANA, serbian: 'Da li je samac?', turkish: 'Bekâr mı?', english: 'Is he single?' },
+      { ...MARKO, serbian: 'Ne, ima partnera i dete.', turkish: 'Hayır, partneri ve bir çocuğu var.', english: 'No, he has a partner and a child.' },
+      { ...ANA, serbian: 'Lepo! Pozdravi poznanika!', turkish: 'Ne güzel! Tanıdığına selam söyle!', english: 'Nice! Say hello to him!' },
+    ],
+  },
+  // u51: Aşk (relationships: simpatija, izlazak, zabavljati se, zaljubiti se)
+  u51_l2: {
+    introTr:
+      'Hoşlanılan kişi simpatija, buluşma izlazak (kayan a: izlaska); biriyle çıkmak zabavljati se, âşık olmak zaljubiti se: zaljubio se u nju. İlk görüşte aşk ljubav na prvi pogled; bir çifte ilk soru Kako ste se upoznali? (Nasıl tanıştınız?). Sadık veran (verna), sadakat vernost (dişil, -ost), şefkatli nežan (nežna).',
+    introEn:
+      'A crush is a simpatija, a date an izlazak (fleeting a: izlaska); to be dating someone is zabavljati se, to fall in love zaljubiti se: zaljubio se u nju. Love at first sight is ljubav na prvi pogled; the first question to a couple is Kako ste se upoznali? (How did you meet?). Loyal is veran (verna), loyalty vernost (feminine, -ost), tender nežan (nežna).',
+    examples: [
+      { serbian: 'Zaljubila sam se na prvi pogled.', turkish: 'İlk görüşte âşık oldum.', english: 'I fell in love at first sight.' },
+      { serbian: 'Zabavljaju se godinu dana.', turkish: 'Bir yıldır çıkıyorlar.', english: 'They have been dating for a year.' },
+      { serbian: 'Gledamo ljubavni film.', turkish: 'Bir aşk filmi izliyoruz.', english: 'We are watching a romantic film.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kako ste se upoznali?', turkish: 'Ana, nasıl tanıştınız?', english: 'Ana, how did you meet?' },
+      { ...ANA, serbian: 'Na fakultetu. On mi je bio simpatija.', turkish: 'Üniversitede. Hoşlandığım kişiydi.', english: 'At university. He was my crush.' },
+      { ...MARKO, serbian: 'Ljubav na prvi pogled?', turkish: 'İlk görüşte aşk mı?', english: 'Love at first sight?' },
+      { ...ANA, serbian: 'Da! Prvi izlazak je bio u parku.', turkish: 'Evet! İlk buluşma parktaydı.', english: 'Yes! The first date was in the park.' },
+      { ...MARKO, serbian: 'Lepo! On je nežan i veran.', turkish: 'Ne güzel! O şefkatli ve sadık.', english: 'Lovely! He is tender and loyal.' },
+    ],
+  },
+  // u51: Nişan ve Düğün (relationships: veridba, mladoženja, kum, svekrva)
+  u51_l3: {
+    introTr:
+      'Nişan veridba, nişanlanmak veriti se (verimo se); güvey mladoženja -a ile biter ama ERİLDİR (kolega gibi): mladoženja je srećan. Sağdıç kum, tanık svedok; kocanın annesi svekrva, babası svekar (kayan a: svekra, kod svekra). Yıldönümü godišnjica, tebrik ederken Sve najbolje!',
+    introEn:
+      'An engagement is a veridba, to get engaged veriti se (verimo se); the groom, mladoženja, ends in -a but is MASCULINE (like kolega): mladoženja je srećan. The best man is the kum, a witness a svedok; the husband\'s mother is the svekrva, his father the svekar (fleeting a: svekra, kod svekra). An anniversary is a godišnjica, and to wish someone well you say Sve najbolje!',
+    examples: [
+      { serbian: 'Mladoženja je srećan.', turkish: 'Güvey mutlu.', english: 'The groom is happy.' },
+      { serbian: 'Marko je kum.', turkish: 'Marko sağdıç.', english: 'Marko is the best man.' },
+      { serbian: 'Ručamo kod svekra.', turkish: 'Kayınpederimde öğle yemeği yiyoruz.', english: 'We are having lunch at my father-in-law\'s.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, verili smo se!', turkish: 'Marko, nişanlandık!', english: 'Marko, we got engaged!' },
+      { ...MARKO, serbian: 'Sve najbolje! Kada je veridba?', turkish: 'Her şeyin en iyisi! Nişan ne zaman?', english: 'All the best! When is the engagement party?' },
+      { ...ANA, serbian: 'U subotu. Marko, ti si kum!', turkish: 'Cumartesi. Marko, sağdıç sensin!', english: 'On Saturday. Marko, you are the best man!' },
+      { ...MARKO, serbian: 'Hvala! Da li ide i svekrva?', turkish: 'Teşekkürler! Kayınvalide de gidiyor mu?', english: 'Thanks! Is your mother-in-law going too?' },
+      { ...ANA, serbian: 'Da, i svekar. Mladoženja je srećan!', turkish: 'Evet, kayınpeder de. Güvey mutlu!', english: 'Yes, and the father-in-law. The groom is happy!' },
+    ],
+  },
+  // u51: Kavga ve Barışma (relationships: svađa, nesporazum, izvinjenje, pomiriti se)
+  u51_l4: {
+    introTr:
+      'Kavga svađa, kavga etmek svađati se (svađamo se); çatışma sukob, yanlış anlaşılma nesporazum, hakaret uvreda. Özür izvinjenje, barışmak pomiriti se (pomirimo se); susmak ćutati -ati ile bitse de ćutim diye çekilir. Kaba grub, bencil sebičan (sebična).',
+    introEn:
+      'A quarrel is a svađa, to quarrel svađati se (svađamo se); a conflict is a sukob, a misunderstanding a nesporazum, an insult an uvreda. An apology is an izvinjenje, to make peace pomiriti se (pomirimo se); to keep quiet, ćutati, ends in -ati but goes ćutim. Rude is grub, selfish sebičan (sebična).',
+    examples: [
+      { serbian: 'Brat i sestra se svađaju.', turkish: 'Kardeşler kavga ediyor.', english: 'The brother and sister are arguing.' },
+      { serbian: 'Imali smo nesporazum.', turkish: 'Bir yanlış anlaşılma yaşadık.', english: 'We had a misunderstanding.' },
+      { serbian: 'Zašto ćutiš?', turkish: 'Neden susuyorsun?', english: 'Why are you so quiet?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, zašto ćutiš?', turkish: 'Ana, neden susuyorsun?', english: 'Ana, why are you so quiet?' },
+      { ...ANA, serbian: 'Svađala sam se sa sestrom.', turkish: 'Kız kardeşimle kavga ettim.', english: 'I had a row with my sister.' },
+      { ...MARKO, serbian: 'Zašto? Da li je sestra sebična?', turkish: 'Neden? Kız kardeşin bencil mi?', english: 'Why? Is your sister selfish?' },
+      { ...ANA, serbian: 'Ne, imali smo nesporazum. Ja sam bila gruba.', turkish: 'Hayır, bir yanlış anlaşılma oldu. Ben kaba davrandım.', english: 'No, we had a misunderstanding. I was rude.' },
+      { ...MARKO, serbian: 'Izvinjenje je važno. Pomirite se!', turkish: 'Özür önemli. Barışın!', english: 'An apology matters. Make up!' },
+    ],
+  },
+  // u51: Son ve Yeni Başlangıç (relationships: razvod, raskinuti, poštovanje, podrška)
+  u51_l5: {
+    introTr:
+      'Boşanma razvod, boşanmak razvesti se (razvedem se), geçmişte razveo se / razvela se; boşanmış razveden, sevgiliden ayrılmak raskinuti: raskinula je sa momkom. Dul kadın udovica, dul erkek udovac (kayan a: udovca). Her ilişkide saygı poštovanje, destek podrška (k → c: podršci), anlaşma dogovor; iyi geçinmek slagati se: slažem se.',
+    introEn:
+      'A divorce is a razvod, to get divorced razvesti se (razvedem se), past razveo se / razvela se; divorced is razveden, and to break up with someone raskinuti: raskinula je sa momkom. A widow is an udovica, a widower an udovac (fleeting a: udovca). Every relationship needs respect, poštovanje, support, podrška (k → c: podršci), and agreement, dogovor; to get on is slagati se: slažem se.',
+    examples: [
+      { serbian: 'Razveli su se prošle godine.', turkish: 'Geçen yıl boşandılar.', english: 'They got divorced last year.' },
+      { serbian: 'Hvala na podršci.', turkish: 'Desteğin için teşekkürler.', english: 'Thanks for the support.' },
+      { serbian: 'Slažem se sa svekrvom.', turkish: 'Kayınvalidemle iyi geçinirim.', english: 'I get on with my mother-in-law.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, čula sam da si raskinuo sa devojkom.', turkish: 'Marko, kız arkadaşından ayrıldığını duydum.', english: 'Marko, I heard you broke up with your girlfriend.' },
+      { ...MARKO, serbian: 'Da. Svađali smo se.', turkish: 'Evet. Kavga ediyorduk.', english: 'Yes. We kept arguing.' },
+      { ...ANA, serbian: 'Šta? Izdaja?', turkish: 'Ne? İhanet mi?', english: 'What? A betrayal?' },
+      { ...MARKO, serbian: 'Ne, imali smo dogovor. Ostalo je poštovanje.', turkish: 'Hayır, anlaştık. Saygı kaldı.', english: 'No, we agreed. The respect is still there.' },
+      { ...ANA, serbian: 'Uvek imaš podršku!', turkish: 'Desteğim hep seninle!', english: 'You always have support here!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

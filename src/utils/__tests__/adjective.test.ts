@@ -203,6 +203,14 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   media_044: ['svetski', 'svetska', 'svetsko'],
   media_045: ['javni', 'javna', 'javno'],
   media_046: ['zvaničan', 'zvanična', 'zvanično'],
+  // 28 Kasım: relationships (elle).
+  relationships_041: ['veran', 'verna', 'verno'],
+  relationships_042: ['grub', 'gruba', 'grubo'],
+  relationships_043: ['sebičan', 'sebična', 'sebično'],
+  relationships_044: ['nežan', 'nežna', 'nežno'],
+  relationships_045: ['razveden', 'razvedena', 'razvedeno'],
+  relationships_046: ['zajednički', 'zajednička', 'zajedničko'],
+  relationships_047: ['ljubavni', 'ljubavna', 'ljubavno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -377,6 +385,30 @@ describe('media sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
     media_044: ['svetski jezik', 'svetski grad', 'svetski skandal', 'svetska štampa'],
     media_045: ['javni park', 'javni toalet', 'javna biblioteka', 'javni prevoz'],
     media_046: ['zvaničan jezik', 'zvaničan sajt', 'zvaničan izvor', 'zvanična objava'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('relationships sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    relationships_041: ['veran muž', 'verna žena', 'veran prijatelj', 'verna prijateljica'],
+    relationships_042: ['gruba majka', 'grub otac', 'grub brat', 'gruba sestra', 'grub sin', 'gruba ćerka', 'grub muž', 'gruba žena', 'grub prijatelj', 'gruba prijateljica'],
+    relationships_043: ['sebična majka', 'sebičan otac', 'sebičan brat', 'sebična sestra', 'sebičan sin', 'sebična ćerka', 'sebičan muž', 'sebična žena', 'sebična baka', 'sebičan deda', 'sebičan prijatelj', 'sebična prijateljica', 'sebično dete'],
+    relationships_044: ['nežna majka', 'nežan otac', 'nežan muž', 'nežna žena', 'nežna baka', 'nežan deda'],
+    relationships_045: ['razvedena majka', 'razveden otac', 'razveden brat', 'razvedena sestra', 'razveden prijatelj', 'razvedena prijateljica'],
+    relationships_046: ['zajednička kuhinja', 'zajednički stan', 'zajedničko kupatilo', 'zajednički cilj', 'zajednički život'],
+    relationships_047: ['ljubavno pismo', 'ljubavni film', 'ljubavna pesma', 'ljubavna poruka', 'ljubavni život'],
   };
   const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
 

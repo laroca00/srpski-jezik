@@ -544,6 +544,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Haber, gazete, dizi, reklam; yayınlamak, paylaşmak, abone olmak; canlı yayın, sosyal medya',
     description_en: 'News, newspapers, series, adverts; to broadcast, to share, to subscribe; live shows, social media',
   },
+  {
+    // 28 Kasım (2000 kelime planı, A2 bloğunun dördüncü partisi): ilişkiler ve insanlar.
+    id: 'relationships',
+    name_sr: 'Odnosi',
+    name_tr: 'İlişkiler ve İnsanlar',
+    name_en: 'Relationships and People',
+    icon: 'people-circle-outline',
+    color: '#7A4A5E',
+    wordCount: 50,
+    description_tr: 'Tanıdık, arkadaşlık, flört, nişan, kayınvalide; kavga etmek, barışmak, boşanmak; sadık, bencil',
+    description_en: 'Acquaintances, friendship, dating, engagement, in-laws; to argue, to make peace, to divorce; loyal, selfish',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

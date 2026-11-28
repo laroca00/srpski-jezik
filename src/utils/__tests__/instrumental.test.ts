@@ -274,6 +274,13 @@ const TRUTH: Record<string, string> = {
   media_016: 'izdanjem', media_017: 'štampom', media_018: 'objavom', media_019: 'komentarom', media_020: 'snimkom',
   media_021: 'antenom', media_022: 'izvorom', media_023: 'istinom', media_024: 'glasinom', media_025: 'anketom',
   media_026: 'dokumentarcem', media_027: 'urednikom', media_028: 'skandalom', media_029: 'kvizom', media_030: 'tajnom',
+  // 28 Kasım: relationships, 51. ünite. Elle yazıldı. vernost → vernosti (-ost isimlerinde uygulamanın seçtiği biçim: hrabrosti, književnosti); yumuşak c'den sonra -em: samcem, udovcem; mladoženjom.
+  relationships_001: 'razvodom', relationships_002: 'poznanikom', relationships_003: 'svađom', relationships_004: 'prijateljstvom', relationships_005: 'poštovanjem',
+  relationships_006: 'podrškom', relationships_007: 'uvredom', relationships_008: 'izvinjenjem', relationships_009: 'dogovorom', relationships_010: 'sukobom',
+  relationships_011: 'nesporazumom', relationships_012: 'svedokom', relationships_013: 'kumom', relationships_014: 'mladoženjom', relationships_015: 'svekrvom',
+  relationships_016: 'svekrom', relationships_017: 'vernosti', relationships_018: 'izdajom', relationships_019: 'druženjem', relationships_020: 'posetom',
+  relationships_021: 'samcem', relationships_022: 'udovicom', relationships_023: 'udovcem', relationships_024: 'simpatijom', relationships_025: 'izlaskom',
+  relationships_026: 'partnerom', relationships_027: 'veridbom', relationships_028: 'godišnjicom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

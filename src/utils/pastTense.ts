@@ -57,6 +57,10 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   routine_023: { mSg: 'legao', fSg: 'legla', nSg: 'leglo', mPl: 'legli', fPl: 'legle', nPl: 'legla' }, // Leći
   // 28 Kasım (education): pasti → pao (gövde pad-, d ortaçta düşer; kural *paso verirdi).
   education_031: { mSg: 'pao', fSg: 'pala', nSg: 'palo', mPl: 'pali', fPl: 'pale', nPl: 'pala' }, // Pasti
+  // 28 Kasım (relationships): razvesti se → razveo se (odvesti gibi, d düşer), sresti → sreo (t düşer; kural *sresao verirdi).
+  // İstisna biçimi kuralın ' se' ekini almaz: dönüşlü fiilde se elle yazılır.
+  relationships_033: { mSg: 'razveo se', fSg: 'razvela se', nSg: 'razvelo se', mPl: 'razveli se', fPl: 'razvele se', nPl: 'razvela se' }, // Razvesti se
+  relationships_036: { mSg: 'sreo', fSg: 'srela', nSg: 'srelo', mPl: 'sreli', fPl: 'srele', nPl: 'srela' }, // Sresti
 };
 
 /**
