@@ -93,6 +93,9 @@ const FUSED_JA: Record<string, string> = {
   Prenositi: 'prenosiću', Uneti: 'uneću', Izneti: 'izneću', Dovesti: 'dovešću', Dovoditi: 'dovodiću', Odvoziti: 'odvoziću',
   Prevoziti: 'prevoziću', Odleteti: 'odleteću', Doleteti: 'doleteću', Poleteti: 'poleteću', Sleteti: 'sleteću', Preleteti: 'preleteću',
   Otrčati: 'otrčaću', Dotrčati: 'dotrčaću', Pretrčati: 'pretrčaću', Preplivati: 'preplivaću',
+  // 29 Kasım: abstract. Hepsi kaynaşık (-ti düşer + ću); gövde değişimi gelecekte yok: dokazaću, uticaću.
+  Sumnjati: 'sumnjaću', Shvatiti: 'shvatiću', Zaključiti: 'zaključiću', Uporediti: 'uporediću', Dokazati: 'dokazaću',
+  Zamisliti: 'zamisliću', Pretpostaviti: 'pretpostaviću', Tvrditi: 'tvrdiću', Uticati: 'uticaću', Raspravljati: 'raspravljaću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

@@ -4510,6 +4510,99 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'U osam. Sada idem kući.', turkish: 'Sekizde. Şimdi eve gidiyorum.', english: 'At eight. Now I am going home.' },
     ],
   },
+  // u57: Görüş bildirmek (abstract: ideja, mišljenje, stav, utisak, sumnjati, tvrditi)
+  u57_l1: {
+    introTr:
+      'Görüş bildirmenin en kısa yolu Po mom mišljenju (bence) ya da Mislim da kalıbıdır. Sumnjati da (şüphe etmek) ve tvrditi da (iddia etmek) da arkalarından da + şimdiki zaman alır: Sumnjam da je to istina.',
+    introEn:
+      'The shortest way to give an opinion is Po mom mišljenju (in my opinion) or Mislim da. Sumnjati da (to doubt that) and tvrditi da (to claim that) are also followed by da + present tense: Sumnjam da je to istina.',
+    examples: [
+      { serbian: 'Po mom mišljenju, ideja je dobra.', turkish: 'Bence fikir iyi.', english: 'In my opinion, the idea is good.' },
+      { serbian: 'Sumnjam da on govori istinu.', turkish: 'Onun doğruyu söylediğinden şüpheliyim.', english: 'I doubt he is telling the truth.' },
+      { serbian: 'Ona tvrdi da je bila kod kuće.', turkish: 'Evde olduğunu iddia ediyor.', english: 'She claims she was at home.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta misliš o šefu?', turkish: 'Ana, şef hakkında ne düşünüyorsun?', english: 'Ana, what do you think of the boss?' },
+      { ...ANA, serbian: 'Po mom mišljenju, on ima dobar stav.', turkish: 'Bence onun tutumu iyi.', english: 'In my opinion, he has a good attitude.' },
+      { ...MARKO, serbian: 'On tvrdi da je posao lak.', turkish: 'İşin kolay olduğunu iddia ediyor.', english: 'He claims the job is easy.' },
+      { ...ANA, serbian: 'Sumnjam! Posao je težak.', turkish: 'Şüpheliyim! İş zor.', english: 'I doubt it! The job is hard.' },
+      { ...MARKO, serbian: 'Bez sumnje!', turkish: 'Şüphesiz!', english: 'Without a doubt!' },
+    ],
+  },
+  // u57: Olgu ve kanıt (abstract: činjenica, dokaz, pojam, teorija, shvatiti, dokazati, jasan)
+  u57_l2: {
+    introTr:
+      'Bilim ve tartışma kelimelerinin çoğu uluslararasıdır: teorija, tema, sistem. Pojam kayan a alır: pojam → pojma (Nemam pojma: hiçbir fikrim yok); jasan, konkretan ve apstraktan da a’yı düşürür: jasna, konkretno.',
+    introEn:
+      'Many words for science and debate are international: teorija, tema, sistem. Pojam has a fleeting a: pojam → pojma (Nemam pojma: I have no idea); jasan, konkretan and apstraktan drop their a too: jasna, konkretno.',
+    examples: [
+      { serbian: 'Imaš li dokaz?', turkish: 'Kanıtın var mı?', english: 'Do you have any proof?' },
+      { serbian: 'Teorija je jasna, ali je teška.', turkish: 'Teori açık ama zor.', english: 'The theory is clear, but it is difficult.' },
+      { serbian: 'Ne mogu da dokažem da sam bio tamo.', turkish: 'Orada olduğumu kanıtlayamam.', english: 'I cannot prove that I was there.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta je tema časa danas?', turkish: 'Marko, bugün dersin konusu ne?', english: 'Marko, what is the topic of the class today?' },
+      { ...MARKO, serbian: 'Teorija. Ali sve je apstraktno.', turkish: 'Teori. Ama her şey soyut.', english: 'A theory. But everything is abstract.' },
+      { ...ANA, serbian: 'Da li profesor daje konkretan primer?', turkish: 'Hoca somut bir örnek veriyor mu?', english: 'Does the professor give a concrete example?' },
+      { ...MARKO, serbian: 'Ne, i ne mogu da shvatim ništa.', turkish: 'Hayır, ben de hiçbir şey kavrayamıyorum.', english: 'No, and I cannot grasp anything.' },
+      { ...ANA, serbian: 'Onda idemo kod profesora.', turkish: 'O zaman hocaya gidelim.', english: 'Then let us go to the professor.' },
+    ],
+  },
+  // u57: Fark ve benzerlik (abstract: razlika, sličnost, način, mogućnost, uporediti, sličan, moguć)
+  u57_l3: {
+    introTr:
+      'Sličan (benzer) arkasından datif alır: sličan bratu (erkek kardeşine benzer). Razlika između + genitif iki şeyi karşılaştırır: razlika između grada i sela; mogućnost ve sličnost ünsüzle bitse de her -ost ismi gibi dişildir.',
+    introEn:
+      'Sličan (similar) takes the dative: sličan bratu (similar to his brother). Razlika između + genitive compares two things: razlika između grada i sela; mogućnost and sličnost end in a consonant but, like every -ost noun, are feminine.',
+    examples: [
+      { serbian: 'Ana je slična bratu.', turkish: 'Ana erkek kardeşine benziyor.', english: 'Ana looks like her brother.' },
+      { serbian: 'Razlika između grada i sela je velika.', turkish: 'Şehir ile köy arasındaki fark büyük.', english: 'The difference between the city and the village is big.' },
+      { serbian: 'Ne mogu da zamislim život bez kafe.', turkish: 'Kahvesiz bir hayatı hayal edemiyorum.', english: 'I cannot imagine life without coffee.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, koji je dobar način da učim srpski?', turkish: 'Ana, Sırpça öğrenmem için iyi bir yol ne?', english: 'Ana, what is a good way for me to learn Serbian?' },
+      { ...ANA, serbian: 'Ima više mogućnosti: knjige, muzika, internet.', turkish: 'Birkaç seçenek var: kitaplar, müzik, internet.', english: 'There are several options: books, music, the internet.' },
+      { ...MARKO, serbian: 'Da li je moguće da učim sam, bez škole?', turkish: 'Okulsuz, tek başıma öğrenmem mümkün mü?', english: 'Is it possible for me to learn on my own, without a school?' },
+      { ...ANA, serbian: 'Moguće je! I ja učim engleski bez škole.', turkish: 'Mümkün! Ben de İngilizceyi okulsuz öğreniyorum.', english: 'It is possible! I am learning English without a school too.' },
+    ],
+  },
+  // u57: İlerleme ve etki (abstract: napredak, neuspeh, značaj, uticaj, situacija, uticati, raspravljati)
+  u57_l4: {
+    introTr:
+      'Uticati (etkilemek) şimdiki zamanda c → č alır ve na + akuzatif ister: Vreme utiče na mene. Napredak a’yı düşürürken d de t olur: napredak → napretka, o napretku.',
+    introEn:
+      'Uticati (to influence) takes c → č in the present and wants na + accusative: Vreme utiče na mene. When napredak drops its a, the d also turns into t: napredak → napretka, o napretku.',
+    examples: [
+      { serbian: 'Vreme utiče na raspoloženje.', turkish: 'Hava ruh hâlini etkiler.', english: 'The weather affects your mood.' },
+      { serbian: 'Situacija je ozbiljna.', turkish: 'Durum ciddi.', english: 'The situation is serious.' },
+      { serbian: 'Hvala na pažnji!', turkish: 'İlginiz için teşekkürler!', english: 'Thanks for your attention!' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kako ide srpski? Vidim napredak!', turkish: 'Marko, Sırpça nasıl gidiyor? İlerleme görüyorum!', english: 'Marko, how is your Serbian going? I can see progress!' },
+      { ...MARKO, serbian: 'Hvala! Ali juče sam imao neuspeh na ispitu.', turkish: 'Teşekkürler! Ama dün sınavda başarısız oldum.', english: 'Thanks! But yesterday I failed an exam.' },
+      { ...ANA, serbian: 'Nema veze. Jedan ispit nema veliki značaj.', turkish: 'Önemli değil. Tek bir sınavın büyük önemi yok.', english: 'Never mind. One exam does not matter much.' },
+      { ...MARKO, serbian: 'Možda. Sutra raspravljamo o ispitu sa profesorom.', turkish: 'Belki. Yarın sınavı hocayla tartışıyoruz.', english: 'Maybe. Tomorrow we are discussing the exam with the professor.' },
+    ],
+  },
+  // u57: Değerler ve riskler (abstract: vrednost, odgovornost, sloboda, prednost, rizik, sudbina, pretpostaviti)
+  u57_l5: {
+    introTr:
+      'Vrednost, odgovornost, prednost ve opasnost -ost ile bittiği için dişildir: velika odgovornost. Bu isimlerin genitif, datif ve lokativi -i ile biter: bez opasnosti, o vrednosti.',
+    introEn:
+      'Vrednost, odgovornost, prednost and opasnost are feminine because they end in -ost: velika odgovornost. Their genitive, dative and locative all end in -i: bez opasnosti, o vrednosti.',
+    examples: [
+      { serbian: 'Plata je velika prednost.', turkish: 'Maaş büyük bir avantaj.', english: 'The salary is a big advantage.' },
+      { serbian: 'Želim slobodu i pravdu.', turkish: 'Özgürlük ve adalet istiyorum.', english: 'I want freedom and justice.' },
+      { serbian: 'Pretpostavimo da imaš mnogo vremena.', turkish: 'Diyelim ki çok vaktin var.', english: 'Let us suppose you have a lot of time.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, imam posao, ali je daleko.', turkish: 'Ana, bir iş buldum ama uzakta.', english: 'Ana, I have a job, but it is far away.' },
+      { ...ANA, serbian: 'Šta je prednost?', turkish: 'Avantajı ne?', english: 'What is the advantage?' },
+      { ...MARKO, serbian: 'Plata je dobra, ali je i odgovornost velika.', turkish: 'Maaş iyi ama sorumluluk da büyük.', english: 'The pay is good, but the responsibility is big too.' },
+      { ...ANA, serbian: 'Bez rizika nema uspeha!', turkish: 'Risk olmadan başarı olmaz!', english: 'No risk, no success!' },
+      { ...MARKO, serbian: 'Možda! Verujem u sudbinu.', turkish: 'Belki! Kadere inanırım.', english: 'Maybe! I believe in fate.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

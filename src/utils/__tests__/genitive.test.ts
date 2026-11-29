@@ -302,6 +302,13 @@ const TRUTH: Record<string, string> = {
   celebrations_016: 'bajrama', celebrations_017: 'ramazana', celebrations_018: 'posta', celebrations_019: 'džamije', celebrations_020: 'molitve',
   celebrations_021: 'ikone', celebrations_022: 'sveštenika', celebrations_023: 'anđela', celebrations_024: 'neveste', celebrations_025: 'muzičara',
   celebrations_026: 'orkestra', celebrations_027: 'trube', celebrations_028: 'harmonike',
+  // 29 Kasım: abstract (soyut kavramlar), 57. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: utiska, pojma, napretka (d → t); -ost: sličnosti.
+  abstract_001: 'ideje', abstract_002: 'mišljenja', abstract_003: 'stava', abstract_004: 'utiska', abstract_005: 'činjenice',
+  abstract_006: 'dokaza', abstract_007: 'teme', abstract_008: 'pojma', abstract_009: 'teorije', abstract_010: 'razlike',
+  abstract_011: 'sličnosti', abstract_012: 'mogućnosti', abstract_013: 'situacije', abstract_014: 'sudbine', abstract_015: 'sumnje',
+  abstract_016: 'pažnje', abstract_017: 'neuspeha', abstract_018: 'napretka', abstract_019: 'vrednosti', abstract_020: 'odgovornosti',
+  abstract_021: 'slobode', abstract_022: 'pravde', abstract_023: 'uloge', abstract_024: 'značaja', abstract_025: 'načina',
+  abstract_026: 'uticaja', abstract_027: 'sistema', abstract_028: 'prednosti', abstract_029: 'rizika', abstract_030: 'opasnosti',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

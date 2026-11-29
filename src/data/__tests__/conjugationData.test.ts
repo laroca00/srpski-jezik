@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
 const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs', 'aspect', 'motion']);
 /** Karışık kategoriler (isim, fiil, sıfat bir arada): yalnızca "verb" etiketliler fiil. */
-const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport', 'environment', 'celebrations']);
+const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport', 'environment', 'celebrations', 'abstract']);
 const VERBS = INITIAL_VOCABULARY.filter(
   (word) => VERB_CATEGORIES.has(word.category) || (MIXED_CATEGORIES.has(word.category) && word.tags.includes('verb')),
 );
@@ -264,6 +264,22 @@ describe('motion fiillerinin şimdiki zamanı (29 Kasım, elle)', () => {
     motion_035: ['sletim', 'sletiš', 'sleti', 'sletimo', 'sletite', 'slete'],
     motion_037: ['otrčim', 'otrčiš', 'otrči', 'otrčimo', 'otrčite', 'otrče'],
     motion_040: ['preplivam', 'preplivaš', 'prepliva', 'preplivamo', 'preplivate', 'preplivaju'],
+  };
+
+  it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {
+    const entry = getConjugation(id);
+    expect(PERSONS.map(({ person }) => entry?.forms[person])).toEqual(forms);
+  });
+});
+
+describe('abstract fiillerinin şimdiki zamanı (29 Kasım, elle)', () => {
+  // Bağımsız tablo: z → ž (dokazati) ve c → č (uticati) gövde değişimi, -iti (tvrditi, pretpostaviti) ve -ati (sumnjati) sınıfları.
+  const TABLE: Record<string, [string, string, string, string, string, string]> = {
+    abstract_031: ['sumnjam', 'sumnjaš', 'sumnja', 'sumnjamo', 'sumnjate', 'sumnjaju'],
+    abstract_035: ['dokažem', 'dokažeš', 'dokaže', 'dokažemo', 'dokažete', 'dokažu'],
+    abstract_037: ['pretpostavim', 'pretpostaviš', 'pretpostavi', 'pretpostavimo', 'pretpostavite', 'pretpostave'],
+    abstract_038: ['tvrdim', 'tvrdiš', 'tvrdi', 'tvrdimo', 'tvrdite', 'tvrde'],
+    abstract_039: ['utičem', 'utičeš', 'utiče', 'utičemo', 'utičete', 'utiču'],
   };
 
   it.each(Object.entries(TABLE))('%s altı kişide tabloyla aynı', (id, forms) => {

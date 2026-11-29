@@ -302,6 +302,13 @@ const TRUTH: Record<string, string> = {
   celebrations_016: 'bajramom', celebrations_017: 'ramazanom', celebrations_018: 'postom', celebrations_019: 'džamijom', celebrations_020: 'molitvom',
   celebrations_021: 'ikonom', celebrations_022: 'sveštenikom', celebrations_023: 'anđelom', celebrations_024: 'nevestom', celebrations_025: 'muzičarom',
   celebrations_026: 'orkestrom', celebrations_027: 'trubom', celebrations_028: 'harmonikom',
+  // 29 Kasım: abstract (soyut kavramlar), 57. ünite. Elle yazıldı, kuraldan türetilmedi. Yumuşak j'den sonra -em: značajem, uticajem, mišljenjem; -ost: sličnosti (uygulamanın öğrettiği biçim, vernosti gibi).
+  abstract_001: 'idejom', abstract_002: 'mišljenjem', abstract_003: 'stavom', abstract_004: 'utiskom', abstract_005: 'činjenicom',
+  abstract_006: 'dokazom', abstract_007: 'temom', abstract_008: 'pojmom', abstract_009: 'teorijom', abstract_010: 'razlikom',
+  abstract_011: 'sličnosti', abstract_012: 'mogućnosti', abstract_013: 'situacijom', abstract_014: 'sudbinom', abstract_015: 'sumnjom',
+  abstract_016: 'pažnjom', abstract_017: 'neuspehom', abstract_018: 'napretkom', abstract_019: 'vrednosti', abstract_020: 'odgovornosti',
+  abstract_021: 'slobodom', abstract_022: 'pravdom', abstract_023: 'ulogom', abstract_024: 'značajem', abstract_025: 'načinom',
+  abstract_026: 'uticajem', abstract_027: 'sistemom', abstract_028: 'prednosti', abstract_029: 'rizikom', abstract_030: 'opasnosti',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

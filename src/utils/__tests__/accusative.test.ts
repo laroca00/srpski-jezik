@@ -346,6 +346,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   celebrations_016: 'bajram', celebrations_017: 'ramazan', celebrations_018: 'post', celebrations_019: 'džamiju', celebrations_020: 'molitvu',
   celebrations_021: 'ikonu', celebrations_022: 'sveštenika', celebrations_023: 'anđela', celebrations_024: 'nevestu', celebrations_025: 'muzičara',
   celebrations_026: 'orkestar', celebrations_027: 'trubu', celebrations_028: 'harmoniku',
+  // 29 Kasım: abstract (soyut kavramlar), 57. ünite. Elle yazıldı, kuraldan türetilmedi. Canlı yok: eril isimler değişmez (utisak, napredak, pojam); -ost dişil isimler de değişmez (sličnost).
+  abstract_001: 'ideju', abstract_002: 'mišljenje', abstract_003: 'stav', abstract_004: 'utisak', abstract_005: 'činjenicu',
+  abstract_006: 'dokaz', abstract_007: 'temu', abstract_008: 'pojam', abstract_009: 'teoriju', abstract_010: 'razliku',
+  abstract_011: 'sličnost', abstract_012: 'mogućnost', abstract_013: 'situaciju', abstract_014: 'sudbinu', abstract_015: 'sumnju',
+  abstract_016: 'pažnju', abstract_017: 'neuspeh', abstract_018: 'napredak', abstract_019: 'vrednost', abstract_020: 'odgovornost',
+  abstract_021: 'slobodu', abstract_022: 'pravdu', abstract_023: 'ulogu', abstract_024: 'značaj', abstract_025: 'način',
+  abstract_026: 'uticaj', abstract_027: 'sistem', abstract_028: 'prednost', abstract_029: 'rizik', abstract_030: 'opasnost',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

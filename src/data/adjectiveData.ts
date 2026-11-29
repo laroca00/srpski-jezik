@@ -145,6 +145,13 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   celebrations_044: ['freetime_020', 'freetime_019', 'celebrations_001', 'celebrations_003', 'celebrations_004'], // Novogodišnji: novogodišnja žurka, novogodišnji poklon, novogodišnja čestitka, novogodišnji vatromet / doček
   celebrations_045: ['food_024', 'freetime_019', 'freetime_020', 'celebrations_001', 'technology_042'], // Rođendanski: rođendanska torta, rođendanski poklon, rođendanska žurka / čestitka / sveća
   celebrations_046: ['life_052', 'kitchen_050', 'freetime_003', 'life_021', 'freetime_016', 'home_002'], // Tradicionalan: tradicionalna nošnja, tradicionalno jelo, tradicionalna muzika, tradicionalan običaj / ples, tradicionalna kuhinja
+  // 29 Kasım: abstract. Soyut isimlerle doğal öbekler: cevap, soru, örnek, plan, çözüm, sorun ve bu ünitenin kavramları.
+  abstract_041: ['life_044', 'abstract_030', 'abstract_029'], // Moguć: moguće rešenje, moguća opasnost, moguć rizik
+  abstract_042: ['schoolwork_007', 'abstract_013', 'life_039'], // Nemoguć: nemoguć zadatak, nemoguća situacija, nemoguć cilj
+  abstract_043: ['schoolwork_011', 'schoolwork_010', 'abstract_001', 'life_040', 'abstract_010'], // Jasan: jasan odgovor, jasno pitanje, jasna ideja, jasan plan, jasna razlika
+  abstract_044: ['life_003', 'life_040', 'schoolwork_010', 'abstract_006', 'life_044'], // Konkretan: konkretan primer / plan / dokaz, konkretno pitanje / rešenje
+  abstract_045: ['abstract_008', 'abstract_001', 'abstract_009'], // Apstraktan: apstraktan pojam, apstraktna ideja, apstraktna teorija
+  abstract_046: ['life_043', 'abstract_013', 'abstract_002', 'abstract_001'], // Sličan: sličan problem, slična situacija, slično mišljenje, slična ideja
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -647,6 +654,13 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   celebrations_044: { kind: 'thing' }, // Novogodišnji
   celebrations_045: { kind: 'thing' }, // Rođendanski
   celebrations_046: { kind: 'thing' }, // Tradicionalan
+  // 29 Kasım: abstract. Hepsi kuralla: moguć / nemoguć yumuşak ć → nötr -e (moguće); jasan, konkretan, apstraktan, sličan kayan a (jasna, slična).
+  abstract_041: { kind: 'thing' }, // Moguć
+  abstract_042: { kind: 'thing' }, // Nemoguć
+  abstract_043: { kind: 'thing' }, // Jasan
+  abstract_044: { kind: 'thing' }, // Konkretan
+  abstract_045: { kind: 'thing' }, // Apstraktan
+  abstract_046: { kind: 'thing' }, // Sličan
 };
 
 export function isAdjective(wordId: string): boolean {

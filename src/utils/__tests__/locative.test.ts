@@ -294,6 +294,13 @@ const TRUTH: Record<string, string> = {
   celebrations_016: 'bajramu', celebrations_017: 'ramazanu', celebrations_018: 'postu', celebrations_019: 'džamiji', celebrations_020: 'molitvi',
   celebrations_021: 'ikoni', celebrations_022: 'svešteniku', celebrations_023: 'anđelu', celebrations_024: 'nevesti', celebrations_025: 'muzičaru',
   celebrations_026: 'orkestru', celebrations_027: 'trubi', celebrations_028: 'harmonici',
+  // 29 Kasım: abstract (soyut kavramlar), 57. ünite. Elle yazıldı, kuraldan türetilmedi. Lokativ datifle aynı: o razlici, u ulozi, o napretku, o slobodi.
+  abstract_001: 'ideji', abstract_002: 'mišljenju', abstract_003: 'stavu', abstract_004: 'utisku', abstract_005: 'činjenici',
+  abstract_006: 'dokazu', abstract_007: 'temi', abstract_008: 'pojmu', abstract_009: 'teoriji', abstract_010: 'razlici',
+  abstract_011: 'sličnosti', abstract_012: 'mogućnosti', abstract_013: 'situaciji', abstract_014: 'sudbini', abstract_015: 'sumnji',
+  abstract_016: 'pažnji', abstract_017: 'neuspehu', abstract_018: 'napretku', abstract_019: 'vrednosti', abstract_020: 'odgovornosti',
+  abstract_021: 'slobodi', abstract_022: 'pravdi', abstract_023: 'ulozi', abstract_024: 'značaju', abstract_025: 'načinu',
+  abstract_026: 'uticaju', abstract_027: 'sistemu', abstract_028: 'prednosti', abstract_029: 'riziku', abstract_030: 'opasnosti',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -325,7 +332,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(91);
+    expect(overridden).toHaveLength(94);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

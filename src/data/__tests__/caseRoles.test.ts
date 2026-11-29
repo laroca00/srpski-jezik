@@ -404,3 +404,33 @@ describe('54. ünitenin (celebrations) hâl rolleri', () => {
     expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
   });
 });
+
+describe('57. ünitenin (abstract) hâl rolleri', () => {
+  it('soyut kavramlar yalnızca konu: o ideji, o slobodi, o napretku, o riziku', () => {
+    // Elle: Pričamo o ideji / o teoriji / o razlici / o slobodi / o pravdi / o napretku / o riziku.
+    const TOPICS: Record<string, string> = {
+      abstract_001: 'ideji',
+      abstract_009: 'teoriji',
+      abstract_010: 'razlici',
+      abstract_013: 'situaciji',
+      abstract_014: 'sudbini',
+      abstract_018: 'napretku',
+      abstract_020: 'odgovornosti',
+      abstract_021: 'slobodi',
+      abstract_022: 'pravdi',
+      abstract_026: 'uticaju',
+      abstract_027: 'sistemu',
+      abstract_029: 'riziku',
+      abstract_030: 'opasnosti',
+    };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('soyut isimler eşya ya da kişi değil; "o ___" ile tuhaf duran mišljenje, stav, utisak, sumnja, pažnja konu da değil', () => {
+    const all = Array.from({ length: 30 }, (_, index) => `abstract_${String(index + 1).padStart(3, '0')}`);
+    expect(all.some((id) => NEW_THING_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+    expect(['abstract_002', 'abstract_003', 'abstract_004', 'abstract_015', 'abstract_016'].some((id) => NEW_TOPIC_IDS.has(id))).toBe(false);
+  });
+});

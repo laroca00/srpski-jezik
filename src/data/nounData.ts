@@ -145,6 +145,12 @@ const NOUN_IDS_IN_ENVIRONMENT = new Set(Array.from({ length: 28 }, (_, index) =>
  */
 const NOUN_IDS_IN_CELEBRATIONS = new Set(Array.from({ length: 28 }, (_, index) => `celebrations_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * abstract (soyut kavramlar, 29 Kasım, A2'nin onuncu partisi): 30 isim (abstract_001-030), 10 fiil, 6 sıfat.
+ * Öbekler (Po mom mišljenju, Nemam pojma, Bez sumnje, Nema veze) isim sayılmaz.
+ */
+const NOUN_IDS_IN_ABSTRACT = new Set(Array.from({ length: 30 }, (_, index) => `abstract_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -366,6 +372,36 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: anđeo, anđela (meleğin), o anđelu. Posao ve ugao gibi.',
     noteEn: 'Ends in -o but is MASCULINE. The final -o is really an -l: anđeo, anđela (of the angel), o anđelu. Like posao and ugao.',
   },
+  abstract_011: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika sličnost, bez sličnosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika sličnost, bez sličnosti.',
+  },
+  abstract_012: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): nova mogućnost, bez mogućnosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): nova mogućnost, bez mogućnosti.',
+  },
+  abstract_019: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika vrednost, bez vrednosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika vrednost, bez vrednosti.',
+  },
+  abstract_020: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika odgovornost, bez odgovornosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika odgovornost, bez odgovornosti.',
+  },
+  abstract_028: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika prednost, bez prednosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika prednost, bez prednosti.',
+  },
+  abstract_030: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika opasnost, bez opasnosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika opasnost, bez opasnosti.',
+  },
   places_004: {
     gender: 'm',
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
@@ -563,6 +599,9 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   celebrations_001: 'čestitki', // -tk-: ses değişimi yok (tetka → tetki gibi; 29 Kasım)
   celebrations_023: 'anđelu', // -o → -l- (posao → poslu gibi)
   celebrations_026: 'orkestru', // kayan a: orkestar → orkestra
+  abstract_004: 'utisku', // kayan a: utisak → utiska (29 Kasım)
+  abstract_008: 'pojmu', // kayan a: pojam → pojma
+  abstract_018: 'napretku', // kayan a + d → t: napredak → napretka
 };
 
 /**
@@ -645,6 +684,9 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   environment_025: 'semena', // -men- genişlemesi (28 Kasım)
   celebrations_023: 'anđela', // -o → -l- (29 Kasım)
   celebrations_026: 'orkestra', // kayan a
+  abstract_004: 'utiska', // kayan a (29 Kasım)
+  abstract_008: 'pojma', // kayan a: nemam pojma
+  abstract_018: 'napretka', // kayan a + d → t (ses benzeşmesi)
 };
 
 /**
@@ -734,6 +776,9 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   environment_025: 'semenom', // -men- genişlemesi (28 Kasım)
   celebrations_023: 'anđelom', // -o → -l- (29 Kasım)
   celebrations_026: 'orkestrom', // kayan a
+  abstract_004: 'utiskom', // kayan a (29 Kasım)
+  abstract_008: 'pojmom', // kayan a
+  abstract_018: 'napretkom', // kayan a + d → t
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -757,6 +802,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_SPORT.has(wordId) ||
     NOUN_IDS_IN_ENVIRONMENT.has(wordId) ||
     NOUN_IDS_IN_CELEBRATIONS.has(wordId) ||
+    NOUN_IDS_IN_ABSTRACT.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

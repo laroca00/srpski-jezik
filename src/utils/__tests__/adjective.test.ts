@@ -234,6 +234,13 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   celebrations_044: ['novogodišnji', 'novogodišnja', 'novogodišnje'],
   celebrations_045: ['rođendanski', 'rođendanska', 'rođendansko'],
   celebrations_046: ['tradicionalan', 'tradicionalna', 'tradicionalno'],
+  // 29 Kasım: abstract (elle). ć yumuşak: nötr -e (moguće); -an kayan a: jasna, konkretna, apstraktna, slična.
+  abstract_041: ['moguć', 'moguća', 'moguće'],
+  abstract_042: ['nemoguć', 'nemoguća', 'nemoguće'],
+  abstract_043: ['jasan', 'jasna', 'jasno'],
+  abstract_044: ['konkretan', 'konkretna', 'konkretno'],
+  abstract_045: ['apstraktan', 'apstraktna', 'apstraktno'],
+  abstract_046: ['sličan', 'slična', 'slično'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -504,6 +511,29 @@ describe('celebrations sıfatlarının elle seçilmiş isimleri (29 Kasım)', ()
     celebrations_044: ['novogodišnja žurka', 'novogodišnji poklon', 'novogodišnja čestitka', 'novogodišnji vatromet', 'novogodišnji doček'],
     celebrations_045: ['rođendanska torta', 'rođendanski poklon', 'rođendanska žurka', 'rođendanska čestitka', 'rođendanska sveća'],
     celebrations_046: ['tradicionalna nošnja', 'tradicionalno jelo', 'tradicionalna muzika', 'tradicionalan običaj', 'tradicionalan ples', 'tradicionalna kuhinja'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('abstract sıfatlarının elle seçilmiş isimleri (29 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    abstract_041: ['moguće rešenje', 'moguća opasnost', 'moguć rizik'],
+    abstract_042: ['nemoguć zadatak', 'nemoguća situacija', 'nemoguć cilj'],
+    abstract_043: ['jasan odgovor', 'jasno pitanje', 'jasna ideja', 'jasan plan', 'jasna razlika'],
+    abstract_044: ['konkretan primer', 'konkretan plan', 'konkretno pitanje', 'konkretan dokaz', 'konkretno rešenje'],
+    abstract_045: ['apstraktan pojam', 'apstraktna ideja', 'apstraktna teorija'],
+    abstract_046: ['sličan problem', 'slična situacija', 'slično mišljenje', 'slična ideja'],
   };
   const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
 

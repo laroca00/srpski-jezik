@@ -278,6 +278,13 @@ const TRUTH: Record<string, Gender> = {
   celebrations_016: 'm', celebrations_017: 'm', celebrations_018: 'm', celebrations_019: 'f', celebrations_020: 'f',
   celebrations_021: 'f', celebrations_022: 'm', celebrations_023: 'm', celebrations_024: 'f', celebrations_025: 'm',
   celebrations_026: 'm', celebrations_027: 'f', celebrations_028: 'f',
+  // 29 Kasım: abstract isimleri. -ost ile biten altı isim ünsüzle bitse de dişil (istisna); geri kalanı kuraldan.
+  abstract_001: 'f', abstract_002: 'n', abstract_003: 'm', abstract_004: 'm', abstract_005: 'f',
+  abstract_006: 'm', abstract_007: 'f', abstract_008: 'm', abstract_009: 'f', abstract_010: 'f',
+  abstract_011: 'f', abstract_012: 'f', abstract_013: 'f', abstract_014: 'f', abstract_015: 'f',
+  abstract_016: 'f', abstract_017: 'm', abstract_018: 'm', abstract_019: 'f', abstract_020: 'f',
+  abstract_021: 'f', abstract_022: 'f', abstract_023: 'f', abstract_024: 'm', abstract_025: 'm',
+  abstract_026: 'm', abstract_027: 'm', abstract_028: 'f', abstract_029: 'm', abstract_030: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -310,8 +317,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1181 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1181);
+    it('1211 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1211);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -325,14 +332,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1141);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(40);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1165);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(46);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 39 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(40);
+    it('tam olarak 46 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(46);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

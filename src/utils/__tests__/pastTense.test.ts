@@ -407,6 +407,17 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   motion_038: { mSg: 'dotrčao', fSg: 'dotrčala' },
   motion_039: { mSg: 'pretrčao', fSg: 'pretrčala' },
   motion_040: { mSg: 'preplivao', fSg: 'preplivala' },
+  // 29 Kasım: abstract fiilleri (elle). Gövde değişimi geçmişe geçmez: dokazao, uticao. İstisna yok.
+  abstract_031: { mSg: 'sumnjao', fSg: 'sumnjala' },
+  abstract_032: { mSg: 'shvatio', fSg: 'shvatila' },
+  abstract_033: { mSg: 'zaključio', fSg: 'zaključila' },
+  abstract_034: { mSg: 'uporedio', fSg: 'uporedila' },
+  abstract_035: { mSg: 'dokazao', fSg: 'dokazala' },
+  abstract_036: { mSg: 'zamislio', fSg: 'zamislila' },
+  abstract_037: { mSg: 'pretpostavio', fSg: 'pretpostavila' },
+  abstract_038: { mSg: 'tvrdio', fSg: 'tvrdila' },
+  abstract_039: { mSg: 'uticao', fSg: 'uticala' },
+  abstract_040: { mSg: 'raspravljao', fSg: 'raspravljala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

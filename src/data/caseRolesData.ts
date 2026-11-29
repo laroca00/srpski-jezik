@@ -126,6 +126,9 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('environment', ['001', '002', '006', '008', '012', '013', '016', '017', '018', '019', '020']),
   // 54. ünite (29 Kasım): havai fişek, yılbaşı gecesi, karnaval, isim günü, Bayram, Ramazan, oruç.
   ...ids('celebrations', ['003', '004', '005', '015', '016', '017', '018']),
+  // 57. ünite (29 Kasım): fikir, teori, fark, durum, kader, ilerleme, sorumluluk, özgürlük, adalet, etki, sistem, risk, tehlike ("Pričamo o slobodi / o riziku").
+  // mišljenje, stav, utisak, sumnja, pažnja gibi "o ___" ile tuhaf duranlar ve -ost dışındaki tek başına konu olmayanlar dışarıda.
+  ...ids('abstract', ['001', '009', '010', '013', '014', '018', '020', '021', '022', '026', '027', '029', '030']),
 ]);
 
 /**

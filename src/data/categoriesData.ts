@@ -616,6 +616,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Önekli hareket fiilleri: ulaziti, prelaziti, poći, popeti se, odneti, dovesti, sleteti, preplivati; u-, iz-, pre-, pro-, do-, od- önekleri',
     description_en: 'Prefixed verbs of motion: ulaziti, prelaziti, poći, popeti se, odneti, dovesti, sleteti, preplivati; the prefixes u-, iz-, pre-, pro-, do-, od-',
   },
+  {
+    // 29 Kasım (2000 kelime planı, A2 bloğunun onuncu partisi): soyut kavramlar.
+    id: 'abstract',
+    name_sr: 'Apstraktni Pojmovi',
+    name_tr: 'Soyut Kavramlar',
+    name_en: 'Abstract Ideas',
+    icon: 'bulb-outline',
+    color: '#6A4E8C',
+    wordCount: 50,
+    description_tr: 'Fikir, görüş, olgu, kanıt, fark, imkân, sorumluluk, özgürlük, tehlike; şüphe etmek, karşılaştırmak, kanıtlamak, etkilemek; mümkün, açık, soyut; Bence…',
+    description_en: 'Ideas, opinions, facts, evidence, differences, options, responsibility, freedom, danger; to doubt, to compare, to prove, to influence; possible, clear, abstract; In my opinion…',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>
