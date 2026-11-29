@@ -327,6 +327,15 @@ const TRUTH: Record<string, string> = {
   internet_011: 'imenika', internet_012: 'dopune', internet_013: 'virusa', internet_014: 'uređaja', internet_015: 'memorije',
   internet_016: 'igrice', internet_017: 'emotikona', internet_018: 'lokacije', internet_019: 'pristupa', internet_020: 'brzine',
   internet_021: 'podatka', internet_022: 'tastera', internet_023: 'grupe', internet_024: 'sadržaja',
+  // 30 Kasım: culture, 62. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: bubnja, talenta (nema talenta); umetnosti (-ost dişil).
+  culture_001: 'izložbe', culture_002: 'predstave', culture_003: 'umetnika', culture_004: 'umetnosti', culture_005: 'slikara',
+  culture_006: 'pevača', culture_007: 'galerije', culture_008: 'publike', culture_009: 'reditelja', culture_010: 'scene',
+  culture_011: 'aplauza', culture_012: 'opere', culture_013: 'baleta', culture_014: 'hora', culture_015: 'pesnika',
+  culture_016: 'romana', culture_017: 'priče', culture_018: 'skulpture', culture_019: 'portreta', culture_020: 'instrumenta',
+  culture_021: 'klavira', culture_022: 'violine', culture_023: 'bubnja', culture_024: 'nastupa', culture_025: 'premijere',
+  culture_026: 'talenta', culture_027: 'dela', culture_028: 'remek-dela', culture_029: 'autora', culture_030: 'lika',
+  culture_031: 'probe', culture_032: 'poezije', culture_033: 'poglavlja', culture_034: 'stripa', culture_035: 'fotografa',
+  culture_036: 'arhitekture', culture_037: 'zbirke',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

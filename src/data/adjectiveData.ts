@@ -176,6 +176,13 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   internet_039: ['technology_032', 'technology_037', 'journeys_004'], // Zaključan: zaključana fioka, zaključana garaža, zaključana kapija
   internet_040: ['technology_016', 'technology_017'], // Digitalni: digitalni fotoaparat, digitalna kamera
   internet_041: ['objects_004', 'technology_009', 'technology_013', 'technology_008'], // Mobilni: mobilni telefon, mobilna mreža, mobilna aplikacija, mobilni internet
+  // 30 Kasım: culture. Yalnız sanat ve gelenek isimleriyle (klasična muzika, narodna pesma); savremen ortaç değil, eril isimle de doğal.
+  culture_044: ['culture_020', 'places_003', 'freetime_023'], // Muzički: muzički instrument, muzička škola, muzički festival
+  culture_045: ['freetime_003', 'culture_013', 'culture_027'], // Klasičan: klasična muzika, klasičan balet, klasično delo
+  culture_046: ['culture_004', 'freetime_003', 'culture_036'], // Savremen: savremena umetnost, savremena muzika, savremena arhitektura
+  culture_047: ['culture_007', 'culture_027', 'freetime_014'], // Umetnički: umetnička galerija, umetničko delo, umetnička fotografija
+  culture_048: ['life_020', 'freetime_023', 'life_011'], // Kulturni: kulturna tradicija, kulturni festival, kulturni život
+  culture_049: ['freetime_003', 'freetime_016', 'freetime_005', 'life_052'], // Narodni: narodna muzika, narodni ples, narodna pesma, narodna nošnja
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -723,6 +730,14 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   },
   internet_040: { kind: 'thing' }, // Digitalni
   internet_041: { kind: 'thing' }, // Mobilni
+  // 30 Kasım: culture. klasičan kuralla (kayan a: klasična); savremen -en (savremena); muzički, umetnički, kulturni, narodni -i'li biçim.
+  // talentovan alınmadı: sposoban "Yetenekli" ile çeviri çakışıyor (iki doğru şık).
+  culture_044: { kind: 'thing' }, // Muzički
+  culture_045: { kind: 'thing' }, // Klasičan
+  culture_046: { kind: 'thing' }, // Savremen
+  culture_047: { kind: 'thing' }, // Umetnički
+  culture_048: { kind: 'thing' }, // Kulturni
+  culture_049: { kind: 'thing' }, // Narodni
 };
 
 export function isAdjective(wordId: string): boolean {

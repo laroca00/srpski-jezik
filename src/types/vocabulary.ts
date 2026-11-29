@@ -57,7 +57,8 @@ export type VocabularyCategoryId =
   | 'degree'
   | 'cooking'
   | 'shopping2'
-  | 'internet';
+  | 'internet'
+  | 'culture';
 
 /**
  * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler

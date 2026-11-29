@@ -332,6 +332,15 @@ const TRUTH: Record<string, string> = {
   internet_011: 'imeniku', internet_012: 'dopuni', internet_013: 'virusu', internet_014: 'uređaju', internet_015: 'memoriji',
   internet_016: 'igrici', internet_017: 'emotikonu', internet_018: 'lokaciji', internet_019: 'pristupu', internet_020: 'brzini',
   internet_021: 'podatku', internet_022: 'tasteru', internet_023: 'grupi', internet_024: 'sadržaju',
+  // 30 Kasım: culture, 62. ünite. Elle yazıldı, kuraldan türetilmedi. publici, zbirci (k → c); bubnju, talentu (kayan a); umetnosti.
+  culture_001: 'izložbi', culture_002: 'predstavi', culture_003: 'umetniku', culture_004: 'umetnosti', culture_005: 'slikaru',
+  culture_006: 'pevaču', culture_007: 'galeriji', culture_008: 'publici', culture_009: 'reditelju', culture_010: 'sceni',
+  culture_011: 'aplauzu', culture_012: 'operi', culture_013: 'baletu', culture_014: 'horu', culture_015: 'pesniku',
+  culture_016: 'romanu', culture_017: 'priči', culture_018: 'skulpturi', culture_019: 'portretu', culture_020: 'instrumentu',
+  culture_021: 'klaviru', culture_022: 'violini', culture_023: 'bubnju', culture_024: 'nastupu', culture_025: 'premijeri',
+  culture_026: 'talentu', culture_027: 'delu', culture_028: 'remek-delu', culture_029: 'autoru', culture_030: 'liku',
+  culture_031: 'probi', culture_032: 'poeziji', culture_033: 'poglavlju', culture_034: 'stripu', culture_035: 'fotografu',
+  culture_036: 'arhitekturi', culture_037: 'zbirci',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

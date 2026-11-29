@@ -44,6 +44,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('celebrations', ['022', '024', '025']),
   // 60. ünite (29 Kasım): kasiyer (Pitam kasira, Pričam sa kasirom; prodavačica gibi). potrošač dışarıda (rol adı, "Vidim potrošača" tuhaf).
   'shopping2_016',
+  // 62. ünite (30 Kasım): şarkıcı, ressam, yönetmen, fotoğrafçı (Idem kod fotografa, Pričam sa rediteljem). umetnik, pesnik, autor dışarıda (genel rol adı: "Idem kod autora" tuhaf).
+  ...ids('culture', ['005', '006', '009', '035']),
 ]);
 
 /**
@@ -95,6 +97,8 @@ export const NEW_THING_IDS = new Set([
   ...ids('cooking', ['002', '003', '005', '006', '007', '008', '009', '013', '014', '015', '016', '017', '019', '020', '021', '022']),
   // 61. ünite (29 Kasım): cihaz ve video oyunu ("Kupujem uređaj / igricu"). Dışarıda: dopuna ("Sestra vidi dopunu" tuhaf), taster, slušalica yok; hesap, bağlantı, veri gibi soyut şeyler satın alınmaz.
   ...ids('internet', ['014', '016']),
+  // 62. ünite (30 Kasım): roman, çizgi roman, piyano, keman, davul ("Kupujem roman / violinu", "Nemam bubnja"). Dışarıda: skulptura, portret (satın alınır ama "Tražim portret" tuhaf), instrument (çok genel).
+  ...ids('culture', ['016', '034', '021', '022', '023']),
 ]);
 
 /**
@@ -141,6 +145,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('shopping2', ['001', '003', '015', '017', '019']),
   // 61. ünite (29 Kasım): virüs, içerik ("Pričamo o virusu / o sadržaju"). Ötekiler (nalog, link, lajk, podatak…) "o ___" ile tuhaf; kişi ve yer yok (korisnik, pratilac rol adı).
   ...ids('internet', ['013', '024']),
+  // 62. ünite (30 Kasım): sergi, oyun, sanat, şiir, mimari, prömiyer ("Pričamo o izložbi / o umetnosti / o premijeri").
+  ...ids('culture', ['001', '002', '004', '032', '036', '025']),
 ]);
 
 /**

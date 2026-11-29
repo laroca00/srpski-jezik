@@ -371,6 +371,15 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   internet_011: 'imenik', internet_012: 'dopunu', internet_013: 'virus', internet_014: 'uređaj', internet_015: 'memoriju',
   internet_016: 'igricu', internet_017: 'emotikon', internet_018: 'lokaciju', internet_019: 'pristup', internet_020: 'brzinu',
   internet_021: 'podatak', internet_022: 'taster', internet_023: 'grupu', internet_024: 'sadržaj',
+  // 30 Kasım: culture, 62. ünite. Elle yazıldı, kuraldan türetilmedi. Canlı: umetnika, slikara, pevača, reditelja, pesnika, autora, fotografa; umetnost, bubanj, talenat akuzatifte değişmez.
+  culture_001: 'izložbu', culture_002: 'predstavu', culture_003: 'umetnika', culture_004: 'umetnost', culture_005: 'slikara',
+  culture_006: 'pevača', culture_007: 'galeriju', culture_008: 'publiku', culture_009: 'reditelja', culture_010: 'scenu',
+  culture_011: 'aplauz', culture_012: 'operu', culture_013: 'balet', culture_014: 'hor', culture_015: 'pesnika',
+  culture_016: 'roman', culture_017: 'priču', culture_018: 'skulpturu', culture_019: 'portret', culture_020: 'instrument',
+  culture_021: 'klavir', culture_022: 'violinu', culture_023: 'bubanj', culture_024: 'nastup', culture_025: 'premijeru',
+  culture_026: 'talenat', culture_027: 'delo', culture_028: 'remek-delo', culture_029: 'autora', culture_030: 'lik',
+  culture_031: 'probu', culture_032: 'poeziju', culture_033: 'poglavlje', culture_034: 'strip', culture_035: 'fotografa',
+  culture_036: 'arhitekturu', culture_037: 'zbirku',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

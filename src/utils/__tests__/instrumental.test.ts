@@ -327,6 +327,15 @@ const TRUTH: Record<string, string> = {
   internet_011: 'imenikom', internet_012: 'dopunom', internet_013: 'virusom', internet_014: 'uređajem', internet_015: 'memorijom',
   internet_016: 'igricom', internet_017: 'emotikonom', internet_018: 'lokacijom', internet_019: 'pristupom', internet_020: 'brzinom',
   internet_021: 'podatkom', internet_022: 'tasterom', internet_023: 'grupom', internet_024: 'sadržajem',
+  // 30 Kasım: culture, 62. ünite. Elle yazıldı, kuraldan türetilmedi. Yumuşak ünsüzden sonra -em: pevačem, rediteljem, bubnjem, poglavljem; -r'den sonra -om: slikarom, autorom; umetnosti (-ost, -i).
+  culture_001: 'izložbom', culture_002: 'predstavom', culture_003: 'umetnikom', culture_004: 'umetnosti', culture_005: 'slikarom',
+  culture_006: 'pevačem', culture_007: 'galerijom', culture_008: 'publikom', culture_009: 'rediteljem', culture_010: 'scenom',
+  culture_011: 'aplauzom', culture_012: 'operom', culture_013: 'baletom', culture_014: 'horom', culture_015: 'pesnikom',
+  culture_016: 'romanom', culture_017: 'pričom', culture_018: 'skulpturom', culture_019: 'portretom', culture_020: 'instrumentom',
+  culture_021: 'klavirom', culture_022: 'violinom', culture_023: 'bubnjem', culture_024: 'nastupom', culture_025: 'premijerom',
+  culture_026: 'talentom', culture_027: 'delom', culture_028: 'remek-delom', culture_029: 'autorom', culture_030: 'likom',
+  culture_031: 'probom', culture_032: 'poezijom', culture_033: 'poglavljem', culture_034: 'stripom', culture_035: 'fotografom',
+  culture_036: 'arhitekturom', culture_037: 'zbirkom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

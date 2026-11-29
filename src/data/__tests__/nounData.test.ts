@@ -303,6 +303,15 @@ const TRUTH: Record<string, Gender> = {
   internet_011: 'm', internet_012: 'f', internet_013: 'm', internet_014: 'm', internet_015: 'f',
   internet_016: 'f', internet_017: 'm', internet_018: 'f', internet_019: 'm', internet_020: 'f',
   internet_021: 'm', internet_022: 'm', internet_023: 'f', internet_024: 'm',
+  // 30 Kasım: culture isimleri. umetnost -ost ile dişil (istisna); öteki ünsüzle bitenler eril (bubanj, talenat dâhil), -a dişil, delo / remek-delo / poglavlje nötr.
+  culture_001: 'f', culture_002: 'f', culture_003: 'm', culture_004: 'f', culture_005: 'm',
+  culture_006: 'm', culture_007: 'f', culture_008: 'f', culture_009: 'm', culture_010: 'f',
+  culture_011: 'm', culture_012: 'f', culture_013: 'm', culture_014: 'm', culture_015: 'm',
+  culture_016: 'm', culture_017: 'f', culture_018: 'f', culture_019: 'm', culture_020: 'm',
+  culture_021: 'm', culture_022: 'f', culture_023: 'm', culture_024: 'm', culture_025: 'f',
+  culture_026: 'm', culture_027: 'n', culture_028: 'n', culture_029: 'm', culture_030: 'm',
+  culture_031: 'f', culture_032: 'f', culture_033: 'n', culture_034: 'm', culture_035: 'm',
+  culture_036: 'f', culture_037: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -335,8 +344,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1282 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1282);
+    it('1319 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1319);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -350,14 +359,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1236);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(46);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1272);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(47);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 46 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(46);
+    it('tam olarak 47 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(47);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

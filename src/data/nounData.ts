@@ -169,6 +169,12 @@ const NOUN_IDS_IN_SHOPPING2 = new Set(Array.from({ length: 25 }, (_, index) => `
  */
 const NOUN_IDS_IN_INTERNET = new Set(Array.from({ length: 24 }, (_, index) => `internet_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * culture (kültür ve sanat, 30 Kasım, 2300 planının dördüncü partisi): 37 isim (culture_001-037), 6 fiil, 6 sıfat.
+ * Öbek (Kulturni centar) isim sayılmaz.
+ */
+const NOUN_IDS_IN_CULTURE = new Set(Array.from({ length: 37 }, (_, index) => `culture_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -425,6 +431,12 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: '-o ile bitmesine rağmen ERİL. Sondaki -o aslında bir -l: posao, posla (işin). Pepeo, sto gibi.',
     noteEn: 'Ends in -o but is MASCULINE. The final -o is really an -l: posao, posla (of the work). Like pepeo and sto.',
   },
+  // 30 Kasım: culture.
+  culture_004: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): savremena umetnost, ljubav prema umetnosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): savremena umetnost, ljubav prema umetnosti.',
+  },
 };
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
@@ -480,6 +492,8 @@ const ANIMATE_IDS = new Set([
   ...['022', '023', '025'].map((n) => `celebrations_${n}`), // sveštenik, anđeo, muzičar: Vidim sveštenika / anđela / muzičara (29 Kasım)
   ...['002', '016'].map((n) => `shopping2_${n}`), // potrošač, kasir: Pitam kasira (29 Kasım)
   ...['003', '009'].map((n) => `internet_${n}`), // korisnik, pratilac: Imam novog pratioca (29 Kasım)
+  // 30 Kasım: umetnik, slikar, pevač, reditelj, pesnik, autor, fotograf: Vidim pevača, Znam autora.
+  ...['003', '005', '006', '009', '015', '029', '035'].map((n) => `culture_${n}`),
 ]);
 
 /**
@@ -631,6 +645,8 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   shopping2_014: 'trošku', // kayan a: trošak → troška
   internet_009: 'pratiocu', // -lac → -oca (gledalac gibi, 29 Kasım)
   internet_021: 'podatku', // kayan a: podatak → podatka
+  culture_023: 'bubnju', // kayan a: bubanj → bubnja (30 Kasım)
+  culture_026: 'talentu', // kayan a: talenat → talenta
 };
 
 /**
@@ -722,6 +738,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   shopping2_014: 'troška', // kayan a
   internet_009: 'pratioca', // -lac → -oca (29 Kasım)
   internet_021: 'podatka', // kayan a: podatak → podatka
+  culture_023: 'bubnja', // kayan a (30 Kasım): zvuk bubnja
+  culture_026: 'talenta', // kayan a: nema talenta
 };
 
 /**
@@ -820,6 +838,8 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   shopping2_014: 'troškom', // kayan a
   internet_009: 'pratiocem', // -lac → -oca, yumuşak c'den sonra -em (29 Kasım)
   internet_021: 'podatkom', // kayan a
+  culture_023: 'bubnjem', // kayan a, nj'den sonra -em (30 Kasım)
+  culture_026: 'talentom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -847,6 +867,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_COOKING.has(wordId) ||
     NOUN_IDS_IN_SHOPPING2.has(wordId) ||
     NOUN_IDS_IN_INTERNET.has(wordId) ||
+    NOUN_IDS_IN_CULTURE.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

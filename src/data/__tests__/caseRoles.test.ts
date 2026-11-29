@@ -525,3 +525,36 @@ describe('61. ünitenin (internet) hâl rolleri', () => {
     expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
   });
 });
+
+describe('62. ünitenin (culture) hâl rolleri', () => {
+  it('sanatçılar kişi, çalgılar ve kitaplar eşya, sergi ve sanat konu, galeri ve opera yer', () => {
+    // Elle: Idem kod fotografa, Pričam sa rediteljem; Kupujem violinu; Pričamo o izložbi; Ja sam u galeriji / u operi.
+    const PERSONS: Record<string, [string, string]> = {
+      culture_005: ['slikara', 'slikarom'],
+      culture_006: ['pevača', 'pevačem'],
+      culture_009: ['reditelja', 'rediteljem'],
+      culture_035: ['fotografa', 'fotografom'],
+    };
+    for (const [id, [accusative, instrumental]] of Object.entries(PERSONS)) {
+      const w = word(id);
+      expect([id, NEW_PERSON_IDS.has(id), toAccusative(w.serbian, noun(id)).toLowerCase(), toInstrumental(w.serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative, instrumental]);
+    }
+    const THINGS: Record<string, string> = { culture_016: 'roman', culture_021: 'klavir', culture_022: 'violinu', culture_023: 'bubanj', culture_034: 'strip' };
+    for (const [id, accusative] of Object.entries(THINGS)) {
+      expect([id, NEW_THING_IDS.has(id), toAccusative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative]);
+    }
+    const TOPICS: Record<string, string> = { culture_001: 'izložbi', culture_002: 'predstavi', culture_004: 'umetnosti', culture_025: 'premijeri', culture_032: 'poeziji', culture_036: 'arhitekturi' };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+    const PLACES: Record<string, string> = { culture_007: 'galeriji', culture_012: 'operi' };
+    for (const [id, locative] of Object.entries(PLACES)) {
+      expect([id, SITUATION_PLACE_IDS.has(id), locativePreposition(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, 'u', locative]);
+    }
+  });
+
+  it('scena, publika, aplauz, talenat, lik, proba hiçbir kalıpta değil', () => {
+    const outside = ['008', '010', '011', '026', '030', '031'].map((n) => `culture_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
+  });
+});

@@ -676,6 +676,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Hesap, profil, bağlantı, bildirim, güncelleme, takipçi; indirmek, kaydetmek, kurmak, şarj etmek, tıklamak; kablosuz, kilitli, çevrimiçi; cevapsız arama, ekran görüntüsü',
     description_en: 'Account, profile, link, notification, update, follower; to download, to save, to install, to charge, to click; wireless, locked, online; missed call, screenshot',
   },
+  {
+    // 30 Kasım (2300 kelime planı, dördüncü parti): kültür ve sanat.
+    id: 'culture',
+    name_sr: 'Kultura i Umetnost',
+    name_tr: 'Kültür ve Sanat',
+    name_en: 'Culture and the Arts',
+    icon: 'color-palette-outline',
+    color: '#7A4E3A',
+    wordCount: 50,
+    description_tr: 'Sergi, galeri, ressam, heykel; tiyatro oyunu, sahne, yönetmen, prova; şarkıcı, koro, piyano, keman; roman, şiir, hikâye; oynamak, alkışlamak, beste yapmak; klasik, çağdaş, halk',
+    description_en: 'Exhibitions, galleries, painters, sculptures; plays, the stage, directors, rehearsals; singers, choirs, the piano, the violin; novels, poetry, stories; to act, to applaud, to compose; classical, contemporary, folk',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

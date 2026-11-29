@@ -458,6 +458,13 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   internet_034: { mSg: 'povezao se', fSg: 'povezala se' },
   internet_035: { mSg: 'blokirao', fSg: 'blokirala' },
   internet_036: { mSg: 'slikao', fSg: 'slikala' },
+  // 30 Kasım: culture fiilleri (elle). komponovati → komponovao (-uj- yalnız şimdiki zamanda).
+  culture_038: { mSg: 'glumio', fSg: 'glumila' },
+  culture_039: { mSg: 'režirao', fSg: 'režirala' },
+  culture_040: { mSg: 'izložio', fSg: 'izložila' },
+  culture_041: { mSg: 'aplaudirao', fSg: 'aplaudirala' },
+  culture_042: { mSg: 'nastupio', fSg: 'nastupila' },
+  culture_043: { mSg: 'komponovao', fSg: 'komponovala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

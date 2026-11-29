@@ -4962,6 +4962,101 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Dobro. Napuni i telefon!', turkish: 'Tamam. Telefonu da şarj et!', english: 'OK. Charge your phone too!' },
     ],
   },
+  // u62: Galeri ve sergi (culture: izložba, galerija, umetnik, umetnost, slikar, portret, skulptura, zbirka, izložiti, savremen)
+  u62_l1: {
+    introTr:
+      'Umetnost ünsüzle biter ama dişildir (-ost): savremena umetnost. Umetnik ve slikar canlıdır, akuzatifte -a alır: Vidim slikara. Izložiti bitmiş bir fiildir, çoğunlukla da ile gelir: Želim da izložim slike.',
+    introEn:
+      'Umetnost ends in a consonant but is feminine (-ost): savremena umetnost. Umetnik and slikar are animate and take -a in the accusative: Vidim slikara. Izložiti is a perfective verb and usually comes after da: Želim da izložim slike.',
+    examples: [
+      { serbian: 'Izložba je u galeriji.', turkish: 'Sergi galeride.', english: 'The exhibition is in the gallery.' },
+      { serbian: 'Slikar ima zbirku slika.', turkish: 'Ressamın bir resim koleksiyonu var.', english: 'The painter has a collection of paintings.' },
+      { serbian: 'Vidim portret i skulpturu.', turkish: 'Bir portre ve bir heykel görüyorum.', english: 'I see a portrait and a sculpture.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li ideš na izložbu?', turkish: 'Ana, sergiye gidiyor musun?', english: 'Ana, are you going to the exhibition?' },
+      { ...ANA, serbian: 'Da. Izložba je u galeriji u centru.', turkish: 'Evet. Sergi merkezdeki galeride.', english: 'Yes. The exhibition is in the gallery in the centre.' },
+      { ...MARKO, serbian: 'Ko je umetnik?', turkish: 'Sanatçı kim?', english: 'Who is the artist?' },
+      { ...ANA, serbian: 'Mlad slikar. On je savremen umetnik.', turkish: 'Genç bir ressam. Çağdaş bir sanatçı.', english: 'A young painter. He is a contemporary artist.' },
+      { ...MARKO, serbian: 'Odlično! Volim umetnost.', turkish: 'Harika! Sanatı severim.', english: 'Great! I love art.' },
+    ],
+  },
+  // u62: Tiyatro (culture: predstava, scena, reditelj, publika, aplauz, premijera, proba, lik, glumiti, režirati)
+  u62_l2: {
+    introTr:
+      'Režirati -irati ile biter ve düzenlidir: režiram, režira. Glumiti -iti fiilidir: glumim, glumi, glume. Premijera bir oyunun ya da filmin ilk gösterimidir; proba ise ondan önceki provadır.',
+    introEn:
+      'Režirati ends in -irati and is regular: režiram, režira. Glumiti is an -iti verb: glumim, glumi, glume. Premijera is the first showing of a play or film; proba is the rehearsal before it.',
+    examples: [
+      { serbian: 'Predstava počinje u osam.', turkish: 'Oyun sekizde başlıyor.', english: 'The play starts at eight.' },
+      { serbian: 'Brat glumi glavni lik.', turkish: 'Erkek kardeşim ana karakteri oynuyor.', english: 'My brother plays the main character.' },
+      { serbian: 'Publika voli predstavu.', turkish: 'Seyirciler oyunu seviyor.', english: 'The audience loves the play.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kada je premijera?', turkish: 'Marko, prömiyer ne zaman?', english: 'Marko, when is the premiere?' },
+      { ...MARKO, serbian: 'U petak. Danas imamo probu.', turkish: 'Cuma günü. Bugün provamız var.', english: 'On Friday. Today we have a rehearsal.' },
+      { ...ANA, serbian: 'Ko režira predstavu?', turkish: 'Oyunu kim yönetiyor?', english: 'Who is directing the play?' },
+      { ...MARKO, serbian: 'Mlad reditelj. On je uvek na sceni.', turkish: 'Genç bir yönetmen. Hep sahnede.', english: 'A young director. He is always on the stage.' },
+      { ...ANA, serbian: 'Dobro! U petak sam u publici.', turkish: 'Güzel! Cuma günü seyircilerin arasındayım.', english: 'Good! On Friday I am in the audience.' },
+    ],
+  },
+  // u62: Müzik ve çalgılar (culture: pevač, hor, opera, balet, instrument, klavir, violina, bubanj, nastupiti, klasičan)
+  u62_l3: {
+    introTr:
+      'Bubanj kayan a ile çekilir: bubnja, bubnju (zvuk bubnja). Klasičan da kayan a alır: klasična muzika. Çalgı çalmak svirati ile ve akuzatifle söylenir: sviram klavir, sviram violinu.',
+    introEn:
+      'Bubanj has a fleeting a: bubnja, bubnju (zvuk bubnja). Klasičan has one too: klasična muzika. Playing an instrument is svirati with the accusative: sviram klavir, sviram violinu.',
+    examples: [
+      { serbian: 'Sestra svira klavir i violinu.', turkish: 'Kız kardeşim piyano ve keman çalıyor.', english: 'My sister plays the piano and the violin.' },
+      { serbian: 'Pevam u horu.', turkish: 'Koroda şarkı söylüyorum.', english: 'I sing in a choir.' },
+      { serbian: 'Volim operu i balet.', turkish: 'Operayı ve baleyi severim.', english: 'I love opera and ballet.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li sviraš instrument?', turkish: 'Ana, bir müzik aleti çalıyor musun?', english: 'Ana, do you play an instrument?' },
+      { ...ANA, serbian: 'Da, sviram violinu. A ti?', turkish: 'Evet, keman çalıyorum. Ya sen?', english: 'Yes, I play the violin. And you?' },
+      { ...MARKO, serbian: 'Ja sviram bubanj. Sestra peva u horu.', turkish: 'Ben davul çalıyorum. Kız kardeşim koroda şarkı söylüyor.', english: 'I play the drums. My sister sings in a choir.' },
+      { ...ANA, serbian: 'Lepo! Gde peva hor?', turkish: 'Güzel! Koro nerede şarkı söylüyor?', english: 'Nice! Where does the choir sing?' },
+      { ...MARKO, serbian: 'U operi. Posle je i balet.', turkish: 'Operada. Sonra bir de bale var.', english: 'At the opera. Afterwards there is ballet too.' },
+    ],
+  },
+  // u62: Kitap ve şiir (culture: pesnik, roman, priča, poezija, poglavlje, strip, autor, delo, remek-delo, umetnički)
+  u62_l4: {
+    introTr:
+      'Delo ve remek-delo nötrdür: umetničko delo, o remek-delu. Pesnik ve autor canlıdır, akuzatifte -a alır: Znam autora. Poglavlje -lje ile biten nötr bir isimdir: prvo poglavlje.',
+    introEn:
+      'Delo and remek-delo are neuter: umetničko delo, o remek-delu. Pesnik and autor are animate and take -a in the accusative: Znam autora. Poglavlje is a neuter noun ending in -lje: prvo poglavlje.',
+    examples: [
+      { serbian: 'Čitam prvo poglavlje romana.', turkish: 'Romanın ilk bölümünü okuyorum.', english: 'I am reading the first chapter of the novel.' },
+      { serbian: 'Pesnik piše poeziju.', turkish: 'Şair şiir yazıyor.', english: 'The poet writes poetry.' },
+      { serbian: 'Roman je remek-delo.', turkish: 'Roman bir başyapıt.', english: 'The novel is a masterpiece.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta čitaš?', turkish: 'Marko, ne okuyorsun?', english: 'Marko, what are you reading?' },
+      { ...MARKO, serbian: 'Roman. Autor je poznat pesnik.', turkish: 'Bir roman. Yazarı tanınmış bir şair.', english: 'A novel. The author is a well-known poet.' },
+      { ...ANA, serbian: 'Da li je dobar?', turkish: 'İyi mi?', english: 'Is it good?' },
+      { ...MARKO, serbian: 'Da. Roman je remek-delo.', turkish: 'Evet. Roman bir başyapıt.', english: 'Yes. The novel is a masterpiece.' },
+      { ...ANA, serbian: 'Ja više volim strip!', turkish: 'Ben çizgi romanı daha çok severim!', english: 'I prefer comic books!' },
+    ],
+  },
+  // u62: Kültür hayatı (culture: nastup, talenat, fotograf, arhitektura, komponovati, aplaudirati, muzički, kulturni, narodni, kulturni centar)
+  u62_l5: {
+    introTr:
+      'Talenat kayan a ile çekilir: nema talenta, o talentu. Muzički -ki ile biten bir sıfattır, k değişmez: muzički instrument, muzička škola. Komponovati -ovati → -uj- olur: komponujem, komponuje (kupovati → kupujem gibi).',
+    introEn:
+      'Talenat has a fleeting a: nema talenta, o talentu. Muzički is an adjective in -ki and its k does not change: muzički instrument, muzička škola. Komponovati turns -ovati into -uj-: komponujem, komponuje (like kupovati → kupujem).',
+    examples: [
+      { serbian: 'Prijatelj komponuje muziku.', turkish: 'Arkadaşım müzik besteliyor.', english: 'My friend composes music.' },
+      { serbian: 'Fotograf slika arhitekturu grada.', turkish: 'Fotoğrafçı şehrin mimarisini fotoğraflıyor.', english: 'The photographer takes photos of the city\'s architecture.' },
+      { serbian: 'Publika aplaudira posle nastupa.', turkish: 'Seyirciler performanstan sonra alkışlıyor.', english: 'The audience applauds after the performance.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta radiš danas?', turkish: 'Ana, bugün ne yapıyorsun?', english: 'Ana, what are you doing today?' },
+      { ...ANA, serbian: 'Idem u kulturni centar. Imamo nastup.', turkish: 'Kültür merkezine gidiyorum. Bir performansımız var.', english: 'I am going to the cultural centre. We have a performance.' },
+      { ...MARKO, serbian: 'Ko peva?', turkish: 'Kim şarkı söylüyor?', english: 'Who is singing?' },
+      { ...ANA, serbian: 'Pevač. On ima talenat i komponuje muziku.', turkish: 'Bir şarkıcı. Yeteneği var ve beste yapıyor.', english: 'A singer. He has talent and composes music.' },
+      { ...MARKO, serbian: 'Lepo! Idem i ja.', turkish: 'Güzel! Ben de geliyorum.', english: 'Nice! I am coming too.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

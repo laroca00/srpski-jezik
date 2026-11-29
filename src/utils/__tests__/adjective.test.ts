@@ -263,6 +263,13 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   internet_039: ['zaključan', 'zaključana', 'zaključano'],
   internet_040: ['digitalni', 'digitalna', 'digitalno'],
   internet_041: ['mobilni', 'mobilna', 'mobilno'],
+  // 30 Kasım: culture (elle). klasičan → klasična (kayan a); savremen -en; muzički, umetnički, kulturni, narodni -i'li (k değişmez: muzička).
+  culture_044: ['muzički', 'muzička', 'muzičko'],
+  culture_045: ['klasičan', 'klasična', 'klasično'],
+  culture_046: ['savremen', 'savremena', 'savremeno'],
+  culture_047: ['umetnički', 'umetnička', 'umetničko'],
+  culture_048: ['kulturni', 'kulturna', 'kulturno'],
+  culture_049: ['narodni', 'narodna', 'narodno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
