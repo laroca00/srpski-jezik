@@ -4772,6 +4772,101 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Prijatno!', turkish: 'Afiyet olsun!', english: 'Enjoy your meal!' },
     ],
   },
+  // u60: Dükkânlar (shopping2: drogerija, zlatara, optika, ribarnica, piljarnica, štand, tržni centar, pokretne stepenice, razgledati, samo gledam)
+  u60_l1: {
+    introTr:
+      'Dükkân adlarının çoğu -ara ya da -nica ile biter: zlatara, ribarnica, piljarnica. Nerede olduğunu söylerken lokativ gelir: u zlatari, u optici (k → c), na štandu.',
+    introEn:
+      'Many shop names end in -ara or -nica: zlatara, ribarnica, piljarnica. To say where, use the locative: u zlatari, u optici (k → c), na štandu.',
+    examples: [
+      { serbian: 'Ribu kupujem u ribarnici.', turkish: 'Balığı balıkçıdan alıyorum.', english: "I buy fish at the fishmonger's." },
+      { serbian: 'Tržni centar ima pokretne stepenice.', turkish: 'Alışveriş merkezinde yürüyen merdiven var.', english: 'The shopping centre has an escalator.' },
+      { serbian: 'Ne kupujem ništa, samo gledam.', turkish: 'Hiçbir şey almıyorum, sadece bakıyorum.', english: 'I am not buying anything, I am just looking.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde si?', turkish: 'Ana, neredesin?', english: 'Ana, where are you?' },
+      { ...ANA, serbian: 'Razgledam tržni centar.', turkish: 'Alışveriş merkezini geziyorum.', english: 'I am looking around the shopping centre.' },
+      { ...MARKO, serbian: 'Da li si bila u optici?', turkish: 'Gözlükçüye gittin mi?', english: "Have you been to the optician's?" },
+      { ...ANA, serbian: 'Da. Sada idem u drogeriju.', turkish: 'Evet. Şimdi kozmetik mağazasına gidiyorum.', english: 'Yes. Now I am going to the drugstore.' },
+      { ...MARKO, serbian: 'Kupi i paradajz u piljarnici!', turkish: 'Manavdan domates de al!', english: "Buy tomatoes at the greengrocer's too!" },
+    ],
+  },
+  // u60: Kampanya ve indirim (shopping2: akcija, kupon, etiketa, prodaja, potrošač, sniziti, koštati, snižen, povoljan, ograničen)
+  u60_l2: {
+    introTr:
+      'Na akciji "kampanyada" demektir: Kafa je na akciji. Koštati fiyatı söyler ve fiyatı söylenen şeye uyar: hleb košta, cipele koštaju.',
+    introEn:
+      'Na akciji means "on special offer": Kafa je na akciji. Koštati gives the price and agrees with the thing: hleb košta, cipele koštaju.',
+    examples: [
+      { serbian: 'Jakna je snižena i košta hiljadu dinara.', turkish: 'Mont indirimli ve bin dinar.', english: 'The jacket is reduced and costs a thousand dinars.' },
+      { serbian: 'Imam kupon za prodavnicu.', turkish: 'Dükkân için kuponum var.', english: 'I have a coupon for this shop.' },
+      { serbian: 'Akcija je samo danas.', turkish: 'Kampanya sadece bugün.', english: 'The special offer is only today.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kafa je na akciji!', turkish: 'Marko, kahve kampanyada!', english: 'Marko, the coffee is on special offer!' },
+      { ...MARKO, serbian: 'Koliko košta?', turkish: 'Kaç para?', english: 'How much does it cost?' },
+      { ...ANA, serbian: 'Samo dvesta dinara. Cena je snižena.', turkish: 'Sadece iki yüz dinar. Fiyat indirimli.', english: 'Only two hundred dinars. The price is reduced.' },
+      { ...MARKO, serbian: 'Povoljna cena! Kupi kafu.', turkish: 'Uygun fiyat! Kahve al.', english: 'A good price! Buy coffee.' },
+      { ...ANA, serbian: 'Ne mogu. Ponuda je ograničena.', turkish: 'Alamam. Teklif sınırlı.', english: 'I cannot. The offer is limited.' },
+    ],
+  },
+  // u60: Miktarlar (shopping2: komad, kilogram, gram, litar, roba, proizvod, spisak za kupovinu, izmeriti, kvalitetan, polovan)
+  u60_l3: {
+    introTr:
+      'Miktardan sonra genitif gelir: kilogram jabuka, litar mleka, sto grama sira. Litar kayan a ile çekilir: dva litra; komad da sayılır: dva komada.',
+    introEn:
+      'After an amount comes the genitive: kilogram jabuka, litar mleka, sto grama sira. Litar has a fleeting a: dva litra; komad is counted too: dva komada.',
+    examples: [
+      { serbian: 'Kilogram paradajza, molim.', turkish: 'Bir kilo domates lütfen.', english: 'A kilogram of tomatoes, please.' },
+      { serbian: 'Kupujem dva litra mleka.', turkish: 'İki litre süt alıyorum.', english: 'I am buying two litres of milk.' },
+      { serbian: 'Proizvod je kvalitetan.', turkish: 'Bu ürün kaliteli.', english: 'This product is high-quality.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Imaš li spisak za kupovinu?', turkish: 'Alışveriş listen var mı?', english: 'Do you have the shopping list?' },
+      { ...ANA, serbian: 'Imam. Hleb, litar mleka i sto grama sira.', turkish: 'Var. Ekmek, bir litre süt ve yüz gram peynir.', english: 'Yes. Bread, a litre of milk and a hundred grams of cheese.' },
+      { ...MARKO, serbian: 'A jabuke?', turkish: 'Peki elma?', english: 'And apples?' },
+      { ...ANA, serbian: 'Kilogram jabuka. Prodavac izmeri jabuke.', turkish: 'Bir kilo elma. Satıcı elmaları tartar.', english: 'A kilogram of apples. The seller weighs the apples.' },
+      { ...MARKO, serbian: 'I dva komada bureka!', turkish: 'Bir de iki parça börek!', english: 'And two pieces of burek!' },
+    ],
+  },
+  // u60: Denemek ve iade (shopping2: pristajati, tesan, elegantan, zamena, reklamacija, uputstvo, upakovati, cenkati se, naručiti, dostaviti)
+  u60_l4: {
+    introTr:
+      'Pristajati "yakışmak" demektir; yakışan şey öznedir, kişi datifte: Haljina ti pristaje. Tesan kayan a ile çekilir: tesna suknja, tesno odelo.',
+    introEn:
+      'Pristajati means "to suit"; the thing is the subject and the person is in the dative: Haljina ti pristaje. Tesan has a fleeting a: tesna suknja, tesno odelo.',
+    examples: [
+      { serbian: 'Haljina ti lepo pristaje.', turkish: 'Elbise sana çok yakışıyor.', english: 'The dress suits you well.' },
+      { serbian: 'Imam reklamaciju: jakna je tesna.', turkish: 'Bir şikâyetim var: mont dar geliyor.', english: 'I have a complaint: the jacket is tight.' },
+      { serbian: 'Uputstvo je u kutiji.', turkish: 'Kılavuz kutunun içinde.', english: 'The instructions are in the box.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li mi pristaje suknja?', turkish: 'Marko, etek bana yakışıyor mu?', english: 'Marko, does the skirt suit me?' },
+      { ...MARKO, serbian: 'Pristaje ti, ali je malo tesna.', turkish: 'Yakışıyor ama biraz dar geliyor.', english: 'It suits you, but it is a bit tight.' },
+      { ...ANA, serbian: 'Onda tražim zamenu.', turkish: 'O zaman değişim istiyorum.', english: 'Then I will ask for an exchange.' },
+      { ...MARKO, serbian: 'A elegantna haljina?', turkish: 'Peki şık elbise?', english: 'And the elegant dress?' },
+      { ...ANA, serbian: 'Lepa je! Kupujem haljinu.', turkish: 'Güzel! Elbiseyi alıyorum.', english: 'It is lovely! I am buying the dress.' },
+    ],
+  },
+  // u60: Kasada (shopping2: kasir, pult, plaćanje, rata, trošak, fiskalni račun, ukupno, platiti karticom, u gotovini, na rate)
+  u60_l5: {
+    introTr:
+      'Kasada iki soru duyulur: karticom ili u gotovini? Karticom instrumentaldir ("kartla"); taksitle almak na rate ile söylenir.',
+    introEn:
+      'At the till you hear one question: karticom ili u gotovini? Karticom is the instrumental ("by card"); buying in instalments is na rate.',
+    examples: [
+      { serbian: 'Ukupno je sto dinara.', turkish: 'Toplam yüz dinar.', english: 'That is a hundred dinars in total.' },
+      { serbian: 'Kasir mi daje fiskalni račun.', turkish: 'Kasiyer bana kasa fişini veriyor.', english: 'The cashier gives me the till receipt.' },
+      { serbian: 'Frižider kupujemo na rate.', turkish: 'Buzdolabını taksitle alıyoruz.', english: 'We are buying the fridge in instalments.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Koliko je ukupno?', turkish: 'Toplam ne kadar?', english: 'How much is it in total?' },
+      { ...ANA, serbian: 'Hiljadu dinara. Karticom ili u gotovini?', turkish: 'Bin dinar. Kartla mı, nakit mi?', english: 'A thousand dinars. By card or in cash?' },
+      { ...MARKO, serbian: 'Karticom, molim.', turkish: 'Kartla, lütfen.', english: 'By card, please.' },
+      { ...ANA, serbian: 'Izvolite fiskalni račun.', turkish: 'Buyurun, kasa fişiniz.', english: 'Here is your till receipt.' },
+      { ...MARKO, serbian: 'Hvala! Plaćanje je bilo brzo.', turkish: 'Teşekkürler! Ödeme hızlı oldu.', english: 'Thank you! The payment was quick.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

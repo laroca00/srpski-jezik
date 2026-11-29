@@ -652,6 +652,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Malzeme, hamur, sos, baharat, maya, dilim, tutam; fırında pişirmek, kızartmak, doğramak, karıştırmak, süzmek; haşlanmış, çiğ, çıtır, ev yapımı; kısık ateşte',
     description_en: 'Ingredients, dough, sauce, spices, yeast, a slice, a pinch; to bake, to fry, to chop, to stir, to drain; boiled, raw, crispy, homemade; over low heat',
   },
+  {
+    // 29 Kasım (2300 kelime planı, ikinci parti): alışveriş 2.
+    id: 'shopping2',
+    name_sr: 'U Prodavnici',
+    name_tr: 'Alışveriş 2',
+    name_en: 'Shopping 2',
+    icon: 'bag-handle-outline',
+    color: '#6B4A62',
+    wordCount: 50,
+    description_tr: 'Kampanya, kupon, etiket, kilo ve gram; kuyumcu, manav, alışveriş merkezi; sipariş etmek, pazarlık etmek, yakışmak; indirimli, ikinci el, taksitle',
+    description_en: "Special offers, coupons, labels, kilos and grams; the jeweller's, the greengrocer's, the shopping centre; to order, to haggle, to suit; reduced, second-hand, in instalments",
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

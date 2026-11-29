@@ -469,3 +469,38 @@ describe('59. ünitenin (cooking) hâl rolleri', () => {
     expect(all.some((id) => NEW_PERSON_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
   });
 });
+
+describe('60. ünitenin (shopping2) hâl rolleri', () => {
+  it('kasiyer kişi, dükkânlar "u" ile yer, şikâyet / kampanya / değişim / ödeme / satış konu', () => {
+    // Elle: Pitam kasira, Pričam sa kasirom; Ja sam u zlatari / u optici; Pričamo o reklamaciji / o akciji / o plaćanju.
+    const w = word('shopping2_016');
+    expect([NEW_PERSON_IDS.has('shopping2_016'), toAccusative(w.serbian, noun('shopping2_016')).toLowerCase(), toInstrumental(w.serbian, noun('shopping2_016')).toLowerCase()]).toEqual([true, 'kasira', 'kasirom']);
+    const PLACES: Record<string, string> = {
+      shopping2_020: 'drogeriji',
+      shopping2_021: 'zlatari',
+      shopping2_022: 'optici',
+      shopping2_023: 'ribarnici',
+      shopping2_025: 'piljarnici',
+    };
+    for (const [id, locative] of Object.entries(PLACES)) {
+      expect([id, SITUATION_PLACE_IDS.has(id), locativePreposition(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, 'u', locative]);
+    }
+    const TOPICS: Record<string, string> = {
+      shopping2_001: 'reklamaciji',
+      shopping2_003: 'akciji',
+      shopping2_015: 'zameni',
+      shopping2_017: 'plaćanju',
+      shopping2_019: 'prodaji',
+    };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('kupon, etiketa, uputstvo, ölçüler, štand, pult ve potrošač hiçbir kalıpta değil; ünitede eşya yok', () => {
+    const outside = ['002', '006', '007', '008', '009', '010', '011', '012', '013', '024'].map((n) => `shopping2_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
+    const all = Array.from({ length: 25 }, (_, index) => `shopping2_${String(index + 1).padStart(3, '0')}`);
+    expect(all.some((id) => NEW_THING_IDS.has(id))).toBe(false);
+  });
+});

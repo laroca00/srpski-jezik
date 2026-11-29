@@ -42,6 +42,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('sport', ['005', '006', '015', '025']),
   // 54. ünite (29 Kasım): papaz, gelin, müzisyen. anđeo dışarıda ("Idem kod anđela" tuhaf).
   ...ids('celebrations', ['022', '024', '025']),
+  // 60. ünite (29 Kasım): kasiyer (Pitam kasira, Pričam sa kasirom; prodavačica gibi). potrošač dışarıda (rol adı, "Vidim potrošača" tuhaf).
+  'shopping2_016',
 ]);
 
 /**
@@ -132,6 +134,9 @@ export const NEW_TOPIC_IDS = new Set([
   // 57. ünite (29 Kasım): fikir, teori, fark, durum, kader, ilerleme, sorumluluk, özgürlük, adalet, etki, sistem, risk, tehlike ("Pričamo o slobodi / o riziku").
   // mišljenje, stav, utisak, sumnja, pažnja gibi "o ___" ile tuhaf duranlar ve -ost dışındaki tek başına konu olmayanlar dışarıda.
   ...ids('abstract', ['001', '009', '010', '013', '014', '018', '020', '021', '022', '026', '027', '029', '030']),
+  // 60. ünite (29 Kasım): şikâyet, kampanya, değişim, ödeme, satış ("Pričamo o reklamaciji / o akciji / o plaćanju").
+  // Eşya yok: kupon, uputstvo, etiketa "Kupujem ___" kalıbında tuhaf; roba, proizvod çok genel; ölçüler (komad, kilogram, gram, litar) hiçbir kalıpta.
+  ...ids('shopping2', ['001', '003', '015', '017', '019']),
 ]);
 
 /**

@@ -315,6 +315,12 @@ const TRUTH: Record<string, string> = {
   cooking_011: 'kriškom', cooking_012: 'prstohvatom', cooking_013: 'mirođijom', cooking_014: 'bosiljkom', cooking_015: 'cimetom',
   cooking_016: 'kvascem', cooking_017: 'šlagom', cooking_018: 'vanilom', cooking_019: 'pitom', cooking_020: 'kečapom',
   cooking_021: 'senfom', cooking_022: 'majonezom',
+  // 29 Kasım: shopping2 (alışveriş 2), 60. ünite. Elle yazıldı, kuraldan türetilmedi. č → -em: potrošačem; -nje → -njem: plaćanjem; kayan a: litrom, troškom.
+  shopping2_001: 'reklamacijom', shopping2_002: 'potrošačem', shopping2_003: 'akcijom', shopping2_004: 'proizvodom', shopping2_005: 'robom',
+  shopping2_006: 'kuponom', shopping2_007: 'etiketom', shopping2_008: 'štandom', shopping2_009: 'pultom', shopping2_010: 'komadom',
+  shopping2_011: 'kilogramom', shopping2_012: 'gramom', shopping2_013: 'litrom', shopping2_014: 'troškom', shopping2_015: 'zamenom',
+  shopping2_016: 'kasirom', shopping2_017: 'plaćanjem', shopping2_018: 'ratom', shopping2_019: 'prodajom', shopping2_020: 'drogerijom',
+  shopping2_021: 'zlatarom', shopping2_022: 'optikom', shopping2_023: 'ribarnicom', shopping2_024: 'uputstvom', shopping2_025: 'piljarnicom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

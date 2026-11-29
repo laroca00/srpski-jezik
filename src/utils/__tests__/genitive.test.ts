@@ -315,6 +315,12 @@ const TRUTH: Record<string, string> = {
   cooking_011: 'kriške', cooking_012: 'prstohvata', cooking_013: 'mirođije', cooking_014: 'bosiljka', cooking_015: 'cimeta',
   cooking_016: 'kvasca', cooking_017: 'šlaga', cooking_018: 'vanile', cooking_019: 'pite', cooking_020: 'kečapa',
   cooking_021: 'senfa', cooking_022: 'majoneza',
+  // 29 Kasım: shopping2 (alışveriş 2), 60. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: litra, troška (litar mleka, sto grama, dva komada).
+  shopping2_001: 'reklamacije', shopping2_002: 'potrošača', shopping2_003: 'akcije', shopping2_004: 'proizvoda', shopping2_005: 'robe',
+  shopping2_006: 'kupona', shopping2_007: 'etikete', shopping2_008: 'štanda', shopping2_009: 'pulta', shopping2_010: 'komada',
+  shopping2_011: 'kilograma', shopping2_012: 'grama', shopping2_013: 'litra', shopping2_014: 'troška', shopping2_015: 'zamene',
+  shopping2_016: 'kasira', shopping2_017: 'plaćanja', shopping2_018: 'rate', shopping2_019: 'prodaje', shopping2_020: 'drogerije',
+  shopping2_021: 'zlatare', shopping2_022: 'optike', shopping2_023: 'ribarnice', shopping2_024: 'uputstva', shopping2_025: 'piljarnice',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

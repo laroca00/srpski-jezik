@@ -161,6 +161,15 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   cooking_043: ['food_002', 'food_005', 'food_023'], // Mlak: mlaka voda, mlako mleko, mlaka supa
   cooking_044: ['cooking_010', 'kitchen_033', 'food_009'], // Hrskav: hrskava kora, hrskavo pecivo, hrskava piletina
   cooking_045: ['food_001', 'cooking_019', 'food_005', 'food_015', 'kitchen_028'], // Domaći: domaći hleb, domaća pita, domaće mleko, domaći sir, domaći džem
+  // 29 Kasım: shopping2. Ortaçlar (snižen, ograničen) yalnız dişil / nötr isimlerle (cooking kararı: eril isimde doğal biçim belirli -i, sniženi džemper).
+  // Yalnız tekil isimler: çoğul-only cipele, pantalone dışarıda.
+  shopping2_035: ['shopping_003', 'body_015', 'body_013', 'clothing_010'], // Snižen: snižena cena, snižena jakna, snižena haljina, sniženo odelo
+  shopping2_036: ['shopping_003', 'errands_015', 'clothing_039', 'objects_002'], // Povoljan: povoljna cena, povoljan kredit, povoljna ponuda, povoljan stan
+  shopping2_037: ['city_003', 'objects_005', 'objects_003', 'objects_004'], // Polovan: polovan bicikl, polovan auto, polovna knjiga, polovan telefon
+  shopping2_038: ['clothing_002', 'body_013', 'clothing_003', 'clothing_001'], // Tesan: tesna suknja, tesna haljina, tesan džemper, tesna košulja
+  shopping2_039: ['shopping2_005', 'shopping2_004', 'furniture_005', 'body_015'], // Kvalitetan: kvalitetna roba, kvalitetan proizvod, kvalitetan nameštaj, kvalitetna jakna
+  shopping2_040: ['body_013', 'clothing_010', 'clothing_004', 'clothing_016'], // Elegantan: elegantna haljina, elegantno odelo, elegantan kaput, elegantna tašna
+  shopping2_041: ['clothing_039', 'numbers_029'], // Ograničen: ograničena ponuda, ograničeno vreme
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -686,6 +695,14 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   cooking_043: { kind: 'thing' }, // Mlak
   cooking_044: { kind: 'thing' }, // Hrskav
   cooking_045: { kind: 'thing' }, // Domaći
+  // 29 Kasım: shopping2. Hepsi kuralla: -an kayan a (povoljna, polovna, tesna, kvalitetna, elegantna), -en ortaç a'sız (snižena, ograničena).
+  shopping2_035: { kind: 'thing' }, // Snižen
+  shopping2_036: { kind: 'thing' }, // Povoljan
+  shopping2_037: { kind: 'thing' }, // Polovan
+  shopping2_038: { kind: 'thing' }, // Tesan
+  shopping2_039: { kind: 'thing' }, // Kvalitetan
+  shopping2_040: { kind: 'thing' }, // Elegantan
+  shopping2_041: { kind: 'thing' }, // Ograničen
 };
 
 export function isAdjective(wordId: string): boolean {

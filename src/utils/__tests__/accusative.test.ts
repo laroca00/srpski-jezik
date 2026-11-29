@@ -359,6 +359,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   cooking_011: 'krišku', cooking_012: 'prstohvat', cooking_013: 'mirođiju', cooking_014: 'bosiljak', cooking_015: 'cimet',
   cooking_016: 'kvasac', cooking_017: 'šlag', cooking_018: 'vanilu', cooking_019: 'pitu', cooking_020: 'kečap',
   cooking_021: 'senf', cooking_022: 'majonez',
+  // 29 Kasım: shopping2 (alışveriş 2), 60. ünite. Elle yazıldı, kuraldan türetilmedi. Canlı: potrošača, kasira; litar ve trošak akuzatifte değişmez (cansız eril).
+  shopping2_001: 'reklamaciju', shopping2_002: 'potrošača', shopping2_003: 'akciju', shopping2_004: 'proizvod', shopping2_005: 'robu',
+  shopping2_006: 'kupon', shopping2_007: 'etiketu', shopping2_008: 'štand', shopping2_009: 'pult', shopping2_010: 'komad',
+  shopping2_011: 'kilogram', shopping2_012: 'gram', shopping2_013: 'litar', shopping2_014: 'trošak', shopping2_015: 'zamenu',
+  shopping2_016: 'kasira', shopping2_017: 'plaćanje', shopping2_018: 'ratu', shopping2_019: 'prodaju', shopping2_020: 'drogeriju',
+  shopping2_021: 'zlataru', shopping2_022: 'optiku', shopping2_023: 'ribarnicu', shopping2_024: 'uputstvo', shopping2_025: 'piljarnicu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

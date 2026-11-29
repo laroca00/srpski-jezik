@@ -291,6 +291,12 @@ const TRUTH: Record<string, Gender> = {
   cooking_011: 'f', cooking_012: 'm', cooking_013: 'f', cooking_014: 'm', cooking_015: 'm',
   cooking_016: 'm', cooking_017: 'm', cooking_018: 'f', cooking_019: 'f', cooking_020: 'm',
   cooking_021: 'm', cooking_022: 'm',
+  // 29 Kasım: shopping2 isimleri. Hepsi kuraldan: ünsüz eril, -a dişil, uputstvo ve plaćanje nötr.
+  shopping2_001: 'f', shopping2_002: 'm', shopping2_003: 'f', shopping2_004: 'm', shopping2_005: 'f',
+  shopping2_006: 'm', shopping2_007: 'f', shopping2_008: 'm', shopping2_009: 'm', shopping2_010: 'm',
+  shopping2_011: 'm', shopping2_012: 'm', shopping2_013: 'm', shopping2_014: 'm', shopping2_015: 'f',
+  shopping2_016: 'm', shopping2_017: 'n', shopping2_018: 'f', shopping2_019: 'f', shopping2_020: 'f',
+  shopping2_021: 'f', shopping2_022: 'f', shopping2_023: 'f', shopping2_024: 'n', shopping2_025: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -323,8 +329,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1233 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1233);
+    it('1258 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1258);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -338,7 +344,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1187);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1212);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(46);
     });
   });

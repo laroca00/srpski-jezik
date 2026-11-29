@@ -435,6 +435,16 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   cooking_036: { mSg: 'poslužio', fSg: 'poslužila' },
   cooking_037: { mSg: 'zagoreo', fSg: 'zagorela' },
   cooking_038: { mSg: 'dinstao', fSg: 'dinstala' },
+  // 29 Kasım: shopping2 fiilleri (elle). Hepsi mastardan: upakovati → upakovao (-uj- yalnız şimdiki zamanda), pristajati → pristajao.
+  shopping2_026: { mSg: 'snizio', fSg: 'snizila' },
+  shopping2_027: { mSg: 'naručio', fSg: 'naručila' },
+  shopping2_028: { mSg: 'upakovao', fSg: 'upakovala' },
+  shopping2_029: { mSg: 'cenkao se', fSg: 'cenkala se' },
+  shopping2_030: { mSg: 'razgledao', fSg: 'razgledala' },
+  shopping2_031: { mSg: 'pristajao', fSg: 'pristajala' },
+  shopping2_032: { mSg: 'koštao', fSg: 'koštala' },
+  shopping2_033: { mSg: 'izmerio', fSg: 'izmerila' },
+  shopping2_034: { mSg: 'dostavio', fSg: 'dostavila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

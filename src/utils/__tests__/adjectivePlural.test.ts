@@ -61,6 +61,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Moguć: 'mogući', Nemoguć: 'nemogući', Jasan: 'jasni', Konkretan: 'konkretni', Apstraktan: 'apstraktni', Sličan: 'slični',
   // 29 Kasım: cooking.
   Kuvan: 'kuvani', Pečen: 'pečeni', Pržen: 'prženi', Sirov: 'sirovi', Mlak: 'mlaki', Hrskav: 'hrskavi', Domaći: 'domaći',
+  // 29 Kasım: shopping2.
+  Snižen: 'sniženi', Povoljan: 'povoljni', Polovan: 'polovni', Tesan: 'tesni', Kvalitetan: 'kvalitetni', Elegantan: 'elegantni', Ograničen: 'ograničeni',
 };
 
 /**

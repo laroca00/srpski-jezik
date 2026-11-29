@@ -307,6 +307,12 @@ const TRUTH: Record<string, string> = {
   cooking_011: 'kriški', cooking_012: 'prstohvatu', cooking_013: 'mirođiji', cooking_014: 'bosiljku', cooking_015: 'cimetu',
   cooking_016: 'kvascu', cooking_017: 'šlagu', cooking_018: 'vanili', cooking_019: 'piti', cooking_020: 'kečapu',
   cooking_021: 'senfu', cooking_022: 'majonezu',
+  // 29 Kasım: shopping2 (alışveriş 2), 60. ünite. Elle yazıldı, kuraldan türetilmedi. u optici, u piljarnici, na štandu, na pultu, na etiketi, na akciji.
+  shopping2_001: 'reklamaciji', shopping2_002: 'potrošaču', shopping2_003: 'akciji', shopping2_004: 'proizvodu', shopping2_005: 'robi',
+  shopping2_006: 'kuponu', shopping2_007: 'etiketi', shopping2_008: 'štandu', shopping2_009: 'pultu', shopping2_010: 'komadu',
+  shopping2_011: 'kilogramu', shopping2_012: 'gramu', shopping2_013: 'litru', shopping2_014: 'trošku', shopping2_015: 'zameni',
+  shopping2_016: 'kasiru', shopping2_017: 'plaćanju', shopping2_018: 'rati', shopping2_019: 'prodaji', shopping2_020: 'drogeriji',
+  shopping2_021: 'zlatari', shopping2_022: 'optici', shopping2_023: 'ribarnici', shopping2_024: 'uputstvu', shopping2_025: 'piljarnici',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -338,7 +344,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(98);
+    expect(overridden).toHaveLength(100);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

@@ -249,6 +249,14 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   cooking_043: ['mlak', 'mlaka', 'mlako'],
   cooking_044: ['hrskav', 'hrskava', 'hrskavo'],
   cooking_045: ['domaći', 'domaća', 'domaće'],
+  // 29 Kasım: shopping2 (elle). -an'da a düşer (povoljna, polovna, tesna); -en ortaçlarda a yok (snižena, ograničena).
+  shopping2_035: ['snižen', 'snižena', 'sniženo'],
+  shopping2_036: ['povoljan', 'povoljna', 'povoljno'],
+  shopping2_037: ['polovan', 'polovna', 'polovno'],
+  shopping2_038: ['tesan', 'tesna', 'tesno'],
+  shopping2_039: ['kvalitetan', 'kvalitetna', 'kvalitetno'],
+  shopping2_040: ['elegantan', 'elegantna', 'elegantno'],
+  shopping2_041: ['ograničen', 'ograničena', 'ograničeno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

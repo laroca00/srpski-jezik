@@ -157,6 +157,12 @@ const NOUN_IDS_IN_ABSTRACT = new Set(Array.from({ length: 30 }, (_, index) => `a
  */
 const NOUN_IDS_IN_COOKING = new Set(Array.from({ length: 22 }, (_, index) => `cooking_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * shopping2 (alışveriş 2, 29 Kasım, 2300 planının ikinci partisi): 25 isim (shopping2_001-025), 9 fiil, 7 sıfat, 1 zarf.
+ * Öbekler (Samo gledam, Tržni centar, Pokretne stepenice, Platiti karticom, U gotovini, Na rate, Fiskalni račun, Spisak za kupovinu) isim sayılmaz.
+ */
+const NOUN_IDS_IN_SHOPPING2 = new Set(Array.from({ length: 25 }, (_, index) => `shopping2_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -466,6 +472,7 @@ const ANIMATE_IDS = new Set([
   ...['005', '006', '007', '008', '015', '022', '025'].map((n) => `sport_${n}`), // igrač, trener, navijač, sudija, šampion, sportista, kapiten (28 Kasım)
   ...['026', '027'].map((n) => `environment_${n}`), // insekt, mrav: Vidim insekta / mrava (28 Kasım)
   ...['022', '023', '025'].map((n) => `celebrations_${n}`), // sveštenik, anđeo, muzičar: Vidim sveštenika / anđela / muzičara (29 Kasım)
+  ...['002', '016'].map((n) => `shopping2_${n}`), // potrošač, kasir: Pitam kasira (29 Kasım)
 ]);
 
 /**
@@ -612,6 +619,8 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   cooking_003: 'cediljki', // -ljk-: ses değişimi yok (*cediljci olmaz; čestitka → čestitki gibi)
   cooking_011: 'kriški', // -šk-: ses değişimi yok (*krišci olmaz; mačka → mački gibi)
   cooking_014: 'bosiljku', // kayan a: bosiljak → bosiljka
+  shopping2_013: 'litru', // kayan a: litar → litra (29 Kasım)
+  shopping2_014: 'trošku', // kayan a: trošak → troška
 };
 
 /**
@@ -699,6 +708,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   abstract_018: 'napretka', // kayan a + d → t (ses benzeşmesi)
   cooking_001: 'sastojka', // kayan a (29 Kasım)
   cooking_014: 'bosiljka', // kayan a
+  shopping2_013: 'litra', // kayan a (29 Kasım): litar mleka, dva litra
+  shopping2_014: 'troška', // kayan a
 };
 
 /**
@@ -793,6 +804,8 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   abstract_018: 'napretkom', // kayan a + d → t
   cooking_001: 'sastojkom', // kayan a (29 Kasım)
   cooking_014: 'bosiljkom', // kayan a
+  shopping2_013: 'litrom', // kayan a (29 Kasım)
+  shopping2_014: 'troškom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -818,6 +831,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_CELEBRATIONS.has(wordId) ||
     NOUN_IDS_IN_ABSTRACT.has(wordId) ||
     NOUN_IDS_IN_COOKING.has(wordId) ||
+    NOUN_IDS_IN_SHOPPING2.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

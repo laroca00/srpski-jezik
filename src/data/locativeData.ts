@@ -82,6 +82,8 @@ export const SITUATION_PLACE_IDS = new Set([
   // 54. ünite (29 Kasım): na vašaru ("na", NA_PLACE_IDS) ve u džamiji ("u").
   'celebrations_006',
   'celebrations_019',
+  // 60. ünite (29 Kasım): dükkânlar, hepsi "u": u drogeriji, u zlatari, u optici, u ribarnici, u piljarnici. štand ve pult dışarıda ("Ja sam na štandu" tuhaf).
+  ...['020', '021', '022', '023', '025'].map((n) => `shopping2_${n}`),
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */
