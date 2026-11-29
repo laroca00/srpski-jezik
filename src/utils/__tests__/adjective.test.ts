@@ -241,6 +241,14 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   abstract_044: ['konkretan', 'konkretna', 'konkretno'],
   abstract_045: ['apstraktan', 'apstraktna', 'apstraktno'],
   abstract_046: ['sličan', 'slična', 'slično'],
+  // 29 Kasım: cooking (elle). kuvan a'sını korur (kuvana, istisna); -en ortaçlar a'sız; domaći nötr -e.
+  cooking_039: ['kuvan', 'kuvana', 'kuvano'],
+  cooking_040: ['pečen', 'pečena', 'pečeno'],
+  cooking_041: ['pržen', 'pržena', 'prženo'],
+  cooking_042: ['sirov', 'sirova', 'sirovo'],
+  cooking_043: ['mlak', 'mlaka', 'mlako'],
+  cooking_044: ['hrskav', 'hrskava', 'hrskavo'],
+  cooking_045: ['domaći', 'domaća', 'domaće'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -256,12 +264,13 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan; sonradan gelen svečan 19. istisna', () => {
+    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan; sonradan gelen svečan 19., kuvan 20. istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
         'adjectives_023', // beo
         'celebrations_041', // svečan → svečana
+        'cooking_039', // kuvan → kuvana
         'descriptions_004', // prostran → prostrana
         'descriptions_037', // odrastao → odrasla
         'descriptions_038', // veseo → vesela

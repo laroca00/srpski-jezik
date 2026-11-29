@@ -353,6 +353,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   abstract_016: 'pažnju', abstract_017: 'neuspeh', abstract_018: 'napredak', abstract_019: 'vrednost', abstract_020: 'odgovornost',
   abstract_021: 'slobodu', abstract_022: 'pravdu', abstract_023: 'ulogu', abstract_024: 'značaj', abstract_025: 'način',
   abstract_026: 'uticaj', abstract_027: 'sistem', abstract_028: 'prednost', abstract_029: 'rizik', abstract_030: 'opasnost',
+  // 29 Kasım: cooking (yemek pişirme), 59. ünite. Elle yazıldı, kuraldan türetilmedi. Canlı yok: eril isimler değişmez (sastojak, bosiljak, kvasac); testo nötr, değişmez.
+  cooking_001: 'sastojak', cooking_002: 'varjaču', cooking_003: 'cediljku', cooking_004: 'testo', cooking_005: 'sos',
+  cooking_006: 'začin', cooking_007: 'peršun', cooking_008: 'kecelju', cooking_009: 'gibanicu', cooking_010: 'koru',
+  cooking_011: 'krišku', cooking_012: 'prstohvat', cooking_013: 'mirođiju', cooking_014: 'bosiljak', cooking_015: 'cimet',
+  cooking_016: 'kvasac', cooking_017: 'šlag', cooking_018: 'vanilu', cooking_019: 'pitu', cooking_020: 'kečap',
+  cooking_021: 'senf', cooking_022: 'majonez',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

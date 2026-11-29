@@ -74,7 +74,8 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   motion_013: { mSg: 'pošao', fSg: 'pošla', nSg: 'pošlo', mPl: 'pošli', fPl: 'pošle', nPl: 'pošla' }, // Poći
   motion_014: { mSg: 'zaobišao', fSg: 'zaobišla', nSg: 'zaobišlo', mPl: 'zaobišli', fPl: 'zaobišle', nPl: 'zaobišla' }, // Zaobići
   motion_015: { mSg: 'naišao', fSg: 'naišla', nSg: 'naišlo', mPl: 'naišli', fPl: 'naišle', nPl: 'naišla' }, // Naići
-  motion_028: { mSg: 'doveo', fSg: 'dovela', nSg: 'dovelo', mPl: 'doveli', fPl: 'dovele', nPl: 'dovela' }, // Dovesti
+  motion_028: { mSg: 'doveo', fSg: 'dovela', nSg: 'dovelo', mPl: 'doveli', fPl: 'dovele', nPl: 'dovela' }, // Dovesti  // 29 Kasım (cooking): peći → pekao (gövde -k-, reći → rekao gibi; -ći fiili kuraldan biçim almaz).
+  cooking_023: { mSg: 'pekao', fSg: 'pekla', nSg: 'peklo', mPl: 'pekli', fPl: 'pekle', nPl: 'pekla' }, // Peći
 };
 
 /**

@@ -314,6 +314,12 @@ const TRUTH: Record<string, string> = {
   abstract_016: 'pažnji', abstract_017: 'neuspehu', abstract_018: 'napretku', abstract_019: 'vrednosti', abstract_020: 'odgovornosti',
   abstract_021: 'slobodi', abstract_022: 'pravdi', abstract_023: 'ulozi', abstract_024: 'značaju', abstract_025: 'načinu',
   abstract_026: 'uticaju', abstract_027: 'sistemu', abstract_028: 'prednosti', abstract_029: 'riziku', abstract_030: 'opasnosti',
+  // 29 Kasım: cooking, 59. ünite. Elle yazıldı. -ljk- ve -šk- değişmez: cediljki, kriški; kayan a: sastojku, bosiljku, kvascu.
+  cooking_001: 'sastojku', cooking_002: 'varjači', cooking_003: 'cediljki', cooking_004: 'testu', cooking_005: 'sosu',
+  cooking_006: 'začinu', cooking_007: 'peršunu', cooking_008: 'kecelji', cooking_009: 'gibanici', cooking_010: 'kori',
+  cooking_011: 'kriški', cooking_012: 'prstohvatu', cooking_013: 'mirođiji', cooking_014: 'bosiljku', cooking_015: 'cimetu',
+  cooking_016: 'kvascu', cooking_017: 'šlagu', cooking_018: 'vanili', cooking_019: 'piti', cooking_020: 'kečapu',
+  cooking_021: 'senfu', cooking_022: 'majonezu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

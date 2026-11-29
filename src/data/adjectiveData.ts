@@ -152,6 +152,15 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   abstract_044: ['life_003', 'life_040', 'schoolwork_010', 'abstract_006', 'life_044'], // Konkretan: konkretan primer / plan / dokaz, konkretno pitanje / rešenje
   abstract_045: ['abstract_008', 'abstract_001', 'abstract_009'], // Apstraktan: apstraktan pojam, apstraktna ideja, apstraktna teorija
   abstract_046: ['life_043', 'abstract_013', 'abstract_002', 'abstract_001'], // Sličan: sličan problem, slična situacija, slično mišljenje, slična ideja
+  // 29 Kasım: cooking. Ortaç sıfatları (kuvan, pečen, pržen) ve sirov, mlak, hrskav yalnız dişil / nötr isimlerle: eril isimle doğal biçim
+  // belirli -i'dir (prženi krompir, kuvani kukuruz), malzeme sıfatlarındaki karar. Domaći zaten -i ile durduğu için eril de doğal (domaći hleb).
+  cooking_039: ['food_016', 'food_007', 'produce_017'], // Kuvan: kuvano jaje, kuvano meso, kuvana šargarepa
+  cooking_040: ['produce_016', 'food_007', 'food_010', 'food_009'], // Pečen: pečena paprika, pečeno meso, pečena riba, pečena piletina
+  cooking_041: ['food_010', 'food_016', 'food_009'], // Pržen: pržena riba, prženo jaje, pržena piletina
+  cooking_042: ['food_007', 'food_016', 'food_010', 'produce_017'], // Sirov: sirovo meso, sirovo jaje, sirova riba, sirova šargarepa
+  cooking_043: ['food_002', 'food_005', 'food_023'], // Mlak: mlaka voda, mlako mleko, mlaka supa
+  cooking_044: ['cooking_010', 'kitchen_033', 'food_009'], // Hrskav: hrskava kora, hrskavo pecivo, hrskava piletina
+  cooking_045: ['food_001', 'cooking_019', 'food_005', 'food_015', 'kitchen_028'], // Domaći: domaći hleb, domaća pita, domaće mleko, domaći sir, domaći džem
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -660,7 +669,23 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   abstract_043: { kind: 'thing' }, // Jasan
   abstract_044: { kind: 'thing' }, // Konkretan
   abstract_045: { kind: 'thing' }, // Apstraktan
-  abstract_046: { kind: 'thing' }, // Sličan
+  abstract_046: { kind: 'thing' }, // Sličan  // 29 Kasım: cooking. kuvan'da a kaymaz (istisna: kural -van'ı kayan a sanıp *kuvna verirdi); pečen, pržen -en, sirov, hrskav, mlak (tek hece) kuralla;
+  // domaći sözlükte -i ile: gövde domać-, nötr -e (domaće).
+  cooking_039: {
+    kind: 'thing',
+    irregular: {
+      f: 'kuvana',
+      n: 'kuvano',
+      noteTr: 'Her -an kayan a değildir: kuvan → kuvana, kuvano (*kuvna olmaz; kuvati fiilinin ortacı). Pečen, pržen gibi.',
+      noteEn: 'Not every -an has a fleeting a: kuvan → kuvana, kuvano (not *kuvna; it is the participle of kuvati). Like pečen, pržen.',
+    },
+  }, // Kuvan
+  cooking_040: { kind: 'thing' }, // Pečen
+  cooking_041: { kind: 'thing' }, // Pržen
+  cooking_042: { kind: 'thing' }, // Sirov
+  cooking_043: { kind: 'thing' }, // Mlak
+  cooking_044: { kind: 'thing' }, // Hrskav
+  cooking_045: { kind: 'thing' }, // Domaći
 };
 
 export function isAdjective(wordId: string): boolean {

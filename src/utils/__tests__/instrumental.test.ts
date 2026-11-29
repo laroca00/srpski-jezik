@@ -309,6 +309,12 @@ const TRUTH: Record<string, string> = {
   abstract_016: 'pažnjom', abstract_017: 'neuspehom', abstract_018: 'napretkom', abstract_019: 'vrednosti', abstract_020: 'odgovornosti',
   abstract_021: 'slobodom', abstract_022: 'pravdom', abstract_023: 'ulogom', abstract_024: 'značajem', abstract_025: 'načinom',
   abstract_026: 'uticajem', abstract_027: 'sistemom', abstract_028: 'prednosti', abstract_029: 'rizikom', abstract_030: 'opasnosti',
+  // 29 Kasım: cooking, 59. ünite. Elle yazıldı. c'den sonra -em: kvascem; kayan a: sastojkom, bosiljkom; sa cimetom, sa šlagom, sa senfom.
+  cooking_001: 'sastojkom', cooking_002: 'varjačom', cooking_003: 'cediljkom', cooking_004: 'testom', cooking_005: 'sosom',
+  cooking_006: 'začinom', cooking_007: 'peršunom', cooking_008: 'keceljom', cooking_009: 'gibanicom', cooking_010: 'korom',
+  cooking_011: 'kriškom', cooking_012: 'prstohvatom', cooking_013: 'mirođijom', cooking_014: 'bosiljkom', cooking_015: 'cimetom',
+  cooking_016: 'kvascem', cooking_017: 'šlagom', cooking_018: 'vanilom', cooking_019: 'pitom', cooking_020: 'kečapom',
+  cooking_021: 'senfom', cooking_022: 'majonezom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

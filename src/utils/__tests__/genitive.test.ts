@@ -309,6 +309,12 @@ const TRUTH: Record<string, string> = {
   abstract_016: 'pažnje', abstract_017: 'neuspeha', abstract_018: 'napretka', abstract_019: 'vrednosti', abstract_020: 'odgovornosti',
   abstract_021: 'slobode', abstract_022: 'pravde', abstract_023: 'uloge', abstract_024: 'značaja', abstract_025: 'načina',
   abstract_026: 'uticaja', abstract_027: 'sistema', abstract_028: 'prednosti', abstract_029: 'rizika', abstract_030: 'opasnosti',
+  // 29 Kasım: cooking, 59. ünite. Elle yazıldı. Kayan a: sastojka, bosiljka, kvasca (prstohvat soli, malo peršuna).
+  cooking_001: 'sastojka', cooking_002: 'varjače', cooking_003: 'cediljke', cooking_004: 'testa', cooking_005: 'sosa',
+  cooking_006: 'začina', cooking_007: 'peršuna', cooking_008: 'kecelje', cooking_009: 'gibanice', cooking_010: 'kore',
+  cooking_011: 'kriške', cooking_012: 'prstohvata', cooking_013: 'mirođije', cooking_014: 'bosiljka', cooking_015: 'cimeta',
+  cooking_016: 'kvasca', cooking_017: 'šlaga', cooking_018: 'vanile', cooking_019: 'pite', cooking_020: 'kečapa',
+  cooking_021: 'senfa', cooking_022: 'majoneza',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -4678,6 +4678,100 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Onda idemo zajedno još jednom!', turkish: 'O zaman bir kez daha birlikte gidelim!', english: 'Then let us go together once more!' },
     ],
   },
+  // u59: Malzeme ve baharat (cooking: sastojak, začin, peršun, mirođija, bosiljak, cimet, vanila, beli luk, prstohvat, po ukusu)
+  u59_l1: {
+    introTr:
+      'Začin "baharat" demektir; peršun, mirođija ve bosiljak yeşil otlardır. Prstohvat "tutam" demektir ve ardından genitif gelir: prstohvat soli, prstohvat cimeta.',
+    introEn:
+      'Začin means "spice"; peršun, mirođija and bosiljak are green herbs. Prstohvat means "a pinch" and takes the genitive: prstohvat soli, prstohvat cimeta.',
+    examples: [
+      { serbian: 'Stavljam prstohvat soli u supu.', turkish: 'Çorbaya bir tutam tuz koyuyorum.', english: 'I put a pinch of salt in the soup.' },
+      { serbian: 'Beli luk je važan sastojak.', turkish: 'Sarımsak önemli bir malzemedir.', english: 'Garlic is an important ingredient.' },
+      { serbian: 'Volim čaj sa cimetom.', turkish: 'Tarçınlı çayı severim.', english: 'I like tea with cinnamon.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta stavljaš u supu?', turkish: 'Ana, çorbaya ne koyuyorsun?', english: 'Ana, what do you put in the soup?' },
+      { ...ANA, serbian: 'Peršun, mirođiju i beli luk.', turkish: 'Maydanoz, dereotu ve sarımsak.', english: 'Parsley, dill and garlic.' },
+      { ...MARKO, serbian: 'A so i biber?', turkish: 'Peki tuz ve karabiber?', english: 'And salt and pepper?' },
+      { ...ANA, serbian: 'So i biber po ukusu.', turkish: 'Tuz ve karabiber damak zevkine göre.', english: 'Salt and pepper according to taste.' },
+      { ...MARKO, serbian: 'Odlično! Ja volim i bosiljak.', turkish: 'Harika! Ben fesleğeni de severim.', english: 'Great! I like basil too.' },
+    ],
+  },
+  // u59: Hamur ve pita (cooking: testo, kvasac, kora, pita, gibanica, prašak za pecivo, peći, umutiti, pečen, domaći)
+  u59_l2: {
+    introTr:
+      'Peći "fırında pişirmek" demektir ve düzensizdir: pečem, pečeš, ama oni peku; geçmişte pekao. Pita tatlı ya da tuzlu olabilir; gibanica peynirli ve yumurtalı bir pitadır.',
+    introEn:
+      'Peći means "to bake" and is irregular: pečem, pečeš, but oni peku; in the past pekao. A pita can be sweet or savoury; gibanica is a pie with cheese and eggs.',
+    examples: [
+      { serbian: 'Baka peče hleb svake nedelje.', turkish: 'Büyükannem her hafta ekmek pişirir.', english: 'Grandma bakes bread every week.' },
+      { serbian: 'Testo pravim sa kvascem.', turkish: 'Hamuru mayayla yapıyorum.', english: 'I make the dough with yeast.' },
+      { serbian: 'Ovo je domaća gibanica.', turkish: 'Bu ev yapımı gibanica.', english: 'This is homemade gibanica.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li pečeš pitu?', turkish: 'Marko, pita mı pişiriyorsun?', english: 'Marko, are you baking a pie?' },
+      { ...MARKO, serbian: 'Da, pitu sa sirom.', turkish: 'Evet, peynirli pita.', english: 'Yes, a cheese pie.' },
+      { ...ANA, serbian: 'Domaća pita je ukusna!', turkish: 'Ev yapımı pita lezzetlidir!', english: 'Homemade pie is tasty!' },
+      { ...MARKO, serbian: 'Možeš li da umutiš jaje?', turkish: 'Yumurtayı çırpabilir misin?', english: 'Can you whisk the egg?' },
+      { ...ANA, serbian: 'Mogu. A gde je prašak za pecivo?', turkish: 'Çırpabilirim. Kabartma tozu nerede?', english: 'I can. And where is the baking powder?' },
+    ],
+  },
+  // u59: Hazırlık (cooking: varjača, cediljka, kecelja, kriška, seckati, mešati, oljuštiti, rendati, ocediti, sirov)
+  u59_l3: {
+    introTr:
+      'Seckati, mešati ve rendati -ati fiilleridir: seckam, mešam, rendam. Oljuštiti ve ocediti bitmiş fiillerdir, iş tamamlanır: oljuštim krompir, ocedim testeninu.',
+    introEn:
+      'Seckati, mešati and rendati are -ati verbs: seckam, mešam, rendam. Oljuštiti and ocediti are perfective verbs, the job gets done: oljuštim krompir, ocedim testeninu.',
+    examples: [
+      { serbian: 'Seckam luk za supu.', turkish: 'Çorba için soğan doğruyorum.', english: 'I am chopping onions for the soup.' },
+      { serbian: 'Mešam supu varjačom.', turkish: 'Çorbayı tahta kaşıkla karıştırıyorum.', english: 'I stir the soup with a wooden spoon.' },
+      { serbian: 'Krompir je još sirov.', turkish: 'Patates hâlâ çiğ.', english: 'The potato is still raw.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Šta da radim, Ana?', turkish: 'Ne yapayım, Ana?', english: 'What shall I do, Ana?' },
+      { ...ANA, serbian: 'Možeš da oljuštiš krompir.', turkish: 'Patatesi soyabilirsin.', english: 'You can peel the potatoes.' },
+      { ...MARKO, serbian: 'Dobro. Gde je kecelja?', turkish: 'Tamam. Önlük nerede?', english: 'OK. Where is the apron?' },
+      { ...ANA, serbian: 'Tamo je. Ja rendam sir.', turkish: 'Orada. Ben peynir rendeliyorum.', english: 'Over there. I am grating cheese.' },
+      { ...MARKO, serbian: 'Onda ja seckam luk.', turkish: 'O zaman ben soğan doğrarım.', english: 'Then I will chop the onions.' },
+    ],
+  },
+  // u59: Ocakta (cooking: pržiti, dinstati, prokuvati, sipati, zagoreti, mleveno meso, na laganoj vatri, kuvan, pržen, hrskav)
+  u59_l4: {
+    introTr:
+      'Zagoreti "yanmak (yemek), dibi tutmak" demektir: zagorim, zagoriš; geçmişte zagoreo. Na laganoj vatri "kısık ateşte" demektir ve lokativle kurulur: vatra → na vatri.',
+    introEn:
+      'Zagoreti means "to burn" (of food): zagorim, zagoriš; in the past zagoreo. Na laganoj vatri means "over low heat" and is built with the locative: vatra → na vatri.',
+    examples: [
+      { serbian: 'Dinstam luk na laganoj vatri.', turkish: 'Soğanı kısık ateşte soteliyorum.', english: 'I sauté the onions over low heat.' },
+      { serbian: 'Prvo prokuvam vodu.', turkish: 'Önce suyu kaynatırım.', english: 'First I bring the water to the boil.' },
+      { serbian: 'Pržena riba je hrskava.', turkish: 'Kızartılmış balık çıtırdır.', english: 'Fried fish is crispy.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta pržiš?', turkish: 'Marko, ne kızartıyorsun?', english: 'Marko, what are you frying?' },
+      { ...MARKO, serbian: 'Mleveno meso i luk.', turkish: 'Kıyma ve soğan.', english: 'Minced meat and onions.' },
+      { ...ANA, serbian: 'Vatra je jaka! Meso može da zagori.', turkish: 'Ateş çok güçlü! Et yanabilir.', english: 'The heat is too high! The meat can burn.' },
+      { ...MARKO, serbian: 'Dobro, sada kuvam na laganoj vatri.', turkish: 'Tamam, şimdi kısık ateşte pişiriyorum.', english: 'OK, now I am cooking over low heat.' },
+    ],
+  },
+  // u59: Sofraya (cooking: sos, kečap, senf, majonez, šlag, dodati, posoliti, ohladiti, poslužiti, mlak)
+  u59_l5: {
+    introTr:
+      'Dodati ve posoliti bitmiş fiillerdir: dodam malo šećera, supu posolim na kraju. Sa ile instrumental "-li" anlamı verir: kobasica sa senfom, kafa sa šlagom.',
+    introEn:
+      'Dodati and posoliti are perfective verbs: dodam malo šećera, supu posolim na kraju. Sa with the instrumental means "with": kobasica sa senfom, kafa sa šlagom.',
+    examples: [
+      { serbian: 'Kobasica sa senfom je ukusna.', turkish: 'Hardallı sucuk lezzetlidir.', english: 'Sausage with mustard is tasty.' },
+      { serbian: 'Tortu ohladim u frižideru.', turkish: 'Pastayı buzdolabında soğuturum.', english: 'I cool the cake in the fridge.' },
+      { serbian: 'Supa je mlaka.', turkish: 'Çorba ılık.', english: 'The soup is lukewarm.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, hoćeš li kečap ili majonez?', turkish: 'Ana, ketçap mı istersin, mayonez mi?', english: 'Ana, do you want ketchup or mayonnaise?' },
+      { ...ANA, serbian: 'Ne, hvala. Ali supa je mlaka.', turkish: 'Hayır, teşekkürler. Ama çorba ılık.', english: 'No, thanks. But the soup is lukewarm.' },
+      { ...MARKO, serbian: 'Izvini! Da li da dodam malo soli?', turkish: 'Özür dilerim! Biraz tuz ekleyeyim mi?', english: 'Sorry! Shall I add a little salt?' },
+      { ...ANA, serbian: 'Ne, dobra je. A posle kafa sa šlagom!', turkish: 'Hayır, güzel. Sonra da krem şantili kahve!', english: 'No, it is fine. And afterwards coffee with whipped cream!' },
+      { ...MARKO, serbian: 'Prijatno!', turkish: 'Afiyet olsun!', english: 'Enjoy your meal!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

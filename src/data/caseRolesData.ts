@@ -88,6 +88,9 @@ export const NEW_THING_IDS = new Set([
   // 54. ünite (29 Kasım): tebrik kartı, davetiye, kostüm, et, sarma, ikona, trompet, akordeon ("Kupujem kostim / harmoniku").
   // česnica ve badnjak evde yapılır / getirilir, satın alınmaz; gozba, trpeza gibi olaylar dışarıda.
   ...ids('celebrations', ['001', '002', '007', '010', '011', '021', '027', '028']),
+  // 59. ünite (29 Kasım): satın alınan mutfak aletleri, baharat, sos ve hazır yiyecek ("Kupujem varjaču / cimet / senf", "Nemam kvasca").
+  // Dışarıda: sastojak (soyut), testo ve kora (evde açılır, çoğunlukla çoğul "kore"), kriška ve prstohvat (ölçü), vanila (satılan biçimi vanilin šećer).
+  ...ids('cooking', ['002', '003', '005', '006', '007', '008', '009', '013', '014', '015', '016', '017', '019', '020', '021', '022']),
 ]);
 
 /**

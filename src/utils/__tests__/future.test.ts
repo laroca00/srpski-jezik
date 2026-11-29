@@ -96,6 +96,10 @@ const FUSED_JA: Record<string, string> = {
   // 29 Kasım: abstract. Hepsi kaynaşık (-ti düşer + ću); gövde değişimi gelecekte yok: dokazaću, uticaću.
   Sumnjati: 'sumnjaću', Shvatiti: 'shvatiću', Zaključiti: 'zaključiću', Uporediti: 'uporediću', Dokazati: 'dokazaću',
   Zamisliti: 'zamisliću', Pretpostaviti: 'pretpostaviću', Tvrditi: 'tvrdiću', Uticati: 'uticaću', Raspravljati: 'raspravljaću',
+  // 29 Kasım: cooking. peći ayrı yazılır (-ći): peći ću; geri kalanı kaynaşık.
+  Peći: 'peći ću', Pržiti: 'pržiću', Seckati: 'seckaću', Mešati: 'mešaću', Sipati: 'sipaću', Dodati: 'dodaću', Oljuštiti: 'oljuštiću',
+  Rendati: 'rendaću', Umutiti: 'umutiću', Prokuvati: 'prokuvaću', Posoliti: 'posoliću', Ohladiti: 'ohladiću', Ocediti: 'ocediću',
+  Poslužiti: 'poslužiću', Zagoreti: 'zagoreću', Dinstati: 'dinstaću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

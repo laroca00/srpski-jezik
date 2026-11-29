@@ -640,6 +640,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Oldukça, son derece, o kadar; daha iyi, en çok, gittikçe daha az; sürekli, düzenli olarak, günde, yılda; birkaç kez, her seferinde, bir kez daha, şimdiye kadar',
     description_en: 'Fairly, extremely, so much; better, most, less and less; constantly, regularly, a day, a year; several times, every time, once more, so far',
   },
+  {
+    // 29 Kasım (2300 kelime planı, A2'nin ilk 2300 partisi): yemek pişirme.
+    id: 'cooking',
+    name_sr: 'Kuvanje',
+    name_tr: 'Yemek Pişirme',
+    name_en: 'Cooking',
+    icon: 'flame-outline',
+    color: '#9C5B3B',
+    wordCount: 50,
+    description_tr: 'Malzeme, hamur, sos, baharat, maya, dilim, tutam; fırında pişirmek, kızartmak, doğramak, karıştırmak, süzmek; haşlanmış, çiğ, çıtır, ev yapımı; kısık ateşte',
+    description_en: 'Ingredients, dough, sauce, spices, yeast, a slice, a pinch; to bake, to fry, to chop, to stir, to drain; boiled, raw, crispy, homemade; over low heat',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

@@ -434,3 +434,38 @@ describe('57. ünitenin (abstract) hâl rolleri', () => {
     expect(['abstract_002', 'abstract_003', 'abstract_004', 'abstract_015', 'abstract_016'].some((id) => NEW_TOPIC_IDS.has(id))).toBe(false);
   });
 });
+
+describe('59. ünitenin (cooking) hâl rolleri', () => {
+  it('aletler, baharat, sos ve hazır yiyecek eşya: Kupujem varjaču, Nemam kvasca', () => {
+    // Elle: Kupujem varjaču / cediljku / kecelju / gibanicu / pitu; Nemam kvasca / cimeta / senfa / šlaga.
+    const THINGS: Record<string, [accusative: string, genitive: string]> = {
+      cooking_002: ['varjaču', 'varjače'],
+      cooking_003: ['cediljku', 'cediljke'],
+      cooking_005: ['sos', 'sosa'],
+      cooking_006: ['začin', 'začina'],
+      cooking_007: ['peršun', 'peršuna'],
+      cooking_008: ['kecelju', 'kecelje'],
+      cooking_009: ['gibanicu', 'gibanice'],
+      cooking_013: ['mirođiju', 'mirođije'],
+      cooking_014: ['bosiljak', 'bosiljka'],
+      cooking_015: ['cimet', 'cimeta'],
+      cooking_016: ['kvasac', 'kvasca'],
+      cooking_017: ['šlag', 'šlaga'],
+      cooking_019: ['pitu', 'pite'],
+      cooking_020: ['kečap', 'kečapa'],
+      cooking_021: ['senf', 'senfa'],
+      cooking_022: ['majonez', 'majoneza'],
+    };
+    for (const [id, [accusative, genitive]] of Object.entries(THINGS)) {
+      const w = word(id);
+      expect([id, NEW_THING_IDS.has(id), accusativeKind(w), genitiveKind(w)]).toEqual([id, true, 'thing', 'thing']);
+      expect([id, toAccusative(w.serbian, noun(id)).toLowerCase(), toGenitive(w.serbian, noun(id)).toLowerCase()]).toEqual([id, accusative, genitive]);
+    }
+  });
+
+  it('sastojak, testo, kora, kriška, prstohvat ve vanila hiçbir kalıpta değil; ünitede kişi ve konu yok', () => {
+    expect(['cooking_001', 'cooking_004', 'cooking_010', 'cooking_011', 'cooking_012', 'cooking_018'].some((id) => NEW_THING_IDS.has(id))).toBe(false);
+    const all = Array.from({ length: 22 }, (_, index) => `cooking_${String(index + 1).padStart(3, '0')}`);
+    expect(all.some((id) => NEW_PERSON_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
+  });
+});

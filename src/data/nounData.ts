@@ -151,6 +151,12 @@ const NOUN_IDS_IN_CELEBRATIONS = new Set(Array.from({ length: 28 }, (_, index) =
  */
 const NOUN_IDS_IN_ABSTRACT = new Set(Array.from({ length: 30 }, (_, index) => `abstract_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * cooking (yemek pişirme, 29 Kasım, 2300 planının ilk partisi): 22 isim (cooking_001-022), 16 fiil, 7 sıfat.
+ * Öbekler (Beli luk, Mleveno meso, Na laganoj vatri, Po ukusu, Prašak za pecivo) isim sayılmaz.
+ */
+const NOUN_IDS_IN_COOKING = new Set(Array.from({ length: 22 }, (_, index) => `cooking_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -602,6 +608,10 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   abstract_004: 'utisku', // kayan a: utisak → utiska (29 Kasım)
   abstract_008: 'pojmu', // kayan a: pojam → pojma
   abstract_018: 'napretku', // kayan a + d → t: napredak → napretka
+  cooking_001: 'sastojku', // kayan a: sastojak → sastojka (29 Kasım)
+  cooking_003: 'cediljki', // -ljk-: ses değişimi yok (*cediljci olmaz; čestitka → čestitki gibi)
+  cooking_011: 'kriški', // -šk-: ses değişimi yok (*krišci olmaz; mačka → mački gibi)
+  cooking_014: 'bosiljku', // kayan a: bosiljak → bosiljka
 };
 
 /**
@@ -687,6 +697,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   abstract_004: 'utiska', // kayan a (29 Kasım)
   abstract_008: 'pojma', // kayan a: nemam pojma
   abstract_018: 'napretka', // kayan a + d → t (ses benzeşmesi)
+  cooking_001: 'sastojka', // kayan a (29 Kasım)
+  cooking_014: 'bosiljka', // kayan a
 };
 
 /**
@@ -779,6 +791,8 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   abstract_004: 'utiskom', // kayan a (29 Kasım)
   abstract_008: 'pojmom', // kayan a
   abstract_018: 'napretkom', // kayan a + d → t
+  cooking_001: 'sastojkom', // kayan a (29 Kasım)
+  cooking_014: 'bosiljkom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -803,6 +817,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_ENVIRONMENT.has(wordId) ||
     NOUN_IDS_IN_CELEBRATIONS.has(wordId) ||
     NOUN_IDS_IN_ABSTRACT.has(wordId) ||
+    NOUN_IDS_IN_COOKING.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }
