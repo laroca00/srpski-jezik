@@ -995,7 +995,7 @@ export const tr = {
     readingTitle: 'Okuma',
     readingSubtitle: 'Kısa hikâyeler ve durum diyalogları',
     listeningTitle: 'Dinleyerek anlama',
-    listeningSubtitle: 'Hikâyeler metinsiz: dinle, sonra soruları cevapla',
+    listeningSubtitle: 'Hikâyeler ve diyaloglar metinsiz: dinle, sonra soruları cevapla',
     roleplayTitle: 'Rol yapma',
     roleplaySubtitle: 'Sohbette sıra sende: cevabını seç',
     roleplayMeta: (min: number, max: number) => (min === max ? `${min} cevap` : `${min}-${max} cevap`),
@@ -1116,7 +1116,7 @@ export const tr = {
   },
 
   listening: {
-    hint: 'Metin gizli. Hikâyeyi dinle, sonra soruları cevapla. Takılırsan cümleyi tekrarla, yavaşlat ya da metni aç.',
+    hint: 'Metin gizli. Sonuna kadar dinle, sonra soruları cevapla. Takılırsan cümleyi tekrarla, yavaşlat ya da metni aç.',
     sentenceOf: (index: number, total: number) => `Cümle ${index} / ${total}`,
     play: 'Dinle',
     pause: 'Durdur',
@@ -1125,8 +1125,8 @@ export const tr = {
     slow: 'Yavaş',
     showText: 'Metni göster',
     hideText: 'Metni gizle',
-    listenFirst: 'Önce hikâyeyi sonuna kadar dinle.',
-    notFound: 'Bu hikâye bulunamadı.',
+    listenFirst: 'Önce metni sonuna kadar dinle.',
+    notFound: 'Bu metin bulunamadı.',
   },
 
   roleplay: {

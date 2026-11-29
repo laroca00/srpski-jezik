@@ -981,7 +981,7 @@ export const en: Messages = {
     readingTitle: 'Reading',
     readingSubtitle: 'Short stories and everyday dialogues',
     listeningTitle: 'Listening',
-    listeningSubtitle: 'Stories without the text: listen, then answer the questions',
+    listeningSubtitle: 'Stories and dialogues without the text: listen, then answer the questions',
     roleplayTitle: 'Role-play',
     roleplaySubtitle: 'Your turn in the conversation: choose your reply',
     roleplayMeta: (min: number, max: number) => (min === max ? plural(min, 'reply', 'replies') : `${min}-${max} replies`),
@@ -1101,7 +1101,7 @@ export const en: Messages = {
   },
 
   listening: {
-    hint: 'The text is hidden. Listen to the story, then answer the questions. If you get stuck, repeat a sentence, slow down or show the text.',
+    hint: 'The text is hidden. Listen to the end, then answer the questions. If you get stuck, repeat a sentence, slow down or show the text.',
     sentenceOf: (index: number, total: number) => `Sentence ${index} of ${total}`,
     play: 'Listen',
     pause: 'Stop',
@@ -1110,8 +1110,8 @@ export const en: Messages = {
     slow: 'Slow',
     showText: 'Show the text',
     hideText: 'Hide the text',
-    listenFirst: 'Listen to the whole story first.',
-    notFound: 'This story couldn’t be found.',
+    listenFirst: 'Listen to the whole text first.',
+    notFound: 'This text couldn’t be found.',
   },
 
   roleplay: {

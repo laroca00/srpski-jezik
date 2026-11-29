@@ -13,6 +13,7 @@ import { buildQuizOptions } from '@services/quizService';
 import { completeLessonsThroughUnit, raiseLessonLevel } from '@services/lessonService';
 import { PRACTICE_QUIZ_ID } from '@services/practiceService';
 import { DEFAULT_QUIZ_LEVEL } from '@utils/difficulty';
+import { listeningSourceId } from '@utils/listening';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
 import { useGamificationContext } from '@context/GamificationContext';
@@ -131,7 +132,7 @@ export function LessonQuizScreen({ route, navigation }: LessonsStackScreenProps<
         grammarQuiz: mode === 'grammar' ? lesson.grammarRoute : undefined,
         dialogueId: mode === 'reading' ? lesson.dialogueId : undefined,
         storyId: mode === 'reading' ? lesson.storyId : undefined,
-        listeningStoryId: mode === 'listening' ? lesson.storyId : undefined,
+        listeningStoryId: mode === 'listening' ? listeningSourceId(lesson) : undefined,
       })}
       heartsMode={isTest ? 'local' : isPremium ? 'none' : 'global'}
       localHearts={UNIT_TEST_HEARTS}

@@ -14,11 +14,11 @@ import { spacing, radius, minTouchSize } from '@design/spacing';
 import { useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useAudioSettings } from '@context/AudioContext';
 import { useLocale } from '@context/LocaleContext';
-import { getStoryById } from '@data/storyData';
+import { getListeningStory } from '@data/listeningData';
 import { ALL_LESSONS } from '@data/lessonData';
 import { tapFeedback } from '@services/haptics';
 import { localized } from '@utils/localize';
-import { LISTENING_GAP_MS, listeningRate, nextSentence } from '@utils/listening';
+import { LISTENING_GAP_MS, listeningLessons, listeningRate, listeningSourceId, nextSentence } from '@utils/listening';
 import type { Colors } from '@design/colors';
 
 /**
@@ -33,8 +33,9 @@ import type { Colors } from '@design/colors';
  */
 export function ListeningStoryScreen({ route, navigation }: LessonsStackScreenProps<'ListeningStory'>) {
   const { storyId } = route.params;
-  const story = getStoryById(storyId);
-  const lesson = ALL_LESSONS.find((item) => item.storyId === storyId);
+  // storyId bir hikâye ya da (29 Kasım) anlama sorusu yazılmış bir diyalog kimliği.
+  const story = getListeningStory(storyId);
+  const lesson = ALL_LESSONS.find((item) => listeningLessons([item]).length > 0 && listeningSourceId(item) === storyId);
   const styles = useThemedStyles(createStyles);
   const textStyles = useTextStyles();
   const colors = useThemeColors();

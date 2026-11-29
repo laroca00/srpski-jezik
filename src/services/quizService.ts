@@ -38,6 +38,7 @@ import type { GrammarRoute } from '@/types/lesson';
 import type { Dialogue, Story } from '@/types/reading';
 import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
+import { getListeningStory } from '@data/listeningData';
 import { dialogueLineId, readingLineAsWord, storySentenceId } from '@utils/reading';
 import { buildPastTenseTable, getParticiple, type Participle } from '@utils/pastTense';
 import { accusativeDistractors, explainAccusative, toAccusative } from '@utils/accusative';
@@ -2696,7 +2697,7 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
     return story ? generateStoryQuiz(story, options) : [];
   }
   if (options.listeningStoryId) {
-    const story = getStoryById(options.listeningStoryId);
+    const story = getListeningStory(options.listeningStoryId);
     return story ? generateListeningStoryQuiz(story, options) : [];
   }
   if (options.lessonFlow) return generateLessonFlow(words, options);

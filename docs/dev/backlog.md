@@ -102,7 +102,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - [x] `numeralWord` 100'ün üstü (fiyatlar 101-9999) + `count` fiyat kalıpları; bağımsız tablo testi. — 29 Kasım 04:00 turu: yüzler elle (`HUNDRED_WORDS`, dvesta / trista düzensiz), binler hiljadu / dve hiljade / pet hiljada, son basamaktaki 1-2 isme uyar; iki yeni fiyat kalıbı (`price_bread` 101-150, `price_lunch` 250-3400), NumbersScreen'de iki cümle; 24 elle sayı + 8 kalıp cümlesi, 5 mutasyon. Ayrıntı grammar.md.
 - [x] Sözlükte kısa zamir araması: "ga / mu / je / joj / im" → on / ona / oni.
 - [x] Gelecek zamanın kısa yardımcı kalıbı ("Ona ___ raditi sutra.") her fiile uygulanıyor; tümleçsiz kalınca tuhaf ("Oni će morati sutra.", "Mi ćemo tešiti sutra."). Gelecek konu testi ve sınavın yedek havuzu bundan. Öneri: modal / geçişli fiillerde kaynaşık kalıp ya da örnek cümle (Ö3 gecesinde görüldü, dokunulmadı).
-- [ ] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt).
+- [x] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt). — 29 Kasım 04:00 turu: 6 diyaloğa 3'er elle soru (`data/listeningData.ts`), diyalog hikâye biçimine çevrilip mevcut dinleme ekranı ve üreticisiyle açılıyor; Serbest çalışmadaki bölümde 22 hikâye + 6 diyalog; elle kanıt repliği tablosu, D2 ele verme denetimi iki dilde, 4 mutasyon. Cihazda görülmedi: bölüm listesi ve bir diyaloğun dinlenip sorularının açılması.
 
 ## 2300 kelime (26 Kasım, sahibin kararı: hedef 2000 → 2300)
 
