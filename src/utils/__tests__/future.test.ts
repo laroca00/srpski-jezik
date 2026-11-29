@@ -103,6 +103,9 @@ const FUSED_JA: Record<string, string> = {
   // 29 Kasım: shopping2. Hepsi kaynaşık; -uj- / -aje- gelecekte yok: upakovaću, pristajaću; dönüşlüde se sonra: cenkaću se.
   Sniziti: 'sniziću', Naručiti: 'naručiću', Upakovati: 'upakovaću', 'Cenkati se': 'cenkaću se', Razgledati: 'razgledaću',
   Pristajati: 'pristajaću', Koštati: 'koštaću', Izmeriti: 'izmeriću', Dostaviti: 'dostaviću',
+  // 29 Kasım: internet. Hepsi kaynaşık; -m- (preuzmem) ve ž (povežem) gelecekte yok: preuzeću, povezaću se.
+  Preuzeti: 'preuzeću', Sačuvati: 'sačuvaću', 'Odjaviti se': 'odjaviću se', Instalirati: 'instaliraću', Ažurirati: 'ažuriraću', Napuniti: 'napuniću',
+  Kliknuti: 'kliknuću', Proslediti: 'proslediću', Ukucati: 'ukucaću', 'Povezati se': 'povezaću se', Blokirati: 'blokiraću', Slikati: 'slikaću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

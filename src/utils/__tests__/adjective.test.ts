@@ -257,6 +257,12 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   shopping2_039: ['kvalitetan', 'kvalitetna', 'kvalitetno'],
   shopping2_040: ['elegantan', 'elegantna', 'elegantno'],
   shopping2_041: ['ograničen', 'ograničena', 'ograničeno'],
+  // 29 Kasım: internet (elle). -an'da a düşer (bežična, dostupna) ama zaključan ortaçtır, a kalır (zaključana); digitalni, mobilni -i'li.
+  internet_037: ['bežičan', 'bežična', 'bežično'],
+  internet_038: ['dostupan', 'dostupna', 'dostupno'],
+  internet_039: ['zaključan', 'zaključana', 'zaključano'],
+  internet_040: ['digitalni', 'digitalna', 'digitalno'],
+  internet_041: ['mobilni', 'mobilna', 'mobilno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -288,6 +294,7 @@ describe('sıfat uyumu', () => {
         'descriptions_049', // koristan → korisna
         'feelings_024', // razočaran → razočarana
         'feelings_032', // pospan → pospana
+        'internet_039', // zaključan → zaključana
         'qualities_002', // nizak → niska
         'qualities_006', // uzak → uska
         'qualities_007', // debeo

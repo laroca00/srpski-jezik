@@ -170,6 +170,12 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   shopping2_039: ['shopping2_005', 'shopping2_004', 'furniture_005', 'body_015'], // Kvalitetan: kvalitetna roba, kvalitetan proizvod, kvalitetan nameštaj, kvalitetna jakna
   shopping2_040: ['body_013', 'clothing_010', 'clothing_004', 'clothing_016'], // Elegantan: elegantna haljina, elegantno odelo, elegantan kaput, elegantna tašna
   shopping2_041: ['clothing_039', 'numbers_029'], // Ograničen: ograničena ponuda, ograničeno vreme
+  // 29 Kasım: internet. Yalnız cihaz, ağ ve kilitlenen şeylerle; zaključan (ortaç) yalnız dişil isimlerle (cooking kararı).
+  internet_037: ['technology_009', 'technology_008', 'technology_005', 'technology_004'], // Bežičan: bežična mreža, bežičan internet, bežičan punjač, bežična tastatura
+  internet_038: ['technology_008', 'technology_013', 'technology_021'], // Dostupan: dostupan internet, dostupna aplikacija, dostupan sajt
+  internet_039: ['technology_032', 'technology_037', 'journeys_004'], // Zaključan: zaključana fioka, zaključana garaža, zaključana kapija
+  internet_040: ['technology_016', 'technology_017'], // Digitalni: digitalni fotoaparat, digitalna kamera
+  internet_041: ['objects_004', 'technology_009', 'technology_013', 'technology_008'], // Mobilni: mobilni telefon, mobilna mreža, mobilna aplikacija, mobilni internet
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -703,6 +709,20 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   shopping2_039: { kind: 'thing' }, // Kvalitetan
   shopping2_040: { kind: 'thing' }, // Elegantan
   shopping2_041: { kind: 'thing' }, // Ograničen
+  // 29 Kasım: internet. bežičan, dostupan kuralla (kayan a: bežična, dostupna); digitalni, mobilni -i'li biçim (lokalni gibi).
+  internet_037: { kind: 'thing' }, // Bežičan
+  internet_038: { kind: 'thing' }, // Dostupan
+  internet_039: {
+    kind: 'thing',
+    irregular: {
+      f: 'zaključana',
+      n: 'zaključano',
+      noteTr: 'Her -an kayan a değildir: zaključan → zaključana, zaključano (*zaključna olmaz; zaključati fiilinin ortacı). Kuvan gibi.',
+      noteEn: 'Not every -an has a fleeting a: zaključan → zaključana, zaključano (not *zaključna; it is the participle of zaključati). Like kuvan.',
+    },
+  },
+  internet_040: { kind: 'thing' }, // Digitalni
+  internet_041: { kind: 'thing' }, // Mobilni
 };
 
 export function isAdjective(wordId: string): boolean {

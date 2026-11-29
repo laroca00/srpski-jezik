@@ -163,6 +163,12 @@ const NOUN_IDS_IN_COOKING = new Set(Array.from({ length: 22 }, (_, index) => `co
  */
 const NOUN_IDS_IN_SHOPPING2 = new Set(Array.from({ length: 25 }, (_, index) => `shopping2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * internet (internet ve telefon, 29 Kasım, 2300 planının üçüncü partisi): 24 isim (internet_001-024), 12 fiil, 5 sıfat, 1 zarf.
+ * Öbekler (Propušteni poziv, Govorna pošta, Glasovna poruka, Nema signala, Korisničko ime, Mobilni podaci, Pametni telefon, Snimak ekrana) isim sayılmaz.
+ */
+const NOUN_IDS_IN_INTERNET = new Set(Array.from({ length: 24 }, (_, index) => `internet_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -473,6 +479,7 @@ const ANIMATE_IDS = new Set([
   ...['026', '027'].map((n) => `environment_${n}`), // insekt, mrav: Vidim insekta / mrava (28 Kasım)
   ...['022', '023', '025'].map((n) => `celebrations_${n}`), // sveštenik, anđeo, muzičar: Vidim sveštenika / anđela / muzičara (29 Kasım)
   ...['002', '016'].map((n) => `shopping2_${n}`), // potrošač, kasir: Pitam kasira (29 Kasım)
+  ...['003', '009'].map((n) => `internet_${n}`), // korisnik, pratilac: Imam novog pratioca (29 Kasım)
 ]);
 
 /**
@@ -505,6 +512,7 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   media_010: 'gledaoca',
   media_011: 'slušaoca',
   media_012: 'čitaoca',
+  internet_009: 'pratioca', // 29 Kasım: -lac → -oca (gledalac gibi)
   // 28 Kasım: relationships. Kayan a: svekar → svekra; canlı -ac isimleri: samac → samca, udovac → udovca (poslodavac gibi).
   relationships_016: 'svekra',
   relationships_021: 'samca',
@@ -621,6 +629,8 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   cooking_014: 'bosiljku', // kayan a: bosiljak → bosiljka
   shopping2_013: 'litru', // kayan a: litar → litra (29 Kasım)
   shopping2_014: 'trošku', // kayan a: trošak → troška
+  internet_009: 'pratiocu', // -lac → -oca (gledalac gibi, 29 Kasım)
+  internet_021: 'podatku', // kayan a: podatak → podatka
 };
 
 /**
@@ -710,6 +720,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   cooking_014: 'bosiljka', // kayan a
   shopping2_013: 'litra', // kayan a (29 Kasım): litar mleka, dva litra
   shopping2_014: 'troška', // kayan a
+  internet_009: 'pratioca', // -lac → -oca (29 Kasım)
+  internet_021: 'podatka', // kayan a: podatak → podatka
 };
 
 /**
@@ -806,6 +818,8 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   cooking_014: 'bosiljkom', // kayan a
   shopping2_013: 'litrom', // kayan a (29 Kasım)
   shopping2_014: 'troškom', // kayan a
+  internet_009: 'pratiocem', // -lac → -oca, yumuşak c'den sonra -em (29 Kasım)
+  internet_021: 'podatkom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -832,6 +846,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_ABSTRACT.has(wordId) ||
     NOUN_IDS_IN_COOKING.has(wordId) ||
     NOUN_IDS_IN_SHOPPING2.has(wordId) ||
+    NOUN_IDS_IN_INTERNET.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

@@ -365,6 +365,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   shopping2_011: 'kilogram', shopping2_012: 'gram', shopping2_013: 'litar', shopping2_014: 'trošak', shopping2_015: 'zamenu',
   shopping2_016: 'kasira', shopping2_017: 'plaćanje', shopping2_018: 'ratu', shopping2_019: 'prodaju', shopping2_020: 'drogeriju',
   shopping2_021: 'zlataru', shopping2_022: 'optiku', shopping2_023: 'ribarnicu', shopping2_024: 'uputstvo', shopping2_025: 'piljarnicu',
+  // 29 Kasım: internet, 61. ünite. Elle yazıldı, kuraldan türetilmedi. Canlı: korisnika, pratioca (l → o); podatak akuzatifte değişmez (cansız eril).
+  internet_001: 'nalog', internet_002: 'profil', internet_003: 'korisnika', internet_004: 'link', internet_005: 'pretraživač',
+  internet_006: 'obaveštenje', internet_007: 'ažuriranje', internet_008: 'lajk', internet_009: 'pratioca', internet_010: 'kontakt',
+  internet_011: 'imenik', internet_012: 'dopunu', internet_013: 'virus', internet_014: 'uređaj', internet_015: 'memoriju',
+  internet_016: 'igricu', internet_017: 'emotikon', internet_018: 'lokaciju', internet_019: 'pristup', internet_020: 'brzinu',
+  internet_021: 'podatak', internet_022: 'taster', internet_023: 'grupu', internet_024: 'sadržaj',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

@@ -664,6 +664,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Kampanya, kupon, etiket, kilo ve gram; kuyumcu, manav, alışveriş merkezi; sipariş etmek, pazarlık etmek, yakışmak; indirimli, ikinci el, taksitle',
     description_en: "Special offers, coupons, labels, kilos and grams; the jeweller's, the greengrocer's, the shopping centre; to order, to haggle, to suit; reduced, second-hand, in instalments",
   },
+  {
+    // 29 Kasım (2300 kelime planı, üçüncü parti): internet ve telefon.
+    id: 'internet',
+    name_sr: 'Na Internetu',
+    name_tr: 'İnternet ve Telefon',
+    name_en: 'Internet and Phone',
+    icon: 'globe-outline',
+    color: '#3E5C76',
+    wordCount: 50,
+    description_tr: 'Hesap, profil, bağlantı, bildirim, güncelleme, takipçi; indirmek, kaydetmek, kurmak, şarj etmek, tıklamak; kablosuz, kilitli, çevrimiçi; cevapsız arama, ekran görüntüsü',
+    description_en: 'Account, profile, link, notification, update, follower; to download, to save, to install, to charge, to click; wireless, locked, online; missed call, screenshot',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

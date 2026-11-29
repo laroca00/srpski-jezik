@@ -321,6 +321,12 @@ const TRUTH: Record<string, string> = {
   shopping2_011: 'kilograma', shopping2_012: 'grama', shopping2_013: 'litra', shopping2_014: 'troška', shopping2_015: 'zamene',
   shopping2_016: 'kasira', shopping2_017: 'plaćanja', shopping2_018: 'rate', shopping2_019: 'prodaje', shopping2_020: 'drogerije',
   shopping2_021: 'zlatare', shopping2_022: 'optike', shopping2_023: 'ribarnice', shopping2_024: 'uputstva', shopping2_025: 'piljarnice',
+  // 29 Kasım: internet, 61. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: podatka; -lac → -oca: pratioca (nema signala, sto lajkova).
+  internet_001: 'naloga', internet_002: 'profila', internet_003: 'korisnika', internet_004: 'linka', internet_005: 'pretraživača',
+  internet_006: 'obaveštenja', internet_007: 'ažuriranja', internet_008: 'lajka', internet_009: 'pratioca', internet_010: 'kontakta',
+  internet_011: 'imenika', internet_012: 'dopune', internet_013: 'virusa', internet_014: 'uređaja', internet_015: 'memorije',
+  internet_016: 'igrice', internet_017: 'emotikona', internet_018: 'lokacije', internet_019: 'pristupa', internet_020: 'brzine',
+  internet_021: 'podatka', internet_022: 'tastera', internet_023: 'grupe', internet_024: 'sadržaja',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

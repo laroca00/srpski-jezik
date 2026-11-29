@@ -321,6 +321,12 @@ const TRUTH: Record<string, string> = {
   shopping2_011: 'kilogramom', shopping2_012: 'gramom', shopping2_013: 'litrom', shopping2_014: 'troškom', shopping2_015: 'zamenom',
   shopping2_016: 'kasirom', shopping2_017: 'plaćanjem', shopping2_018: 'ratom', shopping2_019: 'prodajom', shopping2_020: 'drogerijom',
   shopping2_021: 'zlatarom', shopping2_022: 'optikom', shopping2_023: 'ribarnicom', shopping2_024: 'uputstvom', shopping2_025: 'piljarnicom',
+  // 29 Kasım: internet, 61. ünite. Elle yazıldı, kuraldan türetilmedi. Yumuşak ünsüzden sonra -em: pretraživačem, uređajem, sadržajem, pratiocem; -nje → -njem: obaveštenjem.
+  internet_001: 'nalogom', internet_002: 'profilom', internet_003: 'korisnikom', internet_004: 'linkom', internet_005: 'pretraživačem',
+  internet_006: 'obaveštenjem', internet_007: 'ažuriranjem', internet_008: 'lajkom', internet_009: 'pratiocem', internet_010: 'kontaktom',
+  internet_011: 'imenikom', internet_012: 'dopunom', internet_013: 'virusom', internet_014: 'uređajem', internet_015: 'memorijom',
+  internet_016: 'igricom', internet_017: 'emotikonom', internet_018: 'lokacijom', internet_019: 'pristupom', internet_020: 'brzinom',
+  internet_021: 'podatkom', internet_022: 'tasterom', internet_023: 'grupom', internet_024: 'sadržajem',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -4867,6 +4867,101 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Hvala! Plaćanje je bilo brzo.', turkish: 'Teşekkürler! Ödeme hızlı oldu.', english: 'Thank you! The payment was quick.' },
     ],
   },
+  // u61: Hesap ve profil (internet: nalog, profil, korisnik, korisničko ime, pristup, pratilac, odjaviti se, blokirati, zaključan, onlajn)
+  u61_l1: {
+    introTr:
+      'Hesap açmak napraviti nalog ile söylenir, profil de hesabın sayfasıdır. Odjaviti se dönüşlüdür: se ikinci sıraya gelir (uvek se odjavim). Pratilac çekimde l → o olur: pratioca, pratiocu (gledalac gibi).',
+    introEn:
+      'Opening an account is napraviti nalog, and profil is the page of the account. Odjaviti se is reflexive: se takes second place (uvek se odjavim). Pratilac changes l to o when declined: pratioca, pratiocu (like gledalac).',
+    examples: [
+      { serbian: 'Imam nalog i profil.', turkish: 'Hesabım ve profilim var.', english: 'I have an account and a profile.' },
+      { serbian: 'Ne znam korisničko ime.', turkish: 'Kullanıcı adını bilmiyorum.', english: 'I do not know the username.' },
+      { serbian: 'Ana je sada onlajn.', turkish: 'Ana şu an çevrimiçi.', english: 'Ana is online now.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li si onlajn?', turkish: 'Ana, çevrimiçi misin?', english: 'Ana, are you online?' },
+      { ...ANA, serbian: 'Ne. Profil mi je zaključan.', turkish: 'Hayır. Profilim kilitli.', english: 'No. My profile is locked.' },
+      { ...MARKO, serbian: 'Imaš li pristup nalogu?', turkish: 'Hesabına erişimin var mı?', english: 'Do you have access to your account?' },
+      { ...ANA, serbian: 'Nemam. Ne znam korisničko ime.', turkish: 'Yok. Kullanıcı adını bilmiyorum.', english: 'No. I do not know the username.' },
+      { ...MARKO, serbian: 'Brat zna korisničko ime.', turkish: 'Ağabeyin kullanıcı adını biliyor.', english: 'Your brother knows the username.' },
+    ],
+  },
+  // u61: Bağlantı ve arama (internet: link, pretraživač, kliknuti, ukucati, brzina, bežičan, dostupan, lokacija, podatak, mobilni podaci)
+  u61_l2: {
+    introTr:
+      'Kliknuti -nuti ile biter ve şimdiki zamanda -nem olur: kliknem, klikneš. Bežičan ve dostupan kayan a ile çekilir: bežična mreža, dostupna aplikacija.',
+    introEn:
+      'Kliknuti ends in -nuti and becomes -nem in the present: kliknem, klikneš. Bežičan and dostupan have a fleeting a: bežična mreža, dostupna aplikacija.',
+    examples: [
+      { serbian: 'Kliknem na link i čitam.', turkish: 'Bağlantıya tıklarım ve okurum.', english: 'I click on the link and read.' },
+      { serbian: 'Ukucam ime grada u pretraživač.', turkish: 'Şehrin adını arama motoruna yazarım.', english: 'I type the name of the city into the search engine.' },
+      { serbian: 'Bežična mreža je dostupna.', turkish: 'Kablosuz ağa erişilebiliyor.', english: 'The wireless network is available.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, gde si? Nemam lokaciju.', turkish: 'Marko, neredesin? Konum bende yok.', english: 'Marko, where are you? I do not have the location.' },
+      { ...MARKO, serbian: 'Mobilni podaci ne rade.', turkish: 'Mobil veri çalışmıyor.', english: 'My mobile data is not working.' },
+      { ...ANA, serbian: 'A bežična mreža?', turkish: 'Peki kablosuz ağ?', english: 'And the wireless network?' },
+      { ...MARKO, serbian: 'Radi. Sada kliknem na link.', turkish: 'Çalışıyor. Şimdi bağlantıya tıklıyorum.', english: 'It works. Now I am clicking on the link.' },
+      { ...ANA, serbian: 'Odlično! Vidim lokaciju.', turkish: 'Harika! Konumu görüyorum.', english: 'Great! I can see the location.' },
+    ],
+  },
+  // u61: Uygulama ve güncelleme (internet: uređaj, memorija, virus, ažuriranje, ažurirati, instalirati, preuzeti, sačuvati, igrica, digitalni)
+  u61_l3: {
+    introTr:
+      'Preuzeti uzeti gibi çekilir: preuzmem, preuzmeš, preuzmu. Ažurirati ve instalirati -irati ile biter ve düzenlidir: ažuriram, instaliram.',
+    introEn:
+      'Preuzeti is conjugated like uzeti: preuzmem, preuzmeš, preuzmu. Ažurirati and instalirati end in -irati and are regular: ažuriram, instaliram.',
+    examples: [
+      { serbian: 'Preuzmem igricu na telefon.', turkish: 'Telefona bir oyun indiririm.', english: 'I download a game to my phone.' },
+      { serbian: 'Uređaj nema memorije.', turkish: 'Cihazın hafızası yok.', english: 'The device has no memory left.' },
+      { serbian: 'Ažuriranje je važno.', turkish: 'Güncelleme önemli.', english: 'The update is important.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, telefon mi je spor.', turkish: 'Ana, telefonum yavaş.', english: 'Ana, my phone is slow.' },
+      { ...ANA, serbian: 'Da li ima virus?', turkish: 'Virüs mü var?', english: 'Does it have a virus?' },
+      { ...MARKO, serbian: 'Ne znam. Nema memorije.', turkish: 'Bilmiyorum. Hafızası yok.', english: 'I do not know. It has no memory left.' },
+      { ...ANA, serbian: 'Ja sačuvam slike na laptopu i ažuriram telefon.', turkish: 'Ben fotoğrafları dizüstü bilgisayarda saklarım ve telefonu güncellerim.', english: 'I save the photos on my laptop and update the phone.' },
+      { ...MARKO, serbian: 'Dobro. Sada instaliram ažuriranje.', turkish: 'Tamam. Şimdi güncellemeyi kuruyorum.', english: 'OK. Now I am installing the update.' },
+    ],
+  },
+  // u61: Grup ve mesaj (internet: lajk, emotikon, grupa, obaveštenje, sadržaj, snimak ekrana, glasovna poruka, proslediti, slikati, mobilni)
+  u61_l4: {
+    introTr:
+      'Proslediti ve slikati düzenlidir: prosledim, slikam. Lajk ve emotikon ünsüzle biten eril isimlerdir; grupa dişildir ve yön akuzatifle söylenir: šaljem u grupu.',
+    introEn:
+      'Proslediti and slikati are regular: prosledim, slikam. Lajk and emotikon are masculine nouns ending in a consonant; grupa is feminine and direction takes the accusative: šaljem u grupu.',
+    examples: [
+      { serbian: 'Slikam more i šaljem sliku u grupu.', turkish: 'Denizin fotoğrafını çekiyorum ve gruba gönderiyorum.', english: 'I take a photo of the sea and send it to the group.' },
+      { serbian: 'Prosledim ti poruku.', turkish: 'Mesajı sana iletirim.', english: 'I will forward you the message.' },
+      { serbian: 'Imam novo obaveštenje.', turkish: 'Yeni bir bildirimim var.', english: 'I have a new notification.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, imaš novo obaveštenje.', turkish: 'Marko, yeni bir bildirimin var.', english: 'Marko, you have a new notification.' },
+      { ...MARKO, serbian: 'Da, glasovna poruka iz grupe.', turkish: 'Evet, gruptan bir sesli mesaj.', english: 'Yes, a voice message from the group.' },
+      { ...ANA, serbian: 'Šta kaže?', turkish: 'Ne diyor?', english: 'What does it say?' },
+      { ...MARKO, serbian: 'Prosledim ti poruku. Ima i emotikon.', turkish: 'Mesajı sana iletiyorum. Bir de emoji var.', english: 'I am forwarding you the message. There is an emoji too.' },
+      { ...ANA, serbian: 'Odlično! Pravim snimak ekrana.', turkish: 'Harika! Ekran görüntüsü alıyorum.', english: 'Great! I am taking a screenshot.' },
+    ],
+  },
+  // u61: Telefon (internet: kontakt, imenik, dopuna, taster, napuniti, povezati se, propušteni poziv, govorna pošta, nema signala, pametni telefon)
+  u61_l5: {
+    introTr:
+      'Povezati se fiilinde z → ž olur: povežem se, poveže se. Nema signala genitif ister: nema + signala (nema vode gibi).',
+    introEn:
+      'In povezati se, z becomes ž: povežem se, poveže se. Nema signala takes the genitive: nema + signala (like nema vode).',
+    examples: [
+      { serbian: 'Napunim pametni telefon noću.', turkish: 'Akıllı telefonumu gece şarj ederim.', english: 'I charge my smartphone at night.' },
+      { serbian: 'Broj je u imeniku.', turkish: 'Numara rehberde.', english: 'The number is in the phone book.' },
+      { serbian: 'Kupujem dopunu za telefon.', turkish: 'Telefona kontör alıyorum.', english: 'I am buying a top-up for my phone.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, čuješ li me?', turkish: 'Ana, beni duyuyor musun?', english: 'Ana, can you hear me?' },
+      { ...ANA, serbian: 'Slabo. Ovde nema signala.', turkish: 'Zor duyuyorum. Burada telefon çekmiyor.', english: 'Barely. There is no signal here.' },
+      { ...MARKO, serbian: 'Imaš propušteni poziv.', turkish: 'Bir cevapsız araman var.', english: 'You have a missed call.' },
+      { ...ANA, serbian: 'Znam. Sada se povežem na mrežu.', turkish: 'Biliyorum. Şimdi ağa bağlanıyorum.', english: 'I know. I am connecting to the network now.' },
+      { ...MARKO, serbian: 'Dobro. Napuni i telefon!', turkish: 'Tamam. Telefonu da şarj et!', english: 'OK. Charge your phone too!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

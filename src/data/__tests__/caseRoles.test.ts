@@ -504,3 +504,24 @@ describe('60. ünitenin (shopping2) hâl rolleri', () => {
     expect(all.some((id) => NEW_THING_IDS.has(id))).toBe(false);
   });
 });
+
+describe('61. ünitenin (internet) hâl rolleri', () => {
+  it('cihaz ve video oyunu eşya, virüs ve içerik konu', () => {
+    // Elle: Kupujem uređaj / igricu; Pričamo o virusu / o sadržaju.
+    const THINGS: Record<string, string> = { internet_014: 'uređaj', internet_016: 'igricu' };
+    for (const [id, accusative] of Object.entries(THINGS)) {
+      expect([id, NEW_THING_IDS.has(id), toAccusative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative]);
+    }
+    const TOPICS: Record<string, string> = { internet_013: 'virusu', internet_024: 'sadržaju' };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('kişi ve yer yok; hesap, bağlantı, beğeni, veri, kontör hiçbir kalıpta değil', () => {
+    const all = Array.from({ length: 24 }, (_, index) => `internet_${String(index + 1).padStart(3, '0')}`);
+    expect(all.some((id) => NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
+    const outside = ['001', '004', '008', '012', '021'].map((n) => `internet_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
+  });
+});

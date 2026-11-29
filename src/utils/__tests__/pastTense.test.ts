@@ -445,6 +445,19 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   shopping2_032: { mSg: 'koštao', fSg: 'koštala' },
   shopping2_033: { mSg: 'izmerio', fSg: 'izmerila' },
   shopping2_034: { mSg: 'dostavio', fSg: 'dostavila' },
+  // 29 Kasım: internet fiilleri (elle). preuzeti → preuzeo (-m- yalnız şimdiki zamanda), povezati se → povezao se (ž yalnız şimdiki zamanda), kliknuti → kliknuo.
+  internet_025: { mSg: 'preuzeo', fSg: 'preuzela' },
+  internet_026: { mSg: 'sačuvao', fSg: 'sačuvala' },
+  internet_027: { mSg: 'odjavio se', fSg: 'odjavila se' },
+  internet_028: { mSg: 'instalirao', fSg: 'instalirala' },
+  internet_029: { mSg: 'ažurirao', fSg: 'ažurirala' },
+  internet_030: { mSg: 'napunio', fSg: 'napunila' },
+  internet_031: { mSg: 'kliknuo', fSg: 'kliknula' },
+  internet_032: { mSg: 'prosledio', fSg: 'prosledila' },
+  internet_033: { mSg: 'ukucao', fSg: 'ukucala' },
+  internet_034: { mSg: 'povezao se', fSg: 'povezala se' },
+  internet_035: { mSg: 'blokirao', fSg: 'blokirala' },
+  internet_036: { mSg: 'slikao', fSg: 'slikala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

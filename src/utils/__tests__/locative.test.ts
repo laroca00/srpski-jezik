@@ -313,6 +313,12 @@ const TRUTH: Record<string, string> = {
   shopping2_011: 'kilogramu', shopping2_012: 'gramu', shopping2_013: 'litru', shopping2_014: 'trošku', shopping2_015: 'zameni',
   shopping2_016: 'kasiru', shopping2_017: 'plaćanju', shopping2_018: 'rati', shopping2_019: 'prodaji', shopping2_020: 'drogeriji',
   shopping2_021: 'zlatari', shopping2_022: 'optici', shopping2_023: 'ribarnici', shopping2_024: 'uputstvu', shopping2_025: 'piljarnici',
+  // 29 Kasım: internet, 61. ünite. Elle yazıldı, kuraldan türetilmedi. na profilu, u imeniku, u grupi, o virusu, o sadržaju; pratiocu, podatku.
+  internet_001: 'nalogu', internet_002: 'profilu', internet_003: 'korisniku', internet_004: 'linku', internet_005: 'pretraživaču',
+  internet_006: 'obaveštenju', internet_007: 'ažuriranju', internet_008: 'lajku', internet_009: 'pratiocu', internet_010: 'kontaktu',
+  internet_011: 'imeniku', internet_012: 'dopuni', internet_013: 'virusu', internet_014: 'uređaju', internet_015: 'memoriji',
+  internet_016: 'igrici', internet_017: 'emotikonu', internet_018: 'lokaciji', internet_019: 'pristupu', internet_020: 'brzini',
+  internet_021: 'podatku', internet_022: 'tasteru', internet_023: 'grupi', internet_024: 'sadržaju',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -344,7 +350,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(100);
+    expect(overridden).toHaveLength(102);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
