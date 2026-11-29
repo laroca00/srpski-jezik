@@ -67,6 +67,16 @@ export const NUMERAL_WORDS: Readonly<Record<number, string>> = {
   50: 'pedeset', 60: 'šezdeset', 70: 'sedamdeset', 80: 'osamdeset', 90: 'devedeset', 100: 'sto',
 };
 
+/**
+ * Yüzler elle (29 Kasım, fiyatlar 101-9999): 200 ve 300 düzensiz (dvesta, trista),
+ * öbürleri bitişik "sayı + sto" (četiristo, šeststo). Binler `numeralWord`'da:
+ * hiljada dişil isim gibi sayılır, fiyat kalıplarında akuzatif: hiljadu, dve / tri /
+ * četiri hiljade, pet hiljada.
+ */
+export const HUNDRED_WORDS: Readonly<Record<number, string>> = {
+  1: 'sto', 2: 'dvesta', 3: 'trista', 4: 'četiristo', 5: 'petsto', 6: 'šeststo', 7: 'sedamsto', 8: 'osamsto', 9: 'devetsto',
+};
+
 // ---------------------------------------------------------------------------
 // Quiz kalıpları
 // ---------------------------------------------------------------------------
@@ -98,6 +108,9 @@ export const COUNT_FRAMES: CountFrame[] = [
   { key: 'order', template: '{N} ___, molim.', ids: ['food_003', 'food_004', 'kitchen_043', 'food_006', 'kitchen_024', 'kitchen_022', 'kitchen_023'], numbers: [1, 2, 3, 4, 5, 6] },
   { key: 'price_dinar', template: 'Kafa košta {n} ___.', ids: ['shopping_013'], numbers: [21, 30, 50, 60, 80, 90, 100] },
   { key: 'price_euro', template: 'Karta košta {n} ___.', ids: ['shopping_014'], numbers: [1, 2, 3, 4, 5, 10, 12, 20, 21, 22, 25] },
+  // 29 Kasım: 100'ün üstündeki fiyatlar. Biçimi yine son iki basamak seçer (sto jedan dinar, sto dva dinara, sto jedanaest dinara).
+  { key: 'price_bread', template: 'Hleb košta {n} ___.', ids: ['shopping_013'], numbers: [101, 102, 104, 111, 115, 120, 150] },
+  { key: 'price_lunch', template: 'Ručak košta {n} ___.', ids: ['shopping_013'], numbers: [250, 452, 900, 1000, 1001, 1200, 1500, 2000, 2500, 3400] },
   { key: 'wait', template: 'Čekam {n} ___.', ids: ['numbers_015', 'numbers_016', 'numbers_017'], numbers: [2, 3, 4, 5, 10, 15, 20, 22, 25] },
   { key: 'learn', template: 'Učim srpski {n} ___.', ids: ['numbers_017', 'numbers_018', 'numbers_019', 'numbers_020'], numbers: [2, 3, 4, 5, 6, 11, 12] },
   {
@@ -173,6 +186,8 @@ export const PRICE_SENTENCES: CountSentence[] = [
   { template: 'Karta košta {phrase}.', n: 2, id: 'shopping_014', turkish: 'Bilet iki avro.', english: 'The ticket costs two euros.' },
   { template: 'Pivo košta {phrase}.', n: 3, id: 'shopping_014', turkish: 'Bira üç avro.', english: 'The beer costs three euros.' },
   { template: 'Sok košta {phrase}.', n: 21, id: 'shopping_013', turkish: 'Meyve suyu yirmi bir dinar.', english: 'The juice costs twenty-one dinars.' },
+  { template: 'Hleb košta {phrase}.', n: 102, id: 'shopping_013', turkish: 'Ekmek yüz iki dinar.', english: 'The bread costs a hundred and two dinars.' },
+  { template: 'Ručak košta {phrase}.', n: 1200, id: 'shopping_013', turkish: 'Öğle yemeği bin iki yüz dinar.', english: 'Lunch costs one thousand two hundred dinars.' },
 ];
 
 export const TIME_SENTENCES: CountSentence[] = [

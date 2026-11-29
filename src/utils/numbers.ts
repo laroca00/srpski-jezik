@@ -1,5 +1,5 @@
 import type { Gender } from '@/types/grammar';
-import { GENITIVE_PLURAL_OVERRIDES, NUMERAL_WORDS } from '@data/countData';
+import { GENITIVE_PLURAL_OVERRIDES, HUNDRED_WORDS, NUMERAL_WORDS } from '@data/countData';
 import { getNounGender } from '@data/nounData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import type { Messages } from '@/i18n';
@@ -98,13 +98,35 @@ function agreeingDigit(digit: number, gender: Gender): string {
   return NUMERAL_WORDS[digit];
 }
 
-/** 1-100 arası sayının yazımı, isme uyarak: dvadeset jedna, dve, sto. */
-export function numeralWord(n: number, gender: Gender): string {
-  if (!Number.isInteger(n) || n < 1 || n > 100) throw new Error(`Desteklenmeyen sayı: ${n}`);
+/** 1-99: dvadeset jedna, dve, četrdeset sedam. */
+function belowHundred(n: number, gender: Gender): string {
   if (n <= 2) return agreeingDigit(n, gender);
   if (NUMERAL_WORDS[n]) return NUMERAL_WORDS[n];
   const tens = Math.floor(n / 10) * 10;
   return `${NUMERAL_WORDS[tens]} ${agreeingDigit(n % 10, gender)}`;
+}
+
+/** Binler: hiljada dişil sayılır (hiljadu, dve hiljade, pet hiljada). */
+function thousandWord(thousands: number): string {
+  if (thousands === 1) return 'hiljadu';
+  if (thousands <= 4) return `${agreeingDigit(thousands, 'f')} hiljade`;
+  return `${NUMERAL_WORDS[thousands]} hiljada`;
+}
+
+/**
+ * 1-9999 arası sayının yazımı, isme uyarak: dvadeset jedna, sto dve, hiljadu dvesta.
+ * Basamaklar ayrı yazılır; yalnızca son basamaktaki 1 ve 2 isme uyar.
+ */
+export function numeralWord(n: number, gender: Gender): string {
+  if (!Number.isInteger(n) || n < 1 || n > 9999) throw new Error(`Desteklenmeyen sayı: ${n}`);
+  const thousands = Math.floor(n / 1000);
+  const hundreds = Math.floor((n % 1000) / 100);
+  const rest = n % 100;
+  const parts: string[] = [];
+  if (thousands > 0) parts.push(thousandWord(thousands));
+  if (hundreds > 0) parts.push(HUNDRED_WORDS[hundreds]);
+  if (rest > 0) parts.push(belowHundred(rest, gender));
+  return parts.join(' ');
 }
 
 export interface CountNoun {

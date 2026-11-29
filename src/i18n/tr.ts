@@ -1497,7 +1497,7 @@ export const tr = {
     irregularTitle: 'Tuzak: düzensiz biçimler',
     irregularDescription: 'Kuraldan çıkmayan çoğul genitifler, ezberlenir. "Sat" ve "mesec" en sık duyulanlar: pet sati, šest meseci.',
     priceTitle: 'Koliko košta? Fiyat',
-    priceDescription: 'Fiyatta da aynı kural: jedan dinar, dva dinara, sto dinara. Evro eril çekilir: jedan evro, dva evra, pet evra.',
+    priceDescription: 'Fiyatta da aynı kural: jedan dinar, dva dinara, sto dinara. Evro eril çekilir: jedan evro, dva evra, pet evra. Büyük sayılarda da son iki rakama bakılır: sto dva dinara, hiljadu dinara (bin), dve hiljade dinara.',
     timeTitle: 'Saat ve süre',
     timeDescription: 'Saati söylerken fiil de sayıya uyar: 2-4 ile "su" (Sada su dva sata), öbürleriyle "je" (Sada je pet sati). Süre için sayı + isim yeterli: Čekam deset minuta.',
   },

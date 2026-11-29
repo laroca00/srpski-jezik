@@ -1481,7 +1481,7 @@ export const en: Messages = {
     irregularTitle: 'Trap: irregular forms',
     irregularDescription: 'Genitive plurals that do not follow the rule, to memorise. "Sat" and "mesec" are the ones you will hear most: pet sati, šest meseci.',
     priceTitle: 'Koliko košta? Prices',
-    priceDescription: 'Prices follow the same rule: jedan dinar, dva dinara, sto dinara. Evro is declined as masculine: jedan evro, dva evra, pet evra.',
+    priceDescription: 'Prices follow the same rule: jedan dinar, dva dinara, sto dinara. Evro is declined as masculine: jedan evro, dva evra, pet evra. With big numbers, look at the last two digits too: sto dva dinara, hiljadu dinara (a thousand), dve hiljade dinara.',
     timeTitle: 'Time and duration',
     timeDescription: 'When telling the time the verb agrees with the number too: "su" with 2-4 (Sada su dva sata), "je" otherwise (Sada je pet sati). For a duration, number + noun is enough: Čekam deset minuta.',
   },

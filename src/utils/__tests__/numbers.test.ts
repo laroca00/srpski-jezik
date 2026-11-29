@@ -79,9 +79,23 @@ describe('sayının yazımı', () => {
     expect(numeralWord(n, gender)).toBe(word);
   });
 
+  // 29 Kasım: 101-9999, elle yazıldı (kuraldan türetilmedi).
+  it.each([
+    [101, 'm', 'sto jedan'], [102, 'f', 'sto dve'], [102, 'm', 'sto dva'], [111, 'm', 'sto jedanaest'],
+    [115, 'm', 'sto petnaest'], [200, 'm', 'dvesta'], [250, 'm', 'dvesta pedeset'], [300, 'f', 'trista'],
+    [452, 'm', 'četiristo pedeset dva'], [500, 'm', 'petsto'], [600, 'm', 'šeststo'], [701, 'n', 'sedamsto jedno'],
+    [800, 'm', 'osamsto'], [999, 'm', 'devetsto devedeset devet'], [1000, 'm', 'hiljadu'], [1001, 'm', 'hiljadu jedan'],
+    [1200, 'm', 'hiljadu dvesta'], [2000, 'm', 'dve hiljade'], [2500, 'm', 'dve hiljade petsto'],
+    [3400, 'm', 'tri hiljade četiristo'], [4021, 'f', 'četiri hiljade dvadeset jedna'], [5000, 'm', 'pet hiljada'],
+    [7350, 'm', 'sedam hiljada trista pedeset'], [9999, 'm', 'devet hiljada devetsto devedeset devet'],
+  ] as const)('%i (%s) → %s', (n, gender, word) => {
+    expect(numeralWord(n, gender)).toBe(word);
+  });
+
   it('desteklenmeyen sayı gürültülü hata verir', () => {
     expect(() => numeralWord(0, 'm')).toThrow();
-    expect(() => numeralWord(101, 'm')).toThrow();
+    expect(() => numeralWord(10000, 'm')).toThrow();
+    expect(() => numeralWord(2.5, 'm')).toThrow();
   });
 });
 
@@ -175,6 +189,14 @@ describe('sayı soruları: kalıplar', () => {
     ['price_euro', 'shopping_014', 12, 'Karta košta dvanaest evra.'],
     ['price_dinar', 'shopping_013', 21, 'Kafa košta dvadeset jedan dinar.'],
     ['price_dinar', 'shopping_013', 100, 'Kafa košta sto dinara.'],
+    ['price_bread', 'shopping_013', 101, 'Hleb košta sto jedan dinar.'],
+    ['price_bread', 'shopping_013', 102, 'Hleb košta sto dva dinara.'],
+    ['price_bread', 'shopping_013', 111, 'Hleb košta sto jedanaest dinara.'],
+    ['price_lunch', 'shopping_013', 452, 'Ručak košta četiristo pedeset dva dinara.'],
+    ['price_lunch', 'shopping_013', 1000, 'Ručak košta hiljadu dinara.'],
+    ['price_lunch', 'shopping_013', 1001, 'Ručak košta hiljadu jedan dinar.'],
+    ['price_lunch', 'shopping_013', 2000, 'Ručak košta dve hiljade dinara.'],
+    ['price_lunch', 'shopping_013', 3400, 'Ručak košta tri hiljade četiristo dinara.'],
     ['wait', 'numbers_016', 10, 'Čekam deset minuta.'],
     ['wait', 'numbers_015', 2, 'Čekam dva sata.'],
     ['wait', 'numbers_015', 5, 'Čekam pet sati.'],
@@ -216,7 +238,7 @@ describe('sayı soruları: kalıplar', () => {
   });
 
   it('akuzatif kalıplarında son basamağı 1 olan sayı yok (Imam jednu sestru: yalın değil)', () => {
-    const nominativeFrames = new Set(['order', 'price_dinar', 'price_euro']);
+    const nominativeFrames = new Set(['order', 'price_dinar', 'price_euro', 'price_bread', 'price_lunch']);
     for (const frame of COUNT_FRAMES) {
       if (nominativeFrames.has(frame.key)) continue;
       expect(frame.numbers.filter((n) => countForm(n) === 'nominative')).toEqual([]);
@@ -224,7 +246,7 @@ describe('sayı soruları: kalıplar', () => {
   });
 
   it('fiyat kalıbında 1 yalnızca cansız erille (košta jedan evro: akuzatif = yalın)', () => {
-    for (const key of ['price_dinar', 'price_euro']) {
+    for (const key of ['price_dinar', 'price_euro', 'price_bread', 'price_lunch']) {
       for (const id of frameOf(key).ids) expect(itemOf(id).genitive.gender).toBe('m');
     }
   });
@@ -317,6 +339,8 @@ describe('sayı ekranı', () => {
       'Karta košta dva evra.',
       'Pivo košta tri evra.',
       'Sok košta dvadeset jedan dinar.',
+      'Hleb košta sto dva dinara.',
+      'Ručak košta hiljadu dvesta dinara.',
     ]);
     expect(TIME_SENTENCES.map((item) => fillCountSentence(item.template, item.n, itemOf(item.id)))).toEqual([
       'Sada je jedan sat.',
