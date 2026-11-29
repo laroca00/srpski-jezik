@@ -67,6 +67,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Bežičan: 'bežični', Dostupan: 'dostupni', Zaključan: 'zaključani', Digitalni: 'digitalni', Mobilni: 'mobilni',
   // 30 Kasım: culture.
   Muzički: 'muzički', Klasičan: 'klasični', Savremen: 'savremeni', Umetnički: 'umetnički', Kulturni: 'kulturni', Narodni: 'narodni',
+  // 30 Kasım: health2.
+  Hroničan: 'hronični', Zarazan: 'zarazni', Bolan: 'bolni', Zdravstveni: 'zdravstveni',
 };
 
 /**

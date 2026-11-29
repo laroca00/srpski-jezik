@@ -270,6 +270,11 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   culture_047: ['umetnički', 'umetnička', 'umetničko'],
   culture_048: ['kulturni', 'kulturna', 'kulturno'],
   culture_049: ['narodni', 'narodna', 'narodno'],
+  // 30 Kasım: health2 (elle). hroničan → hronična, zarazan → zarazna, bolan → bolna (kayan a); zdravstveni -i'li.
+  health2_044: ['hroničan', 'hronična', 'hronično'],
+  health2_045: ['zarazan', 'zarazna', 'zarazno'],
+  health2_046: ['bolan', 'bolna', 'bolno'],
+  health2_047: ['zdravstveni', 'zdravstvena', 'zdravstveno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

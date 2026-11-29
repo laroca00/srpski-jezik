@@ -76,9 +76,9 @@ describe('seviye kapsamı (İlerleme paneli)', () => {
     expect(levelCoverage('A2', words.slice(0, 2), units.slice(0, 1), [], [])).toEqual({ level: 'A2', learnedWords: 0, totalWords: 0, completedLessons: 0, totalLessons: 0 });
   });
 
-  it('bugünkü müfredatta A2 = 48-62. üniteler: 726 kelime, 88 ders', () => {
+  it('bugünkü müfredatta A2 = 48-63. üniteler: 776 kelime, 94 ders', () => {
     const a2 = levelCoverage('A2', INITIAL_VOCABULARY, UNITS, [], []);
-    expect([a2.totalWords, a2.totalLessons]).toEqual([726, 88]);
+    expect([a2.totalWords, a2.totalLessons]).toEqual([776, 94]);
     const a1 = levelCoverage('A1', INITIAL_VOCABULARY, UNITS, [], []);
     expect(a1.totalWords + a2.totalWords).toBe(INITIAL_VOCABULARY.length);
   });

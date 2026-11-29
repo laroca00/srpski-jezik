@@ -108,6 +108,8 @@ const FUSED_JA: Record<string, string> = {
   Kliknuti: 'kliknuću', Proslediti: 'proslediću', Ukucati: 'ukucaću', 'Povezati se': 'povezaću se', Blokirati: 'blokiraću', Slikati: 'slikaću',
   // 30 Kasım: culture. Hepsi kaynaşık; -uj- (komponujem) gelecekte yok: komponovaću.
   Glumiti: 'glumiću', Režirati: 'režiraću', Izložiti: 'izložiću', Aplaudirati: 'aplaudiraću', Nastupiti: 'nastupiću', Komponovati: 'komponovaću',
+  // 30 Kasım: health2. Hepsi kaynaşık; -lje- (kašljem) gelecekte yok: kašljaću.
+  Kašljati: 'kašljaću', Povraćati: 'povraćaću', Krvariti: 'krvariću', 'Prehladiti se': 'prehladiću se', Slomiti: 'slomiću', Lečiti: 'lečiću', Gutati: 'gutaću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

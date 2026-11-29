@@ -183,6 +183,11 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   culture_047: ['culture_007', 'culture_027', 'freetime_014'], // Umetnički: umetnička galerija, umetničko delo, umetnička fotografija
   culture_048: ['life_020', 'freetime_023', 'life_011'], // Kulturni: kulturna tradicija, kulturni festival, kulturni život
   culture_049: ['freetime_003', 'freetime_016', 'freetime_005', 'life_052'], // Narodni: narodna muzika, narodni ples, narodna pesma, narodna nošnja
+  // 30 Kasım: health2. Yalnız hastalık ve beden isimleriyle; zarazan için grip değil (sıfat önde "zarazni grip" tuhaf, "Grip je zarazan" doğal).
+  health2_044: ['wellbeing_017', 'wellbeing_004', 'wellbeing_041', 'wellbeing_052'], // Hroničan: hronična bolest, hroničan kašalj, hroničan umor, hronična upala
+  health2_045: ['wellbeing_017', 'health2_006'], // Zarazan: zarazna bolest, zarazna infekcija
+  health2_046: ['health2_026', 'wellbeing_024', 'wellbeing_021', 'wellbeing_016', 'health2_009'], // Bolan: bolan zglob, bolno koleno, bolno rame, bolna rana, bolna opekotina
+  health2_047: ['errands_020', 'life_043'], // Zdravstveni: zdravstveno osiguranje, zdravstveni problem
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -738,6 +743,12 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   culture_047: { kind: 'thing' }, // Umetnički
   culture_048: { kind: 'thing' }, // Kulturni
   culture_049: { kind: 'thing' }, // Narodni
+  // 30 Kasım: health2. hroničan, zarazan, bolan kuralla (kayan a: hronična, zarazna, bolna); zdravstveni -i'li biçim.
+  // alergičan alınmadı: kişiyle kurulur ("alergičan sam na…"), elle seçilecek doğal isim öbeği yok.
+  health2_044: { kind: 'thing' }, // Hroničan
+  health2_045: { kind: 'thing' }, // Zarazan
+  health2_046: { kind: 'thing' }, // Bolan
+  health2_047: { kind: 'thing' }, // Zdravstveni
 };
 
 export function isAdjective(wordId: string): boolean {

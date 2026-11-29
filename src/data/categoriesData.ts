@@ -688,6 +688,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Sergi, galeri, ressam, heykel; tiyatro oyunu, sahne, yönetmen, prova; şarkıcı, koro, piyano, keman; roman, şiir, hikâye; oynamak, alkışlamak, beste yapmak; klasik, çağdaş, halk',
     description_en: 'Exhibitions, galleries, painters, sculptures; plays, the stage, directors, rehearsals; singers, choirs, the piano, the violin; novels, poetry, stories; to act, to applaud, to compose; classical, contemporary, folk',
   },
+  {
+    // 30 Kasım (2300 kelime planı, beşinci parti): sağlık 2 (belirtiler, tahliller, yaralanmalar, iç organlar, tedavi).
+    id: 'health2',
+    name_sr: 'Zdravlje i Lečenje',
+    name_tr: 'Sağlık ve Tedavi',
+    name_en: 'Health and Treatment',
+    icon: 'bandage-outline',
+    color: '#2F6B5E',
+    wordCount: 50,
+    description_tr: 'Belirti, teşhis, tahlil sonucu, sevk kâğıdı; enfeksiyon, astım, şeker hastalığı; yanık, morluk, kırık; kan, kemik, eklem, böbrek; aşı, iğne, antibiyotik, ameliyat; öksürmek, kusmak, üşütmek; kronik, bulaşıcı; hemşire, sağlık ocağı',
+    description_en: 'Symptoms, diagnoses, test results, referrals; infections, asthma, diabetes; burns, bruises, fractures; blood, bones, joints, kidneys; vaccines, injections, antibiotics, operations; to cough, to vomit, to catch a cold; chronic, contagious; nurses, health centres',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

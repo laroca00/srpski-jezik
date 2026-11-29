@@ -465,6 +465,14 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   culture_041: { mSg: 'aplaudirao', fSg: 'aplaudirala' },
   culture_042: { mSg: 'nastupio', fSg: 'nastupila' },
   culture_043: { mSg: 'komponovao', fSg: 'komponovala' },
+  // 30 Kasım: health2 fiilleri (elle). kašljati → kašljao (-lje- yalnız şimdiki zamanda); prehladiti se dönüşlü.
+  health2_037: { mSg: 'kašljao', fSg: 'kašljala' },
+  health2_038: { mSg: 'povraćao', fSg: 'povraćala' },
+  health2_039: { mSg: 'krvario', fSg: 'krvarila' },
+  health2_040: { mSg: 'prehladio se', fSg: 'prehladila se' },
+  health2_041: { mSg: 'slomio', fSg: 'slomila' },
+  health2_042: { mSg: 'lečio', fSg: 'lečila' },
+  health2_043: { mSg: 'gutao', fSg: 'gutala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

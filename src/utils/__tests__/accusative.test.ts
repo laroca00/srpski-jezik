@@ -380,6 +380,15 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   culture_026: 'talenat', culture_027: 'delo', culture_028: 'remek-delo', culture_029: 'autora', culture_030: 'lik',
   culture_031: 'probu', culture_032: 'poeziju', culture_033: 'poglavlje', culture_034: 'strip', culture_035: 'fotografa',
   culture_036: 'arhitekturu', culture_037: 'zbirku',
+  // 30 Kasım: health2, 63. ünite. Elle yazıldı, kuraldan türetilmedi. Canlı: hirurga, bolničara; specijalista -a ile eril (specijalistu); krv, kost, pritisak, ožiljak akuzatifte değişmez.
+  health2_001: 'simptom', health2_002: 'pritisak', health2_003: 'vakcinu', health2_004: 'uput', health2_005: 'nalaz',
+  health2_006: 'infekciju', health2_007: 'ožiljak', health2_008: 'modricu', health2_009: 'opekotinu', health2_010: 'prelom',
+  health2_011: 'injekciju', health2_012: 'antibiotik', health2_013: 'operaciju', health2_014: 'zubobolju', health2_015: 'vrtoglavicu',
+  health2_016: 'proliv', health2_017: 'hirurga', health2_018: 'specijalistu', health2_019: 'dijagnozu', health2_020: 'terapiju',
+  health2_021: 'krv', health2_022: 'puls', health2_023: 'jetru', health2_024: 'bubreg', health2_025: 'kost',
+  health2_026: 'zglob', health2_027: 'kičmu', health2_028: 'astmu', health2_029: 'dijabetes', health2_030: 'rendgen',
+  health2_031: 'ultrazvuk', health2_032: 'dozu', health2_033: 'nuspojavu', health2_034: 'bolničara', health2_035: 'svrab',
+  health2_036: 'osip',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

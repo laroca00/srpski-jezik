@@ -558,3 +558,29 @@ describe('62. ünitenin (culture) hâl rolleri', () => {
     expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
   });
 });
+
+describe('63. ünitenin (health2) hâl rolleri', () => {
+  it('cerrah, uzman doktor ve hasta bakıcı kişi, antibiyotik eşya, aşı ve ameliyat konu', () => {
+    // Elle: Idem kod specijaliste, Pričam sa hirurgom, Pitam bolničara; Kupujem antibiotik; Pričamo o vakcini / o operaciji.
+    const PERSONS: Record<string, [string, string, string]> = {
+      health2_017: ['hirurga', 'hirurga', 'hirurgom'],
+      health2_018: ['specijalistu', 'specijaliste', 'specijalistom'],
+      health2_034: ['bolničara', 'bolničara', 'bolničarom'],
+    };
+    for (const [id, [accusative, genitive, instrumental]] of Object.entries(PERSONS)) {
+      const w = word(id);
+      expect([id, NEW_PERSON_IDS.has(id), toAccusative(w.serbian, noun(id)).toLowerCase(), toGenitive(w.serbian, noun(id)).toLowerCase(), toInstrumental(w.serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative, genitive, instrumental]);
+    }
+    expect([NEW_THING_IDS.has('health2_012'), toAccusative(word('health2_012').serbian, noun('health2_012')).toLowerCase(), toGenitive(word('health2_012').serbian, noun('health2_012')).toLowerCase()]).toEqual([true, 'antibiotik', 'antibiotika']);
+    const TOPICS: Record<string, string> = { health2_003: 'vakcini', health2_005: 'nalazu', health2_013: 'operaciji', health2_019: 'dijagnozi', health2_020: 'terapiji' };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('organlar, yaralar ve belirtiler hiçbir kalıpta değil', () => {
+    // "Kupujem jetru", "Pričamo o svrabu", "Ja sam u kičmi" gibi saçma öbek çıkmasın.
+    const outside = ['001', '007', '008', '021', '023', '024', '025', '026', '027', '035', '036'].map((n) => `health2_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
+  });
+});

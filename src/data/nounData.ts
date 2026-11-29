@@ -175,6 +175,12 @@ const NOUN_IDS_IN_INTERNET = new Set(Array.from({ length: 24 }, (_, index) => `i
  */
 const NOUN_IDS_IN_CULTURE = new Set(Array.from({ length: 37 }, (_, index) => `culture_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * health2 (sağlık 2, 30 Kasım, 2300 planının beşinci partisi): 36 isim (health2_001-036), 7 fiil, 4 sıfat.
+ * Öbekler (Medicinska sestra, Analiza krvi, Dom zdravlja) isim sayılmaz.
+ */
+const NOUN_IDS_IN_HEALTH2 = new Set(Array.from({ length: 36 }, (_, index) => `health2_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -437,6 +443,22 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): savremena umetnost, ljubav prema umetnosti.',
     noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): savremena umetnost, ljubav prema umetnosti.',
   },
+  // 30 Kasım: health2.
+  health2_018: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: erkek uzman doktor. -ista isimleri hep böyledir (sportista, turista gibi): kod specijaliste, sa specijalistom; sıfat eril: dobar specijalista.',
+    noteEn: 'Ends in -a but is MASCULINE: a (male) specialist doctor. Nouns in -ista are all like this (sportista, turista): kod specijaliste, sa specijalistom; the adjective is masculine: dobar specijalista.',
+  },
+  health2_021: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (noć, reč gibi): crvena krv, analiza krvi. İnstrumental krvlju (v + j → vlj, ljubav → ljubavlju gibi).',
+    noteEn: 'Ends in a consonant but is FEMININE (like noć and reč): crvena krv, analiza krvi. The instrumental is krvlju (v + j → vlj, like ljubav → ljubavlju).',
+  },
+  health2_025: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (vest gibi): slomljena kost, bez kosti. İnstrumental košću (st + j → šć, vest → vešću gibi).',
+    noteEn: 'Ends in a consonant but is FEMININE (like vest): slomljena kost, bez kosti. The instrumental is košću (st + j → šć, like vest → vešću).',
+  },
 };
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
@@ -494,6 +516,8 @@ const ANIMATE_IDS = new Set([
   ...['003', '009'].map((n) => `internet_${n}`), // korisnik, pratilac: Imam novog pratioca (29 Kasım)
   // 30 Kasım: umetnik, slikar, pevač, reditelj, pesnik, autor, fotograf: Vidim pevača, Znam autora.
   ...['003', '005', '006', '009', '015', '029', '035'].map((n) => `culture_${n}`),
+  // 30 Kasım: hirurg, bolničar: Vidim hirurga, Zovem bolničara. specijalista -a ile eril, akuzatifi kuraldan (specijalistu).
+  ...['017', '034'].map((n) => `health2_${n}`),
 ]);
 
 /**
@@ -647,6 +671,8 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   internet_021: 'podatku', // kayan a: podatak → podatka
   culture_023: 'bubnju', // kayan a: bubanj → bubnja (30 Kasım)
   culture_026: 'talentu', // kayan a: talenat → talenta
+  health2_002: 'pritisku', // kayan a: pritisak → pritiska (30 Kasım)
+  health2_007: 'ožiljku', // kayan a: ožiljak → ožiljka
 };
 
 /**
@@ -740,6 +766,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   internet_021: 'podatka', // kayan a: podatak → podatka
   culture_023: 'bubnja', // kayan a (30 Kasım): zvuk bubnja
   culture_026: 'talenta', // kayan a: nema talenta
+  health2_002: 'pritiska', // kayan a (30 Kasım): merenje pritiska
+  health2_007: 'ožiljka', // kayan a: bez ožiljka
 };
 
 /**
@@ -840,6 +868,10 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   internet_021: 'podatkom', // kayan a
   culture_023: 'bubnjem', // kayan a, nj'den sonra -em (30 Kasım)
   culture_026: 'talentom', // kayan a
+  health2_002: 'pritiskom', // kayan a (30 Kasım)
+  health2_007: 'ožiljkom', // kayan a
+  health2_021: 'krvlju', // tek heceli dişil: -ju, v + j → vlj (ljubav → ljubavlju gibi)
+  health2_025: 'košću', // tek heceli dişil: -ju, st + j → šć (vest → vešću gibi)
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -868,6 +900,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_SHOPPING2.has(wordId) ||
     NOUN_IDS_IN_INTERNET.has(wordId) ||
     NOUN_IDS_IN_CULTURE.has(wordId) ||
+    NOUN_IDS_IN_HEALTH2.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

@@ -336,6 +336,15 @@ const TRUTH: Record<string, string> = {
   culture_026: 'talentom', culture_027: 'delom', culture_028: 'remek-delom', culture_029: 'autorom', culture_030: 'likom',
   culture_031: 'probom', culture_032: 'poezijom', culture_033: 'poglavljem', culture_034: 'stripom', culture_035: 'fotografom',
   culture_036: 'arhitekturom', culture_037: 'zbirkom',
+  // 30 Kasım: health2, 63. ünite. Elle yazıldı, kuraldan türetilmedi. bolničarom (-r'den sonra -om, slikarom gibi); krvlju, košću (tek heceli dişil -ju); pritiskom, ožiljkom (kayan a).
+  health2_001: 'simptomom', health2_002: 'pritiskom', health2_003: 'vakcinom', health2_004: 'uputom', health2_005: 'nalazom',
+  health2_006: 'infekcijom', health2_007: 'ožiljkom', health2_008: 'modricom', health2_009: 'opekotinom', health2_010: 'prelomom',
+  health2_011: 'injekcijom', health2_012: 'antibiotikom', health2_013: 'operacijom', health2_014: 'zuboboljom', health2_015: 'vrtoglavicom',
+  health2_016: 'prolivom', health2_017: 'hirurgom', health2_018: 'specijalistom', health2_019: 'dijagnozom', health2_020: 'terapijom',
+  health2_021: 'krvlju', health2_022: 'pulsom', health2_023: 'jetrom', health2_024: 'bubregom', health2_025: 'košću',
+  health2_026: 'zglobom', health2_027: 'kičmom', health2_028: 'astmom', health2_029: 'dijabetesom', health2_030: 'rendgenom',
+  health2_031: 'ultrazvukom', health2_032: 'dozom', health2_033: 'nuspojavom', health2_034: 'bolničarom', health2_035: 'svrabom',
+  health2_036: 'osipom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -5057,6 +5057,102 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Lepo! Idem i ja.', turkish: 'Güzel! Ben de geliyorum.', english: 'Nice! I am coming too.' },
     ],
   },
+  // u63: Doktorda (health2: simptom, dijagnoza, uput, nalaz, specijalista, medicinska sestra, dom zdravlja, pritisak, puls, analiza krvi)
+  u63_l1: {
+    introTr:
+      'Pritisak kayan a ile çekilir: pritiska, pritisku (nema pritiska). Specijalista -a ile biter ama eril bir isimdir: dobar specijalista, kod specijaliste. Nalaz tahlilin sonucudur, uput ise uzman doktora sevk kâğıdı.',
+    introEn:
+      'Pritisak has a fleeting a: pritiska, pritisku (nema pritiska). Specijalista ends in -a but is a masculine noun: dobar specijalista, kod specijaliste. Nalaz is the result of a test, and uput is the referral to a specialist.',
+    examples: [
+      { serbian: 'Pritisak je visok, a puls je dobar.', turkish: 'Tansiyon yüksek ama nabız iyi.', english: 'The blood pressure is high, but the pulse is good.' },
+      { serbian: 'Lekar mi daje uput za specijalistu.', turkish: 'Doktor bana uzman doktor için sevk kâğıdı veriyor.', english: 'The doctor is giving me a referral to a specialist.' },
+      { serbian: 'Nalaz je dobar.', turkish: 'Tahlil sonucu iyi.', english: 'The test results are good.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, danas idem u dom zdravlja.', turkish: 'Ana, bugün sağlık ocağına gidiyorum.', english: 'Ana, today I am going to the health centre.' },
+      { ...ANA, serbian: 'Zašto? Koji simptom imaš?', turkish: 'Neden? Ne belirtin var?', english: 'Why? What symptom do you have?' },
+      { ...MARKO, serbian: 'Imam visok pritisak. Treba mi analiza krvi.', turkish: 'Tansiyonum yüksek. Kan tahlili yaptırmam lazım.', english: 'I have high blood pressure. I need a blood test.' },
+      { ...ANA, serbian: 'Kada je nalaz?', turkish: 'Tahlil sonucu ne zaman?', english: 'When are the results?' },
+      { ...MARKO, serbian: 'Sutra. Posle idem kod specijaliste.', turkish: 'Yarın. Sonra uzman doktora gidiyorum.', english: 'Tomorrow. Afterwards I am going to a specialist.' },
+    ],
+  },
+  // u63: Hastalıklar (health2: infekcija, astma, dijabetes, proliv, vrtoglavica, zubobolja, kašljati, povraćati, prehladiti se, zarazan)
+  u63_l2: {
+    introTr:
+      'Kašljati -lje- ile çekilir: kašljem, kašlješ, oni kašlju. Prehladiti se dönüşlü ve bitmiş bir fiildir, çoğunlukla geçmiş zamanda gelir: Prehladio sam se. Zarazan kayan a alır: zarazna bolest.',
+    introEn:
+      'Kašljati conjugates with -lje-: kašljem, kašlješ, oni kašlju. Prehladiti se is reflexive and perfective, and usually comes in the past tense: Prehladio sam se. Zarazan has a fleeting a: zarazna bolest.',
+    examples: [
+      { serbian: 'Dete kašlje i povraća.', turkish: 'Çocuk öksürüyor ve kusuyor.', english: 'The child is coughing and vomiting.' },
+      { serbian: 'Baka ima dijabetes i astmu.', turkish: 'Büyükannemin şeker hastalığı ve astımı var.', english: 'Grandma has diabetes and asthma.' },
+      { serbian: 'Grip je zarazan.', turkish: 'Grip bulaşıcıdır.', english: 'The flu is contagious.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, zašto kašlješ?', turkish: 'Marko, neden öksürüyorsun?', english: 'Marko, why are you coughing?' },
+      { ...MARKO, serbian: 'Prehladio sam se. Imam i vrtoglavicu.', turkish: 'Üşüttüm. Başım da dönüyor.', english: 'I caught a cold. I am dizzy too.' },
+      { ...ANA, serbian: 'Da li je infekcija?', turkish: 'Enfeksiyon mu?', english: 'Is it an infection?' },
+      { ...MARKO, serbian: 'Možda. Grip je zarazan.', turkish: 'Belki. Grip bulaşıcıdır.', english: 'Maybe. The flu is contagious.' },
+      { ...ANA, serbian: 'Onda ne radi danas!', turkish: 'O zaman bugün çalışma!', english: 'Then do not work today!' },
+    ],
+  },
+  // u63: Yaralanmalar (health2: ožiljak, modrica, opekotina, prelom, krv, svrab, osip, krvariti, slomiti, bolan)
+  u63_l3: {
+    introTr:
+      'Ožiljak kayan a ile çekilir: ožiljka, ožiljku. Krv ünsüzle biter ama dişildir: analiza krvi, crvena krv. Slomiti bitmiş bir fiildir, çoğunlukla geçmiş zamanda gelir: Slomio sam ruku.',
+    introEn:
+      'Ožiljak has a fleeting a: ožiljka, ožiljku. Krv ends in a consonant but is feminine: analiza krvi, crvena krv. Slomiti is a perfective verb and usually comes in the past tense: Slomio sam ruku.',
+    examples: [
+      { serbian: 'Imam modricu na nozi.', turkish: 'Bacağımda morluk var.', english: 'I have a bruise on my leg.' },
+      { serbian: 'Brat je slomio ruku.', turkish: 'Erkek kardeşim kolunu kırdı.', english: 'My brother broke his arm.' },
+      { serbian: 'Opekotina je bolna.', turkish: 'Yanık ağrılı.', english: 'The burn is painful.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta imaš na ruci?', turkish: 'Ana, kolunda ne var?', english: 'Ana, what do you have on your arm?' },
+      { ...ANA, serbian: 'Modrica. Ruka je malo bolna.', turkish: 'Morluk. Kolum biraz ağrılı.', english: 'A bruise. My arm is a bit painful.' },
+      { ...MARKO, serbian: 'Da li je prelom?', turkish: 'Kırık mı?', english: 'Is it a fracture?' },
+      { ...ANA, serbian: 'Ne. A šta ti imaš na nozi?', turkish: 'Hayır. Peki senin bacağında ne var?', english: 'No. And what do you have on your leg?' },
+      { ...MARKO, serbian: 'Ožiljak. Slomio sam nogu prošle godine.', turkish: 'Yara izi. Geçen yıl bacağımı kırdım.', english: 'A scar. I broke my leg last year.' },
+    ],
+  },
+  // u63: Vücudun içi (health2: jetra, bubreg, kost, zglob, kičma, rendgen, ultrazvuk, operacija, gutati, hroničan)
+  u63_l4: {
+    introTr:
+      'Kost ünsüzle biter ama dişildir: bez kosti, sa košću. Jetra da dişildir: za jetru, u jetri. Hroničan kayan a alır: hronična bolest.',
+    introEn:
+      'Kost ends in a consonant but is feminine: bez kosti, sa košću. Jetra is feminine too: za jetru, u jetri. Hroničan has a fleeting a: hronična bolest.',
+    examples: [
+      { serbian: 'Sutra idem na rendgen.', turkish: 'Yarın röntgene gidiyorum.', english: 'Tomorrow I am going for an X-ray.' },
+      { serbian: 'Ultrazvuk bubrega je dobar.', turkish: 'Böbrek ultrasonu iyi.', english: 'The kidney ultrasound is good.' },
+      { serbian: 'Teško mi je da gutam.', turkish: 'Yutkunmakta zorlanıyorum.', english: 'It is hard for me to swallow.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kako je deda?', turkish: 'Marko, deden nasıl?', english: 'Marko, how is your grandfather?' },
+      { ...MARKO, serbian: 'Loše. Bolest kičme je hronična.', turkish: 'Kötü. Omurga hastalığı kronik.', english: 'Badly. His spine illness is chronic.' },
+      { ...ANA, serbian: 'Da li treba operacija?', turkish: 'Ameliyat gerekiyor mu?', english: 'Does he need an operation?' },
+      { ...MARKO, serbian: 'Možda. Sutra ima rendgen i ultrazvuk.', turkish: 'Belki. Yarın röntgeni ve ultrasonu var.', english: 'Maybe. Tomorrow he has an X-ray and an ultrasound.' },
+      { ...ANA, serbian: 'Javi mi posle!', turkish: 'Sonra bana haber ver!', english: 'Let me know afterwards!' },
+    ],
+  },
+  // u63: Tedavi (health2: vakcina, injekcija, antibiotik, terapija, doza, nuspojava, hirurg, bolničar, lečiti, zdravstveni)
+  u63_l5: {
+    introTr:
+      'Hirurg ve bolničar canlıdır, akuzatifte -a alır: Vidim hirurga, zovem bolničara. Antibiotik tekilde k\'yi korur: o antibiotiku, sa antibiotikom. Zdravstveni yalnız -i biçimiyle kullanılır: zdravstveno osiguranje, zdravstveni problem.',
+    introEn:
+      'Hirurg and bolničar are animate and take -a in the accusative: Vidim hirurga, zovem bolničara. Antibiotik keeps its k in the singular: o antibiotiku, sa antibiotikom. Zdravstveni only has the -i form: zdravstveno osiguranje, zdravstveni problem.',
+    examples: [
+      { serbian: 'Sestra daje injekciju.', turkish: 'Hemşire iğne yapıyor.', english: 'The nurse is giving an injection.' },
+      { serbian: 'Lekar leči infekciju antibiotikom.', turkish: 'Doktor enfeksiyonu antibiyotikle tedavi ediyor.', english: 'The doctor is treating the infection with an antibiotic.' },
+      { serbian: 'Terapija traje deset dana.', turkish: 'Tedavi on gün sürüyor.', english: 'The treatment lasts ten days.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li si dobila vakcinu?', turkish: 'Ana, aşı oldun mu?', english: 'Ana, did you get the vaccine?' },
+      { ...ANA, serbian: 'Da, juče. Sestra mi je dala injekciju.', turkish: 'Evet, dün. Hemşire bana iğne yaptı.', english: 'Yes, yesterday. The nurse gave me an injection.' },
+      { ...MARKO, serbian: 'Da li imaš nuspojave?', turkish: 'Yan etkisi var mı?', english: 'Do you have any side effects?' },
+      { ...ANA, serbian: 'Ne. Samo me malo boli ruka.', turkish: 'Hayır. Sadece kolum biraz ağrıyor.', english: 'No. My arm just hurts a little.' },
+      { ...MARKO, serbian: 'Dobro. Zdravstveno osiguranje plaća vakcinu?', turkish: 'Güzel. Aşıyı sağlık sigortası mı ödüyor?', english: 'Good. Does health insurance pay for the vaccine?' },
+      { ...ANA, serbian: 'Da, i ne plaćam ništa.', turkish: 'Evet, hiçbir şey ödemiyorum.', english: 'Yes, and I pay nothing.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

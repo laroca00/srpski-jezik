@@ -336,6 +336,15 @@ const TRUTH: Record<string, string> = {
   culture_026: 'talenta', culture_027: 'dela', culture_028: 'remek-dela', culture_029: 'autora', culture_030: 'lika',
   culture_031: 'probe', culture_032: 'poezije', culture_033: 'poglavlja', culture_034: 'stripa', culture_035: 'fotografa',
   culture_036: 'arhitekture', culture_037: 'zbirke',
+  // 30 Kasım: health2, 63. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: pritiska, ožiljka; krvi, kosti (ünsüzlü dişil); specijaliste (-a'lı eril).
+  health2_001: 'simptoma', health2_002: 'pritiska', health2_003: 'vakcine', health2_004: 'uputa', health2_005: 'nalaza',
+  health2_006: 'infekcije', health2_007: 'ožiljka', health2_008: 'modrice', health2_009: 'opekotine', health2_010: 'preloma',
+  health2_011: 'injekcije', health2_012: 'antibiotika', health2_013: 'operacije', health2_014: 'zubobolje', health2_015: 'vrtoglavice',
+  health2_016: 'proliva', health2_017: 'hirurga', health2_018: 'specijaliste', health2_019: 'dijagnoze', health2_020: 'terapije',
+  health2_021: 'krvi', health2_022: 'pulsa', health2_023: 'jetre', health2_024: 'bubrega', health2_025: 'kosti',
+  health2_026: 'zgloba', health2_027: 'kičme', health2_028: 'astme', health2_029: 'dijabetesa', health2_030: 'rendgena',
+  health2_031: 'ultrazvuka', health2_032: 'doze', health2_033: 'nuspojave', health2_034: 'bolničara', health2_035: 'svraba',
+  health2_036: 'osipa',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

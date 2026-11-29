@@ -46,6 +46,8 @@ export const NEW_PERSON_IDS = new Set([
   'shopping2_016',
   // 62. ünite (30 Kasım): şarkıcı, ressam, yönetmen, fotoğrafçı (Idem kod fotografa, Pričam sa rediteljem). umetnik, pesnik, autor dışarıda (genel rol adı: "Idem kod autora" tuhaf).
   ...ids('culture', ['005', '006', '009', '035']),
+  // 63. ünite (30 Kasım): cerrah, uzman doktor, hasta bakıcı (Idem kod specijaliste, Pričam sa hirurgom, Pitam bolničara).
+  ...ids('health2', ['017', '018', '034']),
 ]);
 
 /**
@@ -99,6 +101,8 @@ export const NEW_THING_IDS = new Set([
   ...ids('internet', ['014', '016']),
   // 62. ünite (30 Kasım): roman, çizgi roman, piyano, keman, davul ("Kupujem roman / violinu", "Nemam bubnja"). Dışarıda: skulptura, portret (satın alınır ama "Tražim portret" tuhaf), instrument (çok genel).
   ...ids('culture', ['016', '034', '021', '022', '023']),
+  // 63. ünite (30 Kasım): yalnız antibiyotik ("Kupujem antibiotik", "Nemam antibiotika"). Vakcina, injekcija, doza satın alınan eşya gibi sorulmaz; organlar ve yaralar eşya değil.
+  ...ids('health2', ['012']),
 ]);
 
 /**
@@ -147,6 +151,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('internet', ['013', '024']),
   // 62. ünite (30 Kasım): sergi, oyun, sanat, şiir, mimari, prömiyer ("Pričamo o izložbi / o umetnosti / o premijeri").
   ...ids('culture', ['001', '002', '004', '032', '036', '025']),
+  // 63. ünite (30 Kasım): aşı, tahlil sonucu, ameliyat, teşhis, tedavi ("Pričamo o vakcini / o nalazu / o operaciji"). Belirtiler ve organlar "o ___" ile tuhaf.
+  ...ids('health2', ['003', '005', '013', '019', '020']),
 ]);
 
 /**

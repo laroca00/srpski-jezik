@@ -341,6 +341,15 @@ const TRUTH: Record<string, string> = {
   culture_026: 'talentu', culture_027: 'delu', culture_028: 'remek-delu', culture_029: 'autoru', culture_030: 'liku',
   culture_031: 'probi', culture_032: 'poeziji', culture_033: 'poglavlju', culture_034: 'stripu', culture_035: 'fotografu',
   culture_036: 'arhitekturi', culture_037: 'zbirci',
+  // 30 Kasım: health2, 63. ünite. Elle yazıldı, kuraldan türetilmedi. modrici, vrtoglavici; pritisku, ožiljku (kayan a); bubregu, antibiotiku (tekilde ses değişimi yok); krvi, kosti.
+  health2_001: 'simptomu', health2_002: 'pritisku', health2_003: 'vakcini', health2_004: 'uputu', health2_005: 'nalazu',
+  health2_006: 'infekciji', health2_007: 'ožiljku', health2_008: 'modrici', health2_009: 'opekotini', health2_010: 'prelomu',
+  health2_011: 'injekciji', health2_012: 'antibiotiku', health2_013: 'operaciji', health2_014: 'zubobolji', health2_015: 'vrtoglavici',
+  health2_016: 'prolivu', health2_017: 'hirurgu', health2_018: 'specijalisti', health2_019: 'dijagnozi', health2_020: 'terapiji',
+  health2_021: 'krvi', health2_022: 'pulsu', health2_023: 'jetri', health2_024: 'bubregu', health2_025: 'kosti',
+  health2_026: 'zglobu', health2_027: 'kičmi', health2_028: 'astmi', health2_029: 'dijabetesu', health2_030: 'rendgenu',
+  health2_031: 'ultrazvuku', health2_032: 'dozi', health2_033: 'nuspojavi', health2_034: 'bolničaru', health2_035: 'svrabu',
+  health2_036: 'osipu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {
