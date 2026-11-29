@@ -527,12 +527,24 @@ function buildPastTenseQuestion(word: VocabularyItem, t: Messages): QuizQuestion
   };
 }
 
+/**
+ * Zarf boşluğuna başka bir zarf çoğunlukla da oturur: "Danas je ___ hladno."
+ * cümlesinde prilično da izuzetno da strašno da doğru (29 Kasım, `degree` partisi;
+ * sutra / danas gibi zaman zarflarında da aynı). Cevap zarfsa çeldirici zarf olmaz;
+ * havuzda zarf dışı kelime yoksa soru kurulmaz ve çoktan seçmeliye düşülür.
+ */
+const isAdverb = (item: VocabularyItem) => item.tags.includes('adverb');
+
+export function fillBlankDistractorPool(word: VocabularyItem, pool: VocabularyItem[]): VocabularyItem[] {
+  return pool.filter((item) => !item.serbian.includes(' ') && !(isAdverb(word) && isAdverb(item)));
+}
+
 function buildFillBlankQuestion(word: VocabularyItem, pool: VocabularyItem[], language: AppLanguage): QuizQuestion | null {
   const sentence = buildClozeSentence(word);
   if (!sentence) return null;
 
   const distractors = pickDistractors(
-    pool.filter((item) => !item.serbian.includes(' ')),
+    fillBlankDistractorPool(word, pool),
     word,
     2,
     language,

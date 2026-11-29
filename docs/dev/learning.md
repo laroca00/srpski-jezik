@@ -280,6 +280,12 @@ Sahibin geri bildirimi: kelime dersi konusunu eksiksiz öğretmeli, 7-8 kelimeli
 - u2: "Tanışma Kalıpları" 6 kelimeydi; drago mi je, zovem se…, kako se zovete? eklendi (greetings_024-026, 1380 kelime). İşlev listesine özne zamirleri girdi (u2 çekim dersinde tablo hâlinde öğretiliyor). "Dersin kelimesi diyalogda geçer" denetimi çekimli biçimleri de sayar (fiil dersinde mastar diyalogda geçmez: jesti → jedem).
 - u1: "Nezaket Sözleri" 6 kelimeydi; izvini, nema na čemu, izvolite eklendi (greetings_021-023, 1377 kelime). Molim "rica ederim" anlamını taşıdığı için nema na čemu İngilizcede "Don't mention it" (aynı anlamlı iki şık olmasın).
 
+### Boşluk doldurmada zarf çeldiricisi (29 Kasım, `degree` partisi)
+
+- **Sorun.** Zarfın boşluğuna başka bir zarf da oturur: "Danas je ___ hladno." için prilično / izuzetno / strašno / relativno hepsi doğru; "___ idem u školu." için sutra / danas da öyle. `degree` partisinde 24 tek kelimelik zarfın hemen hepsi bu durumdaydı; sorun whereandhow ve timewords zarflarında da önceden vardı (kalite ilkesi 3: tek doğru cevap).
+- **Karar.** Cevap `adverb` etiketliyse çeldirici `adverb` etiketli olamaz (`fillBlankDistractorPool`). Havuzda zarf dışı kelime yoksa (u58 dersleri, ünite sınavı) soru kurulmaz, çoktan seçmeliye / sınavın öteki türlerine düşülür. Zarf derecelerini elle gruplamak (yoğunlaştırıcı / sıklık) denendi ama gruplar arası da çok çift doğru çıkıyordu (stalno hladno, toliko hladno); basit kural seçildi. Karışık quizde zarf + isim karışık havuzda soru kolaylaşıyor ama tek doğru cevaplı.
+- **Test.** `fillBlankAdverb.test.ts`: elle "ikisi de doğru" çiftleri, zarf olmayan cevapta havuzun değişmediği, 200 karışık quiz ve bütün ünite sınavları; 2 mutasyon.
+
 ## Anlama soruları cevabı ele vermesin (26 Kasım, D2a, sürüyor)
 
 Ölçüm (`utils/reading.isComprehensionGiveaway`): doğru şık hikâyenin arayüz dilindeki çevirisinde birebir geçiyor ve hiçbir çeldirici geçmiyorsa soru "ele veriyor" sayılır. Öğrenci okuma aşamasında cümleye dokunup çeviriyi görüyor; soru ekranında metin Sırpça ve dokunulamaz (`ChoiceExercise` → `StoryPassage` onPress almıyor), ama şıklar az önce okunan çeviriyle kelimesi kelimesine eşleşince metni anlamadan cevaplanıyor. 26 Kasım ölçümü: 176 soru-dil çiftinin 111'i (tr 54, en 57).
