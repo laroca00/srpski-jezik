@@ -628,6 +628,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Fikir, görüş, olgu, kanıt, fark, imkân, sorumluluk, özgürlük, tehlike; şüphe etmek, karşılaştırmak, kanıtlamak, etkilemek; mümkün, açık, soyut; Bence…',
     description_en: 'Ideas, opinions, facts, evidence, differences, options, responsibility, freedom, danger; to doubt, to compare, to prove, to influence; possible, clear, abstract; In my opinion…',
   },
+  {
+    // 29 Kasım (2000 kelime planı, A2 bloğunun on birinci partisi): derece ve sıklık zarfları.
+    id: 'degree',
+    name_sr: 'Koliko i Koliko Često',
+    name_tr: 'Derece ve Sıklık',
+    name_en: 'Degree and Frequency',
+    icon: 'speedometer-outline',
+    color: '#5A6E7A',
+    wordCount: 36,
+    description_tr: 'Oldukça, son derece, o kadar; daha iyi, en çok, gittikçe daha az; sürekli, düzenli olarak, günde, yılda; birkaç kez, her seferinde, bir kez daha, şimdiye kadar',
+    description_en: 'Fairly, extremely, so much; better, most, less and less; constantly, regularly, a day, a year; several times, every time, once more, so far',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

@@ -4603,6 +4603,81 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Možda! Verujem u sudbinu.', turkish: 'Belki! Kadere inanırım.', english: 'Maybe! I believe in fate.' },
     ],
   },
+  // u58: Derece (degree: prilično, donekle, izuzetno, relativno, strašno, neverovatno, prosto, tako, toliko)
+  u58_l1: {
+    introTr:
+      'Derece zarfları sıfatın ya da fiilin önüne gelir: prilično hladno, izuzetno skup. Tako sıfatla kullanılır (tako lep: o kadar güzel), toliko ise miktar bildirir ve genitif alır: toliko posla (o kadar çok iş).',
+    introEn:
+      'Degree adverbs go before the adjective or verb: prilično hladno, izuzetno skup. Tako goes with adjectives (tako lep: so beautiful), while toliko gives an amount and takes the genitive: toliko posla (so much work).',
+    examples: [
+      { serbian: 'Film je prilično dobar.', turkish: 'Film oldukça iyi.', english: 'The film is fairly good.' },
+      { serbian: 'Beograd je izuzetno lep grad.', turkish: 'Belgrad son derece güzel bir şehir.', english: 'Belgrade is an exceptionally beautiful city.' },
+      { serbian: 'Danas imam toliko posla!', turkish: 'Bugün o kadar çok işim var ki!', english: 'I have so much work today!' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kako je bilo na ispitu?', turkish: 'Ana, sınav nasıldı?', english: 'Ana, how was the exam?' },
+      { ...ANA, serbian: 'Strašno! Ispit je bio izuzetno težak.', turkish: 'Berbattı! Sınav son derece zordu.', english: 'Awful! The exam was extremely hard.' },
+      { ...MARKO, serbian: 'Zašto si tako tužna?', turkish: 'Neden o kadar üzgünsün?', english: 'Why are you so sad?' },
+      { ...ANA, serbian: 'Ne znam. Znala sam prilično mnogo.', turkish: 'Bilmiyorum. Oldukça çok şey biliyordum.', english: 'I do not know. I knew quite a lot.' },
+      { ...MARKO, serbian: 'Vidiš! Ti si neverovatno pametna.', turkish: 'Gördün mü! Sen inanılmaz akıllısın.', english: 'You see! You are incredibly clever.' },
+    ],
+  },
+  // u58: Karşılaştırma (degree: najviše, najčešće, češće, bolje, najbolje, sve više, sve manje, jednako, zamalo)
+  u58_l2: {
+    introTr:
+      'Bolje ve najbolje, dobro (iyi) zarfının karşılaştırma biçimleridir; više ve najviše de mnogo zarfının. Sve ile karşılaştırma biçimi "gittikçe" anlamı verir: sve više, sve manje.',
+    introEn:
+      'Bolje and najbolje are the comparative and superlative of dobro (well); više and najviše are those of mnogo. Sve with a comparative means "more and more": sve više, sve manje.',
+    examples: [
+      { serbian: 'Ko najbolje kuva u kući?', turkish: 'Evde en iyi kim yemek yapar?', english: 'Who cooks best at home?' },
+      { serbian: 'Sve više volim Beograd.', turkish: 'Belgrad’ı gittikçe daha çok seviyorum.', english: 'I like Belgrade more and more.' },
+      { serbian: 'Zamalo sam zaboravio ključ.', turkish: 'Az kalsın anahtarı unutuyordum.', english: 'I nearly forgot the key.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta najviše voliš da jedeš?', turkish: 'Marko, en çok ne yemeyi seversin?', english: 'Marko, what do you like to eat most?' },
+      { ...MARKO, serbian: 'Najviše volim ribu.', turkish: 'En çok balığı severim.', english: 'I like fish most.' },
+      { ...ANA, serbian: 'I ja! Treba češće da jedemo ribu.', turkish: 'Ben de! Daha sık balık yemeliyiz.', english: 'Me too! We should eat fish more often.' },
+      { ...MARKO, serbian: 'Da, bolje je za zdravlje.', turkish: 'Evet, sağlık için daha iyi.', english: 'Yes, it is better for your health.' },
+    ],
+  },
+  // u58: Düzenlilik (degree: stalno, redovno, dnevno, mesečno, godišnje, ceo dan, svake godine, sve vreme, kratko)
+  u58_l3: {
+    introTr:
+      'Dnevno, nedeljno, mesečno ve godišnje "günde, haftada, ayda, yılda" demektir: dva puta dnevno. Ceo dan, sve vreme (akuzatif) ve svake godine (genitif) gibi zaman öbekleri edatsız kullanılır.',
+    introEn:
+      'Dnevno, nedeljno, mesečno and godišnje mean "a day, a week, a month, a year": dva puta dnevno. Time phrases such as ceo dan, sve vreme (accusative) and svake godine (genitive) need no preposition.',
+    examples: [
+      { serbian: 'Uzimam lek tri puta dnevno.', turkish: 'İlacı günde üç kez alıyorum.', english: 'I take the medicine three times a day.' },
+      { serbian: 'Svake godine idem kod bake.', turkish: 'Her yıl büyükanneme giderim.', english: 'Every year I go to my grandmother’s.' },
+      { serbian: 'Beba stalno plače.', turkish: 'Bebek sürekli ağlıyor.', english: 'The baby cries all the time.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li redovno ideš u teretanu?', turkish: 'Ana, düzenli olarak spor salonuna gidiyor musun?', english: 'Ana, do you go to the gym regularly?' },
+      { ...ANA, serbian: 'Da, tri puta nedeljno. A ti?', turkish: 'Evet, haftada üç kez. Ya sen?', english: 'Yes, three times a week. And you?' },
+      { ...MARKO, serbian: 'Ja ceo dan sedim na poslu.', turkish: 'Ben bütün gün işte oturuyorum.', english: 'I sit at work all day.' },
+      { ...ANA, serbian: 'Loše! Treba redovno da vežbaš.', turkish: 'Kötü! Düzenli olarak spor yapmalısın.', english: 'Bad! You should exercise regularly.' },
+      { ...MARKO, serbian: 'Znam, ali sve vreme radim.', turkish: 'Biliyorum ama hep çalışıyorum.', english: 'I know, but I work the whole time.' },
+    ],
+  },
+  // u58: Kaç kez (degree: triput, mnogo puta, nekoliko puta, poslednji put, svaki put, još jednom, odavno, do sada, od tada)
+  u58_l4: {
+    introTr:
+      'Put burada "kez, sefer" demektir: jednom, dvaput, triput; sayıdan, mnogo ve nekoliko kelimelerinden sonra puta gelir: pet puta, nekoliko puta. Poslednji put ve svaki put öbekleri de edatsız kullanılır.',
+    introEn:
+      'Here put means "time" (as in once, twice): jednom, dvaput, triput; after a number, mnogo or nekoliko it becomes puta: pet puta, nekoliko puta. The phrases poslednji put and svaki put need no preposition either.',
+    examples: [
+      { serbian: 'Pročitao sam knjigu triput.', turkish: 'Kitabı üç kez okudum.', english: 'I have read the book three times.' },
+      { serbian: 'Odavno ne pijem kafu.', turkish: 'Çoktandır kahve içmiyorum.', english: 'I gave up coffee long ago.' },
+      { serbian: 'Do sada je sve dobro.', turkish: 'Şimdiye kadar her şey yolunda.', english: 'So far everything is fine.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, kada si poslednji put bio na moru?', turkish: 'Marko, en son ne zaman denize gittin?', english: 'Marko, when were you last at the seaside?' },
+      { ...MARKO, serbian: 'Odavno! Pre tri godine.', turkish: 'Çok oldu! Üç yıl önce.', english: 'Ages ago! Three years ago.' },
+      { ...ANA, serbian: 'Ja idem svake godine.', turkish: 'Ben her yıl giderim.', english: 'I go every year.' },
+      { ...MARKO, serbian: 'Bio sam tamo mnogo puta, ali od tada nemam vremena.', turkish: 'Oraya birçok kez gittim ama o zamandan beri vaktim yok.', english: 'I have been there many times, but since then I have had no time.' },
+      { ...ANA, serbian: 'Onda idemo zajedno još jednom!', turkish: 'O zaman bir kez daha birlikte gidelim!', english: 'Then let us go together once more!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

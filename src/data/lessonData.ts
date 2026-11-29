@@ -3804,6 +3804,63 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // 29 Kasım (2000 kelime planı, A2 bloğunun on birinci ünitesi): derece ve sıklık zarfları. Dersler 9 kelime (D1 ölçüsü).
+    id: 'u58',
+    titleTr: 'Koliko Često?',
+    titleEn: 'Koliko Često?',
+    subtitleTr: 'Derece ve sıklık: ne kadar; karşılaştırma; düzenli olarak; kaç kez',
+    subtitleEn: 'Degree and frequency: how much; comparing; regularly; how many times',
+    icon: 'speedometer-outline',
+    color: '#5A6E7A',
+    lessons: [
+      {
+        id: 'u58_l1',
+        titleTr: 'Prilično Dobro',
+        titleEn: 'Prilično Dobro',
+        descriptionTr: 'Oldukça, kısmen, son derece, nispeten, çok fena, inanılmaz derecede, düpedüz, o kadar, o kadar çok.',
+        descriptionEn: 'Fairly, partly, extremely, relatively, terribly, incredibly, simply, so, so much.',
+        kind: 'vocabulary',
+        wordIds: range('degree', 1, 9),
+      },
+      {
+        id: 'u58_l2',
+        titleTr: 'Bolje i Najbolje',
+        titleEn: 'Bolje i Najbolje',
+        descriptionTr: 'En çok, en sık, daha sık, daha iyi, en iyi; gittikçe daha çok / az; eşit olarak, az kalsın.',
+        descriptionEn: 'Most, most often, more often, better, best; more and more, less and less; equally, nearly.',
+        kind: 'vocabulary',
+        wordIds: range('degree', 10, 18),
+      },
+      {
+        id: 'u58_l3',
+        titleTr: 'Svaki Dan, Svake Godine',
+        titleEn: 'Svaki Dan, Svake Godine',
+        descriptionTr: 'Sürekli, düzenli olarak; günde, ayda, yılda; bütün gün, her yıl, hep, kısaca.',
+        descriptionEn: 'Constantly, regularly; a day, a month, a year; all day, every year, the whole time, briefly.',
+        kind: 'vocabulary',
+        wordIds: range('degree', 19, 27),
+      },
+      {
+        id: 'u58_l4',
+        titleTr: 'Još Jednom',
+        titleEn: 'Još Jednom',
+        descriptionTr: 'Üç kez, birçok kez, birkaç kez, en son, her seferinde, bir kez daha; çoktandır, şimdiye kadar, o zamandan beri.',
+        descriptionEn: 'Three times, many times, several times, last time, every time, once more; for ages, so far, since then.',
+        kind: 'vocabulary',
+        wordIds: range('degree', 28, 36),
+      },
+      {
+        id: 'u58_l5',
+        titleTr: 'Ünite 58 Tekrarı',
+        titleEn: 'Unit 58 Review',
+        descriptionTr: 'Bütün derece ve sıklık zarfları karışık sorularla.',
+        descriptionEn: 'All the degree and frequency adverbs mixed together.',
+        kind: 'review',
+        wordIds: range('degree', 1, 36),
+      },
+    ],
+  },
 ];
 
 /**
