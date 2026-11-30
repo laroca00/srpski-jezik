@@ -121,6 +121,17 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   descriptions_029: ['svilen', 'svilena', 'svileno'],
   descriptions_030: ['vunen', 'vunena', 'vuneno'],
   descriptions_031: ['poslednji', 'poslednja', 'poslednje'],
+  // 30 Kasım: sıra sayıları (elle).
+  counting_021: ['prvi', 'prva', 'prvo'],
+  counting_022: ['drugi', 'druga', 'drugo'],
+  counting_023: ['treći', 'treća', 'treće'],
+  counting_024: ['četvrti', 'četvrta', 'četvrto'],
+  counting_025: ['peti', 'peta', 'peto'],
+  counting_026: ['šesti', 'šesta', 'šesto'],
+  counting_027: ['sedmi', 'sedma', 'sedmo'],
+  counting_028: ['osmi', 'osma', 'osmo'],
+  counting_029: ['deveti', 'deveta', 'deveto'],
+  counting_030: ['deseti', 'deseta', 'deseto'],
   descriptions_032: ['sledeći', 'sledeća', 'sledeće'],
   descriptions_033: ['prošli', 'prošla', 'prošlo'],
   descriptions_034: ['praznični', 'praznična', 'praznično'],
@@ -586,5 +597,24 @@ describe('abstract sıfatlarının elle seçilmiş isimleri (29 Kasım)', () => 
       return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
     });
     expect(built).toEqual(phrases);
+  });
+});
+
+describe('sıra sayıları (30 Kasım)', () => {
+  const nouns = (id: string) =>
+    (adjectiveNounIds(id) ?? []).map((nounId) => INITIAL_VOCABULARY.find((word) => word.id === nounId)?.serbian).sort();
+  // Elle: gün, hafta, ay, yıl, soru, kat, ders, görev her sırayla; razred yalnızca 1-8 (ilkokul), čas 1-7 (okul günü).
+  const COMMON = ['Dan', 'Godina', 'Lekcija', 'Mesec', 'Nedelja', 'Pitanje', 'Sprat', 'Zadatak'];
+
+  it('isim listeleri elle beklenenle aynı', () => {
+    expect(nouns('counting_021')).toEqual([...COMMON, 'Razred', 'Čas'].sort());
+    expect(nouns('counting_027')).toEqual([...COMMON, 'Razred', 'Čas'].sort());
+    expect(nouns('counting_028')).toEqual([...COMMON, 'Razred'].sort());
+    expect(nouns('counting_029')).toEqual([...COMMON].sort());
+    expect(nouns('counting_030')).toEqual([...COMMON].sort());
+  });
+
+  it('on sıra sayısı da sıfat; sıfat dersinden (u9) sonra gelen 18. ünitenin derslerinde', () => {
+    for (let n = 21; n <= 30; n++) expect(isAdjective(`counting_0${n}`)).toBe(true);
   });
 });

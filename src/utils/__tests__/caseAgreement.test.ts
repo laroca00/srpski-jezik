@@ -26,6 +26,15 @@ const TRUTH: Record<string, Record<Gender, string>> = {
     n: 'poslednje|poslednje|poslednjeg|poslednjem|poslednjem|poslednjim',
   },
   Ceo: { m: 'ceo|ceo/celog|celog|celom|celom|celim', f: 'cela|celu|cele|celoj|celoj|celom', n: 'celo|celo|celog|celom|celom|celim' },
+  // 30 Kasım: sıra sayıları. Treći yumuşak gövde (-eg / -em), Drugi sert (-og / -om; g değişmez).
+  Prvi: { m: 'prvi|prvi/prvog|prvog|prvom|prvom|prvim', f: 'prva|prvu|prve|prvoj|prvoj|prvom', n: 'prvo|prvo|prvog|prvom|prvom|prvim' },
+  Drugi: { m: 'drugi|drugi/drugog|drugog|drugom|drugom|drugim', f: 'druga|drugu|druge|drugoj|drugoj|drugom', n: 'drugo|drugo|drugog|drugom|drugom|drugim' },
+  Treći: { m: 'treći|treći/trećeg|trećeg|trećem|trećem|trećim', f: 'treća|treću|treće|trećoj|trećoj|trećom', n: 'treće|treće|trećeg|trećem|trećem|trećim' },
+  Četvrti: {
+    m: 'četvrti|četvrti/četvrtog|četvrtog|četvrtom|četvrtom|četvrtim',
+    f: 'četvrta|četvrtu|četvrte|četvrtoj|četvrtoj|četvrtom',
+    n: 'četvrto|četvrto|četvrtog|četvrtom|četvrtom|četvrtim',
+  },
 };
 
 /** Her soru öbeğinin doğru cevabı, elle (AGREEMENT_ITEMS sırasıyla). */
@@ -35,13 +44,13 @@ const EXPECTED_ANSWERS = [
   'tople vode', 'velikog grada', 'mog ujaka', 'naše bake', 'svežeg hleba', 'ovog parka', 'lepog sela',
   'mojoj sestri', 'starom komšiji', 'dobrom prijatelju', 'mladoj majci', 'novom mostu', 'njenom bratu',
   'novom stanu', 'drvenom stolu', 'našoj selidbi', 'udobnom krevetu', 'mekom jastuku', 'mojoj torbi',
-  'poslednjem spratu', 'velikom dvorištu',
+  'poslednjem spratu', 'drugom spratu', 'trećem spratu', 'prvom danu', 'velikom dvorištu',
   'mojom devojkom', 'našim domaćinom', 'plavom olovkom', 'toplim mlekom', 'novim autom', 'okruglim stolom',
   'čistom krpom',
 ];
 
 const formsOf = (serbian: string) => {
-  const word = INITIAL_VOCABULARY.find((item) => item.serbian === serbian && item.tags.includes('adjective'));
+  const word = INITIAL_VOCABULARY.find((item) => item.serbian === serbian && (item.tags.includes('adjective') || item.tags.includes('ordinal')));
   if (!word) throw new Error(`sıfat yok: ${serbian}`);
   return getAdjectiveForms(word.id, word.serbian)!;
 };

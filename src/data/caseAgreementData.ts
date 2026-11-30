@@ -123,6 +123,10 @@ export const AGREEMENT_ITEMS: AgreementItem[] = [
   { template: 'Mačka spava na ___.', modifier: adj('qualities_035'), nounId: 'home_011', case: 'locative' }, // mekom jastuku
   { template: 'Ključ je u ___.', modifier: det('moj'), nounId: 'objects_012', case: 'locative' }, // mojoj torbi
   { template: 'Živimo na ___.', modifier: adj('descriptions_031'), nounId: 'furniture_043', case: 'locative' }, // poslednjem spratu
+  // 30 Kasım: sıra sayıları sıfat gibi çekilir (na drugom spratu, o prvom danu).
+  { template: 'Stan je na ___.', modifier: adj('counting_022'), nounId: 'furniture_043', case: 'locative' }, // drugom spratu
+  { template: 'Kancelarija je na ___.', modifier: adj('counting_023'), nounId: 'furniture_043', case: 'locative' }, // trećem spratu
+  { template: 'Pričamo o ___.', modifier: adj('counting_021'), nounId: 'numbers_017', case: 'locative' }, // prvom danu
   { template: 'Deca su u ___.', modifier: adj('adjectives_001'), nounId: 'home_005', case: 'locative' }, // velikom dvorištu
   // Instrumental
   { template: 'Idem u bioskop sa ___.', modifier: det('moj'), nounId: 'life_027', case: 'instrumental' }, // mojom devojkom

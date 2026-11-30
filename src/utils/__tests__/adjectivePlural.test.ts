@@ -43,6 +43,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Hitan: 'hitni', Lični: 'lični', Važeći: 'važeći', Besplatan: 'besplatni',
   Zabrinut: 'zabrinuti', Iznenađen: 'iznenađeni', Uplašen: 'uplašeni', Razočaran: 'razočarani', Zbunjen: 'zbunjeni', Opušten: 'opušteni', Uzbuđen: 'uzbuđeni', Ljubomoran: 'ljubomorni', Stidljiv: 'stidljivi', Nestrpljiv: 'nestrpljivi', Smiren: 'smireni', Pospan: 'pospani', Srdačan: 'srdačni', Iskren: 'iskreni', Ozbiljan: 'ozbiljni',
   Glavni: 'glavni', Gradski: 'gradski', Direktan: 'direktni', Prometan: 'prometni',
+  // 30 Kasım: sıra sayıları.
+  Prvi: 'prvi', Drugi: 'drugi', Treći: 'treći', Četvrti: 'četvrti', Peti: 'peti', Šesti: 'šesti', Sedmi: 'sedmi', Osmi: 'osmi', Deveti: 'deveti', Deseti: 'deseti',
   Jutarnji: 'jutarnji', Večernji: 'večernji', Noćni: 'noćni', Svakodnevni: 'svakodnevni', Radni: 'radni',
   Stalan: 'stalni', Privremen: 'privremeni', Odgovoran: 'odgovorni', Stručan: 'stručni', Profesionalan: 'profesionalni', Nezaposlen: 'nezaposleni', Poslovni: 'poslovni', Prekovremeni: 'prekovremeni', Zahtevan: 'zahtevni',
   // 28 Kasım: education.

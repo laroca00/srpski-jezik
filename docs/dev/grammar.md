@@ -76,6 +76,15 @@ Sırpçada isim cinsiyeti büyük ölçüde son harften okunur: ünsüz → eril
 - Ders akışında sıfat dersleri (u9_l4-l6) dilbilgisi aşaması olarak sıfat sorusu alır. Durumlardaki sıfat/zarflar (bolestan, skupo, ukusno) modüle alınmadı: 7. ünite sıfat dersinden önce.
 - Sözlükte "crvena" → Crven (dişil biçim); kelime sayfasında üç biçim + istisna notu.
 
+### Sıra sayıları sıfat gibi (30 Kasım gecesi)
+
+prvi … deseti (`counting_021`-`030`, 18. ünite) artık sıfat modülünde: prvi / prva / prvo, treći / treća / treće (ć yumuşak: nötr -e, hâllerde -eg / -em: trećeg, trećem). Onunun da biçimi kuraldan çıkıyor, istisna yok; tekil ve eril çoğul (prvi, drugi… çoğulda aynı) bağımsız tablolarda, Prvi / Drugi / Treći / Četvrti altı hâlde elle.
+
+- **İsimler elle, sıralanabilen şeyler:** dan, nedelja, mesec, godina, pitanje, sprat, lekcija, zadatak her sırayla; razred yalnızca 1-8 (Sırbistan'da ilkokul 8 sınıf, lise "prvi-četvrti razred"; "deveti razred" yanlış anlaşılır), čas 1-7 (okul günü yedi ders). "Prvi put" (öbek) ayrı kelime, sıfat değil.
+- **Hâllerde sıfat:** lokativ kalıpları "Stan je na drugom spratu.", "Kancelarija je na trećem spratu.", "Pričamo o prvom danu." (mevcut "Živimo na poslednjem spratu." yanında). Aynı isim (sprat) üç öbekte: sınav aynı ismi bir kez soruyor (Ö2'deki kural).
+- **Ders akışı:** 18. ünitenin sıra sayısı dersleri (u18_l4, u18_l5) artık dilbilgisi aşamasında sıfat sorusu alıyor ("___ mesec" → drugi). Sıfat dersi 9. ünitede, sıra doğru.
+- drugi'nin ikinci anlamı ("başka") soruyu değiştirmiyor: biçimler aynı.
+
 ### Çoğulda sıfat (23 Kasım, 36. ünite "Novi Stolovi")
 
 - **Kural, istisnasız:** `agreeAdjectivePlural` — yalın çoğul eril -i, dişil -e, nötr -a; akuzatif çoğulda yalnızca eril -e (stare filmove); datif / lokativ / instrumental üç cinste -im (velikim gradovima). **Gövde dişil tekilin -a'sız hâli:** kayan a ve -ao/-eo → -l- orada zaten çözülmüş (dobra → dobri, topla → topli, teška → teški), bu yüzden 9 tekil istisnası çoğulda ek veri istemedi. Bağımsız tablo 73 sıfatın eril çoğulu + 14 sıfatın beş biçimi.

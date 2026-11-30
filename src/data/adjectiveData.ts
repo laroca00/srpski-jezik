@@ -46,6 +46,18 @@ interface AdjectiveSpec {
  * isimle doğal biçim belirli -i'dir (drveni sto, vuneni džemper; sözlükteki örnek
  * cümleler de öyle), sorunun beklediği "drven sto" yapay kalır.
  */
+/** Sıra sayısının isimleri: hepsinde ortak liste + razred (1-8) ve čas (1-7). */
+function ordinalNouns(): Record<string, readonly string[]> {
+  // dan, nedelja, mesec, godina, pitanje, sprat, lekcija, zadatak
+  const common = ['numbers_017', 'numbers_018', 'numbers_019', 'numbers_020', 'schoolwork_010', 'furniture_043', 'schoolwork_006', 'schoolwork_007'];
+  const lists: Record<string, string[]> = {};
+  for (let n = 1; n <= 10; n++) {
+    const id = `counting_0${20 + n}`;
+    lists[id] = [...common, ...(n <= 8 ? ['schoolwork_003'] : []), ...(n <= 7 ? ['schoolwork_005'] : [])];
+  }
+  return lists;
+}
+
 const THING_NOUNS: Record<string, readonly string[]> = {
   qualities_016: ['restaurant_006', 'kitchen_005', 'objects_021', 'objects_022', 'objects_012', 'objects_017', 'kitchen_007', 'places_009', 'places_010', 'clothing_017'], // Pun: puna čaša, pun novčanik, pun bioskop
   qualities_017: ['restaurant_006', 'kitchen_005', 'objects_021', 'objects_012', 'objects_017', 'kitchen_007', 'objects_002', 'travel_009', 'home_001'], // Prazan: prazna flaša, prazan stan, prazna ulica
@@ -194,6 +206,9 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   travel2_042: ['nature_017', 'places_002', 'places_014'], // Planinski: planinski vazduh, planinsko selo, planinska reka
   travel2_043: ['places_001', 'places_002'], // Primorski: primorski grad, primorsko selo
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
+  // 30 Kasım: sıra sayıları (18. ünite; sıfat dersi 9. ünitede). Sıralanabilen isimler, elle:
+  // gün / hafta / ay / yıl / soru / kat / ders / görev her sırayla; razred 1-8 (ilkokul), čas 1-7 (okul günü).
+  ...ordinalNouns(),
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -513,6 +528,17 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   descriptions_034: { kind: 'thing' }, // Praznični
   descriptions_035: { kind: 'thing' }, // Dečji
   descriptions_036: { kind: 'thing' }, // Kućni
+  // 30 Kasım: sıra sayıları; hepsi kurala uyar (prva / prvo, treća / treće yumuşak gövde).
+  counting_021: { kind: 'thing' }, // Prvi
+  counting_022: { kind: 'thing' }, // Drugi
+  counting_023: { kind: 'thing' }, // Treći
+  counting_024: { kind: 'thing' }, // Četvrti
+  counting_025: { kind: 'thing' }, // Peti
+  counting_026: { kind: 'thing' }, // Šesti
+  counting_027: { kind: 'thing' }, // Sedmi
+  counting_028: { kind: 'thing' }, // Osmi
+  counting_029: { kind: 'thing' }, // Deveti
+  counting_030: { kind: 'thing' }, // Deseti
   descriptions_037: {
     kind: 'person',
     irregular: {
