@@ -141,13 +141,15 @@ describe('ilerletme', () => {
     expect(last.outcome).toEqual({ kind: 'advanced', finished: true });
     expect(isRoleplayFinished(cafe, last.state)).toBe(true);
     expect(last.state.mistakes).toBe(2);
+    // Dört cevap: çay ilk denemede; "Da, imam." ve "Ne." yanlış, ardından gelen iki cevap ilk denemede değil; hesap ilk denemede.
+    expect(last.state.replies).toEqual([true, false, false, true]);
     const turns = finalTurns(cafe, last.state);
     expect(turns).toHaveLength(9);
     expect(turns[turns.length - 1]).toEqual({ speaker: 'other', text: expect.objectContaining({ serbian: 'Hvala vama. Prijatno!' }) });
   });
 
   it('bitmiş sahnede ve geçersiz indekste seçim yapılamaz', () => {
-    const ended: RoleplayState = { sceneId: cafe.id, nodeId: 'bye', turns: [], mistakes: 0 };
+    const ended: RoleplayState = { sceneId: cafe.id, nodeId: 'bye', turns: [], mistakes: 0, replies: [], nodeMistakes: 0 };
     expect(() => chooseRoleplay(cafe, ended, 0)).toThrow();
     expect(() => chooseRoleplay(cafe, startRoleplay(cafe), 7)).toThrow();
   });
@@ -156,7 +158,7 @@ describe('ilerletme', () => {
     const start = startRoleplay(cafe);
     pick(cafe, start, 'Imate li čaj?');
     pick(cafe, start, 'Daj kafu.');
-    expect(start).toEqual({ sceneId: 'rp_cafe', nodeId: 'order', turns: [], mistakes: 0 });
+    expect(start).toEqual({ sceneId: 'rp_cafe', nodeId: 'order', turns: [], mistakes: 0, replies: [], nodeMistakes: 0 });
   });
 });
 

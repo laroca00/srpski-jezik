@@ -1148,6 +1148,9 @@ export const tr = {
     back: 'Sahnelere dön',
     backToLesson: 'Derse dön',
     lessonDone: 'Ders tamamlandı',
+    xpEarned: (xp: number) => `+${xp} XP`,
+    xpA11y: (xp: number, firstTry: number, replies: number) => `${xp} XP kazandın. ${replies} cevabın ${firstTry} tanesi ilk denemede.`,
+    xpNote: (firstTry: number, replies: number) => `${replies} cevabın ${firstTry} tanesi ilk denemede`,
     notFound: 'Bu sahne bulunamadı.',
   },
 

@@ -1133,6 +1133,9 @@ export const en: Messages = {
     back: 'Back to the scenes',
     backToLesson: 'Back to the lesson',
     lessonDone: 'Lesson complete',
+    xpEarned: (xp: number) => `+${xp} XP`,
+    xpA11y: (xp: number, firstTry: number, replies: number) => `You earned ${xp} XP. ${firstTry} of ${replies} replies on the first try.`,
+    xpNote: (firstTry: number, replies: number) => `${firstTry} of ${replies} replies on the first try`,
     notFound: 'This scene couldn’t be found.',
   },
 

@@ -19,6 +19,9 @@ import { useLocale } from '@context/LocaleContext';
 import { getRoleplaySceneById } from '@data/roleplayData';
 import { answerFeedback } from '@services/haptics';
 import { useLessons } from '@hooks/useLessons';
+import { useGamificationContext } from '@context/GamificationContext';
+import { recordRoleplayCompletion } from '@services/roleplayService';
+import type { RoleplayReward } from '@utils/roleplayReward';
 import { localized, pick } from '@utils/localize';
 import {
   chooseRoleplay,
@@ -56,8 +59,9 @@ function orderFor(scene: RoleplayScene, state: RoleplayState): number[] {
  *
  * 33. ünitedeki dersinden açıldıysa (`lessonId`) sona ulaşmak o dersi
  * tamamlar; Serbest çalışmadan açıldıysa tamamlamaz (sırası gelmemiş bir dersi
- * tamamlamak kilit sırasını bozardı). XP ve can yok (bkz. learning.md,
- * Rol Yapma Sahneleri).
+ * tamamlamak kilit sırasını bozardı). Can harcanmaz. Sona ulaşınca cevap başına
+ * XP ve okuma becerisi kaydı (utils/roleplayReward, bkz. learning.md, Rol Yapma
+ * Sahneleri); Serbest çalışmadan oynanan sahne de XP verir ve seriyi uzatır.
  */
 export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'Roleplay'>) {
   const { sceneId, lessonId } = route.params;
@@ -70,6 +74,8 @@ export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'R
   const { t, language } = useLocale();
   const copy = t.roleplay;
   const { markCompleted } = useLessons();
+  const { completeActivity } = useGamificationContext();
+  const [reward, setReward] = useState<RoleplayReward | null>(null);
 
   const scrollRef = useRef<ScrollView>(null);
   const [state, setState] = useState<RoleplayState | null>(() => (scene ? startRoleplay(scene) : null));
@@ -104,8 +110,14 @@ export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'R
       return;
     }
     answerFeedback(true);
-    if (lessonId && isEndNode(getRoleplayNode(scene, result.state.nodeId))) {
-      markCompleted(lessonId).catch((error) => console.warn('[RoleplayScreen] Ders tamamlanamadı:', error));
+    if (isEndNode(getRoleplayNode(scene, result.state.nodeId))) {
+      if (lessonId) markCompleted(lessonId).catch((error) => console.warn('[RoleplayScreen] Ders tamamlanamadı:', error));
+      recordRoleplayCompletion(scene.id, result.state.replies)
+        .then((earned) => {
+          setReward(earned);
+          return completeActivity();
+        })
+        .catch((error) => console.warn('[RoleplayScreen] Sahne kaydedilemedi:', error));
     }
     setState(result.state);
     setOrder(orderFor(scene, result.state));
@@ -119,6 +131,7 @@ export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'R
     setOrder(orderFor(scene, fresh));
     setTried([]);
     setCorrection(null);
+    setReward(null);
     setOpenTranslations([]);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
@@ -231,6 +244,13 @@ export function RoleplayScreen({ route, navigation }: LessonsStackScreenProps<'R
           <Animated.View entering={FadeIn.duration(250)} style={styles.doneCard}>
             <Text style={styles.doneTitle}>{copy.doneTitle}</Text>
             <Text style={styles.doneBody}>{state.mistakes === 0 ? copy.donePerfect : copy.doneMistakes(state.mistakes)}</Text>
+            {reward && reward.xp > 0 ? (
+              <View style={styles.xpRow} accessible accessibilityLabel={copy.xpA11y(reward.xp, reward.firstTry, reward.replies)}>
+                <Ionicons name="star" size={16} color={colors.brand.primary} />
+                <Text style={styles.xpText}>{copy.xpEarned(reward.xp)}</Text>
+                <Text style={styles.xpNote}>{copy.xpNote(reward.firstTry, reward.replies)}</Text>
+              </View>
+            ) : null}
             {lessonId ? (
               <View style={styles.lessonDone}>
                 <Ionicons name="checkmark-circle" size={16} color={colors.feedback.success} />
@@ -330,6 +350,9 @@ function createStyles(colors: Colors) {
     doneTitle: { fontFamily: fontFamily.semiBold, fontSize: fontSize.heading2, color: colors.text.primary },
     doneBody: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, lineHeight: 20, color: colors.text.secondary },
     lessonDone: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
+    xpRow: { flexDirection: 'row' as const, alignItems: 'center' as const, flexWrap: 'wrap' as const, gap: spacing.xs },
+    xpText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
+    xpNote: { fontFamily: fontFamily.regular, fontSize: fontSize.micro, color: colors.text.secondary },
     lessonDoneText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.primary },
     doneActions: { gap: spacing.xs, marginTop: spacing.sm },
   };

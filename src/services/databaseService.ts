@@ -19,7 +19,7 @@ const DATABASE_NAME = 'srpski.db';
  * `migrateIfNeeded` içine bir `if (version < N)` bloğu eklenir — bloklar
  * sırayla çalıştığı için eski bir kurulum aradaki tüm adımlardan geçer.
  */
-const CURRENT_USER_VERSION = 7;
+const CURRENT_USER_VERSION = 8;
 
 /**
  * SQLite'ta tarih ve boolean tipi yok. Tarihler epoch milisaniye (INTEGER),
@@ -207,6 +207,23 @@ CREATE TABLE IF NOT EXISTS topic_exam_result (
 CREATE INDEX IF NOT EXISTS idx_topic_exam_route ON topic_exam_result(route, taken_at);
 `;
 
+/**
+ * v8 (30 Kasım): bitirilen rol yapma sahneleri. XP kaynağı (toplam ve bugünkü XP
+ * quiz_history ile birlikte bundan okunur). quiz_history'ye yazılmadı: sahne bir
+ * quiz değil, doğruluk / quiz sayısı istatistikleri ve başarımlar bozulurdu.
+ */
+const SCHEMA_V8_SQL = `
+CREATE TABLE IF NOT EXISTS roleplay_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  scene_id TEXT NOT NULL,
+  completed_at INTEGER NOT NULL,
+  replies INTEGER NOT NULL,
+  first_try INTEGER NOT NULL,
+  xp_earned INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_roleplay_completed ON roleplay_history(completed_at);
+`;
+
 let transactionQueue: Promise<void> = Promise.resolve();
 
 /**
@@ -240,6 +257,7 @@ const ALL_TABLES = [
   'mistake_book',
   'saved_words',
   'topic_exam_result',
+  'roleplay_history',
 ];
 
 async function migrateIfNeeded(db: SQLiteDatabase): Promise<void> {
@@ -276,6 +294,10 @@ async function migrateIfNeeded(db: SQLiteDatabase): Promise<void> {
 
   if (version < 7) {
     await db.execAsync(SCHEMA_V7_SQL);
+  }
+
+  if (version < 8) {
+    await db.execAsync(SCHEMA_V8_SQL);
   }
 
   // Parametre bağlanamayan tek yer: PRAGMA yer tutucu kabul etmez. Değer
