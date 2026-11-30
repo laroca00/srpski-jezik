@@ -275,6 +275,11 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   health2_045: ['zarazan', 'zarazna', 'zarazno'],
   health2_046: ['bolan', 'bolna', 'bolno'],
   health2_047: ['zdravstveni', 'zdravstvena', 'zdravstveno'],
+  // 30 Kasım: travel2 (elle). Dördü de -i'li: međunarodna, putna, planinska, primorska.
+  travel2_040: ['međunarodni', 'međunarodna', 'međunarodno'],
+  travel2_041: ['putni', 'putna', 'putno'],
+  travel2_042: ['planinski', 'planinska', 'planinsko'],
+  travel2_043: ['primorski', 'primorska', 'primorsko'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

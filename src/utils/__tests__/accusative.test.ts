@@ -389,6 +389,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   health2_026: 'zglob', health2_027: 'kičmu', health2_028: 'astmu', health2_029: 'dijabetes', health2_030: 'rendgen',
   health2_031: 'ultrazvuk', health2_032: 'dozu', health2_033: 'nuspojavu', health2_034: 'bolničara', health2_035: 'svrab',
   health2_036: 'osip',
+  // 30 Kasım: travel2, 64. ünite. Elle yazıldı, kuraldan türetilmedi. Canlı: vodiča, recepcionera, planinara; turista -a ile eril (turistu); dvorac, boravak, turizam, vidikovac cansız, akuzatifte değişmez.
+  travel2_001: 'turistu', travel2_002: 'vodiča', travel2_003: 'recepcionera', travel2_004: 'razgledanje', travel2_005: 'krstarenje',
+  travel2_006: 'aranžman', travel2_007: 'trajekt', travel2_008: 'znamenitost', travel2_009: 'dvorac', travel2_010: 'tvrđavu',
+  travel2_011: 'manastir', travel2_012: 'planinarenje', travel2_013: 'letovanje', travel2_014: 'zimovanje', travel2_015: 'inostranstvo',
+  travel2_016: 'vagon', travel2_017: 'kanjon', travel2_018: 'vikendicu', travel2_019: 'valutu', travel2_020: 'navigaciju',
+  travel2_021: 'planinara', travel2_022: 'suncobran', travel2_023: 'ležaljku', travel2_024: 'noćenje', travel2_025: 'kompas',
+  travel2_026: 'boravak', travel2_027: 'turizam', travel2_028: 'vidikovac',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

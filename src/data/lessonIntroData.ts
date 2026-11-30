@@ -5153,6 +5153,101 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Da, i ne plaćam ništa.', turkish: 'Evet, hiçbir şey ödemiyorum.', english: 'Yes, and I pay nothing.' },
     ],
   },
+  // u64: Yolculuk planı (travel2: turistička agencija, aranžman, rezervisati, otkazati, valuta, putni, međunarodni, jednosmerna karta, inostranstvo, turizam)
+  u64_l1: {
+    introTr:
+      'Rezervisati gövdede s → š ile çekilir: rezervišem, rezervišeš; otkazati da z → ž ile: otkažem. Turizam kayan a alır: razvoj turizma, o turizmu. Inostranstvo "yurt dışı" demektir: u inostranstvu (yurt dışında), u inostranstvo (yurt dışına).',
+    introEn:
+      'Rezervisati changes s → š in the present: rezervišem, rezervišeš; otkazati changes z → ž: otkažem. Turizam has a fleeting a: razvoj turizma, o turizmu. Inostranstvo means "abroad": u inostranstvu (living abroad), u inostranstvo (going abroad).',
+    examples: [
+      { serbian: 'Želim da rezervišem aranžman za more.', turkish: 'Deniz için bir paket tur ayırtmak istiyorum.', english: 'I would like to book a package holiday to the seaside.' },
+      { serbian: 'Moram da otkažem putovanje.', turkish: 'Yolculuğu iptal etmem gerekiyor.', english: 'I have to cancel the trip.' },
+      { serbian: 'Turizam je važan za Srbiju.', turkish: 'Turizm Sırbistan için önemli.', english: 'Tourism is important for Serbia.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, gde je turistička agencija?', turkish: 'Marko, seyahat acentesi nerede?', english: 'Marko, where is the travel agency?' },
+      { ...MARKO, serbian: 'Tamo, levo. Zašto? Putuješ u inostranstvo?', turkish: 'Orada, solda. Neden? Yurt dışına mı gidiyorsun?', english: 'Over there, on the left. Why? Are you travelling abroad?' },
+      { ...ANA, serbian: 'Da. Želim da rezervišem aranžman za Grčku.', turkish: 'Evet. Yunanistan için bir paket tur ayırtmak istiyorum.', english: 'Yes. I would like to book a package holiday to Greece.' },
+      { ...MARKO, serbian: 'Imaš li putno osiguranje?', turkish: 'Seyahat sigortan var mı?', english: 'Do you have travel insurance?' },
+      { ...ANA, serbian: 'Nemam. Kupujem i osiguranje danas.', turkish: 'Yok. Sigortayı da bugün alıyorum.', english: 'No. I am buying the insurance today too.' },
+    ],
+  },
+  // u64: Yola çıkış (travel2: spakovati, raspakovati, poneti, pasoška kontrola, ukrcati se, trajekt, vagon, krstarenje, navigacija, srećan put)
+  u64_l2: {
+    introTr:
+      'Spakovati ve raspakovati -ovati → -uj- ile çekilir: spakujem, raspakujem; geçmişte -ova- kalır: spakovao sam. Poneti gövdesi pones- olur: Ponesi kišobran! Ukrcati se "binmek" demektir: ukrcati se na brod / u avion.',
+    introEn:
+      'Spakovati and raspakovati go -ovati → -uj-: spakujem, raspakujem; the past keeps -ova-: spakovao sam. The stem of poneti is pones-: Ponesi kišobran! Ukrcati se means "to board": ukrcati se na brod / u avion.',
+    examples: [
+      { serbian: 'Spakovala sam kofer.', turkish: 'Bavulumu hazırladım.', english: 'I have packed my suitcase.' },
+      { serbian: 'Putujemo trajektom na ostrvo.', turkish: 'Adaya feribotla gidiyoruz.', english: 'We are going to the island by ferry.' },
+      { serbian: 'Pasoška kontrola je ovde.', turkish: 'Pasaport kontrolü burada.', english: 'Passport control is here.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li si spakovala kofer?', turkish: 'Ana, bavulunu hazırladın mı?', english: 'Ana, have you packed your suitcase?' },
+      { ...ANA, serbian: 'Da. Ponela sam i kišobran.', turkish: 'Evet. Şemsiyeyi de yanıma aldım.', english: 'Yes. I have taken an umbrella too.' },
+      { ...MARKO, serbian: 'Kada polazi trajekt?', turkish: 'Feribot ne zaman kalkıyor?', english: 'When does the ferry leave?' },
+      { ...ANA, serbian: 'U osam. Možemo da se ukrcamo u pola osam.', turkish: 'Sekizde. Yedi buçukta binebiliriz.', english: 'At eight. We can board at half past seven.' },
+      { ...MARKO, serbian: 'Dobro. Srećan put!', turkish: 'Güzel. İyi yolculuklar!', english: 'Good. Have a good trip!' },
+    ],
+  },
+  // u64: Konaklama (travel2: recepcioner, noćenje, boravak, prenoćiti, vikendica, kampovati, vreća za spavanje, letovanje, zimovanje, uživati)
+  u64_l3: {
+    introTr:
+      'Boravak kayan a ile çekilir: boravka, boravku (tokom boravka). Recepcioner canlıdır, akuzatifte -a alır: Pitam recepcionera. Uživati u + lokativle kurulur: Uživamo u moru.',
+    introEn:
+      'Boravak has a fleeting a: boravka, boravku (tokom boravka). Recepcioner is animate and takes -a in the accusative: Pitam recepcionera. Uživati takes u + locative: Uživamo u moru.',
+    examples: [
+      { serbian: 'Noćenje sa doručkom je skupo.', turkish: 'Kahvaltı dahil konaklama pahalı.', english: 'An overnight stay with breakfast is expensive.' },
+      { serbian: 'Leti idemo na letovanje, a zimi na zimovanje.', turkish: 'Yazın yaz tatiline, kışın kış tatiline gidiyoruz.', english: 'In summer we go on a summer holiday, and in winter on a winter holiday.' },
+      { serbian: 'Uživam u boravku na selu.', turkish: 'Köydeki kalışımın tadını çıkarıyorum.', english: 'I am enjoying my stay in the village.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Gde prenoćimo, u hotelu ili u kampu?', turkish: 'Geceyi nerede geçirelim, otelde mi kampta mı?', english: 'Where shall we stay the night, at a hotel or at the campsite?' },
+      { ...MARKO, serbian: 'Volim da kampujem. Imam šator, a vreća za spavanje je u autu.', turkish: 'Kamp yapmayı severim. Çadırım var, uyku tulumu da arabada.', english: 'I like camping. I have a tent, and the sleeping bag is in the car.' },
+      { ...ANA, serbian: 'A ja volim hotel. Noćenje je jeftino.', turkish: 'Bense oteli severim. Konaklama ucuz.', english: 'And I like hotels. The overnight stay is cheap.' },
+      { ...MARKO, serbian: 'Dobro, ja pitam recepcionera za sobu.', turkish: 'Tamam, ben resepsiyon görevlisine oda soruyorum.', english: 'All right, I will ask the receptionist about a room.' },
+      { ...ANA, serbian: 'Lepo! Uživamo u letovanju.', turkish: 'Güzel! Yaz tatilinin tadını çıkarıyoruz.', english: 'Nice! We are enjoying our summer holiday.' },
+    ],
+  },
+  // u64: Gezip görme (travel2: turista, vodič, razgledanje, znamenitost, dvorac, tvrđava, manastir, vidikovac, istraživati, nacionalni park)
+  u64_l4: {
+    introTr:
+      'Turista -a ile biter ama eril bir isimdir: strani turista, sa turistom. Znamenitost -ost ile bittiği için dişildir: poznata znamenitost. Vodič canlıdır, akuzatifte -a alır: Pitam vodiča; instrumentali -em: sa vodičem.',
+    introEn:
+      'Turista ends in -a but is a masculine noun: strani turista, sa turistom. Znamenitost ends in -ost, so it is feminine: poznata znamenitost. Vodič is animate and takes -a in the accusative: Pitam vodiča; its instrumental is -em: sa vodičem.',
+    examples: [
+      { serbian: 'Vodič i turista su ispred tvrđave.', turkish: 'Rehber ve turist kalenin önünde.', english: 'The guide and the tourist are in front of the fortress.' },
+      { serbian: 'Sa vidikovca vidimo dvorac.', turkish: 'Seyir terasından şatoyu görüyoruz.', english: 'From the viewpoint we can see the castle.' },
+      { serbian: 'Manastir je veoma star.', turkish: 'Manastır çok eski.', english: 'The monastery is very old.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kada počinje razgledanje grada?', turkish: 'Ana, şehir turu ne zaman başlıyor?', english: 'Ana, when does the city sightseeing start?' },
+      { ...ANA, serbian: 'U deset. Vodič čeka turiste ispred tvrđave.', turkish: 'Onda. Rehber turistleri kalenin önünde bekliyor.', english: 'At ten. The guide is waiting for the tourists in front of the fortress.' },
+      { ...MARKO, serbian: 'Šta vidimo posle tvrđave?', turkish: 'Kaleden sonra ne görüyoruz?', english: 'What do we see after the fortress?' },
+      { ...ANA, serbian: 'Manastir i vidikovac. Vidikovac je poznata znamenitost.', turkish: 'Manastırı ve seyir terasını. Seyir terası ünlü bir görülecek yer.', english: 'The monastery and the viewpoint. The viewpoint is a famous landmark.' },
+      { ...MARKO, serbian: 'Lepo! Volim da istražujem.', turkish: 'Güzel! Keşfetmeyi severim.', english: 'Nice! I love exploring.' },
+    ],
+  },
+  // u64: Deniz ve dağ (travel2: planinarenje, planinar, kompas, kanjon, suncobran, ležaljka, kupaći kostim, sunčati se, planinski, primorski)
+  u64_l5: {
+    introTr:
+      'Ležaljka datif ve lokativde k → c olur: na ležaljci. Planinar canlıdır: Vidim planinara. Planinski ve primorski yalnız -i biçimiyle kullanılır: planinsko selo, primorski grad.',
+    introEn:
+      'Ležaljka changes k → c in the dative and locative: na ležaljci. Planinar is animate: Vidim planinara. Planinski and primorski only have the -i form: planinsko selo, primorski grad.',
+    examples: [
+      { serbian: 'Planinar nosi kompas.', turkish: 'Dağcı pusula taşıyor.', english: 'The hiker is carrying a compass.' },
+      { serbian: 'Sunčam se na ležaljci ispod suncobrana.', turkish: 'Güneş şemsiyesinin altında şezlongda güneşleniyorum.', english: 'I am sunbathing on a sunbed under the parasol.' },
+      { serbian: 'Ovo je mali primorski grad.', turkish: 'Burası küçük bir sahil kasabası.', english: 'This is a small coastal town.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, more ili planina?', turkish: 'Marko, deniz mi dağ mı?', english: 'Marko, the sea or the mountains?' },
+      { ...MARKO, serbian: 'Planina! Volim planinarenje i planinski vazduh.', turkish: 'Dağ! Doğa yürüyüşünü ve dağ havasını severim.', english: 'The mountains! I love hiking and mountain air.' },
+      { ...ANA, serbian: 'A ja volim da se sunčam na plaži.', turkish: 'Ben de plajda güneşlenmeyi severim.', english: 'And I love sunbathing on the beach.' },
+      { ...MARKO, serbian: 'Dobro. Ti nosiš kupaći kostim, a ja kompas.', turkish: 'Tamam. Sen mayoyu getiriyorsun, ben de pusulayı.', english: 'All right. You bring the swimsuit, and I the compass.' },
+      { ...ANA, serbian: 'Lepo! Idemo i u kanjon.', turkish: 'Güzel! Kanyona da gidiyoruz.', english: 'Nice! We are going to the canyon too.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

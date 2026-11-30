@@ -345,6 +345,13 @@ const TRUTH: Record<string, string> = {
   health2_026: 'zglobom', health2_027: 'kičmom', health2_028: 'astmom', health2_029: 'dijabetesom', health2_030: 'rendgenom',
   health2_031: 'ultrazvukom', health2_032: 'dozom', health2_033: 'nuspojavom', health2_034: 'bolničarom', health2_035: 'svrabom',
   health2_036: 'osipom',
+  // 30 Kasım: travel2, 64. ünite. Elle yazıldı, kuraldan türetilmedi. vodičem, dvorcem, vidikovcem (č / c'den sonra -em); recepcionerom, manastirom, planinarom (-r'den sonra -om); znamenitosti (-ost kararı, umetnosti gibi); boravkom, turizmom (kayan a).
+  travel2_001: 'turistom', travel2_002: 'vodičem', travel2_003: 'recepcionerom', travel2_004: 'razgledanjem', travel2_005: 'krstarenjem',
+  travel2_006: 'aranžmanom', travel2_007: 'trajektom', travel2_008: 'znamenitosti', travel2_009: 'dvorcem', travel2_010: 'tvrđavom',
+  travel2_011: 'manastirom', travel2_012: 'planinarenjem', travel2_013: 'letovanjem', travel2_014: 'zimovanjem', travel2_015: 'inostranstvom',
+  travel2_016: 'vagonom', travel2_017: 'kanjonom', travel2_018: 'vikendicom', travel2_019: 'valutom', travel2_020: 'navigacijom',
+  travel2_021: 'planinarom', travel2_022: 'suncobranom', travel2_023: 'ležaljkom', travel2_024: 'noćenjem', travel2_025: 'kompasom',
+  travel2_026: 'boravkom', travel2_027: 'turizmom', travel2_028: 'vidikovcem',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

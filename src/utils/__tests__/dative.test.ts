@@ -350,6 +350,13 @@ const TRUTH: Record<string, string> = {
   health2_026: 'zglobu', health2_027: 'kičmi', health2_028: 'astmi', health2_029: 'dijabetesu', health2_030: 'rendgenu',
   health2_031: 'ultrazvuku', health2_032: 'dozi', health2_033: 'nuspojavi', health2_034: 'bolničaru', health2_035: 'svrabu',
   health2_036: 'osipu',
+  // 30 Kasım: travel2, 64. ünite. Elle yazıldı, kuraldan türetilmedi. ležaljci (k → c); dvorcu, boravku, turizmu, vidikovcu (kayan a); turisti, znamenitosti.
+  travel2_001: 'turisti', travel2_002: 'vodiču', travel2_003: 'recepcioneru', travel2_004: 'razgledanju', travel2_005: 'krstarenju',
+  travel2_006: 'aranžmanu', travel2_007: 'trajektu', travel2_008: 'znamenitosti', travel2_009: 'dvorcu', travel2_010: 'tvrđavi',
+  travel2_011: 'manastiru', travel2_012: 'planinarenju', travel2_013: 'letovanju', travel2_014: 'zimovanju', travel2_015: 'inostranstvu',
+  travel2_016: 'vagonu', travel2_017: 'kanjonu', travel2_018: 'vikendici', travel2_019: 'valuti', travel2_020: 'navigaciji',
+  travel2_021: 'planinaru', travel2_022: 'suncobranu', travel2_023: 'ležaljci', travel2_024: 'noćenju', travel2_025: 'kompasu',
+  travel2_026: 'boravku', travel2_027: 'turizmu', travel2_028: 'vidikovcu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

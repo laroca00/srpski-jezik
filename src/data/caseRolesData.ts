@@ -48,6 +48,8 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('culture', ['005', '006', '009', '035']),
   // 63. ünite (30 Kasım): cerrah, uzman doktor, hasta bakıcı (Idem kod specijaliste, Pričam sa hirurgom, Pitam bolničara).
   ...ids('health2', ['017', '018', '034']),
+  // 64. ünite (30 Kasım): rehber, resepsiyon görevlisi (Pitam vodiča, Pričam sa recepcionerom). turista ve planinar dışarıda (genel: "Idem kod turiste" tuhaf).
+  ...ids('travel2', ['002', '003']),
 ]);
 
 /**
@@ -103,6 +105,8 @@ export const NEW_THING_IDS = new Set([
   ...ids('culture', ['016', '034', '021', '022', '023']),
   // 63. ünite (30 Kasım): yalnız antibiyotik ("Kupujem antibiotik", "Nemam antibiotika"). Vakcina, injekcija, doza satın alınan eşya gibi sorulmaz; organlar ve yaralar eşya değil.
   ...ids('health2', ['012']),
+  // 64. ünite (30 Kasım): pusula, güneş şemsiyesi, şezlong ("Kupujem kompas", "Nemam suncobrana"). Dışarıda: aranžman, vagon, trajekt (satın alınan eşya değil), yerler.
+  ...ids('travel2', ['025', '022', '023']),
 ]);
 
 /**
@@ -153,6 +157,8 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('culture', ['001', '002', '004', '032', '036', '025']),
   // 63. ünite (30 Kasım): aşı, tahlil sonucu, ameliyat, teşhis, tedavi ("Pričamo o vakcini / o nalazu / o operaciji"). Belirtiler ve organlar "o ___" ile tuhaf.
   ...ids('health2', ['003', '005', '013', '019', '020']),
+  // 64. ünite (30 Kasım): paket tur, gemi turu, yaz tatili, kış tatili, turizm ("Pričamo o letovanju / o krstarenju / o turizmu").
+  ...ids('travel2', ['006', '005', '013', '014', '027']),
 ]);
 
 /**

@@ -345,6 +345,13 @@ const TRUTH: Record<string, string> = {
   health2_026: 'zgloba', health2_027: 'kičme', health2_028: 'astme', health2_029: 'dijabetesa', health2_030: 'rendgena',
   health2_031: 'ultrazvuka', health2_032: 'doze', health2_033: 'nuspojave', health2_034: 'bolničara', health2_035: 'svraba',
   health2_036: 'osipa',
+  // 30 Kasım: travel2, 64. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: dvorca, boravka, turizma, vidikovca; znamenitosti (-ost dişil); turiste (-a'lı eril).
+  travel2_001: 'turiste', travel2_002: 'vodiča', travel2_003: 'recepcionera', travel2_004: 'razgledanja', travel2_005: 'krstarenja',
+  travel2_006: 'aranžmana', travel2_007: 'trajekta', travel2_008: 'znamenitosti', travel2_009: 'dvorca', travel2_010: 'tvrđave',
+  travel2_011: 'manastira', travel2_012: 'planinarenja', travel2_013: 'letovanja', travel2_014: 'zimovanja', travel2_015: 'inostranstva',
+  travel2_016: 'vagona', travel2_017: 'kanjona', travel2_018: 'vikendice', travel2_019: 'valute', travel2_020: 'navigacije',
+  travel2_021: 'planinara', travel2_022: 'suncobrana', travel2_023: 'ležaljke', travel2_024: 'noćenja', travel2_025: 'kompasa',
+  travel2_026: 'boravka', travel2_027: 'turizma', travel2_028: 'vidikovca',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

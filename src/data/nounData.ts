@@ -181,6 +181,12 @@ const NOUN_IDS_IN_CULTURE = new Set(Array.from({ length: 37 }, (_, index) => `cu
  */
 const NOUN_IDS_IN_HEALTH2 = new Set(Array.from({ length: 36 }, (_, index) => `health2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * travel2 (seyahat 2, 30 Kasım, 2300 planının altıncı ve son partisi): 28 isim (travel2_001-028), 11 fiil, 4 sıfat.
+ * Öbekler (Turistička agencija, Pasoška kontrola, Vreća za spavanje, Kupaći kostim, Nacionalni park, Jednosmerna karta, Srećan put!) isim sayılmaz.
+ */
+const NOUN_IDS_IN_TRAVEL2 = new Set(Array.from({ length: 28 }, (_, index) => `travel2_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -459,6 +465,17 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (vest gibi): slomljena kost, bez kosti. İnstrumental košću (st + j → šć, vest → vešću gibi).',
     noteEn: 'Ends in a consonant but is FEMININE (like vest): slomljena kost, bez kosti. The instrumental is košću (st + j → šć, like vest → vešću).',
   },
+  // 30 Kasım: travel2.
+  travel2_001: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: erkek turist (kadın turistkinja). -ista isimleri hep böyledir (sportista, specijalista gibi): turistu, turisti, turistom; sıfat eril: strani turista.',
+    noteEn: 'Ends in -a but is MASCULINE: a (male) tourist (a woman is turistkinja). Nouns in -ista are all like this (sportista, specijalista): turistu, turisti, turistom; the adjective is masculine: strani turista.',
+  },
+  travel2_008: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten isimler hep dişildir (umetnost, radost gibi): poznata znamenitost, bez znamenitosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: nouns in -ost are always feminine (like umetnost and radost): poznata znamenitost, bez znamenitosti.',
+  },
 };
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
@@ -518,6 +535,8 @@ const ANIMATE_IDS = new Set([
   ...['003', '005', '006', '009', '015', '029', '035'].map((n) => `culture_${n}`),
   // 30 Kasım: hirurg, bolničar: Vidim hirurga, Zovem bolničara. specijalista -a ile eril, akuzatifi kuraldan (specijalistu).
   ...['017', '034'].map((n) => `health2_${n}`),
+  // 30 Kasım: vodič, recepcioner, planinar: Pitam vodiča, Zovem recepcionera. turista -a ile eril, akuzatifi kuraldan (turistu).
+  ...['002', '003', '021'].map((n) => `travel2_${n}`),
 ]);
 
 /**
@@ -673,6 +692,8 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   culture_026: 'talentu', // kayan a: talenat → talenta
   health2_002: 'pritisku', // kayan a: pritisak → pritiska (30 Kasım)
   health2_007: 'ožiljku', // kayan a: ožiljak → ožiljka
+  travel2_026: 'boravku', // kayan a: boravak → boravka (30 Kasım)
+  travel2_027: 'turizmu', // kayan a: turizam → turizma
 };
 
 /**
@@ -768,6 +789,8 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   culture_026: 'talenta', // kayan a: nema talenta
   health2_002: 'pritiska', // kayan a (30 Kasım): merenje pritiska
   health2_007: 'ožiljka', // kayan a: bez ožiljka
+  travel2_026: 'boravka', // kayan a (30 Kasım): tokom boravka
+  travel2_027: 'turizma', // kayan a: razvoj turizma
 };
 
 /**
@@ -872,6 +895,8 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   health2_007: 'ožiljkom', // kayan a
   health2_021: 'krvlju', // tek heceli dişil: -ju, v + j → vlj (ljubav → ljubavlju gibi)
   health2_025: 'košću', // tek heceli dişil: -ju, st + j → šć (vest → vešću gibi)
+  travel2_026: 'boravkom', // kayan a (30 Kasım)
+  travel2_027: 'turizmom', // kayan a
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -901,6 +926,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_INTERNET.has(wordId) ||
     NOUN_IDS_IN_CULTURE.has(wordId) ||
     NOUN_IDS_IN_HEALTH2.has(wordId) ||
+    NOUN_IDS_IN_TRAVEL2.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

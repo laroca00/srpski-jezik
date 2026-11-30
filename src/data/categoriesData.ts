@@ -700,6 +700,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Belirti, teşhis, tahlil sonucu, sevk kâğıdı; enfeksiyon, astım, şeker hastalığı; yanık, morluk, kırık; kan, kemik, eklem, böbrek; aşı, iğne, antibiyotik, ameliyat; öksürmek, kusmak, üşütmek; kronik, bulaşıcı; hemşire, sağlık ocağı',
     description_en: 'Symptoms, diagnoses, test results, referrals; infections, asthma, diabetes; burns, bruises, fractures; blood, bones, joints, kidneys; vaccines, injections, antibiotics, operations; to cough, to vomit, to catch a cold; chronic, contagious; nurses, health centres',
   },
+  {
+    // 30 Kasım (2300 kelime planı, altıncı ve son parti): seyahat 2 (planlama, yola çıkış, konaklama, gezip görme, deniz ve dağ).
+    id: 'travel2',
+    name_sr: 'Putovanja i Odmor',
+    name_tr: 'Seyahat ve Tatil',
+    name_en: 'Travel and Holidays',
+    icon: 'airplane-outline',
+    color: '#3E5C76',
+    wordCount: 50,
+    description_tr: 'Seyahat acentesi, paket tur, rezervasyon ve iptal; bavul hazırlamak, pasaport kontrolü, feribot, gemi turu; resepsiyon, konaklama, kamp, uyku tulumu; rehber, kale, manastır, görülecek yerler; doğa yürüyüşü, pusula, plaj şemsiyesi, şezlong, mayo',
+    description_en: 'Travel agencies, package holidays, booking and cancelling; packing, passport control, ferries, cruises; reception, overnight stays, camping, sleeping bags; guides, fortresses, monasteries, sights; hiking, compasses, parasols, sunbeds, swimsuits',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

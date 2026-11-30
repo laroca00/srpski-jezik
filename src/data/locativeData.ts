@@ -87,6 +87,8 @@ export const SITUATION_PLACE_IDS = new Set([
   // 62. ünite (30 Kasım): u galeriji, u operi (ikisi de "u"). scena ("na sceni") dışarıda: yer değil, sahnenin kendisi.
   'culture_007',
   'culture_012',
+  // 64. ünite (30 Kasım): u manastiru, u tvrđavi, u vikendici (hepsi "u"). vidikovac ("na vidikovcu"), kanjon ve inostranstvo dışarıda.
+  ...['011', '010', '018'].map((n) => `travel2_${n}`),
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */

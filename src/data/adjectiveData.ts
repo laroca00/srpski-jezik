@@ -188,6 +188,11 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   health2_045: ['wellbeing_017', 'health2_006'], // Zarazan: zarazna bolest, zarazna infekcija
   health2_046: ['health2_026', 'wellbeing_024', 'wellbeing_021', 'wellbeing_016', 'health2_009'], // Bolan: bolan zglob, bolno koleno, bolno rame, bolna rana, bolna opekotina
   health2_047: ['errands_020', 'life_043'], // Zdravstveni: zdravstveno osiguranje, zdravstveni problem
+  // 30 Kasım: travel2. Yalnız yolculuk ve yer isimleriyle ("putni grad", "primorski let" çıkmasın).
+  travel2_040: ['travel_004', 'journeys_003'], // Međunarodni: međunarodni aerodrom, međunarodni let
+  travel2_041: ['errands_020', 'objects_012'], // Putni: putno osiguranje, putna torba
+  travel2_042: ['nature_017', 'places_002', 'places_014'], // Planinski: planinski vazduh, planinsko selo, planinska reka
+  travel2_043: ['places_001', 'places_002'], // Primorski: primorski grad, primorsko selo
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
 };
 
@@ -749,6 +754,11 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   health2_045: { kind: 'thing' }, // Zarazan
   health2_046: { kind: 'thing' }, // Bolan
   health2_047: { kind: 'thing' }, // Zdravstveni
+  // 30 Kasım: travel2. Dördü de -i'li biçim (međunarodni, putni, planinski, primorski), kısa biçim yok.
+  travel2_040: { kind: 'thing' }, // Međunarodni
+  travel2_041: { kind: 'thing' }, // Putni
+  travel2_042: { kind: 'thing' }, // Planinski
+  travel2_043: { kind: 'thing' }, // Primorski
 };
 
 export function isAdjective(wordId: string): boolean {

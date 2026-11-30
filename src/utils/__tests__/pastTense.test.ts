@@ -473,6 +473,18 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   health2_041: { mSg: 'slomio', fSg: 'slomila' },
   health2_042: { mSg: 'lečio', fSg: 'lečila' },
   health2_043: { mSg: 'gutao', fSg: 'gutala' },
+  // 30 Kasım: travel2 fiilleri (elle). Gövde değişimi yalnız şimdiki zamanda: rezervisao, otkazao, spakovao, istraživao; poneti → poneo, ponela (odneti → odneo gibi).
+  travel2_029: { mSg: 'rezervisao', fSg: 'rezervisala' },
+  travel2_030: { mSg: 'otkazao', fSg: 'otkazala' },
+  travel2_031: { mSg: 'spakovao', fSg: 'spakovala' },
+  travel2_032: { mSg: 'raspakovao', fSg: 'raspakovala' },
+  travel2_033: { mSg: 'ukrcao se', fSg: 'ukrcala se' },
+  travel2_034: { mSg: 'kampovao', fSg: 'kampovala' },
+  travel2_035: { mSg: 'prenoćio', fSg: 'prenoćila' },
+  travel2_036: { mSg: 'uživao', fSg: 'uživala' },
+  travel2_037: { mSg: 'poneo', fSg: 'ponela' },
+  travel2_038: { mSg: 'istraživao', fSg: 'istraživala' },
+  travel2_039: { mSg: 'sunčao se', fSg: 'sunčala se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
