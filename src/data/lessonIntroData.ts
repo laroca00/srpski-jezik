@@ -5127,7 +5127,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
     ],
     dialogue: [
       { ...ANA, serbian: 'Marko, kako je deda?', turkish: 'Marko, deden nasıl?', english: 'Marko, how is your grandfather?' },
-      { ...MARKO, serbian: 'Loše. Bolest kičme je hronična.', turkish: 'Kötü. Omurga hastalığı kronik.', english: 'Badly. His spine illness is chronic.' },
+      { ...MARKO, serbian: 'Loše. Bolest kičme je hronična.', turkish: 'Kötü. Omurga hastalığı kronik.', english: 'Not well. His spine illness is chronic.' },
       { ...ANA, serbian: 'Da li treba operacija?', turkish: 'Ameliyat gerekiyor mu?', english: 'Does he need an operation?' },
       { ...MARKO, serbian: 'Možda. Sutra ima rendgen i ultrazvuk.', turkish: 'Belki. Yarın röntgeni ve ultrasonu var.', english: 'Maybe. Tomorrow he has an X-ray and an ultrasound.' },
       { ...ANA, serbian: 'Javi mi posle!', turkish: 'Sonra bana haber ver!', english: 'Let me know afterwards!' },
