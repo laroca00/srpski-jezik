@@ -276,7 +276,8 @@ describe('quiz soru üretimi', () => {
       // Eski döngü tipi kelimeye körlemesine atıyordu; geçmiş zaman 12 soruda
       // en fazla 1 kez, çoğu zaman hiç çıkmıyordu.
       for (let i = 0; i < 100; i++) {
-        const groups = generateQuizGroups(VERBS, buildQuizOptions(VERBS, 'latin', { language: 'tr' }));
+        // Ek konu (zamir, sayı, olumsuzluk…) bir yer alır; kota mekaniği onsuz sınanır (ek konu ayrı testte).
+        const groups = generateQuizGroups(VERBS, { ...buildQuizOptions(VERBS, 'latin', { language: 'tr' }), extraGrammar: [] });
         expect(countType(groups, 'past_tense')).toBe(2);
         expect(countType(groups, 'conjugation')).toBe(2);
       }
@@ -284,7 +285,7 @@ describe('quiz soru üretimi', () => {
 
     it('yiyecek quizinde her seferinde 2 akuzatif + 2 cinsiyet sorusu çıkar', () => {
       for (let i = 0; i < 100; i++) {
-        const groups = generateQuizGroups(FOOD, buildQuizOptions(FOOD, 'latin', { language: 'tr' }));
+        const groups = generateQuizGroups(FOOD, { ...buildQuizOptions(FOOD, 'latin', { language: 'tr' }), extraGrammar: [] });
         expect(countType(groups, 'accusative')).toBe(2);
         expect(countType(groups, 'gender')).toBe(2);
       }

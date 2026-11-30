@@ -105,6 +105,7 @@ import { exampleTranslationOf, localized, meaningOf, pick } from '@utils/localiz
 import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
 import { fromSqlBool, getDatabase, runInTransaction, toDate, toMillis, toSqlBool } from './databaseService';
 import { shuffle } from '@utils/randomizers';
+import { taughtRoutesForWords } from '@utils/unitExam';
 import { isVerbExamRoute, type TopicExamRoute, type VerbExamRoute } from '@utils/topicExam';
 import { futureFrame, negativeFrame, pastFrame, personSwapFrame, presentFrame, type PresentFrame } from '@utils/verbExam';
 import { caseDistractors } from '@utils/caseDistractors';
@@ -1622,6 +1623,12 @@ export interface QuizGenerationOptions {
   includeVocative?: boolean;
   /** Sıfat uyumu sorusu eklensin mi (kelime havuzunda sıfat varsa). */
   includeAdjective?: boolean;
+  /**
+   * Kelimeye bağlı olmayan konular (zamir, sayı + isim, olumsuzluk, hâllerde sıfat):
+   * karışık quizde en fazla biri, bir kez. Yalnızca konunun dersi havuzun en geç
+   * dersinden önce geldiyse açılır (bkz. buildQuizOptions, taughtRoutesForWords).
+   */
+  extraGrammar?: ExtraGrammarType[];
   /** Klavyeyle yazma sorusu. */
   includeTyping?: boolean;
   /** Cümle kurma (kelime sıralama) sorusu. */
@@ -1736,11 +1743,82 @@ export function buildQuizOptions(
     includeVocative:
       grammar && words.some((word) => word.category === 'greetings') && words.some((word) => vocativeKind(word) !== null),
     includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
+    extraGrammar: grammar ? extraGrammarTypes(words) : [],
     generalTypes: profile.generalTypes,
     includeWordMatch: profile.includeWordMatch,
     typeCases: profile.typeGrammar,
     distractorPool,
   };
+}
+
+/**
+ * Karışık quiz ve tekrarda kelimeye bağlı olmayan konular (backlog "Karışık quiz'e
+ * eksik tipler"). Sayı, olumsuzluk ve hâllerde sıfat yine havuzun bir kelimesiyle
+ * kurulur (kalıpta o isim / fiil varsa); zamir kelimeden bağımsızdır, bir kelimenin
+ * yerini alır. Konu, dersi havuzun en geç dersinden önce geldiyse açılır.
+ */
+export type ExtraGrammarType = 'pronoun' | 'count' | 'negation' | 'case_agreement';
+
+export const EXTRA_GRAMMAR_ROUTE: Record<ExtraGrammarType, GrammarRoute> = {
+  pronoun: 'Pronouns',
+  count: 'Numbers',
+  negation: 'Negation',
+  case_agreement: 'CaseAgreement',
+};
+
+function buildMixedPronounQuestion(t: Messages): QuizQuestion | null {
+  const build = (id: PronounId, frame: PronounFrame) => buildPronounQuestion(id, frame, t);
+  return pronounQuestions(shuffle([...PRONOUN_SHORT_FRAMES, ...PRONOUN_LONG_FRAMES]), 1, build)[0] ?? null;
+}
+
+function buildMixedCountQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  for (const frame of shuffle(COUNT_FRAMES.filter((item) => item.ids.includes(word.id)))) {
+    for (const n of shuffle(frame.numbers)) {
+      const question = buildCountQuestion(frame, word.id, n, t);
+      if (question) return question;
+    }
+  }
+  return null;
+}
+
+function buildMixedNegationQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const fromExample = buildNegativeExampleQuestion(word, t);
+  if (fromExample) return fromExample;
+  for (const frame of shuffle(NEGATION_FRAMES.filter((item) => item.verbId === word.id))) {
+    const question = buildNegationQuestion(frame, t);
+    if (question) return question;
+  }
+  return null;
+}
+
+function buildMixedAgreementQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  for (const item of shuffle(AGREEMENT_ITEMS.filter((entry) => entry.nounId === word.id))) {
+    const question = buildAgreementQuestion(item, t);
+    if (question) return question;
+  }
+  return null;
+}
+
+const EXTRA_GRAMMAR_BUILDERS: Record<ExtraGrammarType, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
+  pronoun: (_word, t) => buildMixedPronounQuestion(t),
+  count: buildMixedCountQuestion,
+  negation: buildMixedNegationQuestion,
+  case_agreement: buildMixedAgreementQuestion,
+};
+
+/** Havuzda öğretilmiş ve kurulabilen ek konular (zamir her havuzda kurulur). */
+export function extraGrammarTypes(words: VocabularyItem[]): ExtraGrammarType[] {
+  if (words.length === 0) return [];
+  const taught = taughtRoutesForWords(words.map((word) => word.id));
+  const fits: Record<ExtraGrammarType, (word: VocabularyItem) => boolean> = {
+    pronoun: () => true,
+    count: (word) => COUNT_FRAMES.some((frame) => frame.ids.includes(word.id)),
+    negation: (word) => hasConjugation(word.id) || NEGATION_FRAMES.some((frame) => frame.verbId === word.id),
+    case_agreement: (word) => AGREEMENT_ITEMS.some((item) => item.nounId === word.id),
+  };
+  return (Object.keys(EXTRA_GRAMMAR_ROUTE) as ExtraGrammarType[]).filter(
+    (type) => taught.has(EXTRA_GRAMMAR_ROUTE[type]) && words.some(fits[type]),
+  );
 }
 
 /**
@@ -2741,6 +2819,17 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
 
   const grammarCap = Math.floor(singleWords.length / 2);
   const questionByWord = new Map<string, QuizQuestion>();
+  // Ek konulardan rastgele biri, bir kez ve önce: kotanın sonunda kalsa neredeyse hiç sorulmazdı.
+  const [extra] = shuffle(options.extraGrammar ?? []);
+  if (extra && grammarCap > 0) {
+    for (const word of shuffle(singleWords)) {
+      const question = EXTRA_GRAMMAR_BUILDERS[extra](word, t);
+      if (question) {
+        questionByWord.set(word.id, question);
+        break;
+      }
+    }
+  }
   for (let round = 0; round < GRAMMAR_QUOTA_PER_TYPE; round++) {
     for (const type of grammarTypes) {
       if (questionByWord.size >= grammarCap) break;

@@ -103,6 +103,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - [x] Sözlükte kısa zamir araması: "ga / mu / je / joj / im" → on / ona / oni.
 - [x] Gelecek zamanın kısa yardımcı kalıbı ("Ona ___ raditi sutra.") her fiile uygulanıyor; tümleçsiz kalınca tuhaf ("Oni će morati sutra.", "Mi ćemo tešiti sutra."). Gelecek konu testi ve sınavın yedek havuzu bundan. Öneri: modal / geçişli fiillerde kaynaşık kalıp ya da örnek cümle (Ö3 gecesinde görüldü, dokunulmadı).
 - [x] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt). — 29 Kasım 04:00 turu: 6 diyaloğa 3'er elle soru (`data/listeningData.ts`), diyalog hikâye biçimine çevrilip mevcut dinleme ekranı ve üreticisiyle açılıyor; Serbest çalışmadaki bölümde 22 hikâye + 6 diyalog; elle kanıt repliği tablosu, D2 ele verme denetimi iki dilde, 4 mutasyon. Cihazda görülmedi: bölüm listesi ve bir diyaloğun dinlenip sorularının açılması.
+- [ ] Seviye testine u34-u43 kuşağı (çoğul, çoğulda hâller, çoğul sıfat, hâllerde sıfat): bugün test u32'de bitiyor; kuşak eklemek yerleşme sınırını ve "20 soru" metnini değiştirir, sahibin kararı gerekir (30 Kasım, karışık quiz maddesinden).
 
 ## 2300 kelime (26 Kasım, sahibin kararı: hedef 2000 → 2300)
 
@@ -117,7 +118,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 
 ## Sonraki fikirler (24 Kasım, roadmap.md'den; kelime partilerinden sonra)
 
-- [ ] **Karışık quiz'e eksik tipler** — zamir, sayı, olumsuzluk, sıfat + isim öbekleri karışık quizde ve tekrarda yok (yalnızca kendi konu testlerinde). `GRAMMAR_BUILDERS`'a eklenir, `buildQuizOptions`'ta uygun kelime varsa açılır; kota mantığı (`GRAMMAR_QUOTA_PER_TYPE`) aynen. Seviye testine de bir kuşak.
+- [x] **Karışık quiz'e eksik tipler** — 30 Kasım 04:00 turu: zamir, sayı + isim, olumsuzluk ve hâllerde sıfat karışık quizde ve tekrar derslerinde (`extraGrammar`; quiz başına en fazla bir, gramer kotasından bir yer alır; sayı / olumsuzluk / öbek havuzdaki kelimeyle, zamir bir kelimenin yerine). Konu yalnızca dersi havuzun en geç tanıtılan kelimesinden önce geldiyse açılır (`utils/unitExam.taughtRoutesForWords`, kelimenin ilk dersi). 10 test, 5 mutasyon; ayrıntı learning.md. Seviye testi zaten zamir / sayı / olumsuzluk soruyor (u28-u32 kuşakları); u34-u43 için yeni kuşak (çoğul, hâllerde sıfat) testin bitiş ünitesini değiştirdiği için Küçük artıklar'a taşındı.
 - [x] **Sıfat havuzu izin listesi** — sıfat uyumu sorusunda tuhaf eşleşmeler ("zavisan brat", "velikodušna beba"); `adjectiveNounPool` kategori eşleşmesi yerine sıfat başına elle isim listesi (Ö4'te görüldü).
 - [x] **Sözlükte iki hâl** — aynı biçim iki hâle uyuyorsa (majci: datif + lokativ; brata: akuzatif + genitiv) satır yalnızca ilkini söylüyor; ikisini de göster (`utils/dictionary.ts`). Test: bilinen çakışmaların tablosu.
 - [ ] **Roleplay XP ve beceri** — sahne sonunda XP (tamamlanan replik başına) ve konuşma becerisine kayıt; learning.md'deki "bilinçli olarak yok" notu güncellenir.

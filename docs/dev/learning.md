@@ -235,6 +235,16 @@ Eski hâl soruları eleme ile geçilebiliyordu: çeldiriciler yalın gövdeye sa
 - **Üretim seviyesinde yazdırma** (`QuizQuestion.typed`, `LevelProfile.typeGrammar` seviye 4-5): karışık quizde hâl sorusu şıksız sorulur, `TypeExercise` çekim yazmanın düzeniyle (pill + boşluklu kalıp) gösterir. Puanlama `gradeConjugatedForm`: işaret eksikliği kabul, yazım hatası toleransı yok (majku ↔ majka tek harf). Yanlışta kural açıklaması not olarak görünür. Ayrı soru tipi değil: beceri, hata defteri ve konu eşlemesi hâlin kendi tipinden gelir. İki kelimelik cevap (sıfat + isim) yazdırılmaz.
 - Sıradaki adım (yol haritası): çerçeve bankası (her hâl ve tür için 10-15 tam cümle).
 
+## Karışık quizde zamir, sayı, olumsuzluk, hâllerde sıfat (30 Kasım gecesi)
+
+Bu dört konu yalnızca kendi konu testlerinde ve sınavlarında soruluyordu; karışık quizde ve tekrar derslerinde (seviye modu, `generateQuizGroups`) yoktu.
+
+- **Hangi kelimeyle.** Sayı, olumsuzluk ve hâllerde sıfat havuzun bir kelimesiyle kurulur: `COUNT_FRAMES` kalıbında o isim varsa ("Karta košta 21 ___." evro), fiilin örnek cümlesinin olumsuzu ya da elle yazılmış olumsuzluk / soru kalıbı, `AGREEMENT_ITEMS`'ta o isim varsa. Zamirin kelimesi yok: bir kelimenin yerini alır (o kelime o quizde sorulmaz, quiz yine 12 soru).
+- **Kaç tane.** Quiz başına en fazla bir, açık olanlardan rastgele biri, kotanın başında (`extraGrammar`). Gramer kotası (tekli soruların yarısı) aynen; ek soru bu kotadan bir yer alır. Fiil quizinde artık 2 geçmiş + 1 çekim + 1 olumsuzluk çıkabilir.
+- **Ne zaman açılır.** Konu, dersi havuzun en geç *tanıtılan* kelimesinin dersinden önce geldiyse (`utils/unitExam.taughtRoutesForWords`). Kelimenin ilk dersi sayılır, sonraki tekrarlar değil: sayılar (u3) 31. ünitenin tekrarında yeniden geçiyor; ilk ders sayılmasa 3. ünitenin sayı quizinde "pet stolova" sorulurdu. Bilinen sınır: kategori quizi (Quiz sekmesi) havuzun en geç kelimesine bakar; alışveriş kategorisinde dinar / evro 31. ünitede tanıtıldığı için zamir ve sayı açılır. Öteki gramer tipleri de kategori quizinde müfredata bakmadan açılıyor; bilinçli olarak dokunulmadı.
+- **Seviye 1** dilbilgisi içermediği için ek konu da yok (seviye testi seviye 1 kullanır, etkilenmez). A1 deneme sınavı bütün kelimelerle kurulduğu için dördü de çıkabilir.
+- Test: `services/__tests__/mixedExtraGrammar.test.ts` (konu kümeleri müfredat sırasından elle: u30 zamir, u31 sayı, u32 olumsuzluk, u43 hâllerde sıfat); 5 mutasyon.
+
 ## Sayı dinleme oyunu (24 Kasım)
 
 Quiz sekmesinde "Sayıyı duy, yaz": 10 tur, süre yok, can harcamaz. Zorluk artar: 4 tur 1-20, 2 tur onluklar, 4 tur bileşik 21-99 (`utils/numberListening.ts`). Sesi `AudioButton` çalar (ikinci dokunuş yavaş, cihaz sesi seçimi). Cevap rakamla; yanlışta sayının Sırpçası gösterilir. XP ve istatistik henüz yok.
