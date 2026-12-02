@@ -163,12 +163,12 @@ Instagram / iOS 26 gibi: aşağı kaydırınca kapsül %72 genişliğe ve 50 px 
 
 Cam: Android 12+'da expo-blur `dimezisBlurViewSdk31Plus` ile gerçek bulanıklık. Bulanıklık yalnızca bir `BlurTargetView`'ın içeriğini görür; her sekme yığını kendi hedefine sarılı (`BottomTabNavigator`), çubuk aktif sekmeninkini kullanır. Dolgu %42-48 saydam, kenar açık bir çizgi, dışında ince koyu hat (`glass.outline`). Android 11 ve altında eskisi gibi opak dolgu.
 
-## Dersler: kilim yolu (2 Aralık)
+## Dersler: ders yolu (2 Aralık)
 
-Sahibin isteğiyle (referans: koyu temalı ders yolu ekranı) Dersler kökü iki seviyeli listeden tek kaydırmalı yola döndü; "75 dersi tek kaydırmada gösterme" kararı bilerek bırakıldı. Mekanik alındı, görünüş bizim:
+Sahibin isteğiyle Dersler kökü, verdiği referans görseldeki (koyu temalı ders yolu ekranı) düzenin birebir karşılığı; marka adı, maskot ve ikonlar bizim. "75 dersi tek kaydırmada gösterme" kararı bilerek bırakıldı. İlk deneme (ünite renginde zemin, yol çizgisi, fotoğraf) sahibe göre referanstan fazla uzaklaştı, geri alındı.
 
-- Her ünite: ünite renginde şerit (Ünite N + ad, sağda ünite sayfasını açan kitap düğmesi), altında zikzak duraklar (`utils/lessonPath.ts`: 8 duraklık dalga, tek ünitelerde ters). Durak `LedgePressable`: bitmiş tikli ünite renginde, sıradaki büyük + "Başla / Devam et" etiketi, kilitli nötr + kilit; kilitliye basınca 2,4 sn balon.
-- Tekrar dersi kilim madalyonu (`KilimAvatar`, ünite sırasıyla dönen motif): yolun sandığı bizim dokumamız. Maskot yerine yolun boş tarafında ünitenin Balkan yapısı fotoğrafı (`landmarkForUnit`, ana sayfayla aynı sıra).
-- Sözlük, serbest çalışma, defter, kültür sağ üstteki menüde (`ToolsSheet`). Ünite sınavı ve ders listesi ünite sayfasında kaldı.
-- Liste sanal (`Animated.FlatList`), açılışta sıradaki dersin ünitesine iner, sekme çubuğu küçülmesine bağlı.
-- Cihazda görülmedi (sahip kendisi deniyor).
+- Üstte durum çubuğu (`StatsBar`): solda Sırbistan bayrağı şeritleri (araçlar menüsünü açar: sözlük, serbest çalışma, defter, kültür), sağda seri, XP, can; her sayı kendi renginde ikonuyla.
+- Altında sabit ünite şeridi (`UnitBanner`): görünen ünitenin "Bölüm N, Ünite M" etiketi ve adı, ince ayraçla ayrılmış defter düğmesi (ünite sayfası). Referanstaki büyük harfli etiket CLAUDE.md gereği normal yazımla.
+- Düz zemin; üniteler arası iki yanı çizgili başlık. Duraklar 66 px, kalın alt eşikli (`LedgePressable`), 8 duraklık dalgayla (`utils/lessonPath.ts`). Bitmiş tikli ünite renginde, sıradaki gri halkalı + üstünde "Başla" baloncuğu, kilitli gri + ders türü ikonu; kilitliye basınca balon.
+- Sandık yerine kilim madalyonu (tekrar dersi), baykuş yerine öğrencinin seçtiği kilim avatarı (sıradaki durağın yanında, komşu durağın karşı tarafında).
+- Referanstan bilinçli farklar: zemin bizim koyu nötrümüz (referans mavimsi gri), dolu renk üstündeki yazı `text.onAccent` (koyu temada koyu).

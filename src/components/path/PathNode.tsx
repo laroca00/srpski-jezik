@@ -11,8 +11,13 @@ import type { Colors } from '@design/colors';
 import type { LessonKind } from '@/types/lesson';
 import type { PathNodeState } from '@utils/lessonPath';
 
-export const NODE_SIZE = 68;
-export const CURRENT_SIZE = 80;
+/** Durak çapı ve sıradaki durağın etrafındaki halka. */
+export const NODE_SIZE = 66;
+const RING = 86;
+const RING_WIDTH = 7;
+const DEPTH = 7;
+/** Yuvanın yüksekliği: halka + eşik. Bütün durumlarda aynı, merkez kaymaz. */
+export const SLOT = RING + DEPTH;
 
 const KIND_ICON: Record<LessonKind, keyof typeof Ionicons.glyphMap> = {
   vocabulary: 'star',
@@ -26,67 +31,76 @@ const KIND_ICON: Record<LessonKind, keyof typeof Ionicons.glyphMap> = {
 interface PathNodeProps {
   kind: LessonKind;
   state: PathNodeState;
-  /** Ünitenin kimlik rengi (identityTone). */
+  /** Ünitenin rengi. */
   tone: string;
   unitOrder: number;
-  /** Sıradaki durağın üstündeki etiket ("Başla" / "Devam"). */
+  /** Sıradaki durağın üstündeki baloncuk ("Başla"). */
   callout?: string;
-  /** Kilitli durağa basınca gösterilen balon. */
+  /** Kilitli durağa basınca çıkan balon. */
   hint?: string;
   accessibilityLabel: string;
   onPress: () => void;
 }
 
 /**
- * Yoldaki tek durak. Bitmiş: ünite renginde, tikli. Sıradaki: daha büyük, üstünde
- * etiket. Kilitli: nötr, kilitli. Tekrar dersi kilim madalyonu olur (ünite
- * sırasına göre dönen motif): yolun "sandığı" bizim dokumamız.
+ * Yoldaki durak (referans: koyu temalı ders yolu). Bitmiş: ünite renginde, tikli.
+ * Sıradaki: ünite renginde, etrafında gri halka, üstünde baloncuk. Kilitli: koyu
+ * gri, ders türünün ikonu soluk. Tekrar dersi sandık yerine kilim madalyonu.
  */
 export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessibilityLabel, onPress }: PathNodeProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
-  const size = state === 'current' ? CURRENT_SIZE : NODE_SIZE;
   const locked = state === 'locked';
-  // Kilitli durak nötr ama düz siyah değil: yüzey tonu + belirgin eşik, ikon dersin türünü söyler.
-  const face = locked ? colors.background.surface : tone;
-  const ledge = locked ? colors.border.strong : ledgeOf(tone);
+  const current = state === 'current';
   const isMedallion = kind === 'review';
+  const face = locked ? colors.border.strong : tone;
+  const ledge = locked ? ledgeOf(colors.border.strong, 0.35) : ledgeOf(tone);
 
   return (
-    <View style={[styles.wrap, { width: size, height: size + 6 }]}>
+    <View style={styles.slot}>
+      {current && <View style={[styles.ring, { borderColor: colors.border.default }]} pointerEvents="none" />}
+
       {callout ? (
-        <View style={[styles.callout, { borderColor: tone }]} pointerEvents="none">
-          <Text style={[styles.calloutText, { color: tone }]}>{callout}</Text>
+        <View style={styles.callout} pointerEvents="none">
+          <View style={styles.calloutBox}>
+            <Text style={[styles.calloutText, { color: tone }]}>{callout}</Text>
+          </View>
+          <View style={styles.calloutTip} />
         </View>
       ) : null}
 
-      <LedgePressable
-        onPress={onPress}
-        faceColor={isMedallion && !locked ? colors.background.surface : face}
-        ledgeColor={ledge}
-        borderRadius={size / 2}
-        depth={6}
-        style={[styles.face, { width: size, height: size, borderRadius: size / 2 }, locked && isMedallion && styles.lockedMedallion]}
-        accessibilityRole="button"
-        accessibilityState={{ disabled: locked }}
-        accessibilityLabel={accessibilityLabel}
-      >
-        {isMedallion ? (
-          <KilimAvatar avatarId={AVATARS[(unitOrder - 1) % AVATARS.length].id} size={size - 8} />
-        ) : (
+      {isMedallion ? (
+        <LedgePressable
+          onPress={onPress}
+          faceColor={colors.background.primary}
+          ledgeColor="transparent"
+          borderRadius={NODE_SIZE / 2}
+          depth={0}
+          style={[styles.face, locked && styles.dim]}
+          accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel}
+        >
+          <KilimAvatar avatarId={AVATARS[(unitOrder - 1) % AVATARS.length].id} size={NODE_SIZE} />
+        </LedgePressable>
+      ) : (
+        <LedgePressable
+          onPress={onPress}
+          faceColor={face}
+          ledgeColor={ledge}
+          borderRadius={NODE_SIZE / 2}
+          depth={DEPTH}
+          style={styles.face}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: locked }}
+          accessibilityLabel={accessibilityLabel}
+        >
           <Ionicons
-            name={state === 'done' ? 'checkmark' : KIND_ICON[kind]}
+            name={state === 'done' ? 'checkmark-sharp' : KIND_ICON[kind]}
             size={30}
             color={locked ? colors.text.placeholder : colors.text.onAccent}
           />
-        )}
-      </LedgePressable>
-
-      {locked && !isMedallion ? (
-        <View style={styles.lockBadge} pointerEvents="none">
-          <Ionicons name="lock-closed" size={12} color={colors.text.secondary} />
-        </View>
-      ) : null}
+        </LedgePressable>
+      )}
 
       {hint ? (
         <View style={styles.hint} pointerEvents="none">
@@ -99,39 +113,42 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
 
 function createStyles(colors: Colors) {
   return {
-    // Etiket ve balon yüzer: durağın merkezi her durumda aynı yerde kalır, yol çizgisi ortasından geçer.
-    wrap: { alignItems: 'center' as const },
-    face: { alignItems: 'center' as const, justifyContent: 'center' as const, overflow: 'hidden' as const },
-    lockedMedallion: { opacity: 0.45 },
-    callout: {
+    slot: { width: RING, height: SLOT, alignItems: 'center' as const, justifyContent: 'center' as const },
+    ring: {
       position: 'absolute' as const,
-      bottom: '100%' as const,
-      marginBottom: spacing.sm,
-      zIndex: 2,
+      top: 0,
+      width: RING,
+      height: RING,
+      borderRadius: RING / 2,
+      borderWidth: RING_WIDTH,
+    },
+    face: { width: NODE_SIZE, height: NODE_SIZE, borderRadius: NODE_SIZE / 2, alignItems: 'center' as const, justifyContent: 'center' as const },
+    dim: { opacity: 0.4 },
+    callout: { position: 'absolute' as const, bottom: '100%' as const, alignItems: 'center' as const, zIndex: 2 },
+    calloutBox: {
       paddingHorizontal: spacing.md,
-      paddingVertical: spacing.xs,
+      paddingVertical: spacing.sm,
       borderRadius: radius.md,
       borderWidth: 2,
-      backgroundColor: colors.background.surface,
+      borderColor: colors.border.default,
+      backgroundColor: colors.background.primary,
     },
-    calloutText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption },
-    lockBadge: {
-      position: 'absolute' as const,
-      right: 0,
-      top: 0,
-      width: 24,
-      height: 24,
-      borderRadius: 12,
-      backgroundColor: colors.background.secondary,
-      borderWidth: 2,
-      borderColor: colors.background.primary,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
+    calloutText: { fontFamily: fontFamily.bold, fontSize: fontSize.caption },
+    // Aşağı bakan küçük üçgen: döndürülmüş kare, kutunun kenarıyla aynı çizgi.
+    calloutTip: {
+      width: 12,
+      height: 12,
+      marginTop: -7,
+      backgroundColor: colors.background.primary,
+      borderRightWidth: 2,
+      borderBottomWidth: 2,
+      borderColor: colors.border.default,
+      transform: [{ rotate: '45deg' }],
     },
     hint: {
       position: 'absolute' as const,
       top: '100%' as const,
-      marginTop: spacing.sm,
+      marginTop: spacing.xs,
       zIndex: 2,
       width: 220,
       paddingHorizontal: spacing.md,

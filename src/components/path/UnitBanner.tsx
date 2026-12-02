@@ -2,39 +2,40 @@ import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { tapFeedback } from '@services/haptics';
-import { fontFamily, fontSize, lineHeight } from '@design/typography';
+import { ledgeOf } from '@design/identity';
+import { fontFamily, fontSize } from '@design/typography';
 import { minTouchSize, radius, spacing } from '@design/spacing';
-import { tint } from '@design/identity';
 import type { Colors } from '@design/colors';
 
 interface UnitBannerProps {
   label: string;
   title: string;
   tone: string;
-  locked: boolean;
   guideLabel: string;
   onOpenGuide: () => void;
 }
 
 /**
- * Her ünitenin başındaki şerit: ünite numarası ve adı, sağda ünite sayfasını
- * (dilbilgisi, sınav, ders listesi) açan kitap düğmesi. Kilitli ünitede nötr.
+ * Ekranın üstünde sabit duran ünite şeridi (referanstaki gibi): görünen
+ * ünitenin bölüm/ünite etiketi ve adı; sağda ince bir ayraçla ayrılmış,
+ * ünite sayfasını açan defter düğmesi. Kaydırdıkça görünen üniteye döner.
  */
-export function UnitBanner({ label, title, tone, locked, guideLabel, onOpenGuide }: UnitBannerProps) {
+export function UnitBanner({ label, title, tone, guideLabel, onOpenGuide }: UnitBannerProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
-  // Kilitli ünite rengini kaybetmez: dolu yerine soluk zemin, yazı ünite renginde.
-  const fill = locked ? tint(tone, 0.16) : tone;
-  const ink = locked ? tone : colors.text.onAccent;
+  const edge = ledgeOf(tone, 0.22);
 
   return (
-    <View style={[styles.banner, { backgroundColor: fill }]}>
+    <View style={[styles.banner, { backgroundColor: tone, borderBottomColor: edge }]}>
       <View style={styles.text}>
-        <Text style={[styles.label, { color: ink }]}>{label}</Text>
-        <Text style={[styles.title, { color: ink }]} numberOfLines={2} accessibilityRole="header">
+        <Text style={styles.label} numberOfLines={1}>
+          {label}
+        </Text>
+        <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
           {title}
         </Text>
       </View>
+      <View style={[styles.separator, { backgroundColor: edge }]} />
       <Pressable
         onPress={() => {
           tapFeedback();
@@ -42,36 +43,28 @@ export function UnitBanner({ label, title, tone, locked, guideLabel, onOpenGuide
         }}
         accessibilityRole="button"
         accessibilityLabel={guideLabel}
-        style={({ pressed }) => [styles.guide, { borderColor: ink }, pressed && styles.pressed]}
+        style={({ pressed }) => [styles.guide, pressed && styles.pressed]}
       >
-        <Ionicons name="book-outline" size={20} color={ink} />
+        <Ionicons name="reader-outline" size={24} color={colors.text.onAccent} />
       </Pressable>
     </View>
   );
 }
 
-function createStyles(_colors: Colors) {
+function createStyles(colors: Colors) {
   return {
     banner: {
       flexDirection: 'row' as const,
-      alignItems: 'center' as const,
-      gap: spacing.md,
+      alignItems: 'stretch' as const,
       borderRadius: radius.lg,
-      paddingVertical: spacing.md,
-      paddingLeft: spacing.lg,
-      paddingRight: spacing.md,
+      borderBottomWidth: 4,
+      overflow: 'hidden' as const,
     },
-    text: { flexShrink: 1, flexGrow: 1 },
-    label: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, opacity: 0.85 },
-    title: { fontFamily: fontFamily.display, fontSize: fontSize.heading2, lineHeight: lineHeight.heading2 },
-    guide: {
-      width: minTouchSize,
-      height: minTouchSize,
-      borderRadius: radius.md,
-      borderWidth: 1.5,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
-    },
+    text: { flexShrink: 1, flexGrow: 1, paddingVertical: spacing.md, paddingLeft: spacing.md },
+    label: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, color: colors.text.onAccent, opacity: 0.8 },
+    title: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.text.onAccent, marginTop: 2 },
+    separator: { width: 2 },
+    guide: { width: minTouchSize + spacing.md, alignItems: 'center' as const, justifyContent: 'center' as const },
     pressed: { opacity: 0.7 },
   };
 }
