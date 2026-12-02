@@ -3,13 +3,14 @@ import type { GrammarRoute } from '@/types/lesson';
 /**
  * Seviye testi — saf puanlama. Soru üretimi placementService'te, ekran ayrı.
  *
- * Müfredat 10 kuşağa bölünür; her kuşaktan 2 soru (toplam 20), kuşaklar
+ * Müfredat 14 kuşağa bölünür; her kuşaktan 2 soru (toplam 28), kuşaklar
  * sırayla sorulur. Test **ikinci yanlışta durur**: bir dikkatsizlik hoş görülür,
  * ikincisi "buradan sonrasını henüz bilmiyorsun" demektir. Yerleştirme, ikinci
  * yanlıştan ÖNCE bütün soruları cevaplanmış kuşakların sonuna kadardır; ikinci
- * yanlışın geldiği kuşak geçilmiş sayılmaz. Hiç yanlış ya da tek yanlışla 20
- * soru biterse 32. ünitenin sonuna kadar yerleşilir (33. ünite rol yapma
- * sahneleri; sınanacak yeni dilbilgisi yok, açık kalır).
+ * yanlışın geldiği kuşak geçilmiş sayılmaz. Hiç yanlış ya da tek yanlışla
+ * bütün sorular biterse 43. ünitenin sonuna kadar yerleşilir. 33. ünite (rol
+ * yapma sahneleri, sınanacak yeni dilbilgisi yok) çoğul kuşağıyla birlikte
+ * geçilir; u37-u42 kelime üniteleri hâllerde sıfat kuşağına (u43) ara geçiştir.
  */
 
 /** Test bu kadar yanlışta durur. */
@@ -42,7 +43,15 @@ export const PLACEMENT_BANDS: readonly PlacementBand[] = [
   { unitIds: ['u22', 'u23', 'u24', 'u25', 'u26', 'u27'], grammar: [] },
   { unitIds: ['u28', 'u29', 'u30'], grammar: ['Vocative', 'Future', 'Pronouns'] },
   { unitIds: ['u31', 'u32'], grammar: ['Numbers', 'Negation'] },
+  // 2 Aralık (sahibin onayı): A1'in son dilbilgisi konuları.
+  { unitIds: ['u33', 'u34'], grammar: ['Plural'] },
+  { unitIds: ['u35'], grammar: ['PluralCases'] },
+  { unitIds: ['u36'], grammar: ['AdjectivePlural'] },
+  { unitIds: ['u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43'], grammar: ['CaseAgreement'] },
 ];
+
+/** Testin en çok soru sayısı; giriş metni bunu söyler (sabit metin yok). */
+export const PLACEMENT_MAX_QUESTIONS = PLACEMENT_BANDS.length * PLACEMENT_QUESTIONS_PER_BAND;
 
 export interface PlacementProgress {
   /** Test bitti mi (ikinci yanlış ya da bütün sorular). */

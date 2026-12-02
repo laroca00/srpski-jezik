@@ -13,7 +13,7 @@ import { useScriptPreference } from '@hooks/useScriptPreference';
 import { answerFeedback } from '@services/haptics';
 import { applyPlacement, buildPlacementQuestions, type PlacementRecord } from '@services/placementService';
 import { UNITS } from '@data/lessonData';
-import { placementProgress, placementStartUnitId } from '@utils/placement';
+import { PLACEMENT_MAX_QUESTIONS, placementProgress, placementStartUnitId } from '@utils/placement';
 import { describeFeedback, isSerbianAnswer, type ExerciseFeedback } from '@utils/exerciseFeedback';
 import { localized } from '@utils/localize';
 import { spacing, radius, minTouchSize } from '@design/spacing';
@@ -105,7 +105,7 @@ function PlacementIntro({
         <ScriptText style={[textStyles.display, styles.introTitle]} accessibilityRole="header">
           {copy.introTitle}
         </ScriptText>
-        <ScriptText style={[textStyles.body, styles.secondary]}>{fromSettings ? copy.retakeBody : copy.introBody}</ScriptText>
+        <ScriptText style={[textStyles.body, styles.secondary]}>{fromSettings ? copy.retakeBody : copy.introBody(PLACEMENT_MAX_QUESTIONS)}</ScriptText>
         {fromSettings && lastRecord && (
           <ScriptText style={[textStyles.caption, styles.secondary]}>
             {copy.lastResult(lastRecord.unitId === null ? null : lastStart)}

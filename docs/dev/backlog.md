@@ -103,7 +103,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - [x] Sözlükte kısa zamir araması: "ga / mu / je / joj / im" → on / ona / oni.
 - [x] Gelecek zamanın kısa yardımcı kalıbı ("Ona ___ raditi sutra.") her fiile uygulanıyor; tümleçsiz kalınca tuhaf ("Oni će morati sutra.", "Mi ćemo tešiti sutra."). Gelecek konu testi ve sınavın yedek havuzu bundan. Öneri: modal / geçişli fiillerde kaynaşık kalıp ya da örnek cümle (Ö3 gecesinde görüldü, dokunulmadı).
 - [x] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt). — 29 Kasım 04:00 turu: 6 diyaloğa 3'er elle soru (`data/listeningData.ts`), diyalog hikâye biçimine çevrilip mevcut dinleme ekranı ve üreticisiyle açılıyor; Serbest çalışmadaki bölümde 22 hikâye + 6 diyalog; elle kanıt repliği tablosu, D2 ele verme denetimi iki dilde, 4 mutasyon. Cihazda görülmedi: bölüm listesi ve bir diyaloğun dinlenip sorularının açılması.
-- [ ] Seviye testine u34-u43 kuşağı — **2 Aralık: sahip onayladı, Aralık kuyruğunun ilk maddesi olarak oraya taşındı** (ayrıntı aşağıda).
+- [x] Seviye testine u34-u43 kuşağı — 3 Aralık: Aralık kuyruğundaki A maddesiyle yapıldı (ayrıntı orada).
 
 ## 2300 kelime (26 Kasım, sahibin kararı: hedef 2000 → 2300)
 
@@ -131,7 +131,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 
 ### A. Seviye testi
 
-- [ ] **u34-u43 kuşağı** — Sahip onayladı (2 Aralık). Seviye testine çoğul (u34), çoğulda hâller (u35), çoğul sıfat (u36) ve hâllerde sıfat (u43) için kuşaklar; u37-u42 kelime üniteleri ara geçiş sayılır (o kuşağı geçen u43'ün sonuna yerleşir). Yerleşme sınırı u43'e çıkar; soru sayısı kuşak başına 2 kuralıyla artar, "20 soru" metni sayıdan türetilir (sabit metin kalmaz), iki dilde. `placement.test.ts`'teki kuşak listesi ve bitiş ünitesi testleri elle güncellenir; yeni kuşakların soruları bağımsız tabloyla, mutasyonla.
+- [x] **u34-u43 kuşağı** — 3 Aralık gecenin ilk turu: bitti. Dört kuşak (u33+u34 çoğul, u35 çoğulda hâller, u36 çoğul sıfat, u37-u43 kelime + hâllerde sıfat), 14 kuşak / en çok 28 soru, tam geçen u44'ten başlar; giriş metni `PLACEMENT_MAX_QUESTIONS`'tan, iki dilde; kuşak / bitiş testleri elle, dört bağımsız cevap tablosu, 11 yeni test, 8 mutasyon; ayrıntı learning.md. Cihazda görülmedi: giriş metninde "En fazla 28 soru". Eski tanım: Sahip onayladı (2 Aralık). Seviye testine çoğul (u34), çoğulda hâller (u35), çoğul sıfat (u36) ve hâllerde sıfat (u43) için kuşaklar; u37-u42 kelime üniteleri ara geçiş sayılır (o kuşağı geçen u43'ün sonuna yerleşir). Yerleşme sınırı u43'e çıkar; soru sayısı kuşak başına 2 kuralıyla artar, "20 soru" metni sayıdan türetilir (sabit metin kalmaz), iki dilde. `placement.test.ts`'teki kuşak listesi ve bitiş ünitesi testleri elle güncellenir; yeni kuşakların soruları bağımsız tabloyla, mutasyonla.
 
 ### B. Ders yolu eksikleri (`components/path`, `UnitsScreen`)
 
