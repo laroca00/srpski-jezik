@@ -24,17 +24,22 @@ const RING = NODE_SIZE + DEPTH + 2 * (RING_GAP + RING_WIDTH);
 /** Yuvanın yüksekliği halka kadar; durak (yüz + eşik) içinde tam ortada, merkez kaymaz. */
 export const SLOT = RING;
 
-const KIND_ICON: Record<LessonKind, keyof typeof Ionicons.glyphMap> = {
+/** Ders türleri + ünite sınavı durağı (tekrar dersinin üstünde, Aralık B2). */
+export type PathNodeKind = LessonKind | 'exam';
+
+const KIND_ICON: Record<PathNodeKind, keyof typeof Ionicons.glyphMap> = {
   vocabulary: 'star',
   grammar: 'book',
   review: 'repeat',
   dialogue: 'chatbubbles',
   story: 'reader',
   roleplay: 'people',
+  // Kupa değil (referanstan farklı ikon kuralı); bitince de kurdele kalır, tikle karışmasın.
+  exam: 'ribbon',
 };
 
 interface PathNodeProps {
-  kind: LessonKind;
+  kind: PathNodeKind;
   state: PathNodeState;
   /** Ünitenin rengi. */
   tone: string;
@@ -43,6 +48,8 @@ interface PathNodeProps {
   callout?: string;
   /** Kilitli durağa basınca çıkan balon. */
   hint?: string;
+  /** Durağın altındaki küçük yazı (sınav durağında en iyi puan, "%85"). */
+  badge?: string;
   accessibilityLabel: string;
   onPress: () => void;
 }
@@ -52,7 +59,7 @@ interface PathNodeProps {
  * Sıradaki: ünite renginde, etrafında gri halka, üstünde baloncuk. Kilitli: koyu
  * gri, ders türünün ikonu soluk. Tekrar dersi sandık yerine kilim madalyonu.
  */
-export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessibilityLabel, onPress }: PathNodeProps) {
+export function PathNode({ kind, state, tone, unitOrder, callout, hint, badge, accessibilityLabel, onPress }: PathNodeProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const locked = state === 'locked';
@@ -100,12 +107,18 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
           accessibilityLabel={accessibilityLabel}
         >
           <Ionicons
-            name={state === 'done' ? 'checkmark-sharp' : KIND_ICON[kind]}
+            name={state === 'done' && kind !== 'exam' ? 'checkmark-sharp' : KIND_ICON[kind]}
             size={30}
             color={locked ? colors.path.lockedIcon : colors.path.onBanner}
           />
         </LedgePressable>
       )}
+
+      {badge ? (
+        <Text style={styles.badge} pointerEvents="none" accessible={false}>
+          {badge}
+        </Text>
+      ) : null}
 
       {hint ? (
         <View style={styles.hint} pointerEvents="none">
@@ -160,6 +173,15 @@ function createStyles(colors: Colors) {
       paddingVertical: spacing.sm,
       borderRadius: radius.md,
       backgroundColor: colors.background.inverse,
+    },
+    // Durağın eşiğinin hemen altında, satır aralığına taşar; sonraki durağa değmez.
+    badge: {
+      position: 'absolute' as const,
+      bottom: -spacing.xs,
+      fontFamily: fontFamily.bold,
+      fontSize: fontSize.caption,
+      color: colors.path.muted,
+      fontVariant: ['tabular-nums' as const],
     },
     hintText: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, color: colors.text.inverse, textAlign: 'center' as const },
   };

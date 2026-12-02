@@ -974,6 +974,8 @@ export const en: Messages = {
     toolsTitle: 'Tools',
     toolsA11y: 'Open tools',
     toolsClose: 'Close',
+    pathExamA11y: (state: string, best: number | null) => `Unit exam, ${state}${best === null ? '' : `, best ${best}%`}`,
+    pathExamBadge: (best: number) => `${best}%`,
     pathDivider: (order: number, title: string) => `Unit ${order}: ${title}`,
     pathBannerLabel: (part: number, order: number) => `Section ${part}, Unit ${order}`,
     courseA11y: 'Serbian course',

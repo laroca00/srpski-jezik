@@ -3,6 +3,7 @@ import { ActivityIndicator, View, type FlatList, type ViewToken } from 'react-na
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useFocusEffect } from '@react-navigation/native';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { UnitPath } from '@components/path/UnitPath';
 import { UnitBanner } from '@components/path/UnitBanner';
@@ -18,6 +19,8 @@ import { identityTone } from '@design/identity';
 import { spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
 import { localized, toUpper } from '@utils/localize';
+import { unitExamStop, type ExamScore } from '@utils/unitExam';
+import { getUnitExamBests } from '@services/unitExamService';
 import type { UnitState } from '@/types/lesson';
 
 /** Kilitli durağın balonu bu kadar açık kalır. */
@@ -74,7 +77,24 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
     if (indexes.length > 0) setVisibleIndex(Math.max(...indexes));
   }, []);
 
+  // Sınav durakları için en iyi puanlar: sınavdan dönünce (odak) yeniden okunur.
+  const [examBests, setExamBests] = useState<Map<string, ExamScore>>(() => new Map());
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      getUnitExamBests()
+        .then((bests) => {
+          if (!cancelled) setExamBests(bests);
+        })
+        .catch((error) => console.warn('Ünite sınavı puanları okunamadı:', error));
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
+
   const openLesson = useCallback((lessonId: string) => navigation.navigate('LessonDetail', { lessonId }), [navigation]);
+  const openExam = useCallback((unitId: string) => navigation.navigate('UnitExam', { unitId }), [navigation]);
   const showLockedHint = useCallback((lessonId: string) => setHintLessonId(lessonId), []);
 
   if (isLoading) {
@@ -130,10 +150,12 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
             hintLessonId={hintLessonId}
             onOpenLesson={openLesson}
             onLockedPress={showLockedHint}
+            examStop={unitExamStop(item, examBests.get(item.unit.id) ?? null)}
+            onOpenExam={openExam}
           />
         )}
         inverted
-        extraData={hintLessonId}
+        extraData={[hintLessonId, examBests]}
         onScroll={onScroll}
         scrollEventThrottle={16}
         onViewableItemsChanged={onViewableItemsChanged}

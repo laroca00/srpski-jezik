@@ -988,6 +988,8 @@ export const tr = {
     toolsTitle: 'Araçlar',
     toolsA11y: 'Araçları aç',
     toolsClose: 'Kapat',
+    pathExamA11y: (state: string, best: number | null) => `Ünite sınavı, ${state}${best === null ? '' : `, en iyi %${best}`}`,
+    pathExamBadge: (best: number) => `%${best}`,
     pathDivider: (order: number, title: string) => `Ünite ${order}: ${title}`,
     pathBannerLabel: (part: number, order: number) => `Bölüm ${part}, Ünite ${order}`,
     courseA11y: 'Sırpça kursu',

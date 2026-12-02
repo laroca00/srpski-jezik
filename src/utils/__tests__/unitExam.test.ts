@@ -1,6 +1,6 @@
 import { UNITS } from '@data/lessonData';
 import { generateUnitExam } from '@services/unitExamService';
-import { UNIT_EXAM_UNITS, bestExamScores, hasUnitExam, taughtRoutesThrough, unitExamPassed, unitExamStatus, unitExamWordIds } from '@utils/unitExam';
+import { UNIT_EXAM_UNITS, bestExamScores, hasUnitExam, taughtRoutesThrough, unitExamPassed, unitExamStatus, unitExamStop, unitExamWordIds } from '@utils/unitExam';
 import type { QuizQuestion } from '@/types/quiz';
 
 /**
@@ -195,5 +195,40 @@ describe('en iyi puanlar', () => {
     expect(bestExamScores([{ id: 'u1', correct: 4, total: 5 }, { id: 'u1', correct: 12, total: 15 }]).get('u1')).toEqual({ correct: 12, total: 15 });
     expect(bestExamScores([{ id: 'u1', correct: 12, total: 15 }, { id: 'u1', correct: 4, total: 5 }]).get('u1')).toEqual({ correct: 12, total: 15 });
     expect(bestExamScores([{ id: 'u1', correct: 5, total: 5 }, { id: 'u1', correct: 14, total: 15 }]).get('u1')).toEqual({ correct: 5, total: 5 });
+  });
+});
+
+describe('ders yolundaki sınav durağı', () => {
+  const u5 = UNITS.find((unit) => unit.id === 'u5');
+  const u33 = UNITS.find((unit) => unit.id === 'u33');
+  if (!u5 || !u33) throw new Error('ünite yok');
+  // u5'in tekrar dersi bitmiş mi: yalnızca o dersin durumu değişir.
+  const stateOf = (unit: typeof u5, reviewDone: boolean) => ({
+    unit,
+    lessons: unit.lessons.map((lesson) => ({ lesson, isCompleted: lesson.kind === 'review' ? reviewDone : true, isLocked: false, level: 1 })),
+    completedCount: 0,
+    totalCount: unit.lessons.length,
+    ratio: 0,
+    isLocked: false,
+  });
+
+  // Elle: (tekrar bitti mi, en iyi sonuç) → durak.
+  it.each([
+    ['tekrar bitmedi, sınav yok: kilitli', false, null, { state: 'locked', bestPercent: null }],
+    ['tekrar bitti, girilmedi: açık', true, null, { state: 'open', bestPercent: null }],
+    ['12/15 = %80: geçti', true, { correct: 12, total: 15 }, { state: 'done', bestPercent: 80 }],
+    ['11/15 = %73: açık, puan görünür', true, { correct: 11, total: 15 }, { state: 'open', bestPercent: 73 }],
+    ['15/15: geçti', true, { correct: 15, total: 15 }, { state: 'done', bestPercent: 100 }],
+    ['13/15 = %86,7: yuvarlanır %87', true, { correct: 13, total: 15 }, { state: 'done', bestPercent: 87 }],
+    ['0/15: açık, %0', true, { correct: 0, total: 15 }, { state: 'open', bestPercent: 0 }],
+    ['boş sınav sayılmaz', true, { correct: 0, total: 0 }, { state: 'open', bestPercent: null }],
+  ] as const)('%s', (_label, reviewDone, best, expected) => {
+    expect(unitExamStop(stateOf(u5, reviewDone), best)).toEqual(expected);
+  });
+
+  it('tekrar dersi olmayan ünitede durak yok; u33 rol yapma ünitesinde var (tekrar dersi u33_l1)', () => {
+    const noReview = { ...u5, lessons: u5.lessons.filter((lesson) => lesson.kind !== 'review') };
+    expect(unitExamStop(stateOf(noReview, true), null)).toBeNull();
+    expect(unitExamStop(stateOf(u33, true), null)).toEqual({ state: 'open', bestPercent: null });
   });
 });
