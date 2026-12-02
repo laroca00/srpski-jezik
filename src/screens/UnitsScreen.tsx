@@ -1,62 +1,79 @@
-import { TabScrollView } from '@components/layout/TabScrollView';
-import { useCallback, useState } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, View, type FlatList, type ViewToken } from 'react-native';
+import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { LessonsStackScreenProps } from '@navigation/types';
-import { ListGroup, ListRow } from '@components/common/ListGroup';
-import { Label } from '@components/common/Label';
-import { ContinueCard } from '@components/home/ContinueCard';
-import { identityTone } from '@design/identity';
-import { fontFamily, fontSize } from '@design/typography';
-import { spacing } from '@design/spacing';
-import { useTextStyles, useThemeColors, useThemedStyles } from '@context/ThemeContext';
-import type { Colors } from '@design/colors';
-import { useLessons } from '@hooks/useLessons';
-import { localized } from '@utils/localize';
+import { UnitPath } from '@components/path/UnitPath';
+import { UnitBanner } from '@components/path/UnitBanner';
+import { StatsBar } from '@components/path/StatsBar';
+import { ToolsSheet } from '@components/path/ToolsSheet';
+import { useCollapseOnScroll } from '@context/TabBarScrollContext';
+import { useGamificationContext } from '@context/GamificationContext';
+import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { useLocale } from '@context/LocaleContext';
-import { INITIAL_VOCABULARY } from '@data/initialData';
-import { getUnitExamBests } from '@services/unitExamService';
-import { examPercent } from '@utils/topicExam';
-import type { ExamScore } from '@utils/unitExam';
-import { groupByLevel } from '@utils/cefr';
+import { useLessons } from '@hooks/useLessons';
+import { identityTone } from '@design/identity';
+import { spacing } from '@design/spacing';
+import type { Colors } from '@design/colors';
+import { localized, toUpper } from '@utils/localize';
+import type { UnitState } from '@/types/lesson';
+
+/** Kilitli durağın balonu bu kadar açık kalır. */
+const HINT_MS = 2400;
+/** Şerit, ekranın büyük kısmını kaplayan üniteyi göstersin: yarısı görünmeyen ünite sayılmaz. */
+const VIEWABILITY = { itemVisiblePercentThreshold: 55 };
 
 /**
- * Dersler kökü: sıradaki ders, araçlar (sözlük, serbest çalışma) ve üniteler.
- * Dersler burada listelenmez; her ünite kendi sayfasını açar (UnitScreen).
- * 75 dersi tek kaydırmada göstermek yerine iki seviyeli gezinme (HIG:
- * progressive disclosure over density).
+ * Dersler kökü (2 Aralık, sahibin referansıyla birebir düzen): üstte durum
+ * çubuğu (kurs rozeti = araçlar, seri, XP, can) ve görünen ünitenin sabit
+ * şeridi; altında bütün ünitelerin durakları tek sanal listede, üniteler
+ * arasında başlıklı ayraç. Yol ALTTAN başlar (ters liste: 1. ünite dipte),
+ * öğrenci yukarı kaydırarak ilerler; açılışta sıradaki dersin ünitesine gider.
  */
 export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
   const styles = useThemedStyles(createStyles);
-  const textStyles = useTextStyles();
   const colors = useThemeColors();
   const tabBarHeight = useBottomTabBarHeight();
-  const { units, nextLesson, completedCount, totalCount, isLoading } = useLessons();
+  const { units, nextLesson, isLoading } = useLessons();
+  const { streak, totalXp, hearts } = useGamificationContext();
   const { t, language } = useLocale();
   const copy = t.units;
-  // Ünite satırında ünite sınavının en iyi puanı (Ö6); ekrana her dönüşte yeniden okunur.
-  const [examBests, setExamBests] = useState<Map<string, ExamScore>>(new Map());
-  useFocusEffect(
-    useCallback(() => {
-      let cancelled = false;
-      getUnitExamBests()
-        .then((value) => {
-          if (!cancelled) setExamBests(value);
-        })
-        .catch((error) => console.warn('Ünite sınavı puanları okunamadı:', error));
-      return () => {
-        cancelled = true;
-      };
-    }, []),
-  );
-  // A1 / A2 bölümleri; yalnızca A1 varken tek bölüm, başlıksız (eski görünüm).
-  const sections = groupByLevel(units, (state) => state.unit);
-  const nextUnit = nextLesson ? units.find((state) => state.lessons.includes(nextLesson)) : undefined;
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [hintLessonId, setHintLessonId] = useState<string | null>(null);
+  const [visibleIndex, setVisibleIndex] = useState(0);
+  const listRef = useRef<FlatList<UnitState>>(null);
+  const scrolledOnce = useRef(false);
+  const onY = useCollapseOnScroll();
+  const onScroll = useAnimatedScrollHandler({ onScroll: (event) => onY(event.contentOffset.y) });
 
-  const examMeta = (best: ExamScore | undefined) => (best ? t.unitExam.unitRow(examPercent(best.correct, best.total)) : '');
+  const nextLessonId = nextLesson?.lesson.id;
+  const nextUnitIndex = nextLesson ? units.findIndex((state) => state.lessons.some((item) => item.lesson.id === nextLessonId)) : -1;
+
+  // İlk yüklemede bir kez sıradaki üniteye in; ilk ünitedeyse en üstte kal.
+  useEffect(() => {
+    if (isLoading || scrolledOnce.current) return;
+    scrolledOnce.current = true;
+    if (nextUnitIndex <= 0) return;
+    const id = setTimeout(() => listRef.current?.scrollToIndex({ index: nextUnitIndex, animated: false }), 0);
+    return () => clearTimeout(id);
+  }, [isLoading, nextUnitIndex]);
+
+  useEffect(() => {
+    if (!hintLessonId) return;
+    const id = setTimeout(() => setHintLessonId(null), HINT_MS);
+    return () => clearTimeout(id);
+  }, [hintLessonId]);
+
+  // Sabit şerit, ekranın üstünde görünen üniteyi gösterir: ters listede bu, görünenlerin en büyük sırası.
+  // Kimliği sabit (bağımlılık yok): FlatList bu prop'un değişmesine izin vermiyor.
+  const onViewableItemsChanged = useCallback(({ viewableItems }: { viewableItems: ViewToken[] }) => {
+    const indexes = viewableItems.map((item) => item.index).filter((index): index is number => index !== null);
+    if (indexes.length > 0) setVisibleIndex(Math.max(...indexes));
+  }, []);
+
+  const openLesson = useCallback((lessonId: string) => navigation.navigate('LessonDetail', { lessonId }), [navigation]);
+  const showLockedHint = useCallback((lessonId: string) => setHintLessonId(lessonId), []);
 
   if (isLoading) {
     return (
@@ -66,88 +83,75 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
     );
   }
 
+  const shown = units[Math.min(visibleIndex, units.length - 1)];
+  const shownTitle = shown ? localized(shown.unit, 'title', language) : '';
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <TabScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]} showsVerticalScrollIndicator={false}>
-        <Text style={textStyles.heading1}>{copy.title}</Text>
-        <Text style={styles.subtitle}>{copy.completed(completedCount, totalCount)}</Text>
-
-        {nextLesson && nextUnit && (
-          <View style={styles.block}>
-            <ContinueCard
-              unitState={nextUnit}
-              lessonState={nextLesson}
-              onPress={() => navigation.navigate('LessonDetail', { lessonId: nextLesson.lesson.id })}
+      <View style={styles.top}>
+        <StatsBar
+          streak={streak}
+          xp={totalXp}
+          hearts={hearts}
+          courseLabel={copy.courseA11y}
+          menuLabel={copy.toolsA11y}
+          statsLabel={copy.statsA11y}
+          onOpenMenu={() => setToolsOpen(true)}
+        />
+        {shown && (
+          <View style={styles.banner}>
+            <UnitBanner
+              label={toUpper(copy.pathBannerLabel(shown.unit.level === 'A2' ? 2 : 1, shown.unit.order), language)}
+              title={shownTitle}
+              tone={identityTone(colors, shown.unit.order - 1)}
+              guideLabel={copy.pathGuideA11y(shownTitle)}
+              onOpenGuide={() => navigation.navigate('Unit', { unitId: shown.unit.id })}
             />
           </View>
         )}
+      </View>
 
-        <ListGroup style={styles.block}>
-          <ListRow
-            icon="book-outline"
-            title={copy.dictionaryTitle}
-            meta={copy.dictionarySubtitle(INITIAL_VOCABULARY.length)}
-            onPress={() => navigation.navigate('Dictionary')}
+      <Animated.FlatList
+        ref={listRef}
+        data={units}
+        keyExtractor={(state) => state.unit.id}
+        renderItem={({ item, index }) => (
+          <UnitPath
+            unitState={item}
+            isFirst={index === 0}
+            nextLessonId={nextLessonId}
+            hintLessonId={hintLessonId}
+            onOpenLesson={openLesson}
+            onLockedPress={showLockedHint}
           />
-          <ListRow icon="search-outline" title={copy.browseTitle} meta={copy.browseSubtitle} onPress={() => navigation.navigate('Browse')} />
-          <ListRow
-            icon="bookmark-outline"
-            title={copy.savedTitle}
-            meta={copy.savedSubtitle}
-            onPress={() => navigation.navigate('SavedWords')}
-          />
-          <ListRow
-            icon="globe-outline"
-            title={copy.cultureTitle}
-            meta={copy.cultureSubtitle}
-            onPress={() => navigation.navigate('CultureHub')}
-          />
-        </ListGroup>
+        )}
+        inverted
+        extraData={hintLessonId}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        onViewableItemsChanged={onViewableItemsChanged}
+        viewabilityConfig={VIEWABILITY}
+        initialNumToRender={Math.max(3, nextUnitIndex + 2)}
+        windowSize={7}
+        onScrollToIndexFailed={({ index, averageItemLength }) =>
+          listRef.current?.scrollToOffset({ offset: index * averageItemLength, animated: false })
+        }
+        // Ters listede dolgular yer değiştirir: paddingTop ekranın dibinde (sekme çubuğunun altı).
+        contentContainerStyle={[styles.content, { paddingTop: tabBarHeight + spacing.xl }]}
+        showsVerticalScrollIndicator={false}
+      />
 
-        {sections.map((section) => (
-          <View key={section.level} style={styles.units}>
-            {sections.length > 1 && (
-              <Label style={styles.sectionLabel} accessibilityRole="header">
-                {copy.levelSection(section.level)}
-              </Label>
-            )}
-            <ListGroup>
-              {section.items.map(({ unit, completedCount: done, totalCount: total, isLocked }) => (
-                <ListRow
-                  key={unit.id}
-                  icon={(isLocked ? 'lock-closed' : unit.icon) as keyof typeof Ionicons.glyphMap}
-                  badgeColor={isLocked ? colors.border.strong : identityTone(colors, unit.order - 1)}
-                  title={`${unit.order}. ${localized(unit, 'title', language)}`}
-                  meta={localized(unit, 'subtitle', language) + examMeta(examBests.get(unit.id))}
-                  trailing={
-                    <View style={styles.trailing}>
-                      <Text style={styles.count}>
-                        {done}/{total}
-                      </Text>
-                      <Ionicons name="chevron-forward" size={18} color={colors.text.placeholder} />
-                    </View>
-                  }
-                  onPress={() => navigation.navigate('Unit', { unitId: unit.id })}
-                />
-              ))}
-            </ListGroup>
-          </View>
-        ))}
-      </TabScrollView>
+      <ToolsSheet visible={toolsOpen} onClose={() => setToolsOpen(false)} onOpen={(route) => navigation.navigate(route)} />
     </SafeAreaView>
   );
 }
 
 function createStyles(colors: Colors) {
   return {
-    container: { flex: 1, backgroundColor: colors.background.primary },
+    container: { flex: 1, backgroundColor: colors.path.background },
     center: { alignItems: 'center' as const, justifyContent: 'center' as const },
-    content: { padding: spacing.lg },
-    subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.caption, color: colors.text.secondary, marginTop: spacing.xs },
-    block: { marginTop: spacing.lg },
-    units: { marginTop: spacing.xl },
-    sectionLabel: { marginBottom: spacing.sm },
-    trailing: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
-    count: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary, fontVariant: ['tabular-nums' as const] },
+    top: { paddingHorizontal: spacing.md, paddingTop: spacing.xs, paddingBottom: spacing.sm, backgroundColor: colors.path.background },
+    banner: { marginTop: spacing.sm },
+    content: { paddingHorizontal: spacing.md, paddingBottom: spacing.lg },
   };
 }

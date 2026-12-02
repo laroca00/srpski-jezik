@@ -1,7 +1,12 @@
 import { useState } from 'react';
-import { Switch, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { LiquidSwitch } from '@components/common/LiquidSwitch';
 import { Label } from '@components/common/Label';
-import { Ionicons } from '@expo/vector-icons';
+import { KilimAvatar } from '@components/common/KilimAvatar';
+import { AVATARS } from '@data/avatars';
+import { getPixelAvatar } from '@data/pixelAvatars';
+import { tapFeedback } from '@services/haptics';
+import { toUpper } from '@utils/localize';
 import { Input } from '@components/common/Input';
 import { useLocale } from '@context/LocaleContext';
 import { useDesignTokens, useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -15,6 +20,13 @@ import { SegmentOption } from './SegmentOption';
 
 const LANGUAGES: AppLanguage[] = ['tr', 'en'];
 
+const localizedAvatarName = (id: string, language: AppLanguage) => {
+  const avatar = getPixelAvatar(id);
+  return avatar ? (language === 'tr' ? avatar.nameTr : avatar.nameEn) : undefined;
+};
+/** 48 + 2 × (2 boşluk + 2 kenar) = 56: dokunma alanı 44'ün üstünde. */
+const AVATAR_OPTION = 48;
+
 /**
  * Ayarlar'ın ilk bölümü. Hesap sistemi gelene kadar profil "misafir"dir;
  * üstteki satır giriş eklendiğinde "Giriş yap / hesap" satırına dönüşecek.
@@ -27,6 +39,8 @@ export function ProfileSection() {
   const copy = t.settings.profile;
   // Her tuşta veritabanına yazmamak için isim yerelde düzenlenir, odak çıkınca kaydedilir.
   const [draftName, setDraftName] = useState(profile.name);
+
+  const initial = profile.name.trim() ? toUpper(profile.name.trim().slice(0, 1), profile.language) : '';
 
   const saveName = () => {
     const name = normalizeName(draftName);
@@ -48,9 +62,7 @@ export function ProfileSection() {
 
       <View style={[cardBase, styles.card]}>
         <View style={styles.guestRow}>
-          <View style={styles.avatar}>
-            <Ionicons name="person-outline" size={20} color={colors.brand.primary} />
-          </View>
+          <KilimAvatar avatarId={profile.avatar} initial={initial} size={48} />
           <View style={styles.textBlock}>
             <Text style={styles.title}>{profile.name || copy.guest}</Text>
             <Text style={styles.subtitle}>{copy.guestDescription}</Text>
@@ -68,6 +80,31 @@ export function ProfileSection() {
           autoCapitalize="words"
           returnKeyType="done"
         />
+
+        <View style={styles.textBlock}>
+          <Text style={styles.title}>{copy.avatar}</Text>
+          <Text style={styles.subtitle}>{copy.avatarDescription}</Text>
+        </View>
+        <View style={styles.avatarGrid}>
+          {[null, ...AVATARS.map((avatar) => avatar.id)].map((id) => {
+            const selected = profile.avatar === id;
+            return (
+              <Pressable
+                key={id ?? 'initial'}
+                onPress={() => {
+                  tapFeedback();
+                  saveProfilePatch({ avatar: id });
+                }}
+                accessibilityRole="radio"
+                accessibilityState={{ selected }}
+                accessibilityLabel={id === null ? copy.avatarInitial : (localizedAvatarName(id, profile.language) ?? copy.avatarInitial)}
+                style={({ pressed }) => [styles.avatarOption, selected && { borderColor: colors.brand.primary }, pressed && styles.avatarPressed]}
+              >
+                <KilimAvatar avatarId={id} initial={initial} size={AVATAR_OPTION} />
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
 
       <View style={[cardBase, styles.card]}>
@@ -91,11 +128,9 @@ export function ProfileSection() {
             <Text style={styles.title}>{copy.bilingual(t.otherLanguageName)}</Text>
             <Text style={styles.subtitle}>{copy.bilingualDescription}</Text>
           </View>
-          <Switch
+          <LiquidSwitch
             value={profile.bilingual}
             onValueChange={(bilingual) => saveProfilePatch({ bilingual })}
-            trackColor={{ false: colors.border.default, true: colors.brand.primary }}
-            thumbColor={colors.background.surface}
             accessibilityLabel={copy.bilingual(t.otherLanguageName)}
           />
         </View>
@@ -114,14 +149,15 @@ function createStyles(colors: Colors) {
     },
     card: { gap: spacing.md },
     guestRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
-    avatar: {
-      width: 40,
-      height: 40,
+    avatarGrid: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: spacing.sm },
+    // Seçili avatarın halkası: 2px kenar + 2px boşluk; seçili değilken kenar şeffaf, yerleşim kaymaz.
+    avatarOption: {
+      padding: 2,
       borderRadius: radius.full,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
-      backgroundColor: colors.background.feature,
+      borderWidth: 2,
+      borderColor: 'transparent',
     },
+    avatarPressed: { opacity: 0.7 },
     // flex:1 değil: dikey kartta flexBasis 0 yüksekliği sıfırlar (bkz. SettingsScreen).
     textBlock: { flexShrink: 1, flexGrow: 1 },
     title: { fontFamily: fontFamily.semiBold, fontSize: fontSize.body, color: colors.text.primary },

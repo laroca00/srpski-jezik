@@ -40,19 +40,20 @@ export const lightPalette = {
   rust: '#C0352B', // hata
 } as const;
 
-// Koyu tema: sahibin referans ekranından (28 Kasım) örneklenmiş tam nötr
-// siyah/gri rampa. Lacivert ton yok; zemin #0A0A0A, kart #171717.
+// Koyu tema (2 Aralık): sahibin isteğiyle Dersler yolunun mavimsi koyu grisi
+// bütün uygulamaya yayıldı. Zemin #131F24; kart ve kontroller aynı ailede,
+// birer basamak açık. (28 Kasım'daki tam nötr siyah rampanın yerine.)
 export const darkPalette = {
-  ink: '#0A0A0A', // birincil zemin
-  charcoal: '#171717',
-  stone600: '#A1A1A1', // ikincil metin
-  stone400: '#737373', // placeholder / eksen
-  stone300: '#424242', // güçlü kenarlık (referanstaki açılır kutu)
-  stone200: '#2E2E2E', // kontrol kenarlığı / ayırıcı (referanstaki ikon düğmesi)
-  stone100: '#212121', // ikincil yüzey (kart içindeki chip/açılır kutu)
+  ink: '#131F24', // birincil zemin
+  charcoal: '#1A2A31',
+  stone600: '#A3B1B8', // ikincil metin
+  stone400: '#6F8089', // placeholder / eksen
+  stone300: '#3C4D55', // güçlü kenarlık
+  stone200: '#2C3B42', // kontrol kenarlığı / ayırıcı
+  stone100: '#22313A', // ikincil yüzey (kart içindeki chip/açılır kutu)
 
-  bone: '#FAFAFA', // birincil metin
-  surface: '#171717', // kartlar
+  bone: '#F4F7F8', // birincil metin
+  surface: '#1A2A31', // kartlar
   white: '#FFFFFF',
 
   emerald700: '#009966', // dolu butonun eşiği (yüzden koyu)
@@ -146,12 +147,26 @@ function buildColors(palette: Palette, isDark: boolean) {
        */
       card: isDark ? 'transparent' : palette.stone200,
       /** Basılabilen nötr yüzeylerin (şık, kutucuk, kart) alt eşiği. */
-      ledge: isDark ? '#262626' : palette.stone300,
-      glass: isDark ? 'rgba(23, 23, 23, 0.6)' : 'rgba(255, 255, 255, 0.6)',
+      ledge: isDark ? '#2A3A42' : palette.stone300,
+      glass: isDark ? 'rgba(26, 42, 49, 0.6)' : 'rgba(255, 255, 255, 0.6)',
       focus: palette.emerald600,
     },
+    /**
+     * Dersler yolu (2 Aralık, sahibin referansıyla birebir): koyu temada mavimsi
+     * koyu gri zemin ve ona uyan kilitli durak / çizgi tonları; şerit üstünde
+     * beyaz yazı (iki temada da). Yalnızca UnitsScreen ve components/path.
+     */
+    path: {
+      // Koyu temada uygulamanın zeminiyle aynı (2 Aralık'tan beri bütün uygulama bu tonda).
+      background: isDark ? darkNeutral : lightNeutral,
+      locked: isDark ? '#37464F' : palette.stone300,
+      lockedLedge: isDark ? '#2A363C' : palette.stone400,
+      lockedIcon: isDark ? '#52656D' : palette.stone600,
+      muted: isDark ? '#8A9AA3' : palette.stone600,
+      onBanner: palette.white,
+    },
     overlay: {
-      glass: isDark ? 'rgba(10, 10, 10, 0.55)' : 'rgba(243, 244, 247, 0.55)',
+      glass: isDark ? 'rgba(19, 31, 36, 0.55)' : 'rgba(243, 244, 247, 0.55)',
       scrim: isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(20, 23, 43, 0.5)',
     },
     /** `brand.secondary` (brass) ve `brand.primary` (emerald) dışında kalan,
@@ -171,8 +186,8 @@ function buildColors(palette: Palette, isDark: boolean) {
      * `highlight` camın üst kenarındaki ince ışık çizgisi.
      */
     glass: {
-      fill: isDark ? 'rgba(23, 23, 23, 0.42)' : 'rgba(255, 255, 255, 0.48)',
-      fillAndroid: isDark ? 'rgba(23, 23, 23, 0.97)' : 'rgba(255, 255, 255, 0.97)',
+      fill: isDark ? 'rgba(26, 42, 49, 0.42)' : 'rgba(255, 255, 255, 0.48)',
+      fillAndroid: isDark ? 'rgba(26, 42, 49, 0.97)' : 'rgba(255, 255, 255, 0.97)',
       fillOpaque: palette.surface,
       // Camın kenarı: içerikten ayrılan ince, aydınlık bir çizgi (malzemenin kalınlığı).
       border: isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.9)',

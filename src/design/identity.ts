@@ -32,6 +32,14 @@ export function ledgeOf(hex: string, amount = 0.28): string {
   return `#${out.toString(16).padStart(6, '0')}`;
 }
 
+/** `#RRGGBB` rengin saydam hâli (0-1). Başka biçimler olduğu gibi döner. */
+export function tint(hex: string, opacity: number): string {
+  const match = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!match) return hex;
+  const alpha = Math.round(Math.min(1, Math.max(0, opacity)) * 255);
+  return `#${match[1]}${alpha.toString(16).padStart(2, '0')}`;
+}
+
 /**
  * Öne çıkan kartta köşeden taşan dev harf. Latin'de karşılığı tek harf olmayan
  * ya da Türkçede olmayan Kiril harfler seçildi: grafik olarak tanınırlar ve

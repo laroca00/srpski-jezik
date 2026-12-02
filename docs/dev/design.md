@@ -162,3 +162,18 @@ Kenarlık kuralı (referanstaki gibi): sayfa zeminindeki kartın dış çizgisi 
 Instagram / iOS 26 gibi: aşağı kaydırınca kapsül %72 genişliğe ve 50 px yüksekliğe iner, etiketler söner, yalnızca ikonlar kalır; yukarı kaydırınca, sayfanın tepesine dönünce, sekme değişince ya da küçük çubukta aktif sekmeye dokununca açılır. Değer `TabBarScrollContext`'te tek bir shared value; ekranlar `TabScrollView` (Animated.ScrollView) ile sürer. Şimdilik dört ana sekme ekranı ve `SettingsPage` bağlı; yeni uzun sekme ekranı `ScrollView` yerine `TabScrollView` kullanır. "Hareketi azalt"ta çubuk küçülmez.
 
 Cam: Android 12+'da expo-blur `dimezisBlurViewSdk31Plus` ile gerçek bulanıklık. Bulanıklık yalnızca bir `BlurTargetView`'ın içeriğini görür; her sekme yığını kendi hedefine sarılı (`BottomTabNavigator`), çubuk aktif sekmeninkini kullanır. Dolgu %42-48 saydam, kenar açık bir çizgi, dışında ince koyu hat (`glass.outline`). Android 11 ve altında eskisi gibi opak dolgu.
+
+## Dersler: ders yolu (2 Aralık)
+
+Sahibin isteğiyle Dersler kökü, verdiği referans görseldeki (koyu temalı ders yolu ekranı) düzenin birebir karşılığı; marka adı, maskot ve ikonlar bizim. "75 dersi tek kaydırmada gösterme" kararı bilerek bırakıldı. İlk deneme (ünite renginde zemin, yol çizgisi, fotoğraf) sahibe göre referanstan fazla uzaklaştı, geri alındı.
+
+- Üstte durum çubuğu (`StatsBar`): solda Sırbistan bayrağı şeritleri (araçlar menüsünü açar: sözlük, serbest çalışma, defter, kültür), sağda seri, XP, can; her sayı kendi renginde ikonuyla.
+- Altında sabit ünite şeridi (`UnitBanner`): görünen ünitenin "Bölüm N, Ünite M" etiketi ve adı, ince ayraçla ayrılmış defter düğmesi (ünite sayfası). Referanstaki büyük harfli etiket CLAUDE.md gereği normal yazımla.
+- Düz zemin; üniteler arası iki yanı çizgili başlık. Duraklar 66 px, kalın alt eşikli (`LedgePressable`), 8 duraklık dalgayla (`utils/lessonPath.ts`). Bitmiş tikli ünite renginde, sıradaki gri halkalı + üstünde "Başla" baloncuğu, kilitli gri + ders türü ikonu; kilitliye basınca balon.
+- Sandık yerine kilim madalyonu (tekrar dersi), baykuş yerine öğrencinin seçtiği kilim avatarı (sıradaki durağın yanında, komşu durağın karşı tarafında).
+- Yol ALTTAN başlar (ters `FlatList`): 1. ünite ve ilk ders en altta, öğrenci yukarı kaydırarak ilerler; ünite ayracı ünitenin altında. Şerit, ekranın yarısından fazlasını kaplayan üniteyi gösterir (`itemVisiblePercentThreshold` 55).
+- Sahip referanstan sapma istemedi: bu ekranın zemini referanstaki mavimsi koyu gri (`colors.path.*`, yalnızca bu ekran), şeritte beyaz yazı ve BÜYÜK HARFLİ "BÖLÜM 1, ÜNİTE 1" (`toUpper`; CLAUDE.md'deki büyük harf yasağının sahibin açık isteğiyle tek istisnası).
+
+## Koyu tema: mavimsi koyu gri (2 Aralık)
+
+Sahibin isteğiyle Dersler yolunun zemini bütün uygulamaya yayıldı: `darkPalette.ink` #131F24, kart #1A2A31, chip #22313A, ayırıcı #2C3B42, güçlü kenarlık #3C4D55, eşik #2A3A42; metin #F4F7F8 / #A3B1B8. Cam ve örtü tonları da aynı aileye çekildi. 28 Kasım'daki tam nötr siyah rampanın yerine geçti; marka yeşili ve kilim vurgu renkleri değişmedi. Koyu tema satırının açıklaması "siyah" yerine "koyu görünüm".
