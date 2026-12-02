@@ -359,6 +359,12 @@ const TRUTH: Record<string, string> = {
   body2_016: 'nokta', body2_017: 'struka', body2_018: 'kuka', body2_019: 'pupka', body2_020: 'pazuha',
   body2_021: 'butine', body2_022: 'pete', body2_023: 'stopala', body2_024: 'rebra', body2_025: 'mozga',
   body2_026: 'pluća', body2_027: 'grudi', body2_028: 'vene',
+  // 3 Aralık: feelings2, 66. ünite. Elle yazıldı, kuraldan türetilmedi. iz inata, bez savesti, iz radoznalosti; optimiste (-a ile eril, -e).
+  feelings2_001: 'uzdaha', feelings2_002: 'usamljenosti', feelings2_003: 'nostalgije', feelings2_004: 'zahvalnosti', feelings2_005: 'karaktera',
+  feelings2_006: 'osobine', feelings2_007: 'krivice', feelings2_008: 'saosećanja', feelings2_009: 'kukavice', feelings2_010: 'lenjosti',
+  feelings2_011: 'radoznalosti', feelings2_012: 'upornosti', feelings2_013: 'skromnosti', feelings2_014: 'ambicije', feelings2_015: 'savesti',
+  feelings2_016: 'inata', feelings2_017: 'ljubaznosti', feelings2_018: 'ponašanja', feelings2_019: 'iskrenosti', feelings2_020: 'optimiste',
+  feelings2_021: 'pesimiste',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

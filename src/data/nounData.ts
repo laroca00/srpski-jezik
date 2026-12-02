@@ -193,6 +193,12 @@ const NOUN_IDS_IN_TRAVEL2 = new Set(Array.from({ length: 28 }, (_, index) => `tr
  */
 const NOUN_IDS_IN_BODY2 = new Set(Array.from({ length: 28 }, (_, index) => `body2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * feelings2 (duygular ve karakter 2, 3 Aralık): 21 isim (feelings2_001-021), 16 sıfat, 9 fiil.
+ * Öbekler (Svaka čast!, Šteta!, Ne brini!, Žao mi je) isim sayılmaz.
+ */
+const NOUN_IDS_IN_FEELINGS2 = new Set(Array.from({ length: 21 }, (_, index) => `feelings2_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -494,6 +500,62 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     pluralOnly: true,
     noteTr: 'Çoğul-only: tekili yok. -i ile biter ama DİŞİL çoğuldur (stvari gibi): bol u grudima, bez grudi.',
     noteEn: 'Plural-only: there is no singular. It ends in -i but is FEMININE plural (like stvari): bol u grudima, bez grudi.',
+  },
+  // 3 Aralık: feelings2.
+  feelings2_002: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika usamljenost, iz usamljenosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika usamljenost, iz usamljenosti.',
+  },
+  feelings2_004: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika zahvalnost, iz zahvalnosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika zahvalnost, iz zahvalnosti.',
+  },
+  feelings2_010: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika lenjost, iz lenjosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika lenjost, iz lenjosti.',
+  },
+  feelings2_011: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika radoznalost, iz radoznalosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika radoznalost, iz radoznalosti.',
+  },
+  feelings2_012: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika upornost, bez upornosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika upornost, bez upornosti.',
+  },
+  feelings2_013: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika skromnost, bez skromnosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika skromnost, bez skromnosti.',
+  },
+  feelings2_017: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika ljubaznost, hvala na ljubaznosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika ljubaznost, hvala na ljubaznosti.',
+  },
+  feelings2_019: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika iskrenost, bez iskrenosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika iskrenost, bez iskrenosti.',
+  },
+  feelings2_015: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (vest, kost gibi -st): čista savest, bez savesti. İnstrumental savešću (st + j → šć).',
+    noteEn: 'Ends in a consonant but is FEMININE (like vest and kost, in -st): čista savest, bez savesti. The instrumental is savešću (st + j → šć).',
+  },
+  feelings2_020: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: -ista isimleri hep böyledir (turista, sportista gibi): optimistu, optimisti, optimistom; sıfat eril: veliki optimista.',
+    noteEn: 'Ends in -a but is MASCULINE: nouns in -ista are all like this (turista, sportista): optimistu, optimisti, optimistom; the adjective is masculine: veliki optimista.',
+  },
+  feelings2_021: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: -ista isimleri hep böyledir (optimista, turista gibi): pesimistu, pesimisti, pesimistom; sıfat eril: veliki pesimista.',
+    noteEn: 'Ends in -a but is MASCULINE: nouns in -ista are all like this (optimista, turista): pesimistu, pesimisti, pesimistom; the adjective is masculine: veliki pesimista.',
   },
 };
 
@@ -932,6 +994,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   body2_019: 'pupkom', // kayan a
   body2_025: 'mozgom', // kayan a + k → g
   body2_027: 'grudima', // çoğul-only dişil: -ima (stvarima gibi)
+  feelings2_015: 'savešću', // iki heceli -st dişil: -ju, st + j → šć (vest → vešću, kost → košću gibi; 3 Aralık)
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -963,6 +1026,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_HEALTH2.has(wordId) ||
     NOUN_IDS_IN_TRAVEL2.has(wordId) ||
     NOUN_IDS_IN_BODY2.has(wordId) ||
+    NOUN_IDS_IN_FEELINGS2.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

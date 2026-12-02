@@ -5324,6 +5324,101 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Onda i ja slušam!', turkish: 'O zaman ben de dinliyorum!', english: 'Then I am listening too!' },
     ],
   },
+  // u66: Huy (feelings2: karakter, osobina, radoznao, skroman, uporan, ambiciozan, pristojan, samouveren, strastven, osetljiv)
+  u66_l1: {
+    introTr:
+      'Kayan a kuralı huy sıfatlarında da geçerli: skroman → skromna, uporan → uporna, pristojan → pristojna. Radoznao sondaki -o yerine -l alır: radoznala, radoznalo. Strastven ve samouveren -en ile biter, a düşmez: strastvena, samouverena.',
+    introEn:
+      'The fleeting a rule works for character adjectives too: skroman → skromna, uporan → uporna, pristojan → pristojna. Radoznao turns its final -o into -l: radoznala, radoznalo. Strastven and samouveren end in -en, so nothing drops: strastvena, samouverena.',
+    examples: [
+      { serbian: 'Brat je radoznao, a sestra je skromna.', turkish: 'Erkek kardeşim meraklı, kız kardeşim alçakgönüllü.', english: 'My brother is curious and my sister is modest.' },
+      { serbian: 'Ona ima jak karakter.', turkish: 'Onun güçlü bir karakteri var.', english: 'She has a strong character.' },
+      { serbian: 'Dete je osetljivo, ali pristojno.', turkish: 'Çocuk hassas ama terbiyeli.', english: 'The child is sensitive but well-mannered.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li je kolega dobar?', turkish: 'Marko, iş arkadaşın iyi mi?', english: 'Marko, is your colleague nice?' },
+      { ...MARKO, serbian: 'Ambiciozan je i uporan. Radi do kasno.', turkish: 'Hırslı ve azimli. Geç saate kadar çalışıyor.', english: 'He is ambitious and persistent. He works until late.' },
+      { ...ANA, serbian: 'A da li je pristojan?', turkish: 'Peki terbiyeli mi?', english: 'And is he well-mannered?' },
+      { ...MARKO, serbian: 'Da, ali je malo previše samouveren.', turkish: 'Evet, ama biraz fazla kendinden emin.', english: 'Yes, but he is a bit too self-confident.' },
+      { ...ANA, serbian: 'I ja sam malo samouverena!', turkish: 'Ben de biraz kendimden eminim!', english: 'I am a bit self-confident too!' },
+    ],
+  },
+  // u66: Kusurlar (feelings2: ponašanje, hvalisav, škrt, razmažen, glup, sumnjičav, kukavica, lenjost, inat, pesimista)
+  u66_l2: {
+    introTr:
+      'Kukavica -a ile biten dişil bir isimdir ama erkek için de söylenir: On je kukavica. Pesimista ise -ista ile biten eril bir isimdir: veliki pesimista. Inat en çok bir kalıpta geçer: iz inata (inadına).',
+    introEn:
+      'Kukavica is a feminine noun in -a, but it is said of men too: On je kukavica. Pesimista is a masculine noun in -ista: veliki pesimista. Inat mostly comes in one phrase: iz inata (out of spite).',
+    examples: [
+      { serbian: 'Brat ima čudno ponašanje.', turkish: 'Erkek kardeşimin davranışları tuhaf.', english: 'My brother behaves strangely.' },
+      { serbian: 'Komšija je škrt i sumnjičav.', turkish: 'Komşum cimri ve şüpheci.', english: 'My neighbour is stingy and suspicious.' },
+      { serbian: 'Ovo je glupo pitanje.', turkish: 'Bu aptalca bir soru.', english: 'This is a stupid question.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Brat je hvalisav i razmažen.', turkish: 'Erkek kardeşim övüngen ve şımarık.', english: 'My brother is boastful and spoiled.' },
+      { ...MARKO, serbian: 'Da li radi?', turkish: 'Çalışıyor mu?', english: 'Does he work?' },
+      { ...ANA, serbian: 'Ne radi ništa. Lenjost!', turkish: 'Hiçbir şey yapmıyor. Tembellik!', english: 'He does nothing. Laziness!' },
+      { ...MARKO, serbian: 'Možda ne radi iz inata.', turkish: 'Belki inadına çalışmıyordur.', english: 'Maybe he does not work out of spite.' },
+      { ...ANA, serbian: 'Možda. Ali ja sam pesimista.', turkish: 'Belki. Ama ben kötümserim.', english: 'Maybe. But I am a pessimist.' },
+    ],
+  },
+  // u66: Erdemler (feelings2: radoznalost, upornost, skromnost, ambicija, savest, ljubaznost, iskrenost, zahvalnost, optimista, Svaka čast!)
+  u66_l3: {
+    introTr:
+      '-ost ile biten soyut isimler çoğunlukla sıfattan yapılır: skroman → skromnost, uporan → upornost, iskren → iskrenost. Ünsüzle bitseler de dişil çekilirler: bez upornosti, o iskrenosti. Savest de dişildir: čista savest.',
+    introEn:
+      'Abstract nouns in -ost are mostly made from adjectives: skroman → skromnost, uporan → upornost, iskren → iskrenost. They end in a consonant but decline as feminine: bez upornosti, o iskrenosti. Savest is feminine too: čista savest.',
+    examples: [
+      { serbian: 'Hvala na ljubaznosti.', turkish: 'Nezaketiniz için teşekkürler.', english: 'Thank you for your kindness.' },
+      { serbian: 'Iskrenost je važna.', turkish: 'Dürüstlük önemlidir.', english: 'Honesty is important.' },
+      { serbian: 'Savest mi je čista.', turkish: 'Vicdanım rahat.', english: 'My conscience is clear.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, položila sam ispit!', turkish: 'Marko, sınavı geçtim!', english: 'Marko, I passed the exam!' },
+      { ...MARKO, serbian: 'Svaka čast! Upornost je važna.', turkish: 'Helal olsun! Azim önemlidir.', english: 'Well done! Persistence matters.' },
+      { ...ANA, serbian: 'Hvala. I pomoć je važna.', turkish: 'Teşekkürler. Yardım da önemli.', english: 'Thanks. Help matters too.' },
+      { ...MARKO, serbian: 'Ti si uvek bila optimista.', turkish: 'Sen hep iyimserdin.', english: 'You have always been an optimist.' },
+      { ...ANA, serbian: 'Da. I osećam zahvalnost.', turkish: 'Evet. Ve minnettarlık hissediyorum.', english: 'Yes. And I feel grateful.' },
+    ],
+  },
+  // u66: Zor günler (feelings2: uzdah, usamljenost, nostalgija, krivica, saosećanje, očajan, kajati se, Šteta!, Ne brini!, Žao mi je)
+  u66_l4: {
+    introTr:
+      'Kajati se dönüşlüdür ve -ja- düşer: kajem se, kaju se. Pişman olunan şey çoğunlukla "što" ile gelir: Kajem se što nisam došao. Žao mi je kalıbında kişi datiftedir: žao mi je, žao joj je.',
+    introEn:
+      'Kajati se is reflexive and drops the -ja-: kajem se, kaju se. What you regret usually comes after "što": Kajem se što nisam došao. In žao mi je the person is in the dative: žao mi je, žao joj je.',
+    examples: [
+      { serbian: 'Osećam krivicu.', turkish: 'Suçluluk duyuyorum.', english: 'I feel guilty.' },
+      { serbian: 'Baka oseća usamljenost.', turkish: 'Büyükanne yalnızlık hissediyor.', english: 'Grandma feels lonely.' },
+      { serbian: 'Gledam slike i osećam nostalgiju.', turkish: 'Fotoğraflara bakıyorum ve nostalji hissediyorum.', english: 'I look at the photos and feel nostalgic.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Zašto uzdah, Ana?', turkish: 'Neden iç çekiyorsun, Ana?', english: 'Why the sigh, Ana?' },
+      { ...ANA, serbian: 'Izgubila sam posao. Očajna sam.', turkish: 'İşimi kaybettim. Çaresizim.', english: 'I lost my job. I am desperate.' },
+      { ...MARKO, serbian: 'Šteta! Žao mi je.', turkish: 'Yazık! Üzgünüm.', english: 'What a pity! I am sorry.' },
+      { ...ANA, serbian: 'Kajem se što sam kasnila na posao.', turkish: 'İşe geç kaldığıma pişmanım.', english: 'I regret being late for work.' },
+      { ...MARKO, serbian: 'Ne brini! Sutra je nov dan.', turkish: 'Merak etme! Yarın yeni bir gün.', english: 'Do not worry! Tomorrow is a new day.' },
+    ],
+  },
+  // u66: İnsanlar arasında (feelings2: nervirati, razočarati, uvrediti, zavideti, poštovati, ceniti, dosađivati se, zbuniti, smešan, zahvalan)
+  u66_l5: {
+    introTr:
+      'Nervirati fiilinde özne sinirlendiren şeydir, kişi akuzatiftedir: Nervira me buka. Zavideti fiilinde kişi datiftedir: Zavidim ti. Dosađivati se -iva- yerine -uj- ile çekilir: dosađujem se.',
+    introEn:
+      'With nervirati the subject is the thing that annoys and the person is in the accusative: Nervira me buka. With zavideti the person is in the dative: Zavidim ti. Dosađivati se swaps -iva- for -uj- in the present: dosađujem se.',
+    examples: [
+      { serbian: 'Nervira me buka.', turkish: 'Gürültü beni sinirlendiriyor.', english: 'The noise annoys me.' },
+      { serbian: 'Poštujem roditelje.', turkish: 'Anne babama saygı duyarım.', english: 'I respect my parents.' },
+      { serbian: 'Dete se dosađuje kod kuće.', turkish: 'Çocuk evde sıkılıyor.', english: 'The child is bored at home.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Nervira me buka.', turkish: 'Gürültü beni sinirlendiriyor.', english: 'The noise annoys me.' },
+      { ...MARKO, serbian: 'Da li se dosađuješ kod kuće?', turkish: 'Evde sıkılıyor musun?', english: 'Are you bored at home?' },
+      { ...ANA, serbian: 'Da, mnogo se dosađujem.', turkish: 'Evet, çok sıkılıyorum.', english: 'Yes, I am very bored.' },
+      { ...MARKO, serbian: 'Onda gledamo smešan film!', turkish: 'O zaman komik bir film izleyelim!', english: 'Then let us watch a funny film!' },
+      { ...ANA, serbian: 'Dobra ideja! Zahvalna sam.', turkish: 'İyi fikir! Minnettarım.', english: 'Good idea! I am grateful.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

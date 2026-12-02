@@ -297,6 +297,23 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   body2_036: ['pegav', 'pegava', 'pegavo'],
   body2_037: ['bradat', 'bradata', 'bradato'],
   body2_038: ['mišićav', 'mišićava', 'mišićavo'],
+  // 3 Aralık: feelings2 (elle). Kayan a: skromna, uporna, ambiciozna, pristojna, zahvalna, smešna, očajna; -en'liler düz; radoznao → radoznala (-o → -l-).
+  feelings2_022: ['radoznao', 'radoznala', 'radoznalo'],
+  feelings2_023: ['skroman', 'skromna', 'skromno'],
+  feelings2_024: ['uporan', 'uporna', 'uporno'],
+  feelings2_025: ['ambiciozan', 'ambiciozna', 'ambiciozno'],
+  feelings2_026: ['pristojan', 'pristojna', 'pristojno'],
+  feelings2_027: ['hvalisav', 'hvalisava', 'hvalisavo'],
+  feelings2_028: ['škrt', 'škrta', 'škrto'],
+  feelings2_029: ['zahvalan', 'zahvalna', 'zahvalno'],
+  feelings2_030: ['osetljiv', 'osetljiva', 'osetljivo'],
+  feelings2_031: ['smešan', 'smešna', 'smešno'],
+  feelings2_032: ['strastven', 'strastvena', 'strastveno'],
+  feelings2_033: ['razmažen', 'razmažena', 'razmaženo'],
+  feelings2_034: ['samouveren', 'samouverena', 'samouvereno'],
+  feelings2_035: ['sumnjičav', 'sumnjičava', 'sumnjičavo'],
+  feelings2_036: ['očajan', 'očajna', 'očajno'],
+  feelings2_037: ['glup', 'glupa', 'glupo'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -312,7 +329,7 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan; sonradan gelen svečan 19., kuvan 20. istisna', () => {
+    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan ve radoznao da istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
@@ -326,6 +343,7 @@ describe('sıfat uyumu', () => {
         'descriptions_046', // okrugao → okrugla
         'descriptions_047', // ceo → cela
         'descriptions_049', // koristan → korisna
+        'feelings2_022', // radoznao → radoznala (3 Aralık)
         'feelings_024', // razočaran → razočarana
         'feelings_032', // pospan → pospana
         'internet_039', // zaključan → zaključana

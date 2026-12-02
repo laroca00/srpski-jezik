@@ -209,6 +209,9 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   // 30 Kasım: sıra sayıları (18. ünite; sıfat dersi 9. ünitede). Sıralanabilen isimler, elle:
   // gün / hafta / ay / yıl / soru / kat / ders / görev her sırayla; razred 1-8 (ilkokul), čas 1-7 (okul günü).
   ...ordinalNouns(),
+  // 3 Aralık: feelings2. Glup ve smešan kişiye değil şeye: "glupa majka" kaba, "glupo pitanje" günlük.
+  feelings2_031: ['freetime_004', 'feelings_017', 'culture_017', 'media_019'], // Smešan: smešan film / vic / komentar, smešna priča
+  feelings2_037: ['freetime_004', 'schoolwork_010', 'feelings_016', 'feelings_017', 'abstract_001'], // Glup: glup film / vic, glupo pitanje, glupa šala / ideja
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -331,6 +334,21 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   // Bradat yalnız erkeğe ve yüze uyar; dişil isim yok, tek cinsle sıfat eki sınanamaz (Slavan gibi): sorulmaz.
   body2_037: [], // Bradat
   body2_038: ['body2_001', 'body_002', 'body_003', 'life_028'], // Mišićav: mišićavo telo, mišićava ruka / noga, mišićav momak
+  // 3 Aralık: feelings2. Huy sıfatları; bebeğe hiçbiri (huy yok), baka / deda'ya genç yetişkin sıfatları (hırslı, kendinden emin, tutkulu) gitmez.
+  feelings2_022: WITH_CHILD, // Radoznao: radoznao brat, radoznala sestra, radoznalo dete
+  feelings2_023: ADULTS, // Skroman
+  feelings2_024: WITH_CHILD, // Uporan
+  feelings2_025: YOUNGER_ADULTS, // Ambiciozan
+  feelings2_026: WITH_CHILD, // Pristojan: pristojno dete
+  feelings2_027: WITH_CHILD, // Hvalisav
+  feelings2_028: ADULTS, // Škrt
+  feelings2_029: ADULTS, // Zahvalan
+  feelings2_030: WITH_CHILD, // Osetljiv
+  feelings2_032: YOUNGER_ADULTS, // Strastven
+  feelings2_033: ['family_011', 'family_007', 'family_008', 'family_005', 'family_006'], // Razmažen: razmaženo dete, razmažen sin, razmažena ćerka ("razmažena baka" değil)
+  feelings2_034: YOUNGER_ADULTS, // Samouveren
+  feelings2_035: ADULTS, // Sumnjičav
+  feelings2_036: ADULTS, // Očajan
 };
 
 /** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
@@ -798,6 +816,31 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   body2_036: { kind: 'person' }, // Pegav
   body2_037: { kind: 'person' }, // Bradat
   body2_038: { kind: 'person' }, // Mišićav
+  // 3 Aralık: feelings2. Kayan a kuraldan (skromna, uporna, ambiciozna, pristojna, zahvalna, smešna, očajna); -en'liler düz (strastvena, razmažena, samouverena).
+  feelings2_022: {
+    kind: 'person',
+    irregular: {
+      f: 'radoznala',
+      n: 'radoznalo',
+      noteTr: 'Sondaki -o aslında bir -l: radoznao → radoznala, radoznalo (veseo → vesela, topao → topla gibi).',
+      noteEn: 'The final -o is really an -l: radoznao → radoznala, radoznalo (like veseo → vesela and topao → topla).',
+    },
+  }, // Radoznao
+  feelings2_023: { kind: 'person' }, // Skroman
+  feelings2_024: { kind: 'person' }, // Uporan
+  feelings2_025: { kind: 'person' }, // Ambiciozan
+  feelings2_026: { kind: 'person' }, // Pristojan
+  feelings2_027: { kind: 'person' }, // Hvalisav
+  feelings2_028: { kind: 'person' }, // Škrt
+  feelings2_029: { kind: 'person' }, // Zahvalan
+  feelings2_030: { kind: 'person' }, // Osetljiv
+  feelings2_031: { kind: 'thing' }, // Smešan
+  feelings2_032: { kind: 'person' }, // Strastven
+  feelings2_033: { kind: 'person' }, // Razmažen
+  feelings2_034: { kind: 'person' }, // Samouveren
+  feelings2_035: { kind: 'person' }, // Sumnjičav
+  feelings2_036: { kind: 'person' }, // Očajan
+  feelings2_037: { kind: 'thing' }, // Glup
 };
 
 export function isAdjective(wordId: string): boolean {

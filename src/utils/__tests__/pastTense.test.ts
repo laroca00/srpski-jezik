@@ -491,6 +491,16 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   body2_031: { mSg: 'klimao', fSg: 'klimala' },
   body2_032: { mSg: 'treptao', fSg: 'treptala' },
   body2_033: { mSg: 'češao se', fSg: 'češala se' },
+  // 3 Aralık: feelings2 fiilleri (elle). -ja-, -uj- yalnız şimdiki zamanda: kajao se, poštovao, dosađivao se; zavideti -eo.
+  feelings2_038: { mSg: 'nervirao', fSg: 'nervirala' },
+  feelings2_039: { mSg: 'kajao se', fSg: 'kajala se' },
+  feelings2_040: { mSg: 'razočarao', fSg: 'razočarala' },
+  feelings2_041: { mSg: 'uvredio', fSg: 'uvredila' },
+  feelings2_042: { mSg: 'zavideo', fSg: 'zavidela' },
+  feelings2_043: { mSg: 'poštovao', fSg: 'poštovala' },
+  feelings2_044: { mSg: 'cenio', fSg: 'cenila' },
+  feelings2_045: { mSg: 'dosađivao se', fSg: 'dosađivala se' },
+  feelings2_046: { mSg: 'zbunio', fSg: 'zbunila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

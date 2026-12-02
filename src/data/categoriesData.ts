@@ -724,6 +724,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Yüz: kaş, kirpik, alın, yanak, sakal, dudak, çene, şakak, ense; kol ve el: dirsek, bilek, avuç içi, yumruk, başparmak, tırnak; gövde ve bacak: göğüs, bel, kalça, göbek deliği, uyluk, ayak bileği, topuk, ayak parmağı; iç: beyin, akciğerler, kaburga, damar; esnemek, el sallamak, göz kırpmak; kel, kıvırcık, çilli, sakallı, kaslı',
     description_en: 'The face: eyebrows, eyelashes, forehead, cheeks, beard, lips, jaw, temples, back of the head; arms and hands: elbows, wrists, palms, fists, thumbs, nails; trunk and legs: chest, waist, hips, belly button, thighs, ankles, heels, toes; inside: brain, lungs, ribs, veins; to yawn, to wave, to blink; bald, curly, freckled, bearded, muscular',
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, 2520 → 3000 planının ilk partisi): duygular ve karakter 2. feelings ve descriptions'taki temel duygu ve huy kelimeleri zaten var.
+    id: 'feelings2',
+    name_sr: 'Karakter i Osećanja',
+    name_tr: 'Karakter ve Duygular',
+    name_en: 'Character and Feelings',
+    icon: 'happy-outline',
+    color: '#7A4E6B',
+    wordCount: 50,
+    description_tr: 'Karakter, huy, davranış; merak, azim, alçakgönüllülük, hırs, vicdan, inat, nezaket, dürüstlük; iyimser ve kötümser; övüngen, cimri, şımarık, şüpheci; yalnızlık, nostalji, suçluluk, şefkat, iç çekiş; pişman olmak, kıskanmak, saygı duymak, takdir etmek, sıkılmak; Helal olsun!, Yazık!, Merak etme!',
+    description_en: "Character, traits, behaviour; curiosity, persistence, modesty, ambition, conscience, spite, kindness, honesty; optimists and pessimists; boastful, stingy, spoiled, suspicious; loneliness, nostalgia, guilt, compassion, sighs; to regret, to envy, to respect, to appreciate, to be bored; Well done!, What a pity!, Don't worry!",
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

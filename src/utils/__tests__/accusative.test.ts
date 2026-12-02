@@ -403,6 +403,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   body2_016: 'nokat', body2_017: 'struk', body2_018: 'kuk', body2_019: 'pupak', body2_020: 'pazuh',
   body2_021: 'butinu', body2_022: 'petu', body2_023: 'stopalo', body2_024: 'rebro', body2_025: 'mozak',
   body2_026: 'pluća', body2_027: 'grudi', body2_028: 'venu',
+  // 3 Aralık: feelings2, 66. ünite. Elle yazıldı, kuraldan türetilmedi. -ost'lu ve savest yalınla aynı (dişil ünsüzle); optimistu, pesimistu (-a ile eril).
+  feelings2_001: 'uzdah', feelings2_002: 'usamljenost', feelings2_003: 'nostalgiju', feelings2_004: 'zahvalnost', feelings2_005: 'karakter',
+  feelings2_006: 'osobinu', feelings2_007: 'krivicu', feelings2_008: 'saosećanje', feelings2_009: 'kukavicu', feelings2_010: 'lenjost',
+  feelings2_011: 'radoznalost', feelings2_012: 'upornost', feelings2_013: 'skromnost', feelings2_014: 'ambiciju', feelings2_015: 'savest',
+  feelings2_016: 'inat', feelings2_017: 'ljubaznost', feelings2_018: 'ponašanje', feelings2_019: 'iskrenost', feelings2_020: 'optimistu',
+  feelings2_021: 'pesimistu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

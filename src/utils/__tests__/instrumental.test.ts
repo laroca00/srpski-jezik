@@ -359,6 +359,12 @@ const TRUTH: Record<string, string> = {
   body2_016: 'noktom', body2_017: 'strukom', body2_018: 'kukom', body2_019: 'pupkom', body2_020: 'pazuhom',
   body2_021: 'butinom', body2_022: 'petom', body2_023: 'stopalom', body2_024: 'rebrom', body2_025: 'mozgom',
   body2_026: 'plućima', body2_027: 'grudima', body2_028: 'venom',
+  // 3 Aralık: feelings2, 66. ünite. Elle yazıldı, kuraldan türetilmedi. çok heceli -ost'lu dişiller -i (sa upornosti, vernosti gibi); savest iki heceli -st, savešću (vest → vešću gibi); optimistom.
+  feelings2_001: 'uzdahom', feelings2_002: 'usamljenosti', feelings2_003: 'nostalgijom', feelings2_004: 'zahvalnosti', feelings2_005: 'karakterom',
+  feelings2_006: 'osobinom', feelings2_007: 'krivicom', feelings2_008: 'saosećanjem', feelings2_009: 'kukavicom', feelings2_010: 'lenjosti',
+  feelings2_011: 'radoznalosti', feelings2_012: 'upornosti', feelings2_013: 'skromnosti', feelings2_014: 'ambicijom', feelings2_015: 'savešću',
+  feelings2_016: 'inatom', feelings2_017: 'ljubaznosti', feelings2_018: 'ponašanjem', feelings2_019: 'iskrenosti', feelings2_020: 'optimistom',
+  feelings2_021: 'pesimistom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

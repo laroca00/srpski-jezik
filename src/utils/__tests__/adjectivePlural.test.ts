@@ -75,6 +75,9 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Međunarodni: 'međunarodni', Putni: 'putni', Planinski: 'planinski', Primorski: 'primorski',
   // 2 Aralık: body2.
   Ćelav: 'ćelavi', Kovrdžav: 'kovrdžavi', Pegav: 'pegavi', Bradat: 'bradati', Mišićav: 'mišićavi',
+  // 3 Aralık: feelings2.
+  Radoznao: 'radoznali', Skroman: 'skromni', Uporan: 'uporni', Ambiciozan: 'ambiciozni', Pristojan: 'pristojni', Hvalisav: 'hvalisavi', Škrt: 'škrti', Zahvalan: 'zahvalni',
+  Osetljiv: 'osetljivi', Smešan: 'smešni', Strastven: 'strastveni', Razmažen: 'razmaženi', Samouveren: 'samouvereni', Sumnjičav: 'sumnjičavi', Očajan: 'očajni', Glup: 'glupi',
 };
 
 /**
