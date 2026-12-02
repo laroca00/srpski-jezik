@@ -199,6 +199,12 @@ const NOUN_IDS_IN_BODY2 = new Set(Array.from({ length: 28 }, (_, index) => `body
  */
 const NOUN_IDS_IN_FEELINGS2 = new Set(Array.from({ length: 21 }, (_, index) => `feelings2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * chores (ev işleri, 3 Aralık): 18 isim (chores_001-018), 9 fiil, 8 sıfat, 1 zarf.
+ * Öbekler (Kućni poslovi, Prati sudove, Red je na tebe!…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_CHORES = new Set(Array.from({ length: 18 }, (_, index) => `chores_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -618,6 +624,8 @@ const ANIMATE_IDS = new Set([
   ...['017', '034'].map((n) => `health2_${n}`),
   // 30 Kasım: vodič, recepcioner, planinar: Pitam vodiča, Zovem recepcionera. turista -a ile eril, akuzatifi kuraldan (turistu).
   ...['002', '003', '021'].map((n) => `travel2_${n}`),
+  // 3 Aralık: ljubimac (evcil hayvan) canlı: Imam ljubimca.
+  'chores_013',
 ]);
 
 /**
@@ -629,6 +637,7 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   family_004: 'roditelje',
   restaurant_011: 'vegetarijanca', // kayan a: vegetarijan-a-c → vegetarijanc-a
   jobs_004: 'prodavca', // kayan a
+  chores_013: 'ljubimca', // canlı + kayan a: ljubim-a-c → ljubimc-a (3 Aralık)
   jobs_011: 'glumca', // kayan a
   jobs_014: 'policajca', // kayan a
   animals_023: 'tigra', // kayan a + canlı: tigar → tigra
@@ -1027,6 +1036,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_TRAVEL2.has(wordId) ||
     NOUN_IDS_IN_BODY2.has(wordId) ||
     NOUN_IDS_IN_FEELINGS2.has(wordId) ||
+    NOUN_IDS_IN_CHORES.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

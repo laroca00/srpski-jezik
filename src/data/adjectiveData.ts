@@ -212,6 +212,15 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   // 3 Aralık: feelings2. Glup ve smešan kişiye değil şeye: "glupa majka" kaba, "glupo pitanje" günlük.
   feelings2_031: ['freetime_004', 'feelings_017', 'culture_017', 'media_019'], // Smešan: smešan film / vic / komentar, smešna priča
   feelings2_037: ['freetime_004', 'schoolwork_010', 'feelings_016', 'feelings_017', 'abstract_001'], // Glup: glup film / vic, glupo pitanje, glupa šala / ideja
+  // 3 Aralık: chores. Ev işi sıfatları yalnızca elle seçilmiş eşya / kıyafetle ("blistava kuhinja", "izgužvana košulja").
+  chores_028: ['objects_006', 'furniture_017', 'objects_021', 'objects_023', 'body_002'], // Lepljiv: lepljiv sto / pod, lepljiva šolja / kašika / ruka
+  chores_029: ['furniture_017', 'objects_009', 'home_002', 'home_003', 'objects_026'], // Blistav: blistav pod / prozor, blistava kuhinja, blistavo kupatilo / ogledalo
+  chores_030: ['household_009', 'home_012', 'furniture_017', 'body_008'], // Vlažan: vlažna krpa / kosa, vlažan peškir / pod
+  chores_031: ['home_017', 'objects_006', 'objects_011', 'objects_026', 'objects_009'], // Prašnjav: prašnjava polica, prašnjav sto / ormar / prozor, prašnjavo ogledalo
+  chores_032: ['clothing_001', 'body_013', 'clothing_002', 'clothing_003', 'furniture_034'], // Izgužvan: izgužvana košulja / haljina / suknja, izgužvan džemper / čaršav
+  chores_033: ['clothing_001', 'body_013', 'clothing_002', 'furniture_034'], // Ispeglan: ispeglana košulja / haljina / suknja, ispeglan čaršav
+  chores_034: ['clothing_007', 'household_015', 'food_015', 'technology_043'], // Smrdljiv: smrdljiva čarapa / kanta, smrdljivo đubre, smrdljiv sir
+  chores_035: ['home_013', 'nature_020', 'furniture_033', 'food_004'], // Mirisan: mirisan sapun / čaj, mirisno cveće, mirisna posteljina
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -841,6 +850,31 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   feelings2_035: { kind: 'person' }, // Sumnjičav
   feelings2_036: { kind: 'person' }, // Očajan
   feelings2_037: { kind: 'thing' }, // Glup
+  // 3 Aralık: chores. Kayan a kuraldan (vlažna, mirisna); izgužvan ve ispeglan sıfat-fiil, a düşmez (istisna).
+  chores_028: { kind: 'thing' }, // Lepljiv
+  chores_029: { kind: 'thing' }, // Blistav
+  chores_030: { kind: 'thing' }, // Vlažan
+  chores_031: { kind: 'thing' }, // Prašnjav
+  chores_032: {
+    kind: 'thing',
+    irregular: {
+      f: 'izgužvana',
+      n: 'izgužvano',
+      noteTr: 'Sıfat-fiil (izgužvati → izgužvan): a düşmez, izgužvana, izgužvano (razočaran gibi).',
+      noteEn: 'A participle (izgužvati → izgužvan): the a stays, izgužvana, izgužvano (like razočaran).',
+    },
+  }, // Izgužvan
+  chores_033: {
+    kind: 'thing',
+    irregular: {
+      f: 'ispeglana',
+      n: 'ispeglano',
+      noteTr: 'Sıfat-fiil (ispeglati → ispeglan): a düşmez, ispeglana, ispeglano (razočaran gibi).',
+      noteEn: 'A participle (ispeglati → ispeglan): the a stays, ispeglana, ispeglano (like razočaran).',
+    },
+  }, // Ispeglan
+  chores_034: { kind: 'thing' }, // Smrdljiv
+  chores_035: { kind: 'thing' }, // Mirisan
 };
 
 export function isAdjective(wordId: string): boolean {

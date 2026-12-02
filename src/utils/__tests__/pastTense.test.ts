@@ -501,6 +501,16 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   feelings2_044: { mSg: 'cenio', fSg: 'cenila' },
   feelings2_045: { mSg: 'dosađivao se', fSg: 'dosađivala se' },
   feelings2_046: { mSg: 'zbunio', fSg: 'zbunila' },
+  // 3 Aralık: chores fiilleri (elle). mesti → meo (t düşer); isprati → isprao (mastardan, isperem değil).
+  chores_019: { mSg: 'meo', fSg: 'mela' },
+  chores_020: { mSg: 'provetrio', fSg: 'provetrila' },
+  chores_021: { mSg: 'ribao', fSg: 'ribala' },
+  chores_022: { mSg: 'složio', fSg: 'složila' },
+  chores_023: { mSg: 'pokupio', fSg: 'pokupila' },
+  chores_024: { mSg: 'sklonio', fSg: 'sklonila' },
+  chores_025: { mSg: 'dezinfikovao', fSg: 'dezinfikovala' },
+  chores_026: { mSg: 'isprao', fSg: 'isprala' },
+  chores_027: { mSg: 'glancao', fSg: 'glancala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -522,9 +532,9 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 31 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 32 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(31);
+    expect(irregular).toHaveLength(32);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
@@ -535,6 +545,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'aspect_041', // Pomoći → pomogao
       'aspect_046', // Sesti → seo
       'aspect_048', // Obući se → obukao se
+      'chores_019', // Mesti → meo (3 Aralık)
       'cooking_023', // Peći → pekao
       'directions_023', // Presesti → preseo
       'directions_024', // Preći → prešao
@@ -642,7 +653,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(31);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(32);
   });
 });
 

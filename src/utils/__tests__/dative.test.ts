@@ -370,6 +370,11 @@ const TRUTH: Record<string, string> = {
   feelings2_011: 'radoznalosti', feelings2_012: 'upornosti', feelings2_013: 'skromnosti', feelings2_014: 'ambiciji', feelings2_015: 'savesti',
   feelings2_016: 'inatu', feelings2_017: 'ljubaznosti', feelings2_018: 'ponašanju', feelings2_019: 'iskrenosti', feelings2_020: 'optimisti',
   feelings2_021: 'pesimisti',
+  // 3 Aralık: chores, 67. ünite. Elle yazıldı, kuraldan türetilmedi. štipaljci (k → c), ljubimcu, kamencu (kayan a).
+  chores_001: 'čišćenju', chores_002: 'prljavštini', chores_003: 'paučini', chores_004: 'štipaljci', chores_005: 'vešalici',
+  chores_006: 'džogeru', chores_007: 'đubrovniku', chores_008: 'izbeljivaču', chores_009: 'kosilici', chores_010: 'lopati',
+  chores_011: 'korovu', chores_012: 'travnjaku', chores_013: 'ljubimcu', chores_014: 'ostavi', chores_015: 'domaćinstvu',
+  chores_016: 'kamencu', chores_017: 'mrvici', chores_018: 'vešeraju',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

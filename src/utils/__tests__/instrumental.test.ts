@@ -365,6 +365,11 @@ const TRUTH: Record<string, string> = {
   feelings2_011: 'radoznalosti', feelings2_012: 'upornosti', feelings2_013: 'skromnosti', feelings2_014: 'ambicijom', feelings2_015: 'savešću',
   feelings2_016: 'inatom', feelings2_017: 'ljubaznosti', feelings2_018: 'ponašanjem', feelings2_019: 'iskrenosti', feelings2_020: 'optimistom',
   feelings2_021: 'pesimistom',
+  // 3 Aralık: chores, 67. ünite. Elle yazıldı, kuraldan türetilmedi. izbeljivačem, vešerajem (yumuşak ünsüz -em); ljubimcem, kamencem (-ac → -cem).
+  chores_001: 'čišćenjem', chores_002: 'prljavštinom', chores_003: 'paučinom', chores_004: 'štipaljkom', chores_005: 'vešalicom',
+  chores_006: 'džogerom', chores_007: 'đubrovnikom', chores_008: 'izbeljivačem', chores_009: 'kosilicom', chores_010: 'lopatom',
+  chores_011: 'korovom', chores_012: 'travnjakom', chores_013: 'ljubimcem', chores_014: 'ostavom', chores_015: 'domaćinstvom',
+  chores_016: 'kamencem', chores_017: 'mrvicom', chores_018: 'vešerajem',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

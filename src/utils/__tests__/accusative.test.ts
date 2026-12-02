@@ -409,6 +409,11 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   feelings2_011: 'radoznalost', feelings2_012: 'upornost', feelings2_013: 'skromnost', feelings2_014: 'ambiciju', feelings2_015: 'savest',
   feelings2_016: 'inat', feelings2_017: 'ljubaznost', feelings2_018: 'ponašanje', feelings2_019: 'iskrenost', feelings2_020: 'optimistu',
   feelings2_021: 'pesimistu',
+  // 3 Aralık: chores, 67. ünite. Elle yazıldı, kuraldan türetilmedi. ljubimca (canlı, kayan a); kamenac, travnjak cansız, değişmez.
+  chores_001: 'čišćenje', chores_002: 'prljavštinu', chores_003: 'paučinu', chores_004: 'štipaljku', chores_005: 'vešalicu',
+  chores_006: 'džoger', chores_007: 'đubrovnik', chores_008: 'izbeljivač', chores_009: 'kosilicu', chores_010: 'lopatu',
+  chores_011: 'korov', chores_012: 'travnjak', chores_013: 'ljubimca', chores_014: 'ostavu', chores_015: 'domaćinstvo',
+  chores_016: 'kamenac', chores_017: 'mrvicu', chores_018: 'vešeraj',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

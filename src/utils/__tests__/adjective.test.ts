@@ -314,6 +314,15 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   feelings2_035: ['sumnjičav', 'sumnjičava', 'sumnjičavo'],
   feelings2_036: ['očajan', 'očajna', 'očajno'],
   feelings2_037: ['glup', 'glupa', 'glupo'],
+  // 3 Aralık: chores (elle). Kayan a: vlažna, mirisna; izgužvana, ispeglana (sıfat-fiil, a kalır).
+  chores_028: ['lepljiv', 'lepljiva', 'lepljivo'],
+  chores_029: ['blistav', 'blistava', 'blistavo'],
+  chores_030: ['vlažan', 'vlažna', 'vlažno'],
+  chores_031: ['prašnjav', 'prašnjava', 'prašnjavo'],
+  chores_032: ['izgužvan', 'izgužvana', 'izgužvano'],
+  chores_033: ['ispeglan', 'ispeglana', 'ispeglano'],
+  chores_034: ['smrdljiv', 'smrdljiva', 'smrdljivo'],
+  chores_035: ['mirisan', 'mirisna', 'mirisno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -329,12 +338,14 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan ve radoznao da istisna', () => {
+    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan, radoznao, izgužvan ve ispeglan da istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
         'adjectives_023', // beo
         'celebrations_041', // svečan → svečana
+        'chores_032', // izgužvan → izgužvana (3 Aralık)
+        'chores_033', // ispeglan → ispeglana
         'cooking_039', // kuvan → kuvana
         'descriptions_004', // prostran → prostrana
         'descriptions_037', // odrastao → odrasla

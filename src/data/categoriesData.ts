@@ -736,6 +736,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Karakter, huy, davranış; merak, azim, alçakgönüllülük, hırs, vicdan, inat, nezaket, dürüstlük; iyimser ve kötümser; övüngen, cimri, şımarık, şüpheci; yalnızlık, nostalji, suçluluk, şefkat, iç çekiş; pişman olmak, kıskanmak, saygı duymak, takdir etmek, sıkılmak; Helal olsun!, Yazık!, Merak etme!',
     description_en: "Character, traits, behaviour; curiosity, persistence, modesty, ambition, conscience, spite, kindness, honesty; optimists and pessimists; boastful, stingy, spoiled, suspicious; loneliness, nostalgia, guilt, compassion, sighs; to regret, to envy, to respect, to appreciate, to be bored; Well done!, What a pity!, Don't worry!",
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, ikinci parti): ev işleri, fiil ve öbek ağırlıklı. Temel temizlik kelimeleri (usisavati, peglati, prašina, metla, krpa, nered…) household, moreverbs ve technology'de zaten var.
+    id: 'chores',
+    name_sr: 'Kućni Poslovi',
+    name_tr: 'Ev İşleri',
+    name_en: 'Household Chores',
+    icon: 'brush-outline',
+    color: '#4E6A5C',
+    wordCount: 50,
+    description_tr: 'Temizlik, kir, örümcek ağı, kireç, kırıntı; süpürmek, ovmak, dezenfekte etmek, parlatmak, durulamak, toz almak; bulaşık ve çamaşır: bulaşık makinesi, mandal, askı, ütü masası, çamaşır sepeti; çöpü çıkarmak, sofrayı kurmak ve toplamak; bahçe: çim biçme makinesi, kürek, yabani ot; tozlu, yapış yapış, buruşuk, ütülü; Sıra sende!',
+    description_en: "Cleaning, dirt, cobwebs, limescale, crumbs; to sweep, to scrub, to disinfect, to polish, to rinse, to dust; dishes and laundry: dishwashers, clothes pegs, hangers, ironing boards, laundry baskets; taking out the rubbish, setting and clearing the table; the garden: lawnmowers, spades, weeds; dusty, sticky, creased, ironed; It's your turn!",
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

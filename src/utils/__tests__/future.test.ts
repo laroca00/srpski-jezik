@@ -117,6 +117,8 @@ const FUSED_JA: Record<string, string> = {
   Zevati: 'zevaću', Mahati: 'mahaću', Klimati: 'klimaću', Treptati: 'treptaću', 'Češati se': 'češaću se',
   // 3 Aralık: feelings2. Hepsi kaynaşık; -uj- gelecekte yok: poštovaću, dosađivaću se; -iti / -eti son i / e düşer: uvrediću, zavideću.
   Nervirati: 'nerviraću', 'Kajati se': 'kajaću se', Razočarati: 'razočaraću', Uvrediti: 'uvrediću', Zavideti: 'zavideću', Poštovati: 'poštovaću', Ceniti: 'ceniću', 'Dosađivati se': 'dosađivaću se', Zbuniti: 'zbuniću',
+  // 3 Aralık: chores. mesti → mešću (s + ć → šć, jesti gibi); isprati → ispraću (mastardan).
+  Mesti: 'mešću', Provetriti: 'provetriću', Ribati: 'ribaću', Složiti: 'složiću', Pokupiti: 'pokupiću', Skloniti: 'skloniću', Dezinfikovati: 'dezinfikovaću', Isprati: 'ispraću', Glancati: 'glancaću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

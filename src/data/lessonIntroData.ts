@@ -5419,6 +5419,100 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Dobra ideja! Zahvalna sam.', turkish: 'İyi fikir! Minnettarım.', english: 'Good idea! I am grateful.' },
     ],
   },
+  // u67: Temizlik (chores: čišćenje, prljavština, paučina, mesti, ribati, dezinfikovati, glancati, brisati prašinu, prašnjav, blistav)
+  u67_l1: {
+    introTr:
+      'Mesti düzensizdir: gövdesi met- olur, metem, mete, metu; geçmişi meo, mela. Dezinfikovati -ovati fiilidir: dezinfikujem. Brisati prašinu kalıbında prašina akuzatiftedir: brišem prašinu.',
+    introEn:
+      'Mesti is irregular: its stem becomes met-, metem, mete, metu; the past is meo, mela. Dezinfikovati is an -ovati verb: dezinfikujem. In brisati prašinu the dust is in the accusative: brišem prašinu.',
+    examples: [
+      { serbian: 'Majka mete kuhinju.', turkish: 'Annem mutfağı süpürüyor.', english: 'Mum is sweeping the kitchen.' },
+      { serbian: 'Polica je prašnjava.', turkish: 'Raf tozlu.', english: 'The shelf is dusty.' },
+      { serbian: 'Posle čišćenja kupatilo je blistavo.', turkish: 'Temizlikten sonra banyo pırıl pırıl.', english: 'After cleaning, the bathroom is sparkling.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, danas je veliko čišćenje!', turkish: 'Marko, bugün büyük temizlik var!', english: 'Marko, today is the big clean!' },
+      { ...MARKO, serbian: 'Dobro. Ja brišem prašinu.', turkish: 'Peki. Ben toz alıyorum.', english: 'All right. I will dust.' },
+      { ...ANA, serbian: 'A ja metem i ribam kupatilo.', turkish: 'Ben de süpürüyorum ve banyoyu ovuyorum.', english: 'And I will sweep and scrub the bathroom.' },
+      { ...MARKO, serbian: 'Ima paučina iznad prozora.', turkish: 'Pencerenin üstünde örümcek ağı var.', english: 'There is a cobweb above the window.' },
+      { ...ANA, serbian: 'Gde je metla?', turkish: 'Süpürge nerede?', english: 'Where is the broom?' },
+    ],
+  },
+  // u67: Mutfak (chores: mrvica, kamenac, izbeljivač, gumene rukavice, mašina za sudove, prati sudove, isprati, lepljiv, postaviti sto, temeljno)
+  u67_l2: {
+    introTr:
+      'Isprati, prati gibi düzensizdir: isperem, isperu; geçmişi isprao. Ispratiti (uğurlamak) ayrı bir fiildir, karıştırma. Kamenac kayan a alır: bez kamenca, sa kamencem.',
+    introEn:
+      'Isprati is irregular like prati: isperem, isperu; the past is isprao. Ispratiti (to see someone off) is a different verb, do not mix them up. Kamenac has a fleeting a: bez kamenca, sa kamencem.',
+    examples: [
+      { serbian: 'Mašina za sudove je puna.', turkish: 'Bulaşık makinesi dolu.', english: 'The dishwasher is full.' },
+      { serbian: 'Sto je lepljiv.', turkish: 'Masa yapış yapış.', english: 'The table is sticky.' },
+      { serbian: 'Za čišćenje nosim gumene rukavice.', turkish: 'Temizlik için lastik eldiven takıyorum.', english: 'I wear rubber gloves for cleaning.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ko pere sudove?', turkish: 'Bulaşığı kim yıkıyor?', english: 'Who is doing the dishes?' },
+      { ...ANA, serbian: 'Ja perem, a ti ispereš čaše.', turkish: 'Ben yıkıyorum, sen de bardakları duruluyorsun.', english: 'I wash, and you rinse the glasses.' },
+      { ...MARKO, serbian: 'Dobro. Na stolu ima mnogo mrvica.', turkish: 'Peki. Masada çok kırıntı var.', english: 'All right. There are lots of crumbs on the table.' },
+      { ...ANA, serbian: 'Brišem sto temeljno. Lepljiv je.', turkish: 'Masayı iyice siliyorum. Yapış yapış.', english: 'I am wiping the table thoroughly. It is sticky.' },
+      { ...MARKO, serbian: 'Hvala, Ana!', turkish: 'Teşekkürler, Ana!', english: 'Thanks, Ana!' },
+    ],
+  },
+  // u67: Çamaşır (chores: štipaljka, vešalica, vešeraj, korpa za veš, daska za peglanje, prati veš, složiti, izgužvan, ispeglan, mirisan)
+  u67_l3: {
+    introTr:
+      'Izgužvan ve ispeglan fiilden yapılmış sıfatlardır, a düşmez: izgužvana, ispeglana. Mirisan ise kayan a alır: mirisna posteljina. Štipaljka datifte ve lokativde k → c olur: na štipaljci.',
+    introEn:
+      'Izgužvan and ispeglan are adjectives made from verbs, so the a stays: izgužvana, ispeglana. Mirisan has a fleeting a: mirisna posteljina. Štipaljka turns k into c in the dative and locative: na štipaljci.',
+    examples: [
+      { serbian: 'Košulja je izgužvana.', turkish: 'Gömlek buruşuk.', english: 'The shirt is creased.' },
+      { serbian: 'Jakna je na vešalici.', turkish: 'Ceket askıda.', english: 'The jacket is on the hanger.' },
+      { serbian: 'Veš peremo dva puta nedeljno.', turkish: 'Çamaşırı haftada iki kez yıkıyoruz.', english: 'We do the laundry twice a week.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Gde je korpa za veš?', turkish: 'Çamaşır sepeti nerede?', english: 'Where is the laundry basket?' },
+      { ...MARKO, serbian: 'U vešeraju, pored daske za peglanje.', turkish: 'Çamaşır odasında, ütü masasının yanında.', english: 'In the laundry room, next to the ironing board.' },
+      { ...ANA, serbian: 'Hvala. Veš je suv i mirisan.', turkish: 'Teşekkürler. Çamaşırlar kuru ve güzel kokuyor.', english: 'Thanks. The laundry is dry and smells nice.' },
+      { ...MARKO, serbian: 'Košulja mi je izgužvana.', turkish: 'Gömleğim buruşuk.', english: 'My shirt is creased.' },
+      { ...ANA, serbian: 'Pegla je u vešeraju.', turkish: 'Ütü çamaşır odasında.', english: 'The iron is in the laundry room.' },
+    ],
+  },
+  // u67: Ev düzeni (chores: kućni poslovi, domaćinstvo, ostava, džoger, đubrovnik, vreća za smeće, iznositi đubre, raspremiti sto, skloniti, pokupiti)
+  u67_l4: {
+    introTr:
+      'Kućni poslovi çoğuldur: kućni poslovi su teški. Skloniti ve pokupiti bitmiş eylemdir, çoğunlukla "da" ile gelir: Moram da sklonim sudove. Raspremiti sto, postaviti sto\'un tersidir: önce sofrayı kurarız, yemekten sonra toplarız.',
+    introEn:
+      'Kućni poslovi is plural: kućni poslovi su teški. Skloniti and pokupiti are completed actions and usually come after "da": Moram da sklonim sudove. Raspremiti sto is the opposite of postaviti sto: we set the table before the meal and clear it after.',
+    examples: [
+      { serbian: 'Brašno je u ostavi.', turkish: 'Un kilerde.', english: 'The flour is in the pantry.' },
+      { serbian: 'Pod perem džogerom.', turkish: 'Yeri mopla siliyorum.', english: 'I wash the floor with a mop.' },
+      { serbian: 'Vreća za smeće je puna.', turkish: 'Çöp torbası dolu.', english: 'The bin bag is full.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je vreća za smeće?', turkish: 'Ana, çöp torbası nerede?', english: 'Ana, where is the bin bag?' },
+      { ...ANA, serbian: 'U ostavi. Da li je kanta puna?', turkish: 'Kilerde. Çöp kovası dolu mu?', english: 'In the pantry. Is the bin full?' },
+      { ...MARKO, serbian: 'Da. A ti pokupi igračke sa poda.', turkish: 'Evet. Sen de oyuncakları yerden kaldır.', english: 'Yes. And you pick up the toys from the floor.' },
+      { ...ANA, serbian: 'Dobro. Volim red u kući!', turkish: 'Tamam. Evde düzeni severim!', english: 'Fine. I like a tidy home!' },
+    ],
+  },
+  // u67: Bahçe (chores: kosilica, lopata, korov, travnjak, ljubimac, kositi travu, provetriti, vlažan, smrdljiv, Red je na tebe!)
+  u67_l5: {
+    introTr:
+      'Ljubimac canlı ve kayan a alır: Imam ljubimca, sa ljubimcem. Korov tekil bir isimdir ama çok ot için de kullanılır: mnogo korova. Red je na tebe kalıbında red "sıra" anlamındadır.',
+    introEn:
+      'Ljubimac is animate and has a fleeting a: Imam ljubimca, sa ljubimcem. Korov is a singular noun but it covers many weeds: mnogo korova. In red je na tebe, red means "turn".',
+    examples: [
+      { serbian: 'Dete se igra na travnjaku.', turkish: 'Çocuk çimenlikte oynuyor.', english: 'The child is playing on the lawn.' },
+      { serbian: 'Kosilica je u garaži.', turkish: 'Çim biçme makinesi garajda.', english: 'The lawnmower is in the garage.' },
+      { serbian: 'Trava je još vlažna.', turkish: 'Çimen hâlâ nemli.', english: 'The grass is still damp.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, trava je visoka.', turkish: 'Marko, çimen uzamış.', english: 'Marko, the grass is long.' },
+      { ...MARKO, serbian: 'Ja sam juče radio u vrtu. Red je na tebe!', turkish: 'Dün bahçede ben çalıştım. Sıra sende!', english: 'I worked in the garden yesterday. It is your turn!' },
+      { ...ANA, serbian: 'Dobro, ali gde je kosilica?', turkish: 'Tamam, ama çim biçme makinesi nerede?', english: 'Fine, but where is the lawnmower?' },
+      { ...MARKO, serbian: 'U garaži, pored lopate.', turkish: 'Garajda, küreğin yanında.', english: 'In the garage, next to the spade.' },
+      { ...ANA, serbian: 'I ima mnogo korova!', turkish: 'Bir de çok yabani ot var!', english: 'And there are lots of weeds!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {
