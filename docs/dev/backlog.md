@@ -139,7 +139,7 @@ Ekran işi: design.md'deki ders yolu kurallarına uy (referans düzen birebir, �
 
 - [x] **Üst çubuk simgeleri basılabilir** — 3 Aralık gecenin ilk turu: bitti. Seri → Streak, XP → Progress (Ana Sayfa yığını), can → yeni `HeartsSheet` (kalan can / ∞, sonraki can süresi, kural, Kapat); her simge 44×44, iki dilde etiket; durum kuralı `heartsStatus` (Quiz ana ekranı da onu kullanıyor), 7 elle durum, 4 mutasyon; ayrıntı design.md. Cihazda görülmedi: simgeler arası aralık, can sayfası, sekmeler arası geçişte geri tuşu. Eski tanım: seri (alev) → seri ekranı (Ana Sayfa'daki seri kartının açtığı yer), XP (şimşek) → İlerleme paneli, can (kalp) → can durumu (kalan can + bir sonraki canın saati; yoksa küçük bir alt sayfa, `OutOfHeartsPanel` diliyle). Her biri en az 44×44, erişilebilirlik etiketi iki dilde.
 - [x] **Ünite sınavı yolda durak** — 3 Aralık gecenin ilk turu: bitti. Tekrar dersi olan her ünitenin en üstünde `ribbon` durağı (`unitExamStop`: kilitli / açık / geçti + en iyi yüzde, ünite sayfası kuralıyla aynı), kilitliyken balon, basınca `UnitExam`, altında "%85"; puanlar odakta `getUnitExamBests`; 9 elle durum, 6 mutasyon (yuvarlama mutasyonu önce sağ kaldı, 13/15 satırı eklendi); ayrıntı design.md. Cihazda görülmedi. Eski tanım: her ünitenin en üstünde (yol alttan başlıyor), tekrar dersinden sonra bir sınav durağı: `hasUnitExam` olan ünitelerde, tekrar dersi bitmeden kilitli; basınca `UnitExam`. Ünite sayfasındaki giriş kalır. Durak simgesi kupa değil (referanstan farklı ikon kuralı): `ribbon` ya da `medal`. En iyi puan varsa durağın altında küçük yüzde.
-- [ ] **Madalyon kutlaması** — ünitenin tekrar dersi ilk kez bitince yola dönüşte madalyon bir kez "açılır" (ölçek + dönme, 600 ms, `animate-expo` skill'i, "hareketi azalt"ta yok) ve şerit bir sonraki üniteye geçer. Gösterildiği ünite SQLite'ta saklanır (tekrar gösterilmez; yeni tablo değil, settings anahtarı).
+- [x] **Madalyon kutlaması** — 3 Aralık gecenin ilk turu: bitti. Saf karar `medallionCelebration` (settings `path.medallionCelebrated`; anahtar yoksa sessizce yazılır, eski kullanıcıya geç kutlama yok), madalyonda 600 ms büyüme + tur (reanimated, "hareketi azalt"ta yok), sonra liste sonraki üniteye kayar; 9 elle durum, 5 mutasyon; ayrıntı design.md. animate-expo skill'i bu ortamda yok, AnimatedIcon'un kalıbı izlendi. Cihazda görülmedi: hareketin kendisi ve kaydırma. Eski tanım: ünitenin tekrar dersi ilk kez bitince yola dönüşte madalyon bir kez "açılır" (ölçek + dönme, 600 ms, `animate-expo` skill'i, "hareketi azalt"ta yok) ve şerit bir sonraki üniteye geçer. Gösterildiği ünite SQLite'ta saklanır (tekrar gösterilmez; yeni tablo değil, settings anahtarı).
 
 ### C. Piksel karakterler (`data/pixelAvatars.ts`)
 
@@ -160,6 +160,8 @@ Tarif `travel2` (52b3202) ve `body2` (PR #103) commit'leriyle aynı: aday çakı
 - [ ] **`family2` — geniş aile ve hayat olayları, 50** (family ve relationships ile çakışma: kum, kuma, prababa, krštenje, venčanje…)
 - [ ] **`home2` — ev aletleri ve tamir, 50** (furniture ve household ile çakışma: bušilica, šrafciger, slavina curi…)
 - [ ] **`food3` — Sırp mutfağı, 30** (sarma, ajvar, kajmak, gibanica, pljeskavica…; kitchen ve cooking ile çakışma), 3000'e tamamlar
+
+- Not (3 Aralık gecenin ilk turu): bir tam `npm test` koşusunda bu turun dosyaları dışında tek bir test kırıldı, sonraki 7 koşuda yeniden görülmedi; hangisi olduğu yakalanamadı (çıktı kesikti). Rastgele üreticili testlerden biri olabilir; görülürse adıyla buraya yazılsın.
 
 ## Elle yapılacaklar (gece turu almaz)
 

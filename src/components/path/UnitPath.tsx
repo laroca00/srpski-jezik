@@ -31,6 +31,9 @@ interface UnitPathProps {
   /** Ünite sınavı durağı (tekrar dersinin üstünde); sınavı olmayan ünitede null. */
   examStop: UnitExamStop | null;
   onOpenExam: (unitId: string) => void;
+  /** Bu ünitenin madalyonu şimdi açılsın mı (tekrar dersi ilk kez bitti). */
+  celebrate: boolean;
+  onCelebrated: () => void;
 }
 
 /** Kilitli sınav durağının balon kimliği (ders kimlikleriyle çakışmaz). */
@@ -43,7 +46,18 @@ export const examHintId = (unitId: string) => `exam:${unitId}`;
  * başlık ünitenin altında durur; sıradaki durağın yanında öğrencinin avatarı.
  * Ünitenin şeridi ekranın üstünde sabit (UnitsScreen).
  */
-function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLesson, onLockedPress, examStop, onOpenExam }: UnitPathProps) {
+function UnitPathBase({
+  unitState,
+  isFirst,
+  nextLessonId,
+  hintLessonId,
+  onOpenLesson,
+  onLockedPress,
+  examStop,
+  onOpenExam,
+  celebrate,
+  onCelebrated,
+}: UnitPathProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const { t, language, profile } = useLocale();
@@ -90,6 +104,8 @@ function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLe
                 unitOrder={unit.order}
                 callout={nodeState === 'current' ? (state.level > 0 ? t.units.pathContinue : t.units.pathStart) : undefined}
                 hint={hintLessonId === state.lesson.id ? t.units.pathLockedHint : undefined}
+                celebrate={celebrate && state.lesson.kind === 'review'}
+                onCelebrated={onCelebrated}
                 accessibilityLabel={t.units.pathNodeA11y(title, t.units.pathState[nodeState])}
                 onPress={() => (nodeState === 'locked' ? onLockedPress(state.lesson.id) : onOpenLesson(state.lesson.id))}
               />

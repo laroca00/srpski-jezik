@@ -1,4 +1,6 @@
+import { useEffect, type ReactNode } from 'react';
 import { Text, View } from 'react-native';
+import Animated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { LedgePressable } from '@components/common/LedgePressable';
 import { KilimAvatar } from '@components/common/KilimAvatar';
@@ -50,6 +52,9 @@ interface PathNodeProps {
   hint?: string;
   /** Durağın altındaki küçük yazı (sınav durağında en iyi puan, "%85"). */
   badge?: string;
+  /** Tekrar dersinin madalyonu bir kez "açılır" (Aralık B3); bitince onCelebrated. */
+  celebrate?: boolean;
+  onCelebrated?: () => void;
   accessibilityLabel: string;
   onPress: () => void;
 }
@@ -59,7 +64,7 @@ interface PathNodeProps {
  * Sıradaki: ünite renginde, etrafında gri halka, üstünde baloncuk. Kilitli: koyu
  * gri, ders türünün ikonu soluk. Tekrar dersi sandık yerine kilim madalyonu.
  */
-export function PathNode({ kind, state, tone, unitOrder, callout, hint, badge, accessibilityLabel, onPress }: PathNodeProps) {
+export function PathNode({ kind, state, tone, unitOrder, callout, hint, badge, celebrate, onCelebrated, accessibilityLabel, onPress }: PathNodeProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const locked = state === 'locked';
@@ -92,7 +97,9 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, badge, a
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
         >
-          <KilimAvatar avatarId={KILIM_MOTIFS[(unitOrder - 1) % KILIM_MOTIFS.length].id} size={NODE_SIZE} />
+          <MedallionMotion play={celebrate === true} onDone={onCelebrated}>
+            <KilimAvatar avatarId={KILIM_MOTIFS[(unitOrder - 1) % KILIM_MOTIFS.length].id} size={NODE_SIZE} />
+          </MedallionMotion>
         </LedgePressable>
       ) : (
         <LedgePressable
@@ -127,6 +134,46 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, badge, a
       ) : null}
     </View>
   );
+}
+
+/** Madalyonun açılışı: toplam 600 ms, büyüyüp yerine oturur ve bir tur döner. */
+const OPEN_MS = 600;
+const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
+
+/**
+ * Seyrek bir an (ünite bitti): bir kez oynar, döngü yok. "Hareketi azalt"
+ * açıksa hiç oynamaz, kutlama hemen bitmiş sayılır.
+ */
+function MedallionMotion({ play, onDone, children }: { play: boolean; onDone?: () => void; children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  const scale = useSharedValue(1);
+  const turn = useSharedValue(0);
+
+  useEffect(() => {
+    if (!play) return;
+    if (reduceMotion) {
+      onDone?.();
+      return;
+    }
+    const finish = () => onDone?.();
+    scale.set(
+      withSequence(
+        withTiming(1.3, { duration: OPEN_MS * 0.45, easing: EASE_OUT }),
+        withTiming(1, { duration: OPEN_MS * 0.55, easing: EASE_OUT }),
+      ),
+    );
+    turn.set(0);
+    turn.set(
+      withTiming(360, { duration: OPEN_MS, easing: EASE_OUT }, (finished) => {
+        if (finished) runOnJS(finish)();
+      }),
+    );
+    // onDone her çizimde yeni olabilir; oynatmayı yalnızca play başlatır.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [play, reduceMotion]);
+
+  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.get()}deg` }, { scale: scale.get() }] }));
+  return <Animated.View style={style}>{children}</Animated.View>;
 }
 
 function createStyles(colors: Colors) {
