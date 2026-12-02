@@ -4,6 +4,16 @@ name: iOS unsigned IPA
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        # Apple Silicon makineleri dolu olduğunda iş başlamadan düşüyor (2 Aralık: iki kez 15 dk
+        # bekleyip "not acquired"); Intel makine yedek.
+        description: macOS makinesi
+        type: choice
+        default: macos-latest
+        options:
+          - macos-latest
+          - macos-15-intel
 
 concurrency:
   group: ios-unsigned
@@ -11,7 +21,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
