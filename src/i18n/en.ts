@@ -965,6 +965,16 @@ export const en: Messages = {
 
   units: {
     title: 'Lessons',
+    pathUnit: (order: number) => `Unit ${order}`,
+    pathStart: 'Start',
+    pathContinue: 'Continue',
+    pathLockedHint: 'Finish the lesson before this one first',
+    pathGuideA11y: (unit: string) => `${unit}: unit page`,
+    pathNodeA11y: (lesson: string, state: string) => `${lesson}, ${state}`,
+    pathState: { done: 'completed', current: 'next lesson', open: 'open', locked: 'locked' },
+    toolsTitle: 'Tools',
+    toolsA11y: 'Open tools',
+    toolsClose: 'Close',
     completed: (done: number, total: number) => `${done} / ${total} lessons completed`,
     nextLessonA11y: (title: string) => `Next lesson: ${title}`,
     nextLesson: 'Next lesson',

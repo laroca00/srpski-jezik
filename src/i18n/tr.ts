@@ -979,6 +979,16 @@ export const tr = {
 
   units: {
     title: 'Dersler',
+    pathUnit: (order: number) => `Ünite ${order}`,
+    pathStart: 'Başla',
+    pathContinue: 'Devam et',
+    pathLockedHint: 'Önce önceki dersi bitir',
+    pathGuideA11y: (unit: string) => `${unit}: ünite sayfası`,
+    pathNodeA11y: (lesson: string, state: string) => `${lesson}, ${state}`,
+    pathState: { done: 'tamamlandı', current: 'sıradaki ders', open: 'açık', locked: 'kilitli' },
+    toolsTitle: 'Araçlar',
+    toolsA11y: 'Araçları aç',
+    toolsClose: 'Kapat',
     completed: (done: number, total: number) => `${done} / ${total} ders tamamlandı`,
     nextLessonA11y: (title: string) => `Sıradaki ders: ${title}`,
     nextLesson: 'Sıradaki ders',
