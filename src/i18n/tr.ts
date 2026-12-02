@@ -143,6 +143,10 @@ export const tr = {
       languageDescription: 'Menüler ve kelime karşılıkları',
       bilingual: (other: string) => `${other} karşılıkları da göster`,
       bilingualDescription: 'Kartlarda ve açıklamalarda ikinci dil',
+      avatar: 'Avatar',
+      avatarDescription: 'Pirot kilimi motiflerinden birini seç',
+      avatarInitial: 'Baş harf',
+      avatarOption: (n: number) => `Kilim motifi ${n}`,
     },
     appearance: {
       section: 'Görünüm',

@@ -2,7 +2,7 @@ import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LedgePressable } from '@components/common/LedgePressable';
 import { ScriptText } from '@components/common/ScriptText';
-import { KilimBand } from '@components/KilimBand';
+import { KilimAvatar } from '@components/common/KilimAvatar';
 import { useLocale } from '@context/LocaleContext';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { toUpper } from '@utils/localize';
@@ -11,8 +11,7 @@ import { radius, spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
 import type { VocabularyLevel } from '@/types/vocabulary';
 
-const AVATAR = 52;
-const BAND = 14;
+const AVATAR = 56;
 
 interface StudentCardProps {
   level: VocabularyLevel;
@@ -22,9 +21,9 @@ interface StudentCardProps {
 }
 
 /**
- * Ayarlar'ın tek dolu bloğu: öğrenci kartı. Ad, dil yönü ve uygulamada zaten
- * sayılan üç değer (seviye, bilinen kelime, gün serisi). Basınca profil açılır.
- * Alt kenardaki kilim şeridi ekrandaki tek imza; başka yerde tekrarlanmaz.
+ * Ayarlar'ın üstündeki öğrenci kartı: seçilen kilim avatarı, ad, dil yönü ve
+ * uygulamada zaten sayılan üç değer (seviye, bilinen kelime, gün serisi).
+ * Basınca profil açılır. Kart nötr yüzey; ekrandaki renk avatardan gelir.
  */
 export function StudentCard({ level, knownWords, streak, onPress }: StudentCardProps) {
   const styles = useThemedStyles(createStyles);
@@ -38,8 +37,8 @@ export function StudentCard({ level, knownWords, streak, onPress }: StudentCardP
   return (
     <LedgePressable
       onPress={onPress}
-      faceColor={colors.brand.primary}
-      ledgeColor={colors.brand.primaryLedge}
+      faceColor={colors.background.surface}
+      borderColor={colors.border.card}
       borderRadius={radius.xl}
       depth={6}
       style={styles.face}
@@ -47,9 +46,7 @@ export function StudentCard({ level, knownWords, streak, onPress }: StudentCardP
       accessibilityLabel={copy.cardA11y(name, level, knownWords, streak)}
     >
       <View style={styles.identity}>
-        <View style={styles.avatar}>
-          {initial ? <Text style={styles.initial}>{initial}</Text> : <Ionicons name="person" size={24} color={colors.text.onAccent} />}
-        </View>
+        <KilimAvatar avatarId={profile.avatar} initial={initial} size={AVATAR} />
         <View style={styles.nameBlock}>
           <ScriptText style={styles.name} numberOfLines={1}>
             {name}
@@ -58,7 +55,7 @@ export function StudentCard({ level, knownWords, streak, onPress }: StudentCardP
             {copy.route}
           </Text>
         </View>
-        <Ionicons name="chevron-forward" size={18} color={colors.text.onAccent} style={styles.chevron} />
+        <Ionicons name="chevron-forward" size={18} color={colors.text.placeholder} />
       </View>
 
       <View style={styles.stats}>
@@ -67,7 +64,6 @@ export function StudentCard({ level, knownWords, streak, onPress }: StudentCardP
         <Stat value={String(streak)} label={copy.streak} />
       </View>
 
-      <KilimBand height={BAND} tones={[colors.text.onAccent, colors.brand.secondary, colors.accent.clay]} style={styles.band} />
     </LedgePressable>
   );
 }
@@ -88,36 +84,27 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 function createStyles(colors: Colors) {
   return {
-    face: {
-      paddingTop: spacing.lg,
-      paddingHorizontal: spacing.lg,
-      overflow: 'hidden' as const,
-    },
+    face: { padding: spacing.lg },
     identity: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
-    avatar: {
-      width: AVATAR,
-      height: AVATAR,
-      borderRadius: AVATAR / 2,
-      borderWidth: 2,
-      borderColor: colors.text.onAccent,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
-    },
-    initial: { fontFamily: fontFamily.display, fontSize: 26, color: colors.text.onAccent },
     nameBlock: { flexShrink: 1, flexGrow: 1 },
-    name: { fontFamily: fontFamily.display, fontSize: fontSize.heading1, lineHeight: lineHeight.heading1, color: colors.text.onAccent },
-    route: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, color: colors.text.onAccent, opacity: 0.85 },
-    chevron: { opacity: 0.85 },
-    stats: { flexDirection: 'row' as const, marginTop: spacing.lg, marginBottom: spacing.lg },
+    name: { fontFamily: fontFamily.display, fontSize: fontSize.heading1, lineHeight: lineHeight.heading1, color: colors.text.primary },
+    route: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, color: colors.text.secondary },
+    // İstatistikler kartın içinde ince bir çizgiyle ayrılır.
+    stats: {
+      flexDirection: 'row' as const,
+      marginTop: spacing.lg,
+      paddingTop: spacing.md,
+      borderTopWidth: 1,
+      borderTopColor: colors.border.subtle,
+    },
     stat: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
     statValue: {
       fontFamily: fontFamily.display,
       fontSize: fontSize.heading1,
       lineHeight: lineHeight.heading1,
-      color: colors.text.onAccent,
+      color: colors.text.primary,
       fontVariant: ['tabular-nums' as const],
     },
-    statLabel: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.onAccent, opacity: 0.85 },
-    band: { marginHorizontal: -spacing.lg },
+    statLabel: { fontFamily: fontFamily.medium, fontSize: fontSize.micro, color: colors.text.secondary },
   };
 }

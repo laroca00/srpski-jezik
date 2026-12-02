@@ -31,6 +31,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     name: '',
     language: detectDeviceLanguage(),
     bilingual: false,
+    avatar: null,
   }));
 
   const preview = useCallback((patch: Partial<UserProfile>) => {

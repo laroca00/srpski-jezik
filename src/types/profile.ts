@@ -18,4 +18,6 @@ export interface UserProfile {
    * sorulur, iki dilli şık cevabı ele verir.
    */
   bilingual: boolean;
+  /** Seçilen avatarın kimliği (`data/avatars.ts`); null = seçilmedi, baş harf gösterilir. */
+  avatar: string | null;
 }
