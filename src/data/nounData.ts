@@ -187,6 +187,12 @@ const NOUN_IDS_IN_HEALTH2 = new Set(Array.from({ length: 36 }, (_, index) => `he
  */
 const NOUN_IDS_IN_TRAVEL2 = new Set(Array.from({ length: 28 }, (_, index) => `travel2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * body2 (insan vücudu, 2 Aralık): 28 isim (body2_001-028), 5 fiil, 5 sıfat.
+ * Öbekler (Ručni zglob, Skočni zglob, Nožni prst) isim sayılmaz.
+ */
+const NOUN_IDS_IN_BODY2 = new Set(Array.from({ length: 28 }, (_, index) => `body2_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -476,6 +482,19 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten isimler hep dişildir (umetnost, radost gibi): poznata znamenitost, bez znamenitosti.',
     noteEn: 'Ends in a consonant but is FEMININE: nouns in -ost are always feminine (like umetnost and radost): poznata znamenitost, bez znamenitosti.',
   },
+  // 2 Aralık: body2.
+  body2_026: {
+    gender: 'n',
+    pluralOnly: true,
+    noteTr: 'Çoğul-only: tekili yok. -a ile bittiği için dişil sanılır ama NÖTR çoğuldur (leđa gibi): zdrava pluća, u plućima.',
+    noteEn: 'Plural-only: there is no singular. It ends in -a so it looks feminine, but it is NEUTER plural (like leđa): zdrava pluća, u plućima.',
+  },
+  body2_027: {
+    gender: 'f',
+    pluralOnly: true,
+    noteTr: 'Çoğul-only: tekili yok. -i ile biter ama DİŞİL çoğuldur (stvari gibi): bol u grudima, bez grudi.',
+    noteEn: 'Plural-only: there is no singular. It ends in -i but is FEMININE plural (like stvari): bol u grudima, bez grudi.',
+  },
 };
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
@@ -694,6 +713,11 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   health2_007: 'ožiljku', // kayan a: ožiljak → ožiljka
   travel2_026: 'boravku', // kayan a: boravak → boravka (30 Kasım)
   travel2_027: 'turizmu', // kayan a: turizam → turizma
+  body2_010: 'potiljku', // kayan a: potiljak → potiljka (2 Aralık)
+  body2_012: 'laktu', // kayan a: lakat → lakta
+  body2_016: 'noktu', // kayan a: nokat → nokta
+  body2_019: 'pupku', // kayan a: pupak → pupka
+  body2_025: 'mozgu', // kayan a + k → g: mozak → mozga
 };
 
 /**
@@ -791,6 +815,11 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   health2_007: 'ožiljka', // kayan a: bez ožiljka
   travel2_026: 'boravka', // kayan a (30 Kasım): tokom boravka
   travel2_027: 'turizma', // kayan a: razvoj turizma
+  body2_010: 'potiljka', // kayan a (2 Aralık): udarac u predelu potiljka
+  body2_012: 'lakta', // kayan a: bol od lakta
+  body2_016: 'nokta', // kayan a: bez nokta
+  body2_019: 'pupka', // kayan a: ispod pupka
+  body2_025: 'mozga', // kayan a + k → g: bez mozga
 };
 
 /**
@@ -897,6 +926,12 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   health2_025: 'košću', // tek heceli dişil: -ju, st + j → šć (vest → vešću gibi)
   travel2_026: 'boravkom', // kayan a (30 Kasım)
   travel2_027: 'turizmom', // kayan a
+  body2_010: 'potiljkom', // kayan a (2 Aralık)
+  body2_012: 'laktom', // kayan a
+  body2_016: 'noktom', // kayan a
+  body2_019: 'pupkom', // kayan a
+  body2_025: 'mozgom', // kayan a + k → g
+  body2_027: 'grudima', // çoğul-only dişil: -ima (stvarima gibi)
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -927,6 +962,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_CULTURE.has(wordId) ||
     NOUN_IDS_IN_HEALTH2.has(wordId) ||
     NOUN_IDS_IN_TRAVEL2.has(wordId) ||
+    NOUN_IDS_IN_BODY2.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

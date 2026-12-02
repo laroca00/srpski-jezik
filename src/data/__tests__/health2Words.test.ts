@@ -34,7 +34,8 @@ const DROPPED_SYNONYMS: Record<string, string> = {
 };
 
 /** Biçimi kararsız, çoğul-only ya da anlamı ikili olduğu için alınmayanlar. */
-const DROPPED_UNSETTLED = ['pluća', 'kapi', 'oteći', 'boleti', 'mast', 'otok', 'alergičan', 'kijati', 'izlečiti', 'krvna grupa'];
+// pluća 2 Aralık'ta 65. ünitede (body2) çoğul-only nötr olarak eklendi (leđa gibi); bu listeden çıkarıldı.
+const DROPPED_UNSETTLED = ['kapi', 'oteći', 'boleti', 'mast', 'otok', 'alergičan', 'kijati', 'izlečiti', 'krvna grupa'];
 
 /** Aday listesinde olup zaten sözlükte bulunanlar: ikinci kez eklenmedi. */
 const ALREADY_THERE = ['alergija', 'prehlada', 'kašalj', 'grip', 'upala', 'rana', 'zavoj', 'flaster', 'tableta', 'sirup', 'pregled', 'bol', 'glavobolja', 'mučnina', 'groznica', 'pacijent', 'zubar', 'bolovanje', 'lek', 'bolnica', 'apoteka', 'temperatura', 'bolest', 'zdravlje', 'ordinacija', 'čekaonica', 'lekar', 'toplomer', 'povreda'];

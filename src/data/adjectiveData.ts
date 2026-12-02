@@ -324,6 +324,13 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   // 28 Kasım: sport. Aktivan huy gibi çocuğa da uyar (aktivno dete, aktivan deda); izdržljiv sporcuya ve kardeşe.
   sport_043: WITH_CHILD, // Aktivan
   sport_044: ['sport_005', 'sport_022', 'sport_015', 'family_005', 'family_006'], // Izdržljiv: izdržljiv igrač / sportista / šampion, izdržljiv brat, izdržljiva sestra
+  // 2 Aralık: body2. Görünüş sıfatları kişiye ve beden parçasına; bradat ve ćelav kadına sorulmaz ("bradata majka" çıkmasın), cinsiyet eki için dişil/nötr beden parçası eklendi.
+  body2_034: ['family_003', 'family_009', 'family_013', 'body_001'], // Ćelav: ćelav otac / muž / deda, ćelava glava
+  body2_035: ['body_008', 'family_005', 'family_006', 'family_011'], // Kovrdžav: kovrdžava kosa, kovrdžav brat, kovrdžava sestra, kovrdžavo dete
+  body2_036: ['wellbeing_022', 'life_027', 'life_028', 'family_011'], // Pegav: pegavo lice, pegava devojka, pegav momak, pegavo dete
+  // Bradat yalnız erkeğe ve yüze uyar; dişil isim yok, tek cinsle sıfat eki sınanamaz (Slavan gibi): sorulmaz.
+  body2_037: [], // Bradat
+  body2_038: ['body2_001', 'body_002', 'body_003', 'life_028'], // Mišićav: mišićavo telo, mišićava ruka / noga, mišićav momak
 };
 
 /** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
@@ -785,6 +792,12 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   travel2_041: { kind: 'thing' }, // Putni
   travel2_042: { kind: 'thing' }, // Planinski
   travel2_043: { kind: 'thing' }, // Primorski
+  // 2 Aralık: body2. Beşi de kuralla (ćelava, kovrdžava, pegava, bradata, mišićava); isim listeleri elle (PERSON_NOUNS).
+  body2_034: { kind: 'person' }, // Ćelav
+  body2_035: { kind: 'person' }, // Kovrdžav
+  body2_036: { kind: 'person' }, // Pegav
+  body2_037: { kind: 'person' }, // Bradat
+  body2_038: { kind: 'person' }, // Mišićav
 };
 
 export function isAdjective(wordId: string): boolean {

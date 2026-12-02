@@ -712,6 +712,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Seyahat acentesi, paket tur, rezervasyon ve iptal; bavul hazırlamak, pasaport kontrolü, feribot, gemi turu; resepsiyon, konaklama, kamp, uyku tulumu; rehber, kale, manastır, görülecek yerler; doğa yürüyüşü, pusula, plaj şemsiyesi, şezlong, mayo',
     description_en: 'Travel agencies, package holidays, booking and cancelling; packing, passport control, ferries, cruises; reception, overnight stays, camping, sleeping bags; guides, fortresses, monasteries, sights; hiking, compasses, parasols, sunbeds, swimsuits',
   },
+  {
+    // 2 Aralık (sahibin isteği): insan vücudu bütünüyle; yüz, kol ve el, gövde ve bacak, iç organlar, görünüş. Temel vücut kelimeleri (glava, ruka, oko, lice, rame, koleno…) body ve wellbeing'de zaten var.
+    id: 'body2',
+    name_sr: 'Ljudsko Telo',
+    name_tr: 'İnsan Vücudu',
+    name_en: 'The Human Body',
+    icon: 'body-outline',
+    color: '#8C4A3C',
+    wordCount: 41,
+    description_tr: 'Yüz: kaş, kirpik, alın, yanak, sakal, dudak, çene, şakak, ense; kol ve el: dirsek, bilek, avuç içi, yumruk, başparmak, tırnak; gövde ve bacak: göğüs, bel, kalça, göbek deliği, uyluk, ayak bileği, topuk, ayak parmağı; iç: beyin, akciğerler, kaburga, damar; esnemek, el sallamak, göz kırpmak; kel, kıvırcık, çilli, sakallı, kaslı',
+    description_en: 'The face: eyebrows, eyelashes, forehead, cheeks, beard, lips, jaw, temples, back of the head; arms and hands: elbows, wrists, palms, fists, thumbs, nails; trunk and legs: chest, waist, hips, belly button, thighs, ankles, heels, toes; inside: brain, lungs, ribs, veins; to yawn, to wave, to blink; bald, curly, freckled, bearded, muscular',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

@@ -60,7 +60,8 @@ export type VocabularyCategoryId =
   | 'internet'
   | 'culture'
   | 'health2'
-  | 'travel2';
+  | 'travel2'
+  | 'body2';
 
 /**
  * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler

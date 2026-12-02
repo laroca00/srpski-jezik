@@ -396,6 +396,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   travel2_016: 'vagon', travel2_017: 'kanjon', travel2_018: 'vikendicu', travel2_019: 'valutu', travel2_020: 'navigaciju',
   travel2_021: 'planinara', travel2_022: 'suncobran', travel2_023: 'ležaljku', travel2_024: 'noćenje', travel2_025: 'kompas',
   travel2_026: 'boravak', travel2_027: 'turizam', travel2_028: 'vidikovac',
+  // 2 Aralık: body2, 65. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi cansız: eril isimler akuzatifte değişmez (lakat, palac, mozak); pluća ve grudi çoğul-only, yalınla aynı.
+  body2_001: 'telo', body2_002: 'obrvu', body2_003: 'trepavicu', body2_004: 'čelo', body2_005: 'obraz',
+  body2_006: 'bradu', body2_007: 'usnu', body2_008: 'vilicu', body2_009: 'slepoočnicu', body2_010: 'potiljak',
+  body2_011: 'lobanju', body2_012: 'lakat', body2_013: 'dlan', body2_014: 'pesnicu', body2_015: 'palac',
+  body2_016: 'nokat', body2_017: 'struk', body2_018: 'kuk', body2_019: 'pupak', body2_020: 'pazuh',
+  body2_021: 'butinu', body2_022: 'petu', body2_023: 'stopalo', body2_024: 'rebro', body2_025: 'mozak',
+  body2_026: 'pluća', body2_027: 'grudi', body2_028: 'venu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

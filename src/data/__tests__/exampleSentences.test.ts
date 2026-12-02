@@ -119,6 +119,7 @@ const STEM_NOT_IN_EXAMPLE = new Set([
   "cooking_023", // peći → peče (29 Kasım)
   "shopping2_028", // upakovati → upakujete (29 Kasım)
   "travel2_030", "travel2_031", "travel2_034", // otkazati → otkažem, spakovati → spakujem, kampovati → kampujemo (30 Kasım)
+  "body2_030", "body2_032", // mahati → mašu, treptati → trepće (2 Aralık)
   // isim ve sıfatlar: kayan a, ses değişimi, düzensiz çoğul
   "adjectives_023", "body_004", "animals_001", "qualities_006", "qualities_037", "journeys_026", "furniture_042",
   "household_024",
