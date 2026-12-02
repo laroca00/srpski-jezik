@@ -20,6 +20,19 @@ const LEGACY_KILIM_IDS = [
   'star-wine',
   'checker-slate',
 ];
+// 3 Aralık (C2): on yeni karakter, listenin sonuna, bu sırayla.
+const NEW_PIXEL_IDS = [
+  'px-footballer',
+  'px-trubac',
+  'px-teacher',
+  'px-guslar',
+  'px-kolo',
+  'px-basketball',
+  'px-painter',
+  'px-doctor',
+  'px-village-girl',
+  'px-street-cat',
+];
 const GROUND_TONES = ['emerald', 'brass', 'clay', 'slate', 'wine', 'ink'];
 
 describe('piksel karakterler', () => {
@@ -56,6 +69,19 @@ describe('piksel karakterler', () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^px-[a-z0-9-]+$/);
     expect(ids.slice(0, ORIGINAL_PIXEL_IDS.length)).toEqual(ORIGINAL_PIXEL_IDS);
+    expect(ids).toEqual([...ORIGINAL_PIXEL_IDS, ...NEW_PIXEL_IDS]);
+  });
+
+  it('aynı zemin tonu yan yana gelmez; koyu (ink) zemin yok, siyah dış hat kaybolur', () => {
+    PIXEL_AVATARS.forEach((avatar, index) => {
+      expect(avatar.ground).not.toBe('ink');
+      if (index > 0) expect({ id: avatar.id, same: avatar.ground === PIXEL_AVATARS[index - 1].ground }).toEqual({ id: avatar.id, same: false });
+    });
+  });
+
+  it('ten tonları çeşitli: en az dört ayrı ten rengi', () => {
+    const skins = new Set(PIXEL_AVATARS.filter((avatar) => avatar.rows.join('').includes('s')).map((avatar) => avatar.palette.s));
+    expect(skins.size).toBeGreaterThanOrEqual(4);
   });
 
   it('iki dilde ad, boş değil; zemin tonu bilinen bir ton', () => {

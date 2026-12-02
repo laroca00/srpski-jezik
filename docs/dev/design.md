@@ -177,6 +177,10 @@ Sahibin isteğiyle Dersler kökü, verdiği referans görseldeki (koyu temalı d
 - Yol ALTTAN başlar (ters `FlatList`): 1. ünite ve ilk ders en altta, öğrenci yukarı kaydırarak ilerler; ünite ayracı ünitenin altında. Şerit, ekranın yarısından fazlasını kaplayan üniteyi gösterir (`itemVisiblePercentThreshold` 55).
 - Sahip referanstan sapma istemedi: bu ekranın zemini referanstaki mavimsi koyu gri (`colors.path.*`, yalnızca bu ekran), şeritte beyaz yazı ve BÜYÜK HARFLİ "BÖLÜM 1, ÜNİTE 1" (`toUpper`; CLAUDE.md'deki büyük harf yasağının sahibin açık isteğiyle tek istisnası).
 
+## Piksel karakterler: 18 karakter (3 Aralık)
+
+2 Aralık'taki sekiz karakterin diliyle on yeni karakter (Aralık kuyruğu C2): futbolcu, trompetçi (trubač; "müzisyen" örneği Sırp bağlamında Guča trompetçisi olarak çizildi), öğretmen, guslar, kolo oyuncusu, basketbolcu, ressam, doktor, maramalı köy kızı, siyah-beyaz sokak kedisi. Kurallar `pixelAvatars.test.ts`'te: 16 × 16, palet eksiksiz, kimlikler kalıcı ve sona eklenir, aynı zemin tonu yan yana gelmez, `ink` zemin yok (siyah dış hat kaybolur), en az dört ayrı ten tonu. Kulüp ya da takım arması çizilmez (futbolcu forması düz kırmızı-beyaz şerit). Seçici (`ProfileSection`) satır kırdığı için ızgara düzeni değişmedi; 19 seçenek.
+
 ## Koyu tema: mavimsi koyu gri (2 Aralık)
 
 Sahibin isteğiyle Dersler yolunun zemini bütün uygulamaya yayıldı: `darkPalette.ink` #131F24, kart #1A2A31, chip #22313A, ayırıcı #2C3B42, güçlü kenarlık #3C4D55, eşik #2A3A42; metin #F4F7F8 / #A3B1B8. Cam ve örtü tonları da aynı aileye çekildi. 28 Kasım'daki tam nötr siyah rampanın yerine geçti; marka yeşili ve kilim vurgu renkleri değişmedi. Koyu tema satırının açıklaması "siyah" yerine "koyu görünüm".
