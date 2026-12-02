@@ -991,7 +991,12 @@ export const tr = {
     pathDivider: (order: number, title: string) => `Ünite ${order}: ${title}`,
     pathBannerLabel: (part: number, order: number) => `Bölüm ${part}, Ünite ${order}`,
     courseA11y: 'Sırpça kursu',
-    statsA11y: (streak: number, xp: number, hearts: number) => `${streak} günlük seri, ${xp} XP, ${hearts} can`,
+    streakA11y: (streak: number) => `${streak} günlük seri. Seri ekranını aç`,
+    xpA11y: (xp: number) => `${xp} XP. İlerleme panelini aç`,
+    heartsA11y: (hearts: number) => `${hearts} can. Can durumunu aç`,
+    heartsTitle: 'Canlar',
+    heartsRule: (hours: number) =>
+      `Derste ve quizde her yanlış cevap 1 can götürür. Eksik can ${hours} saatte bir dolar; pratik oturumunu bitirmek de can kazandırır.`,
     completed: (done: number, total: number) => `${done} / ${total} ders tamamlandı`,
     nextLessonA11y: (title: string) => `Sıradaki ders: ${title}`,
     nextLesson: 'Sıradaki ders',

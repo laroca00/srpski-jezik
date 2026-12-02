@@ -977,7 +977,12 @@ export const en: Messages = {
     pathDivider: (order: number, title: string) => `Unit ${order}: ${title}`,
     pathBannerLabel: (part: number, order: number) => `Section ${part}, Unit ${order}`,
     courseA11y: 'Serbian course',
-    statsA11y: (streak: number, xp: number, hearts: number) => `${streak} day streak, ${xp} XP, ${hearts} hearts`,
+    streakA11y: (streak: number) => `${streak} day streak. Open the streak screen`,
+    xpA11y: (xp: number) => `${xp} XP. Open the progress panel`,
+    heartsA11y: (hearts: number) => `${hearts} hearts. Open heart status`,
+    heartsTitle: 'Hearts',
+    heartsRule: (hours: number) =>
+      `In lessons and quizzes each wrong answer costs 1 heart. A missing heart refills every ${hours} hours; finishing a practice session also earns a heart.`,
     completed: (done: number, total: number) => `${done} / ${total} lessons completed`,
     nextLessonA11y: (title: string) => `Next lesson: ${title}`,
     nextLesson: 'Next lesson',
