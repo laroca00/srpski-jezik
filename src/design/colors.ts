@@ -150,6 +150,19 @@ function buildColors(palette: Palette, isDark: boolean) {
       glass: isDark ? 'rgba(23, 23, 23, 0.6)' : 'rgba(255, 255, 255, 0.6)',
       focus: palette.emerald600,
     },
+    /**
+     * Dersler yolu (2 Aralık, sahibin referansıyla birebir): koyu temada mavimsi
+     * koyu gri zemin ve ona uyan kilitli durak / çizgi tonları; şerit üstünde
+     * beyaz yazı (iki temada da). Yalnızca UnitsScreen ve components/path.
+     */
+    path: {
+      background: isDark ? '#131F24' : lightNeutral,
+      locked: isDark ? '#37464F' : palette.stone300,
+      lockedLedge: isDark ? '#2A363C' : palette.stone400,
+      lockedIcon: isDark ? '#52656D' : palette.stone600,
+      muted: isDark ? '#8A9AA3' : palette.stone600,
+      onBanner: palette.white,
+    },
     overlay: {
       glass: isDark ? 'rgba(10, 10, 10, 0.55)' : 'rgba(243, 244, 247, 0.55)',
       scrim: isDark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(20, 23, 43, 0.5)',

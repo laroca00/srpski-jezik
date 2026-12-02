@@ -16,18 +16,20 @@ import { useLessons } from '@hooks/useLessons';
 import { identityTone } from '@design/identity';
 import { spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
-import { localized } from '@utils/localize';
+import { localized, toUpper } from '@utils/localize';
 import type { UnitState } from '@/types/lesson';
 
 /** Kilitli durağın balonu bu kadar açık kalır. */
 const HINT_MS = 2400;
-const VIEWABILITY = { itemVisiblePercentThreshold: 20 };
+/** Şerit, ekranın büyük kısmını kaplayan üniteyi göstersin: yarısı görünmeyen ünite sayılmaz. */
+const VIEWABILITY = { itemVisiblePercentThreshold: 55 };
 
 /**
  * Dersler kökü (2 Aralık, sahibin referansıyla birebir düzen): üstte durum
  * çubuğu (kurs rozeti = araçlar, seri, XP, can) ve görünen ünitenin sabit
  * şeridi; altında bütün ünitelerin durakları tek sanal listede, üniteler
- * arasında başlıklı ayraç. Açılışta sıradaki dersin ünitesine iner.
+ * arasında başlıklı ayraç. Yol ALTTAN başlar (ters liste: 1. ünite dipte),
+ * öğrenci yukarı kaydırarak ilerler; açılışta sıradaki dersin ünitesine gider.
  */
 export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
   const styles = useThemedStyles(createStyles);
@@ -63,11 +65,11 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
     return () => clearTimeout(id);
   }, [hintLessonId]);
 
-  // Sabit şerit, listede en üstte görünen üniteyi gösterir.
+  // Sabit şerit, ekranın üstünde görünen üniteyi gösterir: ters listede bu, görünenlerin en büyük sırası.
   // Kimliği sabit (bağımlılık yok): FlatList bu prop'un değişmesine izin vermiyor.
   const onViewableItemsChanged = useCallback(({ viewableItems }: { viewableItems: ViewToken[] }) => {
-    const first = viewableItems.find((item) => item.index !== null);
-    if (first?.index !== undefined && first.index !== null) setVisibleIndex(first.index);
+    const indexes = viewableItems.map((item) => item.index).filter((index): index is number => index !== null);
+    if (indexes.length > 0) setVisibleIndex(Math.max(...indexes));
   }, []);
 
   const openLesson = useCallback((lessonId: string) => navigation.navigate('LessonDetail', { lessonId }), [navigation]);
@@ -98,7 +100,7 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
         {shown && (
           <View style={styles.banner}>
             <UnitBanner
-              label={copy.pathBannerLabel(shown.unit.level === 'A2' ? 2 : 1, shown.unit.order)}
+              label={toUpper(copy.pathBannerLabel(shown.unit.level === 'A2' ? 2 : 1, shown.unit.order), language)}
               title={shownTitle}
               tone={identityTone(colors, shown.unit.order - 1)}
               guideLabel={copy.pathGuideA11y(shownTitle)}
@@ -122,6 +124,7 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
             onLockedPress={showLockedHint}
           />
         )}
+        inverted
         extraData={hintLessonId}
         onScroll={onScroll}
         scrollEventThrottle={16}
@@ -132,7 +135,8 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
         onScrollToIndexFailed={({ index, averageItemLength }) =>
           listRef.current?.scrollToOffset({ offset: index * averageItemLength, animated: false })
         }
-        contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.xl }]}
+        // Ters listede dolgular yer değiştirir: paddingTop ekranın dibinde (sekme çubuğunun altı).
+        contentContainerStyle={[styles.content, { paddingTop: tabBarHeight + spacing.xl }]}
         showsVerticalScrollIndicator={false}
       />
 
@@ -143,10 +147,10 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
 
 function createStyles(colors: Colors) {
   return {
-    container: { flex: 1, backgroundColor: colors.background.primary },
+    container: { flex: 1, backgroundColor: colors.path.background },
     center: { alignItems: 'center' as const, justifyContent: 'center' as const },
-    top: { paddingHorizontal: spacing.md, paddingTop: spacing.xs, paddingBottom: spacing.sm, backgroundColor: colors.background.primary },
+    top: { paddingHorizontal: spacing.md, paddingTop: spacing.xs, paddingBottom: spacing.sm, backgroundColor: colors.path.background },
     banner: { marginTop: spacing.sm },
-    content: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+    content: { paddingHorizontal: spacing.md, paddingBottom: spacing.lg },
   };
 }

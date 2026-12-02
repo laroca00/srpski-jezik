@@ -53,12 +53,12 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
   const locked = state === 'locked';
   const current = state === 'current';
   const isMedallion = kind === 'review';
-  const face = locked ? colors.border.strong : tone;
-  const ledge = locked ? ledgeOf(colors.border.strong, 0.35) : ledgeOf(tone);
+  const face = locked ? colors.path.locked : tone;
+  const ledge = locked ? colors.path.lockedLedge : ledgeOf(tone);
 
   return (
     <View style={styles.slot}>
-      {current && <View style={[styles.ring, { borderColor: colors.border.default }]} pointerEvents="none" />}
+      {current && <View style={[styles.ring, { borderColor: colors.path.locked }]} pointerEvents="none" />}
 
       {callout ? (
         <View style={styles.callout} pointerEvents="none">
@@ -72,7 +72,7 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
       {isMedallion ? (
         <LedgePressable
           onPress={onPress}
-          faceColor={colors.background.primary}
+          faceColor={colors.path.background}
           ledgeColor="transparent"
           borderRadius={NODE_SIZE / 2}
           depth={0}
@@ -97,7 +97,7 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
           <Ionicons
             name={state === 'done' ? 'checkmark-sharp' : KIND_ICON[kind]}
             size={30}
-            color={locked ? colors.text.placeholder : colors.text.onAccent}
+            color={locked ? colors.path.lockedIcon : colors.path.onBanner}
           />
         </LedgePressable>
       )}
@@ -130,8 +130,8 @@ function createStyles(colors: Colors) {
       paddingVertical: spacing.sm,
       borderRadius: radius.md,
       borderWidth: 2,
-      borderColor: colors.border.default,
-      backgroundColor: colors.background.primary,
+      borderColor: colors.path.locked,
+      backgroundColor: colors.path.background,
     },
     calloutText: { fontFamily: fontFamily.bold, fontSize: fontSize.caption },
     // Aşağı bakan küçük üçgen: döndürülmüş kare, kutunun kenarıyla aynı çizgi.
@@ -139,10 +139,10 @@ function createStyles(colors: Colors) {
       width: 12,
       height: 12,
       marginTop: -7,
-      backgroundColor: colors.background.primary,
+      backgroundColor: colors.path.background,
       borderRightWidth: 2,
       borderBottomWidth: 2,
-      borderColor: colors.border.default,
+      borderColor: colors.path.locked,
       transform: [{ rotate: '45deg' }],
     },
     hint: {

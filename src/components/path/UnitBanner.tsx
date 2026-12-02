@@ -45,7 +45,7 @@ export function UnitBanner({ label, title, tone, guideLabel, onOpenGuide }: Unit
         accessibilityLabel={guideLabel}
         style={({ pressed }) => [styles.guide, pressed && styles.pressed]}
       >
-        <Ionicons name="reader-outline" size={24} color={colors.text.onAccent} />
+        <Ionicons name="reader-outline" size={24} color={colors.path.onBanner} />
       </Pressable>
     </View>
   );
@@ -61,8 +61,8 @@ function createStyles(colors: Colors) {
       overflow: 'hidden' as const,
     },
     text: { flexShrink: 1, flexGrow: 1, paddingVertical: spacing.md, paddingLeft: spacing.md },
-    label: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, color: colors.text.onAccent, opacity: 0.8 },
-    title: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.text.onAccent, marginTop: 2 },
+    label: { fontFamily: fontFamily.bold, fontSize: fontSize.micro, color: colors.path.onBanner, opacity: 0.85, letterSpacing: 0.4 },
+    title: { fontFamily: fontFamily.bold, fontSize: fontSize.body, color: colors.path.onBanner, marginTop: 2 },
     separator: { width: 2 },
     guide: { width: minTouchSize + spacing.md, alignItems: 'center' as const, justifyContent: 'center' as const },
     pressed: { opacity: 0.7 },

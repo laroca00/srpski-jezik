@@ -171,4 +171,5 @@ Sahibin isteğiyle Dersler kökü, verdiği referans görseldeki (koyu temalı d
 - Altında sabit ünite şeridi (`UnitBanner`): görünen ünitenin "Bölüm N, Ünite M" etiketi ve adı, ince ayraçla ayrılmış defter düğmesi (ünite sayfası). Referanstaki büyük harfli etiket CLAUDE.md gereği normal yazımla.
 - Düz zemin; üniteler arası iki yanı çizgili başlık. Duraklar 66 px, kalın alt eşikli (`LedgePressable`), 8 duraklık dalgayla (`utils/lessonPath.ts`). Bitmiş tikli ünite renginde, sıradaki gri halkalı + üstünde "Başla" baloncuğu, kilitli gri + ders türü ikonu; kilitliye basınca balon.
 - Sandık yerine kilim madalyonu (tekrar dersi), baykuş yerine öğrencinin seçtiği kilim avatarı (sıradaki durağın yanında, komşu durağın karşı tarafında).
-- Referanstan bilinçli farklar: zemin bizim koyu nötrümüz (referans mavimsi gri), dolu renk üstündeki yazı `text.onAccent` (koyu temada koyu).
+- Yol ALTTAN başlar (ters `FlatList`): 1. ünite ve ilk ders en altta, öğrenci yukarı kaydırarak ilerler; ünite ayracı ünitenin altında. Şerit, ekranın yarısından fazlasını kaplayan üniteyi gösterir (`itemVisiblePercentThreshold` 55).
+- Sahip referanstan sapma istemedi: bu ekranın zemini referanstaki mavimsi koyu gri (`colors.path.*`, yalnızca bu ekran), şeritte beyaz yazı ve BÜYÜK HARFLİ "BÖLÜM 1, ÜNİTE 1" (`toUpper`; CLAUDE.md'deki büyük harf yasağının sahibin açık isteğiyle tek istisnası).

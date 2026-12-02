@@ -31,8 +31,9 @@ interface UnitPathProps {
 
 /**
  * Bir ünitenin yol parçası (referans: koyu temalı ders yolu, birebir düzen).
- * Düz zemin; üniteler arasında iki yanı çizgili başlık; duraklar ortadan
- * dalgalanarak iner; sıradaki durağın karşı tarafında öğrencinin avatarı.
+ * Yol ALTTAN başlar: ünitenin ilk dersi en altta, sonrakiler yukarıda (liste
+ * ters çevrili, 1. ünite ekranın dibinde). Üniteler arasında iki yanı çizgili
+ * başlık ünitenin altında durur; sıradaki durağın yanında öğrencinin avatarı.
  * Ünitenin şeridi ekranın üstünde sabit (UnitsScreen).
  */
 function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLesson, onLockedPress }: UnitPathProps) {
@@ -43,7 +44,12 @@ function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLe
   const tone = identityTone(colors, unit.order - 1);
   const unitTitle = localized(unit, 'title', language);
   const currentIndex = lessons.findIndex((state) => state.lesson.id === nextLessonId);
-  const topPad = currentIndex === 0 ? CALLOUT_PAD : spacing.sm;
+  // Görsel sıra ters: dersin yeri (n-1-index). En üstteki durak sıradaki dersse baloncuğa yer aç.
+  const last = lessons.length - 1;
+  const rowOf = (index: number) => last - index;
+  // Sıradaki durağın üstünde baloncuğa yer: o durak ve altındakiler CALLOUT_PAD kadar aşağı iner.
+  const currentRow = currentIndex >= 0 ? rowOf(currentIndex) : -1;
+  const yOf = (row: number) => spacing.sm + row * ROW + (currentRow >= 0 && row >= currentRow ? CALLOUT_PAD : 0);
   const initial = profile.name.trim() ? toUpper(profile.name.trim().slice(0, 1), profile.language) : '';
   // Avatar sıradaki durağın karşı tarafında, bir satır aşağıda: yolun boş kalan yerinde.
   const mascotIndex = currentIndex >= 0 ? Math.min(currentIndex + 1, lessons.length - 1) : -1;
@@ -52,21 +58,12 @@ function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLe
 
   return (
     <View>
-      {!isFirst && (
-        <View style={styles.divider} accessibilityRole="header">
-          <View style={styles.line} />
-          <Text style={styles.dividerText} numberOfLines={1}>
-            {t.units.pathDivider(unit.order, unitTitle)}
-          </Text>
-          <View style={styles.line} />
-        </View>
-      )}
 
-      <View style={{ height: topPad + lessons.length * ROW }}>
+      <View style={{ height: spacing.sm + lessons.length * ROW + (currentRow >= 0 ? CALLOUT_PAD : 0) }}>
         {mascotIndex >= 0 && (
           <View
             pointerEvents="none"
-            style={[styles.mascot, { top: topPad + mascotIndex * ROW + (SLOT - MASCOT) / 2, transform: [{ translateX: mascotSide * AMPLITUDE * 1.5 }] }]}
+            style={[styles.mascot, { top: yOf(rowOf(mascotIndex)) + (SLOT - MASCOT) / 2, transform: [{ translateX: mascotSide * AMPLITUDE * 1.5 }] }]}
           >
             <KilimAvatar avatarId={profile.avatar} initial={initial} size={MASCOT} />
           </View>
@@ -76,7 +73,7 @@ function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLe
           const nodeState = pathNodeState(state, nextLessonId);
           const title = localized(state.lesson, 'title', language);
           return (
-            <View key={state.lesson.id} style={[styles.row, { top: topPad + index * ROW, transform: [{ translateX: pathOffset(index, unit.order) * AMPLITUDE }] }]}>
+            <View key={state.lesson.id} style={[styles.row, { top: yOf(rowOf(index)), transform: [{ translateX: pathOffset(index, unit.order) * AMPLITUDE }] }]}>
               <PathNode
                 kind={state.lesson.kind}
                 state={nodeState}
@@ -91,6 +88,15 @@ function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLe
           );
         })}
       </View>
+      {!isFirst && (
+        <View style={styles.divider} accessibilityRole="header">
+          <View style={styles.line} />
+          <Text style={styles.dividerText} numberOfLines={1}>
+            {t.units.pathDivider(unit.order, unitTitle)}
+          </Text>
+          <View style={styles.line} />
+        </View>
+      )}
     </View>
   );
 }
@@ -106,8 +112,8 @@ function createStyles(colors: Colors) {
       marginTop: spacing.xl,
       marginBottom: spacing.xl,
     },
-    line: { flexGrow: 1, flexShrink: 1, height: 2, backgroundColor: colors.border.default },
-    dividerText: { flexShrink: 1, fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary },
+    line: { flexGrow: 1, flexShrink: 1, height: 2, backgroundColor: colors.path.locked },
+    dividerText: { flexShrink: 1, fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.path.muted },
     row: { position: 'absolute' as const, left: 0, right: 0, alignItems: 'center' as const },
     mascot: { position: 'absolute' as const, left: 0, right: 0, alignItems: 'center' as const },
   };
