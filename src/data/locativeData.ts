@@ -38,6 +38,8 @@ export const NA_PLACE_IDS = new Set([
   'errands_002', // Šalter
   'errands_009', // Blagajna
   'directions_014', // Stajalište: na stajalištu (stanica gibi, 26 Kasım)
+  'sport_009', // Teren: na terenu, idem na teren (açık alan, 28 Kasım)
+  'celebrations_006', // Vašar: na vašaru, idem na vašar (etkinlik, 29 Kasım)
 ]);
 
 export type LocativePreposition = 'u' | 'na';
@@ -71,6 +73,22 @@ export const SITUATION_PLACE_IDS = new Set([
   ...['001', '002', '009', '018', '025', '029'].map((n) => `errands_${n}`),
   // 46. ünite (26 Kasım): u naselju, u predgrađu, na stajalištu.
   ...['012', '013', '014'].map((n) => `directions_${n}`),
+  // 49. ünite (28 Kasım): u menzi, u amfiteatru, u čitaonici, u gimnaziji (hepsi "u").
+  ...['006', '007', '016', '021'].map((n) => `education_${n}`),
+  // 52. ünite (28 Kasım): na terenu ("na" alır, NA_PLACE_IDS).
+  'sport_009',
+  // 53. ünite (28 Kasım): u elektrani ("u").
+  'environment_014',
+  // 54. ünite (29 Kasım): na vašaru ("na", NA_PLACE_IDS) ve u džamiji ("u").
+  'celebrations_006',
+  'celebrations_019',
+  // 60. ünite (29 Kasım): dükkânlar, hepsi "u": u drogeriji, u zlatari, u optici, u ribarnici, u piljarnici. štand ve pult dışarıda ("Ja sam na štandu" tuhaf).
+  ...['020', '021', '022', '023', '025'].map((n) => `shopping2_${n}`),
+  // 62. ünite (30 Kasım): u galeriji, u operi (ikisi de "u"). scena ("na sceni") dışarıda: yer değil, sahnenin kendisi.
+  'culture_007',
+  'culture_012',
+  // 64. ünite (30 Kasım): u manastiru, u tvrđavi, u vikendici (hepsi "u"). vidikovac ("na vidikovcu"), kanjon ve inostranstvo dışarıda.
+  ...['011', '010', '018'].map((n) => `travel2_${n}`),
 ]);
 
 /** Meslek → iş yeri ("Pekar radi u pekari"). Anahtar ve değer kelime kimliğidir. */

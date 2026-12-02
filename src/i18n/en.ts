@@ -346,6 +346,7 @@ export const en: Messages = {
     timedMatch: 'Speed Match',
     weakWords: 'Weak Words',
     present: 'Present tense',
+    skillDrill: (topic: string, skill: string) => `${topic} · ${skill}`,
   },
 
   hearts: {
@@ -842,6 +843,19 @@ export const en: Messages = {
     practiceMistakes: 'Practice your mistakes',
     timesConfused: (count: number) => `${count}×`,
     detailedStats: 'Detailed statistics',
+    masteryTitle: 'Topic mastery',
+    masteryMeta: 'Best exam score',
+    percent: (value: number) => `${value}%`,
+    masteryEmpty: 'When you take a grammar topic exam, your best score shows up here. Each topic’s exam is on its rule screen.',
+    masteryRowA11y: (topic: string, best: number, mastered: boolean) => `${topic}: best ${best}%${mastered ? ', passed' : ''}`,
+    weakTitle: 'Weak topics',
+    weakBody: 'Topics whose best score is under 80%. Do a short drill on the skill you miss most, then retake the exam.',
+    weakRow: (best: number, skill: string) => `Best ${best}% · weakest skill: ${skill}`,
+    weakRowNoSkill: (best: number) => `Best ${best}%`,
+    drill: 'Practice',
+    drillA11y: (topic: string, skill: string) => `${topic}, ${skill}: practice`,
+    takeExam: 'Take the exam',
+    takeExamA11y: (topic: string) => `${topic}: take the exam`,
   },
 
   mistakes: {
@@ -885,6 +899,7 @@ export const en: Messages = {
       pronoun: 'Pronouns',
       count: 'Numbers',
       plural: 'Plural',
+      case_agreement: 'Adjectives and pronouns in cases',
       negation: 'Negation and questions',
       reading: 'Reading and listening',
     },
@@ -966,7 +981,7 @@ export const en: Messages = {
     readingTitle: 'Reading',
     readingSubtitle: 'Short stories and everyday dialogues',
     listeningTitle: 'Listening',
-    listeningSubtitle: 'Stories without the text: listen, then answer the questions',
+    listeningSubtitle: 'Stories and dialogues without the text: listen, then answer the questions',
     roleplayTitle: 'Role-play',
     roleplaySubtitle: 'Your turn in the conversation: choose your reply',
     roleplayMeta: (min: number, max: number) => (min === max ? plural(min, 'reply', 'replies') : `${min}-${max} replies`),
@@ -1057,6 +1072,9 @@ export const en: Messages = {
     progress: 'Your progress',
     quizStats: (correct: number, wrong: number) => `In quizzes: ${correct} right · ${wrong} wrong`,
     noQuizStats: 'This word hasn’t come up in a quiz yet.',
+    aspectPartner: 'Aspect partner',
+    aspectHint: 'One verb of the pair describes an ongoing or repeated action, the other an action done once and finished.',
+    openAspectPartner: (serbian: string, meaning: string) => `Aspect partner ${serbian}: ${meaning}. Opens its word page.`,
   },
 
   reading: {
@@ -1083,7 +1101,7 @@ export const en: Messages = {
   },
 
   listening: {
-    hint: 'The text is hidden. Listen to the story, then answer the questions. If you get stuck, repeat a sentence, slow down or show the text.',
+    hint: 'The text is hidden. Listen to the end, then answer the questions. If you get stuck, repeat a sentence, slow down or show the text.',
     sentenceOf: (index: number, total: number) => `Sentence ${index} of ${total}`,
     play: 'Listen',
     pause: 'Stop',
@@ -1092,8 +1110,8 @@ export const en: Messages = {
     slow: 'Slow',
     showText: 'Show the text',
     hideText: 'Hide the text',
-    listenFirst: 'Listen to the whole story first.',
-    notFound: 'This story couldn’t be found.',
+    listenFirst: 'Listen to the whole text first.',
+    notFound: 'This text couldn’t be found.',
   },
 
   roleplay: {
@@ -1115,6 +1133,9 @@ export const en: Messages = {
     back: 'Back to the scenes',
     backToLesson: 'Back to the lesson',
     lessonDone: 'Lesson complete',
+    xpEarned: (xp: number) => `+${xp} XP`,
+    xpA11y: (xp: number, firstTry: number, replies: number) => `You earned ${xp} XP. ${firstTry} of ${replies} replies on the first try.`,
+    xpNote: (firstTry: number, replies: number) => `${firstTry} of ${replies} replies on the first try`,
     notFound: 'This scene couldn’t be found.',
   },
 
@@ -1463,7 +1484,7 @@ export const en: Messages = {
     irregularTitle: 'Trap: irregular forms',
     irregularDescription: 'Genitive plurals that do not follow the rule, to memorise. "Sat" and "mesec" are the ones you will hear most: pet sati, šest meseci.',
     priceTitle: 'Koliko košta? Prices',
-    priceDescription: 'Prices follow the same rule: jedan dinar, dva dinara, sto dinara. Evro is declined as masculine: jedan evro, dva evra, pet evra.',
+    priceDescription: 'Prices follow the same rule: jedan dinar, dva dinara, sto dinara. Evro is declined as masculine: jedan evro, dva evra, pet evra. With big numbers, look at the last two digits too: sto dva dinara, hiljadu dinara (a thousand), dve hiljade dinara.',
     timeTitle: 'Time and duration',
     timeDescription: 'When telling the time the verb agrees with the number too: "su" with 2-4 (Sada su dva sata), "je" otherwise (Sada je pet sati). For a duration, number + noun is enough: Čekam deset minuta.',
   },

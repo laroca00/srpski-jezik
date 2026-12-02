@@ -39,6 +39,34 @@ export function taughtRoutesThrough(unitId: string): Set<GrammarRoute> {
   return routes;
 }
 
+/** Kelimenin ilk geçtiği dersin ALL_LESSONS sırası (tanıtıldığı ders; sonraki tekrarlar değil). */
+let firstLessonIndex: Map<string, number> | null = null;
+function firstLessonOf(wordId: string): number {
+  if (!firstLessonIndex) {
+    const map = new Map<string, number>();
+    ALL_LESSONS.forEach((lesson, index) => lesson.wordIds.forEach((id) => map.has(id) || map.set(id, index)));
+    firstLessonIndex = map;
+  }
+  return firstLessonIndex.get(wordId) ?? -1;
+}
+
+/**
+ * Havuzdaki en geç tanıtılan kelimenin dersine kadar (dahil) dersi gelmiş dilbilgisi
+ * konuları. Karışık quiz ve tekrar, kelimeye bağlı olmayan konuları (zamir, sayı,
+ * olumsuzluk, hâllerde sıfat) yalnızca bunlardan sorar: 3. ünitenin sayılarıyla
+ * yapılan quizde "pet stolova" henüz öğretilmedi. Kelimenin İLK dersi sayılır:
+ * alışveriş kelimeleri 31. ünitenin tekrarında yeniden geçiyor, alışveriş kategori
+ * quizi bu yüzden sayıları açmamalı. Hiçbir derste geçmeyen kelime bir şey açmaz.
+ */
+export function taughtRoutesForWords(wordIds: readonly string[]): Set<GrammarRoute> {
+  const end = wordIds.reduce((latest, id) => Math.max(latest, firstLessonOf(id)), -1);
+  const routes = new Set<GrammarRoute>();
+  ALL_LESSONS.slice(0, end + 1).forEach((lesson) => {
+    if (lesson.kind === 'grammar' && lesson.grammarRoute) routes.add(lesson.grammarRoute);
+  });
+  return routes;
+}
+
 export function unitExamPassed(correct: number, total: number): boolean {
   return total > 0 && Math.round((correct / total) * 100) >= UNIT_EXAM_PASS_PERCENT;
 }

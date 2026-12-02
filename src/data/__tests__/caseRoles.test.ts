@@ -255,3 +255,365 @@ describe('22-27. ünitelerin hâl rolleri', () => {
     }
   });
 });
+
+describe('49. ünitenin (education) hâl rolleri', () => {
+  // Elle: okul yerleri hepsi "u" alır (u menzi, u amfiteatru, u čitaonici, u gimnaziji), köken "iz".
+  const PLACES: Record<string, [string, string]> = {
+    education_006: ['menzi', 'menze'],
+    education_007: ['amfiteatru', 'amfiteatra'],
+    education_016: ['čitaonici', 'čitaonice'],
+    education_021: ['gimnaziji', 'gimnazije'],
+  };
+
+  it('okul yerleri lokativ ve genitiv yer kalıplarına "u" / "iz" ile girer', () => {
+    for (const [id, [locative, genitive]] of Object.entries(PLACES)) {
+      const item = word(id);
+      expect([id, SITUATION_PLACE_IDS.has(id), locativeKind(item), genitiveKind(item), locativePreposition(id), originPreposition(id)]).toEqual([id, true, 'place', 'place', 'u', 'iz']);
+      expect([id, toLocative(item.serbian, noun(id)).toLowerCase(), toGenitive(item.serbian, noun(id)).toLowerCase()]).toEqual([id, locative, genitive]);
+    }
+  });
+
+  it('brucoş kişi, ders kitabı / tebeşir / kalem kutusu eşya, belgeler (indeks, lektira) hâl sorusuna eşya olarak girmez', () => {
+    expect(NEW_PERSON_IDS.has('education_023')).toBe(true);
+    expect(['education_010', 'education_012', 'education_018'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    expect(['education_003', 'education_011'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('50. ünitenin (media) hâl rolleri', () => {
+  it('medya kişileri kişi kalıbına, -lac isimleri elle yazılmış -oca biçimiyle girer', () => {
+    // Elle: Vidim gledaoca, Idem kod slušaoca, Pričam sa čitaocem, Pomažem uredniku.
+    const PEOPLE: Record<string, [string, string, string]> = {
+      media_009: ['voditelja', 'voditeljem', 'voditelju'],
+      media_010: ['gledaoca', 'gledaocem', 'gledaocu'],
+      media_011: ['slušaoca', 'slušaocem', 'slušaocu'],
+      media_012: ['čitaoca', 'čitaocem', 'čitaocu'],
+      media_027: ['urednika', 'urednikom', 'uredniku'],
+    };
+    for (const [id, [genitive, instrumental, dative]] of Object.entries(PEOPLE)) {
+      const item = word(id);
+      expect([id, NEW_PERSON_IDS.has(id)]).toEqual([id, true]);
+      expect([id, toGenitive(item.serbian, noun(id)).toLowerCase(), toInstrumental(item.serbian, noun(id)).toLowerCase(), toDative(item.serbian, noun(id)).toLowerCase()]).toEqual([id, genitive, instrumental, dative]);
+    }
+  });
+
+  it('dergi ve anten eşya; haberler ve yayınlar konu; çoğul-only novine ve soyut istina / tajna hiçbir kalıpta değil', () => {
+    expect(['media_005', 'media_021'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    expect(['media_001', 'media_002', 'media_006', 'media_008', 'media_014', 'media_024', 'media_025', 'media_026', 'media_028', 'media_029'].every((id) => NEW_TOPIC_IDS.has(id))).toBe(true);
+    expect(['media_004', 'media_023', 'media_030'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('51. ünitenin (relationships) hâl rolleri', () => {
+  it('ilişki kişileri kişi kalıbına, kayan a ile girer', () => {
+    // Elle: Vidim svekra, Idem kod kuma, Pričam sa svekrvom, Pomažem partneru.
+    const PEOPLE: Record<string, [string, string, string]> = {
+      relationships_002: ['poznanika', 'poznanikom', 'poznaniku'],
+      relationships_012: ['svedoka', 'svedokom', 'svedoku'],
+      relationships_013: ['kuma', 'kumom', 'kumu'],
+      relationships_015: ['svekrve', 'svekrvom', 'svekrvi'],
+      relationships_016: ['svekra', 'svekrom', 'svekru'],
+      relationships_026: ['partnera', 'partnerom', 'partneru'],
+    };
+    for (const [id, [genitive, instrumental, dative]] of Object.entries(PEOPLE)) {
+      const item = word(id);
+      expect([id, NEW_PERSON_IDS.has(id)]).toEqual([id, true]);
+      expect([id, toGenitive(item.serbian, noun(id)).toLowerCase(), toInstrumental(item.serbian, noun(id)).toLowerCase(), toDative(item.serbian, noun(id)).toLowerCase()]).toEqual([id, genitive, instrumental, dative]);
+    }
+  });
+
+  it('olaylar ve ilişki hâlleri konu; mladoženja, dul / bekâr ve soyut duygular hiçbir kalıpta değil', () => {
+    expect(['relationships_001', 'relationships_003', 'relationships_004', 'relationships_009', 'relationships_010', 'relationships_011', 'relationships_018', 'relationships_020', 'relationships_027', 'relationships_028'].every((id) => NEW_TOPIC_IDS.has(id))).toBe(true);
+    expect(['relationships_014', 'relationships_017', 'relationships_021', 'relationships_022', 'relationships_023', 'relationships_024'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('52. ünitenin (sport) hâl rolleri', () => {
+  it('sporcular kişi kalıbına girer', () => {
+    // Elle: Idem kod trenera, Pričam sa kapitenom, Pomažem igraču.
+    const PEOPLE: Record<string, [string, string, string]> = {
+      sport_005: ['igrača', 'igračem', 'igraču'],
+      sport_006: ['trenera', 'trenerom', 'treneru'],
+      sport_015: ['šampiona', 'šampionom', 'šampionu'],
+      sport_025: ['kapitena', 'kapitenom', 'kapitenu'],
+    };
+    for (const [id, [genitive, instrumental, dative]] of Object.entries(PEOPLE)) {
+      const item = word(id);
+      expect([id, NEW_PERSON_IDS.has(id)]).toEqual([id, true]);
+      expect([id, toGenitive(item.serbian, noun(id)).toLowerCase(), toInstrumental(item.serbian, noun(id)).toLowerCase(), toDative(item.serbian, noun(id)).toLowerCase()]).toEqual([id, genitive, instrumental, dative]);
+    }
+  });
+
+  it('dres ve reket eşya, maç olayları konu, teren "na" ile yer; -a ile eril kişiler ve soyut isimler hiçbir kalıpta değil', () => {
+    expect(['sport_026', 'sport_027'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    expect(['sport_001', 'sport_002', 'sport_003', 'sport_004', 'sport_019', 'sport_020', 'sport_021', 'sport_023'].every((id) => NEW_TOPIC_IDS.has(id))).toBe(true);
+    expect([SITUATION_PLACE_IDS.has('sport_009'), locativePreposition('sport_009')]).toEqual([true, 'na']);
+    expect(['sport_008', 'sport_016', 'sport_017', 'sport_022', 'sport_028'].some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('53. ünitenin (environment) hâl rolleri', () => {
+  it('karton ve tohum eşya, afetler ve çevre konuları konu kalıbına girer', () => {
+    // Elle: Tražim karton, Kupujem seme; Pričamo o zagađenju / o zemljotresu / o požaru.
+    const TOPICS: Record<string, string> = {
+      environment_001: 'zagađenju',
+      environment_008: 'reciklaži',
+      environment_012: 'energiji',
+      environment_016: 'suši',
+      environment_017: 'poplavi',
+      environment_018: 'zemljotresu',
+      environment_019: 'požaru',
+    };
+    expect(['environment_011', 'environment_025'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+    expect(['environment_002', 'environment_006', 'environment_013', 'environment_020'].every((id) => NEW_TOPIC_IDS.has(id))).toBe(true);
+  });
+
+  it('elektrana "u" ile yer; malzemeler, hayvanlar ve soyut isimler hiçbir kalıpta değil', () => {
+    expect([SITUATION_PLACE_IDS.has('environment_014'), locativePreposition('environment_014')]).toEqual([true, 'u']);
+    const outside = ['environment_004', 'environment_009', 'environment_010', 'environment_015', 'environment_023', 'environment_026', 'environment_027', 'environment_028'];
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('54. ünitenin (celebrations) hâl rolleri', () => {
+  it('papaz, gelin, müzisyen kişi; kart, kostüm, yemek ve çalgılar eşya; bayramlar konu', () => {
+    // Elle: Vidim sveštenika / nevestu, Pričam sa muzičarom; Kupujem kostim / harmoniku; Pričamo o Bajramu / o postu.
+    expect(['celebrations_022', 'celebrations_024', 'celebrations_025'].every((id) => NEW_PERSON_IDS.has(id))).toBe(true);
+    expect(['celebrations_001', 'celebrations_002', 'celebrations_007', 'celebrations_010', 'celebrations_011', 'celebrations_021', 'celebrations_027', 'celebrations_028'].every((id) => NEW_THING_IDS.has(id))).toBe(true);
+    const TOPICS: Record<string, string> = {
+      celebrations_003: 'vatrometu',
+      celebrations_004: 'dočeku',
+      celebrations_005: 'karnevalu',
+      celebrations_015: 'imendanu',
+      celebrations_016: 'bajramu',
+      celebrations_017: 'ramazanu',
+      celebrations_018: 'postu',
+    };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('vašar "na", džamija "u" ile yer; melek, sofra, ziyafet ve evde yapılan česnica / badnjak hiçbir kalıpta değil', () => {
+    expect([SITUATION_PLACE_IDS.has('celebrations_006'), locativePreposition('celebrations_006')]).toEqual([true, 'na']);
+    expect([SITUATION_PLACE_IDS.has('celebrations_019'), locativePreposition('celebrations_019')]).toEqual([true, 'u']);
+    const outside = ['celebrations_008', 'celebrations_009', 'celebrations_012', 'celebrations_013', 'celebrations_020', 'celebrations_023'];
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('57. ünitenin (abstract) hâl rolleri', () => {
+  it('soyut kavramlar yalnızca konu: o ideji, o slobodi, o napretku, o riziku', () => {
+    // Elle: Pričamo o ideji / o teoriji / o razlici / o slobodi / o pravdi / o napretku / o riziku.
+    const TOPICS: Record<string, string> = {
+      abstract_001: 'ideji',
+      abstract_009: 'teoriji',
+      abstract_010: 'razlici',
+      abstract_013: 'situaciji',
+      abstract_014: 'sudbini',
+      abstract_018: 'napretku',
+      abstract_020: 'odgovornosti',
+      abstract_021: 'slobodi',
+      abstract_022: 'pravdi',
+      abstract_026: 'uticaju',
+      abstract_027: 'sistemu',
+      abstract_029: 'riziku',
+      abstract_030: 'opasnosti',
+    };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('soyut isimler eşya ya da kişi değil; "o ___" ile tuhaf duran mišljenje, stav, utisak, sumnja, pažnja konu da değil', () => {
+    const all = Array.from({ length: 30 }, (_, index) => `abstract_${String(index + 1).padStart(3, '0')}`);
+    expect(all.some((id) => NEW_THING_IDS.has(id) || NEW_PERSON_IDS.has(id))).toBe(false);
+    expect(['abstract_002', 'abstract_003', 'abstract_004', 'abstract_015', 'abstract_016'].some((id) => NEW_TOPIC_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('59. ünitenin (cooking) hâl rolleri', () => {
+  it('aletler, baharat, sos ve hazır yiyecek eşya: Kupujem varjaču, Nemam kvasca', () => {
+    // Elle: Kupujem varjaču / cediljku / kecelju / gibanicu / pitu; Nemam kvasca / cimeta / senfa / šlaga.
+    const THINGS: Record<string, [accusative: string, genitive: string]> = {
+      cooking_002: ['varjaču', 'varjače'],
+      cooking_003: ['cediljku', 'cediljke'],
+      cooking_005: ['sos', 'sosa'],
+      cooking_006: ['začin', 'začina'],
+      cooking_007: ['peršun', 'peršuna'],
+      cooking_008: ['kecelju', 'kecelje'],
+      cooking_009: ['gibanicu', 'gibanice'],
+      cooking_013: ['mirođiju', 'mirođije'],
+      cooking_014: ['bosiljak', 'bosiljka'],
+      cooking_015: ['cimet', 'cimeta'],
+      cooking_016: ['kvasac', 'kvasca'],
+      cooking_017: ['šlag', 'šlaga'],
+      cooking_019: ['pitu', 'pite'],
+      cooking_020: ['kečap', 'kečapa'],
+      cooking_021: ['senf', 'senfa'],
+      cooking_022: ['majonez', 'majoneza'],
+    };
+    for (const [id, [accusative, genitive]] of Object.entries(THINGS)) {
+      const w = word(id);
+      expect([id, NEW_THING_IDS.has(id), accusativeKind(w), genitiveKind(w)]).toEqual([id, true, 'thing', 'thing']);
+      expect([id, toAccusative(w.serbian, noun(id)).toLowerCase(), toGenitive(w.serbian, noun(id)).toLowerCase()]).toEqual([id, accusative, genitive]);
+    }
+  });
+
+  it('sastojak, testo, kora, kriška, prstohvat ve vanila hiçbir kalıpta değil; ünitede kişi ve konu yok', () => {
+    expect(['cooking_001', 'cooking_004', 'cooking_010', 'cooking_011', 'cooking_012', 'cooking_018'].some((id) => NEW_THING_IDS.has(id))).toBe(false);
+    const all = Array.from({ length: 22 }, (_, index) => `cooking_${String(index + 1).padStart(3, '0')}`);
+    expect(all.some((id) => NEW_PERSON_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('60. ünitenin (shopping2) hâl rolleri', () => {
+  it('kasiyer kişi, dükkânlar "u" ile yer, şikâyet / kampanya / değişim / ödeme / satış konu', () => {
+    // Elle: Pitam kasira, Pričam sa kasirom; Ja sam u zlatari / u optici; Pričamo o reklamaciji / o akciji / o plaćanju.
+    const w = word('shopping2_016');
+    expect([NEW_PERSON_IDS.has('shopping2_016'), toAccusative(w.serbian, noun('shopping2_016')).toLowerCase(), toInstrumental(w.serbian, noun('shopping2_016')).toLowerCase()]).toEqual([true, 'kasira', 'kasirom']);
+    const PLACES: Record<string, string> = {
+      shopping2_020: 'drogeriji',
+      shopping2_021: 'zlatari',
+      shopping2_022: 'optici',
+      shopping2_023: 'ribarnici',
+      shopping2_025: 'piljarnici',
+    };
+    for (const [id, locative] of Object.entries(PLACES)) {
+      expect([id, SITUATION_PLACE_IDS.has(id), locativePreposition(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, 'u', locative]);
+    }
+    const TOPICS: Record<string, string> = {
+      shopping2_001: 'reklamaciji',
+      shopping2_003: 'akciji',
+      shopping2_015: 'zameni',
+      shopping2_017: 'plaćanju',
+      shopping2_019: 'prodaji',
+    };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('kupon, etiketa, uputstvo, ölçüler, štand, pult ve potrošač hiçbir kalıpta değil; ünitede eşya yok', () => {
+    const outside = ['002', '006', '007', '008', '009', '010', '011', '012', '013', '024'].map((n) => `shopping2_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
+    const all = Array.from({ length: 25 }, (_, index) => `shopping2_${String(index + 1).padStart(3, '0')}`);
+    expect(all.some((id) => NEW_THING_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('61. ünitenin (internet) hâl rolleri', () => {
+  it('cihaz ve video oyunu eşya, virüs ve içerik konu', () => {
+    // Elle: Kupujem uređaj / igricu; Pričamo o virusu / o sadržaju.
+    const THINGS: Record<string, string> = { internet_014: 'uređaj', internet_016: 'igricu' };
+    for (const [id, accusative] of Object.entries(THINGS)) {
+      expect([id, NEW_THING_IDS.has(id), toAccusative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative]);
+    }
+    const TOPICS: Record<string, string> = { internet_013: 'virusu', internet_024: 'sadržaju' };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('kişi ve yer yok; hesap, bağlantı, beğeni, veri, kontör hiçbir kalıpta değil', () => {
+    const all = Array.from({ length: 24 }, (_, index) => `internet_${String(index + 1).padStart(3, '0')}`);
+    expect(all.some((id) => NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
+    const outside = ['001', '004', '008', '012', '021'].map((n) => `internet_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('62. ünitenin (culture) hâl rolleri', () => {
+  it('sanatçılar kişi, çalgılar ve kitaplar eşya, sergi ve sanat konu, galeri ve opera yer', () => {
+    // Elle: Idem kod fotografa, Pričam sa rediteljem; Kupujem violinu; Pričamo o izložbi; Ja sam u galeriji / u operi.
+    const PERSONS: Record<string, [string, string]> = {
+      culture_005: ['slikara', 'slikarom'],
+      culture_006: ['pevača', 'pevačem'],
+      culture_009: ['reditelja', 'rediteljem'],
+      culture_035: ['fotografa', 'fotografom'],
+    };
+    for (const [id, [accusative, instrumental]] of Object.entries(PERSONS)) {
+      const w = word(id);
+      expect([id, NEW_PERSON_IDS.has(id), toAccusative(w.serbian, noun(id)).toLowerCase(), toInstrumental(w.serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative, instrumental]);
+    }
+    const THINGS: Record<string, string> = { culture_016: 'roman', culture_021: 'klavir', culture_022: 'violinu', culture_023: 'bubanj', culture_034: 'strip' };
+    for (const [id, accusative] of Object.entries(THINGS)) {
+      expect([id, NEW_THING_IDS.has(id), toAccusative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative]);
+    }
+    const TOPICS: Record<string, string> = { culture_001: 'izložbi', culture_002: 'predstavi', culture_004: 'umetnosti', culture_025: 'premijeri', culture_032: 'poeziji', culture_036: 'arhitekturi' };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+    const PLACES: Record<string, string> = { culture_007: 'galeriji', culture_012: 'operi' };
+    for (const [id, locative] of Object.entries(PLACES)) {
+      expect([id, SITUATION_PLACE_IDS.has(id), locativePreposition(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, 'u', locative]);
+    }
+  });
+
+  it('scena, publika, aplauz, talenat, lik, proba hiçbir kalıpta değil', () => {
+    const outside = ['008', '010', '011', '026', '030', '031'].map((n) => `culture_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('63. ünitenin (health2) hâl rolleri', () => {
+  it('cerrah, uzman doktor ve hasta bakıcı kişi, antibiyotik eşya, aşı ve ameliyat konu', () => {
+    // Elle: Idem kod specijaliste, Pričam sa hirurgom, Pitam bolničara; Kupujem antibiotik; Pričamo o vakcini / o operaciji.
+    const PERSONS: Record<string, [string, string, string]> = {
+      health2_017: ['hirurga', 'hirurga', 'hirurgom'],
+      health2_018: ['specijalistu', 'specijaliste', 'specijalistom'],
+      health2_034: ['bolničara', 'bolničara', 'bolničarom'],
+    };
+    for (const [id, [accusative, genitive, instrumental]] of Object.entries(PERSONS)) {
+      const w = word(id);
+      expect([id, NEW_PERSON_IDS.has(id), toAccusative(w.serbian, noun(id)).toLowerCase(), toGenitive(w.serbian, noun(id)).toLowerCase(), toInstrumental(w.serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative, genitive, instrumental]);
+    }
+    expect([NEW_THING_IDS.has('health2_012'), toAccusative(word('health2_012').serbian, noun('health2_012')).toLowerCase(), toGenitive(word('health2_012').serbian, noun('health2_012')).toLowerCase()]).toEqual([true, 'antibiotik', 'antibiotika']);
+    const TOPICS: Record<string, string> = { health2_003: 'vakcini', health2_005: 'nalazu', health2_013: 'operaciji', health2_019: 'dijagnozi', health2_020: 'terapiji' };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+  });
+
+  it('organlar, yaralar ve belirtiler hiçbir kalıpta değil', () => {
+    // "Kupujem jetru", "Pričamo o svrabu", "Ja sam u kičmi" gibi saçma öbek çıkmasın.
+    const outside = ['001', '007', '008', '021', '023', '024', '025', '026', '027', '035', '036'].map((n) => `health2_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id))).toBe(false);
+  });
+});
+
+describe('64. ünitenin (travel2) hâl rolleri', () => {
+  it('rehber ve resepsiyon görevlisi kişi, pusula / şemsiye / şezlong eşya, tatiller konu, manastır / kale / hafta sonu evi yer, feribot taşıt', () => {
+    // Elle: Pitam vodiča, Pričam sa recepcionerom; Kupujem kompas, Nemam suncobrana; Pričamo o letovanju; Ja sam u manastiru; Putujemo trajektom.
+    const PERSONS: Record<string, [string, string]> = {
+      travel2_002: ['vodiča', 'vodičem'],
+      travel2_003: ['recepcionera', 'recepcionerom'],
+    };
+    for (const [id, [accusative, instrumental]] of Object.entries(PERSONS)) {
+      const w = word(id);
+      expect([id, NEW_PERSON_IDS.has(id), toAccusative(w.serbian, noun(id)).toLowerCase(), toInstrumental(w.serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative, instrumental]);
+    }
+    const THINGS: Record<string, [string, string]> = { travel2_025: ['kompas', 'kompasa'], travel2_022: ['suncobran', 'suncobrana'], travel2_023: ['ležaljku', 'ležaljke'] };
+    for (const [id, [accusative, genitive]] of Object.entries(THINGS)) {
+      expect([id, NEW_THING_IDS.has(id), toAccusative(word(id).serbian, noun(id)).toLowerCase(), toGenitive(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, accusative, genitive]);
+    }
+    const TOPICS: Record<string, string> = { travel2_005: 'krstarenju', travel2_006: 'aranžmanu', travel2_013: 'letovanju', travel2_014: 'zimovanju', travel2_027: 'turizmu' };
+    for (const [id, locative] of Object.entries(TOPICS)) {
+      expect([id, NEW_TOPIC_IDS.has(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, locative]);
+    }
+    const PLACES: Record<string, string> = { travel2_010: 'tvrđavi', travel2_011: 'manastiru', travel2_018: 'vikendici' };
+    for (const [id, locative] of Object.entries(PLACES)) {
+      expect([id, SITUATION_PLACE_IDS.has(id), locativePreposition(id), toLocative(word(id).serbian, noun(id)).toLowerCase()]).toEqual([id, true, 'u', locative]);
+    }
+    expect([TRANSPORT_IDS.has('travel2_007'), toInstrumental(word('travel2_007').serbian, noun('travel2_007')).toLowerCase()]).toEqual([true, 'trajektom']);
+  });
+
+  it('turista, planinar, vidikovac, kanjon, inostranstvo, vagon, znamenitost hiçbir kalıpta değil', () => {
+    // "Idem kod turiste", "Ja sam u vidikovcu" (doğrusu na vidikovcu), "Kupujem vagon" çıkmasın.
+    const outside = ['001', '021', '028', '017', '015', '016', '008'].map((n) => `travel2_${n}`);
+    expect(outside.some((id) => NEW_THING_IDS.has(id) || NEW_TOPIC_IDS.has(id) || NEW_PERSON_IDS.has(id) || SITUATION_PLACE_IDS.has(id) || TRANSPORT_IDS.has(id))).toBe(false);
+  });
+});

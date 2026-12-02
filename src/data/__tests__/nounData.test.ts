@@ -236,6 +236,98 @@ const TRUTH: Record<string, Gender> = {
   work_011: 'm', work_012: 'f', work_013: 'f', work_014: 'f', work_015: 'f',
   work_016: 'f', work_017: 'f', work_018: 'f', work_019: 'f', work_020: 'n',
   work_021: 'n', work_022: 'n',
+  // 28 Kasım: education isimleri. književnost ünsüzle ama dişil (-ost).
+  education_001: 'n', education_002: 'm', education_003: 'm', education_004: 'f', education_005: 'f',
+  education_006: 'f', education_007: 'm', education_008: 'm', education_009: 'm', education_010: 'm',
+  education_011: 'f', education_012: 'f', education_013: 'm', education_014: 'n', education_015: 'n',
+  education_016: 'f', education_017: 'f', education_018: 'f', education_019: 'n', education_020: 'f',
+  education_021: 'f', education_022: 'f', education_023: 'm', education_024: 'm', education_025: 'm',
+  education_026: 'm', education_027: 'f', education_028: 'n',
+  // 28 Kasım: media isimleri. vest ünsüzle ama dişil; novine çoğul-only dişil; radio -o ile ama eril.
+  media_001: 'f', media_002: 'f', media_003: 'f', media_004: 'f', media_005: 'm',
+  media_006: 'm', media_007: 'f', media_008: 'f', media_009: 'm', media_010: 'm',
+  media_011: 'm', media_012: 'm', media_013: 'm', media_014: 'f', media_015: 'm',
+  media_016: 'n', media_017: 'f', media_018: 'f', media_019: 'm', media_020: 'm',
+  media_021: 'f', media_022: 'm', media_023: 'f', media_024: 'f', media_025: 'f',
+  media_026: 'm', media_027: 'm', media_028: 'm', media_029: 'm', media_030: 'f',
+  // 28 Kasım: relationships isimleri. mladoženja -a ile ama eril; vernost ünsüzle ama dişil (-ost).
+  relationships_001: 'm', relationships_002: 'm', relationships_003: 'f', relationships_004: 'n', relationships_005: 'n',
+  relationships_006: 'f', relationships_007: 'f', relationships_008: 'n', relationships_009: 'm', relationships_010: 'm',
+  relationships_011: 'm', relationships_012: 'm', relationships_013: 'm', relationships_014: 'm', relationships_015: 'f',
+  relationships_016: 'm', relationships_017: 'f', relationships_018: 'f', relationships_019: 'n', relationships_020: 'f',
+  relationships_021: 'm', relationships_022: 'f', relationships_023: 'm', relationships_024: 'f', relationships_025: 'm',
+  relationships_026: 'm', relationships_027: 'f', relationships_028: 'f',
+  // 28 Kasım: sport isimleri. sudija ve sportista -a ile ama eril; poluvreme nötr (-me).
+  sport_001: 'm', sport_002: 'f', sport_003: 'm', sport_004: 'm', sport_005: 'm',
+  sport_006: 'm', sport_007: 'm', sport_008: 'm', sport_009: 'm', sport_010: 'n',
+  sport_011: 'n', sport_012: 'f', sport_013: 'm', sport_014: 'n', sport_015: 'm',
+  sport_016: 'f', sport_017: 'f', sport_018: 'm', sport_019: 'm', sport_020: 'n',
+  sport_021: 'f', sport_022: 'm', sport_023: 'm', sport_024: 'n', sport_025: 'm',
+  sport_026: 'm', sport_027: 'm', sport_028: 'f',
+  // 28 Kasım: environment isimleri. Hepsi kuraldan: -e nötr (zagađenje, seme), -a dişil, ünsüz eril.
+  environment_001: 'n', environment_002: 'm', environment_003: 'm', environment_004: 'f', environment_005: 'f',
+  environment_006: 'f', environment_007: 'm', environment_008: 'f', environment_009: 'f', environment_010: 'f',
+  environment_011: 'm', environment_012: 'f', environment_013: 'f', environment_014: 'f', environment_015: 'f',
+  environment_016: 'f', environment_017: 'f', environment_018: 'm', environment_019: 'm', environment_020: 'm',
+  environment_021: 'm', environment_022: 'f', environment_023: 'f', environment_024: 'f', environment_025: 'n',
+  environment_026: 'm', environment_027: 'm', environment_028: 'f',
+  // 29 Kasım: celebrations isimleri. anđeo -o ile biter ama eril (istisna); geri kalanı kuraldan.
+  celebrations_001: 'f', celebrations_002: 'f', celebrations_003: 'm', celebrations_004: 'm', celebrations_005: 'm',
+  celebrations_006: 'm', celebrations_007: 'm', celebrations_008: 'f', celebrations_009: 'f', celebrations_010: 'n',
+  celebrations_011: 'f', celebrations_012: 'f', celebrations_013: 'm', celebrations_014: 'n', celebrations_015: 'm',
+  celebrations_016: 'm', celebrations_017: 'm', celebrations_018: 'm', celebrations_019: 'f', celebrations_020: 'f',
+  celebrations_021: 'f', celebrations_022: 'm', celebrations_023: 'm', celebrations_024: 'f', celebrations_025: 'm',
+  celebrations_026: 'm', celebrations_027: 'f', celebrations_028: 'f',
+  // 29 Kasım: abstract isimleri. -ost ile biten altı isim ünsüzle bitse de dişil (istisna); geri kalanı kuraldan.
+  abstract_001: 'f', abstract_002: 'n', abstract_003: 'm', abstract_004: 'm', abstract_005: 'f',
+  abstract_006: 'm', abstract_007: 'f', abstract_008: 'm', abstract_009: 'f', abstract_010: 'f',
+  abstract_011: 'f', abstract_012: 'f', abstract_013: 'f', abstract_014: 'f', abstract_015: 'f',
+  abstract_016: 'f', abstract_017: 'm', abstract_018: 'm', abstract_019: 'f', abstract_020: 'f',
+  abstract_021: 'f', abstract_022: 'f', abstract_023: 'f', abstract_024: 'm', abstract_025: 'm',
+  abstract_026: 'm', abstract_027: 'm', abstract_028: 'f', abstract_029: 'm', abstract_030: 'f',
+  // 29 Kasım: cooking isimleri. Hepsi kuraldan: ünsüz eril, -a dişil, testo nötr.
+  cooking_001: 'm', cooking_002: 'f', cooking_003: 'f', cooking_004: 'n', cooking_005: 'm',
+  cooking_006: 'm', cooking_007: 'm', cooking_008: 'f', cooking_009: 'f', cooking_010: 'f',
+  cooking_011: 'f', cooking_012: 'm', cooking_013: 'f', cooking_014: 'm', cooking_015: 'm',
+  cooking_016: 'm', cooking_017: 'm', cooking_018: 'f', cooking_019: 'f', cooking_020: 'm',
+  cooking_021: 'm', cooking_022: 'm',
+  // 29 Kasım: shopping2 isimleri. Hepsi kuraldan: ünsüz eril, -a dişil, uputstvo ve plaćanje nötr.
+  shopping2_001: 'f', shopping2_002: 'm', shopping2_003: 'f', shopping2_004: 'm', shopping2_005: 'f',
+  shopping2_006: 'm', shopping2_007: 'f', shopping2_008: 'm', shopping2_009: 'm', shopping2_010: 'm',
+  shopping2_011: 'm', shopping2_012: 'm', shopping2_013: 'm', shopping2_014: 'm', shopping2_015: 'f',
+  shopping2_016: 'm', shopping2_017: 'n', shopping2_018: 'f', shopping2_019: 'f', shopping2_020: 'f',
+  shopping2_021: 'f', shopping2_022: 'f', shopping2_023: 'f', shopping2_024: 'n', shopping2_025: 'f',
+  // 29 Kasım: internet isimleri. Hepsi kuraldan: ünsüz eril (pratilac, podatak dâhil), -a dişil, obaveštenje ve ažuriranje nötr.
+  internet_001: 'm', internet_002: 'm', internet_003: 'm', internet_004: 'm', internet_005: 'm',
+  internet_006: 'n', internet_007: 'n', internet_008: 'm', internet_009: 'm', internet_010: 'm',
+  internet_011: 'm', internet_012: 'f', internet_013: 'm', internet_014: 'm', internet_015: 'f',
+  internet_016: 'f', internet_017: 'm', internet_018: 'f', internet_019: 'm', internet_020: 'f',
+  internet_021: 'm', internet_022: 'm', internet_023: 'f', internet_024: 'm',
+  // 30 Kasım: culture isimleri. umetnost -ost ile dişil (istisna); öteki ünsüzle bitenler eril (bubanj, talenat dâhil), -a dişil, delo / remek-delo / poglavlje nötr.
+  culture_001: 'f', culture_002: 'f', culture_003: 'm', culture_004: 'f', culture_005: 'm',
+  culture_006: 'm', culture_007: 'f', culture_008: 'f', culture_009: 'm', culture_010: 'f',
+  culture_011: 'm', culture_012: 'f', culture_013: 'm', culture_014: 'm', culture_015: 'm',
+  culture_016: 'm', culture_017: 'f', culture_018: 'f', culture_019: 'm', culture_020: 'm',
+  culture_021: 'm', culture_022: 'f', culture_023: 'm', culture_024: 'm', culture_025: 'f',
+  culture_026: 'm', culture_027: 'n', culture_028: 'n', culture_029: 'm', culture_030: 'm',
+  culture_031: 'f', culture_032: 'f', culture_033: 'n', culture_034: 'm', culture_035: 'm',
+  culture_036: 'f', culture_037: 'f',
+  // 30 Kasım: health2 isimleri. krv, kost ünsüzle dişil (istisna); specijalista -a ile eril (istisna); öteki ünsüzle bitenler eril, -a dişil.
+  health2_001: 'm', health2_002: 'm', health2_003: 'f', health2_004: 'm', health2_005: 'm',
+  health2_006: 'f', health2_007: 'm', health2_008: 'f', health2_009: 'f', health2_010: 'm',
+  health2_011: 'f', health2_012: 'm', health2_013: 'f', health2_014: 'f', health2_015: 'f',
+  health2_016: 'm', health2_017: 'm', health2_018: 'm', health2_019: 'f', health2_020: 'f',
+  health2_021: 'f', health2_022: 'm', health2_023: 'f', health2_024: 'm', health2_025: 'f',
+  health2_026: 'm', health2_027: 'f', health2_028: 'f', health2_029: 'm', health2_030: 'm',
+  health2_031: 'm', health2_032: 'f', health2_033: 'f', health2_034: 'm', health2_035: 'm',
+  health2_036: 'm',
+  // 30 Kasım: travel2 isimleri. turista -a ile eril (istisna); znamenitost -ost ile dişil (istisna); -nje / -stvo nötr; öteki ünsüzle bitenler eril, -a dişil.
+  travel2_001: 'm', travel2_002: 'm', travel2_003: 'm', travel2_004: 'n', travel2_005: 'n',
+  travel2_006: 'm', travel2_007: 'm', travel2_008: 'f', travel2_009: 'm', travel2_010: 'f',
+  travel2_011: 'm', travel2_012: 'n', travel2_013: 'n', travel2_014: 'n', travel2_015: 'n',
+  travel2_016: 'm', travel2_017: 'm', travel2_018: 'f', travel2_019: 'f', travel2_020: 'f',
+  travel2_021: 'm', travel2_022: 'm', travel2_023: 'f', travel2_024: 'n', travel2_025: 'm',
+  travel2_026: 'm', travel2_027: 'm', travel2_028: 'm',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -268,8 +360,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1011 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1011);
+    it('1383 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1383);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -283,14 +375,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(980);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(31);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1331);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(52);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 31 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(31);
+    it('tam olarak 52 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(52);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

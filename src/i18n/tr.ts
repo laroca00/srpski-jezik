@@ -358,6 +358,7 @@ export const tr = {
     timedMatch: 'Hızlı Eşleştirme',
     weakWords: 'Zayıf Kelimeler',
     present: 'Şimdiki zaman (prezent)',
+    skillDrill: (topic: string, skill: string) => `${topic} · ${skill}`,
   },
 
   hearts: {
@@ -856,6 +857,20 @@ export const tr = {
     practiceMistakes: 'Hatalarını çalış',
     timesConfused: (count: number) => `${count} kez`,
     detailedStats: 'Ayrıntılı istatistikler',
+    /** Ö7: konu sınavlarında en iyi puan ve zayıf konular. */
+    masteryTitle: 'Konu ustalığı',
+    masteryMeta: 'Sınavda en iyi puan',
+    percent: (value: number) => `%${value}`,
+    masteryEmpty: 'Bir dilbilgisi konusunun sınavına girdiğinde en iyi puanın burada görünür. Sınav her konunun kural ekranında.',
+    masteryRowA11y: (topic: string, best: number, mastered: boolean) => `${topic}: en iyi %${best}${mastered ? ', geçtin' : ''}`,
+    weakTitle: 'Zayıf konular',
+    weakBody: 'En iyi puanı %80’in altında kalan konular. En çok yanlış yaptığın beceriden kısa bir alıştırma çöz, sonra sınava yeniden gir.',
+    weakRow: (best: number, skill: string) => `En iyi %${best} · en zayıf beceri: ${skill}`,
+    weakRowNoSkill: (best: number) => `En iyi %${best}`,
+    drill: 'Alıştırma yap',
+    drillA11y: (topic: string, skill: string) => `${topic}, ${skill}: alıştırma yap`,
+    takeExam: 'Sınava gir',
+    takeExamA11y: (topic: string) => `${topic}: sınava gir`,
   },
 
   mistakes: {
@@ -899,6 +914,7 @@ export const tr = {
       count: 'Sayılar',
       plural: 'Çoğul',
       negation: 'Olumsuzluk ve soru',
+      case_agreement: 'Hâllerde sıfat ve zamir',
       reading: 'Okuma ve dinleme',
     },
   },
@@ -979,7 +995,7 @@ export const tr = {
     readingTitle: 'Okuma',
     readingSubtitle: 'Kısa hikâyeler ve durum diyalogları',
     listeningTitle: 'Dinleyerek anlama',
-    listeningSubtitle: 'Hikâyeler metinsiz: dinle, sonra soruları cevapla',
+    listeningSubtitle: 'Hikâyeler ve diyaloglar metinsiz: dinle, sonra soruları cevapla',
     roleplayTitle: 'Rol yapma',
     roleplaySubtitle: 'Sohbette sıra sende: cevabını seç',
     roleplayMeta: (min: number, max: number) => (min === max ? `${min} cevap` : `${min}-${max} cevap`),
@@ -1072,6 +1088,9 @@ export const tr = {
     progress: 'Senin ilerlemen',
     quizStats: (correct: number, wrong: number) => `Quizlerde ${correct} doğru · ${wrong} yanlış`,
     noQuizStats: 'Bu kelime henüz bir quizde sorulmadı.',
+    aspectPartner: 'Görünüş eşi',
+    aspectHint: 'Çiftin biri süren ya da tekrarlanan işi, öbürü bir kez yapılıp biten işi anlatır.',
+    openAspectPartner: (serbian: string, meaning: string) => `Görünüş eşi ${serbian}: ${meaning}. Kelime sayfasını açar.`,
   },
 
   reading: {
@@ -1097,7 +1116,7 @@ export const tr = {
   },
 
   listening: {
-    hint: 'Metin gizli. Hikâyeyi dinle, sonra soruları cevapla. Takılırsan cümleyi tekrarla, yavaşlat ya da metni aç.',
+    hint: 'Metin gizli. Sonuna kadar dinle, sonra soruları cevapla. Takılırsan cümleyi tekrarla, yavaşlat ya da metni aç.',
     sentenceOf: (index: number, total: number) => `Cümle ${index} / ${total}`,
     play: 'Dinle',
     pause: 'Durdur',
@@ -1106,8 +1125,8 @@ export const tr = {
     slow: 'Yavaş',
     showText: 'Metni göster',
     hideText: 'Metni gizle',
-    listenFirst: 'Önce hikâyeyi sonuna kadar dinle.',
-    notFound: 'Bu hikâye bulunamadı.',
+    listenFirst: 'Önce metni sonuna kadar dinle.',
+    notFound: 'Bu metin bulunamadı.',
   },
 
   roleplay: {
@@ -1129,6 +1148,9 @@ export const tr = {
     back: 'Sahnelere dön',
     backToLesson: 'Derse dön',
     lessonDone: 'Ders tamamlandı',
+    xpEarned: (xp: number) => `+${xp} XP`,
+    xpA11y: (xp: number, firstTry: number, replies: number) => `${xp} XP kazandın. ${replies} cevabın ${firstTry} tanesi ilk denemede.`,
+    xpNote: (firstTry: number, replies: number) => `${replies} cevabın ${firstTry} tanesi ilk denemede`,
     notFound: 'Bu sahne bulunamadı.',
   },
 
@@ -1478,7 +1500,7 @@ export const tr = {
     irregularTitle: 'Tuzak: düzensiz biçimler',
     irregularDescription: 'Kuraldan çıkmayan çoğul genitifler, ezberlenir. "Sat" ve "mesec" en sık duyulanlar: pet sati, šest meseci.',
     priceTitle: 'Koliko košta? Fiyat',
-    priceDescription: 'Fiyatta da aynı kural: jedan dinar, dva dinara, sto dinara. Evro eril çekilir: jedan evro, dva evra, pet evra.',
+    priceDescription: 'Fiyatta da aynı kural: jedan dinar, dva dinara, sto dinara. Evro eril çekilir: jedan evro, dva evra, pet evra. Büyük sayılarda da son iki rakama bakılır: sto dva dinara, hiljadu dinara (bin), dve hiljade dinara.',
     timeTitle: 'Saat ve süre',
     timeDescription: 'Saati söylerken fiil de sayıya uyar: 2-4 ile "su" (Sada su dva sata), öbürleriyle "je" (Sada je pet sati). Süre için sayı + isim yeterli: Čekam deset minuta.',
   },

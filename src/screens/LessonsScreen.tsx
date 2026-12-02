@@ -15,9 +15,10 @@ import { CATEGORIES } from '@data/categoriesData';
 import { ALL_LESSONS } from '@data/lessonData';
 import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
+import { getListeningStory } from '@data/listeningData';
 import { ROLEPLAY_SCENES } from '@data/roleplayData';
 import { roleplayReplyRange } from '@utils/roleplay';
-import { listeningLessons } from '@utils/listening';
+import { listeningLessons, listeningSourceId } from '@utils/listening';
 import { areAudioExercisesEnabled } from '@services/audioPreferenceService';
 import type { GrammarRoute } from '@/types/lesson';
 import { useLocale } from '@context/LocaleContext';
@@ -142,7 +143,7 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
             />
             <ListGroup style={styles.group}>
               {LISTENING_LESSONS.map((lesson) => {
-                const story = getStoryById(lesson.storyId ?? '');
+                const story = getListeningStory(listeningSourceId(lesson) ?? '');
                 return (
                   <ListRow
                     key={lesson.id}

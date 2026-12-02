@@ -43,8 +43,36 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Hitan: 'hitni', Lični: 'lični', Važeći: 'važeći', Besplatan: 'besplatni',
   Zabrinut: 'zabrinuti', Iznenađen: 'iznenađeni', Uplašen: 'uplašeni', Razočaran: 'razočarani', Zbunjen: 'zbunjeni', Opušten: 'opušteni', Uzbuđen: 'uzbuđeni', Ljubomoran: 'ljubomorni', Stidljiv: 'stidljivi', Nestrpljiv: 'nestrpljivi', Smiren: 'smireni', Pospan: 'pospani', Srdačan: 'srdačni', Iskren: 'iskreni', Ozbiljan: 'ozbiljni',
   Glavni: 'glavni', Gradski: 'gradski', Direktan: 'direktni', Prometan: 'prometni',
+  // 30 Kasım: sıra sayıları.
+  Prvi: 'prvi', Drugi: 'drugi', Treći: 'treći', Četvrti: 'četvrti', Peti: 'peti', Šesti: 'šesti', Sedmi: 'sedmi', Osmi: 'osmi', Deveti: 'deveti', Deseti: 'deseti',
   Jutarnji: 'jutarnji', Večernji: 'večernji', Noćni: 'noćni', Svakodnevni: 'svakodnevni', Radni: 'radni',
   Stalan: 'stalni', Privremen: 'privremeni', Odgovoran: 'odgovorni', Stručan: 'stručni', Profesionalan: 'profesionalni', Nezaposlen: 'nezaposleni', Poslovni: 'poslovni', Prekovremeni: 'prekovremeni', Zahtevan: 'zahtevni',
+  // 28 Kasım: education.
+  Odličan: 'odlični', Obavezan: 'obavezni', Izborni: 'izborni', Pismeni: 'pismeni', Usmeni: 'usmeni', Školski: 'školski', Studentski: 'studentski',
+  // 28 Kasım: media.
+  Popularan: 'popularni', Aktuelan: 'aktuelni', Lokalni: 'lokalni', Svetski: 'svetski', Javni: 'javni', Zvaničan: 'zvanični',
+  // 28 Kasım: relationships.
+  Veran: 'verni', Grub: 'grubi', Sebičan: 'sebični', Nežan: 'nežni', Razveden: 'razvedeni', Zajednički: 'zajednički', Ljubavni: 'ljubavni',
+  // 28 Kasım: sport.
+  Sportski: 'sportski', Fizički: 'fizički', Aktivan: 'aktivni', Izdržljiv: 'izdržljivi', Olimpijski: 'olimpijski', Timski: 'timski', Nerešen: 'nerešeni',
+  // 28 Kasım: environment.
+  Ekološki: 'ekološki', Zagađen: 'zagađeni', Organski: 'organski', Obnovljiv: 'obnovljivi', Prirodan: 'prirodni', Divlji: 'divlji', Zaštićen: 'zaštićeni',
+  // 29 Kasım: celebrations.
+  Svečan: 'svečani', Božićni: 'božićni', Uskršnji: 'uskršnji', Novogodišnji: 'novogodišnji', Rođendanski: 'rođendanski', Tradicionalan: 'tradicionalni',
+  // 29 Kasım: abstract.
+  Moguć: 'mogući', Nemoguć: 'nemogući', Jasan: 'jasni', Konkretan: 'konkretni', Apstraktan: 'apstraktni', Sličan: 'slični',
+  // 29 Kasım: cooking.
+  Kuvan: 'kuvani', Pečen: 'pečeni', Pržen: 'prženi', Sirov: 'sirovi', Mlak: 'mlaki', Hrskav: 'hrskavi', Domaći: 'domaći',
+  // 29 Kasım: shopping2.
+  Snižen: 'sniženi', Povoljan: 'povoljni', Polovan: 'polovni', Tesan: 'tesni', Kvalitetan: 'kvalitetni', Elegantan: 'elegantni', Ograničen: 'ograničeni',
+  // 29 Kasım: internet.
+  Bežičan: 'bežični', Dostupan: 'dostupni', Zaključan: 'zaključani', Digitalni: 'digitalni', Mobilni: 'mobilni',
+  // 30 Kasım: culture.
+  Muzički: 'muzički', Klasičan: 'klasični', Savremen: 'savremeni', Umetnički: 'umetnički', Kulturni: 'kulturni', Narodni: 'narodni',
+  // 30 Kasım: health2.
+  Hroničan: 'hronični', Zarazan: 'zarazni', Bolan: 'bolni', Zdravstveni: 'zdravstveni',
+  // 30 Kasım: travel2.
+  Međunarodni: 'međunarodni', Putni: 'putni', Planinski: 'planinski', Primorski: 'primorski',
 };
 
 /**

@@ -44,7 +44,23 @@ export type VocabularyCategoryId =
   | 'feelings'
   | 'directions'
   | 'routine'
-  | 'work';
+  | 'work'
+  | 'education'
+  | 'media'
+  | 'relationships'
+  | 'sport'
+  | 'environment'
+  | 'celebrations'
+  | 'aspect'
+  | 'motion'
+  | 'abstract'
+  | 'degree'
+  | 'cooking'
+  | 'shopping2'
+  | 'internet'
+  | 'culture'
+  | 'health2'
+  | 'travel2';
 
 /**
  * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler

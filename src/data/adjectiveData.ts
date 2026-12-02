@@ -46,6 +46,18 @@ interface AdjectiveSpec {
  * isimle doğal biçim belirli -i'dir (drveni sto, vuneni džemper; sözlükteki örnek
  * cümleler de öyle), sorunun beklediği "drven sto" yapay kalır.
  */
+/** Sıra sayısının isimleri: hepsinde ortak liste + razred (1-8) ve čas (1-7). */
+function ordinalNouns(): Record<string, readonly string[]> {
+  // dan, nedelja, mesec, godina, pitanje, sprat, lekcija, zadatak
+  const common = ['numbers_017', 'numbers_018', 'numbers_019', 'numbers_020', 'schoolwork_010', 'furniture_043', 'schoolwork_006', 'schoolwork_007'];
+  const lists: Record<string, string[]> = {};
+  for (let n = 1; n <= 10; n++) {
+    const id = `counting_0${20 + n}`;
+    lists[id] = [...common, ...(n <= 8 ? ['schoolwork_003'] : []), ...(n <= 7 ? ['schoolwork_005'] : [])];
+  }
+  return lists;
+}
+
 const THING_NOUNS: Record<string, readonly string[]> = {
   qualities_016: ['restaurant_006', 'kitchen_005', 'objects_021', 'objects_022', 'objects_012', 'objects_017', 'kitchen_007', 'places_009', 'places_010', 'clothing_017'], // Pun: puna čaša, pun novčanik, pun bioskop
   qualities_017: ['restaurant_006', 'kitchen_005', 'objects_021', 'objects_012', 'objects_017', 'kitchen_007', 'objects_002', 'travel_009', 'home_001'], // Prazan: prazna flaša, prazan stan, prazna ulica
@@ -106,7 +118,97 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   work_042: ['schoolwork_031', 'kitchen_039', 'city_008', 'life_040'], // Poslovni: poslovni sastanak, poslovni ručak, poslovna zgrada, poslovni plan
   work_043: ['schoolwork_038', 'numbers_015'], // Prekovremeni: prekovremena smena, prekovremeni sat
   work_044: ['places_004', 'schoolwork_007', 'schoolwork_036'], // Zahtevan: zahtevan posao, zahtevan zadatak, zahtevan projekat
+  // 28 Kasım: education. Yalnızca okula bağlı isimlerle ("pismeni ispit", "obavezna lektira", "školsko dvorište").
+  education_039: ['schoolwork_009', 'work_010', 'education_013', 'education_009'], // Odličan: odlična ocena, odličan rezultat, odličan prosek, odličan esej
+  education_040: ['schoolwork_022', 'education_011', 'education_001'], // Obavezan: obavezan predmet, obavezna lektira, obavezno predavanje
+  education_041: ['schoolwork_022', 'education_001'], // Izborni: izborni predmet, izborno predavanje
+  education_042: ['schoolwork_008', 'schoolwork_007', 'education_025'], // Pismeni: pismeni ispit, pismeni zadatak, pismeni kolokvijum
+  education_043: ['schoolwork_008', 'education_025'], // Usmeni: usmeni ispit, usmeni kolokvijum
+  education_044: ['numbers_020', 'objects_012', 'schoolwork_021', 'home_005'], // Školski: školska godina, školska torba, školski raspust, školsko dvorište
+  education_045: ['education_006', 'education_004', 'life_011', 'education_003'], // Studentski: studentska menza, studentska stipendija, studentski život, studentski indeks
+  // 28 Kasım: media. Yalnızca medyaya ve kamuya yakışan isimlerle ("lokalni radio", "zvaničan sajt", "javni prevoz").
+  media_041: ['freetime_005', 'freetime_004', 'media_008', 'media_029'], // Popularan: popularna pesma, popularan film, popularna serija, popularan kviz
+  media_042: ['media_001', 'life_043', 'media_006'], // Aktuelan: aktuelna vest, aktuelan problem, aktuelan članak
+  media_043: ['media_013', 'media_001', 'shopping_002', 'technology_053'], // Lokalni: lokalni radio, lokalna vest, lokalna pijaca, lokalni kanal
+  media_044: ['countries_017', 'places_001', 'media_028', 'media_017'], // Svetski: svetski jezik, svetski grad, svetski skandal, svetska štampa
+  media_045: ['places_006', 'home_021', 'jobs_018', 'directions_021'], // Javni: javni park, javni toalet, javna biblioteka, javni prevoz
+  media_046: ['countries_017', 'technology_021', 'media_022', 'media_018'], // Zvaničan: zvaničan jezik, zvaničan sajt, zvaničan izvor, zvanična objava
+  // 28 Kasım: relationships. Paylaşılan yer ve hayat (zajednička kuhinja), aşk öbekleri (ljubavno pismo).
+  relationships_046: ['home_002', 'objects_002', 'home_003', 'life_039', 'life_011'], // Zajednički: zajednička kuhinja, zajednički stan, zajedničko kupatilo, zajednički cilj, zajednički život
+  relationships_047: ['errands_007', 'freetime_004', 'freetime_005', 'technology_011', 'life_011'], // Ljubavni: ljubavno pismo, ljubavni film, ljubavna pesma, ljubavna poruka, ljubavni život
+  // 28 Kasım: sport. Spor eşyası ve yeri (sportska torba, sportski teren), beden (fizička snaga), yarışma (olimpijska medalja), skor (nerešen rezultat).
+  sport_041: ['objects_012', 'body_010', 'clothing_028', 'technology_053', 'sport_009'], // Sportski: sportska torba, sportska odeća, sportska patika, sportski kanal, sportski teren
+  sport_042: ['wellbeing_043', 'sport_028', 'places_004', 'health_012', 'sport_017'], // Fizički: fizička vežba, fizička snaga, fizički posao, fizičko zdravlje, fizička kondicija
+  sport_045: ['places_016', 'sport_016', 'sport_015', 'sport_023'], // Olimpijski: olimpijski bazen, olimpijska medalja, olimpijski šampion, olimpijski rekord
+  sport_046: ['freetime_011', 'freetime_007', 'sport_001'], // Timski: timski sport, timska igra, timski trening
+  sport_047: ['work_010', 'freetime_008', 'life_043'], // Nerešen: nerešen rezultat, nerešena utakmica, nerešen problem
+  // 28 Kasım: environment. Çevre sorunu (ekološki problem), kirli hava ve su, organik yiyecek, yenilenebilir enerji, vahşi hayvan, koruma altındaki tür.
+  environment_041: ['life_043', 'shopping_010', 'kitchen_048'], // Ekološki: ekološki problem, ekološka kesa, ekološka hrana
+  environment_042: ['nature_017', 'food_002', 'places_014', 'places_001', 'places_013', 'nature_005'], // Zagađen: zagađen vazduh, zagađena voda / reka, zagađen grad, zagađeno more / jezero
+  environment_043: ['environment_007', 'kitchen_048', 'food_017', 'food_018', 'food_005'], // Organski: organski otpad, organska hrana, organsko voće / povrće / mleko
+  environment_044: ['environment_012', 'media_022'], // Obnovljiv: obnovljiva energija, obnovljiv izvor
+  environment_045: ['food_006', 'kitchen_048', 'household_050'], // Prirodan: prirodan sok, prirodna hrana, prirodno sredstvo
+  environment_046: ['animals_020', 'animals_004', 'animals_002', 'nature_020'], // Divlji: divlja životinja, divlji konj, divlja mačka, divlje cveće
+  environment_047: ['environment_024', 'animals_020', 'nature_003', 'furniture_029'], // Zaštićen: zaštićena vrsta / životinja / šuma / biljka
+  // 29 Kasım: celebrations. Bayram yemeği ve giysisi, Noel / Paskalya / yılbaşı / doğum günü öbekleri, geleneksel kültür.
+  celebrations_041: ['kitchen_040', 'kitchen_039', 'body_013', 'clothing_010', 'celebrations_004', 'environment_005'], // Svečan: svečana večera, svečan ručak, svečana haljina, svečano odelo, svečan doček, svečana atmosfera
+  celebrations_042: ['freetime_019', 'freetime_005', 'furniture_055', 'kitchen_040', 'celebrations_018'], // Božićni: božićni poklon, božićna pesma, božićni ukras, božićna večera, božićni post
+  celebrations_043: ['food_016', 'kitchen_039', 'celebrations_018'], // Uskršnji: uskršnje jaje, uskršnji ručak, uskršnji post
+  celebrations_044: ['freetime_020', 'freetime_019', 'celebrations_001', 'celebrations_003', 'celebrations_004'], // Novogodišnji: novogodišnja žurka, novogodišnji poklon, novogodišnja čestitka, novogodišnji vatromet / doček
+  celebrations_045: ['food_024', 'freetime_019', 'freetime_020', 'celebrations_001', 'technology_042'], // Rođendanski: rođendanska torta, rođendanski poklon, rođendanska žurka / čestitka / sveća
+  celebrations_046: ['life_052', 'kitchen_050', 'freetime_003', 'life_021', 'freetime_016', 'home_002'], // Tradicionalan: tradicionalna nošnja, tradicionalno jelo, tradicionalna muzika, tradicionalan običaj / ples, tradicionalna kuhinja
+  // 29 Kasım: abstract. Soyut isimlerle doğal öbekler: cevap, soru, örnek, plan, çözüm, sorun ve bu ünitenin kavramları.
+  abstract_041: ['life_044', 'abstract_030', 'abstract_029'], // Moguć: moguće rešenje, moguća opasnost, moguć rizik
+  abstract_042: ['schoolwork_007', 'abstract_013', 'life_039'], // Nemoguć: nemoguć zadatak, nemoguća situacija, nemoguć cilj
+  abstract_043: ['schoolwork_011', 'schoolwork_010', 'abstract_001', 'life_040', 'abstract_010'], // Jasan: jasan odgovor, jasno pitanje, jasna ideja, jasan plan, jasna razlika
+  abstract_044: ['life_003', 'life_040', 'schoolwork_010', 'abstract_006', 'life_044'], // Konkretan: konkretan primer / plan / dokaz, konkretno pitanje / rešenje
+  abstract_045: ['abstract_008', 'abstract_001', 'abstract_009'], // Apstraktan: apstraktan pojam, apstraktna ideja, apstraktna teorija
+  abstract_046: ['life_043', 'abstract_013', 'abstract_002', 'abstract_001'], // Sličan: sličan problem, slična situacija, slično mišljenje, slična ideja
+  // 29 Kasım: cooking. Ortaç sıfatları (kuvan, pečen, pržen) ve sirov, mlak, hrskav yalnız dişil / nötr isimlerle: eril isimle doğal biçim
+  // belirli -i'dir (prženi krompir, kuvani kukuruz), malzeme sıfatlarındaki karar. Domaći zaten -i ile durduğu için eril de doğal (domaći hleb).
+  cooking_039: ['food_016', 'food_007', 'produce_017'], // Kuvan: kuvano jaje, kuvano meso, kuvana šargarepa
+  cooking_040: ['produce_016', 'food_007', 'food_010', 'food_009'], // Pečen: pečena paprika, pečeno meso, pečena riba, pečena piletina
+  cooking_041: ['food_010', 'food_016', 'food_009'], // Pržen: pržena riba, prženo jaje, pržena piletina
+  cooking_042: ['food_007', 'food_016', 'food_010', 'produce_017'], // Sirov: sirovo meso, sirovo jaje, sirova riba, sirova šargarepa
+  cooking_043: ['food_002', 'food_005', 'food_023'], // Mlak: mlaka voda, mlako mleko, mlaka supa
+  cooking_044: ['cooking_010', 'kitchen_033', 'food_009'], // Hrskav: hrskava kora, hrskavo pecivo, hrskava piletina
+  cooking_045: ['food_001', 'cooking_019', 'food_005', 'food_015', 'kitchen_028'], // Domaći: domaći hleb, domaća pita, domaće mleko, domaći sir, domaći džem
+  // 29 Kasım: shopping2. Ortaçlar (snižen, ograničen) yalnız dişil / nötr isimlerle (cooking kararı: eril isimde doğal biçim belirli -i, sniženi džemper).
+  // Yalnız tekil isimler: çoğul-only cipele, pantalone dışarıda.
+  shopping2_035: ['shopping_003', 'body_015', 'body_013', 'clothing_010'], // Snižen: snižena cena, snižena jakna, snižena haljina, sniženo odelo
+  shopping2_036: ['shopping_003', 'errands_015', 'clothing_039', 'objects_002'], // Povoljan: povoljna cena, povoljan kredit, povoljna ponuda, povoljan stan
+  shopping2_037: ['city_003', 'objects_005', 'objects_003', 'objects_004'], // Polovan: polovan bicikl, polovan auto, polovna knjiga, polovan telefon
+  shopping2_038: ['clothing_002', 'body_013', 'clothing_003', 'clothing_001'], // Tesan: tesna suknja, tesna haljina, tesan džemper, tesna košulja
+  shopping2_039: ['shopping2_005', 'shopping2_004', 'furniture_005', 'body_015'], // Kvalitetan: kvalitetna roba, kvalitetan proizvod, kvalitetan nameštaj, kvalitetna jakna
+  shopping2_040: ['body_013', 'clothing_010', 'clothing_004', 'clothing_016'], // Elegantan: elegantna haljina, elegantno odelo, elegantan kaput, elegantna tašna
+  shopping2_041: ['clothing_039', 'numbers_029'], // Ograničen: ograničena ponuda, ograničeno vreme
+  // 29 Kasım: internet. Yalnız cihaz, ağ ve kilitlenen şeylerle; zaključan (ortaç) yalnız dişil isimlerle (cooking kararı).
+  internet_037: ['technology_009', 'technology_008', 'technology_005', 'technology_004'], // Bežičan: bežična mreža, bežičan internet, bežičan punjač, bežična tastatura
+  internet_038: ['technology_008', 'technology_013', 'technology_021'], // Dostupan: dostupan internet, dostupna aplikacija, dostupan sajt
+  internet_039: ['technology_032', 'technology_037', 'journeys_004'], // Zaključan: zaključana fioka, zaključana garaža, zaključana kapija
+  internet_040: ['technology_016', 'technology_017'], // Digitalni: digitalni fotoaparat, digitalna kamera
+  internet_041: ['objects_004', 'technology_009', 'technology_013', 'technology_008'], // Mobilni: mobilni telefon, mobilna mreža, mobilna aplikacija, mobilni internet
+  // 30 Kasım: culture. Yalnız sanat ve gelenek isimleriyle (klasična muzika, narodna pesma); savremen ortaç değil, eril isimle de doğal.
+  culture_044: ['culture_020', 'places_003', 'freetime_023'], // Muzički: muzički instrument, muzička škola, muzički festival
+  culture_045: ['freetime_003', 'culture_013', 'culture_027'], // Klasičan: klasična muzika, klasičan balet, klasično delo
+  culture_046: ['culture_004', 'freetime_003', 'culture_036'], // Savremen: savremena umetnost, savremena muzika, savremena arhitektura
+  culture_047: ['culture_007', 'culture_027', 'freetime_014'], // Umetnički: umetnička galerija, umetničko delo, umetnička fotografija
+  culture_048: ['life_020', 'freetime_023', 'life_011'], // Kulturni: kulturna tradicija, kulturni festival, kulturni život
+  culture_049: ['freetime_003', 'freetime_016', 'freetime_005', 'life_052'], // Narodni: narodna muzika, narodni ples, narodna pesma, narodna nošnja
+  // 30 Kasım: health2. Yalnız hastalık ve beden isimleriyle; zarazan için grip değil (sıfat önde "zarazni grip" tuhaf, "Grip je zarazan" doğal).
+  health2_044: ['wellbeing_017', 'wellbeing_004', 'wellbeing_041', 'wellbeing_052'], // Hroničan: hronična bolest, hroničan kašalj, hroničan umor, hronična upala
+  health2_045: ['wellbeing_017', 'health2_006'], // Zarazan: zarazna bolest, zarazna infekcija
+  health2_046: ['health2_026', 'wellbeing_024', 'wellbeing_021', 'wellbeing_016', 'health2_009'], // Bolan: bolan zglob, bolno koleno, bolno rame, bolna rana, bolna opekotina
+  health2_047: ['errands_020', 'life_043'], // Zdravstveni: zdravstveno osiguranje, zdravstveni problem
+  // 30 Kasım: travel2. Yalnız yolculuk ve yer isimleriyle ("putni grad", "primorski let" çıkmasın).
+  travel2_040: ['travel_004', 'journeys_003'], // Međunarodni: međunarodni aerodrom, međunarodni let
+  travel2_041: ['errands_020', 'objects_012'], // Putni: putno osiguranje, putna torba
+  travel2_042: ['nature_017', 'places_002', 'places_014'], // Planinski: planinski vazduh, planinsko selo, planinska reka
+  travel2_043: ['places_001', 'places_002'], // Primorski: primorski grad, primorsko selo
   descriptions_051: ['objects_013', 'clothing_034', 'countries_016', 'errands_004', 'errands_010'], // Lažan (D1)
+  // 30 Kasım: sıra sayıları (18. ünite; sıfat dersi 9. ünitede). Sıralanabilen isimler, elle:
+  // gün / hafta / ay / yıl / soru / kat / ders / görev her sırayla; razred 1-8 (ilkokul), čas 1-7 (okul günü).
+  ...ordinalNouns(),
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -212,6 +314,16 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   work_039: WORKERS, // Stručan
   work_040: WORKERS, // Profesionalan
   work_041: YOUNGER_ADULTS, // Nezaposlen
+  // 28 Kasım: relationships. Veran eşe ve arkadaşa ("veran muž", "verna prijateljica"); razveden eşin kendisine değil
+  // ("razveden muž" çelişkili), anne-babaya, kardeşe ve arkadaşa; nežan anne-babaya, eşe ve büyükanne-büyükbabaya.
+  relationships_041: ['family_009', 'family_010', 'family_014', 'family_016'], // Veran
+  relationships_042: YOUNGER_ADULTS, // Grub
+  relationships_043: WITH_CHILD, // Sebičan
+  relationships_044: ['family_002', 'family_003', 'family_009', 'family_010', 'family_012', 'family_013'], // Nežan
+  relationships_045: ['family_002', 'family_003', 'family_005', 'family_006', 'family_014', 'family_016'], // Razveden
+  // 28 Kasım: sport. Aktivan huy gibi çocuğa da uyar (aktivno dete, aktivan deda); izdržljiv sporcuya ve kardeşe.
+  sport_043: WITH_CHILD, // Aktivan
+  sport_044: ['sport_005', 'sport_022', 'sport_015', 'family_005', 'family_006'], // Izdržljiv: izdržljiv igrač / sportista / šampion, izdržljiv brat, izdržljiva sestra
 };
 
 /** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
@@ -416,6 +528,17 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   descriptions_034: { kind: 'thing' }, // Praznični
   descriptions_035: { kind: 'thing' }, // Dečji
   descriptions_036: { kind: 'thing' }, // Kućni
+  // 30 Kasım: sıra sayıları; hepsi kurala uyar (prva / prvo, treća / treće yumuşak gövde).
+  counting_021: { kind: 'thing' }, // Prvi
+  counting_022: { kind: 'thing' }, // Drugi
+  counting_023: { kind: 'thing' }, // Treći
+  counting_024: { kind: 'thing' }, // Četvrti
+  counting_025: { kind: 'thing' }, // Peti
+  counting_026: { kind: 'thing' }, // Šesti
+  counting_027: { kind: 'thing' }, // Sedmi
+  counting_028: { kind: 'thing' }, // Osmi
+  counting_029: { kind: 'thing' }, // Deveti
+  counting_030: { kind: 'thing' }, // Deseti
   descriptions_037: {
     kind: 'person',
     irregular: {
@@ -544,6 +667,124 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   work_042: { kind: 'thing' }, // Poslovni
   work_043: { kind: 'thing' }, // Prekovremeni
   work_044: { kind: 'thing' }, // Zahtevan
+  // 28 Kasım: education. Kayan a kuralla (odlična, obavezna); izborni, pismeni, usmeni, školski, studentski -i'li biçim.
+  education_039: { kind: 'thing' }, // Odličan
+  education_040: { kind: 'thing' }, // Obavezan
+  education_041: { kind: 'thing' }, // Izborni
+  education_042: { kind: 'thing' }, // Pismeni
+  education_043: { kind: 'thing' }, // Usmeni
+  education_044: { kind: 'thing' }, // Školski
+  education_045: { kind: 'thing' }, // Studentski
+  // 28 Kasım: media. Kayan a kuralla (popularna, aktuelna, zvanična); lokalni, svetski, javni -i'li biçim.
+  media_041: { kind: 'thing' }, // Popularan
+  media_042: { kind: 'thing' }, // Aktuelan
+  media_043: { kind: 'thing' }, // Lokalni
+  media_044: { kind: 'thing' }, // Svetski
+  media_045: { kind: 'thing' }, // Javni
+  media_046: { kind: 'thing' }, // Zvaničan
+  // 28 Kasım: relationships. Kayan a kuralla (verna, sebična, nežna); razveden -en'de a yok (razvedena); zajednički, ljubavni -i'li biçim.
+  relationships_041: { kind: 'person' }, // Veran
+  relationships_042: { kind: 'person' }, // Grub
+  relationships_043: { kind: 'person' }, // Sebičan
+  relationships_044: { kind: 'person' }, // Nežan
+  relationships_045: { kind: 'person' }, // Razveden
+  relationships_046: { kind: 'thing' }, // Zajednički
+  relationships_047: { kind: 'thing' }, // Ljubavni
+  // 28 Kasım: sport. Kayan a kuralla (aktivna); izdržljiv, nerešen a'sız (izdržljiva, nerešena); sportski, fizički, olimpijski, timski -i'li biçim.
+  sport_041: { kind: 'thing' }, // Sportski
+  sport_042: { kind: 'thing' }, // Fizički
+  sport_043: { kind: 'person' }, // Aktivan
+  sport_044: { kind: 'person' }, // Izdržljiv
+  sport_045: { kind: 'thing' }, // Olimpijski
+  sport_046: { kind: 'thing' }, // Timski
+  sport_047: { kind: 'thing' }, // Nerešen
+  // 28 Kasım: environment. Kayan a kuralla (prirodna); zagađen, zaštićen, obnovljiv a'sız; divlji gövdesi -j: nötr divlje (kuralla).
+  environment_041: { kind: 'thing' }, // Ekološki
+  environment_042: { kind: 'thing' }, // Zagađen
+  environment_043: { kind: 'thing' }, // Organski
+  environment_044: { kind: 'thing' }, // Obnovljiv
+  environment_045: { kind: 'thing' }, // Prirodan
+  environment_046: { kind: 'thing' }, // Divlji
+  environment_047: { kind: 'thing' }, // Zaštićen
+  // 29 Kasım: celebrations. tradicionalan kayan a kuralla (tradicionalna); svečan'da a kaymaz (istisna, prostran gibi); -šnji gövdesi yumuşak: nötr uskršnje, novogodišnje.
+  celebrations_041: {
+    kind: 'thing',
+    irregular: {
+      f: 'svečana',
+      n: 'svečano',
+      noteTr: 'Her -an kayan a değildir: svečan → svečana, svečano (*svečna olmaz; prostran gibi). Sözlükten öğrenilir.',
+      noteEn: 'Not every -an has a fleeting a: svečan → svečana, svečano (not *svečna; like prostran). Learn it from the dictionary.',
+    },
+  }, // Svečan
+  celebrations_042: { kind: 'thing' }, // Božićni
+  celebrations_043: { kind: 'thing' }, // Uskršnji
+  celebrations_044: { kind: 'thing' }, // Novogodišnji
+  celebrations_045: { kind: 'thing' }, // Rođendanski
+  celebrations_046: { kind: 'thing' }, // Tradicionalan
+  // 29 Kasım: abstract. Hepsi kuralla: moguć / nemoguć yumuşak ć → nötr -e (moguće); jasan, konkretan, apstraktan, sličan kayan a (jasna, slična).
+  abstract_041: { kind: 'thing' }, // Moguć
+  abstract_042: { kind: 'thing' }, // Nemoguć
+  abstract_043: { kind: 'thing' }, // Jasan
+  abstract_044: { kind: 'thing' }, // Konkretan
+  abstract_045: { kind: 'thing' }, // Apstraktan
+  abstract_046: { kind: 'thing' }, // Sličan  // 29 Kasım: cooking. kuvan'da a kaymaz (istisna: kural -van'ı kayan a sanıp *kuvna verirdi); pečen, pržen -en, sirov, hrskav, mlak (tek hece) kuralla;
+  // domaći sözlükte -i ile: gövde domać-, nötr -e (domaće).
+  cooking_039: {
+    kind: 'thing',
+    irregular: {
+      f: 'kuvana',
+      n: 'kuvano',
+      noteTr: 'Her -an kayan a değildir: kuvan → kuvana, kuvano (*kuvna olmaz; kuvati fiilinin ortacı). Pečen, pržen gibi.',
+      noteEn: 'Not every -an has a fleeting a: kuvan → kuvana, kuvano (not *kuvna; it is the participle of kuvati). Like pečen, pržen.',
+    },
+  }, // Kuvan
+  cooking_040: { kind: 'thing' }, // Pečen
+  cooking_041: { kind: 'thing' }, // Pržen
+  cooking_042: { kind: 'thing' }, // Sirov
+  cooking_043: { kind: 'thing' }, // Mlak
+  cooking_044: { kind: 'thing' }, // Hrskav
+  cooking_045: { kind: 'thing' }, // Domaći
+  // 29 Kasım: shopping2. Hepsi kuralla: -an kayan a (povoljna, polovna, tesna, kvalitetna, elegantna), -en ortaç a'sız (snižena, ograničena).
+  shopping2_035: { kind: 'thing' }, // Snižen
+  shopping2_036: { kind: 'thing' }, // Povoljan
+  shopping2_037: { kind: 'thing' }, // Polovan
+  shopping2_038: { kind: 'thing' }, // Tesan
+  shopping2_039: { kind: 'thing' }, // Kvalitetan
+  shopping2_040: { kind: 'thing' }, // Elegantan
+  shopping2_041: { kind: 'thing' }, // Ograničen
+  // 29 Kasım: internet. bežičan, dostupan kuralla (kayan a: bežična, dostupna); digitalni, mobilni -i'li biçim (lokalni gibi).
+  internet_037: { kind: 'thing' }, // Bežičan
+  internet_038: { kind: 'thing' }, // Dostupan
+  internet_039: {
+    kind: 'thing',
+    irregular: {
+      f: 'zaključana',
+      n: 'zaključano',
+      noteTr: 'Her -an kayan a değildir: zaključan → zaključana, zaključano (*zaključna olmaz; zaključati fiilinin ortacı). Kuvan gibi.',
+      noteEn: 'Not every -an has a fleeting a: zaključan → zaključana, zaključano (not *zaključna; it is the participle of zaključati). Like kuvan.',
+    },
+  },
+  internet_040: { kind: 'thing' }, // Digitalni
+  internet_041: { kind: 'thing' }, // Mobilni
+  // 30 Kasım: culture. klasičan kuralla (kayan a: klasična); savremen -en (savremena); muzički, umetnički, kulturni, narodni -i'li biçim.
+  // talentovan alınmadı: sposoban "Yetenekli" ile çeviri çakışıyor (iki doğru şık).
+  culture_044: { kind: 'thing' }, // Muzički
+  culture_045: { kind: 'thing' }, // Klasičan
+  culture_046: { kind: 'thing' }, // Savremen
+  culture_047: { kind: 'thing' }, // Umetnički
+  culture_048: { kind: 'thing' }, // Kulturni
+  culture_049: { kind: 'thing' }, // Narodni
+  // 30 Kasım: health2. hroničan, zarazan, bolan kuralla (kayan a: hronična, zarazna, bolna); zdravstveni -i'li biçim.
+  // alergičan alınmadı: kişiyle kurulur ("alergičan sam na…"), elle seçilecek doğal isim öbeği yok.
+  health2_044: { kind: 'thing' }, // Hroničan
+  health2_045: { kind: 'thing' }, // Zarazan
+  health2_046: { kind: 'thing' }, // Bolan
+  health2_047: { kind: 'thing' }, // Zdravstveni
+  // 30 Kasım: travel2. Dördü de -i'li biçim (međunarodni, putni, planinski, primorski), kısa biçim yok.
+  travel2_040: { kind: 'thing' }, // Međunarodni
+  travel2_041: { kind: 'thing' }, // Putni
+  travel2_042: { kind: 'thing' }, // Planinski
+  travel2_043: { kind: 'thing' }, // Primorski
 };
 
 export function isAdjective(wordId: string): boolean {

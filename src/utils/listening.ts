@@ -1,4 +1,5 @@
 import type { Lesson } from '@/types/lesson';
+import { hasListeningQuestions } from '@data/listeningData';
 
 /**
  * Dinleyerek anlama modu (bkz. screens/ListeningStoryScreen): hikâye metni
@@ -23,7 +24,19 @@ export function nextSentence(index: number, count: number): number | null {
   return index + 1 < count ? index + 1 : null;
 }
 
-/** Dinleme modunda açılan dersler: müfredattaki hikâye dersleri, müfredat sırasıyla. */
+/**
+ * Dinleme modunda açılan dersler, müfredat sırasıyla: hikâye dersleri ve (29 Kasım)
+ * anlama sorusu elle yazılmış diyalog dersleri (`listeningData`).
+ */
 export function listeningLessons(lessons: Lesson[]): Lesson[] {
-  return lessons.filter((lesson) => lesson.kind === 'story' && lesson.storyId !== undefined);
+  return lessons.filter(
+    (lesson) =>
+      (lesson.kind === 'story' && lesson.storyId !== undefined) ||
+      (lesson.kind === 'dialogue' && lesson.dialogueId !== undefined && hasListeningQuestions(lesson.dialogueId)),
+  );
+}
+
+/** Dinleme ekranının açtığı metnin kimliği: hikâye ya da diyalog. */
+export function listeningSourceId(lesson: Lesson): string | undefined {
+  return lesson.storyId ?? lesson.dialogueId;
 }

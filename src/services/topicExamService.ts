@@ -1,7 +1,8 @@
 import type { QuizAnswerRecord, QuizQuestion, QuizQuestionGroup, TopicExamSkill } from '@/types/quiz';
 import type { AppLanguage } from '@/types/profile';
 import { getMessages } from '@/i18n';
-import { assembleTopicExam, examBreakdown, isVerbExamRoute, topicExamPlan, type SkillScore, type TopicExamRoute } from '@utils/topicExam';
+import { assembleTopicExam, examBreakdown, isVerbExamRoute, topicExamPlan, type SkillScore, type TopicExamPlan, type TopicExamRoute } from '@utils/topicExam';
+import { skillDrillPlan, SKILL_DRILL_LENGTH, type ExamAttempt } from '@utils/mastery';
 import { getDatabase, toDate } from './databaseService';
 import {
   alphabetExam,
@@ -32,17 +33,20 @@ export function topicExamKeyOf(route: TopicExamRoute): (question: QuizQuestion) 
   return (question) => question.word.id;
 }
 
-/** Her açılışta yeni seçim: havuz quizService'te karıştırılır. */
-export function generateTopicExam(route: TopicExamRoute, language: AppLanguage): QuizQuestionGroup[] {
+/**
+ * Her açılışta yeni seçim: havuz quizService'te karıştırılır. `plan` verilirse
+ * konunun planı yerine o (Ö7 hedefli alıştırma: tek beceriden 10 soru).
+ */
+export function generateTopicExam(route: TopicExamRoute, language: AppLanguage, plan?: TopicExamPlan): QuizQuestionGroup[] {
   const t = getMessages(language);
   // Kiril sınavı boşluklu cümle kurmaz: harf, okuma, yazma, hata bulma doğrudan (alphabetExam).
-  if (route === 'Alphabet') return alphabetExam(t).map((question) => ({ type: question.type, questions: [question] }));
+  if (route === 'Alphabet') return alphabetExam(t).map((question) => toGroup(question, route));
   const orderSentences = new Set<string>();
   const questions = assembleTopicExam(topicExamPool(route, t), {
     toStatement: (question) => toTrueFalse(question, t),
     explainErrorSpot: t.topicExam.errorSpotExplain,
     phraseProduction: route === 'CaseAgreement',
-    plan: topicExamPlan(route),
+    plan: plan ?? topicExamPlan(route),
     toTransform: isVerbExamRoute(route)
       ? (question) => buildVerbTransform(route, question.word, t)
       : route === 'Negation'
@@ -72,8 +76,14 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage):
     // Zamirde sıra kalıbının üretimi öznesiz cümle kurmadır: "Daješ li mi ga?" (Ö5).
     toSentenceOrder: route === 'Pronouns' ? (question) => pronounSentenceOrder(question, t, orderSentences) : undefined,
   });
-  return questions.map((question) => ({ type: question.type, questions: [question] }));
+  return questions.map((question) => toGroup(question, route));
 }
+
+/** Her soru konusunu taşır: hata defteri sınav yanlışını konusuna yazar (Ö7). */
+const toGroup = (question: QuizQuestion, route: TopicExamRoute): QuizQuestionGroup => ({
+  type: question.type,
+  questions: [{ ...question, examRoute: route }],
+});
 
 /**
  * Sonuç tablosu konu sınavıyla ünite sınavında ortak (Ö6): `route` sütunu konu adı
@@ -162,3 +172,37 @@ export async function getExamStats(key: string): Promise<ExamStats> {
 
 /** Kural ekranındaki giriş için. */
 export const getTopicExamStats = (route: TopicExamRoute): Promise<ExamStats> => getExamStats(route);
+
+/** İlerleme ekranındaki ustalık için bütün sınav sonuçları (ünite sınavları dahil; mastery eler). */
+export async function getAllExamAttempts(): Promise<ExamAttempt[]> {
+  const db = await getDatabase();
+  const rows = await db.getAllAsync<ResultRow>('SELECT * FROM topic_exam_result');
+  return rows.map((row) => {
+    const result = toResult(row);
+    return { key: result.key, takenAt: result.takenAt.getTime(), correct: result.correct, total: result.total, breakdown: result.breakdown };
+  });
+}
+
+/** Alfabe sınavı sabit planla kurulur; hedefli alıştırma birkaç sınavdan o becerinin sorularını toplar. */
+const ALPHABET_DRILL_ROUNDS = 4;
+
+/**
+ * Hedefli alıştırma (Ö7): konunun tek becerisinden en çok 10 soru, sınavın
+ * üreticileriyle. Sınav değil, alıştırma: oturum geri bildirimli açılır. Havuz
+ * küçükse (hata bulma dört birim yer) daha az soru çıkabilir.
+ */
+export function generateSkillDrill(route: TopicExamRoute, skill: TopicExamSkill, language: AppLanguage): QuizQuestionGroup[] {
+  if (route !== 'Alphabet') return generateTopicExam(route, language, skillDrillPlan(skill));
+  const seen = new Set<string>();
+  const picked: QuizQuestionGroup[] = [];
+  for (let round = 0; round < ALPHABET_DRILL_ROUNDS && picked.length < SKILL_DRILL_LENGTH; round += 1) {
+    for (const group of generateTopicExam(route, language)) {
+      const [question] = group.questions;
+      const key = `${question.type}|${question.correctAnswer}`;
+      if (question.examSkill !== skill || seen.has(key) || picked.length >= SKILL_DRILL_LENGTH) continue;
+      seen.add(key);
+      picked.push(group);
+    }
+  }
+  return picked;
+}

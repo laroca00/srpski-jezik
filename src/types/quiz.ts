@@ -1,3 +1,4 @@
+import type { TopicExamRoute } from '@utils/topicExam';
 import type { VocabularyItem } from './vocabulary';
 
 export type QuizQuestionType =
@@ -130,6 +131,11 @@ export interface QuizQuestion {
   listeningText?: string;
   /** Konu sınavında sorunun ölçtüğü alt beceri; sonuç dökümü buna göre. */
   examSkill?: TopicExamSkill;
+  /**
+   * Konu sınavının konusu (Ö7). Hata defteri konuyu tipten değil buradan okur:
+   * sınavın doğru/yanlış, hata bulma ve dönüştürme soruları tipinden konu vermez.
+   */
+  examRoute?: TopicExamRoute;
   /**
    * transform sorusunda: kaynak cümle, doğru biçimle ("Ja čekam autobus na stanici.").
    * Olumsuzluk sınavının havuzunda örnek cümleden kurulan negation sorusu da taşır

@@ -1,6 +1,6 @@
 import { ALL_LESSONS } from '@data/lessonData';
 import { STORIES } from '@data/storyData';
-import { LISTENING_GAP_MS, LISTENING_RATE, LISTENING_SLOW_RATE, listeningLessons, listeningRate, nextSentence } from '@utils/listening';
+import { LISTENING_GAP_MS, LISTENING_RATE, LISTENING_SLOW_RATE, listeningLessons, listeningRate, listeningSourceId, nextSentence } from '@utils/listening';
 
 describe('dinleme hızı', () => {
   it('normal hız kelime sesiyle aynı (0.85) ve ayardaki oynatma hızıyla çarpılır', () => {
@@ -37,10 +37,17 @@ describe('sıradaki cümle', () => {
 describe('dinleme dersleri', () => {
   const lessons = listeningLessons(ALL_LESSONS);
 
-  it('müfredattaki 22 hikâyenin tamamı, müfredat sırasıyla; diyaloglar yok (anlama sorusu yok)', () => {
-    expect(lessons).toHaveLength(22);
+  it('müfredattaki 22 hikâyenin tamamı ve (29 Kasım) anlama sorusu yazılmış 6 diyalog, müfredat sırasıyla', () => {
+    expect(lessons).toHaveLength(28);
     expect(lessons.slice(0, 3).map((lesson) => lesson.id)).toEqual(['u2_story', 'u3_story', 'u4_story']);
-    expect(lessons.every((lesson) => lesson.kind === 'story')).toBe(true);
-    expect(new Set(lessons.map((lesson) => lesson.storyId))).toEqual(new Set(STORIES.map((story) => story.id)));
+    const stories = lessons.filter((lesson) => lesson.kind === 'story');
+    expect(new Set(stories.map((lesson) => lesson.storyId))).toEqual(new Set(STORIES.map((story) => story.id)));
+    expect(lessons.filter((lesson) => lesson.kind === 'dialogue').map((lesson) => lesson.id)).toEqual(['u7_d1', 'u7_d2', 'u7_d3', 'u7_d4', 'u9_d1', 'u27_d1']);
+    const order = ALL_LESSONS.map((lesson) => lesson.id);
+    expect(lessons.map((lesson) => order.indexOf(lesson.id))).toEqual([...lessons.map((lesson) => order.indexOf(lesson.id))].sort((a, b) => a - b));
+  });
+
+  it('dersin dinleme kimliği: hikâyede storyId, diyalogda dialogueId', () => {
+    expect(lessons.map((lesson) => listeningSourceId(lesson)).filter((id) => id?.startsWith('d_'))).toEqual(['d_restaurant', 'd_doctor', 'd_shopping', 'd_directions', 'd_cafe', 'd_airport']);
   });
 });

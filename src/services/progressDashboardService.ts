@@ -1,6 +1,8 @@
 import { getDatabase } from './databaseService';
 import { getConfusionPairs, getSkillCounters, getSpokenWordCount } from './learningSignalsService';
 import { getMistakeBook } from './mistakeBookService';
+import { getAllExamAttempts } from './topicExamService';
+import { topicMastery, type TopicMastery } from '@utils/mastery';
 import { getReviewForecast } from './progressService';
 import { getWeeklySummary } from './weeklySummaryService';
 import { ALL_LESSONS, UNITS } from '@data/lessonData';
@@ -46,11 +48,13 @@ export interface ProgressDashboard {
   caseConfusions: CaseConfusion[];
   /** Hata defterindeki soru sayısı. */
   mistakeBookCount: number;
+  /** Girilen konu sınavlarının ustalık satırları (Ö7), müfredat sırasıyla. */
+  topicMastery: TopicMastery[];
 }
 
 export async function getProgressDashboard(now: Date = new Date()): Promise<ProgressDashboard> {
   const db = await getDatabase();
-  const [learnedRows, lessonRows, counters, spoken, weekly, forecast, confusions, mistakeBook] = await Promise.all([
+  const [learnedRows, lessonRows, counters, spoken, weekly, forecast, confusions, mistakeBook, examAttempts] = await Promise.all([
     db.getAllAsync<{ word_id: string }>(
       "SELECT word_id FROM user_progress WHERE status = 'known' OR confidence_level >= ?",
       LEARNED_CONFIDENCE,
@@ -63,6 +67,7 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
     getConfusionPairs(10),
     // Defter en fazla MISTAKE_BOOK_LIMIT satır; sayı ve hâl karışıklıkları tek okumadan.
     getMistakeBook(),
+    getAllExamAttempts(),
   ]);
 
   const totalWords = INITIAL_VOCABULARY.length;
@@ -102,5 +107,6 @@ export async function getProgressDashboard(now: Date = new Date()): Promise<Prog
     confusions,
     caseConfusions: rankCaseConfusions(mistakeBook, 3),
     mistakeBookCount: mistakeBook.length,
+    topicMastery: topicMastery(examAttempts),
   };
 }

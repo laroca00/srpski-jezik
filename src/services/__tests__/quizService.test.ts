@@ -276,7 +276,8 @@ describe('quiz soru üretimi', () => {
       // Eski döngü tipi kelimeye körlemesine atıyordu; geçmiş zaman 12 soruda
       // en fazla 1 kez, çoğu zaman hiç çıkmıyordu.
       for (let i = 0; i < 100; i++) {
-        const groups = generateQuizGroups(VERBS, buildQuizOptions(VERBS, 'latin', { language: 'tr' }));
+        // Ek konu (zamir, sayı, olumsuzluk…) bir yer alır; kota mekaniği onsuz sınanır (ek konu ayrı testte).
+        const groups = generateQuizGroups(VERBS, { ...buildQuizOptions(VERBS, 'latin', { language: 'tr' }), extraGrammar: [] });
         expect(countType(groups, 'past_tense')).toBe(2);
         expect(countType(groups, 'conjugation')).toBe(2);
       }
@@ -284,7 +285,7 @@ describe('quiz soru üretimi', () => {
 
     it('yiyecek quizinde her seferinde 2 akuzatif + 2 cinsiyet sorusu çıkar', () => {
       for (let i = 0; i < 100; i++) {
-        const groups = generateQuizGroups(FOOD, buildQuizOptions(FOOD, 'latin', { language: 'tr' }));
+        const groups = generateQuizGroups(FOOD, { ...buildQuizOptions(FOOD, 'latin', { language: 'tr' }), extraGrammar: [] });
         expect(countType(groups, 'accusative')).toBe(2);
         expect(countType(groups, 'gender')).toBe(2);
       }
@@ -743,7 +744,8 @@ describe('generatePresentQuiz', () => {
 describe('8-10. ünite kelimeleri', () => {
   it('prezent quizi 40 fiilin hepsini kapsar', () => {
     const asked = new Set<string>();
-    for (let run = 0; run < 200; run++) {
+    // Kapsama rastgele: fiil sayısı 306'ya çıkınca 200 tur her fiili görmeye yetmeyebiliyordu (29 Kasım), 500 tur yeterli pay bırakıyor.
+    for (let run = 0; run < 500; run++) {
       generatePresentQuiz({ language: 'tr' }).forEach((group) => asked.add(group.questions[0].word.id));
     }
     expect(CONJUGATIONS.every((entry) => asked.has(entry.wordId))).toBe(true);

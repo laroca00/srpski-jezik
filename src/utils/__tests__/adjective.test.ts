@@ -1,5 +1,5 @@
 import { adjectivePhrase, adjectiveStem, agreeAdjective } from '@utils/adjective';
-import { ADJECTIVE_EXCEPTION_IDS, ADJECTIVE_IDS, getAdjectiveForms, isAdjective } from '@data/adjectiveData';
+import { ADJECTIVE_EXCEPTION_IDS, ADJECTIVE_IDS, adjectiveNounIds, getAdjectiveForms, isAdjective } from '@data/adjectiveData';
 import { getNounGender } from '@data/nounData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
 import { buildQuizOptions, generateGrammarQuiz, generateQuizGroups } from '@services/quizService';
@@ -121,6 +121,17 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   descriptions_029: ['svilen', 'svilena', 'svileno'],
   descriptions_030: ['vunen', 'vunena', 'vuneno'],
   descriptions_031: ['poslednji', 'poslednja', 'poslednje'],
+  // 30 Kasım: sıra sayıları (elle).
+  counting_021: ['prvi', 'prva', 'prvo'],
+  counting_022: ['drugi', 'druga', 'drugo'],
+  counting_023: ['treći', 'treća', 'treće'],
+  counting_024: ['četvrti', 'četvrta', 'četvrto'],
+  counting_025: ['peti', 'peta', 'peto'],
+  counting_026: ['šesti', 'šesta', 'šesto'],
+  counting_027: ['sedmi', 'sedma', 'sedmo'],
+  counting_028: ['osmi', 'osma', 'osmo'],
+  counting_029: ['deveti', 'deveta', 'deveto'],
+  counting_030: ['deseti', 'deseta', 'deseto'],
   descriptions_032: ['sledeći', 'sledeća', 'sledeće'],
   descriptions_033: ['prošli', 'prošla', 'prošlo'],
   descriptions_034: ['praznični', 'praznična', 'praznično'],
@@ -188,6 +199,98 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   work_042: ['poslovni', 'poslovna', 'poslovno'],
   work_043: ['prekovremeni', 'prekovremena', 'prekovremeno'],
   work_044: ['zahtevan', 'zahtevna', 'zahtevno'],
+  // 28 Kasım: education (elle).
+  education_039: ['odličan', 'odlična', 'odlično'],
+  education_040: ['obavezan', 'obavezna', 'obavezno'],
+  education_041: ['izborni', 'izborna', 'izborno'],
+  education_042: ['pismeni', 'pismena', 'pismeno'],
+  education_043: ['usmeni', 'usmena', 'usmeno'],
+  education_044: ['školski', 'školska', 'školsko'],
+  education_045: ['studentski', 'studentska', 'studentsko'],
+  // 28 Kasım: media (elle).
+  media_041: ['popularan', 'popularna', 'popularno'],
+  media_042: ['aktuelan', 'aktuelna', 'aktuelno'],
+  media_043: ['lokalni', 'lokalna', 'lokalno'],
+  media_044: ['svetski', 'svetska', 'svetsko'],
+  media_045: ['javni', 'javna', 'javno'],
+  media_046: ['zvaničan', 'zvanična', 'zvanično'],
+  // 28 Kasım: relationships (elle).
+  relationships_041: ['veran', 'verna', 'verno'],
+  relationships_042: ['grub', 'gruba', 'grubo'],
+  relationships_043: ['sebičan', 'sebična', 'sebično'],
+  relationships_044: ['nežan', 'nežna', 'nežno'],
+  relationships_045: ['razveden', 'razvedena', 'razvedeno'],
+  relationships_046: ['zajednički', 'zajednička', 'zajedničko'],
+  relationships_047: ['ljubavni', 'ljubavna', 'ljubavno'],
+  // 28 Kasım: sport (elle).
+  sport_041: ['sportski', 'sportska', 'sportsko'],
+  sport_042: ['fizički', 'fizička', 'fizičko'],
+  sport_043: ['aktivan', 'aktivna', 'aktivno'],
+  sport_044: ['izdržljiv', 'izdržljiva', 'izdržljivo'],
+  sport_045: ['olimpijski', 'olimpijska', 'olimpijsko'],
+  sport_046: ['timski', 'timska', 'timsko'],
+  sport_047: ['nerešen', 'nerešena', 'nerešeno'],
+  // 28 Kasım: environment (elle).
+  environment_041: ['ekološki', 'ekološka', 'ekološko'],
+  environment_042: ['zagađen', 'zagađena', 'zagađeno'],
+  environment_043: ['organski', 'organska', 'organsko'],
+  environment_044: ['obnovljiv', 'obnovljiva', 'obnovljivo'],
+  environment_045: ['prirodan', 'prirodna', 'prirodno'],
+  environment_046: ['divlji', 'divlja', 'divlje'],
+  environment_047: ['zaštićen', 'zaštićena', 'zaštićeno'],
+  // 29 Kasım: celebrations (elle). -šnji yumuşak gövde: nötr -e.
+  celebrations_041: ['svečan', 'svečana', 'svečano'],
+  celebrations_042: ['božićni', 'božićna', 'božićno'],
+  celebrations_043: ['uskršnji', 'uskršnja', 'uskršnje'],
+  celebrations_044: ['novogodišnji', 'novogodišnja', 'novogodišnje'],
+  celebrations_045: ['rođendanski', 'rođendanska', 'rođendansko'],
+  celebrations_046: ['tradicionalan', 'tradicionalna', 'tradicionalno'],
+  // 29 Kasım: abstract (elle). ć yumuşak: nötr -e (moguće); -an kayan a: jasna, konkretna, apstraktna, slična.
+  abstract_041: ['moguć', 'moguća', 'moguće'],
+  abstract_042: ['nemoguć', 'nemoguća', 'nemoguće'],
+  abstract_043: ['jasan', 'jasna', 'jasno'],
+  abstract_044: ['konkretan', 'konkretna', 'konkretno'],
+  abstract_045: ['apstraktan', 'apstraktna', 'apstraktno'],
+  abstract_046: ['sličan', 'slična', 'slično'],
+  // 29 Kasım: cooking (elle). kuvan a'sını korur (kuvana, istisna); -en ortaçlar a'sız; domaći nötr -e.
+  cooking_039: ['kuvan', 'kuvana', 'kuvano'],
+  cooking_040: ['pečen', 'pečena', 'pečeno'],
+  cooking_041: ['pržen', 'pržena', 'prženo'],
+  cooking_042: ['sirov', 'sirova', 'sirovo'],
+  cooking_043: ['mlak', 'mlaka', 'mlako'],
+  cooking_044: ['hrskav', 'hrskava', 'hrskavo'],
+  cooking_045: ['domaći', 'domaća', 'domaće'],
+  // 29 Kasım: shopping2 (elle). -an'da a düşer (povoljna, polovna, tesna); -en ortaçlarda a yok (snižena, ograničena).
+  shopping2_035: ['snižen', 'snižena', 'sniženo'],
+  shopping2_036: ['povoljan', 'povoljna', 'povoljno'],
+  shopping2_037: ['polovan', 'polovna', 'polovno'],
+  shopping2_038: ['tesan', 'tesna', 'tesno'],
+  shopping2_039: ['kvalitetan', 'kvalitetna', 'kvalitetno'],
+  shopping2_040: ['elegantan', 'elegantna', 'elegantno'],
+  shopping2_041: ['ograničen', 'ograničena', 'ograničeno'],
+  // 29 Kasım: internet (elle). -an'da a düşer (bežična, dostupna) ama zaključan ortaçtır, a kalır (zaključana); digitalni, mobilni -i'li.
+  internet_037: ['bežičan', 'bežična', 'bežično'],
+  internet_038: ['dostupan', 'dostupna', 'dostupno'],
+  internet_039: ['zaključan', 'zaključana', 'zaključano'],
+  internet_040: ['digitalni', 'digitalna', 'digitalno'],
+  internet_041: ['mobilni', 'mobilna', 'mobilno'],
+  // 30 Kasım: culture (elle). klasičan → klasična (kayan a); savremen -en; muzički, umetnički, kulturni, narodni -i'li (k değişmez: muzička).
+  culture_044: ['muzički', 'muzička', 'muzičko'],
+  culture_045: ['klasičan', 'klasična', 'klasično'],
+  culture_046: ['savremen', 'savremena', 'savremeno'],
+  culture_047: ['umetnički', 'umetnička', 'umetničko'],
+  culture_048: ['kulturni', 'kulturna', 'kulturno'],
+  culture_049: ['narodni', 'narodna', 'narodno'],
+  // 30 Kasım: health2 (elle). hroničan → hronična, zarazan → zarazna, bolan → bolna (kayan a); zdravstveni -i'li.
+  health2_044: ['hroničan', 'hronična', 'hronično'],
+  health2_045: ['zarazan', 'zarazna', 'zarazno'],
+  health2_046: ['bolan', 'bolna', 'bolno'],
+  health2_047: ['zdravstveni', 'zdravstvena', 'zdravstveno'],
+  // 30 Kasım: travel2 (elle). Dördü de -i'li: međunarodna, putna, planinska, primorska.
+  travel2_040: ['međunarodni', 'međunarodna', 'međunarodno'],
+  travel2_041: ['putni', 'putna', 'putno'],
+  travel2_042: ['planinski', 'planinska', 'planinsko'],
+  travel2_043: ['primorski', 'primorska', 'primorsko'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -203,11 +306,13 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan', () => {
+    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan; sonradan gelen svečan 19., kuvan 20. istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
         'adjectives_023', // beo
+        'celebrations_041', // svečan → svečana
+        'cooking_039', // kuvan → kuvana
         'descriptions_004', // prostran → prostrana
         'descriptions_037', // odrastao → odrasla
         'descriptions_038', // veseo → vesela
@@ -217,6 +322,7 @@ describe('sıfat uyumu', () => {
         'descriptions_049', // koristan → korisna
         'feelings_024', // razočaran → razočarana
         'feelings_032', // pospan → pospana
+        'internet_039', // zaključan → zaključana
         'qualities_002', // nizak → niska
         'qualities_006', // uzak → uska
         'qualities_007', // debeo
@@ -326,5 +432,189 @@ describe('sıfat uyumu', () => {
         expect(asked.filter((id) => ADJECTIVE_EXCEPTION_IDS.includes(id)).length).toBeGreaterThanOrEqual(2);
       }
     });
+  });
+});
+
+describe('education sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca okula yakışan öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    education_039: ['odlična ocena', 'odličan rezultat', 'odličan prosek', 'odličan esej'],
+    education_040: ['obavezan predmet', 'obavezna lektira', 'obavezno predavanje'],
+    education_041: ['izborni predmet', 'izborno predavanje'],
+    education_042: ['pismeni ispit', 'pismeni zadatak', 'pismeni kolokvijum'],
+    education_043: ['usmeni ispit', 'usmeni kolokvijum'],
+    education_044: ['školska godina', 'školska torba', 'školski raspust', 'školsko dvorište'],
+    education_045: ['studentska menza', 'studentska stipendija', 'studentski život', 'studentski indeks'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('media sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca medyaya ve kamuya yakışan öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    media_041: ['popularna pesma', 'popularan film', 'popularna serija', 'popularan kviz'],
+    media_042: ['aktuelna vest', 'aktuelan problem', 'aktuelan članak'],
+    media_043: ['lokalni radio', 'lokalna vest', 'lokalna pijaca', 'lokalni kanal'],
+    media_044: ['svetski jezik', 'svetski grad', 'svetski skandal', 'svetska štampa'],
+    media_045: ['javni park', 'javni toalet', 'javna biblioteka', 'javni prevoz'],
+    media_046: ['zvaničan jezik', 'zvaničan sajt', 'zvaničan izvor', 'zvanična objava'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('relationships sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    relationships_041: ['veran muž', 'verna žena', 'veran prijatelj', 'verna prijateljica'],
+    relationships_042: ['gruba majka', 'grub otac', 'grub brat', 'gruba sestra', 'grub sin', 'gruba ćerka', 'grub muž', 'gruba žena', 'grub prijatelj', 'gruba prijateljica'],
+    relationships_043: ['sebična majka', 'sebičan otac', 'sebičan brat', 'sebična sestra', 'sebičan sin', 'sebična ćerka', 'sebičan muž', 'sebična žena', 'sebična baka', 'sebičan deda', 'sebičan prijatelj', 'sebična prijateljica', 'sebično dete'],
+    relationships_044: ['nežna majka', 'nežan otac', 'nežan muž', 'nežna žena', 'nežna baka', 'nežan deda'],
+    relationships_045: ['razvedena majka', 'razveden otac', 'razveden brat', 'razvedena sestra', 'razveden prijatelj', 'razvedena prijateljica'],
+    relationships_046: ['zajednička kuhinja', 'zajednički stan', 'zajedničko kupatilo', 'zajednički cilj', 'zajednički život'],
+    relationships_047: ['ljubavno pismo', 'ljubavni film', 'ljubavna pesma', 'ljubavna poruka', 'ljubavni život'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('sport sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    sport_041: ['sportska torba', 'sportska odeća', 'sportska patika', 'sportski kanal', 'sportski teren'],
+    sport_042: ['fizička vežba', 'fizička snaga', 'fizički posao', 'fizičko zdravlje', 'fizička kondicija'],
+    sport_043: ['aktivna majka', 'aktivan otac', 'aktivan brat', 'aktivna sestra', 'aktivan sin', 'aktivna ćerka', 'aktivan muž', 'aktivna žena', 'aktivna baka', 'aktivan deda', 'aktivan prijatelj', 'aktivna prijateljica', 'aktivno dete'],
+    sport_044: ['izdržljiv igrač', 'izdržljiv sportista', 'izdržljiv šampion', 'izdržljiv brat', 'izdržljiva sestra'],
+    sport_045: ['olimpijski bazen', 'olimpijska medalja', 'olimpijski šampion', 'olimpijski rekord'],
+    sport_046: ['timski sport', 'timska igra', 'timski trening'],
+    sport_047: ['nerešen rezultat', 'nerešena utakmica', 'nerešen problem'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('environment sıfatlarının elle seçilmiş isimleri (28 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    environment_041: ['ekološki problem', 'ekološka kesa', 'ekološka hrana'],
+    environment_042: ['zagađen vazduh', 'zagađena voda', 'zagađena reka', 'zagađen grad', 'zagađeno more', 'zagađeno jezero'],
+    environment_043: ['organski otpad', 'organska hrana', 'organsko voće', 'organsko povrće', 'organsko mleko'],
+    environment_044: ['obnovljiva energija', 'obnovljiv izvor'],
+    environment_045: ['prirodan sok', 'prirodna hrana', 'prirodno sredstvo'],
+    environment_046: ['divlja životinja', 'divlji konj', 'divlja mačka', 'divlje cveće'],
+    environment_047: ['zaštićena vrsta', 'zaštićena životinja', 'zaštićena šuma', 'zaštićena biljka'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('celebrations sıfatlarının elle seçilmiş isimleri (29 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    celebrations_041: ['svečana večera', 'svečan ručak', 'svečana haljina', 'svečano odelo', 'svečan doček', 'svečana atmosfera'],
+    celebrations_042: ['božićni poklon', 'božićna pesma', 'božićni ukras', 'božićna večera', 'božićni post'],
+    celebrations_043: ['uskršnje jaje', 'uskršnji ručak', 'uskršnji post'],
+    celebrations_044: ['novogodišnja žurka', 'novogodišnji poklon', 'novogodišnja čestitka', 'novogodišnji vatromet', 'novogodišnji doček'],
+    celebrations_045: ['rođendanska torta', 'rođendanski poklon', 'rođendanska žurka', 'rođendanska čestitka', 'rođendanska sveća'],
+    celebrations_046: ['tradicionalna nošnja', 'tradicionalno jelo', 'tradicionalna muzika', 'tradicionalan običaj', 'tradicionalan ples', 'tradicionalna kuhinja'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('abstract sıfatlarının elle seçilmiş isimleri (29 Kasım)', () => {
+  // Bağımsız tablo: her sıfatın yalnızca doğal öbekleri, elle yazıldı.
+  const PHRASES: Record<string, string[]> = {
+    abstract_041: ['moguće rešenje', 'moguća opasnost', 'moguć rizik'],
+    abstract_042: ['nemoguć zadatak', 'nemoguća situacija', 'nemoguć cilj'],
+    abstract_043: ['jasan odgovor', 'jasno pitanje', 'jasna ideja', 'jasan plan', 'jasna razlika'],
+    abstract_044: ['konkretan primer', 'konkretan plan', 'konkretno pitanje', 'konkretan dokaz', 'konkretno rešenje'],
+    abstract_045: ['apstraktan pojam', 'apstraktna ideja', 'apstraktna teorija'],
+    abstract_046: ['sličan problem', 'slična situacija', 'slično mišljenje', 'slična ideja'],
+  };
+  const vocabulary = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
+
+  it.each(Object.entries(PHRASES))('%s yalnızca tablodaki öbekleri kurar', (id, phrases) => {
+    const forms = getAdjectiveForms(id, vocabulary.get(id)!.serbian)!;
+    const built = (adjectiveNounIds(id) ?? []).map((nounId) => {
+      const noun = vocabulary.get(nounId)!;
+      const gender = getNounGender(nounId, noun.serbian, noun.category)!.gender;
+      return adjectivePhrase(forms, gender, noun.serbian.toLowerCase());
+    });
+    expect(built).toEqual(phrases);
+  });
+});
+
+describe('sıra sayıları (30 Kasım)', () => {
+  const nouns = (id: string) =>
+    (adjectiveNounIds(id) ?? []).map((nounId) => INITIAL_VOCABULARY.find((word) => word.id === nounId)?.serbian).sort();
+  // Elle: gün, hafta, ay, yıl, soru, kat, ders, görev her sırayla; razred yalnızca 1-8 (ilkokul), čas 1-7 (okul günü).
+  const COMMON = ['Dan', 'Godina', 'Lekcija', 'Mesec', 'Nedelja', 'Pitanje', 'Sprat', 'Zadatak'];
+
+  it('isim listeleri elle beklenenle aynı', () => {
+    expect(nouns('counting_021')).toEqual([...COMMON, 'Razred', 'Čas'].sort());
+    expect(nouns('counting_027')).toEqual([...COMMON, 'Razred', 'Čas'].sort());
+    expect(nouns('counting_028')).toEqual([...COMMON, 'Razred'].sort());
+    expect(nouns('counting_029')).toEqual([...COMMON].sort());
+    expect(nouns('counting_030')).toEqual([...COMMON].sort());
+  });
+
+  it('on sıra sayısı da sıfat; sıfat dersinden (u9) sonra gelen 18. ünitenin derslerinde', () => {
+    for (let n = 21; n <= 30; n++) expect(isAdjective(`counting_0${n}`)).toBe(true);
   });
 });

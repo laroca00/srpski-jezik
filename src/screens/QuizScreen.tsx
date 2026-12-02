@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { QuizStackScreenProps } from '@navigation/types';
@@ -19,6 +19,8 @@ import {
 } from '@services/practiceService';
 import { MISTAKE_BOOK_QUIZ_ID, getMistakeBookQuiz } from '@services/mistakeBookService';
 import { EXAM_QUIZ_ID, generateExam } from '@services/examService';
+import { generateSkillDrill } from '@services/topicExamService';
+import { parseSkillDrillQuizId } from '@utils/mastery';
 import { Button } from '@components/common/Button';
 import type { QuizQuestionGroup } from '@/types/quiz';
 import { fontFamily, fontSize } from '@design/typography';
@@ -34,7 +36,9 @@ import type { Colors } from '@design/colors';
  * MISTAKES_QUIZ_ID ise hata pratiği (karıştırılan kelimeler; can ödülü yok),
  * PRESENT_QUIZ_ID ise fiillerle prezent quizi (kategori quizi gibi can harcar),
  * MISTAKE_BOOK_QUIZ_ID ise hata defterindeki soruların kendisi (can harcamaz,
- * can ödülü yok; sorular kelimeden üretilmez, defterden gelir).
+ * can ödülü yok; sorular kelimeden üretilmez, defterden gelir), `skill_drill:`
+ * önekliyse konu sınavının tek becerisinden hedefli alıştırma (Ö7; defter gibi
+ * hazır sorular, can harcamaz).
  *
  * Kategori quizi can harcar. Pratik can harcamaz, bitirilince can kazandırır;
  * kelimeleri aralıklı tekrardan gelir (hafızası en zayıf olanlar), şıklar ise
@@ -50,7 +54,9 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
   const isBook = categoryId === MISTAKE_BOOK_QUIZ_ID;
   // A1 deneme sınavı: sorular hazır gelir (examService), can harcamaz.
   const isExam = categoryId === EXAM_QUIZ_ID;
-  const isPrebuilt = isBook || isExam;
+  // Nesne her çizimde yeniden kurulmasın: yükleme efektinin bağımlılığı.
+  const drill = useMemo(() => parseSkillDrillQuizId(categoryId), [categoryId]);
+  const isPrebuilt = isBook || isExam || drill !== null;
   const isPractice = isHeartPractice || categoryId === MISTAKES_QUIZ_ID || isPrebuilt;
   const { addHearts } = useGamificationContext();
   const { isPremium } = usePremium();
@@ -80,7 +86,11 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     // Yalnızca bir kez: oturum sırasında defter değişse de sorular sabit kalmalı.
     if (!isPrebuilt || !prerequisitesReady || bookGroups !== null) return;
     let cancelled = false;
-    (isExam ? Promise.resolve(generateExam(language, audioEnabled)) : getMistakeBookQuiz(audioEnabled))
+    (drill
+      ? Promise.resolve(generateSkillDrill(drill.route, drill.skill, language))
+      : isExam
+        ? Promise.resolve(generateExam(language, audioEnabled))
+        : getMistakeBookQuiz(audioEnabled))
       .then((groups) => {
         if (!cancelled) setBookGroups(groups);
       })
@@ -91,7 +101,7 @@ export function QuizScreen({ route, navigation }: QuizStackScreenProps<'Quiz'>) 
     return () => {
       cancelled = true;
     };
-  }, [audioEnabled, bookGroups, isExam, isPrebuilt, language, prerequisitesReady]);
+  }, [audioEnabled, bookGroups, drill, isExam, isPrebuilt, language, prerequisitesReady]);
 
   const isPresent = categoryId === PRESENT_QUIZ_ID;
   const { items: categoryWords, isLoading: isCategoryLoading } = useVocabulary({

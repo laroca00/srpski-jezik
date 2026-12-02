@@ -4,9 +4,9 @@ import {
   collectSessionMistakes,
   keysOverLimit,
   mergeMistake,
-  mistakeTopic,
   parseStoredQuestion,
   pickMistakeQuiz,
+  questionTopic,
   replayQuestion,
   type MistakeEntry,
 } from '@utils/mistakeBook';
@@ -29,7 +29,7 @@ interface MistakeRow {
 
 function toEntry(row: MistakeRow): MistakeEntry | null {
   const question = parseStoredQuestion(row.question);
-  const topic = question ? mistakeTopic(question.type) : null;
+  const topic = question ? questionTopic(question) : null;
   if (!question || !topic) return null;
   return {
     key: row.key,

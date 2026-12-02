@@ -107,6 +107,18 @@ const STEM_NOT_IN_EXAMPLE = new Set([
   "directions_028", "directions_031", // sići → siđem, odvesti → odvedem
   "routine_023", "routine_024", "routine_029", // leći → legnem, zaspati → zaspim, trajati → traje
   "moreverbs_052", // pozvati → pozovem (D1)
+  "education_029", "education_031", "education_032", // polagati → polažem, pasti → padnem, upisati → upišem (28 Kasım)
+  "media_033", "media_037", "media_039", // emitovati → emituje, čuti → čujem, lagati → lažeš (28 Kasım)
+  "relationships_036", "relationships_038", // sresti → sretnem, ćutati → ćutiš (28 Kasım)
+  "environment_030", "environment_035", // disati → dišem, štedeti → štedimo (28 Kasım)
+  "aspect_001", "aspect_011", "aspect_014", // napisati → napišem, pojesti → pojedem, oprati → operem (29 Kasım)
+  "aspect_021", "aspect_024", "aspect_046", // davati → daje, slati → šalje, sesti → sednem
+  "motion_006", "motion_013", // stizati → stiže, poći → pođeš
+  "motion_028", "motion_035", "motion_037", // dovesti → dovedem, sleteti → sleti, otrčati → otrči
+  "abstract_035", "abstract_039", // dokazati → dokažeš, uticati → utiče (29 Kasım)
+  "cooking_023", // peći → peče (29 Kasım)
+  "shopping2_028", // upakovati → upakujete (29 Kasım)
+  "travel2_030", "travel2_031", "travel2_034", // otkazati → otkažem, spakovati → spakujem, kampovati → kampujemo (30 Kasım)
   // isim ve sıfatlar: kayan a, ses değişimi, düzensiz çoğul
   "adjectives_023", "body_004", "animals_001", "qualities_006", "qualities_037", "journeys_026", "furniture_042",
   "household_024",

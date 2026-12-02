@@ -55,6 +55,27 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   directions_031: { mSg: 'odveo', fSg: 'odvela', nSg: 'odvelo', mPl: 'odveli', fPl: 'odvele', nPl: 'odvela' }, // Odvesti
   // 26 Kasım (routine): leći → legao (gövde -g-, reći → rekao gibi; *leo değil).
   routine_023: { mSg: 'legao', fSg: 'legla', nSg: 'leglo', mPl: 'legli', fPl: 'legle', nPl: 'legla' }, // Leći
+  // 28 Kasım (education): pasti → pao (gövde pad-, d ortaçta düşer; kural *paso verirdi).
+  education_031: { mSg: 'pao', fSg: 'pala', nSg: 'palo', mPl: 'pali', fPl: 'pale', nPl: 'pala' }, // Pasti
+  // 28 Kasım (relationships): razvesti se → razveo se (odvesti gibi, d düşer), sresti → sreo (t düşer; kural *sresao verirdi).
+  // İstisna biçimi kuralın ' se' ekini almaz: dönüşlü fiilde se elle yazılır.
+  relationships_033: { mSg: 'razveo se', fSg: 'razvela se', nSg: 'razvelo se', mPl: 'razveli se', fPl: 'razvele se', nPl: 'razvela se' }, // Razvesti se
+  relationships_036: { mSg: 'sreo', fSg: 'srela', nSg: 'srelo', mPl: 'sreli', fPl: 'srele', nPl: 'srela' }, // Sresti
+  // 29 Kasım (aspect): prevesti → preveo (odvesti gibi), pojesti → pojeo (jesti gibi), pomoći → pomogao (moći gibi),
+  // sesti → seo (kural *seso verirdi), obući se → obukao se (gövde -k-, reći → rekao gibi).
+  aspect_005: { mSg: 'preveo', fSg: 'prevela', nSg: 'prevelo', mPl: 'preveli', fPl: 'prevele', nPl: 'prevela' }, // Prevesti
+  aspect_011: { mSg: 'pojeo', fSg: 'pojela', nSg: 'pojelo', mPl: 'pojeli', fPl: 'pojele', nPl: 'pojela' }, // Pojesti
+  aspect_041: { mSg: 'pomogao', fSg: 'pomogla', nSg: 'pomoglo', mPl: 'pomogli', fPl: 'pomogle', nPl: 'pomogla' }, // Pomoći
+  aspect_046: { mSg: 'seo', fSg: 'sela', nSg: 'selo', mPl: 'seli', fPl: 'sele', nPl: 'sela' }, // Sesti
+  aspect_048: { mSg: 'obukao se', fSg: 'obukla se', nSg: 'obuklo se', mPl: 'obukli se', fPl: 'obukle se', nPl: 'obukla se' }, // Obući se
+  // 29 Kasım (motion): -ći fiilleri ići → išao gibi (prići → prišao, obići, poći, zaobići, naići); dovesti → doveo (odvesti gibi).
+  motion_009: { mSg: 'prišao', fSg: 'prišla', nSg: 'prišlo', mPl: 'prišli', fPl: 'prišle', nPl: 'prišla' }, // Prići
+  motion_011: { mSg: 'obišao', fSg: 'obišla', nSg: 'obišlo', mPl: 'obišli', fPl: 'obišle', nPl: 'obišla' }, // Obići
+  motion_013: { mSg: 'pošao', fSg: 'pošla', nSg: 'pošlo', mPl: 'pošli', fPl: 'pošle', nPl: 'pošla' }, // Poći
+  motion_014: { mSg: 'zaobišao', fSg: 'zaobišla', nSg: 'zaobišlo', mPl: 'zaobišli', fPl: 'zaobišle', nPl: 'zaobišla' }, // Zaobići
+  motion_015: { mSg: 'naišao', fSg: 'naišla', nSg: 'naišlo', mPl: 'naišli', fPl: 'naišle', nPl: 'naišla' }, // Naići
+  motion_028: { mSg: 'doveo', fSg: 'dovela', nSg: 'dovelo', mPl: 'doveli', fPl: 'dovele', nPl: 'dovela' }, // Dovesti  // 29 Kasım (cooking): peći → pekao (gövde -k-, reći → rekao gibi; -ći fiili kuraldan biçim almaz).
+  cooking_023: { mSg: 'pekao', fSg: 'pekla', nSg: 'peklo', mPl: 'pekli', fPl: 'pekle', nPl: 'pekla' }, // Peći
 };
 
 /**

@@ -20,6 +20,10 @@ export interface RoleplayState {
   turns: RoleplayTurn[];
   /** Yanlış ya da kaba seçim sayısı. */
   mistakes: number;
+  /** Verilen her cevap için: ilk denemede mi (o replikte yanlış / kaba seçim olmadan). XP ve beceri buradan. */
+  replies: boolean[];
+  /** Şu anki replikte yapılan yanlış / kaba seçim sayısı (cevap verilince sıfırlanır). */
+  nodeMistakes: number;
 }
 
 export type RoleplayOutcome =
@@ -33,7 +37,7 @@ export function getRoleplayNode(scene: RoleplayScene, nodeId: string): RoleplayN
 }
 
 export function startRoleplay(scene: RoleplayScene): RoleplayState {
-  return { sceneId: scene.id, nodeId: scene.start, turns: [], mistakes: 0 };
+  return { sceneId: scene.id, nodeId: scene.start, turns: [], mistakes: 0, replies: [], nodeMistakes: 0 };
 }
 
 export function isEndNode(roleplayNode: RoleplayNode): boolean {
@@ -55,14 +59,14 @@ export function chooseRoleplay(
   if (!choice) throw new Error(`Geçersiz seçim: ${scene.id}/${current.id}#${choiceIndex}`);
   if (choice.kind !== 'good') {
     return {
-      state: { ...state, mistakes: state.mistakes + 1 },
+      state: { ...state, mistakes: state.mistakes + 1, nodeMistakes: state.nodeMistakes + 1 },
       outcome: { kind: 'corrected', tone: choice.kind, feedbackTr: choice.feedbackTr, feedbackEn: choice.feedbackEn },
     };
   }
   const turns: RoleplayTurn[] = [...state.turns, { speaker: 'other', text: current.line }, { speaker: 'you', text: choice }];
   const next = getRoleplayNode(scene, choice.next);
   return {
-    state: { ...state, nodeId: next.id, turns },
+    state: { ...state, nodeId: next.id, turns, replies: [...state.replies, state.nodeMistakes === 0], nodeMistakes: 0 },
     outcome: { kind: 'advanced', finished: isEndNode(next) },
   };
 }

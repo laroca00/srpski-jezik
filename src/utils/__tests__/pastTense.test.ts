@@ -241,6 +241,250 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   work_033: { mSg: 'prijavio se', fSg: 'prijavila se' },
   work_034: { mSg: 'napredovao', fSg: 'napredovala' },
   work_035: { mSg: 'pregovarao', fSg: 'pregovarala' },
+  // 28 Kasım: education fiilleri (elle). pasti → pao, *paso değil.
+  education_029: { mSg: 'polagao', fSg: 'polagala' },
+  education_030: { mSg: 'položio', fSg: 'položila' },
+  education_031: { mSg: 'pao', fSg: 'pala' },
+  education_032: { mSg: 'upisao', fSg: 'upisala' },
+  education_033: { mSg: 'diplomirao', fSg: 'diplomirala' },
+  education_034: { mSg: 'prepisivao', fSg: 'prepisivala' },
+  education_035: { mSg: 'predavao', fSg: 'predavala' },
+  education_036: { mSg: 'pohađao', fSg: 'pohađala' },
+  education_037: { mSg: 'zapamtio', fSg: 'zapamtila' },
+  education_038: { mSg: 'ocenio', fSg: 'ocenila' },
+  // 28 Kasım: media fiilleri (elle). čuti → čuo (gövdedeki -j- ortaçta yok).
+  media_031: { mSg: 'objavio', fSg: 'objavila' },
+  media_032: { mSg: 'podelio', fSg: 'podelila' },
+  media_033: { mSg: 'emitovao', fSg: 'emitovala' },
+  media_034: { mSg: 'pretplatio se', fSg: 'pretplatila se' },
+  media_035: { mSg: 'snimio', fSg: 'snimila' },
+  media_036: { mSg: 'komentarisao', fSg: 'komentarisala' },
+  media_037: { mSg: 'čuo', fSg: 'čula' },
+  media_038: { mSg: 'izmislio', fSg: 'izmislila' },
+  media_039: { mSg: 'lagao', fSg: 'lagala' },
+  media_040: { mSg: 'javio se', fSg: 'javila se' },
+  // 28 Kasım: relationships fiilleri (elle). razveo se ve sreo: gövdenin d / t'si ortaçta düşer.
+  relationships_029: { mSg: 'pomirio se', fSg: 'pomirila se' },
+  relationships_030: { mSg: 'zaljubio se', fSg: 'zaljubila se' },
+  relationships_031: { mSg: 'svađao se', fSg: 'svađala se' },
+  relationships_032: { mSg: 'slagao se', fSg: 'slagala se' },
+  relationships_033: { mSg: 'razveo se', fSg: 'razvela se' },
+  relationships_034: { mSg: 'zabavljao se', fSg: 'zabavljala se' },
+  relationships_035: { mSg: 'raskinuo', fSg: 'raskinula' },
+  relationships_036: { mSg: 'sreo', fSg: 'srela' },
+  relationships_037: { mSg: 'družio se', fSg: 'družila se' },
+  relationships_038: { mSg: 'ćutao', fSg: 'ćutala' },
+  relationships_039: { mSg: 'pozdravio', fSg: 'pozdravila' },
+  relationships_040: { mSg: 'verio se', fSg: 'verila se' },
+  // 28 Kasım: sport fiilleri (elle). Hepsi kuralın düzenli -o / -la ortacı; istisna yok.
+  sport_029: { mSg: 'trenirao', fSg: 'trenirala' },
+  sport_030: { mSg: 'pobedio', fSg: 'pobedila' },
+  sport_031: { mSg: 'šutirao', fSg: 'šutirala' },
+  sport_032: { mSg: 'skijao se', fSg: 'skijala se' },
+  sport_033: { mSg: 'navijao', fSg: 'navijala' },
+  sport_034: { mSg: 'takmičio se', fSg: 'takmičila se' },
+  sport_035: { mSg: 'borio se', fSg: 'borila se' },
+  sport_036: { mSg: 'oporavio se', fSg: 'oporavila se' },
+  sport_037: { mSg: 'smršao', fSg: 'smršala' },
+  sport_038: { mSg: 'ugojio se', fSg: 'ugojila se' },
+  sport_039: { mSg: 'povredio se', fSg: 'povredila se' },
+  sport_040: { mSg: 'zagrejao se', fSg: 'zagrejala se' },
+  // 28 Kasım: environment fiilleri (elle). štedeti ekavski -eo (štedeo, videti → video gibi); istisna yok.
+  environment_029: { mSg: 'zagađivao', fSg: 'zagađivala' },
+  environment_030: { mSg: 'disao', fSg: 'disala' },
+  environment_031: { mSg: 'reciklirao', fSg: 'reciklirala' },
+  environment_032: { mSg: 'razvrstavao', fSg: 'razvrstavala' },
+  environment_033: { mSg: 'bacao', fSg: 'bacala' },
+  environment_034: { mSg: 'sakupljao', fSg: 'sakupljala' },
+  environment_035: { mSg: 'štedeo', fSg: 'štedela' },
+  environment_036: { mSg: 'trošio', fSg: 'trošila' },
+  environment_037: { mSg: 'topio se', fSg: 'topila se' },
+  environment_038: { mSg: 'uništio', fSg: 'uništila' },
+  environment_039: { mSg: 'sadio', fSg: 'sadila' },
+  environment_040: { mSg: 'zaštitio', fSg: 'zaštitila' },
+  // 29 Kasım: celebrations fiilleri (elle). Hepsi düzenli; istisna yok.
+  celebrations_029: { mSg: 'ukrasio', fSg: 'ukrasila' },
+  celebrations_030: { mSg: 'poklonio', fSg: 'poklonila' },
+  celebrations_031: { mSg: 'nazdravio', fSg: 'nazdravila' },
+  celebrations_032: { mSg: 'ugostio', fSg: 'ugostila' },
+  celebrations_033: { mSg: 'okupio se', fSg: 'okupila se' },
+  celebrations_034: { mSg: 'ispratio', fSg: 'ispratila' },
+  celebrations_035: { mSg: 'obeležio', fSg: 'obeležila' },
+  celebrations_036: { mSg: 'duvao', fSg: 'duvala' },
+  celebrations_037: { mSg: 'farbao', fSg: 'farbala' },
+  celebrations_038: { mSg: 'mesio', fSg: 'mesila' },
+  celebrations_039: { mSg: 'postio', fSg: 'postila' },
+  celebrations_040: { mSg: 'molio se', fSg: 'molila se' },
+  // 29 Kasım: aspect fiilleri (elle). İstisna: preveo, pojeo, pomogao, seo, obukao se.
+  aspect_001: { mSg: 'napisao', fSg: 'napisala' },
+  aspect_002: { mSg: 'pročitao', fSg: 'pročitala' },
+  aspect_003: { mSg: 'naučio', fSg: 'naučila' },
+  aspect_004: { mSg: 'nacrtao', fSg: 'nacrtala' },
+  aspect_005: { mSg: 'preveo', fSg: 'prevela' },
+  aspect_006: { mSg: 'objašnjavao', fSg: 'objašnjavala' },
+  aspect_007: { mSg: 'odgovarao', fSg: 'odgovarala' },
+  aspect_008: { mSg: 'rešavao', fSg: 'rešavala' },
+  aspect_009: { mSg: 'ispričao', fSg: 'ispričala' },
+  aspect_010: { mSg: 'pričao', fSg: 'pričala' },
+  aspect_011: { mSg: 'pojeo', fSg: 'pojela' },
+  aspect_012: { mSg: 'popio', fSg: 'popila' },
+  aspect_013: { mSg: 'skuvao', fSg: 'skuvala' },
+  aspect_014: { mSg: 'oprao', fSg: 'oprala' },
+  aspect_015: { mSg: 'spremio', fSg: 'spremila' },
+  aspect_016: { mSg: 'kupio', fSg: 'kupila' },
+  aspect_017: { mSg: 'prodao', fSg: 'prodala' },
+  aspect_018: { mSg: 'napravio', fSg: 'napravila' },
+  aspect_019: { mSg: 'uradio', fSg: 'uradila' },
+  aspect_020: { mSg: 'popravljao', fSg: 'popravljala' },
+  aspect_021: { mSg: 'davao', fSg: 'davala' },
+  aspect_022: { mSg: 'uzimao', fSg: 'uzimala' },
+  aspect_023: { mSg: 'stavljao', fSg: 'stavljala' },
+  aspect_024: { mSg: 'slao', fSg: 'slala' },
+  aspect_025: { mSg: 'vraćao', fSg: 'vraćala' },
+  aspect_026: { mSg: 'dobijao', fSg: 'dobijala' },
+  aspect_027: { mSg: 'ostavio', fSg: 'ostavila' },
+  aspect_028: { mSg: 'ostavljao', fSg: 'ostavljala' },
+  aspect_029: { mSg: 'nalazio', fSg: 'nalazila' },
+  aspect_030: { mSg: 'gubio', fSg: 'gubila' },
+  aspect_031: { mSg: 'počinjao', fSg: 'počinjala' },
+  aspect_032: { mSg: 'završavao', fSg: 'završavala' },
+  aspect_033: { mSg: 'odlučivao', fSg: 'odlučivala' },
+  aspect_034: { mSg: 'zaboravljao', fSg: 'zaboravljala' },
+  aspect_035: { mSg: 'setio se', fSg: 'setila se' },
+  aspect_036: { mSg: 'otvarao', fSg: 'otvarala' },
+  aspect_037: { mSg: 'zatvarao', fSg: 'zatvarala' },
+  aspect_038: { mSg: 'pogledao', fSg: 'pogledala' },
+  aspect_039: { mSg: 'sačekao', fSg: 'sačekala' },
+  aspect_040: { mSg: 'zakasnio', fSg: 'zakasnila' },
+  aspect_041: { mSg: 'pomogao', fSg: 'pomogla' },
+  aspect_042: { mSg: 'dolazio', fSg: 'dolazila' },
+  aspect_043: { mSg: 'pozivao', fSg: 'pozivala' },
+  aspect_044: { mSg: 'posećivao', fSg: 'posećivala' },
+  aspect_045: { mSg: 'pokazivao', fSg: 'pokazivala' },
+  aspect_046: { mSg: 'seo', fSg: 'sela' },
+  aspect_047: { mSg: 'ustao', fSg: 'ustala' },
+  aspect_048: { mSg: 'obukao se', fSg: 'obukla se' },
+  aspect_049: { mSg: 'istuširao se', fSg: 'istuširala se' },
+  aspect_050: { mSg: 'otpevao', fSg: 'otpevala' },
+  // 29 Kasım: motion fiilleri (elle). İstisna: prišao, obišao, pošao, zaobišao, naišao, doveo.
+  motion_001: { mSg: 'ulazio', fSg: 'ulazila' },
+  motion_002: { mSg: 'odlazio', fSg: 'odlazila' },
+  motion_003: { mSg: 'prelazio', fSg: 'prelazila' },
+  motion_004: { mSg: 'prolazio', fSg: 'prolazila' },
+  motion_005: { mSg: 'silazio', fSg: 'silazila' },
+  motion_006: { mSg: 'stizao', fSg: 'stizala' },
+  motion_007: { mSg: 'vraćao se', fSg: 'vraćala se' },
+  motion_008: { mSg: 'prilazio', fSg: 'prilazila' },
+  motion_009: { mSg: 'prišao', fSg: 'prišla' },
+  motion_010: { mSg: 'obilazio', fSg: 'obilazila' },
+  motion_011: { mSg: 'obišao', fSg: 'obišla' },
+  motion_012: { mSg: 'polazio', fSg: 'polazila' },
+  motion_013: { mSg: 'pošao', fSg: 'pošla' },
+  motion_014: { mSg: 'zaobišao', fSg: 'zaobišla' },
+  motion_015: { mSg: 'naišao', fSg: 'naišla' },
+  motion_016: { mSg: 'popeo se', fSg: 'popela se' },
+  motion_017: { mSg: 'penjao se', fSg: 'penjala se' },
+  motion_018: { mSg: 'spustio se', fSg: 'spustila se' },
+  motion_019: { mSg: 'prošetao', fSg: 'prošetala' },
+  motion_020: { mSg: 'odšetao', fSg: 'odšetala' },
+  motion_021: { mSg: 'donosio', fSg: 'donosila' },
+  motion_022: { mSg: 'odneo', fSg: 'odnela' },
+  motion_023: { mSg: 'odnosio', fSg: 'odnosila' },
+  motion_024: { mSg: 'preneo', fSg: 'prenela' },
+  motion_025: { mSg: 'prenosio', fSg: 'prenosila' },
+  motion_026: { mSg: 'uneo', fSg: 'unela' },
+  motion_027: { mSg: 'izneo', fSg: 'iznela' },
+  motion_028: { mSg: 'doveo', fSg: 'dovela' },
+  motion_029: { mSg: 'dovodio', fSg: 'dovodila' },
+  motion_030: { mSg: 'odvozio', fSg: 'odvozila' },
+  motion_031: { mSg: 'prevozio', fSg: 'prevozila' },
+  motion_032: { mSg: 'odleteo', fSg: 'odletela' },
+  motion_033: { mSg: 'doleteo', fSg: 'doletela' },
+  motion_034: { mSg: 'poleteo', fSg: 'poletela' },
+  motion_035: { mSg: 'sleteo', fSg: 'sletela' },
+  motion_036: { mSg: 'preleteo', fSg: 'preletela' },
+  motion_037: { mSg: 'otrčao', fSg: 'otrčala' },
+  motion_038: { mSg: 'dotrčao', fSg: 'dotrčala' },
+  motion_039: { mSg: 'pretrčao', fSg: 'pretrčala' },
+  motion_040: { mSg: 'preplivao', fSg: 'preplivala' },
+  // 29 Kasım: abstract fiilleri (elle). Gövde değişimi geçmişe geçmez: dokazao, uticao. İstisna yok.
+  abstract_031: { mSg: 'sumnjao', fSg: 'sumnjala' },
+  abstract_032: { mSg: 'shvatio', fSg: 'shvatila' },
+  abstract_033: { mSg: 'zaključio', fSg: 'zaključila' },
+  abstract_034: { mSg: 'uporedio', fSg: 'uporedila' },
+  abstract_035: { mSg: 'dokazao', fSg: 'dokazala' },
+  abstract_036: { mSg: 'zamislio', fSg: 'zamislila' },
+  abstract_037: { mSg: 'pretpostavio', fSg: 'pretpostavila' },
+  abstract_038: { mSg: 'tvrdio', fSg: 'tvrdila' },
+  abstract_039: { mSg: 'uticao', fSg: 'uticala' },
+  abstract_040: { mSg: 'raspravljao', fSg: 'raspravljala' },
+  // 29 Kasım: cooking fiilleri (elle). peći → pekao (gövde -k-, istisna); zagoreti → zagoreo (-eti, videti gibi).
+  cooking_023: { mSg: 'pekao', fSg: 'pekla' },
+  cooking_024: { mSg: 'pržio', fSg: 'pržila' },
+  cooking_025: { mSg: 'seckao', fSg: 'seckala' },
+  cooking_026: { mSg: 'mešao', fSg: 'mešala' },
+  cooking_027: { mSg: 'sipao', fSg: 'sipala' },
+  cooking_028: { mSg: 'dodao', fSg: 'dodala' },
+  cooking_029: { mSg: 'oljuštio', fSg: 'oljuštila' },
+  cooking_030: { mSg: 'rendao', fSg: 'rendala' },
+  cooking_031: { mSg: 'umutio', fSg: 'umutila' },
+  cooking_032: { mSg: 'prokuvao', fSg: 'prokuvala' },
+  cooking_033: { mSg: 'posolio', fSg: 'posolila' },
+  cooking_034: { mSg: 'ohladio', fSg: 'ohladila' },
+  cooking_035: { mSg: 'ocedio', fSg: 'ocedila' },
+  cooking_036: { mSg: 'poslužio', fSg: 'poslužila' },
+  cooking_037: { mSg: 'zagoreo', fSg: 'zagorela' },
+  cooking_038: { mSg: 'dinstao', fSg: 'dinstala' },
+  // 29 Kasım: shopping2 fiilleri (elle). Hepsi mastardan: upakovati → upakovao (-uj- yalnız şimdiki zamanda), pristajati → pristajao.
+  shopping2_026: { mSg: 'snizio', fSg: 'snizila' },
+  shopping2_027: { mSg: 'naručio', fSg: 'naručila' },
+  shopping2_028: { mSg: 'upakovao', fSg: 'upakovala' },
+  shopping2_029: { mSg: 'cenkao se', fSg: 'cenkala se' },
+  shopping2_030: { mSg: 'razgledao', fSg: 'razgledala' },
+  shopping2_031: { mSg: 'pristajao', fSg: 'pristajala' },
+  shopping2_032: { mSg: 'koštao', fSg: 'koštala' },
+  shopping2_033: { mSg: 'izmerio', fSg: 'izmerila' },
+  shopping2_034: { mSg: 'dostavio', fSg: 'dostavila' },
+  // 29 Kasım: internet fiilleri (elle). preuzeti → preuzeo (-m- yalnız şimdiki zamanda), povezati se → povezao se (ž yalnız şimdiki zamanda), kliknuti → kliknuo.
+  internet_025: { mSg: 'preuzeo', fSg: 'preuzela' },
+  internet_026: { mSg: 'sačuvao', fSg: 'sačuvala' },
+  internet_027: { mSg: 'odjavio se', fSg: 'odjavila se' },
+  internet_028: { mSg: 'instalirao', fSg: 'instalirala' },
+  internet_029: { mSg: 'ažurirao', fSg: 'ažurirala' },
+  internet_030: { mSg: 'napunio', fSg: 'napunila' },
+  internet_031: { mSg: 'kliknuo', fSg: 'kliknula' },
+  internet_032: { mSg: 'prosledio', fSg: 'prosledila' },
+  internet_033: { mSg: 'ukucao', fSg: 'ukucala' },
+  internet_034: { mSg: 'povezao se', fSg: 'povezala se' },
+  internet_035: { mSg: 'blokirao', fSg: 'blokirala' },
+  internet_036: { mSg: 'slikao', fSg: 'slikala' },
+  // 30 Kasım: culture fiilleri (elle). komponovati → komponovao (-uj- yalnız şimdiki zamanda).
+  culture_038: { mSg: 'glumio', fSg: 'glumila' },
+  culture_039: { mSg: 'režirao', fSg: 'režirala' },
+  culture_040: { mSg: 'izložio', fSg: 'izložila' },
+  culture_041: { mSg: 'aplaudirao', fSg: 'aplaudirala' },
+  culture_042: { mSg: 'nastupio', fSg: 'nastupila' },
+  culture_043: { mSg: 'komponovao', fSg: 'komponovala' },
+  // 30 Kasım: health2 fiilleri (elle). kašljati → kašljao (-lje- yalnız şimdiki zamanda); prehladiti se dönüşlü.
+  health2_037: { mSg: 'kašljao', fSg: 'kašljala' },
+  health2_038: { mSg: 'povraćao', fSg: 'povraćala' },
+  health2_039: { mSg: 'krvario', fSg: 'krvarila' },
+  health2_040: { mSg: 'prehladio se', fSg: 'prehladila se' },
+  health2_041: { mSg: 'slomio', fSg: 'slomila' },
+  health2_042: { mSg: 'lečio', fSg: 'lečila' },
+  health2_043: { mSg: 'gutao', fSg: 'gutala' },
+  // 30 Kasım: travel2 fiilleri (elle). Gövde değişimi yalnız şimdiki zamanda: rezervisao, otkazao, spakovao, istraživao; poneti → poneo, ponela (odneti → odneo gibi).
+  travel2_029: { mSg: 'rezervisao', fSg: 'rezervisala' },
+  travel2_030: { mSg: 'otkazao', fSg: 'otkazala' },
+  travel2_031: { mSg: 'spakovao', fSg: 'spakovala' },
+  travel2_032: { mSg: 'raspakovao', fSg: 'raspakovala' },
+  travel2_033: { mSg: 'ukrcao se', fSg: 'ukrcala se' },
+  travel2_034: { mSg: 'kampovao', fSg: 'kampovala' },
+  travel2_035: { mSg: 'prenoćio', fSg: 'prenoćila' },
+  travel2_036: { mSg: 'uživao', fSg: 'uživala' },
+  travel2_037: { mSg: 'poneo', fSg: 'ponela' },
+  travel2_038: { mSg: 'istraživao', fSg: 'istraživala' },
+  travel2_039: { mSg: 'sunčao se', fSg: 'sunčala se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -262,20 +506,35 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 16 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 31 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(16);
+    expect(irregular).toHaveLength(31);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
       'actions_032', // Izaći
       'actions_033', // Otići
+      'aspect_005', // Prevesti → preveo
+      'aspect_011', // Pojesti → pojeo
+      'aspect_041', // Pomoći → pomogao
+      'aspect_046', // Sesti → seo
+      'aspect_048', // Obući se → obukao se
+      'cooking_023', // Peći → pekao
       'directions_023', // Presesti → preseo
       'directions_024', // Preći → prešao
       'directions_025', // Proći → prošao
       'directions_028', // Sići → sišao
       'directions_029', // Stići → stigao
       'directions_031', // Odvesti → odveo
+      'education_031', // Pasti → pao
+      'motion_009', // Prići → prišao
+      'motion_011', // Obići → obišao
+      'motion_013', // Poći → pošao
+      'motion_014', // Zaobići → zaobišao
+      'motion_015', // Naići → naišao
+      'motion_028', // Dovesti → doveo
+      'relationships_033', // Razvesti se → razveo se
+      'relationships_036', // Sresti → sreo
       'routine_023', // Leći → legao
       'verbs_003',
       'verbs_004',
@@ -367,7 +626,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(16);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(31);
   });
 });
 

@@ -32,6 +32,24 @@ export const NEW_PERSON_IDS = new Set([
   ...ids('directions', ['004', '005', '006']),
   // 48. ünite (27 Kasım): kolega, poslodavac, kandidat, menadžer, vlasnik.
   ...ids('work', ['001', '002', '003', '004', '005']),
+  // 49. ünite (28 Kasım): brucoš.
+  'education_023',
+  // 50. ünite (28 Kasım): sunucu, izleyici, dinleyici, okur, editör.
+  ...ids('media', ['009', '010', '011', '012', '027']),
+  // 51. ünite (28 Kasım): tanıdık, tanık, sağdıç, kayınvalide, kayınpeder, partner. mladoženja (-a ile eril) ve dul / bekâr (durum adı) dışarıda.
+  ...ids('relationships', ['002', '012', '013', '015', '016', '026']),
+  // 52. ünite (28 Kasım): oyuncu, antrenör, şampiyon, kaptan. sudija / sportista (-a ile eril) ve navijač ("Imam navijača" tuhaf) dışarıda.
+  ...ids('sport', ['005', '006', '015', '025']),
+  // 54. ünite (29 Kasım): papaz, gelin, müzisyen. anđeo dışarıda ("Idem kod anđela" tuhaf).
+  ...ids('celebrations', ['022', '024', '025']),
+  // 60. ünite (29 Kasım): kasiyer (Pitam kasira, Pričam sa kasirom; prodavačica gibi). potrošač dışarıda (rol adı, "Vidim potrošača" tuhaf).
+  'shopping2_016',
+  // 62. ünite (30 Kasım): şarkıcı, ressam, yönetmen, fotoğrafçı (Idem kod fotografa, Pričam sa rediteljem). umetnik, pesnik, autor dışarıda (genel rol adı: "Idem kod autora" tuhaf).
+  ...ids('culture', ['005', '006', '009', '035']),
+  // 63. ünite (30 Kasım): cerrah, uzman doktor, hasta bakıcı (Idem kod specijaliste, Pričam sa hirurgom, Pitam bolničara).
+  ...ids('health2', ['017', '018', '034']),
+  // 64. ünite (30 Kasım): rehber, resepsiyon görevlisi (Pitam vodiča, Pričam sa recepcionerom). turista ve planinar dışarıda (genel: "Idem kod turiste" tuhaf).
+  ...ids('travel2', ['002', '003']),
 ]);
 
 /**
@@ -67,6 +85,28 @@ export const NEW_THING_IDS = new Set([
   ...ids('routine', ['002', '006', '008', '009', '010', '011', '012', '013']),
   // 48. ünite (27 Kasım): yalnızca fascikla; rapor, sözleşme gibi belgeler konu ("Kupujem izveštaj" olmaz).
   'work_018',
+  // 49. ünite (28 Kasım): taşınabilir okul eşyası (udžbenik, kreda, pernica); indeks ve lektira dışarıda ("Kupujem indeks" olmaz).
+  ...ids('education', ['010', '012', '018']),
+  // 50. ünite (28 Kasım): dergi ve anten ("Kupujem časopis"); novine çoğul-only olduğu için dışarıda, haber ve yayınlar konu.
+  ...ids('media', ['005', '021']),
+  // 52. ünite (28 Kasım): forma ve raket ("Kupujem dres / reket"); madalya satın alınmaz, dışarıda.
+  ...ids('sport', ['026', '027']),
+  // 53. ünite (28 Kasım): karton ve tohum ("Tražim karton", "Kupujem seme"); plastik, ambalaj gibi malzemeler dışarıda.
+  ...ids('environment', ['011', '025']),
+  // 54. ünite (29 Kasım): tebrik kartı, davetiye, kostüm, et, sarma, ikona, trompet, akordeon ("Kupujem kostim / harmoniku").
+  // česnica ve badnjak evde yapılır / getirilir, satın alınmaz; gozba, trpeza gibi olaylar dışarıda.
+  ...ids('celebrations', ['001', '002', '007', '010', '011', '021', '027', '028']),
+  // 59. ünite (29 Kasım): satın alınan mutfak aletleri, baharat, sos ve hazır yiyecek ("Kupujem varjaču / cimet / senf", "Nemam kvasca").
+  // Dışarıda: sastojak (soyut), testo ve kora (evde açılır, çoğunlukla çoğul "kore"), kriška ve prstohvat (ölçü), vanila (satılan biçimi vanilin šećer).
+  ...ids('cooking', ['002', '003', '005', '006', '007', '008', '009', '013', '014', '015', '016', '017', '019', '020', '021', '022']),
+  // 61. ünite (29 Kasım): cihaz ve video oyunu ("Kupujem uređaj / igricu"). Dışarıda: dopuna ("Sestra vidi dopunu" tuhaf), taster, slušalica yok; hesap, bağlantı, veri gibi soyut şeyler satın alınmaz.
+  ...ids('internet', ['014', '016']),
+  // 62. ünite (30 Kasım): roman, çizgi roman, piyano, keman, davul ("Kupujem roman / violinu", "Nemam bubnja"). Dışarıda: skulptura, portret (satın alınır ama "Tražim portret" tuhaf), instrument (çok genel).
+  ...ids('culture', ['016', '034', '021', '022', '023']),
+  // 63. ünite (30 Kasım): yalnız antibiyotik ("Kupujem antibiotik", "Nemam antibiotika"). Vakcina, injekcija, doza satın alınan eşya gibi sorulmaz; organlar ve yaralar eşya değil.
+  ...ids('health2', ['012']),
+  // 64. ünite (30 Kasım): pusula, güneş şemsiyesi, şezlong ("Kupujem kompas", "Nemam suncobrana"). Dışarıda: aranžman, vagon, trajekt (satın alınan eşya değil), yerler.
+  ...ids('travel2', ['025', '022', '023']),
 ]);
 
 /**
@@ -93,6 +133,32 @@ export const NEW_TOPIC_IDS = new Set([
   ...ids('routine', ['003', '004']),
   // 48. ünite (27 Kasım): mülakat, rapor, ilan, sonuç, kariyer, zam, staj, eğitim, sunum, terfi.
   ...ids('work', ['007', '008', '009', '010', '013', '014', '015', '016', '017', '020']),
+  // 49. ünite (28 Kasım): ders, burs, kompozisyon, edebiyat, öğrenim, yarışma, ödül, bitirme sınavı, deney, gezi.
+  ...ids('education', ['001', '004', '009', '015', '017', '019', '020', '022', '026', '027']),
+  // 50. ünite (28 Kasım): haber, yayın, makale, dizi, eleştiri, söylenti, anket, belgesel, skandal, bilgi yarışması.
+  ...ids('media', ['001', '002', '006', '008', '014', '024', '025', '026', '028', '029']),
+  // 51. ünite (28 Kasım): boşanma, kavga, arkadaşlık, anlaşma, çatışma, yanlış anlaşılma, ihanet, ziyaret, nişan, yıldönümü.
+  ...ids('relationships', ['001', '003', '004', '009', '010', '011', '018', '020', '027', '028']),
+  // 52. ünite (28 Kasım): antrenman, galibiyet, yenilgi, gol, maraton, şampiyona, sezon, rekor.
+  ...ids('sport', ['001', '002', '003', '004', '019', '020', '021', '023']),
+  // 53. ünite (28 Kasım): kirlilik, smog, ekoloji, geri dönüşüm, enerji, petrol, kuraklık, sel, deprem, yangın, yanardağ.
+  ...ids('environment', ['001', '002', '006', '008', '012', '013', '016', '017', '018', '019', '020']),
+  // 54. ünite (29 Kasım): havai fişek, yılbaşı gecesi, karnaval, isim günü, Bayram, Ramazan, oruç.
+  ...ids('celebrations', ['003', '004', '005', '015', '016', '017', '018']),
+  // 57. ünite (29 Kasım): fikir, teori, fark, durum, kader, ilerleme, sorumluluk, özgürlük, adalet, etki, sistem, risk, tehlike ("Pričamo o slobodi / o riziku").
+  // mišljenje, stav, utisak, sumnja, pažnja gibi "o ___" ile tuhaf duranlar ve -ost dışındaki tek başına konu olmayanlar dışarıda.
+  ...ids('abstract', ['001', '009', '010', '013', '014', '018', '020', '021', '022', '026', '027', '029', '030']),
+  // 60. ünite (29 Kasım): şikâyet, kampanya, değişim, ödeme, satış ("Pričamo o reklamaciji / o akciji / o plaćanju").
+  // Eşya yok: kupon, uputstvo, etiketa "Kupujem ___" kalıbında tuhaf; roba, proizvod çok genel; ölçüler (komad, kilogram, gram, litar) hiçbir kalıpta.
+  ...ids('shopping2', ['001', '003', '015', '017', '019']),
+  // 61. ünite (29 Kasım): virüs, içerik ("Pričamo o virusu / o sadržaju"). Ötekiler (nalog, link, lajk, podatak…) "o ___" ile tuhaf; kişi ve yer yok (korisnik, pratilac rol adı).
+  ...ids('internet', ['013', '024']),
+  // 62. ünite (30 Kasım): sergi, oyun, sanat, şiir, mimari, prömiyer ("Pričamo o izložbi / o umetnosti / o premijeri").
+  ...ids('culture', ['001', '002', '004', '032', '036', '025']),
+  // 63. ünite (30 Kasım): aşı, tahlil sonucu, ameliyat, teşhis, tedavi ("Pričamo o vakcini / o nalazu / o operaciji"). Belirtiler ve organlar "o ___" ile tuhaf.
+  ...ids('health2', ['003', '005', '013', '019', '020']),
+  // 64. ünite (30 Kasım): paket tur, gemi turu, yaz tatili, kış tatili, turizm ("Pričamo o letovanju / o krstarenju / o turizmu").
+  ...ids('travel2', ['006', '005', '013', '014', '027']),
 ]);
 
 /**

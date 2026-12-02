@@ -3,6 +3,7 @@ import { getAllQuizHistory, KEY_ARCHIVED_XP } from './quizService';
 import { calculateLevel, type LevelInfo } from '@utils/xpCalculator';
 import { advanceStreak, settleStreak, toLocalDateKey, type StreakAdvance, type StreakState } from '@utils/streak';
 import { getDatabase, runInTransaction } from './databaseService';
+import { getRoleplayXp } from './roleplayService';
 
 const KEY_LAST_ACTIVE_DATE = 'gamification.lastActiveDate';
 const KEY_CURRENT_STREAK = 'gamification.currentStreak';
@@ -107,14 +108,15 @@ export async function getLongestStreak(): Promise<number> {
  * Toplam XP = quiz geçmişindeki xpEarned toplamı + temizlenmiş eski kayıtların
  * arşivi. 90 günden eski kayıtlar silinirken XP'leri arşive eklenir
  * (`quizService.cleanOldQuizHistory`); eskiden eklenmiyordu ve toplam XP
- * (dolayısıyla seviye) zamanla GERİYE düşüyordu.
+ * (dolayısıyla seviye) zamanla GERİYE düşüyordu. Rol yapma sahnelerinin XP'si
+ * (roleplay_history, 30 Kasım) da eklenir; o tablo temizlenmez.
  */
 export async function getTotalXp(): Promise<number> {
-  const [history, archived] = await Promise.all([getAllQuizHistory(), getSetting(KEY_ARCHIVED_XP)]);
-  return Number(archived ?? '0') + history.reduce((sum, entry) => sum + entry.xpEarned, 0);
+  const [history, archived, roleplay] = await Promise.all([getAllQuizHistory(), getSetting(KEY_ARCHIVED_XP), getRoleplayXp()]);
+  return Number(archived ?? '0') + history.reduce((sum, entry) => sum + entry.xpEarned, 0) + roleplay;
 }
 
-/** Bugün (yerel gün başından beri) kazanılan XP. */
+/** Bugün (yerel gün başından beri) kazanılan XP; günlük hedef bundan. Rol yapma dâhil. */
 export async function getTodayXp(now: Date = new Date()): Promise<number> {
   const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const db = await getDatabase();
@@ -122,7 +124,7 @@ export async function getTodayXp(now: Date = new Date()): Promise<number> {
     'SELECT SUM(xp_earned) AS total FROM quiz_history WHERE time_started + time_taken * 1000 >= ?',
     startOfDay,
   );
-  return row?.total ?? 0;
+  return (row?.total ?? 0) + (await getRoleplayXp(startOfDay));
 }
 
 export async function getLevelInfo(): Promise<LevelInfo> {

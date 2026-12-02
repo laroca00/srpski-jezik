@@ -38,6 +38,7 @@ import type { GrammarRoute } from '@/types/lesson';
 import type { Dialogue, Story } from '@/types/reading';
 import { getDialogueById } from '@data/dialogueData';
 import { getStoryById } from '@data/storyData';
+import { getListeningStory } from '@data/listeningData';
 import { dialogueLineId, readingLineAsWord, storySentenceId } from '@utils/reading';
 import { buildPastTenseTable, getParticiple, type Participle } from '@utils/pastTense';
 import { accusativeDistractors, explainAccusative, toAccusative } from '@utils/accusative';
@@ -104,9 +105,11 @@ import { exampleTranslationOf, localized, meaningOf, pick } from '@utils/localiz
 import { DEFAULT_QUIZ_LEVEL, levelProfile } from '@utils/difficulty';
 import { fromSqlBool, getDatabase, runInTransaction, toDate, toMillis, toSqlBool } from './databaseService';
 import { shuffle } from '@utils/randomizers';
+import { taughtRoutesForWords } from '@utils/unitExam';
 import { isVerbExamRoute, type TopicExamRoute, type VerbExamRoute } from '@utils/topicExam';
 import { futureFrame, negativeFrame, pastFrame, personSwapFrame, presentFrame, type PresentFrame } from '@utils/verbExam';
 import { caseDistractors } from '@utils/caseDistractors';
+import { aspectPairKey } from '@utils/aspect';
 import { PERFECT_QUIZ_BONUS_XP } from '@utils/xpCalculator';
 import { QUESTIONS_PER_QUIZ, WORD_MATCH_BLOCK_SIZE, QUIZ_HISTORY_MAX_AGE_DAYS } from '@utils/constants';
 
@@ -119,17 +122,22 @@ const QUIZ_TYPE = 'mixed_a1';
 /**
  * Aynı anlama gelen iki kelime aynı soruda şık olamaz — ikisi de "doğru" olurdu. Anlam aktif dilde karşılaştırılır.
  * Yazılışı aynı iki kelime de olamaz ("Sto" masa/yüz, "Nedelja" hafta/pazar): Sırpça şıklı soruda aynı şık iki kez görünürdü.
+ * Bir görünüş çiftinin iki üyesi de (pisati / napisati) aynı soruda yer almaz: karşılıkları yalnızca "(bitmiş)" notuyla ayrılır.
  */
 function pickDistractors(pool: VocabularyItem[], exclude: VocabularyItem, count: number, language: AppLanguage): VocabularyItem[] {
   const usedMeanings = new Set([meaningOf(exclude, language)]);
   const usedSpellings = new Set([exclude.serbian]);
+  const excludePair = aspectPairKey(exclude);
+  const usedPairs = new Set(excludePair ? [excludePair] : []);
   const picked: VocabularyItem[] = [];
   for (const item of shuffle(pool)) {
     if (picked.length >= count) break;
     const meaning = meaningOf(item, language);
-    if (item.id === exclude.id || usedMeanings.has(meaning) || usedSpellings.has(item.serbian)) continue;
+    const pair = aspectPairKey(item);
+    if (item.id === exclude.id || usedMeanings.has(meaning) || usedSpellings.has(item.serbian) || (pair !== null && usedPairs.has(pair))) continue;
     usedMeanings.add(meaning);
     usedSpellings.add(item.serbian);
+    if (pair !== null) usedPairs.add(pair);
     picked.push(item);
   }
   return picked;
@@ -521,12 +529,24 @@ function buildPastTenseQuestion(word: VocabularyItem, t: Messages): QuizQuestion
   };
 }
 
+/**
+ * Zarf boşluğuna başka bir zarf çoğunlukla da oturur: "Danas je ___ hladno."
+ * cümlesinde prilično da izuzetno da strašno da doğru (29 Kasım, `degree` partisi;
+ * sutra / danas gibi zaman zarflarında da aynı). Cevap zarfsa çeldirici zarf olmaz;
+ * havuzda zarf dışı kelime yoksa soru kurulmaz ve çoktan seçmeliye düşülür.
+ */
+const isAdverb = (item: VocabularyItem) => item.tags.includes('adverb');
+
+export function fillBlankDistractorPool(word: VocabularyItem, pool: VocabularyItem[]): VocabularyItem[] {
+  return pool.filter((item) => !item.serbian.includes(' ') && !(isAdverb(word) && isAdverb(item)));
+}
+
 function buildFillBlankQuestion(word: VocabularyItem, pool: VocabularyItem[], language: AppLanguage): QuizQuestion | null {
   const sentence = buildClozeSentence(word);
   if (!sentence) return null;
 
   const distractors = pickDistractors(
-    pool.filter((item) => !item.serbian.includes(' ')),
+    fillBlankDistractorPool(word, pool),
     word,
     2,
     language,
@@ -967,17 +987,21 @@ function buildSpeakQuestion(word: VocabularyItem): QuizQuestion | null {
  * Eşleştirme bloğu için sıralama: ilk WORD_MATCH_BLOCK_SIZE kelimenin anlamı (arayüz
  * dilinde) birbirinden farklı olsun. Sözlükte aynı anlamlı çiftler var (Yüz: Sto / Lice,
  * Tatlı: Dezert / Sladak); ikisi aynı bloğa düşünce sağ sütunda iki "Yüz" çıkıyor ve hangisinin
- * hangisi olduğu bilinemiyordu. Aynı anlamlı ikinci kelime atılmaz, sıranın gerisine kayar.
+ * hangisi olduğu bilinemiyordu. Aynı anlamlı ikinci kelime atılmaz, sıranın gerisine kayar. Görünüş çiftinin
+ * ikinci üyesi de (pisati / napisati, karşılıkları yalnızca "(bitmiş)" notuyla ayrılır) aynı yolla geriye kayar.
  */
 export function orderForWordMatch(words: VocabularyItem[], language: AppLanguage): VocabularyItem[] {
   const block: VocabularyItem[] = [];
   const rest: VocabularyItem[] = [];
   const meanings = new Set<string>();
+  const pairs = new Set<string>();
   for (const word of words) {
     const meaning = meaningOf(word, language);
-    if (block.length < WORD_MATCH_BLOCK_SIZE && !meanings.has(meaning)) {
+    const pair = aspectPairKey(word);
+    if (block.length < WORD_MATCH_BLOCK_SIZE && !meanings.has(meaning) && (pair === null || !pairs.has(pair))) {
       block.push(word);
       meanings.add(meaning);
+      if (pair !== null) pairs.add(pair);
     } else {
       rest.push(word);
     }
@@ -1599,6 +1623,12 @@ export interface QuizGenerationOptions {
   includeVocative?: boolean;
   /** Sıfat uyumu sorusu eklensin mi (kelime havuzunda sıfat varsa). */
   includeAdjective?: boolean;
+  /**
+   * Kelimeye bağlı olmayan konular (zamir, sayı + isim, olumsuzluk, hâllerde sıfat):
+   * karışık quizde en fazla biri, bir kez. Yalnızca konunun dersi havuzun en geç
+   * dersinden önce geldiyse açılır (bkz. buildQuizOptions, taughtRoutesForWords).
+   */
+  extraGrammar?: ExtraGrammarType[];
   /** Klavyeyle yazma sorusu. */
   includeTyping?: boolean;
   /** Cümle kurma (kelime sıralama) sorusu. */
@@ -1713,11 +1743,82 @@ export function buildQuizOptions(
     includeVocative:
       grammar && words.some((word) => word.category === 'greetings') && words.some((word) => vocativeKind(word) !== null),
     includeAdjective: grammar && words.some((word) => isAdjective(word.id)),
+    extraGrammar: grammar ? extraGrammarTypes(words) : [],
     generalTypes: profile.generalTypes,
     includeWordMatch: profile.includeWordMatch,
     typeCases: profile.typeGrammar,
     distractorPool,
   };
+}
+
+/**
+ * Karışık quiz ve tekrarda kelimeye bağlı olmayan konular (backlog "Karışık quiz'e
+ * eksik tipler"). Sayı, olumsuzluk ve hâllerde sıfat yine havuzun bir kelimesiyle
+ * kurulur (kalıpta o isim / fiil varsa); zamir kelimeden bağımsızdır, bir kelimenin
+ * yerini alır. Konu, dersi havuzun en geç dersinden önce geldiyse açılır.
+ */
+export type ExtraGrammarType = 'pronoun' | 'count' | 'negation' | 'case_agreement';
+
+export const EXTRA_GRAMMAR_ROUTE: Record<ExtraGrammarType, GrammarRoute> = {
+  pronoun: 'Pronouns',
+  count: 'Numbers',
+  negation: 'Negation',
+  case_agreement: 'CaseAgreement',
+};
+
+function buildMixedPronounQuestion(t: Messages): QuizQuestion | null {
+  const build = (id: PronounId, frame: PronounFrame) => buildPronounQuestion(id, frame, t);
+  return pronounQuestions(shuffle([...PRONOUN_SHORT_FRAMES, ...PRONOUN_LONG_FRAMES]), 1, build)[0] ?? null;
+}
+
+function buildMixedCountQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  for (const frame of shuffle(COUNT_FRAMES.filter((item) => item.ids.includes(word.id)))) {
+    for (const n of shuffle(frame.numbers)) {
+      const question = buildCountQuestion(frame, word.id, n, t);
+      if (question) return question;
+    }
+  }
+  return null;
+}
+
+function buildMixedNegationQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const fromExample = buildNegativeExampleQuestion(word, t);
+  if (fromExample) return fromExample;
+  for (const frame of shuffle(NEGATION_FRAMES.filter((item) => item.verbId === word.id))) {
+    const question = buildNegationQuestion(frame, t);
+    if (question) return question;
+  }
+  return null;
+}
+
+function buildMixedAgreementQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  for (const item of shuffle(AGREEMENT_ITEMS.filter((entry) => entry.nounId === word.id))) {
+    const question = buildAgreementQuestion(item, t);
+    if (question) return question;
+  }
+  return null;
+}
+
+const EXTRA_GRAMMAR_BUILDERS: Record<ExtraGrammarType, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
+  pronoun: (_word, t) => buildMixedPronounQuestion(t),
+  count: buildMixedCountQuestion,
+  negation: buildMixedNegationQuestion,
+  case_agreement: buildMixedAgreementQuestion,
+};
+
+/** Havuzda öğretilmiş ve kurulabilen ek konular (zamir her havuzda kurulur). */
+export function extraGrammarTypes(words: VocabularyItem[]): ExtraGrammarType[] {
+  if (words.length === 0) return [];
+  const taught = taughtRoutesForWords(words.map((word) => word.id));
+  const fits: Record<ExtraGrammarType, (word: VocabularyItem) => boolean> = {
+    pronoun: () => true,
+    count: (word) => COUNT_FRAMES.some((frame) => frame.ids.includes(word.id)),
+    negation: (word) => hasConjugation(word.id) || NEGATION_FRAMES.some((frame) => frame.verbId === word.id),
+    case_agreement: (word) => AGREEMENT_ITEMS.some((item) => item.nounId === word.id),
+  };
+  return (Object.keys(EXTRA_GRAMMAR_ROUTE) as ExtraGrammarType[]).filter(
+    (type) => taught.has(EXTRA_GRAMMAR_ROUTE[type]) && words.some(fits[type]),
+  );
 }
 
 /**
@@ -2674,7 +2775,7 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
     return story ? generateStoryQuiz(story, options) : [];
   }
   if (options.listeningStoryId) {
-    const story = getStoryById(options.listeningStoryId);
+    const story = getListeningStory(options.listeningStoryId);
     return story ? generateListeningStoryQuiz(story, options) : [];
   }
   if (options.lessonFlow) return generateLessonFlow(words, options);
@@ -2718,6 +2819,17 @@ export function generateQuizGroups(words: VocabularyItem[], options: QuizGenerat
 
   const grammarCap = Math.floor(singleWords.length / 2);
   const questionByWord = new Map<string, QuizQuestion>();
+  // Ek konulardan rastgele biri, bir kez ve önce: kotanın sonunda kalsa neredeyse hiç sorulmazdı.
+  const [extra] = shuffle(options.extraGrammar ?? []);
+  if (extra && grammarCap > 0) {
+    for (const word of shuffle(singleWords)) {
+      const question = EXTRA_GRAMMAR_BUILDERS[extra](word, t);
+      if (question) {
+        questionByWord.set(word.id, question);
+        break;
+      }
+    }
+  }
   for (let round = 0; round < GRAMMAR_QUOTA_PER_TYPE; round++) {
     for (const type of grammarTypes) {
       if (questionByWord.size >= grammarCap) break;

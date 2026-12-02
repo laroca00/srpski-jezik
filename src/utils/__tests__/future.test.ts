@@ -5,7 +5,7 @@ import { FUTURE_QUIZ_MIN_PER_KIND, canAskFuture, canAskFutureFrame, generateGram
 import { getMessages } from '@/i18n';
 
 /**
- * Bağımsız doğruluk tablosu: 166 fiilin kaynaşık gelecek zaman 1. tekili (fiil
+ * Bağımsız doğruluk tablosu: 256 fiilin kaynaşık gelecek zaman 1. tekili (fiil
  * cümle başında: "Radiću sutra"). Kuraldan türetilmedi, dil bilgisinden
  * yazıldı. -ći fiilleri ayrı yazılır (ići ću), jesti → ješću.
  */
@@ -57,6 +57,62 @@ const FUSED_JA: Record<string, string> = {
   // 27 Kasım: work (hepsi kaynaşık; dönüşlüde se sonda).
   'Zaposliti se': 'zaposliću se', Otpustiti: 'otpustiću', Zarađivati: 'zarađivaću', Sarađivati: 'sarađivaću', Organizovati: 'organizovaću', Upravljati: 'upravljaću', Predstaviti: 'predstaviću',
   'Dogovoriti se': 'dogovoriću se', Odobriti: 'odobriću', Obavestiti: 'obavestiću', 'Prijaviti se': 'prijaviću se', Napredovati: 'napredovaću', Pregovarati: 'pregovaraću',
+  // 28 Kasım: education (pasti → pašću, jesti gibi s + ć → šć).
+  Polagati: 'polagaću', Položiti: 'položiću', Pasti: 'pašću', Upisati: 'upisaću', Diplomirati: 'diplomiraću', Prepisivati: 'prepisivaću',
+  Predavati: 'predavaću', Pohađati: 'pohađaću', Zapamtiti: 'zapamtiću', Oceniti: 'oceniću',
+  // 28 Kasım: media (hepsi kaynaşık; dönüşlüde se sonda).
+  Objaviti: 'objaviću', Podeliti: 'podeliću', Emitovati: 'emitovaću', 'Pretplatiti se': 'pretplatiću se', Snimiti: 'snimiću',
+  Komentarisati: 'komentarisaću', Čuti: 'čuću', Izmisliti: 'izmisliću', Lagati: 'lagaću', 'Javiti se': 'javiću se',
+  // 28 Kasım: relationships. razvešću se ve srešću: s + ć → šć (jesti → ješću gibi).
+  'Pomiriti se': 'pomiriću se', 'Zaljubiti se': 'zaljubiću se', 'Svađati se': 'svađaću se', 'Slagati se': 'slagaću se', 'Razvesti se': 'razvešću se', 'Zabavljati se': 'zabavljaću se',
+  Raskinuti: 'raskinuću', Sresti: 'srešću', 'Družiti se': 'družiću se', Ćutati: 'ćutaću', Pozdraviti: 'pozdraviću', 'Veriti se': 'veriću se',
+  // 28 Kasım: sport. Hepsi kaynaşık (-ti düşer + ću); dönüşlüde se sonda.
+  Trenirati: 'treniraću', Pobediti: 'pobediću', Šutirati: 'šutiraću', 'Skijati se': 'skijaću se', Navijati: 'navijaću', 'Takmičiti se': 'takmičiću se',
+  'Boriti se': 'boriću se', 'Oporaviti se': 'oporaviću se', Smršati: 'smršaću', 'Ugojiti se': 'ugojiću se', 'Povrediti se': 'povrediću se', 'Zagrejati se': 'zagrejaću se',
+  // 28 Kasım: environment. Hepsi kaynaşık (-ti düşer + ću); dönüşlüde se sonda.
+  Zagađivati: 'zagađivaću', Disati: 'disaću', Reciklirati: 'recikliraću', Razvrstavati: 'razvrstavaću', Bacati: 'bacaću', Sakupljati: 'sakupljaću',
+  Štedeti: 'štedeću', Trošiti: 'trošiću', 'Topiti se': 'topiću se', Uništiti: 'uništiću', Saditi: 'sadiću', Zaštititi: 'zaštitiću',
+  // 29 Kasım: celebrations. Hepsi kaynaşık (-ti düşer + ću); dönüşlüde se sonda.
+  Ukrasiti: 'ukrasiću', Pokloniti: 'pokloniću', Nazdraviti: 'nazdraviću', Ugostiti: 'ugostiću', 'Okupiti se': 'okupiću se', Ispratiti: 'ispratiću',
+  Obeležiti: 'obeležiću', Duvati: 'duvaću', Farbati: 'farbaću', Mesiti: 'mesiću', Postiti: 'postiću', 'Moliti se': 'moliću se',
+  // 29 Kasım: aspect. prevešću / poješću / sešću s + ć → šć; pomoći ću ve obući ću se ayrı (-ći).
+  Napisati: 'napisaću', Pročitati: 'pročitaću', Naučiti: 'naučiću', Nacrtati: 'nacrtaću', Prevesti: 'prevešću', Objašnjavati: 'objašnjavaću',
+  Odgovarati: 'odgovaraću', Rešavati: 'rešavaću', Ispričati: 'ispričaću', Pričati: 'pričaću', Pojesti: 'poješću', Popiti: 'popiću',
+  Skuvati: 'skuvaću', Oprati: 'opraću', Spremiti: 'spremiću', Kupiti: 'kupiću', Prodati: 'prodaću', Napraviti: 'napraviću',
+  Uraditi: 'uradiću', Popravljati: 'popravljaću', Davati: 'davaću', Uzimati: 'uzimaću', Stavljati: 'stavljaću', Slati: 'slaću',
+  Vraćati: 'vraćaću', Dobijati: 'dobijaću', Ostaviti: 'ostaviću', Ostavljati: 'ostavljaću', Nalaziti: 'nalaziću', Gubiti: 'gubiću',
+  Počinjati: 'počinjaću', Završavati: 'završavaću', Odlučivati: 'odlučivaću', Zaboravljati: 'zaboravljaću', 'Setiti se': 'setiću se', Otvarati: 'otvaraću',
+  Zatvarati: 'zatvaraću', Pogledati: 'pogledaću', Sačekati: 'sačekaću', Zakasniti: 'zakasniću', Pomoći: 'pomoći ću', Dolaziti: 'dolaziću',
+  Pozivati: 'pozivaću', Posećivati: 'posećivaću', Pokazivati: 'pokazivaću', Sesti: 'sešću', Ustati: 'ustaću', 'Obući se': 'obući ću se',
+  'Istuširati se': 'istuširaću se', Otpevati: 'otpevaću',
+  // 29 Kasım: motion. -ći fiilleri ayrı (prići ću, poći ću); dovešću s + ć → šć; -neti → -neću.
+  Ulaziti: 'ulaziću', Odlaziti: 'odlaziću', Prelaziti: 'prelaziću', Prolaziti: 'prolaziću', Silaziti: 'silaziću', Stizati: 'stizaću',
+  'Vraćati se': 'vraćaću se', Prilaziti: 'prilaziću', Prići: 'prići ću', Obilaziti: 'obilaziću', Obići: 'obići ću', Polaziti: 'polaziću',
+  Poći: 'poći ću', Zaobići: 'zaobići ću', Naići: 'naići ću', 'Popeti se': 'popeću se', 'Penjati se': 'penjaću se', 'Spustiti se': 'spustiću se',
+  Prošetati: 'prošetaću', Odšetati: 'odšetaću', Donositi: 'donosiću', Odneti: 'odneću', Odnositi: 'odnosiću', Preneti: 'preneću',
+  Prenositi: 'prenosiću', Uneti: 'uneću', Izneti: 'izneću', Dovesti: 'dovešću', Dovoditi: 'dovodiću', Odvoziti: 'odvoziću',
+  Prevoziti: 'prevoziću', Odleteti: 'odleteću', Doleteti: 'doleteću', Poleteti: 'poleteću', Sleteti: 'sleteću', Preleteti: 'preleteću',
+  Otrčati: 'otrčaću', Dotrčati: 'dotrčaću', Pretrčati: 'pretrčaću', Preplivati: 'preplivaću',
+  // 29 Kasım: abstract. Hepsi kaynaşık (-ti düşer + ću); gövde değişimi gelecekte yok: dokazaću, uticaću.
+  Sumnjati: 'sumnjaću', Shvatiti: 'shvatiću', Zaključiti: 'zaključiću', Uporediti: 'uporediću', Dokazati: 'dokazaću',
+  Zamisliti: 'zamisliću', Pretpostaviti: 'pretpostaviću', Tvrditi: 'tvrdiću', Uticati: 'uticaću', Raspravljati: 'raspravljaću',
+  // 29 Kasım: cooking. peći ayrı yazılır (-ći): peći ću; geri kalanı kaynaşık.
+  Peći: 'peći ću', Pržiti: 'pržiću', Seckati: 'seckaću', Mešati: 'mešaću', Sipati: 'sipaću', Dodati: 'dodaću', Oljuštiti: 'oljuštiću',
+  Rendati: 'rendaću', Umutiti: 'umutiću', Prokuvati: 'prokuvaću', Posoliti: 'posoliću', Ohladiti: 'ohladiću', Ocediti: 'ocediću',
+  Poslužiti: 'poslužiću', Zagoreti: 'zagoreću', Dinstati: 'dinstaću',
+  // 29 Kasım: shopping2. Hepsi kaynaşık; -uj- / -aje- gelecekte yok: upakovaću, pristajaću; dönüşlüde se sonra: cenkaću se.
+  Sniziti: 'sniziću', Naručiti: 'naručiću', Upakovati: 'upakovaću', 'Cenkati se': 'cenkaću se', Razgledati: 'razgledaću',
+  Pristajati: 'pristajaću', Koštati: 'koštaću', Izmeriti: 'izmeriću', Dostaviti: 'dostaviću',
+  // 29 Kasım: internet. Hepsi kaynaşık; -m- (preuzmem) ve ž (povežem) gelecekte yok: preuzeću, povezaću se.
+  Preuzeti: 'preuzeću', Sačuvati: 'sačuvaću', 'Odjaviti se': 'odjaviću se', Instalirati: 'instaliraću', Ažurirati: 'ažuriraću', Napuniti: 'napuniću',
+  Kliknuti: 'kliknuću', Proslediti: 'proslediću', Ukucati: 'ukucaću', 'Povezati se': 'povezaću se', Blokirati: 'blokiraću', Slikati: 'slikaću',
+  // 30 Kasım: culture. Hepsi kaynaşık; -uj- (komponujem) gelecekte yok: komponovaću.
+  Glumiti: 'glumiću', Režirati: 'režiraću', Izložiti: 'izložiću', Aplaudirati: 'aplaudiraću', Nastupiti: 'nastupiću', Komponovati: 'komponovaću',
+  // 30 Kasım: health2. Hepsi kaynaşık; -lje- (kašljem) gelecekte yok: kašljaću.
+  Kašljati: 'kašljaću', Povraćati: 'povraćaću', Krvariti: 'krvariću', 'Prehladiti se': 'prehladiću se', Slomiti: 'slomiću', Lečiti: 'lečiću', Gutati: 'gutaću',
+  // 30 Kasım: travel2. Hepsi kaynaşık; -uj- ve s → š gelecekte yok: spakovaću, rezervisaću; poneti → poneću.
+  Rezervisati: 'rezervisaću', Otkazati: 'otkazaću', Spakovati: 'spakovaću', Raspakovati: 'raspakovaću', 'Ukrcati se': 'ukrcaću se', Kampovati: 'kampovaću',
+  Prenoćiti: 'prenoćiću', Uživati: 'uživaću', Poneti: 'poneću', Istraživati: 'istraživaću', 'Sunčati se': 'sunčaću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */
@@ -77,7 +133,7 @@ describe('gelecek zaman (futur I)', () => {
     expect(PERSONS.map((item) => futureAuxiliary(item.person))).toEqual(['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će']);
   });
 
-  it('tablo 166 fiilin tamamını kapsar', () => {
+  it('tablo 256 fiilin tamamını kapsar', () => {
     expect(Object.keys(FUSED_JA).sort()).toEqual(CONJUGATIONS.map((entry) => entry.infinitive).sort());
   });
 
