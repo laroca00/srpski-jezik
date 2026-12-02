@@ -7,13 +7,14 @@ on:
     inputs:
       runner:
         # Apple Silicon makineleri dolu olduğunda iş başlamadan düşüyor (2 Aralık: iki kez 15 dk
-        # bekleyip "not acquired"); Intel makine yedek.
+        # bekleyip "not acquired"). Yedek macos-26 (Apple Silicon, Xcode 26). Intel imajı işe
+        # yaramaz: en fazla Xcode 16.4, Expo'nun JSI modülü Xcode 26'nın Swift'ini istiyor.
         description: macOS makinesi
         type: choice
         default: macos-latest
         options:
           - macos-latest
-          - macos-15-intel
+          - macos-26
 
 concurrency:
   group: ios-unsigned
