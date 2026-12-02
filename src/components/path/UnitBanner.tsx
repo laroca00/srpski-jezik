@@ -4,6 +4,7 @@ import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { tapFeedback } from '@services/haptics';
 import { fontFamily, fontSize, lineHeight } from '@design/typography';
 import { minTouchSize, radius, spacing } from '@design/spacing';
+import { tint } from '@design/identity';
 import type { Colors } from '@design/colors';
 
 interface UnitBannerProps {
@@ -22,8 +23,9 @@ interface UnitBannerProps {
 export function UnitBanner({ label, title, tone, locked, guideLabel, onOpenGuide }: UnitBannerProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
-  const fill = locked ? colors.background.secondary : tone;
-  const ink = locked ? colors.text.secondary : colors.text.onAccent;
+  // Kilitli ünite rengini kaybetmez: dolu yerine soluk zemin, yazı ünite renginde.
+  const fill = locked ? tint(tone, 0.16) : tone;
+  const ink = locked ? tone : colors.text.onAccent;
 
   return (
     <View style={[styles.banner, { backgroundColor: fill }]}>

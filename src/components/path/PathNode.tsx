@@ -12,7 +12,7 @@ import type { LessonKind } from '@/types/lesson';
 import type { PathNodeState } from '@utils/lessonPath';
 
 export const NODE_SIZE = 68;
-const CURRENT_SIZE = 80;
+export const CURRENT_SIZE = 80;
 
 const KIND_ICON: Record<LessonKind, keyof typeof Ionicons.glyphMap> = {
   vocabulary: 'star',
@@ -47,14 +47,15 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
   const colors = useThemeColors();
   const size = state === 'current' ? CURRENT_SIZE : NODE_SIZE;
   const locked = state === 'locked';
-  const face = locked ? colors.background.secondary : tone;
-  const ledge = locked ? colors.border.ledge : ledgeOf(tone);
+  // Kilitli durak nötr ama düz siyah değil: yüzey tonu + belirgin eşik, ikon dersin türünü söyler.
+  const face = locked ? colors.background.surface : tone;
+  const ledge = locked ? colors.border.strong : ledgeOf(tone);
   const isMedallion = kind === 'review';
 
   return (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, { width: size, height: size + 6 }]}>
       {callout ? (
-        <View style={[styles.callout, { borderColor: tone }]}>
+        <View style={[styles.callout, { borderColor: tone }]} pointerEvents="none">
           <Text style={[styles.calloutText, { color: tone }]}>{callout}</Text>
         </View>
       ) : null}
@@ -74,15 +75,21 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
           <KilimAvatar avatarId={AVATARS[(unitOrder - 1) % AVATARS.length].id} size={size - 8} />
         ) : (
           <Ionicons
-            name={locked ? 'lock-closed' : state === 'done' ? 'checkmark' : KIND_ICON[kind]}
-            size={locked ? 24 : 32}
+            name={state === 'done' ? 'checkmark' : KIND_ICON[kind]}
+            size={30}
             color={locked ? colors.text.placeholder : colors.text.onAccent}
           />
         )}
       </LedgePressable>
 
+      {locked && !isMedallion ? (
+        <View style={styles.lockBadge} pointerEvents="none">
+          <Ionicons name="lock-closed" size={12} color={colors.text.secondary} />
+        </View>
+      ) : null}
+
       {hint ? (
-        <View style={styles.hint}>
+        <View style={styles.hint} pointerEvents="none">
           <Text style={styles.hintText}>{hint}</Text>
         </View>
       ) : null}
@@ -92,11 +99,15 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
 
 function createStyles(colors: Colors) {
   return {
+    // Etiket ve balon yüzer: durağın merkezi her durumda aynı yerde kalır, yol çizgisi ortasından geçer.
     wrap: { alignItems: 'center' as const },
     face: { alignItems: 'center' as const, justifyContent: 'center' as const, overflow: 'hidden' as const },
     lockedMedallion: { opacity: 0.45 },
     callout: {
+      position: 'absolute' as const,
+      bottom: '100%' as const,
       marginBottom: spacing.sm,
+      zIndex: 2,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.xs,
       borderRadius: radius.md,
@@ -104,13 +115,29 @@ function createStyles(colors: Colors) {
       backgroundColor: colors.background.surface,
     },
     calloutText: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption },
+    lockBadge: {
+      position: 'absolute' as const,
+      right: 0,
+      top: 0,
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+      backgroundColor: colors.background.secondary,
+      borderWidth: 2,
+      borderColor: colors.background.primary,
+      alignItems: 'center' as const,
+      justifyContent: 'center' as const,
+    },
     hint: {
+      position: 'absolute' as const,
+      top: '100%' as const,
       marginTop: spacing.sm,
+      zIndex: 2,
+      width: 220,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.sm,
       borderRadius: radius.md,
       backgroundColor: colors.background.inverse,
-      maxWidth: 220,
     },
     hintText: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, color: colors.text.inverse, textAlign: 'center' as const },
   };
