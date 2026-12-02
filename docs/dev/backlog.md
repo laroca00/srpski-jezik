@@ -103,7 +103,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - [x] Sözlükte kısa zamir araması: "ga / mu / je / joj / im" → on / ona / oni.
 - [x] Gelecek zamanın kısa yardımcı kalıbı ("Ona ___ raditi sutra.") her fiile uygulanıyor; tümleçsiz kalınca tuhaf ("Oni će morati sutra.", "Mi ćemo tešiti sutra."). Gelecek konu testi ve sınavın yedek havuzu bundan. Öneri: modal / geçişli fiillerde kaynaşık kalıp ya da örnek cümle (Ö3 gecesinde görüldü, dokunulmadı).
 - [x] Diyaloglara dinleme anlama soruları (`listening_comprehension`, diyalog satırından kanıt). — 29 Kasım 04:00 turu: 6 diyaloğa 3'er elle soru (`data/listeningData.ts`), diyalog hikâye biçimine çevrilip mevcut dinleme ekranı ve üreticisiyle açılıyor; Serbest çalışmadaki bölümde 22 hikâye + 6 diyalog; elle kanıt repliği tablosu, D2 ele verme denetimi iki dilde, 4 mutasyon. Cihazda görülmedi: bölüm listesi ve bir diyaloğun dinlenip sorularının açılması.
-- [ ] Seviye testine u34-u43 kuşağı (çoğul, çoğulda hâller, çoğul sıfat, hâllerde sıfat): bugün test u32'de bitiyor; kuşak eklemek yerleşme sınırını ve "20 soru" metnini değiştirir, sahibin kararı gerekir (30 Kasım, karışık quiz maddesinden).
+- [ ] Seviye testine u34-u43 kuşağı — **2 Aralık: sahip onayladı, Aralık kuyruğunun ilk maddesi olarak oraya taşındı** (ayrıntı aşağıda).
 
 ## 2300 kelime (26 Kasım, sahibin kararı: hedef 2000 → 2300)
 
@@ -124,6 +124,42 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 - [x] **Roleplay XP ve beceri** — 30 Kasım 04:00 turu: sahne sonunda XP (ilk denemede cevap 10, düzeltmeden sonra 5; `utils/roleplayReward`), yeni `roleplay_history` tablosu (şema v8, `if (version < 8)`), toplam ve bugünkü XP bunu da sayar, seri uzar; her cevap okuma becerisine (konuşmaya değil: sahnede sesli bir şey söylenmiyor, gerekçe learning.md); sonuç kartında "+N XP" satırı. 6 yeni test + ilerleme testinde ilk deneme dizisi, 5 mutasyon. Cihazda görülmedi: sonuç kartındaki XP satırı, v7 → v8 göçü gerçek veritabanında.
 - [x] **Sıra sayıları sıfat kuralı** — 30 Kasım 04:00 turu: prvi … deseti (`counting_021`-`030`) sıfat modülünde (kural yetti, istisna yok), elle isim listeleri (dan, nedelja, mesec, godina, pitanje, sprat, lekcija, zadatak; razred 1-8, čas 1-7), tekil + eril çoğul tablolarında, Prvi / Drugi / Treći / Četvrti altı hâlde elle; hâllerde sıfat lokativ kalıpları "na drugom spratu", "na trećem spratu", "o prvom danu"; u18_l4-l5 ders akışında sıfat aşaması. 26 test, 6 mutasyon; ayrıntı grammar.md. Cihazda görülmedi: u18 derslerindeki yeni sıfat aşaması.
 - [x] **Hâl karışıklık çiftleri** — hata defteri bir hâl sorusunda yanlış seçilen biçimin hangi hâl olduğunu kaydeder (datif ↔ lokativ, akuzatif ↔ genitiv); İlerleme'deki karışıklık kartında kelime çiftleri yanında hâl çiftleri de görünür. Saf kural `utils/` altında, testli.
+
+## Aralık kuyruğu (2 Aralık, sahibin seçimi)
+
+30 Kasım-2 Aralık geceleri kuyruk boştu: 24 tur yalnızca dalı doğruladı. Sahip bu dört grubu seçti. **Tur dağılımı:** her gece ilk 6 tur A, B, C gruplarından sıradaki açık maddeyi alır (A bitmeden B'ye geçilmez, B bitmeden C'ye); son 2 tur (07:00 ve 08:00) D grubundan sıradaki kelime partisini alır. A-C bitince bütün turlar D'ye geçer. Elle yapılan 2 Aralık işleri (PR #104) yeni bileşenler getirdi; önce `docs/dev/design.md` "Dersler: ders yolu" ve "Koyu tema: mavimsi koyu gri" bölümlerini oku.
+
+### A. Seviye testi
+
+- [ ] **u34-u43 kuşağı** — Sahip onayladı (2 Aralık). Seviye testine çoğul (u34), çoğulda hâller (u35), çoğul sıfat (u36) ve hâllerde sıfat (u43) için kuşaklar; u37-u42 kelime üniteleri ara geçiş sayılır (o kuşağı geçen u43'ün sonuna yerleşir). Yerleşme sınırı u43'e çıkar; soru sayısı kuşak başına 2 kuralıyla artar, "20 soru" metni sayıdan türetilir (sabit metin kalmaz), iki dilde. `placement.test.ts`'teki kuşak listesi ve bitiş ünitesi testleri elle güncellenir; yeni kuşakların soruları bağımsız tabloyla, mutasyonla.
+
+### B. Ders yolu eksikleri (`components/path`, `UnitsScreen`)
+
+Ekran işi: design.md'deki ders yolu kurallarına uy (referans düzen birebir, üst çubuk / şerit / durak ölçüleri değişmez), cihaz yok, PR'da "Not run on a device" ve neyin elle bakılacağı.
+
+- [ ] **Üst çubuk simgeleri basılabilir** — seri (alev) → seri ekranı (Ana Sayfa'daki seri kartının açtığı yer), XP (şimşek) → İlerleme paneli, can (kalp) → can durumu (kalan can + bir sonraki canın saati; yoksa küçük bir alt sayfa, `OutOfHeartsPanel` diliyle). Her biri en az 44×44, erişilebilirlik etiketi iki dilde.
+- [ ] **Ünite sınavı yolda durak** — her ünitenin en üstünde (yol alttan başlıyor), tekrar dersinden sonra bir sınav durağı: `hasUnitExam` olan ünitelerde, tekrar dersi bitmeden kilitli; basınca `UnitExam`. Ünite sayfasındaki giriş kalır. Durak simgesi kupa değil (referanstan farklı ikon kuralı): `ribbon` ya da `medal`. En iyi puan varsa durağın altında küçük yüzde.
+- [ ] **Madalyon kutlaması** — ünitenin tekrar dersi ilk kez bitince yola dönüşte madalyon bir kez "açılır" (ölçek + dönme, 600 ms, `animate-expo` skill'i, "hareketi azalt"ta yok) ve şerit bir sonraki üniteye geçer. Gösterildiği ünite SQLite'ta saklanır (tekrar gösterilmez; yeni tablo değil, settings anahtarı).
+
+### C. Piksel karakterler (`data/pixelAvatars.ts`)
+
+- [ ] **Doğrulama testi (önce bu)** — `pixelAvatars.test.ts`: her karakter 16 satır × 16 karakter, kullanılan her harf paletinde, kimlikler benzersiz ve `px-` önekli, iki dilde ad, `isAvatarId` hepsini ve eski kilim kimliklerini tanır, bilinmeyen kimlik `profileFromSettings`'te null'a düşer. Mutasyonla.
+- [ ] **10 yeni karakter** — sahibin örnekleri: futbolcu, müzisyen; ayrıca öğretmen, gusle çalan (guslar), kolo oyuncusu (halk kıyafeti), basketbolcu, ressam, doktor, köy kızı (marama başörtüsü), sokak kedisi (tekir değil, siyah-beyaz). Var olan sekizin dili: chibi büst, siyah dış hat (`k`), göz 2 ilmek, yanak `c`, omuzlar alt kenardan taşar. Ten tonları çeşitli. Yeni kimlik listenin sonuna, var olanlar değişmez. Karakter başına zemin tonu dengeli dağılsın (aynı ton yan yana gelmesin). Görüntü sabah elle bakılır; PR'a her karakterin ızgarasını metin olarak koy.
+
+### D. Kelime partileri: 2520 → 3000
+
+Tarif `travel2` (52b3202) ve `body2` (PR #103) commit'leriyle aynı: aday çakışma denetimi, beş hâl tablosu ve cinsiyet tablosu elle, fiil çekimi / geçmiş / gelecek, sıfat isim listeleri, kategori + ünite + 5 ders × ~10 + tekrar, giriş / 3 örnek / diyalog (yalnızca öğretilmiş sözcükler), `<kategori>Words.test.ts`, sayaç testleri, grammar.md bölümü. Her parti kendi ünitesi (u66'dan başlar), seviye A2.
+
+- [ ] **`feelings2` — duygular ve karakter 2, 50** (feelings ve descriptions'taki ~110 kelimeyle çakışma denetimi şart)
+- [ ] **`chores` — ev işleri, 50** (household ile çakışma denetimi; fiil ağırlıklı: usisavati, brisati prašinu, prostreti…)
+- [ ] **`jobsearch` — iş arama ve mülakat, 50** (work ile çakışma denetimi: CV, oglas, plata, ugovor…)
+- [ ] **`officialdom` — resmî işler 2, 50** (errands ile çakışma: matična služba, overa, boravišna dozvola, taksa…)
+- [ ] **`city2` — şehir altyapısı, 50** (directions ile çakışma: pešački prelaz, podvožnjak, kružni tok, gradilište…)
+- [ ] **`nature2` — coğrafya ve yer şekilleri, 50** (nature ile çakışma: visoravan, klisura, delta, vulkan…)
+- [ ] **`hobbies` — hobiler ve boş zaman, 50** (sport ve culture ile çakışma)
+- [ ] **`family2` — geniş aile ve hayat olayları, 50** (family ve relationships ile çakışma: kum, kuma, prababa, krštenje, venčanje…)
+- [ ] **`home2` — ev aletleri ve tamir, 50** (furniture ve household ile çakışma: bušilica, šrafciger, slavina curi…)
+- [ ] **`food3` — Sırp mutfağı, 30** (sarma, ajvar, kajmak, gibanica, pljeskavica…; kitchen ve cooking ile çakışma), 3000'e tamamlar
 
 ## Elle yapılacaklar (gece turu almaz)
 
