@@ -94,8 +94,9 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
           xp={totalXp}
           hearts={hearts}
           courseLabel={copy.courseA11y}
+          menuLabel={copy.toolsA11y}
           statsLabel={copy.statsA11y}
-          onOpenCourse={() => setToolsOpen(true)}
+          onOpenMenu={() => setToolsOpen(true)}
         />
         {shown && (
           <View style={styles.banner}>

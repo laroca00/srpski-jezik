@@ -173,3 +173,7 @@ Sahibin isteğiyle Dersler kökü, verdiği referans görseldeki (koyu temalı d
 - Sandık yerine kilim madalyonu (tekrar dersi), baykuş yerine öğrencinin seçtiği kilim avatarı (sıradaki durağın yanında, komşu durağın karşı tarafında).
 - Yol ALTTAN başlar (ters `FlatList`): 1. ünite ve ilk ders en altta, öğrenci yukarı kaydırarak ilerler; ünite ayracı ünitenin altında. Şerit, ekranın yarısından fazlasını kaplayan üniteyi gösterir (`itemVisiblePercentThreshold` 55).
 - Sahip referanstan sapma istemedi: bu ekranın zemini referanstaki mavimsi koyu gri (`colors.path.*`, yalnızca bu ekran), şeritte beyaz yazı ve BÜYÜK HARFLİ "BÖLÜM 1, ÜNİTE 1" (`toUpper`; CLAUDE.md'deki büyük harf yasağının sahibin açık isteğiyle tek istisnası).
+
+## Koyu tema: mavimsi koyu gri (2 Aralık)
+
+Sahibin isteğiyle Dersler yolunun zemini bütün uygulamaya yayıldı: `darkPalette.ink` #131F24, kart #1A2A31, chip #22313A, ayırıcı #2C3B42, güçlü kenarlık #3C4D55, eşik #2A3A42; metin #F4F7F8 / #A3B1B8. Cam ve örtü tonları da aynı aileye çekildi. 28 Kasım'daki tam nötr siyah rampanın yerine geçti; marka yeşili ve kilim vurgu renkleri değişmedi. Koyu tema satırının açıklaması "siyah" yerine "koyu görünüm".
