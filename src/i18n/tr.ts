@@ -117,11 +117,20 @@ export const tr = {
   settings: {
     title: 'Ayarlar',
     home: {
-      editProfile: 'Profili düzenle',
-      changeGoal: 'Hedefi değiştir',
       quick: 'Hızlı ayarlar',
+      learning: 'Öğrenme',
+      app: 'Uygulama',
+      privacy: 'Gizlilik',
       darkMode: 'Koyu tema',
-      darkModeDescription: 'Gece gözü yormayan siyah görünüm',
+      darkModeMeta: 'Gece için siyah görünüm',
+      autoPlayMeta: 'Kelime kartında telaffuz',
+      answerSoundsMeta: 'Doğru ve yanlış sesi',
+      route: 'Türkçe → Sırpça',
+      level: 'Seviye',
+      words: 'Bilinen kelime',
+      streak: 'Gün serisi',
+      cardA11y: (name: string, level: string, words: number, streak: number) =>
+        `${name}. Seviye ${level}, ${words} bilinen kelime, ${streak} günlük seri. Profili aç`,
       speedMeta: (rate: number) => `Okuma hızı ${rate}x`,
     },
     profile: {

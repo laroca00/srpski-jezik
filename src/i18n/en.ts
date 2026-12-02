@@ -105,11 +105,20 @@ export const en: Messages = {
   settings: {
     title: 'Settings',
     home: {
-      editProfile: 'Edit profile',
-      changeGoal: 'Change goal',
       quick: 'Quick settings',
+      learning: 'Learning',
+      app: 'App',
+      privacy: 'Privacy',
       darkMode: 'Dark mode',
-      darkModeDescription: 'A black look that is easy on the eyes at night',
+      darkModeMeta: 'A black look for the night',
+      autoPlayMeta: 'Pronunciation on word cards',
+      answerSoundsMeta: 'Right and wrong sounds',
+      route: 'English → Serbian',
+      level: 'Level',
+      words: 'Known words',
+      streak: 'Day streak',
+      cardA11y: (name: string, level: string, words: number, streak: number) =>
+        `${name}. Level ${level}, ${words} known words, ${streak} day streak. Open profile`,
       speedMeta: (rate: number) => `Reading speed ${rate}x`,
     },
     profile: {

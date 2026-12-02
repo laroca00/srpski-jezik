@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Switch, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { LiquidSwitch } from '@components/common/LiquidSwitch';
 import { Label } from '@components/common/Label';
 import { Ionicons } from '@expo/vector-icons';
 import { Input } from '@components/common/Input';
@@ -91,11 +92,9 @@ export function ProfileSection() {
             <Text style={styles.title}>{copy.bilingual(t.otherLanguageName)}</Text>
             <Text style={styles.subtitle}>{copy.bilingualDescription}</Text>
           </View>
-          <Switch
+          <LiquidSwitch
             value={profile.bilingual}
             onValueChange={(bilingual) => saveProfilePatch({ bilingual })}
-            trackColor={{ false: colors.border.default, true: colors.brand.primary }}
-            thumbColor={colors.background.surface}
             accessibilityLabel={copy.bilingual(t.otherLanguageName)}
           />
         </View>

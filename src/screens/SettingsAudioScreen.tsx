@@ -1,10 +1,11 @@
-import { Switch, View } from 'react-native';
+import { View } from 'react-native';
+import { LiquidSwitch } from '@components/common/LiquidSwitch';
 import { ScriptText } from '@components/common/ScriptText';
 import { Card } from '@components/common/Card';
 import { SettingsPage, createSettingsStyles } from '@components/settings/SettingsPage';
 import { SegmentOption } from '@components/settings/SegmentOption';
 import { PLAYBACK_RATES, useAudioSettings } from '@context/AudioContext';
-import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
+import { useThemedStyles } from '@context/ThemeContext';
 import { useT } from '@context/LocaleContext';
 import type { SettingsStackScreenProps } from '@navigation/types';
 import { AUDIO_CLIPS } from '@data/audioManifest';
@@ -14,7 +15,6 @@ const HAS_CLIPS = Object.keys(AUDIO_CLIPS).length > 0;
 /** Ses: kart açılınca otomatik okuma, okuma hızı ve telefonun okuma sesinin durumu. */
 export function SettingsAudioScreen(_props: SettingsStackScreenProps<'SettingsAudio'>) {
   const styles = useThemedStyles(createSettingsStyles);
-  const colors = useThemeColors();
   const { autoPlayEnabled, setAutoPlayEnabled, answerSoundsEnabled, setAnswerSoundsEnabled, playbackRate, setPlaybackRate, voice } =
     useAudioSettings();
   const t = useT();
@@ -36,11 +36,9 @@ export function SettingsAudioScreen(_props: SettingsStackScreenProps<'SettingsAu
             <ScriptText style={styles.rowTitle}>{copy.autoPlay}</ScriptText>
             <ScriptText style={styles.rowSubtitle}>{copy.autoPlayDescription}</ScriptText>
           </View>
-          <Switch
+          <LiquidSwitch
             value={autoPlayEnabled}
             onValueChange={setAutoPlayEnabled}
-            trackColor={{ false: colors.border.default, true: colors.brand.primary }}
-            thumbColor={colors.background.surface}
             accessibilityLabel={copy.autoPlay}
           />
         </View>
@@ -49,11 +47,9 @@ export function SettingsAudioScreen(_props: SettingsStackScreenProps<'SettingsAu
             <ScriptText style={styles.rowTitle}>{copy.answerSounds}</ScriptText>
             <ScriptText style={styles.rowSubtitle}>{copy.answerSoundsDescription}</ScriptText>
           </View>
-          <Switch
+          <LiquidSwitch
             value={answerSoundsEnabled}
             onValueChange={setAnswerSoundsEnabled}
-            trackColor={{ false: colors.border.default, true: colors.brand.primary }}
-            thumbColor={colors.background.surface}
             accessibilityLabel={copy.answerSounds}
           />
         </View>
