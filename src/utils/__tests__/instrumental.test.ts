@@ -370,6 +370,11 @@ const TRUTH: Record<string, string> = {
   chores_006: 'džogerom', chores_007: 'đubrovnikom', chores_008: 'izbeljivačem', chores_009: 'kosilicom', chores_010: 'lopatom',
   chores_011: 'korovom', chores_012: 'travnjakom', chores_013: 'ljubimcem', chores_014: 'ostavom', chores_015: 'domaćinstvom',
   chores_016: 'kamencem', chores_017: 'mrvicom', chores_018: 'vešerajem',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. stažem (ž yumuşak, -em); nezaposlenosti (-ost).
+  jobsearch_001: 'veštinom', jobsearch_002: 'kvalifikacijom', jobsearch_003: 'zanimanjem', jobsearch_004: 'strukom', jobsearch_005: 'pripravnikom',
+  jobsearch_006: 'zaposlenjem', jobsearch_007: 'bonusom', jobsearch_008: 'otkazom', jobsearch_009: 'zapošljavanjem', jobsearch_010: 'nezaposlenosti',
+  jobsearch_011: 'sindikatom', jobsearch_012: 'štrajkom', jobsearch_013: 'prihodom', jobsearch_014: 'sektorom', jobsearch_015: 'industrijom',
+  jobsearch_016: 'očekivanjem', jobsearch_017: 'nadoknadom', jobsearch_018: 'stažem',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

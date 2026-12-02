@@ -5513,6 +5513,101 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'I ima mnogo korova!', turkish: 'Bir de çok yabani ot var!', english: 'And there are lots of weeds!' },
     ],
   },
+  // u68: Başvuru (jobsearch: oglas za posao, agencija za zapošljavanje, zanimanje, struka, kvalifikacija, veština, motivaciono pismo, pismo preporuke, radna dozvola, ispuniti uslove)
+  u68_l1: {
+    introTr:
+      'Struka datifte ve lokativde k → c olur: Radim u struci. Zanimanje -nje ile biten nötr bir isimdir: dobro zanimanje. Ispuniti uslove kalıbında uslove akuzatif çoğuldur.',
+    introEn:
+      'Struka turns k into c in the dative and locative: Radim u struci. Zanimanje is a neuter noun in -nje: dobro zanimanje. In ispuniti uslove, uslove is accusative plural.',
+    examples: [
+      { serbian: 'Video sam oglas za posao.', turkish: 'Bir iş ilanı gördüm.', english: 'I saw a job advert.' },
+      { serbian: 'Radim u struci.', turkish: 'Kendi alanımda çalışıyorum.', english: 'I work in my field.' },
+      { serbian: 'Šaljem biografiju i motivaciono pismo.', turkish: 'Özgeçmişimi ve ön yazımı gönderiyorum.', english: 'I am sending my CV and a cover letter.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, tražim posao.', turkish: 'Marko, iş arıyorum.', english: 'Marko, I am looking for a job.' },
+      { ...MARKO, serbian: 'Ima oglas za posao na internetu.', turkish: 'İnternette bir iş ilanı var.', english: 'There is a job advert online.' },
+      { ...ANA, serbian: 'Da li treba pismo preporuke?', turkish: 'Referans mektubu gerekiyor mu?', english: 'Is a reference letter needed?' },
+      { ...MARKO, serbian: 'Da, i motivaciono pismo.', turkish: 'Evet, ön yazı da.', english: 'Yes, and a cover letter.' },
+      { ...ANA, serbian: 'Dobro. Imam iskustvo i znanje.', turkish: 'Tamam. Deneyimim ve bilgim var.', english: 'Good. I have experience and knowledge.' },
+    ],
+  },
+  // u68: Mülakat (jobsearch: jaka strana, slaba strana, očekivanje, iskusan, pouzdan, kvalifikovan, fleksibilan, motivisan, organizovan, kreativan)
+  u68_l2: {
+    introTr:
+      'Pouzdan, kvalifikovan, motivisan ve organizovan fiilden yapılmış sıfatlardır, a düşmez: pouzdana, organizovana. Iskusan, fleksibilan ve kreativan ise kayan a alır: iskusna, fleksibilna, kreativna. Jaka strana ve slaba strana mülakatın klasik sorusudur.',
+    introEn:
+      'Pouzdan, kvalifikovan, motivisan and organizovan are adjectives made from verbs, so the a stays: pouzdana, organizovana. Iskusan, fleksibilan and kreativan have a fleeting a: iskusna, fleksibilna, kreativna. Strong and weak points are the classic interview question.',
+    examples: [
+      { serbian: 'Ana je pouzdana i kreativna.', turkish: 'Ana güvenilir ve yaratıcı.', english: 'Ana is reliable and creative.' },
+      { serbian: 'Vozač je iskusan.', turkish: 'Şoför deneyimli.', english: 'The driver is experienced.' },
+      { serbian: 'Šta je slaba strana?', turkish: 'Zayıf yön ne?', english: 'What is the weak point?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, sutra imam intervju.', turkish: 'Ana, yarın mülakatım var.', english: 'Ana, I have an interview tomorrow.' },
+      { ...ANA, serbian: 'Uvek pitaju: jaka strana, slaba strana.', turkish: 'Hep sorarlar: güçlü yön, zayıf yön.', english: 'They always ask: strong point, weak point.' },
+      { ...MARKO, serbian: 'Ja sam pouzdan i organizovan.', turkish: 'Ben güvenilir ve organize biriyim.', english: 'I am reliable and organised.' },
+      { ...ANA, serbian: 'A slaba strana?', turkish: 'Peki zayıf yön?', english: 'And the weak point?' },
+      { ...MARKO, serbian: 'Malo sam nestrpljiv.', turkish: 'Biraz sabırsızım.', english: 'I am a bit impatient.' },
+    ],
+  },
+  // u68: Teklif (jobsearch: ponuda za posao, probni rad, bruto plata, neto plata, bonus, godišnji odmor, prihvatiti, odbiti, ponuditi, nadoknada)
+  u68_l3: {
+    introTr:
+      'Odbiti, piti gibi çekilir: odbijem, odbiju. Prihvatiti ve ponuditi bitmiş eylemdir: Prihvatio sam ponudu. Bruto plata vergiden önceki, neto plata ele geçen maaştır.',
+    introEn:
+      'Odbiti conjugates like piti: odbijem, odbiju. Prihvatiti and ponuditi are completed actions: Prihvatio sam ponudu. Bruto plata is the salary before tax, neto plata is what you take home.',
+    examples: [
+      { serbian: 'Dobio sam ponudu za posao.', turkish: 'Bir iş teklifi aldım.', english: 'I got a job offer.' },
+      { serbian: 'Probni rad traje tri meseca.', turkish: 'Deneme süresi üç ay sürüyor.', english: 'The probation period lasts three months.' },
+      { serbian: 'Godišnji odmor je leti.', turkish: 'Yıllık izin yazın.', english: 'The annual leave is in summer.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, dobila sam ponudu za posao!', turkish: 'Marko, bir iş teklifi aldım!', english: 'Marko, I got a job offer!' },
+      { ...MARKO, serbian: 'Svaka čast! A plata?', turkish: 'Helal olsun! Peki maaş?', english: 'Well done! And the salary?' },
+      { ...ANA, serbian: 'Neto plata je dobra, i ima bonus.', turkish: 'Net maaş iyi, prim de var.', english: 'The net salary is good, and there is a bonus.' },
+      { ...MARKO, serbian: 'Onda prihvati!', turkish: 'O zaman kabul et!', english: 'Then accept it!' },
+      { ...ANA, serbian: 'Prihvatila sam juče!', turkish: 'Dün kabul ettim!', english: 'I accepted yesterday!' },
+    ],
+  },
+  // u68: Yeni iş (jobsearch: zaposliti, zaposlenje, zapošljavanje, pripravnik, staž, ljudski resursi, uslovi rada, komunikativan, unaprediti, prekvalifikovati se)
+  u68_l4: {
+    introTr:
+      'Zaposliti birini işe almaktır, zaposliti se ise işe girmektir. Pripravnik canlıdır, akuzatifte -a alır: Firma traži pripravnika. Prekvalifikovati se -ovati fiilidir: prekvalifikujem se.',
+    introEn:
+      'Zaposliti is to hire someone, zaposliti se is to get a job. Pripravnik is animate and takes -a in the accusative: Firma traži pripravnika. Prekvalifikovati se is an -ovati verb: prekvalifikujem se.',
+    examples: [
+      { serbian: 'Firma želi da zaposli pripravnika.', turkish: 'Şirket bir stajyer işe almak istiyor.', english: 'The company wants to hire a trainee.' },
+      { serbian: 'Gde su ljudski resursi?', turkish: 'İnsan kaynakları nerede?', english: 'Where is human resources?' },
+      { serbian: 'Imam pet godina staža.', turkish: 'Beş yıllık hizmet sürem var.', english: 'I have five years of service.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kako je posao?', turkish: 'Ana, iş nasıl?', english: 'Ana, how is the job?' },
+      { ...ANA, serbian: 'Dobro! Šef je komunikativan.', turkish: 'İyi! Şef iletişime açık.', english: 'Good! The boss is communicative.' },
+      { ...MARKO, serbian: 'A uslovi rada?', turkish: 'Peki çalışma koşulları?', english: 'And the working conditions?' },
+      { ...ANA, serbian: 'Dobro. Možda me unaprede.', turkish: 'İyi. Belki beni terfi ettirirler.', english: 'Good. Maybe they will promote me.' },
+      { ...MARKO, serbian: 'Svaka čast! Ja hoću da se prekvalifikujem.', turkish: 'Helal olsun! Ben de yeni bir meslek edinmek istiyorum.', english: 'Well done! I want to retrain.' },
+    ],
+  },
+  // u68: Çalışan hakları (jobsearch: otkaz, nezaposlenost, sindikat, štrajk, štrajkovati, zahtevati, prihod, sektor, industrija, penzionisati se)
+  u68_l5: {
+    introTr:
+      'Štrajk ve otkaz eril isimlerdir: u štrajku, bez otkaza. Nezaposlenost -ost ile bittiği için dişildir: velika nezaposlenost. Penzionisati se gövdede s → š olur: penzionišem se.',
+    introEn:
+      'Štrajk and otkaz are masculine nouns: u štrajku, bez otkaza. Nezaposlenost ends in -ost, so it is feminine: velika nezaposlenost. Penzionisati se changes s → š in the stem: penzionišem se.',
+    examples: [
+      { serbian: 'Radnik je u štrajku.', turkish: 'İşçi grevde.', english: 'The worker is on strike.' },
+      { serbian: 'Nezaposlenost je velika.', turkish: 'İşsizlik yüksek.', english: 'Unemployment is high.' },
+      { serbian: 'Deda se penzioniše.', turkish: 'Dede emekli oluyor.', english: 'Grandpa is retiring.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Zašto nema autobusa?', turkish: 'Neden otobüs yok?', english: 'Why are there no buses?' },
+      { ...MARKO, serbian: 'Štrajkuju.', turkish: 'Grevdeler.', english: 'They are on strike.' },
+      { ...ANA, serbian: 'Šta zahtevaju?', turkish: 'Ne talep ediyorlar?', english: 'What are they demanding?' },
+      { ...MARKO, serbian: 'Zahtevaju povišicu.', turkish: 'Zam talep ediyorlar.', english: 'They are demanding a pay rise.' },
+      { ...ANA, serbian: 'Imaju pravo.', turkish: 'Haklılar.', english: 'They are right.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

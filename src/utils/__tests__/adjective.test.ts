@@ -323,6 +323,15 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   chores_033: ['ispeglan', 'ispeglana', 'ispeglano'],
   chores_034: ['smrdljiv', 'smrdljiva', 'smrdljivo'],
   chores_035: ['mirisan', 'mirisna', 'mirisno'],
+  // 3 Aralık: jobsearch (elle). Kayan a: iskusna, fleksibilna, kreativna, komunikativna; sıfat-fiiller a'yı korur: pouzdana, kvalifikovana, motivisana, organizovana.
+  jobsearch_028: ['iskusan', 'iskusna', 'iskusno'],
+  jobsearch_029: ['pouzdan', 'pouzdana', 'pouzdano'],
+  jobsearch_030: ['kvalifikovan', 'kvalifikovana', 'kvalifikovano'],
+  jobsearch_031: ['fleksibilan', 'fleksibilna', 'fleksibilno'],
+  jobsearch_032: ['motivisan', 'motivisana', 'motivisano'],
+  jobsearch_033: ['organizovan', 'organizovana', 'organizovano'],
+  jobsearch_034: ['kreativan', 'kreativna', 'kreativno'],
+  jobsearch_035: ['komunikativan', 'komunikativna', 'komunikativno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -338,7 +347,7 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan, radoznao, izgužvan ve ispeglan da istisna', () => {
+    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan, radoznao, izgužvan, ispeglan ve dört iş sıfatı da istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
@@ -358,6 +367,10 @@ describe('sıfat uyumu', () => {
         'feelings_024', // razočaran → razočarana
         'feelings_032', // pospan → pospana
         'internet_039', // zaključan → zaključana
+        'jobsearch_029', // pouzdan → pouzdana (3 Aralık)
+        'jobsearch_030', // kvalifikovan → kvalifikovana
+        'jobsearch_032', // motivisan → motivisana
+        'jobsearch_033', // organizovan → organizovana
         'qualities_002', // nizak → niska
         'qualities_006', // uzak → uska
         'qualities_007', // debeo

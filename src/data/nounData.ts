@@ -205,6 +205,12 @@ const NOUN_IDS_IN_FEELINGS2 = new Set(Array.from({ length: 21 }, (_, index) => `
  */
 const NOUN_IDS_IN_CHORES = new Set(Array.from({ length: 18 }, (_, index) => `chores_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * jobsearch (iş arama, 3 Aralık): 18 isim (jobsearch_001-018), 9 fiil, 8 sıfat.
+ * Öbekler (Oglas za posao, Bruto plata, Ljudski resursi…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_JOBSEARCH = new Set(Array.from({ length: 18 }, (_, index) => `jobsearch_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -548,6 +554,11 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika iskrenost, bez iskrenosti.',
     noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika iskrenost, bez iskrenosti.',
   },
+  jobsearch_010: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika nezaposlenost, stopa nezaposlenosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika nezaposlenost, stopa nezaposlenosti.',
+  },
   feelings2_015: {
     gender: 'f',
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (vest, kost gibi -st): čista savest, bez savesti. İnstrumental savešću (st + j → šć).',
@@ -624,8 +635,9 @@ const ANIMATE_IDS = new Set([
   ...['017', '034'].map((n) => `health2_${n}`),
   // 30 Kasım: vodič, recepcioner, planinar: Pitam vodiča, Zovem recepcionera. turista -a ile eril, akuzatifi kuraldan (turistu).
   ...['002', '003', '021'].map((n) => `travel2_${n}`),
-  // 3 Aralık: ljubimac (evcil hayvan) canlı: Imam ljubimca.
+  // 3 Aralık: ljubimac (evcil hayvan) canlı: Imam ljubimca. pripravnik canlı: Firma traži pripravnika.
   'chores_013',
+  'jobsearch_005',
 ]);
 
 /**
@@ -1037,6 +1049,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_BODY2.has(wordId) ||
     NOUN_IDS_IN_FEELINGS2.has(wordId) ||
     NOUN_IDS_IN_CHORES.has(wordId) ||
+    NOUN_IDS_IN_JOBSEARCH.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

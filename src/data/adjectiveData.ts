@@ -258,6 +258,9 @@ const EVERYONE = [...ADULTS, CHILD, BABY];
 /** Huy ve karakter: çocuğa uyar, bebeğe değil ("tvrdoglavo dete", *"pametna beba" tuhaf). */
 const WITH_CHILD = [...ADULTS, CHILD];
 
+/** İş arayan ve çalışan kişiler (3 Aralık, jobsearch): kandidat, radnik, kolega, vozač, profesor, sekretarica, službenica, konobarica. */
+const JOB_PEOPLE = ['work_003', 'jobs_013', 'work_001', 'jobs_012', 'jobs_002', 'schoolwork_050', 'errands_014', 'schoolwork_048'] as const;
+
 const PERSON_NOUNS: Record<string, readonly string[]> = {
   adjectives_008: YOUNGER_ADULTS, // Mlad
   adjectives_015: [...EVERYONE, FAMILY], // Srećan
@@ -358,6 +361,8 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   feelings2_034: YOUNGER_ADULTS, // Samouveren
   feelings2_035: ADULTS, // Sumnjičav
   feelings2_036: ADULTS, // Očajan
+  // 3 Aralık: jobsearch. İş ilanı sıfatları çalışan kişilere: kandidat, radnik, kolega, vozač, profesor, sekretarica, službenica, konobarica.
+  ...Object.fromEntries(['028', '029', '030', '031', '032', '033', '034', '035'].map((n) => [`jobsearch_${n}`, JOB_PEOPLE])),
 };
 
 /** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
@@ -875,6 +880,47 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   }, // Ispeglan
   chores_034: { kind: 'thing' }, // Smrdljiv
   chores_035: { kind: 'thing' }, // Mirisan
+  // 3 Aralık: jobsearch. Kayan a kuraldan (iskusna, fleksibilna, kreativna, komunikativna); sıfat-fiiller a'yı korur (istisna).
+  jobsearch_028: { kind: 'person' }, // Iskusan
+  jobsearch_029: {
+    kind: 'person',
+    irregular: {
+      f: 'pouzdana',
+      n: 'pouzdano',
+      noteTr: 'Sıfat-fiil (pouzdati se → pouzdan): a düşmez, pouzdana, pouzdano (razočaran gibi).',
+      noteEn: 'A participle (pouzdati se → pouzdan): the a stays, pouzdana, pouzdano (like razočaran).',
+    },
+  }, // Pouzdan
+  jobsearch_030: {
+    kind: 'person',
+    irregular: {
+      f: 'kvalifikovana',
+      n: 'kvalifikovano',
+      noteTr: 'Sıfat-fiil (kvalifikovati → kvalifikovan): a düşmez, kvalifikovana, kvalifikovano (razočaran gibi).',
+      noteEn: 'A participle (kvalifikovati → kvalifikovan): the a stays, kvalifikovana, kvalifikovano (like razočaran).',
+    },
+  }, // Kvalifikovan
+  jobsearch_031: { kind: 'person' }, // Fleksibilan
+  jobsearch_032: {
+    kind: 'person',
+    irregular: {
+      f: 'motivisana',
+      n: 'motivisano',
+      noteTr: 'Sıfat-fiil (motivisati → motivisan): a düşmez, motivisana, motivisano (razočaran gibi).',
+      noteEn: 'A participle (motivisati → motivisan): the a stays, motivisana, motivisano (like razočaran).',
+    },
+  }, // Motivisan
+  jobsearch_033: {
+    kind: 'person',
+    irregular: {
+      f: 'organizovana',
+      n: 'organizovano',
+      noteTr: 'Sıfat-fiil (organizovati → organizovan): a düşmez, organizovana, organizovano (razočaran gibi).',
+      noteEn: 'A participle (organizovati → organizovan): the a stays, organizovana, organizovano (like razočaran).',
+    },
+  }, // Organizovan
+  jobsearch_034: { kind: 'person' }, // Kreativan
+  jobsearch_035: { kind: 'person' }, // Komunikativan
 };
 
 export function isAdjective(wordId: string): boolean {

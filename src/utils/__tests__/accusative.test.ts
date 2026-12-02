@@ -414,6 +414,11 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   chores_006: 'džoger', chores_007: 'đubrovnik', chores_008: 'izbeljivač', chores_009: 'kosilicu', chores_010: 'lopatu',
   chores_011: 'korov', chores_012: 'travnjak', chores_013: 'ljubimca', chores_014: 'ostavu', chores_015: 'domaćinstvo',
   chores_016: 'kamenac', chores_017: 'mrvicu', chores_018: 'vešeraj',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. pripravnika (canlı); nezaposlenost yalınla aynı.
+  jobsearch_001: 'veštinu', jobsearch_002: 'kvalifikaciju', jobsearch_003: 'zanimanje', jobsearch_004: 'struku', jobsearch_005: 'pripravnika',
+  jobsearch_006: 'zaposlenje', jobsearch_007: 'bonus', jobsearch_008: 'otkaz', jobsearch_009: 'zapošljavanje', jobsearch_010: 'nezaposlenost',
+  jobsearch_011: 'sindikat', jobsearch_012: 'štrajk', jobsearch_013: 'prihod', jobsearch_014: 'sektor', jobsearch_015: 'industriju',
+  jobsearch_016: 'očekivanje', jobsearch_017: 'nadoknadu', jobsearch_018: 'staž',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

@@ -748,6 +748,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Temizlik, kir, örümcek ağı, kireç, kırıntı; süpürmek, ovmak, dezenfekte etmek, parlatmak, durulamak, toz almak; bulaşık ve çamaşır: bulaşık makinesi, mandal, askı, ütü masası, çamaşır sepeti; çöpü çıkarmak, sofrayı kurmak ve toplamak; bahçe: çim biçme makinesi, kürek, yabani ot; tozlu, yapış yapış, buruşuk, ütülü; Sıra sende!',
     description_en: "Cleaning, dirt, cobwebs, limescale, crumbs; to sweep, to scrub, to disinfect, to polish, to rinse, to dust; dishes and laundry: dishwashers, clothes pegs, hangers, ironing boards, laundry baskets; taking out the rubbish, setting and clearing the table; the garden: lawnmowers, spades, weeds; dusty, sticky, creased, ironed; It's your turn!",
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, üçüncü parti): iş arama ve mülakat. biografija, konkurs, intervju, plata, ugovor, praksa, povišica… work ve schoolwork'te zaten var.
+    id: 'jobsearch',
+    name_sr: 'Traženje Posla',
+    name_tr: 'İş Arama',
+    name_en: 'Job Hunting',
+    icon: 'search-outline',
+    color: '#5A5E7A',
+    wordCount: 50,
+    description_tr: 'İş ilanı, ön yazı, referans mektubu, istihdam ajansı; meslek, uzmanlık alanı, beceri, nitelik; güçlü ve zayıf yön, beklenti; deneyimli, güvenilir, esnek, yaratıcı; iş teklifi, deneme süresi, brüt ve net maaş, prim, yıllık izin; kabul etmek, reddetmek; işe alım, stajyer, insan kaynakları; işsizlik, sendika, grev',
+    description_en: 'Job adverts, cover letters, reference letters, recruitment agencies; occupations, fields, skills, qualifications; strengths, weaknesses, expectations; experienced, reliable, flexible, creative; job offers, probation, gross and net salary, bonuses, annual leave; to accept, to turn down; hiring, trainees, human resources; unemployment, unions, strikes',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

@@ -346,6 +346,11 @@ const TRUTH: Record<string, Gender> = {
   chores_006: 'm', chores_007: 'm', chores_008: 'm', chores_009: 'f', chores_010: 'f',
   chores_011: 'm', chores_012: 'm', chores_013: 'm', chores_014: 'f', chores_015: 'n',
   chores_016: 'm', chores_017: 'f', chores_018: 'm',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. nezaposlenost -ost ile dişil (istisna); öteki 17 kuraldan.
+  jobsearch_001: 'f', jobsearch_002: 'f', jobsearch_003: 'n', jobsearch_004: 'f', jobsearch_005: 'm',
+  jobsearch_006: 'n', jobsearch_007: 'm', jobsearch_008: 'm', jobsearch_009: 'n', jobsearch_010: 'f',
+  jobsearch_011: 'm', jobsearch_012: 'm', jobsearch_013: 'm', jobsearch_014: 'm', jobsearch_015: 'f',
+  jobsearch_016: 'n', jobsearch_017: 'f', jobsearch_018: 'm',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -378,8 +383,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1450 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1450);
+    it('1468 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1468);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -393,14 +398,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1385);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(65);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1402);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(66);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 65 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(65);
+    it('tam olarak 66 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(66);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

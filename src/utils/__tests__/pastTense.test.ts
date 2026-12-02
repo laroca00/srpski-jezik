@@ -511,6 +511,16 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   chores_025: { mSg: 'dezinfikovao', fSg: 'dezinfikovala' },
   chores_026: { mSg: 'isprao', fSg: 'isprala' },
   chores_027: { mSg: 'glancao', fSg: 'glancala' },
+  // 3 Aralık: jobsearch fiilleri (elle). Gövde değişimi yalnız şimdiki zamanda: odbio, penzionisao se, štrajkovao.
+  jobsearch_019: { mSg: 'zaposlio', fSg: 'zaposlila' },
+  jobsearch_020: { mSg: 'prihvatio', fSg: 'prihvatila' },
+  jobsearch_021: { mSg: 'odbio', fSg: 'odbila' },
+  jobsearch_022: { mSg: 'ponudio', fSg: 'ponudila' },
+  jobsearch_023: { mSg: 'penzionisao se', fSg: 'penzionisala se' },
+  jobsearch_024: { mSg: 'štrajkovao', fSg: 'štrajkovala' },
+  jobsearch_025: { mSg: 'zahtevao', fSg: 'zahtevala' },
+  jobsearch_026: { mSg: 'unapredio', fSg: 'unapredila' },
+  jobsearch_027: { mSg: 'prekvalifikovao se', fSg: 'prekvalifikovala se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

@@ -370,6 +370,11 @@ const TRUTH: Record<string, string> = {
   chores_006: 'džogera', chores_007: 'đubrovnika', chores_008: 'izbeljivača', chores_009: 'kosilice', chores_010: 'lopate',
   chores_011: 'korova', chores_012: 'travnjaka', chores_013: 'ljubimca', chores_014: 'ostave', chores_015: 'domaćinstva',
   chores_016: 'kamenca', chores_017: 'mrvice', chores_018: 'vešeraja',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. bez otkaza, stopa nezaposlenosti, godina staža.
+  jobsearch_001: 'veštine', jobsearch_002: 'kvalifikacije', jobsearch_003: 'zanimanja', jobsearch_004: 'struke', jobsearch_005: 'pripravnika',
+  jobsearch_006: 'zaposlenja', jobsearch_007: 'bonusa', jobsearch_008: 'otkaza', jobsearch_009: 'zapošljavanja', jobsearch_010: 'nezaposlenosti',
+  jobsearch_011: 'sindikata', jobsearch_012: 'štrajka', jobsearch_013: 'prihoda', jobsearch_014: 'sektora', jobsearch_015: 'industrije',
+  jobsearch_016: 'očekivanja', jobsearch_017: 'nadoknade', jobsearch_018: 'staža',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

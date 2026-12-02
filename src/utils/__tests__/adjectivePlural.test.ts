@@ -80,6 +80,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Osetljiv: 'osetljivi', Smešan: 'smešni', Strastven: 'strastveni', Razmažen: 'razmaženi', Samouveren: 'samouvereni', Sumnjičav: 'sumnjičavi', Očajan: 'očajni', Glup: 'glupi',
   // 3 Aralık: chores.
   Lepljiv: 'lepljivi', Blistav: 'blistavi', Vlažan: 'vlažni', Prašnjav: 'prašnjavi', Izgužvan: 'izgužvani', Ispeglan: 'ispeglani', Smrdljiv: 'smrdljivi', Mirisan: 'mirisni',
+  // 3 Aralık: jobsearch.
+  Iskusan: 'iskusni', Pouzdan: 'pouzdani', Kvalifikovan: 'kvalifikovani', Fleksibilan: 'fleksibilni', Motivisan: 'motivisani', Organizovan: 'organizovani', Kreativan: 'kreativni', Komunikativan: 'komunikativni',
 };
 
 /**

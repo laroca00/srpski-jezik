@@ -362,6 +362,11 @@ const TRUTH: Record<string, string> = {
   chores_006: 'džogeru', chores_007: 'đubrovniku', chores_008: 'izbeljivaču', chores_009: 'kosilici', chores_010: 'lopati',
   chores_011: 'korovu', chores_012: 'travnjaku', chores_013: 'ljubimcu', chores_014: 'ostavi', chores_015: 'domaćinstvu',
   chores_016: 'kamencu', chores_017: 'mrvici', chores_018: 'vešeraju',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. u struci, u štrajku, u sektoru, u industriji.
+  jobsearch_001: 'veštini', jobsearch_002: 'kvalifikaciji', jobsearch_003: 'zanimanju', jobsearch_004: 'struci', jobsearch_005: 'pripravniku',
+  jobsearch_006: 'zaposlenju', jobsearch_007: 'bonusu', jobsearch_008: 'otkazu', jobsearch_009: 'zapošljavanju', jobsearch_010: 'nezaposlenosti',
+  jobsearch_011: 'sindikatu', jobsearch_012: 'štrajku', jobsearch_013: 'prihodu', jobsearch_014: 'sektoru', jobsearch_015: 'industriji',
+  jobsearch_016: 'očekivanju', jobsearch_017: 'nadoknadi', jobsearch_018: 'stažu',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
