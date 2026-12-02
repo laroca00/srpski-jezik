@@ -56,7 +56,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ios/Pods
-          key: pods-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          # Mimari anahtarda: Apple Silicon'da kurulan Pods Intel'de bozuk derleniyordu (2 Aralık).
+          key: pods-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
 
       - name: Pod install
         working-directory: ios
@@ -76,7 +77,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build | tail -200
+            build > build.log 2>&1 || {
+              # Tam log dosyada; hata satırlarını ve son kısmı göster (tail -200 asıl hatayı yutuyordu).
+              grep -nF -e "error:" -e "BUILD FAILED" -e "PhaseScriptExecution failed" build.log | head -60
+              tail -120 build.log
+              exit 1
+            }
+            tail -20 build.log
 
       - name: Package IPA
         run: |
