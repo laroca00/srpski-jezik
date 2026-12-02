@@ -1,8 +1,10 @@
+import { PIXEL_AVATARS } from './pixelAvatars';
+
 /**
- * Seçilebilir avatarlar (2 Aralık, sahibin isteği). Her biri Pirot kilimi
- * motiflerinden biri, kendi renk takımıyla: yüz ya da karakter çizimi yok,
- * uygulamanın imzası olan dokuma dilinde kalır. Kimlikler kalıcıdır (profilde
- * saklanır); sıra değişebilir, kimlik değişmez.
+ * Kilim madalyonları (2 Aralık): Pirot kilimi motifleri, kendi renk takımıyla.
+ * Dersler yolunda tekrar dersinin durağı. İlk sürümde seçilebilir avatardı;
+ * sahibin isteğiyle avatarlar piksel karakterlere geçti (`pixelAvatars.ts`),
+ * eski kayıtlı kimlikler yine çizilir. Kimlikler kalıcıdır.
  */
 
 /** Motifin biçimi: 9 × 9 ilmeklik ızgarada hangi hücrenin hangi halkaya düştüğü. */
@@ -19,7 +21,7 @@ export interface AvatarSpec {
   rings: readonly AvatarTone[];
 }
 
-export const AVATARS: readonly AvatarSpec[] = [
+export const KILIM_MOTIFS: readonly AvatarSpec[] = [
   { id: 'rhombus-emerald', motif: 'rhombus', ground: 'emerald', rings: ['brass', 'clay', 'ink'] },
   { id: 'cross-clay', motif: 'cross', ground: 'clay', rings: ['brass', 'ink'] },
   { id: 'star-slate', motif: 'star', ground: 'slate', rings: ['brass', 'emerald'] },
@@ -30,14 +32,18 @@ export const AVATARS: readonly AvatarSpec[] = [
   { id: 'checker-slate', motif: 'checker', ground: 'slate', rings: ['emerald', 'brass'] },
 ];
 
-const IDS = new Set(AVATARS.map((avatar) => avatar.id));
+/** Seçilebilir avatarlar: piksel karakterler. */
+export const AVATARS = PIXEL_AVATARS;
 
+const IDS = new Set([...KILIM_MOTIFS.map((avatar) => avatar.id), ...PIXEL_AVATARS.map((avatar) => avatar.id)]);
+
+/** Kayıtlı kimlik geçerli mi: piksel karakter ya da eski kilim avatarı. */
 export function isAvatarId(value: string | null | undefined): value is string {
   return typeof value === 'string' && IDS.has(value);
 }
 
 export function getAvatar(id: string | null | undefined): AvatarSpec | undefined {
-  return AVATARS.find((avatar) => avatar.id === id);
+  return KILIM_MOTIFS.find((avatar) => avatar.id === id);
 }
 
 /** Izgaranın kenarı (tek sayı, ortası tek hücre). */

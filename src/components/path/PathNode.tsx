@@ -2,7 +2,7 @@ import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LedgePressable } from '@components/common/LedgePressable';
 import { KilimAvatar } from '@components/common/KilimAvatar';
-import { AVATARS } from '@data/avatars';
+import { KILIM_MOTIFS } from '@data/avatars';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { ledgeOf } from '@design/identity';
 import { fontFamily, fontSize } from '@design/typography';
@@ -11,13 +11,18 @@ import type { Colors } from '@design/colors';
 import type { LessonKind } from '@/types/lesson';
 import type { PathNodeState } from '@utils/lessonPath';
 
-/** Durak çapı ve sıradaki durağın etrafındaki halka. */
+/** Durak çapı ve alttaki eşiğin (kalın gölge) yüksekliği. */
 export const NODE_SIZE = 66;
-const RING = 86;
-const RING_WIDTH = 7;
 const DEPTH = 7;
-/** Yuvanın yüksekliği: halka + eşik. Bütün durumlarda aynı, merkez kaymaz. */
-export const SLOT = RING + DEPTH;
+/**
+ * Sıradaki durağın halkası daireyi DEĞİL daire + eşiği (66 + 7) eşit payla sarar;
+ * yalnız daireye ortalanınca eşik halkanın altından taşıyordu.
+ */
+const RING_GAP = 6;
+const RING_WIDTH = 6;
+const RING = NODE_SIZE + DEPTH + 2 * (RING_GAP + RING_WIDTH);
+/** Yuvanın yüksekliği halka kadar; durak (yüz + eşik) içinde tam ortada, merkez kaymaz. */
+export const SLOT = RING;
 
 const KIND_ICON: Record<LessonKind, keyof typeof Ionicons.glyphMap> = {
   vocabulary: 'star',
@@ -80,7 +85,7 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
         >
-          <KilimAvatar avatarId={AVATARS[(unitOrder - 1) % AVATARS.length].id} size={NODE_SIZE} />
+          <KilimAvatar avatarId={KILIM_MOTIFS[(unitOrder - 1) % KILIM_MOTIFS.length].id} size={NODE_SIZE} />
         </LedgePressable>
       ) : (
         <LedgePressable

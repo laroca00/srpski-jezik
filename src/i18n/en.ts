@@ -132,9 +132,8 @@ export const en: Messages = {
       bilingual: (other: string) => `Also show ${other} meanings`,
       bilingualDescription: 'Second language on cards and explanations',
       avatar: 'Avatar',
-      avatarDescription: 'Pick one of the Pirot kilim motifs',
+      avatarDescription: 'Pick a character',
       avatarInitial: 'Initial',
-      avatarOption: (n: number) => `Kilim motif ${n}`,
     },
     appearance: {
       section: 'Appearance',

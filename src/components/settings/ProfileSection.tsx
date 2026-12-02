@@ -4,6 +4,7 @@ import { LiquidSwitch } from '@components/common/LiquidSwitch';
 import { Label } from '@components/common/Label';
 import { KilimAvatar } from '@components/common/KilimAvatar';
 import { AVATARS } from '@data/avatars';
+import { getPixelAvatar } from '@data/pixelAvatars';
 import { tapFeedback } from '@services/haptics';
 import { toUpper } from '@utils/localize';
 import { Input } from '@components/common/Input';
@@ -18,6 +19,11 @@ import type { AppLanguage } from '@/types/profile';
 import { SegmentOption } from './SegmentOption';
 
 const LANGUAGES: AppLanguage[] = ['tr', 'en'];
+
+const localizedAvatarName = (id: string, language: AppLanguage) => {
+  const avatar = getPixelAvatar(id);
+  return avatar ? (language === 'tr' ? avatar.nameTr : avatar.nameEn) : undefined;
+};
 /** 48 + 2 × (2 boşluk + 2 kenar) = 56: dokunma alanı 44'ün üstünde. */
 const AVATAR_OPTION = 48;
 
@@ -80,7 +86,7 @@ export function ProfileSection() {
           <Text style={styles.subtitle}>{copy.avatarDescription}</Text>
         </View>
         <View style={styles.avatarGrid}>
-          {[null, ...AVATARS.map((avatar) => avatar.id)].map((id, index) => {
+          {[null, ...AVATARS.map((avatar) => avatar.id)].map((id) => {
             const selected = profile.avatar === id;
             return (
               <Pressable
@@ -91,7 +97,7 @@ export function ProfileSection() {
                 }}
                 accessibilityRole="radio"
                 accessibilityState={{ selected }}
-                accessibilityLabel={id === null ? copy.avatarInitial : copy.avatarOption(index)}
+                accessibilityLabel={id === null ? copy.avatarInitial : (localizedAvatarName(id, profile.language) ?? copy.avatarInitial)}
                 style={({ pressed }) => [styles.avatarOption, selected && { borderColor: colors.brand.primary }, pressed && styles.avatarPressed]}
               >
                 <KilimAvatar avatarId={id} initial={initial} size={AVATAR_OPTION} />

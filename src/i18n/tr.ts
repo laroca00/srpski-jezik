@@ -144,9 +144,8 @@ export const tr = {
       bilingual: (other: string) => `${other} karşılıkları da göster`,
       bilingualDescription: 'Kartlarda ve açıklamalarda ikinci dil',
       avatar: 'Avatar',
-      avatarDescription: 'Pirot kilimi motiflerinden birini seç',
+      avatarDescription: 'Bir karakter seç',
       avatarInitial: 'Baş harf',
-      avatarOption: (n: number) => `Kilim motifi ${n}`,
     },
     appearance: {
       section: 'Görünüm',
