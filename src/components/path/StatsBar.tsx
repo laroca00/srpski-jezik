@@ -3,8 +3,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { tapFeedback } from '@services/haptics';
 import { fontFamily, fontSize } from '@design/typography';
-import { minTouchSize, radius, spacing } from '@design/spacing';
+import { minTouchSize, spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
+
+/** U+1F1F7 U+1F1F8: bölgesel gösterge harfleri R + S. */
+const SERBIAN_FLAG = '🇷🇸';
 
 interface StatsBarProps {
   streak: number;
@@ -35,10 +38,10 @@ export function StatsBar({ streak, xp, hearts, courseLabel, statsLabel, onOpenCo
         hitSlop={8}
         style={({ pressed }) => [styles.course, pressed && styles.pressed]}
       >
-        {/* Sırbistan bayrağının üç şeridi (kırmızı, mavi, beyaz); tema token'larından. */}
-        <View style={[styles.stripe, { backgroundColor: colors.accent.clay }]} />
-        <View style={[styles.stripe, { backgroundColor: colors.accent.slateBlue }]} />
-        <View style={[styles.stripe, { backgroundColor: colors.text.primary }]} />
+        {/* Gerçek Sırbistan bayrağı (arma dâhil): sistemin bayrak emojisi; elle çizilen armalı bayrak bu boyutta seçilmez. */}
+        <Text style={styles.flag} allowFontScaling={false}>
+          {SERBIAN_FLAG}
+        </Text>
       </Pressable>
 
       <View style={styles.stats} accessible accessibilityLabel={statsLabel(streak, xp, hearts)}>
@@ -68,8 +71,8 @@ function createStyles(_colors: Colors) {
       justifyContent: 'space-between' as const,
       minHeight: minTouchSize,
     },
-    course: { width: 34, height: 24, borderRadius: radius.sm, overflow: 'hidden' as const },
-    stripe: { flexGrow: 1 },
+    course: { minWidth: minTouchSize, minHeight: minTouchSize, alignItems: 'flex-start' as const, justifyContent: 'center' as const },
+    flag: { fontSize: 30, lineHeight: 36 },
     pressed: { opacity: 0.7 },
     stats: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.lg },
     stat: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
