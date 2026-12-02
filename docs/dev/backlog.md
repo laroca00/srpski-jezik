@@ -143,7 +143,7 @@ Ekran işi: design.md'deki ders yolu kurallarına uy (referans düzen birebir, �
 
 ### C. Piksel karakterler (`data/pixelAvatars.ts`)
 
-- [ ] **Doğrulama testi (önce bu)** — `pixelAvatars.test.ts`: her karakter 16 satır × 16 karakter, kullanılan her harf paletinde, kimlikler benzersiz ve `px-` önekli, iki dilde ad, `isAvatarId` hepsini ve eski kilim kimliklerini tanır, bilinmeyen kimlik `profileFromSettings`'te null'a düşer. Mutasyonla.
+- [x] **Doğrulama testi (önce bu)** — 3 Aralık gecenin ilk turu: bitti. `data/__tests__/pixelAvatars.test.ts` (8 test): 16 × 16, palette eksiksiz ve #RRGGBB, `k` dış hat, kimlikler benzersiz ve `px-`, ilk sekizi elle listeyle sırasıyla, iki dilde ad, zemin tonu, `isAvatarId` piksel + 8 eski kilim kimliği (elle liste) ve yanlışlar, `profileFromSettings` bilinmeyeni null'a düşürür; 7 mutasyon. Eski tanım: `pixelAvatars.test.ts`: her karakter 16 satır × 16 karakter, kullanılan her harf paletinde, kimlikler benzersiz ve `px-` önekli, iki dilde ad, `isAvatarId` hepsini ve eski kilim kimliklerini tanır, bilinmeyen kimlik `profileFromSettings`'te null'a düşer. Mutasyonla.
 - [ ] **10 yeni karakter** — sahibin örnekleri: futbolcu, müzisyen; ayrıca öğretmen, gusle çalan (guslar), kolo oyuncusu (halk kıyafeti), basketbolcu, ressam, doktor, köy kızı (marama başörtüsü), sokak kedisi (tekir değil, siyah-beyaz). Var olan sekizin dili: chibi büst, siyah dış hat (`k`), göz 2 ilmek, yanak `c`, omuzlar alt kenardan taşar. Ten tonları çeşitli. Yeni kimlik listenin sonuna, var olanlar değişmez. Karakter başına zemin tonu dengeli dağılsın (aynı ton yan yana gelmesin). Görüntü sabah elle bakılır; PR'a her karakterin ızgarasını metin olarak koy.
 
 ### D. Kelime partileri: 2520 → 3000
