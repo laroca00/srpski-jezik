@@ -357,6 +357,13 @@ const TRUTH: Record<string, string> = {
   travel2_016: 'vagonu', travel2_017: 'kanjonu', travel2_018: 'vikendici', travel2_019: 'valuti', travel2_020: 'navigaciji',
   travel2_021: 'planinaru', travel2_022: 'suncobranu', travel2_023: 'ležaljci', travel2_024: 'noćenju', travel2_025: 'kompasu',
   travel2_026: 'boravku', travel2_027: 'turizmu', travel2_028: 'vidikovcu',
+  // 2 Aralık: body2, 65. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: potiljku, laktu, noktu, pupku, mozgu; plućima, grudima (çoğul-only -ima).
+  body2_001: 'telu', body2_002: 'obrvi', body2_003: 'trepavici', body2_004: 'čelu', body2_005: 'obrazu',
+  body2_006: 'bradi', body2_007: 'usni', body2_008: 'vilici', body2_009: 'slepoočnici', body2_010: 'potiljku',
+  body2_011: 'lobanji', body2_012: 'laktu', body2_013: 'dlanu', body2_014: 'pesnici', body2_015: 'palcu',
+  body2_016: 'noktu', body2_017: 'struku', body2_018: 'kuku', body2_019: 'pupku', body2_020: 'pazuhu',
+  body2_021: 'butini', body2_022: 'peti', body2_023: 'stopalu', body2_024: 'rebru', body2_025: 'mozgu',
+  body2_026: 'plućima', body2_027: 'grudima', body2_028: 'veni',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

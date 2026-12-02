@@ -4257,6 +4257,63 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // 2 Aralık (sahibin isteği): insan vücudu bütünüyle. Temel kelimeler (glava, ruka, oko, lice, rame, koleno…) önceki ünitelerde; burada geri kalanı.
+    id: 'u65',
+    titleTr: 'Ljudsko Telo',
+    titleEn: 'Ljudsko Telo',
+    subtitleTr: 'İnsan vücudu: yüz; kol ve el; gövde ve bacak; iç organlar ve beden hareketleri; görünüş',
+    subtitleEn: 'The human body: the face; arms and hands; trunk and legs; organs and body movements; looks',
+    icon: 'body-outline',
+    color: '#8C4A3C',
+    lessons: [
+      {
+        id: 'u65_l1',
+        titleTr: 'Lice',
+        titleEn: 'The Face',
+        descriptionTr: 'Kaş, kirpik, alın, yanak, sakal ve çene ucu, dudak, çene, şakak, ense, kafatası.',
+        descriptionEn: 'Eyebrow, eyelash, forehead, cheek, beard and chin, lip, jaw, temple, back of the head, skull.',
+        kind: 'vocabulary',
+        wordIds: ['body2_002', 'body2_003', 'body2_004', 'body2_005', 'body2_006', 'body2_007', 'body2_008', 'body2_009', 'body2_010', 'body2_011'],
+      },
+      {
+        id: 'u65_l2',
+        titleTr: 'Ruke',
+        titleEn: 'Arms and Hands',
+        descriptionTr: 'Vücut, dirsek, bilek, avuç içi, yumruk, başparmak, tırnak, koltuk altı; el sallamak, kaşınmak.',
+        descriptionEn: 'Body, elbow, wrist, palm, fist, thumb, nail, armpit; to wave, to scratch.',
+        kind: 'vocabulary',
+        wordIds: ['body2_001', 'body2_012', 'body2_039', 'body2_013', 'body2_014', 'body2_015', 'body2_016', 'body2_020', 'body2_030', 'body2_033'],
+      },
+      {
+        id: 'u65_l3',
+        titleTr: 'Trup i Noge',
+        titleEn: 'Trunk and Legs',
+        descriptionTr: 'Göğüs, kaburga, bel, kalça, göbek deliği, uyluk, ayak bileği, topuk, ayak tabanı, ayak parmağı.',
+        descriptionEn: 'Chest, rib, waist, hip, belly button, thigh, ankle, heel, sole of the foot, toe.',
+        kind: 'vocabulary',
+        wordIds: ['body2_027', 'body2_024', 'body2_017', 'body2_018', 'body2_019', 'body2_021', 'body2_040', 'body2_022', 'body2_023', 'body2_041'],
+      },
+      {
+        id: 'u65_l4',
+        titleTr: 'Kako Izgleda?',
+        titleEn: 'What Does He Look Like?',
+        descriptionTr: 'Beyin, akciğerler, damar; esnemek, başını sallamak, göz kırpmak; kel, kıvırcık, çilli, sakallı, kaslı.',
+        descriptionEn: 'Brain, lungs, vein; to yawn, to nod, to blink; bald, curly, freckled, bearded, muscular.',
+        kind: 'vocabulary',
+        wordIds: ['body2_025', 'body2_026', 'body2_028', 'body2_029', 'body2_031', 'body2_032', 'body2_034', 'body2_035', 'body2_036', 'body2_037', 'body2_038'],
+      },
+      {
+        id: 'u65_l5',
+        titleTr: 'Ünite 65 Tekrarı',
+        titleEn: 'Unit 65 Review',
+        descriptionTr: 'Bütün vücut kelimeleri karışık sorularla; isim hâlleri, fiil çekimi ve sıfat uyumu da soruluyor.',
+        descriptionEn: 'All the body words mixed together, with case, verb and adjective agreement questions.',
+        kind: 'review',
+        wordIds: range('body2', 1, 41),
+      },
+    ],
+  },
 ];
 
 /**

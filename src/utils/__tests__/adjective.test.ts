@@ -291,6 +291,12 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   travel2_041: ['putni', 'putna', 'putno'],
   travel2_042: ['planinski', 'planinska', 'planinsko'],
   travel2_043: ['primorski', 'primorska', 'primorsko'],
+  // 2 Aralık: body2 (elle). Beşi de kayan a'sız, düz ek: ćelava, kovrdžava, pegava, bradata, mišićava.
+  body2_034: ['ćelav', 'ćelava', 'ćelavo'],
+  body2_035: ['kovrdžav', 'kovrdžava', 'kovrdžavo'],
+  body2_036: ['pegav', 'pegava', 'pegavo'],
+  body2_037: ['bradat', 'bradata', 'bradato'],
+  body2_038: ['mišićav', 'mišićava', 'mišićavo'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

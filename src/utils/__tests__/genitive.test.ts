@@ -352,6 +352,13 @@ const TRUTH: Record<string, string> = {
   travel2_016: 'vagona', travel2_017: 'kanjona', travel2_018: 'vikendice', travel2_019: 'valute', travel2_020: 'navigacije',
   travel2_021: 'planinara', travel2_022: 'suncobrana', travel2_023: 'ležaljke', travel2_024: 'noćenja', travel2_025: 'kompasa',
   travel2_026: 'boravka', travel2_027: 'turizma', travel2_028: 'vidikovca',
+  // 2 Aralık: body2, 65. ünite. Elle yazıldı, kuraldan türetilmedi. Kayan a: potiljka, lakta, nokta, pupka, mozga (k → g); palca (-ac); pluća, grudi çoğul-only, yalınla aynı.
+  body2_001: 'tela', body2_002: 'obrve', body2_003: 'trepavice', body2_004: 'čela', body2_005: 'obraza',
+  body2_006: 'brade', body2_007: 'usne', body2_008: 'vilice', body2_009: 'slepoočnice', body2_010: 'potiljka',
+  body2_011: 'lobanje', body2_012: 'lakta', body2_013: 'dlana', body2_014: 'pesnice', body2_015: 'palca',
+  body2_016: 'nokta', body2_017: 'struka', body2_018: 'kuka', body2_019: 'pupka', body2_020: 'pazuha',
+  body2_021: 'butine', body2_022: 'pete', body2_023: 'stopala', body2_024: 'rebra', body2_025: 'mozga',
+  body2_026: 'pluća', body2_027: 'grudi', body2_028: 'vene',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

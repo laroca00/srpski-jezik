@@ -352,6 +352,13 @@ const TRUTH: Record<string, string> = {
   travel2_016: 'vagonom', travel2_017: 'kanjonom', travel2_018: 'vikendicom', travel2_019: 'valutom', travel2_020: 'navigacijom',
   travel2_021: 'planinarom', travel2_022: 'suncobranom', travel2_023: 'ležaljkom', travel2_024: 'noćenjem', travel2_025: 'kompasom',
   travel2_026: 'boravkom', travel2_027: 'turizmom', travel2_028: 'vidikovcem',
+  // 2 Aralık: body2, 65. ünite. Elle yazıldı, kuraldan türetilmedi. palcem (c'den sonra -em); potiljkom, laktom, noktom, pupkom, mozgom (kayan a); plućima, grudima (çoğul-only).
+  body2_001: 'telom', body2_002: 'obrvom', body2_003: 'trepavicom', body2_004: 'čelom', body2_005: 'obrazom',
+  body2_006: 'bradom', body2_007: 'usnom', body2_008: 'vilicom', body2_009: 'slepoočnicom', body2_010: 'potiljkom',
+  body2_011: 'lobanjom', body2_012: 'laktom', body2_013: 'dlanom', body2_014: 'pesnicom', body2_015: 'palcem',
+  body2_016: 'noktom', body2_017: 'strukom', body2_018: 'kukom', body2_019: 'pupkom', body2_020: 'pazuhom',
+  body2_021: 'butinom', body2_022: 'petom', body2_023: 'stopalom', body2_024: 'rebrom', body2_025: 'mozgom',
+  body2_026: 'plućima', body2_027: 'grudima', body2_028: 'venom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -113,6 +113,8 @@ const FUSED_JA: Record<string, string> = {
   // 30 Kasım: travel2. Hepsi kaynaşık; -uj- ve s → š gelecekte yok: spakovaću, rezervisaću; poneti → poneću.
   Rezervisati: 'rezervisaću', Otkazati: 'otkazaću', Spakovati: 'spakovaću', Raspakovati: 'raspakovaću', 'Ukrcati se': 'ukrcaću se', Kampovati: 'kampovaću',
   Prenoćiti: 'prenoćiću', Uživati: 'uživaću', Poneti: 'poneću', Istraživati: 'istraživaću', 'Sunčati se': 'sunčaću se',
+  // 2 Aralık: body2. Hepsi kaynaşık; h → š, t → ć, s → š gelecekte yok: mahaću, treptaću, češaću se.
+  Zevati: 'zevaću', Mahati: 'mahaću', Klimati: 'klimaću', Treptati: 'treptaću', 'Češati se': 'češaću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

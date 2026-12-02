@@ -485,6 +485,12 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   travel2_037: { mSg: 'poneo', fSg: 'ponela' },
   travel2_038: { mSg: 'istraživao', fSg: 'istraživala' },
   travel2_039: { mSg: 'sunčao se', fSg: 'sunčala se' },
+  // 2 Aralık: body2 fiilleri (elle). Gövde değişimi yalnız şimdiki zamanda: mahao, treptao, češao se.
+  body2_029: { mSg: 'zevao', fSg: 'zevala' },
+  body2_030: { mSg: 'mahao', fSg: 'mahala' },
+  body2_031: { mSg: 'klimao', fSg: 'klimala' },
+  body2_032: { mSg: 'treptao', fSg: 'treptala' },
+  body2_033: { mSg: 'češao se', fSg: 'češala se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

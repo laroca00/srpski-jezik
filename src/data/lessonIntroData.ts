@@ -5248,6 +5248,82 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Lepo! Idemo i u kanjon.', turkish: 'Güzel! Kanyona da gidiyoruz.', english: 'Nice! We are going to the canyon too.' },
     ],
   },
+  // u65: Yüz (body2: obrva, trepavica, čelo, obraz, brada, usna, vilica, slepoočnica, potiljak, lobanja)
+  u65_l1: {
+    introTr:
+      'Yüzün parçalarının çoğu -a ile biten dişil isimlerdir: obrva, trepavica, usna, brada. Brada hem sakal hem çene ucudur: Ima bradu (sakalı var). Potiljak kayan a alır: u potiljku.',
+    introEn:
+      'Most parts of the face are feminine nouns in -a: obrva, trepavica, usna, brada. Brada is both a beard and a chin: Ima bradu (he has a beard). Potiljak has a fleeting a: u potiljku.',
+    examples: [
+      { serbian: 'Obrva je crna, a trepavica duga.', turkish: 'Kaşı siyah, kirpiği uzun.', english: 'The eyebrow is black and the eyelash is long.' },
+      { serbian: 'Majka ljubi bebu u čelo.', turkish: 'Anne bebeği alnından öpüyor.', english: 'The mother kisses the baby on the forehead.' },
+      { serbian: 'Boli me vilica.', turkish: 'Çenem ağrıyor.', english: 'My jaw hurts.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, imaš bradu! Lepo!', turkish: 'Marko, sakal bırakmışsın! Güzel!', english: 'Marko, you have a beard! Nice!' },
+      { ...MARKO, serbian: 'Hvala! A ti imaš crven obraz. Da li je hladno?', turkish: 'Teşekkürler! Senin de yanağın kırmızı. Hava soğuk mu?', english: 'Thanks! And your cheek is red. Is it cold?' },
+      { ...ANA, serbian: 'Da, hladno je. I usna mi je suva.', turkish: 'Evet, soğuk. Dudağım da kurumuş.', english: 'Yes, it is cold. And my lip is dry.' },
+      { ...MARKO, serbian: 'Boli me i slepoočnica.', turkish: 'Benim şakağım da ağrıyor.', english: 'My temple hurts too.' },
+      { ...ANA, serbian: 'Idemo u kafić, tamo je toplo.', turkish: 'Kafeye gidelim, orası sıcak.', english: 'Let us go to a café, it is warm there.' },
+    ],
+  },
+  // u65: Kol ve el (body2: telo, lakat, ručni zglob, dlan, pesnica, palac, nokat, pazuh, mahati, češati se)
+  u65_l2: {
+    introTr:
+      'Lakat ve nokat kayan a alır: bez lakta, laktovi; nokta, nokti. Mahati gövdede h → š ile çekilir: mašem, mašu. Češati se de s → š ile: češem se.',
+    introEn:
+      'Lakat and nokat have a fleeting a: bez lakta, laktovi; nokta, nokti. Mahati changes h → š in the present: mašem, mašu. Češati se changes s → š: češem se.',
+    examples: [
+      { serbian: 'Dete maše iz autobusa.', turkish: 'Çocuk otobüsten el sallıyor.', english: 'The child is waving from the bus.' },
+      { serbian: 'Nokat na palcu je kratak.', turkish: 'Başparmaktaki tırnak kısa.', english: 'The nail on the thumb is short.' },
+      { serbian: 'Boli me ručni zglob.', turkish: 'Bileğim ağrıyor.', english: 'My wrist hurts.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, zašto se češeš?', turkish: 'Ana, neden kaşınıyorsun?', english: 'Ana, why are you scratching?' },
+      { ...ANA, serbian: 'Lakat mi je crven.', turkish: 'Dirseğim kızarmış.', english: 'My elbow is red.' },
+      { ...MARKO, serbian: 'Ne češeš se više, dobro?', turkish: 'Artık kaşınmıyorsun, tamam mı?', english: 'No more scratching, all right?' },
+      { ...ANA, serbian: 'Dobro. I dlan mi je crven.', turkish: 'Tamam. Avucumun içi de kızarmış.', english: 'All right. My palm is red too.' },
+      { ...MARKO, serbian: 'Danas ideš kod lekara!', turkish: 'Bugün doktora gidiyorsun!', english: 'You are going to the doctor today!' },
+    ],
+  },
+  // u65: Gövde ve bacak (body2: grudi, rebro, struk, kuk, pupak, butina, skočni zglob, peta, stopalo, nožni prst)
+  u65_l3: {
+    introTr:
+      'Grudi yalnız çoğuldur ve dişil çekilir: u grudima, bez grudi. Pupak kayan a alır: ispod pupka. Ayak bileği ve ayak parmağı iki kelimelik öbektir: skočni zglob, nožni prst.',
+    introEn:
+      'Grudi is plural only and declines as feminine: u grudima, bez grudi. Pupak has a fleeting a: ispod pupka. The ankle and the toe are two-word phrases: skočni zglob, nožni prst.',
+    examples: [
+      { serbian: 'Boli me skočni zglob posle trčanja.', turkish: 'Koşudan sonra ayak bileğim ağrıyor.', english: 'My ankle hurts after running.' },
+      { serbian: 'Haljina je uska u struku.', turkish: 'Elbise belden dar.', english: 'The dress is tight at the waist.' },
+      { serbian: 'Čarapa je stara, vidi se peta.', turkish: 'Çorap eski, topuk görünüyor.', english: 'The sock is old, you can see the heel.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, zašto hodaš tako sporo?', turkish: 'Marko, neden bu kadar yavaş yürüyorsun?', english: 'Marko, why are you walking so slowly?' },
+      { ...MARKO, serbian: 'Boli me kuk, a i butina.', turkish: 'Kalçam ağrıyor, uyluğum da.', english: 'My hip hurts, and my thigh too.' },
+      { ...ANA, serbian: 'Da li si pao na treningu?', turkish: 'Antrenmanda mı düştün?', english: 'Did you fall at training?' },
+      { ...MARKO, serbian: 'Da. Boli me i nožni prst.', turkish: 'Evet. Ayak parmağım da ağrıyor.', english: 'Yes. My toe hurts too.' },
+      { ...ANA, serbian: 'Sedi. Ja nosim torbu.', turkish: 'Otur. Çantayı ben taşıyorum.', english: 'Sit down. I will carry the bag.' },
+    ],
+  },
+  // u65: Görünüş (body2: mozak, pluća, vena, zevati, klimati, treptati, ćelav, kovrdžav, pegav, bradat, mišićav)
+  u65_l4: {
+    introTr:
+      'Pluća yalnız çoğuldur ve nötr çekilir: u plućima. Mozak kayan a ile k → g olur: mozga, u mozgu. Treptati gövdede t → ć ile çekilir: trepćem, trepću.',
+    introEn:
+      'Pluća is plural only and declines as neuter: u plućima. Mozak loses its a and k becomes g: mozga, u mozgu. Treptati changes t → ć in the present: trepćem, trepću.',
+    examples: [
+      { serbian: 'Brat je visok i mišićav.', turkish: 'Erkek kardeşim uzun ve kaslı.', english: 'My brother is tall and muscular.' },
+      { serbian: 'Sestra je mala i pegava, a kosa je kovrdžava.', turkish: 'Kız kardeşim küçük ve çilli, saçı da kıvırcık.', english: 'My sister is small and freckled, and her hair is curly.' },
+      { serbian: 'Deda klima glavom.', turkish: 'Dede başını sallıyor.', english: 'Grandpa nods.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, ko je on?', turkish: 'Ana, o kim?', english: 'Ana, who is he?' },
+      { ...ANA, serbian: 'Profesor. Ćelav je i bradat.', turkish: 'Hoca. Kel ve sakallı.', english: 'The professor. He is bald and bearded.' },
+      { ...MARKO, serbian: 'Da li je dosadan? Ti stalno zevaš.', turkish: 'Sıkıcı mı? Sürekli esniyorsun.', english: 'Is he boring? You keep yawning.' },
+      { ...ANA, serbian: 'Ne, ja sam umorna. On mnogo zna o mozgu i plućima.', turkish: 'Hayır, ben yorgunum. Beyin ve akciğerler hakkında çok şey biliyor.', english: 'No, I am tired. He knows a lot about the brain and the lungs.' },
+      { ...MARKO, serbian: 'Onda i ja slušam!', turkish: 'O zaman ben de dinliyorum!', english: 'Then I am listening too!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {
