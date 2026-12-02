@@ -1,5 +1,6 @@
+import { TabScrollView } from '@components/layout/TabScrollView';
 import { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import type { Ionicons } from '@expo/vector-icons';
@@ -94,7 +95,7 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
   return (
     // İçerik kaydırılınca saatin/pilin altından akmasın: kap kenar boşluksuz, üst boşluk içerikte, durum çubuğu arkası sayfa rengi.
     <ScreenContainer edges={[]} padded={false}>
-      <ScrollView
+      <TabScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: insets.top + spacing.md, paddingBottom: tabBarHeight + spacing.lg }}
       >
@@ -158,7 +159,7 @@ export function HomeScreen({ navigation }: HomeStackScreenProps<'Home'>) {
 
         <ProgressSummaryCard onPress={() => navigation.navigate('Progress')} />
         </View>
-      </ScrollView>
+      </TabScrollView>
       <View pointerEvents="none" style={[styles.statusBackdrop, { height: insets.top }]} />
       <InboxPopover
         anchor={inboxOpen?.anchor ?? null}

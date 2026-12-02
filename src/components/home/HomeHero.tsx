@@ -57,7 +57,7 @@ function heroLook(isDark: boolean, tone: string, colors: Colors): HeroLook {
   if (isDark) {
     return {
       card: mixHex(darkColors.background.surface, tone, 0.16),
-      border: `${tone}55`,
+      border: colors.border.card,
       text: colors.text.primary,
       muted: colors.text.secondary,
       accent: tone,

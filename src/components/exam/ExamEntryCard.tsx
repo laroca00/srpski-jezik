@@ -29,7 +29,7 @@ export function ExamEntryCard({ title, subtitle, summary, hint, onPress }: ExamE
       onPress={onPress}
       faceColor={colors.background.surface}
       ledgeColor={colors.border.ledge}
-      borderColor={colors.border.default}
+      borderColor={colors.border.card}
       borderRadius={radius.lg}
       depth={4}
       containerStyle={styles.wrap}

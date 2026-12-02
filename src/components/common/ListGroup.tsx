@@ -201,7 +201,7 @@ function createStyles(colors: Colors) {
       borderRadius: radius.lg,
       backgroundColor: colors.background.surface,
       borderWidth: 1,
-      borderColor: colors.border.default,
+      borderColor: colors.border.card,
       overflow: 'hidden' as const,
     },
     // Ayırıcı, işaretin genişliği kadar içeriden başlar: satırlar tek bir

@@ -1,5 +1,6 @@
+import { TabScrollView } from '@components/layout/TabScrollView';
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { fontFamily, fontSize } from '@design/typography';
 import { spacing } from '@design/spacing';
@@ -22,14 +23,14 @@ export function SettingsPage({ children }: { children: ReactNode }) {
   const tabBarHeight = useBottomTabBarHeight();
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background.primary }} behavior="padding">
-      <ScrollView
+      <TabScrollView
         contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
       >
         {children}
-      </ScrollView>
+      </TabScrollView>
     </KeyboardAvoidingView>
   );
 }

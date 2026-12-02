@@ -116,6 +116,14 @@ export const tr = {
 
   settings: {
     title: 'Ayarlar',
+    home: {
+      editProfile: 'Profili düzenle',
+      changeGoal: 'Hedefi değiştir',
+      quick: 'Hızlı ayarlar',
+      darkMode: 'Koyu tema',
+      darkModeDescription: 'Gece gözü yormayan siyah görünüm',
+      speedMeta: (rate: number) => `Okuma hızı ${rate}x`,
+    },
     profile: {
       section: 'Profil',
       guest: 'Misafir profil',

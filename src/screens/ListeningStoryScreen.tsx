@@ -255,7 +255,7 @@ function createStyles(colors: Colors) {
       padding: spacing.lg,
       borderRadius: radius.lg,
       borderWidth: 1,
-      borderColor: colors.border.default,
+      borderColor: colors.border.card,
       backgroundColor: colors.background.surface,
     },
     progress: { fontFamily: fontFamily.semiBold, fontSize: fontSize.caption, color: colors.text.secondary },

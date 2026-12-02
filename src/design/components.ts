@@ -126,7 +126,7 @@ export function createDesignTokens(colors: Colors) {
     padding: spacing.lg,
     backgroundColor: colors.background.surface,
     borderWidth: 1,
-    borderColor: colors.border.default,
+    borderColor: colors.border.card,
   };
 
   const cardGlass: ViewStyle = {

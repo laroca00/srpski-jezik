@@ -1,5 +1,6 @@
+import { TabScrollView } from '@components/layout/TabScrollView';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -83,7 +84,7 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
 
   return (
     <SafeAreaView style={styles.container} edges={[]}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]} showsVerticalScrollIndicator={false}>
+      <TabScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]} showsVerticalScrollIndicator={false}>
         <Text style={styles.subtitle}>{copy.subtitle}</Text>
 
         <Pressable
@@ -228,7 +229,7 @@ export function LessonsScreen({ navigation }: LessonsStackScreenProps<'Browse'>)
             />
           ))}
         </ListGroup>
-      </ScrollView>
+      </TabScrollView>
     </SafeAreaView>
   );
 }

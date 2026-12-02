@@ -104,6 +104,14 @@ export const en: Messages = {
 
   settings: {
     title: 'Settings',
+    home: {
+      editProfile: 'Edit profile',
+      changeGoal: 'Change goal',
+      quick: 'Quick settings',
+      darkMode: 'Dark mode',
+      darkModeDescription: 'A black look that is easy on the eyes at night',
+      speedMeta: (rate: number) => `Reading speed ${rate}x`,
+    },
     profile: {
       section: 'Profile',
       guest: 'Guest profile',

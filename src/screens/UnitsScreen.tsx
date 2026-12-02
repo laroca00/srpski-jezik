@@ -1,5 +1,6 @@
+import { TabScrollView } from '@components/layout/TabScrollView';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -67,7 +68,7 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]} showsVerticalScrollIndicator={false}>
+      <TabScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + spacing.lg }]} showsVerticalScrollIndicator={false}>
         <Text style={textStyles.heading1}>{copy.title}</Text>
         <Text style={styles.subtitle}>{copy.completed(completedCount, totalCount)}</Text>
 
@@ -132,7 +133,7 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
             </ListGroup>
           </View>
         ))}
-      </ScrollView>
+      </TabScrollView>
     </SafeAreaView>
   );
 }
