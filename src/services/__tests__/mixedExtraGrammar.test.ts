@@ -78,7 +78,18 @@ describe('karışık quizde ek konular', () => {
   });
 
   it('bütün kelimelerle dört konu da çıkar', () => {
-    const seen = new Set(questions(INITIAL_VOCABULARY).flat().filter(isExtra).map((q) => (isAgreement(q) ? 'agreement' : q.type)));
+    // Hâllerde sıfat ancak örneklenen kelimelerden biri elle yazılmış öbek listesindeyse
+    // kurulur: 2670 kelimede quizlerin ~%2'sinde. Sabit 150 quizde görülmeme olasılığı
+    // ~%3,5'ti ve her kelime partisiyle artıyordu (3 Aralık CI). Dördü görülene kadar
+    // üretilir; 3000 quizde birinin hiç görülmemesi pratikte imkânsız (~1e-29), kural
+    // bozuksa (konu hiç kurulamıyorsa) test yine kırılır.
+    const seen = new Set<string>();
+    for (let i = 0; i < 3000 && seen.size < 4; i++) {
+      const run = generateQuizGroups(INITIAL_VOCABULARY, buildQuizOptions(INITIAL_VOCABULARY, 'latin', { language: 'tr', level: 3 })).flatMap(
+        (group) => group.questions,
+      );
+      for (const q of run.filter(isExtra)) seen.add(isAgreement(q) ? 'agreement' : q.type);
+    }
     expect([...seen].sort()).toEqual(['agreement', 'count', 'negation', 'pronoun']);
   });
 

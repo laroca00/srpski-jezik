@@ -168,7 +168,7 @@ Tarif `travel2` (52b3202) ve `body2` (PR #103) commit'leriyle aynı: aday çakı
 - [ ] **`home2` — ev aletleri ve tamir, 50** (furniture ve household ile çakışma: bušilica, šrafciger, slavina curi…)
 - [ ] **`food3` — Sırp mutfağı, 30** (sarma, ajvar, kajmak, gibanica, pljeskavica…; kitchen ve cooking ile çakışma), 3000'e tamamlar
 
-- Not (3 Aralık gecenin ilk turu): bir tam `npm test` koşusunda bu turun dosyaları dışında tek bir test kırıldı, sonraki 7 koşuda yeniden görülmedi; hangisi olduğu yakalanamadı (çıktı kesikti). Rastgele üreticili testlerden biri olabilir; görülürse adıyla buraya yazılsın.
+- Not (3 Aralık): ara sıra kırılan test bulundu ve düzeltildi: `mixedExtraGrammar.test.ts` "bütün kelimelerle dört konu da çıkar". Hâllerde sıfat sorusu ancak örneklenen kelimelerden biri öbek listesindeyse kurulur (2670 kelimede quizlerin ~%2'si); sabit 150 quizde görülmeme olasılığı ~%3,5'ti ve her kelime partisiyle artıyordu (464bca4'te CI kırıldı). Test artık dört konu görülene kadar en çok 3000 quiz üretir; konu hiç kurulamazsa yine kırılır (mutasyonla denendi).
 
 ## Elle yapılacaklar (gece turu almaz)
 
