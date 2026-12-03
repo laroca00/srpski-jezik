@@ -538,6 +538,11 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   city2_027: { mSg: 'gradio', fSg: 'gradila' },
   city2_028: { mSg: 'kočio', fSg: 'kočila' },
   city2_029: { mSg: 'trubio', fSg: 'trubila' },
+  // 3 Aralık: nature2 fiilleri (elle). teći → tekao (peći → pekao gibi).
+  nature2_025: { mSg: 'tekao', fSg: 'tekla' },
+  nature2_026: { mSg: 'ulivao se', fSg: 'ulivala se' },
+  nature2_027: { mSg: 'izlio se', fSg: 'izlila se' },
+  nature2_028: { mSg: 'isušio se', fSg: 'isušila se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -559,9 +564,9 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 34 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 35 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(34);
+    expect(irregular).toHaveLength(35);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
@@ -587,6 +592,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'motion_014', // Zaobići → zaobišao
       'motion_015', // Naići → naišao
       'motion_028', // Dovesti → doveo
+      'nature2_025', // Teći → tekao (3 Aralık)
       'officialdom_018', // Podneti → podneo (3 Aralık)
       'officialdom_021', // Isteći → istekao
       'relationships_033', // Razvesti se → razveo se
@@ -682,7 +688,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(34);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(35);
   });
 });
 

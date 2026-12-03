@@ -430,6 +430,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   city2_011: 'soliter', city2_012: 'hidrant', city2_013: 'rupu', city2_014: 'gradonačelnika', city2_015: 'kolovoz',
   city2_016: 'igralište', city2_017: 'šetalište', city2_018: 'dizalicu', city2_019: 'bager', city2_020: 'biciklistu',
   city2_021: 'toranj', city2_022: 'ćorsokak',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi cansız; visoravan dişil ama ünsüzle, yalınla aynı.
+  nature2_001: 'visoravan', nature2_002: 'klisuru', nature2_003: 'deltu', nature2_004: 'greben', nature2_005: 'padinu',
+  nature2_006: 'močvaru', nature2_007: 'ušće', nature2_008: 'zaliv', nature2_009: 'poluostrvo', nature2_010: 'rt',
+  nature2_011: 'moreuz', nature2_012: 'šljunak', nature2_013: 'dinu', nature2_014: 'oazu', nature2_015: 'ravnicu',
+  nature2_016: 'prašumu', nature2_017: 'glečer', nature2_018: 'lavinu', nature2_019: 'lavu', nature2_020: 'krater',
+  nature2_021: 'plimu', nature2_022: 'oseku', nature2_023: 'kontinent', nature2_024: 'livadu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

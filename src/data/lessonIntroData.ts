@@ -5798,6 +5798,100 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Svaka čast!', turkish: 'Helal olsun!', english: 'Well done!' },
     ],
   },
+  // u71: Dağlar (nature2: visoravan, klisura, greben, padina, glečer, lavina, strm, šumovit, planinski venac, nadmorska visina)
+  u71_l1: {
+    introTr:
+      'Visoravan ünsüzle bitse de dişildir: na visoravni. Strm sıfatında sesli harf yoktur, ekler doğrudan gelir: strma padina, strmo brdo. Nadmorska visina rakımdır: na nadmorskoj visini.',
+    introEn:
+      'Visoravan ends in a consonant but is feminine: na visoravni. Strm has no vowel, the endings come straight on: strma padina, strmo brdo. Nadmorska visina is altitude: na nadmorskoj visini.',
+    examples: [
+      { serbian: 'Put je strm.', turkish: 'Yol dik.', english: 'The path is steep.' },
+      { serbian: 'Padina je šumovita.', turkish: 'Yamaç ormanlık.', english: 'The slope is wooded.' },
+      { serbian: 'Glečer se topi.', turkish: 'Buzul eriyor.', english: 'The glacier is melting.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, idemo na planinu?', turkish: 'Marko, dağa gidiyor muyuz?', english: 'Marko, are we going to the mountain?' },
+      { ...MARKO, serbian: 'Da, ali greben je strm.', turkish: 'Evet, ama sırt dik.', english: 'Yes, but the ridge is steep.' },
+      { ...ANA, serbian: 'A lavina?', turkish: 'Peki çığ?', english: 'And avalanches?' },
+      { ...MARKO, serbian: 'Zimi ima lavina, sada ne.', turkish: 'Kışın çığ olur, şimdi olmaz.', english: 'There are avalanches in winter, not now.' },
+      { ...ANA, serbian: 'Dobro, idemo!', turkish: 'Tamam, gidiyoruz!', english: 'Good, let us go!' },
+    ],
+  },
+  // u71: Nehirler ve göller (nature2: ušće, delta, močvara, rečno korito, slatka voda, teći, ulivati se, izliti se, dubok, plitak)
+  u71_l2: {
+    introTr:
+      'Teći düzensizdir: teče, teku; geçmişi tekao, tekla. Ulivati se nereye "u" ile bağlanır: Sava se uliva u Dunav. Plitak kayan a alır: plitka reka.',
+    introEn:
+      'Teći is irregular: teče, teku; the past is tekao, tekla. Ulivati se takes "u" for where it flows: Sava se uliva u Dunav. Plitak has a fleeting a: plitka reka.',
+    examples: [
+      { serbian: 'Reka teče brzo.', turkish: 'Nehir hızlı akıyor.', english: 'The river flows fast.' },
+      { serbian: 'Jezero je duboko.', turkish: 'Göl derin.', english: 'The lake is deep.' },
+      { serbian: 'U močvari živi mnogo ptica.', turkish: 'Bataklıkta çok kuş yaşıyor.', english: 'Many birds live in the marsh.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je ušće?', turkish: 'Ana, nehir ağzı nerede?', english: 'Ana, where is the river mouth?' },
+      { ...ANA, serbian: 'Tamo, gde se reka uliva u more.', turkish: 'Orada, nehrin denize döküldüğü yerde.', english: 'Over there, where the river flows into the sea.' },
+      { ...MARKO, serbian: 'Da li je reka duboka?', turkish: 'Nehir derin mi?', english: 'Is the river deep?' },
+      { ...ANA, serbian: 'Ovde je plitka.', turkish: 'Burada sığ.', english: 'It is shallow here.' },
+      { ...MARKO, serbian: 'Onda idemo da plivamo!', turkish: 'O zaman yüzmeye gidelim!', english: 'Then let us go swimming!' },
+    ],
+  },
+  // u71: Deniz ve kıyı (nature2: zaliv, poluostrvo, rt, moreuz, šljunak, plima, oseka, morska struja, stenovit, peskovit)
+  u71_l3: {
+    introTr:
+      'Šljunak kayan a alır: od šljunka, na šljunku. Rt sesli harfsiz bir isimdir: na rtu, sa rta. Plima ve oseka denizin yükselip alçalmasıdır: za vreme oseke.',
+    introEn:
+      'Šljunak has a fleeting a: od šljunka, na šljunku. Rt is a noun without a vowel: na rtu, sa rta. Plima and oseka are the rising and falling of the sea: za vreme oseke.',
+    examples: [
+      { serbian: 'Plaža je od šljunka.', turkish: 'Plaj çakıllı.', english: 'The beach is pebbly.' },
+      { serbian: 'Obala je stenovita.', turkish: 'Kıyı kayalık.', english: 'The coast is rocky.' },
+      { serbian: 'Na rtu je kuća.', turkish: 'Burunda bir ev var.', english: 'There is a house on the cape.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li je plaža peskovita?', turkish: 'Marko, plaj kumlu mu?', english: 'Marko, is the beach sandy?' },
+      { ...MARKO, serbian: 'Ne, od šljunka je.', turkish: 'Hayır, çakıllı.', english: 'No, it is pebbly.' },
+      { ...ANA, serbian: 'A more?', turkish: 'Peki deniz?', english: 'And the sea?' },
+      { ...MARKO, serbian: 'Sada je oseka, more je plitko.', turkish: 'Şimdi cezir var, deniz sığ.', english: 'It is low tide now, the sea is shallow.' },
+      { ...ANA, serbian: 'Onda čekamo plimu.', turkish: 'O zaman medi bekliyoruz.', english: 'Then we wait for high tide.' },
+    ],
+  },
+  // u71: Uzak diyarlar (nature2: kontinent, ravnica, prašuma, dina, oaza, tropski, severni pol, južni pol, ledeno doba, isušiti se)
+  u71_l4: {
+    introTr:
+      'Tropski sıfatı belirli -i biçimindedir: tropska šuma, tropsko ostrvo. Isušiti se dönüşlüdür: Jezero se isušilo. Severni pol ve Južni pol özel isim gibi büyük harfle yazılır.',
+    introEn:
+      'Tropski is in the definite -i form: tropska šuma, tropsko ostrvo. Isušiti se is reflexive: Jezero se isušilo. Severni pol and Južni pol are written with capitals like names.',
+    examples: [
+      { serbian: 'Kontinent je veliki.', turkish: 'Kıta büyük.', english: 'The continent is big.' },
+      { serbian: 'Ravnica je velika.', turkish: 'Ova büyük.', english: 'The plain is big.' },
+      { serbian: 'U pustinji je oaza.', turkish: 'Çölde bir vaha var.', english: 'There is an oasis in the desert.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde želiš da putuješ?', turkish: 'Ana, nereye seyahat etmek istiyorsun?', english: 'Ana, where do you want to travel?' },
+      { ...ANA, serbian: 'U prašumu!', turkish: 'Yağmur ormanına!', english: 'To the rainforest!' },
+      { ...MARKO, serbian: 'Ja želim na Severni pol.', turkish: 'Ben Kuzey Kutbu\'na gitmek istiyorum.', english: 'I want to go to the North Pole.' },
+      { ...ANA, serbian: 'Tamo je uvek hladno. Ledeno doba!', turkish: 'Orası hep soğuk. Tam bir buzul çağı!', english: 'It is always cold there. An ice age!' },
+    ],
+  },
+  // u71: Vahşi doğa (nature2: lava, krater, livada, plodan, ravan, šumski požar, divlja priroda, izlazak sunca, zalazak sunca, planinska staza)
+  u71_l5: {
+    introTr:
+      'Plodan ve ravan kayan a alır: plodna zemlja, ravna livada. Izlazak ve zalazak da kayan a ile çekilir: posle zalaska sunca. Šumski požar çoğunlukla yazın olur.',
+    introEn:
+      'Plodan and ravan have a fleeting a: plodna zemlja, ravna livada. Izlazak and zalazak decline with a fleeting a too: posle zalaska sunca. Forest fires mostly happen in summer.',
+    examples: [
+      { serbian: 'Livada je zelena.', turkish: 'Çayırlık yeşil.', english: 'The meadow is green.' },
+      { serbian: 'Iz vulkana teče lava.', turkish: 'Yanardağdan lav akıyor.', english: 'Lava is flowing from the volcano.' },
+      { serbian: 'Polje je ravno i plodno.', turkish: 'Tarla düz ve verimli.', english: 'The field is flat and fertile.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ustajemo rano?', turkish: 'Marko, erken mi kalkıyoruz?', english: 'Marko, are we getting up early?' },
+      { ...MARKO, serbian: 'Da, da gledamo izlazak sunca.', turkish: 'Evet, gün doğumunu izlemek için.', english: 'Yes, to watch the sunrise.' },
+      { ...ANA, serbian: 'Gde?', turkish: 'Nerede?', english: 'Where?' },
+      { ...MARKO, serbian: 'Na vrhu. Planinska staza je lepa.', turkish: 'Zirvede. Dağ patikası güzel.', english: 'At the top. The mountain trail is lovely.' },
+      { ...ANA, serbian: 'Divlja priroda je lepa!', turkish: 'Vahşi doğa güzel!', english: 'The wild is beautiful!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

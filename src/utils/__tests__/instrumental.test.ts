@@ -386,6 +386,12 @@ const TRUTH: Record<string, string> = {
   city2_011: 'soliterom', city2_012: 'hidrantom', city2_013: 'rupom', city2_014: 'gradonačelnikom', city2_015: 'kolovozom',
   city2_016: 'igralištem', city2_017: 'šetalištem', city2_018: 'dizalicom', city2_019: 'bagerom', city2_020: 'biciklistom',
   city2_021: 'tornjem', city2_022: 'ćorsokakom',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. visoravni (çok heceli dişil ünsüz -i), šljunkom (kayan a), ušćem.
+  nature2_001: 'visoravni', nature2_002: 'klisurom', nature2_003: 'deltom', nature2_004: 'grebenom', nature2_005: 'padinom',
+  nature2_006: 'močvarom', nature2_007: 'ušćem', nature2_008: 'zalivom', nature2_009: 'poluostrvom', nature2_010: 'rtom',
+  nature2_011: 'moreuzom', nature2_012: 'šljunkom', nature2_013: 'dinom', nature2_014: 'oazom', nature2_015: 'ravnicom',
+  nature2_016: 'prašumom', nature2_017: 'glečerom', nature2_018: 'lavinom', nature2_019: 'lavom', nature2_020: 'kraterom',
+  nature2_021: 'plimom', nature2_022: 'osekom', nature2_023: 'kontinentom', nature2_024: 'livadom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

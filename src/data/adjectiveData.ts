@@ -235,6 +235,16 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   city2_032: ['travel_009', 'city_007', 'places_006', 'city_006'], // Osvetljen: osvetljena ulica, osvetljen trg / park / most
   city2_033: ['city_018', 'city_015', 'travel_009', 'furniture_017'], // Neravan: neravan put / trotoar / pod, neravna ulica
   city2_034: ['city_008', 'directions_012', 'errands_015'], // Stambeni: stambena zgrada, stambeno naselje, stambeni kredit
+  // 3 Aralık: nature2. Yer şekli sıfatları elle seçilmiş yerle ("strmo brdo", "plitka reka", "tropska šuma").
+  nature2_029: ['nature_014', 'nature_004', 'nature_012', 'city_018'], // Stenovit: stenovita obala / planina, stenovito ostrvo, stenovit put
+  nature2_030: ['nature_013', 'nature_014', 'city_018'], // Peskovit: peskovita plaža / obala, peskovit put
+  nature2_031: ['city_018', 'travel_009', 'nature_015'], // Strm: strm put, strma ulica, strmo brdo
+  nature2_032: ['city_018', 'furniture_017', 'nature_016', 'travel_009'], // Ravan: ravan put / pod, ravno polje, ravna ulica
+  nature2_033: ['nature_005', 'places_014', 'places_013', 'objects_022'], // Dubok: duboko jezero / more, duboka reka, dubok tanjir
+  nature2_034: ['nature_005', 'places_014', 'places_013', 'objects_022'], // Plitak: plitko jezero / more, plitka reka, plitak tanjir
+  nature2_035: ['nature_003', 'nature_012', 'numbers_017'], // Tropski: tropska šuma, tropsko ostrvo, tropski dan
+  nature2_036: ['nature_016', 'journeys_036', 'numbers_020'], // Plodan: plodno polje, plodna dolina / godina
+  nature2_037: ['nature_015', 'nature_004', 'nature_012'], // Šumovit: šumovito brdo / ostrvo, šumovita planina
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -960,6 +970,16 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   city2_032: { kind: 'thing' }, // Osvetljen
   city2_033: { kind: 'thing' }, // Neravan
   city2_034: { kind: 'thing' }, // Stambeni
+  // 3 Aralık: nature2. Hepsi kuraldan: plitka, plodna, ravna (kayan a); strm sesli harfsiz (strma); dubok düz (duboka).
+  nature2_029: { kind: 'thing' }, // Stenovit
+  nature2_030: { kind: 'thing' }, // Peskovit
+  nature2_031: { kind: 'thing' }, // Strm
+  nature2_032: { kind: 'thing' }, // Ravan
+  nature2_033: { kind: 'thing' }, // Dubok
+  nature2_034: { kind: 'thing' }, // Plitak
+  nature2_035: { kind: 'thing' }, // Tropski
+  nature2_036: { kind: 'thing' }, // Plodan
+  nature2_037: { kind: 'thing' }, // Šumovit
 };
 
 export function isAdjective(wordId: string): boolean {

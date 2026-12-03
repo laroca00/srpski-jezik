@@ -784,6 +784,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Dönel kavşak, çevre yolu, çıkmaz sokak, tek yönlü yol, trafik işareti, yol çalışması, kaldırım kenarı, çukur; alt geçit, üst geçit, otoyol gişesi, park yeri, fren yapmak, korna çalmak; bisiklet yolu, yaya bölgesi, oyun parkı, otogar, gar, toplu taşıma; şantiye, vinç, kepçe, kule, inşa etmek, yıkmak; kanalizasyon, su şebekesi, sokak aydınlatması, yangın musluğu, belediye başkanı',
     description_en: 'Roundabouts, ring roads, dead ends, one-way streets, road signs, roadworks, kerbs, potholes; underpasses, flyovers, toll booths, parking spaces, to brake, to honk; cycle lanes, pedestrian zones, playgrounds, bus and railway stations, public transport; building sites, cranes, diggers, towers, to build, to demolish; sewerage, water mains, street lighting, fire hydrants, the mayor',
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, altıncı parti): coğrafya ve yer şekilleri. planina, dolina, pećina, vodopad, kanjon, vulkan, ostrvo… nature, journeys ve environment'ta zaten var.
+    id: 'nature2',
+    name_sr: 'Zemlja i Predeli',
+    name_tr: 'Coğrafya ve Yer Şekilleri',
+    name_en: 'Geography and Landforms',
+    icon: 'earth-outline',
+    color: '#4E6E58',
+    wordCount: 50,
+    description_tr: 'Plato, dağ geçidi, dağ sırtı, yamaç, buzul, çığ, sıradağlar, rakım; nehir ağzı, delta, bataklık, nehir yatağı, tatlı su, akmak, taşmak; körfez, yarımada, deniz burnu, boğaz, çakıl, med ve cezir; kıta, ova, yağmur ormanı, kum tepesi, vaha, kutuplar; lav, krater, çayırlık, gün doğumu ve batımı; dik, düz, derin, sığ, verimli',
+    description_en: 'Plateaus, gorges, ridges, slopes, glaciers, avalanches, mountain ranges, altitude; river mouths, deltas, marshes, riverbeds, fresh water, to flow, to overflow; gulfs, peninsulas, capes, straits, pebbles, tides; continents, plains, rainforests, dunes, oases, the poles; lava, craters, meadows, sunrise and sunset; steep, flat, deep, shallow, fertile',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

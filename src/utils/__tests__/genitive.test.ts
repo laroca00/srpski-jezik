@@ -386,6 +386,12 @@ const TRUTH: Record<string, string> = {
   city2_011: 'solitera', city2_012: 'hidranta', city2_013: 'rupe', city2_014: 'gradonačelnika', city2_015: 'kolovoza',
   city2_016: 'igrališta', city2_017: 'šetališta', city2_018: 'dizalice', city2_019: 'bagera', city2_020: 'bicikliste',
   city2_021: 'tornja', city2_022: 'ćorsokaka',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. od šljunka (kayan a), sa rta, visoravni.
+  nature2_001: 'visoravni', nature2_002: 'klisure', nature2_003: 'delte', nature2_004: 'grebena', nature2_005: 'padine',
+  nature2_006: 'močvare', nature2_007: 'ušća', nature2_008: 'zaliva', nature2_009: 'poluostrva', nature2_010: 'rta',
+  nature2_011: 'moreuza', nature2_012: 'šljunka', nature2_013: 'dine', nature2_014: 'oaze', nature2_015: 'ravnice',
+  nature2_016: 'prašume', nature2_017: 'glečera', nature2_018: 'lavine', nature2_019: 'lave', nature2_020: 'kratera',
+  nature2_021: 'plime', nature2_022: 'oseke', nature2_023: 'kontinenta', nature2_024: 'livade',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -125,6 +125,8 @@ const FUSED_JA: Record<string, string> = {
   Podneti: 'podneću', Izdati: 'izdaću', Važiti: 'važiću', Isteći: 'isteći ću', Obnoviti: 'obnoviću', 'Žaliti se': 'žaliću se', Ovlastiti: 'ovlastiću', Glasati: 'glasaću',
   // 3 Aralık: city2. Hepsi kaynaşık.
   Parkirati: 'parkiraću', Srušiti: 'srušiću', Asfaltirati: 'asfaltiraću', Preusmeriti: 'preusmeriću', Graditi: 'gradiću', Kočiti: 'kočiću', Trubiti: 'trubiću',
+  // 3 Aralık: nature2. teći -ći fiili, ayrı yazılır: teći ću.
+  Teći: 'teći ću', 'Ulivati se': 'ulivaću se', 'Izliti se': 'izliću se', 'Isušiti se': 'isušiću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

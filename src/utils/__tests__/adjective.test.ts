@@ -347,6 +347,16 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   city2_032: ['osvetljen', 'osvetljena', 'osvetljeno'],
   city2_033: ['neravan', 'neravna', 'neravno'],
   city2_034: ['stambeni', 'stambena', 'stambeno'],
+  // 3 Aralık: nature2 (elle). Kayan a: ravna, plitka, plodna; dubok düz (duboka); strm sesli harfsiz (strma).
+  nature2_029: ['stenovit', 'stenovita', 'stenovito'],
+  nature2_030: ['peskovit', 'peskovita', 'peskovito'],
+  nature2_031: ['strm', 'strma', 'strmo'],
+  nature2_032: ['ravan', 'ravna', 'ravno'],
+  nature2_033: ['dubok', 'duboka', 'duboko'],
+  nature2_034: ['plitak', 'plitka', 'plitko'],
+  nature2_035: ['tropski', 'tropska', 'tropsko'],
+  nature2_036: ['plodan', 'plodna', 'plodno'],
+  nature2_037: ['šumovit', 'šumovita', 'šumovito'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

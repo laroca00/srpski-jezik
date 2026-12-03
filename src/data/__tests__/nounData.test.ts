@@ -362,6 +362,12 @@ const TRUTH: Record<string, Gender> = {
   city2_011: 'm', city2_012: 'm', city2_013: 'f', city2_014: 'm', city2_015: 'm',
   city2_016: 'n', city2_017: 'n', city2_018: 'f', city2_019: 'm', city2_020: 'm',
   city2_021: 'm', city2_022: 'm',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. visoravan ünsüzle dişil (istisna); öteki 23 kuraldan.
+  nature2_001: 'f', nature2_002: 'f', nature2_003: 'f', nature2_004: 'm', nature2_005: 'f',
+  nature2_006: 'f', nature2_007: 'n', nature2_008: 'm', nature2_009: 'n', nature2_010: 'm',
+  nature2_011: 'm', nature2_012: 'm', nature2_013: 'f', nature2_014: 'f', nature2_015: 'f',
+  nature2_016: 'f', nature2_017: 'm', nature2_018: 'f', nature2_019: 'f', nature2_020: 'm',
+  nature2_021: 'f', nature2_022: 'f', nature2_023: 'm', nature2_024: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -394,8 +400,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1507 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1507);
+    it('1531 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1531);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -409,14 +415,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1440);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(67);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1463);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(68);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 67 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(67);
+    it('tam olarak 68 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(68);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

@@ -378,6 +378,12 @@ const TRUTH: Record<string, string> = {
   city2_011: 'soliteru', city2_012: 'hidrantu', city2_013: 'rupi', city2_014: 'gradonačelniku', city2_015: 'kolovozu',
   city2_016: 'igralištu', city2_017: 'šetalištu', city2_018: 'dizalici', city2_019: 'bageru', city2_020: 'biciklisti',
   city2_021: 'tornju', city2_022: 'ćorsokaku',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. na visoravni, na rtu, na šljunku, u ušću.
+  nature2_001: 'visoravni', nature2_002: 'klisuri', nature2_003: 'delti', nature2_004: 'grebenu', nature2_005: 'padini',
+  nature2_006: 'močvari', nature2_007: 'ušću', nature2_008: 'zalivu', nature2_009: 'poluostrvu', nature2_010: 'rtu',
+  nature2_011: 'moreuzu', nature2_012: 'šljunku', nature2_013: 'dini', nature2_014: 'oazi', nature2_015: 'ravnici',
+  nature2_016: 'prašumi', nature2_017: 'glečeru', nature2_018: 'lavini', nature2_019: 'lavi', nature2_020: 'krateru',
+  nature2_021: 'plimi', nature2_022: 'oseci', nature2_023: 'kontinentu', nature2_024: 'livadi',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -409,7 +415,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(115);
+    expect(overridden).toHaveLength(117);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;
