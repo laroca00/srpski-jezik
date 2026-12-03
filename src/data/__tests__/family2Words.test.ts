@@ -164,3 +164,19 @@ describe('geniş aile ve hayat olayları (u73)', () => {
     });
   });
 });
+
+/**
+ * 3 Aralık dil incelemesi: umreti insanlar için; hayvan için uginuti denir (*Riba umre bez vode).
+ * Umreti perfektiftir: şimdiki zaman biçimi (elle: umrem … umru) "da"dan sonra gelir.
+ */
+it('umreti örneği bir insan hakkında ve şimdiki zaman biçimi "da" ile', () => {
+  const umreti = find('Umreti');
+  const words = umreti.exampleSerbianFull.toLowerCase().split(/[\s,.!?]+/).filter(Boolean);
+  const PRESENT = ['umrem', 'umreš', 'umre', 'umremo', 'umrete', 'umru'];
+  const index = words.findIndex((word) => PRESENT.includes(word));
+  expect(index).toBeGreaterThan(0);
+  expect(words[index - 1]).toBe('da');
+  expect(words).not.toContain('riba');
+  expect(words).not.toContain('mačka');
+  expect(words).not.toContain('pas');
+});

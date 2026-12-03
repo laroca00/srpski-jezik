@@ -6089,7 +6089,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
     examples: [
       { serbian: 'Bušim zid bušilicom.', turkish: 'Duvarı matkapla deliyorum.', english: 'I am drilling the wall with a drill.' },
       { serbian: 'Kutija za alat je u garaži.', turkish: 'Alet kutusu garajda.', english: 'The toolbox is in the garage.' },
-      { serbian: 'Zakucam ekser čekićem.', turkish: 'Çiviyi çekiçle çakarım.', english: 'I hammer in the nail with a hammer.' },
+      { serbian: 'Moram da zakucam ekser.', turkish: 'Çivi çakmam lazım.', english: 'I have to hammer in a nail.' },
     ],
     dialogue: [
       { ...MARKO, serbian: 'Ana, gde je bušilica?', turkish: 'Ana, matkap nerede?', english: 'Ana, where is the drill?' },

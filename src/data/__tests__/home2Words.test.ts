@@ -9,6 +9,7 @@ import { TRANSPORT_IDS } from '@data/instrumentalData';
 import { adjectivePhrase } from '@utils/adjective';
 import { getParticiple } from '@utils/pastTense';
 import { fusedFuture } from '@utils/future';
+import { getLessonIntro } from '@data/lessonIntroData';
 
 /**
  * 3 Aralık: `home2` partisi (50 kelime, 74. ünite "Popravke u Kući"; Aralık kuyruğu D'nin dokuzuncu partisi).
@@ -167,5 +168,34 @@ describe('ev aletleri ve tamir (u74)', () => {
       });
       expect(built).toEqual(phrases);
     });
+  });
+});
+
+/**
+ * 3 Aralık dil incelemesi: bitmiş (perfektif) fiilin şimdiki zamanı tek başına "şu an yapıyorum" demez;
+ * ders girişinde "da"dan sonra gelmeli ("Moram da zakucam ekser", *"Zakucam ekser čekićem").
+ * Biçimler elle yazıldı.
+ */
+describe('u74 ders girişleri: perfektif şimdiki zaman yalnızca "da" ile', () => {
+  const PERFECTIVE_PRESENT = new Set([
+    'zakucam', 'zakucaš', 'zakuca', 'zakucamo', 'zakucate', 'zakucaju',
+    'zašrafim', 'zašrafiš', 'zašrafi', 'zašrafimo', 'zašrafite', 'zašrafe',
+    'zalepim', 'zalepiš', 'zalepi', 'zalepimo', 'zalepite', 'zalepe',
+    'odvrnem', 'odvrneš', 'odvrne', 'odvrnemo', 'odvrnete', 'odvrnu',
+    'rastavim', 'rastaviš', 'rastavi', 'rastavimo', 'rastavite', 'rastave',
+    'sastavim', 'sastaviš', 'sastavi', 'sastavimo', 'sastavite', 'sastave',
+  ]);
+  const tokens = (sentence: string) => sentence.toLowerCase().split(/[\s,.!?;:]+/).filter(Boolean);
+
+  it.each(['u74_l1', 'u74_l2', 'u74_l3', 'u74_l4', 'u74_l5'])('%s', (lessonId) => {
+    const intro = getLessonIntro(lessonId);
+    expect(intro).toBeDefined();
+    const sentences = [...(intro?.examples ?? []), ...(intro?.dialogue ?? [])].map((line) => line.serbian);
+    for (const sentence of sentences) {
+      const words = tokens(sentence);
+      words.forEach((word, index) => {
+        if (PERFECTIVE_PRESENT.has(word)) expect(`${sentence}: ${words[index - 1]}`).toBe(`${sentence}: da`);
+      });
+    }
   });
 });

@@ -150,3 +150,11 @@ describe('coğrafya ve yer şekilleri (u71)', () => {
     });
   });
 });
+
+/** 3 Aralık dil incelemesi: klisura bir vadi (gorge), dağ geçidi (prevoj, "mountain pass") değil. Çeviri elle. */
+it('klisura "Sarp vadi" olarak çevrilir, "dağ geçidi" olarak değil', () => {
+  const [klisura] = bySerbian('klisura');
+  expect(klisura.turkish).toBe('Sarp vadi');
+  expect(klisura.english).toBe('Gorge');
+  expect(`${klisura.turkish} ${klisura.exampleTurkishFull}`.toLowerCase()).not.toContain('geçid');
+});

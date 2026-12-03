@@ -793,7 +793,7 @@ export const CATEGORIES: VocabularyCategory[] = [
     icon: 'earth-outline',
     color: '#4E6E58',
     wordCount: 50,
-    description_tr: 'Plato, dağ geçidi, dağ sırtı, yamaç, buzul, çığ, sıradağlar, rakım; nehir ağzı, delta, bataklık, nehir yatağı, tatlı su, akmak, taşmak; körfez, yarımada, deniz burnu, boğaz, çakıl, med ve cezir; kıta, ova, yağmur ormanı, kum tepesi, vaha, kutuplar; lav, krater, çayırlık, gün doğumu ve batımı; dik, düz, derin, sığ, verimli',
+    description_tr: 'Plato, sarp vadi, dağ sırtı, yamaç, buzul, çığ, sıradağlar, rakım; nehir ağzı, delta, bataklık, nehir yatağı, tatlı su, akmak, taşmak; körfez, yarımada, deniz burnu, boğaz, çakıl, med ve cezir; kıta, ova, yağmur ormanı, kum tepesi, vaha, kutuplar; lav, krater, çayırlık, gün doğumu ve batımı; dik, düz, derin, sığ, verimli',
     description_en: 'Plateaus, gorges, ridges, slopes, glaciers, avalanches, mountain ranges, altitude; river mouths, deltas, marshes, riverbeds, fresh water, to flow, to overflow; gulfs, peninsulas, capes, straits, pebbles, tides; continents, plains, rainforests, dunes, oases, the poles; lava, craters, meadows, sunrise and sunset; steep, flat, deep, shallow, fertile',
   },
   {

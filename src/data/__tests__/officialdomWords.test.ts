@@ -155,3 +155,11 @@ describe('resmî işler 2 (u69)', () => {
     });
   });
 });
+
+/** 3 Aralık dil incelemesi: brat "erkek kardeş"tir; "ağabey" yalnızca stariji brat. Çeviri elle. */
+it('ovlastiti örneğinde brat "erkek kardeş" olarak çevrilir, "ağabey" değil', () => {
+  const [ovlastiti] = bySerbian('ovlastiti');
+  expect(ovlastiti.exampleSerbianFull).toContain('brata');
+  expect(ovlastiti.exampleTurkishFull).toContain('erkek kardeşimi');
+  expect(ovlastiti.exampleTurkishFull).not.toMatch(/ağabey/i);
+});

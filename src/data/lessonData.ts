@@ -4658,7 +4658,7 @@ const UNIT_SPECS: UnitSpec[] = [
         id: 'u71_l1',
         titleTr: 'Planine',
         titleEn: 'Mountains',
-        descriptionTr: 'Plato, dağ geçidi, dağ sırtı, yamaç, buzul, çığ; dik, ormanlık; sıradağlar, rakım.',
+        descriptionTr: 'Plato, sarp vadi, dağ sırtı, yamaç, buzul, çığ; dik, ormanlık; sıradağlar, rakım.',
         descriptionEn: 'Plateau, gorge, ridge, slope, glacier, avalanche; steep, wooded; mountain range, altitude.',
         kind: 'vocabulary',
         wordIds: ['nature2_001', 'nature2_002', 'nature2_004', 'nature2_005', 'nature2_017', 'nature2_018', 'nature2_031', 'nature2_037', 'nature2_039', 'nature2_038'],
