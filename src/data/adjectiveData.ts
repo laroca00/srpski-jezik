@@ -221,6 +221,14 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   chores_033: ['clothing_001', 'body_013', 'clothing_002', 'furniture_034'], // Ispeglan: ispeglana košulja / haljina / suknja, ispeglan čaršav
   chores_034: ['clothing_007', 'household_015', 'food_015', 'technology_043'], // Smrdljiv: smrdljiva čarapa / kanta, smrdljivo đubre, smrdljiv sir
   chores_035: ['home_013', 'nature_020', 'furniture_033', 'food_004'], // Mirisan: mirisan sapun / čaj, mirisno cveće, mirisna posteljina
+  // 3 Aralık: officialdom. Belge sıfatları yalnızca belgeyle; nadležan makamla, strani elle seçilmiş isimle.
+  officialdom_026: ['countries_016', 'errands_010', 'errands_004', 'journeys_005', 'errands_019'], // Nevažeći: nevažeći pasoš / dokument / potpis, nevažeća viza / dozvola
+  officialdom_027: ['errands_010', 'errands_004', 'officialdom_004', 'errands_023', 'schoolwork_028'], // Overen: overen dokument / potpis / prevod, overena potvrda / diploma
+  officialdom_028: ['countries_016', 'schoolwork_033', 'journeys_005', 'errands_019'], // Istekao: istekao pasoš / ugovor, istekla viza / dozvola
+  officialdom_029: ['errands_011', 'errands_003', 'errands_010', 'schoolwork_011', 'home_020', 'errands_054'], // Nepotpun: nepotpun zahtev / formular / dokument / odgovor, nepotpuna adresa / prijava
+  officialdom_030: ['life_043', 'abstract_027', 'errands_059', 'errands_033'], // Birokratski: birokratski problem / sistem / zakon, birokratsko pravilo
+  officialdom_032: ['errands_013', 'errands_014', 'errands_058', 'errands_001', 'errands_025'], // Nadležan: nadležan službenik / sud, nadležna službenica / opština / policija
+  officialdom_033: ['officialdom_012', 'countries_017', 'freetime_004', 'travel2_019', 'schoolwork_034'], // Strani: strani državljanin / jezik / film, strana valuta / firma
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -363,6 +371,8 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   feelings2_036: ADULTS, // Očajan
   // 3 Aralık: jobsearch. İş ilanı sıfatları çalışan kişilere: kandidat, radnik, kolega, vozač, profesor, sekretarica, službenica, konobarica.
   ...Object.fromEntries(['028', '029', '030', '031', '032', '033', '034', '035'].map((n) => [`jobsearch_${n}`, JOB_PEOPLE])),
+  // 3 Aralık: officialdom. Punoletan yalnız çocuk ve kardeşler (reşit olan).
+  officialdom_031: ['family_005', 'family_006', 'family_007', 'family_008'], // Punoletan: punoletan brat / sin, punoletna sestra / ćerka
 };
 
 /** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
@@ -921,6 +931,23 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   }, // Organizovan
   jobsearch_034: { kind: 'person' }, // Kreativan
   jobsearch_035: { kind: 'person' }, // Komunikativan
+  // 3 Aralık: officialdom. Kayan a kuraldan (punoletna, nadležna); istekao -o → -l- (istisna).
+  officialdom_026: { kind: 'thing' }, // Nevažeći
+  officialdom_027: { kind: 'thing' }, // Overen
+  officialdom_028: {
+    kind: 'thing',
+    irregular: {
+      f: 'istekla',
+      n: 'isteklo',
+      noteTr: 'Geçmiş zaman ortacından sıfat (isteći → istekao): sondaki -ao düşer, istekla, isteklo (pekao → pekla gibi).',
+      noteEn: 'An adjective from the past participle (isteći → istekao): the final -ao drops, istekla, isteklo (like pekao → pekla).',
+    },
+  }, // Istekao
+  officialdom_029: { kind: 'thing' }, // Nepotpun
+  officialdom_030: { kind: 'thing' }, // Birokratski
+  officialdom_031: { kind: 'person' }, // Punoletan
+  officialdom_032: { kind: 'thing' }, // Nadležan
+  officialdom_033: { kind: 'thing' }, // Strani
 };
 
 export function isAdjective(wordId: string): boolean {

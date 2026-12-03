@@ -419,6 +419,11 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   jobsearch_006: 'zaposlenje', jobsearch_007: 'bonus', jobsearch_008: 'otkaz', jobsearch_009: 'zapošljavanje', jobsearch_010: 'nezaposlenost',
   jobsearch_011: 'sindikat', jobsearch_012: 'štrajk', jobsearch_013: 'prihod', jobsearch_014: 'sektor', jobsearch_015: 'industriju',
   jobsearch_016: 'očekivanje', jobsearch_017: 'nadoknadu', jobsearch_018: 'staž',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. notara, državljanina, carinika (canlı); katastar cansız, değişmez.
+  officialdom_001: 'izvod', officialdom_002: 'prebivalište', officialdom_003: 'ministarstvo', officialdom_004: 'prevod', officialdom_005: 'notara',
+  officialdom_006: 'apostil', officialdom_007: 'izjavu', officialdom_008: 'punomoćje', officialdom_009: 'birokratiju', officialdom_010: 'žalbu',
+  officialdom_011: 'katastar', officialdom_012: 'državljanina', officialdom_013: 'azil', officialdom_014: 'carinika', officialdom_015: 'deklaraciju',
+  officialdom_016: 'glasanje', officialdom_017: 'ovlašćenje',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

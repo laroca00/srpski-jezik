@@ -760,6 +760,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'İş ilanı, ön yazı, referans mektubu, istihdam ajansı; meslek, uzmanlık alanı, beceri, nitelik; güçlü ve zayıf yön, beklenti; deneyimli, güvenilir, esnek, yaratıcı; iş teklifi, deneme süresi, brüt ve net maaş, prim, yıllık izin; kabul etmek, reddetmek; işe alım, stajyer, insan kaynakları; işsizlik, sendika, grev',
     description_en: 'Job adverts, cover letters, reference letters, recruitment agencies; occupations, fields, skills, qualifications; strengths, weaknesses, expectations; experienced, reliable, flexible, creative; job offers, probation, gross and net salary, bonuses, annual leave; to accept, to turn down; hiring, trainees, human resources; unemployment, unions, strikes',
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, dördüncü parti): resmî işler 2. šalter, formular, overa, taksa, uplatnica, potvrda, zakazati… errands'ta zaten var.
+    id: 'officialdom',
+    name_sr: 'Država i Papiri',
+    name_tr: 'Resmî İşler',
+    name_en: 'Official Paperwork',
+    icon: 'document-attach-outline',
+    color: '#6B5A44',
+    wordCount: 50,
+    description_tr: 'Sıra beklemek, sıra numarası, şahsen, başvuru vermek, belge vermek, beyan, itiraz, bürokrasi; doğum belgesi, kimlik numarası, nüfus müdürlüğü, evlilik cüzdanı, ehliyet, ruhsat, sağlık kartı, geçerlilik süresi; oturma izni, ikamet bildirmek, vatandaş, sığınma, gümrük; onaylı kopya, yeminli tercüman, noter, apostil, vekâletname; bakanlık, vergi dairesi, tapu, oy vermek',
+    description_en: 'Queuing, queue numbers, in person, submitting and issuing, statements, appeals, bureaucracy; birth certificates, ID numbers, registry offices, marriage certificates, driving licences, vehicle papers, health cards, validity; residence permits, registering an address, citizens, asylum, customs; certified copies, sworn translators, notaries, apostilles, power of attorney; ministries, the tax office, the land registry, voting',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

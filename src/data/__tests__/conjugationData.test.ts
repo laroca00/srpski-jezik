@@ -4,7 +4,7 @@ import { INITIAL_VOCABULARY } from '@data/initialData';
 // Fiiller iki kategoride: temel fiiller (verbs) ve 20. ünitenin günlük eylemleri (actions).
 const VERB_CATEGORIES = new Set(['verbs', 'actions', 'moreverbs', 'aspect', 'motion']);
 /** Karışık kategoriler (isim, fiil, sıfat bir arada): yalnızca "verb" etiketliler fiil. */
-const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport', 'environment', 'celebrations', 'abstract', 'cooking', 'shopping2', 'internet', 'culture', 'health2', 'travel2', 'body2', 'feelings2', 'chores', 'jobsearch']);
+const MIXED_CATEGORIES = new Set(['errands', 'feelings', 'directions', 'routine', 'work', 'education', 'media', 'relationships', 'sport', 'environment', 'celebrations', 'abstract', 'cooking', 'shopping2', 'internet', 'culture', 'health2', 'travel2', 'body2', 'feelings2', 'chores', 'jobsearch', 'officialdom']);
 const VERBS = INITIAL_VOCABULARY.filter(
   (word) => VERB_CATEGORIES.has(word.category) || (MIXED_CATEGORIES.has(word.category) && word.tags.includes('verb')),
 );

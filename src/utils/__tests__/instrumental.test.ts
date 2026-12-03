@@ -375,6 +375,11 @@ const TRUTH: Record<string, string> = {
   jobsearch_006: 'zaposlenjem', jobsearch_007: 'bonusom', jobsearch_008: 'otkazom', jobsearch_009: 'zapošljavanjem', jobsearch_010: 'nezaposlenosti',
   jobsearch_011: 'sindikatom', jobsearch_012: 'štrajkom', jobsearch_013: 'prihodom', jobsearch_014: 'sektorom', jobsearch_015: 'industrijom',
   jobsearch_016: 'očekivanjem', jobsearch_017: 'nadoknadom', jobsearch_018: 'stažem',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. katastrom (kayan a); prebivalištem, punomoćjem (-e → -em).
+  officialdom_001: 'izvodom', officialdom_002: 'prebivalištem', officialdom_003: 'ministarstvom', officialdom_004: 'prevodom', officialdom_005: 'notarom',
+  officialdom_006: 'apostilom', officialdom_007: 'izjavom', officialdom_008: 'punomoćjem', officialdom_009: 'birokratijom', officialdom_010: 'žalbom',
+  officialdom_011: 'katastrom', officialdom_012: 'državljaninom', officialdom_013: 'azilom', officialdom_014: 'carinikom', officialdom_015: 'deklaracijom',
+  officialdom_016: 'glasanjem', officialdom_017: 'ovlašćenjem',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

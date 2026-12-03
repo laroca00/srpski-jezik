@@ -521,6 +521,15 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   jobsearch_025: { mSg: 'zahtevao', fSg: 'zahtevala' },
   jobsearch_026: { mSg: 'unapredio', fSg: 'unapredila' },
   jobsearch_027: { mSg: 'prekvalifikovao se', fSg: 'prekvalifikovala se' },
+  // 3 Aralık: officialdom fiilleri (elle). podneti → podneo (doneti gibi), isteći → istekao (peći → pekao gibi).
+  officialdom_018: { mSg: 'podneo', fSg: 'podnela' },
+  officialdom_019: { mSg: 'izdao', fSg: 'izdala' },
+  officialdom_020: { mSg: 'važio', fSg: 'važila' },
+  officialdom_021: { mSg: 'istekao', fSg: 'istekla' },
+  officialdom_022: { mSg: 'obnovio', fSg: 'obnovila' },
+  officialdom_023: { mSg: 'žalio se', fSg: 'žalila se' },
+  officialdom_024: { mSg: 'ovlastio', fSg: 'ovlastila' },
+  officialdom_025: { mSg: 'glasao', fSg: 'glasala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -542,9 +551,9 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 32 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 34 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(32);
+    expect(irregular).toHaveLength(34);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
@@ -570,6 +579,8 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'motion_014', // Zaobići → zaobišao
       'motion_015', // Naići → naišao
       'motion_028', // Dovesti → doveo
+      'officialdom_018', // Podneti → podneo (3 Aralık)
+      'officialdom_021', // Isteći → istekao
       'relationships_033', // Razvesti se → razveo se
       'relationships_036', // Sresti → sreo
       'routine_023', // Leći → legao
@@ -663,7 +674,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(32);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(34);
   });
 });
 

@@ -5608,6 +5608,102 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Imaju pravo.', turkish: 'Haklılar.', english: 'They are right.' },
     ],
   },
+  // u69: Gişede (officialdom: čekati u redu, uzeti broj, lično, podneti, izdati, izjava, žalba, žaliti se, birokratija, birokratski)
+  u69_l1: {
+    introTr:
+      'Podneti düzensizdir: podnesem, podnesu; geçmişi podneo. Žaliti se neye "na" ile bağlanır: Žalim se na red. Lično zarftır: Zahtev podnosite lično.',
+    introEn:
+      'Podneti is irregular: podnesem, podnesu; the past is podneo. Žaliti se takes "na" for what you complain about: Žalim se na red. Lično is an adverb: Zahtev podnosite lično.',
+    examples: [
+      { serbian: 'Čekamo u redu.', turkish: 'Sırada bekliyoruz.', english: 'We are queuing.' },
+      { serbian: 'Moram lično da podnesem zahtev.', turkish: 'Başvuruyu şahsen vermem lazım.', english: 'I have to submit the application in person.' },
+      { serbian: 'Žalba ide u opštinu.', turkish: 'İtiraz belediyeye gidiyor.', english: 'The appeal goes to the municipal office.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, opet čekam u redu!', turkish: 'Marko, yine sırada bekliyorum!', english: 'Marko, I am queuing again!' },
+      { ...MARKO, serbian: 'Da li si uzela broj?', turkish: 'Sıra numarası aldın mı?', english: 'Did you take a number?' },
+      { ...ANA, serbian: 'Da, ali red je veliki.', turkish: 'Evet, ama sıra uzun.', english: 'Yes, but the queue is long.' },
+      { ...MARKO, serbian: 'Birokratija! Ja se uvek žalim.', turkish: 'Bürokrasi! Ben hep şikâyet ediyorum.', english: 'Bureaucracy! I always complain.' },
+      { ...ANA, serbian: 'Žalba ne pomaže.', turkish: 'Şikâyet işe yaramıyor.', english: 'Complaining does not help.' },
+    ],
+  },
+  // u69: Kişisel belgeler (officialdom: matični broj, izvod iz matične knjige rođenih, izvod, venčani list, matična služba, vozačka dozvola, saobraćajna dozvola, zdravstvena knjižica, važiti, rok važenja)
+  u69_l2: {
+    introTr:
+      'Važiti çoğunlukla üçüncü şahısta kullanılır: Pasoš važi deset godina. Izvod eril bir isimdir: Treba mi izvod. Vozačka ve saobraćajna dozvola dişil öbeklerdir: vozačku dozvolu.',
+    introEn:
+      'Važiti is mostly used in the third person: Pasoš važi deset godina. Izvod is a masculine noun: Treba mi izvod. Vozačka and saobraćajna dozvola are feminine phrases: vozačku dozvolu.',
+    examples: [
+      { serbian: 'Pasoš važi deset godina.', turkish: 'Pasaport on yıl geçerli.', english: 'A passport is valid for ten years.' },
+      { serbian: 'Gde je matični broj?', turkish: 'Kimlik numarası nerede?', english: 'Where is the personal ID number?' },
+      { serbian: 'Vozačka dozvola je u novčaniku.', turkish: 'Ehliyet cüzdanda.', english: 'The driving licence is in the wallet.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta treba za pasoš?', turkish: 'Ana, pasaport için ne gerekiyor?', english: 'Ana, what do you need for a passport?' },
+      { ...ANA, serbian: 'Lična karta i izvod iz matične knjige rođenih.', turkish: 'Kimlik kartı ve doğum belgesi.', english: 'An ID card and a birth certificate.' },
+      { ...MARKO, serbian: 'Gde je matična služba?', turkish: 'Nüfus müdürlüğü nerede?', english: 'Where is the registry office?' },
+      { ...ANA, serbian: 'U opštini.', turkish: 'Belediyede.', english: 'In the municipal office.' },
+      { ...MARKO, serbian: 'Koliko važi izvod?', turkish: 'Kayıt örneği ne kadar geçerli?', english: 'How long is the extract valid?' },
+      { ...ANA, serbian: 'Pola godine.', turkish: 'Yarım yıl.', english: 'Half a year.' },
+    ],
+  },
+  // u69: Yabancılar (officialdom: boravišna dozvola, prijaviti boravak, prebivalište, državljanin, strani, azil, carinik, deklaracija, isteći, istekao)
+  u69_l3: {
+    introTr:
+      'Isteći düzensizdir: istekne, isteknu; geçmişi istekao, istekla. Istekao sıfat olarak da kullanılır: istekla viza. Državljanin ve carinik canlıdır: Pitam carinika.',
+    introEn:
+      'Isteći is irregular: istekne, isteknu; the past is istekao, istekla. Istekao is also used as an adjective: istekla viza. Državljanin and carinik are animate: Pitam carinika.',
+    examples: [
+      { serbian: 'Viza mi je istekla.', turkish: 'Vizemin süresi doldu.', english: 'My visa has expired.' },
+      { serbian: 'Carinik traži deklaraciju.', turkish: 'Gümrük memuru beyannameyi istiyor.', english: 'The customs officer is asking for the declaration.' },
+      { serbian: 'On je državljanin Srbije.', turkish: 'O, Sırbistan vatandaşı.', english: 'He is a citizen of Serbia.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, boravišna dozvola je stigla!', turkish: 'Marko, oturma izni geldi!', english: 'Marko, the residence permit has arrived!' },
+      { ...MARKO, serbian: 'Odlično! Da li si prijavila boravak?', turkish: 'Harika! İkametini bildirdin mi?', english: 'Great! Have you registered your address?' },
+      { ...ANA, serbian: 'Da, u policiji.', turkish: 'Evet, emniyette.', english: 'Yes, at the police.' },
+      { ...MARKO, serbian: 'A pasoš? Da li je istekao?', turkish: 'Peki pasaport? Süresi doldu mu?', english: 'And the passport? Has it expired?' },
+      { ...ANA, serbian: 'Ne, još važi.', turkish: 'Hayır, hâlâ geçerli.', english: 'No, it is still valid.' },
+    ],
+  },
+  // u69: Onay ve çeviri (officialdom: overena kopija, overen, prevod, sudski tumač, notar, apostil, punomoćje, ovlašćenje, ovlastiti, nevažeći)
+  u69_l4: {
+    introTr:
+      'Overen fiilden yapılmış bir sıfattır: overena kopija, overen prevod. Notar canlıdır, akuzatif ve genitifte -a alır: Idem kod notara. Nevažeći, važeći kelimesinin karşıtıdır: nevažeći pasoš.',
+    introEn:
+      'Overen is an adjective made from a verb: overena kopija, overen prevod. Notar is animate and takes -a in the accusative and genitive: Idem kod notara. Nevažeći is the opposite of važeći: nevažeći pasoš.',
+    examples: [
+      { serbian: 'Treba mi overen prevod.', turkish: 'Onaylı bir çeviriye ihtiyacım var.', english: 'I need a certified translation.' },
+      { serbian: 'Idem kod notara.', turkish: 'Notere gidiyorum.', english: 'I am going to the notary.' },
+      { serbian: 'Pasoš je nevažeći.', turkish: 'Pasaport geçersiz.', english: 'The passport is invalid.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta radi sudski tumač?', turkish: 'Ana, yeminli tercüman ne yapar?', english: 'Ana, what does a sworn translator do?' },
+      { ...ANA, serbian: 'Prevodi i overi dokument.', turkish: 'Belgeyi çevirir ve onaylar.', english: 'They translate and certify the document.' },
+      { ...MARKO, serbian: 'A notar?', turkish: 'Peki noter?', english: 'And a notary?' },
+      { ...ANA, serbian: 'Overi potpis i punomoćje.', turkish: 'İmzayı ve vekâletnameyi onaylar.', english: 'They certify signatures and powers of attorney.' },
+      { ...MARKO, serbian: 'Treba mi i apostil.', turkish: 'Bana apostil de lazım.', english: 'I need an apostille too.' },
+    ],
+  },
+  // u69: Devlet (officialdom: ministarstvo, poreska uprava, katastar, nadležan, nepotpun, punoletan, glasati, glasanje, biračko mesto, obnoviti)
+  u69_l5: {
+    introTr:
+      'Katastar kayan a alır: u katastru, iz katastra. Punoletan ve nadležan da kayan a ile çekilir: punoletna, nadležna. Glasati düzenli bir -ati fiilidir: glasam, glasaju.',
+    introEn:
+      'Katastar has a fleeting a: u katastru, iz katastra. Punoletan and nadležan have one too: punoletna, nadležna. Glasati is a regular -ati verb: glasam, glasaju.',
+    examples: [
+      { serbian: 'Biračko mesto je u školi.', turkish: 'Sandık yeri okulda.', english: 'The polling station is in the school.' },
+      { serbian: 'Sestra je punoletna.', turkish: 'Kız kardeşim reşit.', english: 'My sister is of age.' },
+      { serbian: 'Zahtev je nepotpun.', turkish: 'Başvuru eksik.', english: 'The application is incomplete.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, danas je glasanje.', turkish: 'Marko, bugün oy verme günü.', english: 'Marko, today is voting day.' },
+      { ...MARKO, serbian: 'Znam. Gde je biračko mesto?', turkish: 'Biliyorum. Sandık yeri nerede?', english: 'I know. Where is the polling station?' },
+      { ...ANA, serbian: 'U školi. Da li glasaš?', turkish: 'Okulda. Oy verecek misin?', english: 'At the school. Are you voting?' },
+      { ...MARKO, serbian: 'Da, sada sam punoletan!', turkish: 'Evet, artık reşidim!', english: 'Yes, now I am of age!' },
+      { ...ANA, serbian: 'Svaka čast!', turkish: 'Helal olsun!', english: 'Well done!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

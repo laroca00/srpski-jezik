@@ -380,6 +380,11 @@ const TRUTH: Record<string, string> = {
   jobsearch_006: 'zaposlenju', jobsearch_007: 'bonusu', jobsearch_008: 'otkazu', jobsearch_009: 'zapošljavanju', jobsearch_010: 'nezaposlenosti',
   jobsearch_011: 'sindikatu', jobsearch_012: 'štrajku', jobsearch_013: 'prihodu', jobsearch_014: 'sektoru', jobsearch_015: 'industriji',
   jobsearch_016: 'očekivanju', jobsearch_017: 'nadoknadi', jobsearch_018: 'stažu',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. katastru (kayan a), cariniku (k kalır).
+  officialdom_001: 'izvodu', officialdom_002: 'prebivalištu', officialdom_003: 'ministarstvu', officialdom_004: 'prevodu', officialdom_005: 'notaru',
+  officialdom_006: 'apostilu', officialdom_007: 'izjavi', officialdom_008: 'punomoćju', officialdom_009: 'birokratiji', officialdom_010: 'žalbi',
+  officialdom_011: 'katastru', officialdom_012: 'državljaninu', officialdom_013: 'azilu', officialdom_014: 'cariniku', officialdom_015: 'deklaraciji',
+  officialdom_016: 'glasanju', officialdom_017: 'ovlašćenju',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

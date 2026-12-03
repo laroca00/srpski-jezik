@@ -351,6 +351,11 @@ const TRUTH: Record<string, Gender> = {
   jobsearch_006: 'n', jobsearch_007: 'm', jobsearch_008: 'm', jobsearch_009: 'n', jobsearch_010: 'f',
   jobsearch_011: 'm', jobsearch_012: 'm', jobsearch_013: 'm', jobsearch_014: 'm', jobsearch_015: 'f',
   jobsearch_016: 'n', jobsearch_017: 'f', jobsearch_018: 'm',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi kuraldan: -a dişil, -e / -o nötr, ünsüzle bitenler eril.
+  officialdom_001: 'm', officialdom_002: 'n', officialdom_003: 'n', officialdom_004: 'm', officialdom_005: 'm',
+  officialdom_006: 'm', officialdom_007: 'f', officialdom_008: 'n', officialdom_009: 'f', officialdom_010: 'f',
+  officialdom_011: 'm', officialdom_012: 'm', officialdom_013: 'm', officialdom_014: 'm', officialdom_015: 'f',
+  officialdom_016: 'n', officialdom_017: 'n',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -383,8 +388,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1468 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1468);
+    it('1485 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1485);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -398,7 +403,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1402);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1419);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(66);
     });
   });

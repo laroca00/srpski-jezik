@@ -64,7 +64,8 @@ export type VocabularyCategoryId =
   | 'body2'
   | 'feelings2'
   | 'chores'
-  | 'jobsearch';
+  | 'jobsearch'
+  | 'officialdom';
 
 /**
  * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler

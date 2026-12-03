@@ -121,6 +121,8 @@ const FUSED_JA: Record<string, string> = {
   Mesti: 'mešću', Provetriti: 'provetriću', Ribati: 'ribaću', Složiti: 'složiću', Pokupiti: 'pokupiću', Skloniti: 'skloniću', Dezinfikovati: 'dezinfikovaću', Isprati: 'ispraću', Glancati: 'glancaću',
   // 3 Aralık: jobsearch. Hepsi kaynaşık; -uj- ve s → š gelecekte yok: štrajkovaću, penzionisaću se; odbiti → odbiću.
   Zaposliti: 'zaposliću', Prihvatiti: 'prihvatiću', Odbiti: 'odbiću', Ponuditi: 'ponudiću', 'Penzionisati se': 'penzionisaću se', Štrajkovati: 'štrajkovaću', Zahtevati: 'zahtevaću', Unaprediti: 'unaprediću', 'Prekvalifikovati se': 'prekvalifikovaću se',
+  // 3 Aralık: officialdom. podneti → podneću (poneti gibi); isteći -ći fiili, ayrı yazılır: isteći ću.
+  Podneti: 'podneću', Izdati: 'izdaću', Važiti: 'važiću', Isteći: 'isteći ću', Obnoviti: 'obnoviću', 'Žaliti se': 'žaliću se', Ovlastiti: 'ovlastiću', Glasati: 'glasaću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

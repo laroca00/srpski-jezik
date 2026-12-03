@@ -367,6 +367,11 @@ const TRUTH: Record<string, string> = {
   jobsearch_006: 'zaposlenju', jobsearch_007: 'bonusu', jobsearch_008: 'otkazu', jobsearch_009: 'zapošljavanju', jobsearch_010: 'nezaposlenosti',
   jobsearch_011: 'sindikatu', jobsearch_012: 'štrajku', jobsearch_013: 'prihodu', jobsearch_014: 'sektoru', jobsearch_015: 'industriji',
   jobsearch_016: 'očekivanju', jobsearch_017: 'nadoknadi', jobsearch_018: 'stažu',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. u katastru, u ministarstvu, u prebivalištu.
+  officialdom_001: 'izvodu', officialdom_002: 'prebivalištu', officialdom_003: 'ministarstvu', officialdom_004: 'prevodu', officialdom_005: 'notaru',
+  officialdom_006: 'apostilu', officialdom_007: 'izjavi', officialdom_008: 'punomoćju', officialdom_009: 'birokratiji', officialdom_010: 'žalbi',
+  officialdom_011: 'katastru', officialdom_012: 'državljaninu', officialdom_013: 'azilu', officialdom_014: 'cariniku', officialdom_015: 'deklaraciji',
+  officialdom_016: 'glasanju', officialdom_017: 'ovlašćenju',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -398,7 +403,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(113);
+    expect(overridden).toHaveLength(114);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

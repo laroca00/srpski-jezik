@@ -211,6 +211,12 @@ const NOUN_IDS_IN_CHORES = new Set(Array.from({ length: 18 }, (_, index) => `cho
  */
 const NOUN_IDS_IN_JOBSEARCH = new Set(Array.from({ length: 18 }, (_, index) => `jobsearch_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * officialdom (resmî işler 2, 3 Aralık): 17 isim (officialdom_001-017), 8 fiil, 8 sıfat, 1 zarf.
+ * Öbekler (Matična služba, Boravišna dozvola, Čekati u redu…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_OFFICIALDOM = new Set(Array.from({ length: 17 }, (_, index) => `officialdom_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -638,6 +644,8 @@ const ANIMATE_IDS = new Set([
   // 3 Aralık: ljubimac (evcil hayvan) canlı: Imam ljubimca. pripravnik canlı: Firma traži pripravnika.
   'chores_013',
   'jobsearch_005',
+  // notar, državljanin, carinik: Idem kod notara, Pitam carinika.
+  ...['005', '012', '014'].map((n) => `officialdom_${n}`),
 ]);
 
 /**
@@ -796,6 +804,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   health2_007: 'ožiljku', // kayan a: ožiljak → ožiljka
   travel2_026: 'boravku', // kayan a: boravak → boravka (30 Kasım)
   travel2_027: 'turizmu', // kayan a: turizam → turizma
+  officialdom_011: 'katastru', // kayan a: katastar → katastra (3 Aralık)
   body2_010: 'potiljku', // kayan a: potiljak → potiljka (2 Aralık)
   body2_012: 'laktu', // kayan a: lakat → lakta
   body2_016: 'noktu', // kayan a: nokat → nokta
@@ -898,6 +907,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   health2_007: 'ožiljka', // kayan a: bez ožiljka
   travel2_026: 'boravka', // kayan a (30 Kasım): tokom boravka
   travel2_027: 'turizma', // kayan a: razvoj turizma
+  officialdom_011: 'katastra', // kayan a (3 Aralık): izvod iz katastra
   body2_010: 'potiljka', // kayan a (2 Aralık): udarac u predelu potiljka
   body2_012: 'lakta', // kayan a: bol od lakta
   body2_016: 'nokta', // kayan a: bez nokta
@@ -1009,6 +1019,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   health2_025: 'košću', // tek heceli dişil: -ju, st + j → šć (vest → vešću gibi)
   travel2_026: 'boravkom', // kayan a (30 Kasım)
   travel2_027: 'turizmom', // kayan a
+  officialdom_011: 'katastrom', // kayan a (3 Aralık)
   body2_010: 'potiljkom', // kayan a (2 Aralık)
   body2_012: 'laktom', // kayan a
   body2_016: 'noktom', // kayan a
@@ -1050,6 +1061,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_FEELINGS2.has(wordId) ||
     NOUN_IDS_IN_CHORES.has(wordId) ||
     NOUN_IDS_IN_JOBSEARCH.has(wordId) ||
+    NOUN_IDS_IN_OFFICIALDOM.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

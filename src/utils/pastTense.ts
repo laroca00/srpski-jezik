@@ -78,6 +78,9 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   cooking_023: { mSg: 'pekao', fSg: 'pekla', nSg: 'peklo', mPl: 'pekli', fPl: 'pekle', nPl: 'pekla' }, // Peći
   // 3 Aralık (chores): mesti → meo (gövde met-, t düşer; jesti → jeo gibi).
   chores_019: { mSg: 'meo', fSg: 'mela', nSg: 'melo', mPl: 'meli', fPl: 'mele', nPl: 'mela' }, // Mesti
+  // 3 Aralık (officialdom): podneti → podneo (doneti gibi), isteći → istekao (-ći fiili kuraldan biçim almaz, peći gibi).
+  officialdom_018: { mSg: 'podneo', fSg: 'podnela', nSg: 'podnelo', mPl: 'podneli', fPl: 'podnele', nPl: 'podnela' }, // Podneti
+  officialdom_021: { mSg: 'istekao', fSg: 'istekla', nSg: 'isteklo', mPl: 'istekli', fPl: 'istekle', nPl: 'istekla' }, // Isteći
 };
 
 /**

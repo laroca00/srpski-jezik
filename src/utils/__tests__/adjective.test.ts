@@ -332,6 +332,15 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   jobsearch_033: ['organizovan', 'organizovana', 'organizovano'],
   jobsearch_034: ['kreativan', 'kreativna', 'kreativno'],
   jobsearch_035: ['komunikativan', 'komunikativna', 'komunikativno'],
+  // 3 Aralık: officialdom (elle). Kayan a: punoletna, nadležna; -i'liler belirli biçimden (nevažeća, nevažeće; strana); istekao → istekla.
+  officialdom_026: ['nevažeći', 'nevažeća', 'nevažeće'],
+  officialdom_027: ['overen', 'overena', 'overeno'],
+  officialdom_028: ['istekao', 'istekla', 'isteklo'],
+  officialdom_029: ['nepotpun', 'nepotpuna', 'nepotpuno'],
+  officialdom_030: ['birokratski', 'birokratska', 'birokratsko'],
+  officialdom_031: ['punoletan', 'punoletna', 'punoletno'],
+  officialdom_032: ['nadležan', 'nadležna', 'nadležno'],
+  officialdom_033: ['strani', 'strana', 'strano'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -347,7 +356,7 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan, radoznao, izgužvan, ispeglan ve dört iş sıfatı da istisna', () => {
+    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan, radoznao, izgužvan, ispeglan, dört iş sıfatı ve istekao da istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
@@ -371,6 +380,7 @@ describe('sıfat uyumu', () => {
         'jobsearch_030', // kvalifikovan → kvalifikovana
         'jobsearch_032', // motivisan → motivisana
         'jobsearch_033', // organizovan → organizovana
+        'officialdom_028', // istekao → istekla (3 Aralık)
         'qualities_002', // nizak → niska
         'qualities_006', // uzak → uska
         'qualities_007', // debeo
