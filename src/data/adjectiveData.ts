@@ -258,6 +258,10 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   home2_038: ['home2_022', 'home2_013', 'objects_004', 'body_015'], // Vodootporan: vodootporna farba / jakna, vodootporan silikon / telefon
   home2_039: ['home2_001', 'home2_002', 'home_018', 'household_007'], // Električni: električna bušilica / testera, električni šporet / bojler
   home2_040: ['kitchen_007', 'objects_007', 'objects_006'], // Metalni: metalna kutija / stolica, metalni sto
+  // 3 Aralık: food3. Yalnızca dişil / nötr yiyecekler: eril isimle doğal biçim belirli -i (dimljeni sir, masni sir), malzeme sıfatları gibi.
+  food3_023: ['food3_006', 'food_010', 'food_007'], // Dimljen: dimljena slanina / riba, dimljeno meso
+  food3_024: ['food_007', 'food3_006', 'kitchen_020'], // Mastan: masno meso, masna slanina / kobasica
+  food3_025: ['food_007', 'kitchen_020'], // Začinjen: začinjeno meso, začinjena kobasica
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -1017,6 +1021,18 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   home2_038: { kind: 'thing' }, // Vodootporan
   home2_039: { kind: 'thing' }, // Električni
   home2_040: { kind: 'thing' }, // Metalni
+  // 3 Aralık: food3. dimljen, začinjen -en düz; mastan düzensiz: t düşer (masna, masno).
+  food3_023: { kind: 'thing' }, // Dimljen
+  food3_024: {
+    kind: 'thing',
+    irregular: {
+      f: 'masna',
+      n: 'masno',
+      noteTr: 'Kayan a düşünce st + n → sn olur, t düşer: mastan → masna, masno (*mastna).',
+      noteEn: 'When the fleeting a drops, st + n becomes sn and the t is lost: mastan → masna, masno (*mastna).',
+    },
+  },
+  food3_025: { kind: 'thing' }, // Začinjen
 };
 
 export function isAdjective(wordId: string): boolean {

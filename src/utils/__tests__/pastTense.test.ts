@@ -576,6 +576,9 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   home2_033: { mSg: 'sastavio', fSg: 'sastavila' },
   home2_034: { mSg: 'zakucao', fSg: 'zakucala' },
   home2_035: { mSg: 'renovirao', fSg: 'renovirala' },
+  // 3 Aralık: food3 fiilleri (elle).
+  food3_021: { mSg: 'punio', fSg: 'punila' },
+  food3_022: { mSg: 'zasladio', fSg: 'zasladila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

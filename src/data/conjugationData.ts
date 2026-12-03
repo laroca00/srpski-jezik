@@ -5222,6 +5222,27 @@ export const CONJUGATIONS: VerbConjugation[] = [
     regularity: 'regular',
     forms: { ja: 'renoviram', ti: 'renoviraš', on: 'renovira', mi: 'renoviramo', vi: 'renovirate', oni: 'renoviraju' },
   },
+  // 3 Aralık: food3 fiilleri. Çekim elle; ikisi de düzenli -i fiili.
+  {
+    wordId: 'food3_021',
+    infinitive: 'Puniti',
+    turkish: 'Dolma yapmak (içini doldurmak)',
+    english: 'To stuff (food)',
+    verbClass: 'i',
+    regularity: 'regular',
+    forms: { ja: 'punim', ti: 'puniš', on: 'puni', mi: 'punimo', vi: 'punite', oni: 'pune' },
+    noteTr: 'Neyi neyle: akuzatif + instrumental (puni paprike mesom). Şarj etmek anlamındaki napuniti bunun bitmiş biçimidir.',
+    noteEn: 'What with what: accusative + instrumental (puni paprike mesom). Napuniti (to charge) is its perfective.',
+  },
+  {
+    wordId: 'food3_022',
+    infinitive: 'Zasladiti',
+    turkish: 'Tatlandırmak',
+    english: 'To sweeten',
+    verbClass: 'i',
+    regularity: 'regular',
+    forms: { ja: 'zasladim', ti: 'zasladiš', on: 'zasladi', mi: 'zasladimo', vi: 'zasladite', oni: 'zaslade' },
+  },
 ];
 
 const BY_WORD_ID = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

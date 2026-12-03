@@ -94,6 +94,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Porodični: 'porodični', Usvojen: 'usvojeni', Stariji: 'stariji', Mlađi: 'mlađi', Pokojni: 'pokojni',
   // 3 Aralık: home2.
   Pokvaren: 'pokvareni', Labav: 'labavi', Vodootporan: 'vodootporni', Električni: 'električni', Metalni: 'metalni',
+  // 3 Aralık: food3. mastan → masni (t düşer).
+  Dimljen: 'dimljeni', Mastan: 'masni', Začinjen: 'začinjeni',
 };
 
 /**

@@ -133,6 +133,8 @@ const FUSED_JA: Record<string, string> = {
   Ličiti: 'ličiću', 'Udati se': 'udaću se', 'Oženiti se': 'oženiću se', Krstiti: 'krstiću', Usvojiti: 'usvojiću', 'Roditi se': 'rodiću se', Odrasti: 'odrašću', Ostariti: 'ostariću', Umreti: 'umreću', Sahraniti: 'sahraniću',
   // 3 Aralık: home2. Hepsi kuraldan (-ti düşer, -ću): odvrnuću, renoviraću.
   Bušiti: 'bušiću', Curiti: 'curiću', Zalepiti: 'zalepiću', Zašrafiti: 'zašrafiću', Odvrnuti: 'odvrnuću', Rastaviti: 'rastaviću', Montirati: 'montiraću', Sastaviti: 'sastaviću', Zakucati: 'zakucaću', Renovirati: 'renoviraću',
+  // 3 Aralık: food3.
+  Puniti: 'puniću', Zasladiti: 'zasladiću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

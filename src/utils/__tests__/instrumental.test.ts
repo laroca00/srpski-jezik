@@ -412,6 +412,11 @@ const TRUTH: Record<string, string> = {
   home2_011: 'krečem', home2_012: 'gipsom', home2_013: 'silikonom', home2_014: 'pukotinom', home2_015: 'vlagom',
   home2_016: 'molerom', home2_017: 'stolarom', home2_018: 'keramičarom', home2_019: 'ciglom', home2_020: 'malterom',
   home2_021: 'izolacijom', home2_022: 'farbom', home2_023: 'ventilom', home2_024: 'tiplom', home2_025: 'olukom',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. prebrancem ve ražnjićem (yumuşak ünsüz → -em), podvarkom (kayan a).
+  food3_001: 'projom', food3_002: 'prebrancem', food3_003: 'podvarkom', food3_004: 'urnebesom', food3_005: 'turšijom',
+  food3_006: 'slaninom', food3_007: 'kulenom', food3_008: 'pršutom', food3_009: 'teletinom', food3_010: 'kačamakom',
+  food3_011: 'lepinjom', food3_012: 'krofnom', food3_013: 'tulumbom', food3_014: 'baklavom', food3_015: 'vanilicom',
+  food3_016: 'pekmezom', food3_017: 'kompotom', food3_018: 'šljivovicom', food3_019: 'ražnjićem', food3_020: 'krempitom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

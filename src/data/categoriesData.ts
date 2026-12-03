@@ -832,6 +832,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Matkap, testere, boya rulosu, su terazisi, matkap ucu, dübel, delmek, vidalamak, çivi çakmak, İngiliz anahtarı, alet kutusu; batarya, vana, tesisatçı, oluk, damlatmak, gevşetip sökmek, su geçirmez, gevşek; sigorta, tel, elektrikçi, monte etmek, elektrikli, metal, uzatma kablosu, kısa devre, bozuk; badana, alçı, silikon, çatlak, rutubet, badanacı, boya, yapıştırmak, zımpara; marangoz, fayansçı, tuğla, sıva harcı, yalıtım, parçalarına ayırmak, birleştirmek, tadilat, garanti',
     description_en: 'Drills, saws, paint rollers, spirit levels, drill bits, wall plugs, drilling, screwing in, hammering in, adjustable spanners, toolboxes; faucets, valves, plumbers, gutters, dripping, unscrewing, waterproof, loose; fuses, wire, electricians, fitting, electric, metal, extension cords, short circuits, broken; whitewash, plaster, silicone, cracks, damp, house painters, paint, gluing, sandpaper; carpenters, tilers, bricks, mortar, insulation, taking apart, assembling, renovating, warranty',
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, onuncu ve son parti, 3000'e tamamlar): Sırp mutfağı. sarma, ajvar, kajmak, gibanica, pljeskavica, burek, pasulj, rakija, žito, pečenje… kitchen, cooking ve celebrations'ta zaten var.
+    id: 'food3',
+    name_sr: 'Srpska Kuhinja',
+    name_tr: 'Sırp Mutfağı',
+    name_en: 'Serbian Cuisine',
+    icon: 'restaurant-outline',
+    color: '#7E5B3A',
+    wordCount: 30,
+    description_tr: 'Mısır ekmeği, fırında kuru fasulye, lahana turşulu fırın yemeği, dana eti, mısır lapası, pide ekmeği, şiş kebap, dolma yapmak, Karađorđe şnitzeli, biber dolması; urnebes, turşu, pastırma, kulen, kurutulmuş jambon, tütsülenmiş, yağlı, baharatlı, Sırp salatası, lahana turşusu; berliner, tulumba, baklava, vanilyalı kurabiye, kremalı milföy, erik ezmesi, komposto, erik rakısı, tatlandırmak, sıcak şarap',
+    description_en: 'Cornbread, baked beans, sauerkraut bake, veal, polenta, flatbread, skewers, stuffing, Karađorđe schnitzel, stuffed peppers; urnebes, pickles, bacon, kulen, prosciutto, smoked, fatty, seasoned, Serbian salad, sauerkraut; doughnuts, tulumbas, baklava, vanilla cookies, cream slices, plum butter, compote, plum brandy, sweetening, mulled wine',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

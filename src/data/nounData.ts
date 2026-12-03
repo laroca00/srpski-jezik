@@ -247,6 +247,12 @@ const NOUN_IDS_IN_FAMILY2 = new Set(Array.from({ length: 27 }, (_, index) => `fa
  */
 const NOUN_IDS_IN_HOME2 = new Set(Array.from({ length: 25 }, (_, index) => `home2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * food3 (Sırp mutfağı, 3 Aralık): 20 isim (food3_001-020), 2 fiil, 3 sıfat.
+ * Öbekler (Karađorđeva šnicla, Punjene paprike, Kiseli kupus…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_FOOD3 = new Set(Array.from({ length: 20 }, (_, index) => `food3_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -870,6 +876,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   city2_021: 'tornju', // kayan a: toranj → tornja (3 Aralık)
   nature2_012: 'šljunku', // kayan a: šljunak → šljunka (3 Aralık)
   home2_003: 'valjku', // kayan a: valjak → valjka (3 Aralık)
+  food3_003: 'podvarku', // kayan a: podvarak → podvarka (3 Aralık)
   nature2_001: 'visoravni', // dişil ünsüz + kayan a: visoravan → visoravni (*visoravani)
   body2_010: 'potiljku', // kayan a: potiljak → potiljka (2 Aralık)
   body2_012: 'laktu', // kayan a: lakat → lakta
@@ -977,6 +984,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   city2_021: 'tornja', // kayan a: sa tornja
   nature2_012: 'šljunka', // kayan a: od šljunka
   home2_003: 'valjka', // kayan a: bez valjka (3 Aralık)
+  food3_003: 'podvarka', // kayan a: od podvarka (3 Aralık)
   nature2_001: 'visoravni', // dişil ünsüz + kayan a: sa visoravni
   body2_010: 'potiljka', // kayan a (2 Aralık): udarac u predelu potiljka
   body2_012: 'lakta', // kayan a: bol od lakta
@@ -1093,6 +1101,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   city2_021: 'tornjem', // kayan a, nj yumuşak: -em
   nature2_012: 'šljunkom', // kayan a
   home2_003: 'valjkom', // kayan a: farbam valjkom (3 Aralık)
+  food3_003: 'podvarkom', // kayan a: ćurka sa podvarkom (3 Aralık)
   nature2_001: 'visoravni', // dişil ünsüz + kayan a (çok heceli dişil: -i)
   body2_010: 'potiljkom', // kayan a (2 Aralık)
   body2_012: 'laktom', // kayan a
@@ -1142,6 +1151,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_HOBBIES.has(wordId) ||
     NOUN_IDS_IN_FAMILY2.has(wordId) ||
     NOUN_IDS_IN_HOME2.has(wordId) ||
+    NOUN_IDS_IN_FOOD3.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

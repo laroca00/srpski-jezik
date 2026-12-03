@@ -412,6 +412,11 @@ const TRUTH: Record<string, string> = {
   home2_011: 'kreča', home2_012: 'gipsa', home2_013: 'silikona', home2_014: 'pukotine', home2_015: 'vlage',
   home2_016: 'molera', home2_017: 'stolara', home2_018: 'keramičara', home2_019: 'cigle', home2_020: 'maltera',
   home2_021: 'izolacije', home2_022: 'farbe', home2_023: 'ventila', home2_024: 'tipla', home2_025: 'oluka',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. od prebranca, sa podvarka (kayan a), od šljiva → šljivovice.
+  food3_001: 'proje', food3_002: 'prebranca', food3_003: 'podvarka', food3_004: 'urnebesa', food3_005: 'turšije',
+  food3_006: 'slanine', food3_007: 'kulena', food3_008: 'pršute', food3_009: 'teletine', food3_010: 'kačamaka',
+  food3_011: 'lepinje', food3_012: 'krofne', food3_013: 'tulumbe', food3_014: 'baklave', food3_015: 'vanilice',
+  food3_016: 'pekmeza', food3_017: 'kompota', food3_018: 'šljivovice', food3_019: 'ražnjića', food3_020: 'krempite',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

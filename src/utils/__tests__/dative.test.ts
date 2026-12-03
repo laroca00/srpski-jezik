@@ -417,6 +417,11 @@ const TRUTH: Record<string, string> = {
   home2_011: 'kreču', home2_012: 'gipsu', home2_013: 'silikonu', home2_014: 'pukotini', home2_015: 'vlazi',
   home2_016: 'moleru', home2_017: 'stolaru', home2_018: 'keramičaru', home2_019: 'cigli', home2_020: 'malteru',
   home2_021: 'izolaciji', home2_022: 'farbi', home2_023: 'ventilu', home2_024: 'tiplu', home2_025: 'oluku',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. prebrancu, podvarku (kayan a), krofni, vanilici.
+  food3_001: 'proji', food3_002: 'prebrancu', food3_003: 'podvarku', food3_004: 'urnebesu', food3_005: 'turšiji',
+  food3_006: 'slanini', food3_007: 'kulenu', food3_008: 'pršuti', food3_009: 'teletini', food3_010: 'kačamaku',
+  food3_011: 'lepinji', food3_012: 'krofni', food3_013: 'tulumbi', food3_014: 'baklavi', food3_015: 'vanilici',
+  food3_016: 'pekmezu', food3_017: 'kompotu', food3_018: 'šljivovici', food3_019: 'ražnjiću', food3_020: 'krempiti',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

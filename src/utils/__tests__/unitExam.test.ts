@@ -83,8 +83,8 @@ describe('ünite sınavı, her ünite × iki dil × 6 üretim', () => {
     expect(exams.filter((exam) => exam.questions.length !== 15).map((exam) => `${exam.unitId}: ${exam.questions.length}`)).toEqual([]);
   });
 
-  it('bugün 74 ünitenin hepsinde tekrar dersi var; tekrarsız ünitede sınav yok', () => {
-    expect(UNIT_EXAM_UNITS.length).toBe(74);
+  it('bugün 75 ünitenin hepsinde tekrar dersi var; tekrarsız ünitede sınav yok', () => {
+    expect(UNIT_EXAM_UNITS.length).toBe(75);
     const [first] = UNITS;
     expect(hasUnitExam({ ...first, lessons: first.lessons.filter((lesson) => lesson.kind !== 'review') })).toBe(false);
     expect(generateUnitExam('u999', 'tr')).toEqual([]);

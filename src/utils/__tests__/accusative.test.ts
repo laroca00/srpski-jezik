@@ -456,6 +456,11 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   home2_011: 'kreč', home2_012: 'gips', home2_013: 'silikon', home2_014: 'pukotinu', home2_015: 'vlagu',
   home2_016: 'molera', home2_017: 'stolara', home2_018: 'keramičara', home2_019: 'ciglu', home2_020: 'malter',
   home2_021: 'izolaciju', home2_022: 'farbu', home2_023: 'ventil', home2_024: 'tipl', home2_025: 'oluk',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi cansız: eril yalınla aynı (prebranac, podvarak, kulen).
+  food3_001: 'proju', food3_002: 'prebranac', food3_003: 'podvarak', food3_004: 'urnebes', food3_005: 'turšiju',
+  food3_006: 'slaninu', food3_007: 'kulen', food3_008: 'pršutu', food3_009: 'teletinu', food3_010: 'kačamak',
+  food3_011: 'lepinju', food3_012: 'krofnu', food3_013: 'tulumbu', food3_014: 'baklavu', food3_015: 'vanilicu',
+  food3_016: 'pekmez', food3_017: 'kompot', food3_018: 'šljivovicu', food3_019: 'ražnjić', food3_020: 'krempitu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

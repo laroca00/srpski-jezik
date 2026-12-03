@@ -4906,6 +4906,54 @@ const UNIT_SPECS: UnitSpec[] = [
       },
     ],
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, onuncu ve son parti): Sırp mutfağı, 30 kelime, sözlüğü 3000'e tamamlar. sarma, ajvar, kajmak, gibanica, pljeskavica, burek, pasulj… önceki ünitelerde.
+    id: 'u75',
+    titleTr: 'Srpska Kuhinja',
+    titleEn: 'Srpska Kuhinja',
+    subtitleTr: 'Sırp mutfağı: ana yemekler; mezeler; tatlılar ve içkiler',
+    subtitleEn: 'Serbian cuisine: main dishes; starters; sweets and drinks',
+    icon: 'restaurant-outline',
+    color: '#7E5B3A',
+    lessons: [
+      {
+        id: 'u75_l1',
+        titleTr: 'Glavna Jela',
+        titleEn: 'Main Dishes',
+        descriptionTr: 'Mısır ekmeği, fırında kuru fasulye, lahana turşulu fırın yemeği, dana eti, mısır lapası, pide ekmeği, şiş kebap; dolma yapmak; Karađorđe şnitzeli, biber dolması.',
+        descriptionEn: 'Cornbread, baked beans, sauerkraut bake, veal, polenta, flatbread, skewer; to stuff; Karađorđe schnitzel, stuffed peppers.',
+        kind: 'vocabulary',
+        wordIds: ['food3_001', 'food3_002', 'food3_003', 'food3_009', 'food3_010', 'food3_011', 'food3_019', 'food3_021', 'food3_026', 'food3_027'],
+      },
+      {
+        id: 'u75_l2',
+        titleTr: 'Meze',
+        titleEn: 'Starters',
+        descriptionTr: 'Urnebes, turşu, domuz pastırması, kulen, kurutulmuş jambon; tütsülenmiş, yağlı, baharatlı; Sırp salatası, lahana turşusu.',
+        descriptionEn: 'Urnebes, pickles, bacon, kulen, prosciutto; smoked, fatty, seasoned; Serbian salad, sauerkraut.',
+        kind: 'vocabulary',
+        wordIds: ['food3_004', 'food3_005', 'food3_006', 'food3_007', 'food3_008', 'food3_023', 'food3_024', 'food3_025', 'food3_028', 'food3_029'],
+      },
+      {
+        id: 'u75_l3',
+        titleTr: 'Slatkiši i Piće',
+        titleEn: 'Sweets and Drinks',
+        descriptionTr: 'Berliner, tulumba, baklava, vanilyalı kurabiye, kremalı milföy, erik ezmesi, komposto, erik rakısı; tatlandırmak; sıcak şarap.',
+        descriptionEn: 'Doughnut, tulumba, baklava, vanilla cookie, cream slice, plum butter, compote, plum brandy; to sweeten; mulled wine.',
+        kind: 'vocabulary',
+        wordIds: ['food3_012', 'food3_013', 'food3_014', 'food3_015', 'food3_020', 'food3_016', 'food3_017', 'food3_018', 'food3_022', 'food3_030'],
+      },
+      {
+        id: 'u75_l4',
+        titleTr: 'Ünite 75 Tekrarı',
+        titleEn: 'Unit 75 Review',
+        descriptionTr: 'Bütün Sırp mutfağı kelimeleri karışık sorularla; isim hâlleri, fiil çekimi ve sıfat uyumu da soruluyor.',
+        descriptionEn: 'All the Serbian cuisine words mixed together, with case, verb and adjective agreement questions.',
+        kind: 'review',
+        wordIds: range('food3', 1, 30),
+      },
+    ],
+  },
 ];
 
 /**

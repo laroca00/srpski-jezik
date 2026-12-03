@@ -375,6 +375,10 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   home2_038: ['vodootporan', 'vodootporna', 'vodootporno'],
   home2_039: ['električni', 'električna', 'električno'],
   home2_040: ['metalni', 'metalna', 'metalno'],
+  // 3 Aralık: food3 (elle). mastan → masna, masno (t düşer).
+  food3_023: ['dimljen', 'dimljena', 'dimljeno'],
+  food3_024: ['mastan', 'masna', 'masno'],
+  food3_025: ['začinjen', 'začinjena', 'začinjeno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -390,7 +394,7 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan, radoznao, izgužvan, ispeglan, dört iş sıfatı ve istekao da istisna', () => {
+    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan, radoznao, izgužvan, ispeglan, dört iş sıfatı, istekao ve mastan da istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
@@ -409,6 +413,7 @@ describe('sıfat uyumu', () => {
         'feelings2_022', // radoznao → radoznala (3 Aralık)
         'feelings_024', // razočaran → razočarana
         'feelings_032', // pospan → pospana
+        'food3_024', // mastan → masna (3 Aralık, radostan → radosna gibi)
         'internet_039', // zaključan → zaključana
         'jobsearch_029', // pouzdan → pouzdana (3 Aralık)
         'jobsearch_030', // kvalifikovan → kvalifikovana

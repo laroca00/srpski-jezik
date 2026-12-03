@@ -6171,6 +6171,60 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Kuhinja je kao nova!', turkish: 'Mutfak yepyeni gibi!', english: 'The kitchen is as good as new!' },
     ],
   },
+  // u75: Ana yemekler (food3: proja, prebranac, podvarak, teletina, kačamak, lepinja, ražnjić, puniti, karađorđeva šnicla, punjene paprike)
+  u75_l1: {
+    introTr:
+      'Prebranac ve podvarak kayan a alır: od prebranca, sa podvarkom; ražnjić ć ile bittiği için instrumentalde -em alır (ražnjićem). Puniti neyi neyle doldurduğunu akuzatif + instrumental ile söyler: puni paprike mesom. Punjene paprike ve Karađorđeva šnicla öbektir, kafanada menüden sipariş edilir.',
+    introEn:
+      'Prebranac and podvarak have a fleeting a: od prebranca, sa podvarkom; ražnjić ends in ć, so its instrumental is -em (ražnjićem). Puniti says what is stuffed with what using accusative + instrumental: puni paprike mesom. Punjene paprike and Karađorđeva šnicla are set phrases you order from a tavern menu.',
+    examples: [
+      { serbian: 'Petkom jedemo prebranac.', turkish: 'Cuma günleri fırında kuru fasulye yiyoruz.', english: 'On Fridays we eat baked beans.' },
+      { serbian: 'Majka puni paprike mesom.', turkish: 'Annem biberleri etle dolduruyor.', english: 'My mother is stuffing the peppers with meat.' },
+      { serbian: 'Jedem ražnjić i lepinju.', turkish: 'Şiş kebap ve pide ekmeği yiyorum.', english: 'I am eating a skewer and flatbread.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Izvolite, šta želite?', turkish: 'Buyurun, ne istersiniz?', english: 'Here you are, what would you like?' },
+      { ...ANA, serbian: 'Imate li punjene paprike?', turkish: 'Biber dolmanız var mı?', english: 'Do you have stuffed peppers?' },
+      { ...MARKO, serbian: 'Ne. Imamo prebranac i proju.', turkish: 'Hayır. Fırında fasulye ve mısır ekmeği var.', english: 'No. We have baked beans and cornbread.' },
+      { ...ANA, serbian: 'Onda prebranac i lepinju, molim.', turkish: 'O zaman fırında fasulye ve pide ekmeği, lütfen.', english: 'Then baked beans and flatbread, please.' },
+    ],
+  },
+  // u75: Mezeler (food3: urnebes, turšija, slanina, kulen, pršuta, dimljen, mastan, začinjen, srpska salata, kiseli kupus)
+  u75_l2: {
+    introTr:
+      'Mastan düzensizdir: kayan a düşünce t de düşer (masna slanina, masno meso). Dimljen ve začinjen -en ile biter, a düşmez: dimljena riba, začinjena kobasica. Kiseli kupus lahana turşusudur; turšija ise kışlık sebze turşusu.',
+    introEn:
+      'Mastan is irregular: when the fleeting a drops, the t goes too (masna slanina, masno meso). Dimljen and začinjen end in -en and keep their e: dimljena riba, začinjena kobasica. Kiseli kupus is sauerkraut; turšija is pickled vegetables for the winter.',
+    examples: [
+      { serbian: 'Slanina je dimljena.', turkish: 'Pastırma tütsülenmiş.', english: 'The bacon is smoked.' },
+      { serbian: 'Ovo meso je masno.', turkish: 'Bu et yağlı.', english: 'This meat is fatty.' },
+      { serbian: 'Kulen je začinjen.', turkish: 'Kulen baharatlı.', english: 'Kulen is seasoned.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Šta je ovo crveno?', turkish: 'Bu kırmızı şey ne?', english: 'What is this red thing?' },
+      { ...MARKO, serbian: 'Ovo je urnebes. Ljut je!', turkish: 'O urnebes. Acıdır!', english: 'That is urnebes. It\'s hot!' },
+      { ...ANA, serbian: 'A ovo? Kulen?', turkish: 'Ya bu? Kulen mi?', english: 'And this? Kulen?' },
+      { ...MARKO, serbian: 'Da, kulen i pršuta. Izvolite!', turkish: 'Evet, kulen ve kurutulmuş jambon. Buyurun!', english: 'Yes, kulen and prosciutto. Help yourself!' },
+    ],
+  },
+  // u75: Tatlılar ve içkiler (food3: krofna, tulumba, baklava, vanilica, krempita, pekmez, kompot, šljivovica, zasladiti, kuvano vino)
+  u75_l3: {
+    introTr:
+      'Pekmez Türkçedeki pekmez değildir: Sırpçada erikten yapılan koyu bir ezmedir. Vanilica ve tulumba çoğunlukla çoğul söylenir: vanilice, tulumbe. Zasladiti neyle tatlandırdığını instrumentalle söyler: zasladim kafu medom.',
+    introEn:
+      'Pekmez is not Turkish grape molasses: in Serbian it is a thick plum butter. Vanilica and tulumba are mostly used in the plural: vanilice, tulumbe. Zasladiti says what you sweeten with in the instrumental: zasladim kafu medom.',
+    examples: [
+      { serbian: 'Baka peče vanilice.', turkish: 'Büyükannem vanilyalı kurabiye pişiriyor.', english: 'Grandma is baking vanilla cookies.' },
+      { serbian: 'Hleb sa pekmezom je dobar.', turkish: 'Erik ezmeli ekmek güzel.', english: 'Bread with plum butter is good.' },
+      { serbian: 'Zimi pijemo kuvano vino.', turkish: 'Kışın sıcak şarap içiyoruz.', english: 'In winter we drink mulled wine.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, hoćeš krofnu ili baklavu?', turkish: 'Ana, berliner mi istersin baklava mı?', english: 'Ana, would you like a doughnut or baklava?' },
+      { ...ANA, serbian: 'Baklavu, hvala. Volim slatko.', turkish: 'Baklava, teşekkürler. Tatlıyı severim.', english: 'Baklava, thanks. I like sweet things.' },
+      { ...MARKO, serbian: 'A šta piješ? Kompot?', turkish: 'Ne içiyorsun? Komposto mu?', english: 'And what are you drinking? Compote?' },
+      { ...ANA, serbian: 'Ne, kuvano vino. Hladno je!', turkish: 'Hayır, sıcak şarap. Hava soğuk!', english: 'No, mulled wine. It\'s cold!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {
