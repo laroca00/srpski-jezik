@@ -796,6 +796,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Plato, dağ geçidi, dağ sırtı, yamaç, buzul, çığ, sıradağlar, rakım; nehir ağzı, delta, bataklık, nehir yatağı, tatlı su, akmak, taşmak; körfez, yarımada, deniz burnu, boğaz, çakıl, med ve cezir; kıta, ova, yağmur ormanı, kum tepesi, vaha, kutuplar; lav, krater, çayırlık, gün doğumu ve batımı; dik, düz, derin, sığ, verimli',
     description_en: 'Plateaus, gorges, ridges, slopes, glaciers, avalanches, mountain ranges, altitude; river mouths, deltas, marshes, riverbeds, fresh water, to flow, to overflow; gulfs, peninsulas, capes, straits, pebbles, tides; continents, plains, rainforests, dunes, oases, the poles; lava, craters, meadows, sunrise and sunset; steep, flat, deep, shallow, fertile',
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, yedinci parti): hobiler ve boş zaman. hobi, slobodno vreme, slagalica, ples, gitara, šetnja, planinarenje, kampovati… freetime, sport, culture ve travel2'de zaten var.
+    id: 'hobbies',
+    name_sr: 'Hobiji',
+    name_tr: 'Hobiler ve Boş Zaman',
+    name_en: 'Hobbies and Leisure',
+    icon: 'dice-outline',
+    color: '#6A4E7A',
+    wordCount: 50,
+    description_tr: 'Satranç, satranç taşı, hamle, rakip, turnuva, kazanan, kâğıt oynamak; örgü, nakış, yumak, seramik, kil, zanaat, el işi, dikiş dikmek; balık tutmak, olta, yem, binicilik, dalış, yelkencilik; koleksiyoncu, posta pulu, akvaryum, güvercin, bilardo, zar, çengel bulmaca, kutu oyunu; kulüp, üye, müzik grubu, rahatlamak; amatör, eğlenceli, gözde, eli becerikli',
+    description_en: 'Chess, chess pieces, moves, opponents, tournaments, winners, playing cards; knitting, embroidery, balls of yarn, ceramics, clay, crafts, handicraft, sewing; fishing, fishing rods, bait, horse riding, diving, sailing; collectors, postage stamps, aquariums, pigeons, billiards, dice, crosswords, board games; clubs, members, bands, to relax; amateur, fun, favourite, handy',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

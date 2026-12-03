@@ -245,6 +245,11 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   nature2_035: ['nature_003', 'nature_012', 'numbers_017'], // Tropski: tropska šuma, tropsko ostrvo, tropski dan
   nature2_036: ['nature_016', 'journeys_036', 'numbers_020'], // Plodan: plodno polje, plodna dolina / godina
   nature2_037: ['nature_015', 'nature_004', 'nature_012'], // Šumovit: šumovito brdo / ostrvo, šumovita planina
+  // 3 Aralık: hobbies. Hobi sıfatları elle seçilmiş isimle ("šahovski klub", "amaterski bend", "omiljena igra").
+  hobbies_038: ['hobbies_025', 'hobbies_006', 'hobbies_002', 'hobbies_003'], // Šahovski: šahovski klub / turnir, šahovska figura / partija
+  hobbies_039: ['hobbies_027', 'hobbies_025', 'hobbies_006', 'culture_002'], // Amaterski: amaterski bend / klub / turnir, amaterska predstava
+  hobbies_040: ['freetime_007', 'freetime_004', 'freetime_005', 'freetime_017'], // Omiljeni: omiljena igra / pesma, omiljeni film / hobi
+  hobbies_041: ['freetime_007', 'freetime_004', 'freetime_020', 'culture_002'], // Zabavan: zabavna igra / žurka / predstava, zabavan film
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -385,6 +390,7 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   feelings2_034: YOUNGER_ADULTS, // Samouveren
   feelings2_035: ADULTS, // Sumnjičav
   feelings2_036: ADULTS, // Očajan
+  hobbies_042: WITH_CHILD, // Spretan: spretna baka, spretno dete (3 Aralık)
   // 3 Aralık: jobsearch. İş ilanı sıfatları çalışan kişilere: kandidat, radnik, kolega, vozač, profesor, sekretarica, službenica, konobarica.
   ...Object.fromEntries(['028', '029', '030', '031', '032', '033', '034', '035'].map((n) => [`jobsearch_${n}`, JOB_PEOPLE])),
   // 3 Aralık: officialdom. Punoletan yalnız çocuk ve kardeşler (reşit olan).
@@ -980,6 +986,12 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   nature2_035: { kind: 'thing' }, // Tropski
   nature2_036: { kind: 'thing' }, // Plodan
   nature2_037: { kind: 'thing' }, // Šumovit
+  // 3 Aralık: hobbies. Hepsi kuraldan: zabavna, spretna (kayan a); šahovski, amaterski, omiljeni belirli -i.
+  hobbies_038: { kind: 'thing' }, // Šahovski
+  hobbies_039: { kind: 'thing' }, // Amaterski
+  hobbies_040: { kind: 'thing' }, // Omiljeni
+  hobbies_041: { kind: 'thing' }, // Zabavan
+  hobbies_042: { kind: 'person' }, // Spretan
 };
 
 export function isAdjective(wordId: string): boolean {

@@ -127,6 +127,8 @@ const FUSED_JA: Record<string, string> = {
   Parkirati: 'parkiraću', Srušiti: 'srušiću', Asfaltirati: 'asfaltiraću', Preusmeriti: 'preusmeriću', Graditi: 'gradiću', Kočiti: 'kočiću', Trubiti: 'trubiću',
   // 3 Aralık: nature2. teći -ći fiili, ayrı yazılır: teći ću.
   Teći: 'teći ću', 'Ulivati se': 'ulivaću se', 'Izliti se': 'izliću se', 'Isušiti se': 'isušiću se',
+  // 3 Aralık: hobbies. plesti → plešću (mesti → mešću gibi, *plesću).
+  'Kartati se': 'kartaću se', Plesti: 'plešću', Heklati: 'heklaću', Šiti: 'šiću', Pecati: 'pecaću', Jahati: 'jahaću', Roniti: 'roniću', Gajiti: 'gajiću', 'Učlaniti se': 'učlaniću se', 'Opustiti se': 'opustiću se',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

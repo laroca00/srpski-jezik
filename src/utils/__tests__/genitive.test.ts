@@ -392,6 +392,13 @@ const TRUTH: Record<string, string> = {
   nature2_011: 'moreuza', nature2_012: 'šljunka', nature2_013: 'dine', nature2_014: 'oaze', nature2_015: 'ravnice',
   nature2_016: 'prašume', nature2_017: 'glečera', nature2_018: 'lavine', nature2_019: 'lave', nature2_020: 'kratera',
   nature2_021: 'plime', nature2_022: 'oseke', nature2_023: 'kontinenta', nature2_024: 'livade',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. bez mamca (kayan a), partija šaha.
+  hobbies_001: 'šaha', hobbies_002: 'figure', hobbies_003: 'partije', hobbies_004: 'poteza', hobbies_005: 'protivnika',
+  hobbies_006: 'turnira', hobbies_007: 'pobednika', hobbies_008: 'pletenja', hobbies_009: 'veza', hobbies_010: 'klupka',
+  hobbies_011: 'keramike', hobbies_012: 'gline', hobbies_013: 'zanata', hobbies_014: 'pecanja', hobbies_015: 'udice',
+  hobbies_016: 'mamca', hobbies_017: 'jahanja', hobbies_018: 'ronjenja', hobbies_019: 'jedrenja', hobbies_020: 'kolekcionara',
+  hobbies_021: 'akvarijuma', hobbies_022: 'goluba', hobbies_023: 'bilijara', hobbies_024: 'kockice', hobbies_025: 'kluba',
+  hobbies_026: 'člana', hobbies_027: 'benda',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

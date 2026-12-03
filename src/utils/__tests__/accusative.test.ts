@@ -436,6 +436,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   nature2_011: 'moreuz', nature2_012: 'šljunak', nature2_013: 'dinu', nature2_014: 'oazu', nature2_015: 'ravnicu',
   nature2_016: 'prašumu', nature2_017: 'glečer', nature2_018: 'lavinu', nature2_019: 'lavu', nature2_020: 'krater',
   nature2_021: 'plimu', nature2_022: 'oseku', nature2_023: 'kontinent', nature2_024: 'livadu',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: protivnika, pobednika, kolekcionara, goluba, člana; mamac cansız, yalınla aynı.
+  hobbies_001: 'šah', hobbies_002: 'figuru', hobbies_003: 'partiju', hobbies_004: 'potez', hobbies_005: 'protivnika',
+  hobbies_006: 'turnir', hobbies_007: 'pobednika', hobbies_008: 'pletenje', hobbies_009: 'vez', hobbies_010: 'klupko',
+  hobbies_011: 'keramiku', hobbies_012: 'glinu', hobbies_013: 'zanat', hobbies_014: 'pecanje', hobbies_015: 'udicu',
+  hobbies_016: 'mamac', hobbies_017: 'jahanje', hobbies_018: 'ronjenje', hobbies_019: 'jedrenje', hobbies_020: 'kolekcionara',
+  hobbies_021: 'akvarijum', hobbies_022: 'goluba', hobbies_023: 'bilijar', hobbies_024: 'kockicu', hobbies_025: 'klub',
+  hobbies_026: 'člana', hobbies_027: 'bend',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

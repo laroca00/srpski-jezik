@@ -5892,6 +5892,100 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Divlja priroda je lepa!', turkish: 'Vahşi doğa güzel!', english: 'The wild is beautiful!' },
     ],
   },
+  // u72: Satranç ve kâğıt (hobbies: šah, figura, partija, potez, protivnik, turnir, pobednik, šahovski, kartati se, ko je na potezu?)
+  u72_l1: {
+    introTr:
+      'Šah eril bir isimdir: igram šah, partija šaha. Protivnik ve pobednik canlıdır, akuzatifte -a alır: Vidim protivnika. "Ko je na potezu?" oyunda sıranın kimde olduğunu sorar.',
+    introEn:
+      'Šah is masculine: igram šah, partija šaha. Protivnik and pobednik are animate and take -a in the accusative: Vidim protivnika. "Ko je na potezu?" asks whose turn it is in a game.',
+    examples: [
+      { serbian: 'Igram šah sa dedom.', turkish: 'Dedemle satranç oynuyorum.', english: 'I play chess with Grandpa.' },
+      { serbian: 'Ko je pobednik?', turkish: 'Kazanan kim?', english: 'Who is the winner?' },
+      { serbian: 'Ovo je dobar potez.', turkish: 'Bu iyi bir hamle.', english: 'This is a good move.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, igramo šah?', turkish: 'Marko, satranç oynayalım mı?', english: 'Marko, shall we play chess?' },
+      { ...MARKO, serbian: 'Da! Ko je na potezu?', turkish: 'Evet! Sıra kimde?', english: 'Yes! Whose move is it?' },
+      { ...ANA, serbian: 'Ti si na potezu.', turkish: 'Sıra sende.', english: 'It is your move.' },
+      { ...MARKO, serbian: 'Dobro. Ovo je dobar potez!', turkish: 'Tamam. Bu iyi bir hamle!', english: 'Right. This is a good move!' },
+      { ...ANA, serbian: 'Ti si pobednik!', turkish: 'Kazanan sensin!', english: 'You are the winner!' },
+    ],
+  },
+  // u72: El işleri (hobbies: pletenje, vez, klupko, keramika, glina, zanat, plesti, heklati, šiti, ručni rad)
+  u72_l2: {
+    introTr:
+      'Plesti düzensizdir: pletem, pletu; geçmişi pleo, plela. Šiti piti gibi çekilir: šijem, šiju. Od + genitif neyden yapıldığını söyler: od gline, od keramike, od vune.',
+    introEn:
+      'Plesti is irregular: pletem, pletu; the past is pleo, plela. Šiti goes like piti: šijem, šiju. Od + genitive says what something is made of: od gline, od keramike, od vune.',
+    examples: [
+      { serbian: 'Baka plete džemper.', turkish: 'Büyükanne kazak örüyor.', english: 'Grandma is knitting a jumper.' },
+      { serbian: 'Šolja je od gline.', turkish: 'Fincan kilden.', english: 'The cup is made of clay.' },
+      { serbian: 'Ovo je ručni rad.', turkish: 'Bu el işi.', english: 'This is handmade.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta radiš?', turkish: 'Ana, ne yapıyorsun?', english: 'Ana, what are you doing?' },
+      { ...ANA, serbian: 'Pletem šal za majku.', turkish: 'Annem için atkı örüyorum.', english: 'I am knitting a scarf for my mother.' },
+      { ...MARKO, serbian: 'Lepo! Znaš i da šiješ?', turkish: 'Güzel! Dikiş dikmeyi de biliyor musun?', english: 'Nice! Can you sew too?' },
+      { ...ANA, serbian: 'Ne, ali znam da heklam.', turkish: 'Hayır, ama tığ işi yapmayı biliyorum.', english: 'No, but I can crochet.' },
+    ],
+  },
+  // u72: Açık havada (hobbies: pecanje, udica, mamac, jahanje, ronjenje, jedrenje, pecati, jahati, roniti, štap za pecanje)
+  u72_l3: {
+    introTr:
+      'Pecati düzenlidir (pecam, pecaju), jahati ise şimdiki zamanda h yerine š alır: jašem, jašu. Mamac kayan a alır: bez mamca. "Ići na" + akuzatif bir etkinliğe gitmektir: idemo na pecanje, na ronjenje.',
+    introEn:
+      'Pecati is regular (pecam, pecaju), but jahati takes š instead of h in the present: jašem, jašu. Mamac has a fleeting a: bez mamca. "Ići na" + accusative means going to an activity: idemo na pecanje, na ronjenje.',
+    examples: [
+      { serbian: 'Otac peca na jezeru.', turkish: 'Babam gölde balık tutuyor.', english: 'Father is fishing at the lake.' },
+      { serbian: 'Ona jaše konja.', turkish: 'O ata biniyor.', english: 'She is riding a horse.' },
+      { serbian: 'Gde je štap za pecanje?', turkish: 'Olta nerede?', english: 'Where is the fishing rod?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta radiš u subotu?', turkish: 'Marko, cumartesi ne yapıyorsun?', english: 'Marko, what are you doing on Saturday?' },
+      { ...MARKO, serbian: 'Idem na pecanje sa bratom.', turkish: 'Kardeşimle balık tutmaya gidiyorum.', english: 'I am going fishing with my brother.' },
+      { ...ANA, serbian: 'Imaš mamac?', turkish: 'Yemin var mı?', english: 'Do you have bait?' },
+      { ...MARKO, serbian: 'Imam. A ti?', turkish: 'Var. Ya sen?', english: 'I do. And you?' },
+      { ...ANA, serbian: 'Ja idem na jahanje!', turkish: 'Ben ata binmeye gidiyorum!', english: 'I am going horse riding!' },
+    ],
+  },
+  // u72: Koleksiyonlar ve oyunlar (hobbies: kolekcionar, akvarijum, golub, bilijar, kockica, gajiti, poštanska marka, sakupljati marke, ukrštene reči, društvena igra)
+  u72_l4: {
+    introTr:
+      'Marka dişildir, çoğulu marke: sakupljam marke. Kolekcionar ve golub canlıdır: Vidim goluba. Ukrštene reči çoğul bir öbektir: rešavam ukrštene reči.',
+    introEn:
+      'Marka is feminine, the plural is marke: sakupljam marke. Kolekcionar and golub are animate: Vidim goluba. Ukrštene reči is a plural phrase: rešavam ukrštene reči.',
+    examples: [
+      { serbian: 'Marko sakuplja marke.', turkish: 'Marko pul biriktiriyor.', english: 'Marko collects stamps.' },
+      { serbian: 'Imamo akvarijum.', turkish: 'Akvaryumumuz var.', english: 'We have an aquarium.' },
+      { serbian: 'Ovo je društvena igra.', turkish: 'Bu bir kutu oyunu.', english: 'This is a board game.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta je ovo?', turkish: 'Ana, bu ne?', english: 'Ana, what is this?' },
+      { ...ANA, serbian: 'Ovo je poštanska marka. Sakupljam marke.', turkish: 'Bu bir posta pulu. Pul biriktiriyorum.', english: 'This is a postage stamp. I collect stamps.' },
+      { ...MARKO, serbian: 'Ti si kolekcionar!', turkish: 'Sen bir koleksiyoncusun!', english: 'You are a collector!' },
+      { ...ANA, serbian: 'Da. A ti?', turkish: 'Evet. Ya sen?', english: 'Yes. And you?' },
+      { ...MARKO, serbian: 'Ja imam akvarijum.', turkish: 'Benim akvaryumum var.', english: 'I have an aquarium.' },
+    ],
+  },
+  // u72: Kulüp ve arkadaşlar (hobbies: klub, član, bend, učlaniti se, opustiti se, amaterski, omiljeni, zabavan, spretan, čime se baviš?)
+  u72_l5: {
+    introTr:
+      '"Čime se baviš?" boş zamanda ne yaptığını sorar; čime instrumentaldir, cevap da instrumentalle gelir: Bavim se šahom. Učlaniti se u + akuzatif alır: učlanim se u klub. Zabavan ve spretan kayan a alır (zabavna igra, spretna baka), omiljeni ise hep belirli biçimdedir (omiljeni film).',
+    introEn:
+      '"Čime se baviš?" asks what you do in your free time; čime is instrumental, and so is the answer: Bavim se šahom. Učlaniti se takes u + accusative: učlanim se u klub. Zabavan and spretan have a fleeting a (zabavna igra, spretna baka), while omiljeni is always in the definite form (omiljeni film).',
+    examples: [
+      { serbian: 'Ana je spretna.', turkish: 'Ana\'nın eli becerikli.', english: 'Ana is handy.' },
+      { serbian: 'Igra je zabavna.', turkish: 'Oyun eğlenceli.', english: 'The game is fun.' },
+      { serbian: 'Ja sam član kluba.', turkish: 'Ben kulübün üyesiyim.', english: 'I am a member of the club.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, čime se baviš?', turkish: 'Marko, neyle uğraşıyorsun?', english: 'Marko, what do you do in your free time?' },
+      { ...MARKO, serbian: 'Sviram gitaru u bendu.', turkish: 'Bir müzik grubunda gitar çalıyorum.', english: 'I play guitar in a band.' },
+      { ...ANA, serbian: 'Dobro! Ja sam član kluba.', turkish: 'Güzel! Ben bir kulübün üyesiyim.', english: 'Nice! I am a member of a club.' },
+      { ...MARKO, serbian: 'Mogu i ja da se učlanim?', turkish: 'Ben de üye olabilir miyim?', english: 'Can I join too?' },
+      { ...ANA, serbian: 'Naravno!', turkish: 'Tabii ki!', english: 'Of course!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

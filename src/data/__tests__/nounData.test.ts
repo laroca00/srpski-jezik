@@ -368,6 +368,13 @@ const TRUTH: Record<string, Gender> = {
   nature2_011: 'm', nature2_012: 'm', nature2_013: 'f', nature2_014: 'f', nature2_015: 'f',
   nature2_016: 'f', nature2_017: 'm', nature2_018: 'f', nature2_019: 'f', nature2_020: 'm',
   nature2_021: 'f', nature2_022: 'f', nature2_023: 'm', nature2_024: 'f',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi kuraldan (istisna yok).
+  hobbies_001: 'm', hobbies_002: 'f', hobbies_003: 'f', hobbies_004: 'm', hobbies_005: 'm',
+  hobbies_006: 'm', hobbies_007: 'm', hobbies_008: 'n', hobbies_009: 'm', hobbies_010: 'n',
+  hobbies_011: 'f', hobbies_012: 'f', hobbies_013: 'm', hobbies_014: 'n', hobbies_015: 'f',
+  hobbies_016: 'm', hobbies_017: 'n', hobbies_018: 'n', hobbies_019: 'n', hobbies_020: 'm',
+  hobbies_021: 'm', hobbies_022: 'm', hobbies_023: 'm', hobbies_024: 'f', hobbies_025: 'm',
+  hobbies_026: 'm', hobbies_027: 'm',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -400,8 +407,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1531 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1531);
+    it('1558 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1558);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -415,7 +422,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1463);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1490);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(68);
     });
   });

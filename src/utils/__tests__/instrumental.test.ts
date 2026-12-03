@@ -392,6 +392,13 @@ const TRUTH: Record<string, string> = {
   nature2_011: 'moreuzom', nature2_012: 'šljunkom', nature2_013: 'dinom', nature2_014: 'oazom', nature2_015: 'ravnicom',
   nature2_016: 'prašumom', nature2_017: 'glečerom', nature2_018: 'lavinom', nature2_019: 'lavom', nature2_020: 'kraterom',
   nature2_021: 'plimom', nature2_022: 'osekom', nature2_023: 'kontinentom', nature2_024: 'livadom',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. mamcem (kayan a, c yumuşak → -em), šahom (h sert).
+  hobbies_001: 'šahom', hobbies_002: 'figurom', hobbies_003: 'partijom', hobbies_004: 'potezom', hobbies_005: 'protivnikom',
+  hobbies_006: 'turnirom', hobbies_007: 'pobednikom', hobbies_008: 'pletenjem', hobbies_009: 'vezom', hobbies_010: 'klupkom',
+  hobbies_011: 'keramikom', hobbies_012: 'glinom', hobbies_013: 'zanatom', hobbies_014: 'pecanjem', hobbies_015: 'udicom',
+  hobbies_016: 'mamcem', hobbies_017: 'jahanjem', hobbies_018: 'ronjenjem', hobbies_019: 'jedrenjem', hobbies_020: 'kolekcionarom',
+  hobbies_021: 'akvarijumom', hobbies_022: 'golubom', hobbies_023: 'bilijarom', hobbies_024: 'kockicom', hobbies_025: 'klubom',
+  hobbies_026: 'članom', hobbies_027: 'bendom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -357,6 +357,12 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   nature2_035: ['tropski', 'tropska', 'tropsko'],
   nature2_036: ['plodan', 'plodna', 'plodno'],
   nature2_037: ['šumovit', 'šumovita', 'šumovito'],
+  // 3 Aralık: hobbies (elle). Kayan a: zabavna, spretna; šahovski, amaterski, omiljeni belirli -i.
+  hobbies_038: ['šahovski', 'šahovska', 'šahovsko'],
+  hobbies_039: ['amaterski', 'amaterska', 'amatersko'],
+  hobbies_040: ['omiljeni', 'omiljena', 'omiljeno'],
+  hobbies_041: ['zabavan', 'zabavna', 'zabavno'],
+  hobbies_042: ['spretan', 'spretna', 'spretno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

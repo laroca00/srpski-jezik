@@ -32,6 +32,7 @@ const FUSED_STEM_EXCEPTIONS: Readonly<Record<string, string>> = {
   aspect_046: 'seš', // Sesti → sešću (*sesću)
   motion_028: 'doveš', // Dovesti → dovešću (*dovesću), odvesti gibi
   chores_019: 'meš', // Mesti → mešću (*mesću), jesti gibi (3 Aralık)
+  hobbies_029: 'pleš', // Plesti → plešću (*plesću), mesti gibi (3 Aralık)
 };
 
 const HTETI_ID = 'verbs_026';

@@ -384,6 +384,13 @@ const TRUTH: Record<string, string> = {
   nature2_011: 'moreuzu', nature2_012: 'šljunku', nature2_013: 'dini', nature2_014: 'oazi', nature2_015: 'ravnici',
   nature2_016: 'prašumi', nature2_017: 'glečeru', nature2_018: 'lavini', nature2_019: 'lavi', nature2_020: 'krateru',
   nature2_021: 'plimi', nature2_022: 'oseci', nature2_023: 'kontinentu', nature2_024: 'livadi',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. u keramici, na udici, u klubu, u bendu.
+  hobbies_001: 'šahu', hobbies_002: 'figuri', hobbies_003: 'partiji', hobbies_004: 'potezu', hobbies_005: 'protivniku',
+  hobbies_006: 'turniru', hobbies_007: 'pobedniku', hobbies_008: 'pletenju', hobbies_009: 'vezu', hobbies_010: 'klupku',
+  hobbies_011: 'keramici', hobbies_012: 'glini', hobbies_013: 'zanatu', hobbies_014: 'pecanju', hobbies_015: 'udici',
+  hobbies_016: 'mamcu', hobbies_017: 'jahanju', hobbies_018: 'ronjenju', hobbies_019: 'jedrenju', hobbies_020: 'kolekcionaru',
+  hobbies_021: 'akvarijumu', hobbies_022: 'golubu', hobbies_023: 'bilijaru', hobbies_024: 'kockici', hobbies_025: 'klubu',
+  hobbies_026: 'članu', hobbies_027: 'bendu',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

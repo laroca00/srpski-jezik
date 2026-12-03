@@ -543,6 +543,17 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   nature2_026: { mSg: 'ulivao se', fSg: 'ulivala se' },
   nature2_027: { mSg: 'izlio se', fSg: 'izlila se' },
   nature2_028: { mSg: 'isušio se', fSg: 'isušila se' },
+  // 3 Aralık: hobbies fiilleri (elle). plesti → pleo (mesti → meo gibi); jahati şimdiki zamanda jašem ama geçmişte jahao.
+  hobbies_028: { mSg: 'kartao se', fSg: 'kartala se' },
+  hobbies_029: { mSg: 'pleo', fSg: 'plela' },
+  hobbies_030: { mSg: 'heklao', fSg: 'heklala' },
+  hobbies_031: { mSg: 'šio', fSg: 'šila' },
+  hobbies_032: { mSg: 'pecao', fSg: 'pecala' },
+  hobbies_033: { mSg: 'jahao', fSg: 'jahala' },
+  hobbies_034: { mSg: 'ronio', fSg: 'ronila' },
+  hobbies_035: { mSg: 'gajio', fSg: 'gajila' },
+  hobbies_036: { mSg: 'učlanio se', fSg: 'učlanila se' },
+  hobbies_037: { mSg: 'opustio se', fSg: 'opustila se' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -564,9 +575,9 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 35 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 36 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(35);
+    expect(irregular).toHaveLength(36);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
@@ -586,6 +597,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'directions_029', // Stići → stigao
       'directions_031', // Odvesti → odveo
       'education_031', // Pasti → pao
+      'hobbies_029', // Plesti → pleo (3 Aralık)
       'motion_009', // Prići → prišao
       'motion_011', // Obići → obišao
       'motion_013', // Poći → pošao
@@ -688,7 +700,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(35);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(36);
   });
 });
 

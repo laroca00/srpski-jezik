@@ -125,6 +125,7 @@ const STEM_NOT_IN_EXAMPLE = new Set([
   "city2_024", "city2_029", // srušiti → sruše, trubiti → trube (3 Aralık)
   "city2_021", // toranj → tornja (kayan a)
   "nature2_025", // teći → teče (3 Aralık)
+  "hobbies_029", "hobbies_031", "hobbies_033", // plesti → plete, šiti → šije, jahati → jaše (3 Aralık)
   // isim ve sıfatlar: kayan a, ses değişimi, düzensiz çoğul
   "adjectives_023", "body_004", "animals_001", "qualities_006", "qualities_037", "journeys_026", "furniture_042",
   "household_024",

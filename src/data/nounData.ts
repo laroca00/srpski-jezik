@@ -229,6 +229,12 @@ const NOUN_IDS_IN_CITY2 = new Set(Array.from({ length: 22 }, (_, index) => `city
  */
 const NOUN_IDS_IN_NATURE2 = new Set(Array.from({ length: 24 }, (_, index) => `nature2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * hobbies (hobiler ve boş zaman, 3 Aralık): 27 isim (hobbies_001-027), 10 fiil, 5 sıfat.
+ * Öbekler (Ručni rad, Štap za pecanje, Društvena igra…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_HOBBIES = new Set(Array.from({ length: 27 }, (_, index) => `hobbies_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -670,6 +676,8 @@ const ANIMATE_IDS = new Set([
   ...['005', '012', '014'].map((n) => `officialdom_${n}`),
   // gradonačelnik: Pitam gradonačelnika. biciklista -a ile eril, akuzatifi kuraldan (biciklistu).
   'city2_014',
+  // 3 Aralık (hobbies): protivnik, pobednik, kolekcionar, golub, član: Pobedio sam protivnika, Vidim goluba.
+  ...['005', '007', '020', '022', '026'].map((n) => `hobbies_${n}`),
 ]);
 
 /**
@@ -1097,6 +1105,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_OFFICIALDOM.has(wordId) ||
     NOUN_IDS_IN_CITY2.has(wordId) ||
     NOUN_IDS_IN_NATURE2.has(wordId) ||
+    NOUN_IDS_IN_HOBBIES.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }
