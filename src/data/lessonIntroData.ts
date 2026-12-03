@@ -5704,6 +5704,100 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Svaka čast!', turkish: 'Helal olsun!', english: 'Well done!' },
     ],
   },
+  // u70: Sokaklar ve yollar (city2: kružni tok, ivičnjak, rupa, neravan, obilaznica, ćorsokak, jednosmerna ulica, saobraćajni znak, radovi na putu, asfaltirati)
+  u70_l1: {
+    introTr:
+      'Neravan kayan a alır: neravna ulica. Rupa -a ile biten dişil bir isimdir: velika rupa. Bir yoldan gitmek instrumentalle söylenir: Idemo obilaznicom.',
+    introEn:
+      'Neravan has a fleeting a: neravna ulica. Rupa is a feminine noun in -a: velika rupa. Going along a road is said with the instrumental: Idemo obilaznicom.',
+    examples: [
+      { serbian: 'Na putu je velika rupa.', turkish: 'Yolda büyük bir çukur var.', english: 'There is a big pothole in the road.' },
+      { serbian: 'Ulica je ćorsokak.', turkish: 'Sokak çıkmaz.', english: 'The street is a dead end.' },
+      { serbian: 'Put je neravan.', turkish: 'Yol engebeli.', english: 'The road is bumpy.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, zašto ne ideš levo?', turkish: 'Ana, neden sola gitmiyorsun?', english: 'Ana, why are you not going left?' },
+      { ...ANA, serbian: 'Jednosmerna ulica! Vidi znak.', turkish: 'Tek yönlü yol! İşarete bak.', english: 'One-way street! Look at the sign.' },
+      { ...MARKO, serbian: 'A pravo?', turkish: 'Peki düz?', english: 'And straight on?' },
+      { ...ANA, serbian: 'Radovi na putu. Idemo obilaznicom.', turkish: 'Yol çalışması. Çevre yolundan gidiyoruz.', english: 'Roadworks. We are taking the ring road.' },
+      { ...MARKO, serbian: 'Dobro, ali ima mnogo rupa.', turkish: 'Peki, ama çok çukur var.', english: 'Fine, but there are lots of potholes.' },
+    ],
+  },
+  // u70: Alt ve üst geçitler (city2: podvožnjak, nadvožnjak, pothodnik, naplatna rampa, kolovoz, zakrčen, preusmeriti, kočiti, trubiti, parking mesto)
+  u70_l2: {
+    introTr:
+      'Podvožnjak araçlar, pothodnik yayalar içindir: Pothodnik je zatvoren. Kočiti ve trubiti düzenli -iti fiilleridir: kočim, trubim. Zakrčen fiilden yapılmış sıfattır: zakrčena ulica.',
+    introEn:
+      'A podvožnjak is for vehicles, a pothodnik is for pedestrians: Pothodnik je zatvoren. Kočiti and trubiti are regular -iti verbs: kočim, trubim. Zakrčen is an adjective made from a verb: zakrčena ulica.',
+    examples: [
+      { serbian: 'Vozač koči.', turkish: 'Şoför fren yapıyor.', english: 'The driver is braking.' },
+      { serbian: 'Ulaz je zakrčen.', turkish: 'Giriş tıkalı.', english: 'The entrance is blocked.' },
+      { serbian: 'Pothodnik je zatvoren.', turkish: 'Yaya alt geçidi kapalı.', english: 'The pedestrian subway is closed.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Ko trubi?', turkish: 'Kim korna çalıyor?', english: 'Who is honking?' },
+      { ...MARKO, serbian: 'Most je zakrčen.', turkish: 'Köprü tıkalı.', english: 'The bridge is blocked.' },
+      { ...ANA, serbian: 'Policija treba da preusmeri saobraćaj.', turkish: 'Polisin trafiği yönlendirmesi lazım.', english: 'The police need to divert the traffic.' },
+      { ...MARKO, serbian: 'Podvožnjak je slobodan.', turkish: 'Alt geçit boş.', english: 'The underpass is clear.' },
+      { ...ANA, serbian: 'Dobro, ali koči!', turkish: 'Tamam, ama fren yap!', english: 'Fine, but brake!' },
+    ],
+  },
+  // u70: Şehirde dolaşmak (city2: biciklistička staza, biciklista, pešačka zona, šetalište, igralište, javni toalet, gradski prevoz, autobuska stanica, železnička stanica, parkirati)
+  u70_l3: {
+    introTr:
+      'Biciklista -ista ile biten eril bir isimdir: brz biciklista, sa biciklistom. Igralište ve šetalište -ište ile biten nötr isimlerdir: na igralištu. Parkirati düzenli bir -ati fiilidir: parkiram, parkiraju.',
+    introEn:
+      'Biciklista is a masculine noun in -ista: brz biciklista, sa biciklistom. Igralište and šetalište are neuter nouns in -ište: na igralištu. Parkirati is a regular -ati verb: parkiram, parkiraju.',
+    examples: [
+      { serbian: 'Dete je na igralištu.', turkish: 'Çocuk oyun parkında.', english: 'The child is at the playground.' },
+      { serbian: 'Gde je autobuska stanica?', turkish: 'Otogar nerede?', english: 'Where is the bus station?' },
+      { serbian: 'Gde mogu da parkiram?', turkish: 'Nereye park edebilirim?', english: 'Where can I park?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je železnička stanica?', turkish: 'Ana, tren garı nerede?', english: 'Ana, where is the railway station?' },
+      { ...ANA, serbian: 'Blizu je, možeš peške.', turkish: 'Yakın, yürüyerek gidebilirsin.', english: 'It is close, you can walk.' },
+      { ...MARKO, serbian: 'Ili gradski prevoz?', turkish: 'Ya da toplu taşıma?', english: 'Or public transport?' },
+      { ...ANA, serbian: 'Može. Ili bicikl, ima biciklistička staza.', turkish: 'Olur. Ya da bisiklet, bisiklet yolu var.', english: 'Sure. Or a bike, there is a cycle lane.' },
+    ],
+  },
+  // u70: Şantiye (city2: gradilište, dizalica, bager, srušiti, toranj, soliter, graditi, stambeni, poštansko sanduče, oglasna tabla)
+  u70_l4: {
+    introTr:
+      'Toranj kayan a alır: sa tornja, na tornju. Graditi düzenli bir -iti fiilidir: gradim, grade. Srušiti bitmiş eylemdir: Žele da sruše zgradu.',
+    introEn:
+      'Toranj has a fleeting a: sa tornja, na tornju. Graditi is a regular -iti verb: gradim, grade. Srušiti is a completed action: Žele da sruše zgradu.',
+    examples: [
+      { serbian: 'Grad gradi most.', turkish: 'Şehir bir köprü inşa ediyor.', english: 'The city is building a bridge.' },
+      { serbian: 'Dizalica je visoka.', turkish: 'Vinç yüksek.', english: 'The crane is tall.' },
+      { serbian: 'Gde je poštansko sanduče?', turkish: 'Posta kutusu nerede?', english: 'Where is the postbox?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Šta je ovo gradilište?', turkish: 'Bu şantiye ne?', english: 'What is this building site?' },
+      { ...MARKO, serbian: 'Grade soliter.', turkish: 'Yüksek bir apartman yapıyorlar.', english: 'They are building a tower block.' },
+      { ...ANA, serbian: 'A stara kuća?', turkish: 'Peki eski ev?', english: 'And the old house?' },
+      { ...MARKO, serbian: 'Žele da je sruše.', turkish: 'Onu yıkmak istiyorlar.', english: 'They want to knock it down.' },
+      { ...ANA, serbian: 'Šteta!', turkish: 'Yazık!', english: 'What a pity!' },
+    ],
+  },
+  // u70: Belediye hizmetleri (city2: kanalizacija, vodovod, bandera, ulična rasveta, osvetljen, hidrant, kontejner, komunalni, gradonačelnik, vatrogasna stanica)
+  u70_l5: {
+    introTr:
+      'Gradonačelnik canlıdır: Pitam gradonačelnika. Osvetljen fiilden yapılmış sıfattır: osvetljena ulica. Komunalni belediye hizmetlerini anlatır: komunalna policija (zabıta).',
+    introEn:
+      'Gradonačelnik is animate: Pitam gradonačelnika. Osvetljen is an adjective made from a verb: osvetljena ulica. Komunalni describes municipal services: komunalna policija (the municipal wardens).',
+    examples: [
+      { serbian: 'Ulica je dobro osvetljena.', turkish: 'Sokak iyi aydınlatılmış.', english: 'The street is well lit.' },
+      { serbian: 'Kontejner je pun.', turkish: 'Konteyner dolu.', english: 'The skip is full.' },
+      { serbian: 'Gradonačelnik je otvorio most.', turkish: 'Belediye başkanı köprüyü açtı.', english: 'The mayor opened the bridge.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, nema vode!', turkish: 'Ana, su yok!', english: 'Ana, there is no water!' },
+      { ...ANA, serbian: 'Vodovod je star.', turkish: 'Su şebekesi eski.', english: 'The water mains are old.' },
+      { ...MARKO, serbian: 'A ulična rasveta ne radi.', turkish: 'Sokak lambaları da çalışmıyor.', english: 'And the street lights are not working.' },
+      { ...ANA, serbian: 'Pišem gradonačelniku!', turkish: 'Belediye başkanına yazıyorum!', english: 'I am writing to the mayor!' },
+      { ...MARKO, serbian: 'Svaka čast!', turkish: 'Helal olsun!', english: 'Well done!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

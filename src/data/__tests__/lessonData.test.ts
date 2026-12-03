@@ -30,9 +30,9 @@ describe('müfredat', () => {
     expect(mismatched).toEqual([]);
   });
 
-  it('69 ünite ve 422 ders içerir', () => {
-    expect(UNITS).toHaveLength(69);
-    expect(ALL_LESSONS).toHaveLength(422);
+  it('70 ünite ve 428 ders içerir', () => {
+    expect(UNITS).toHaveLength(70);
+    expect(ALL_LESSONS).toHaveLength(428);
   });
 
   it('ders id\'leri benzersizdir', () => {
@@ -71,8 +71,8 @@ describe('müfredat', () => {
       expect(uncovered).toEqual([]);
     });
 
-    it('kelime listesi 2720 kelime (A1 1653 + A2 1067)', () => {
-      expect(INITIAL_VOCABULARY).toHaveLength(2720);
+    it('kelime listesi 2770 kelime (A1 1653 + A2 1117)', () => {
+      expect(INITIAL_VOCABULARY).toHaveLength(2770);
     });
 
     it('aynı kelime iki kez eklenmez (yazılış + anlam); eşsesliler ayrı anlamla ayrı kimlik alır', () => {
@@ -140,9 +140,9 @@ describe('müfredat', () => {
       // u34 (çoğul) sonradan eklendi ve u33'ün ARDINDA: önüne konsaydı u33'ü
       // bitirmiş kullanıcıda u33 yeniden kilitlenirdi.
       // u35 (çoğulda hâller) ve u36 (çoğulda sıfat) da aynı nedenle sonda;
-      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de; 25 Kasım'da resmî işler u44, 26 Kasım'da duygular u45, yol tarifi u46 ve gün düzeni u47; 27 Kasım'da A2'nin ilk ünitesi iş hayatı u48; 28 Kasım'da okul ve üniversite u49, medya u50, ilişkiler u51, spor u52 ve çevre u53; 29 Kasım'da bayram ve gelenek u54, fiil görünüşü u55, hareket fiilleri u56, soyut kavramlar u57 ve derece / sıklık zarfları u58; 2300 planının ilk partisi yemek pişirme u59, ikinci partisi alışveriş 2 u60, üçüncü partisi internet ve telefon u61, dördüncü partisi kültür ve sanat u62, beşinci partisi sağlık 2 u63, altıncı ve son partisi seyahat 2 u64; 2 Aralık'ta insan vücudu u65; 3 Aralık'ta duygular ve karakter 2 u66, ev işleri u67, iş arama u68 ve resmî işler 2 u69.
-      expect(UNITS.map((unit) => unit.id).slice(-37)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48', 'u49', 'u50', 'u51', 'u52', 'u53', 'u54', 'u55', 'u56', 'u57', 'u58', 'u59', 'u60', 'u61', 'u62', 'u63', 'u64', 'u65', 'u66', 'u67', 'u68', 'u69']);
-      const last = UNITS[UNITS.length - 37];
+      // 23 Kasım'daki kelime üniteleri u37-u42 ve hâllerde sıfat ünitesi u43 de; 25 Kasım'da resmî işler u44, 26 Kasım'da duygular u45, yol tarifi u46 ve gün düzeni u47; 27 Kasım'da A2'nin ilk ünitesi iş hayatı u48; 28 Kasım'da okul ve üniversite u49, medya u50, ilişkiler u51, spor u52 ve çevre u53; 29 Kasım'da bayram ve gelenek u54, fiil görünüşü u55, hareket fiilleri u56, soyut kavramlar u57 ve derece / sıklık zarfları u58; 2300 planının ilk partisi yemek pişirme u59, ikinci partisi alışveriş 2 u60, üçüncü partisi internet ve telefon u61, dördüncü partisi kültür ve sanat u62, beşinci partisi sağlık 2 u63, altıncı ve son partisi seyahat 2 u64; 2 Aralık'ta insan vücudu u65; 3 Aralık'ta duygular ve karakter 2 u66, ev işleri u67, iş arama u68, resmî işler 2 u69 ve şehir altyapısı u70.
+      expect(UNITS.map((unit) => unit.id).slice(-38)).toEqual(['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48', 'u49', 'u50', 'u51', 'u52', 'u53', 'u54', 'u55', 'u56', 'u57', 'u58', 'u59', 'u60', 'u61', 'u62', 'u63', 'u64', 'u65', 'u66', 'u67', 'u68', 'u69', 'u70']);
+      const last = UNITS[UNITS.length - 38];
       expect(last.lessons.map((l) => l.id)).toEqual([
         'u33_rp_cafe',
         'u33_rp_market',
@@ -191,7 +191,7 @@ describe('müfredat', () => {
 
   describe('sıralama', () => {
     it('ünite sırası 1\'den başlayıp artar', () => {
-      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 69 }, (_, index) => index + 1));
+      expect(UNITS.map((u) => u.order)).toEqual(Array.from({ length: 70 }, (_, index) => index + 1));
     });
 
     it('her ünitede ders sırası 1\'den başlayıp artar', () => {

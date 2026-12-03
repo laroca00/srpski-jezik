@@ -380,6 +380,12 @@ const TRUTH: Record<string, string> = {
   officialdom_006: 'apostilom', officialdom_007: 'izjavom', officialdom_008: 'punomoćjem', officialdom_009: 'birokratijom', officialdom_010: 'žalbom',
   officialdom_011: 'katastrom', officialdom_012: 'državljaninom', officialdom_013: 'azilom', officialdom_014: 'carinikom', officialdom_015: 'deklaracijom',
   officialdom_016: 'glasanjem', officialdom_017: 'ovlašćenjem',
+  // 3 Aralık: city2, 70. ünite. Elle yazıldı, kuraldan türetilmedi. tornjem (kayan a + nj yumuşak), obilaznicom, biciklistom.
+  city2_001: 'podvožnjakom', city2_002: 'nadvožnjakom', city2_003: 'pothodnikom', city2_004: 'gradilištem', city2_005: 'ivičnjakom',
+  city2_006: 'kanalizacijom', city2_007: 'vodovodom', city2_008: 'banderom', city2_009: 'obilaznicom', city2_010: 'kontejnerom',
+  city2_011: 'soliterom', city2_012: 'hidrantom', city2_013: 'rupom', city2_014: 'gradonačelnikom', city2_015: 'kolovozom',
+  city2_016: 'igralištem', city2_017: 'šetalištem', city2_018: 'dizalicom', city2_019: 'bagerom', city2_020: 'biciklistom',
+  city2_021: 'tornjem', city2_022: 'ćorsokakom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

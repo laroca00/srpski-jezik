@@ -772,6 +772,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Sıra beklemek, sıra numarası, şahsen, başvuru vermek, belge vermek, beyan, itiraz, bürokrasi; doğum belgesi, kimlik numarası, nüfus müdürlüğü, evlilik cüzdanı, ehliyet, ruhsat, sağlık kartı, geçerlilik süresi; oturma izni, ikamet bildirmek, vatandaş, sığınma, gümrük; onaylı kopya, yeminli tercüman, noter, apostil, vekâletname; bakanlık, vergi dairesi, tapu, oy vermek',
     description_en: 'Queuing, queue numbers, in person, submitting and issuing, statements, appeals, bureaucracy; birth certificates, ID numbers, registry offices, marriage certificates, driving licences, vehicle papers, health cards, validity; residence permits, registering an address, citizens, asylum, customs; certified copies, sworn translators, notaries, apostilles, power of attorney; ministries, the tax office, the land registry, voting',
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, beşinci parti): şehir altyapısı. semafor, trotoar, raskrsnica, pešački prelaz, most, tunel… city ve directions'ta zaten var.
+    id: 'city2',
+    name_sr: 'Grad i Infrastruktura',
+    name_tr: 'Şehir Altyapısı',
+    name_en: 'City Infrastructure',
+    icon: 'construct-outline',
+    color: '#55636E',
+    wordCount: 50,
+    description_tr: 'Dönel kavşak, çevre yolu, çıkmaz sokak, tek yönlü yol, trafik işareti, yol çalışması, kaldırım kenarı, çukur; alt geçit, üst geçit, otoyol gişesi, park yeri, fren yapmak, korna çalmak; bisiklet yolu, yaya bölgesi, oyun parkı, otogar, gar, toplu taşıma; şantiye, vinç, kepçe, kule, inşa etmek, yıkmak; kanalizasyon, su şebekesi, sokak aydınlatması, yangın musluğu, belediye başkanı',
+    description_en: 'Roundabouts, ring roads, dead ends, one-way streets, road signs, roadworks, kerbs, potholes; underpasses, flyovers, toll booths, parking spaces, to brake, to honk; cycle lanes, pedestrian zones, playgrounds, bus and railway stations, public transport; building sites, cranes, diggers, towers, to build, to demolish; sewerage, water mains, street lighting, fire hydrants, the mayor',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

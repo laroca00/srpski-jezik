@@ -424,6 +424,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   officialdom_006: 'apostil', officialdom_007: 'izjavu', officialdom_008: 'punomoćje', officialdom_009: 'birokratiju', officialdom_010: 'žalbu',
   officialdom_011: 'katastar', officialdom_012: 'državljanina', officialdom_013: 'azil', officialdom_014: 'carinika', officialdom_015: 'deklaraciju',
   officialdom_016: 'glasanje', officialdom_017: 'ovlašćenje',
+  // 3 Aralık: city2, 70. ünite. Elle yazıldı, kuraldan türetilmedi. gradonačelnika (canlı), biciklistu (-a ile eril); toranj cansız, değişmez.
+  city2_001: 'podvožnjak', city2_002: 'nadvožnjak', city2_003: 'pothodnik', city2_004: 'gradilište', city2_005: 'ivičnjak',
+  city2_006: 'kanalizaciju', city2_007: 'vodovod', city2_008: 'banderu', city2_009: 'obilaznicu', city2_010: 'kontejner',
+  city2_011: 'soliter', city2_012: 'hidrant', city2_013: 'rupu', city2_014: 'gradonačelnika', city2_015: 'kolovoz',
+  city2_016: 'igralište', city2_017: 'šetalište', city2_018: 'dizalicu', city2_019: 'bager', city2_020: 'biciklistu',
+  city2_021: 'toranj', city2_022: 'ćorsokak',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

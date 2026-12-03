@@ -217,6 +217,12 @@ const NOUN_IDS_IN_JOBSEARCH = new Set(Array.from({ length: 18 }, (_, index) => `
  */
 const NOUN_IDS_IN_OFFICIALDOM = new Set(Array.from({ length: 17 }, (_, index) => `officialdom_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * city2 (şehir altyapısı, 3 Aralık): 22 isim (city2_001-022), 7 fiil, 5 sıfat.
+ * Öbekler (Kružni tok, Parking mesto, Gradski prevoz…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_CITY2 = new Set(Array.from({ length: 22 }, (_, index) => `city2_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -560,6 +566,11 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika iskrenost, bez iskrenosti.',
     noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika iskrenost, bez iskrenosti.',
   },
+  city2_020: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: -ista isimleri hep böyledir (turista, sportista gibi): biciklistu, biciklisti, biciklistom; sıfat eril: brz biciklista.',
+    noteEn: 'Ends in -a but is MASCULINE: nouns in -ista are all like this (turista, sportista): biciklistu, biciklisti, biciklistom; the adjective is masculine: brz biciklista.',
+  },
   jobsearch_010: {
     gender: 'f',
     noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika nezaposlenost, stopa nezaposlenosti.',
@@ -646,6 +657,8 @@ const ANIMATE_IDS = new Set([
   'jobsearch_005',
   // notar, državljanin, carinik: Idem kod notara, Pitam carinika.
   ...['005', '012', '014'].map((n) => `officialdom_${n}`),
+  // gradonačelnik: Pitam gradonačelnika. biciklista -a ile eril, akuzatifi kuraldan (biciklistu).
+  'city2_014',
 ]);
 
 /**
@@ -805,6 +818,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   travel2_026: 'boravku', // kayan a: boravak → boravka (30 Kasım)
   travel2_027: 'turizmu', // kayan a: turizam → turizma
   officialdom_011: 'katastru', // kayan a: katastar → katastra (3 Aralık)
+  city2_021: 'tornju', // kayan a: toranj → tornja (3 Aralık)
   body2_010: 'potiljku', // kayan a: potiljak → potiljka (2 Aralık)
   body2_012: 'laktu', // kayan a: lakat → lakta
   body2_016: 'noktu', // kayan a: nokat → nokta
@@ -908,6 +922,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   travel2_026: 'boravka', // kayan a (30 Kasım): tokom boravka
   travel2_027: 'turizma', // kayan a: razvoj turizma
   officialdom_011: 'katastra', // kayan a (3 Aralık): izvod iz katastra
+  city2_021: 'tornja', // kayan a: sa tornja
   body2_010: 'potiljka', // kayan a (2 Aralık): udarac u predelu potiljka
   body2_012: 'lakta', // kayan a: bol od lakta
   body2_016: 'nokta', // kayan a: bez nokta
@@ -1020,6 +1035,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   travel2_026: 'boravkom', // kayan a (30 Kasım)
   travel2_027: 'turizmom', // kayan a
   officialdom_011: 'katastrom', // kayan a (3 Aralık)
+  city2_021: 'tornjem', // kayan a, nj yumuşak: -em
   body2_010: 'potiljkom', // kayan a (2 Aralık)
   body2_012: 'laktom', // kayan a
   body2_016: 'noktom', // kayan a
@@ -1062,6 +1078,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_CHORES.has(wordId) ||
     NOUN_IDS_IN_JOBSEARCH.has(wordId) ||
     NOUN_IDS_IN_OFFICIALDOM.has(wordId) ||
+    NOUN_IDS_IN_CITY2.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

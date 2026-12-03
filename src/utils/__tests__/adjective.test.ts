@@ -341,6 +341,12 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   officialdom_031: ['punoletan', 'punoletna', 'punoletno'],
   officialdom_032: ['nadležan', 'nadležna', 'nadležno'],
   officialdom_033: ['strani', 'strana', 'strano'],
+  // 3 Aralık: city2 (elle). neravna (kayan a); zakrčena, osvetljena (-en düz); komunalna, stambena (-i).
+  city2_030: ['komunalni', 'komunalna', 'komunalno'],
+  city2_031: ['zakrčen', 'zakrčena', 'zakrčeno'],
+  city2_032: ['osvetljen', 'osvetljena', 'osvetljeno'],
+  city2_033: ['neravan', 'neravna', 'neravno'],
+  city2_034: ['stambeni', 'stambena', 'stambeno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

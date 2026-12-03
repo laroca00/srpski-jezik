@@ -385,6 +385,12 @@ const TRUTH: Record<string, string> = {
   officialdom_006: 'apostilu', officialdom_007: 'izjavi', officialdom_008: 'punomoćju', officialdom_009: 'birokratiji', officialdom_010: 'žalbi',
   officialdom_011: 'katastru', officialdom_012: 'državljaninu', officialdom_013: 'azilu', officialdom_014: 'cariniku', officialdom_015: 'deklaraciji',
   officialdom_016: 'glasanju', officialdom_017: 'ovlašćenju',
+  // 3 Aralık: city2, 70. ünite. Elle yazıldı, kuraldan türetilmedi. tornju (kayan a), obilaznici, dizalici.
+  city2_001: 'podvožnjaku', city2_002: 'nadvožnjaku', city2_003: 'pothodniku', city2_004: 'gradilištu', city2_005: 'ivičnjaku',
+  city2_006: 'kanalizaciji', city2_007: 'vodovodu', city2_008: 'banderi', city2_009: 'obilaznici', city2_010: 'kontejneru',
+  city2_011: 'soliteru', city2_012: 'hidrantu', city2_013: 'rupi', city2_014: 'gradonačelniku', city2_015: 'kolovozu',
+  city2_016: 'igralištu', city2_017: 'šetalištu', city2_018: 'dizalici', city2_019: 'bageru', city2_020: 'biciklisti',
+  city2_021: 'tornju', city2_022: 'ćorsokaku',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

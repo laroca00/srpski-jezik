@@ -84,6 +84,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Iskusan: 'iskusni', Pouzdan: 'pouzdani', Kvalifikovan: 'kvalifikovani', Fleksibilan: 'fleksibilni', Motivisan: 'motivisani', Organizovan: 'organizovani', Kreativan: 'kreativni', Komunikativan: 'komunikativni',
   // 3 Aralık: officialdom.
   Nevažeći: 'nevažeći', Overen: 'overeni', Istekao: 'istekli', Nepotpun: 'nepotpuni', Birokratski: 'birokratski', Punoletan: 'punoletni', Nadležan: 'nadležni', Strani: 'strani',
+  // 3 Aralık: city2.
+  Komunalni: 'komunalni', Zakrčen: 'zakrčeni', Osvetljen: 'osvetljeni', Neravan: 'neravni', Stambeni: 'stambeni',
 };
 
 /**

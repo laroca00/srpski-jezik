@@ -229,6 +229,12 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   officialdom_030: ['life_043', 'abstract_027', 'errands_059', 'errands_033'], // Birokratski: birokratski problem / sistem / zakon, birokratsko pravilo
   officialdom_032: ['errands_013', 'errands_014', 'errands_058', 'errands_001', 'errands_025'], // Nadležan: nadležan službenik / sud, nadležna službenica / opština / policija
   officialdom_033: ['officialdom_012', 'countries_017', 'freetime_004', 'travel2_019', 'schoolwork_034'], // Strani: strani državljanin / jezik / film, strana valuta / firma
+  // 3 Aralık: city2. Yol ve yapı sıfatları elle seçilmiş yerlerle.
+  city2_030: ['life_043', 'errands_025', 'errands_016'], // Komunalni: komunalni problem, komunalna policija / taksa
+  city2_031: ['travel_009', 'city_018', 'city_006', 'city_016', 'directions_016'], // Zakrčen: zakrčena ulica, zakrčen put / most / ulaz / prolaz
+  city2_032: ['travel_009', 'city_007', 'places_006', 'city_006'], // Osvetljen: osvetljena ulica, osvetljen trg / park / most
+  city2_033: ['city_018', 'city_015', 'travel_009', 'furniture_017'], // Neravan: neravan put / trotoar / pod, neravna ulica
+  city2_034: ['city_008', 'directions_012', 'errands_015'], // Stambeni: stambena zgrada, stambeno naselje, stambeni kredit
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -948,6 +954,12 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   officialdom_031: { kind: 'person' }, // Punoletan
   officialdom_032: { kind: 'thing' }, // Nadležan
   officialdom_033: { kind: 'thing' }, // Strani
+  // 3 Aralık: city2. Hepsi kuraldan: neravna (kayan a), zakrčena / osvetljena (-en düz), komunalna / stambena (-i).
+  city2_030: { kind: 'thing' }, // Komunalni
+  city2_031: { kind: 'thing' }, // Zakrčen
+  city2_032: { kind: 'thing' }, // Osvetljen
+  city2_033: { kind: 'thing' }, // Neravan
+  city2_034: { kind: 'thing' }, // Stambeni
 };
 
 export function isAdjective(wordId: string): boolean {

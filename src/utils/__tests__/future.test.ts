@@ -123,6 +123,8 @@ const FUSED_JA: Record<string, string> = {
   Zaposliti: 'zaposliću', Prihvatiti: 'prihvatiću', Odbiti: 'odbiću', Ponuditi: 'ponudiću', 'Penzionisati se': 'penzionisaću se', Štrajkovati: 'štrajkovaću', Zahtevati: 'zahtevaću', Unaprediti: 'unaprediću', 'Prekvalifikovati se': 'prekvalifikovaću se',
   // 3 Aralık: officialdom. podneti → podneću (poneti gibi); isteći -ći fiili, ayrı yazılır: isteći ću.
   Podneti: 'podneću', Izdati: 'izdaću', Važiti: 'važiću', Isteći: 'isteći ću', Obnoviti: 'obnoviću', 'Žaliti se': 'žaliću se', Ovlastiti: 'ovlastiću', Glasati: 'glasaću',
+  // 3 Aralık: city2. Hepsi kaynaşık.
+  Parkirati: 'parkiraću', Srušiti: 'srušiću', Asfaltirati: 'asfaltiraću', Preusmeriti: 'preusmeriću', Graditi: 'gradiću', Kočiti: 'kočiću', Trubiti: 'trubiću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

@@ -530,6 +530,14 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   officialdom_023: { mSg: 'žalio se', fSg: 'žalila se' },
   officialdom_024: { mSg: 'ovlastio', fSg: 'ovlastila' },
   officialdom_025: { mSg: 'glasao', fSg: 'glasala' },
+  // 3 Aralık: city2 fiilleri (elle). Hepsi düzenli: -ao / -io.
+  city2_023: { mSg: 'parkirao', fSg: 'parkirala' },
+  city2_024: { mSg: 'srušio', fSg: 'srušila' },
+  city2_025: { mSg: 'asfaltirao', fSg: 'asfaltirala' },
+  city2_026: { mSg: 'preusmerio', fSg: 'preusmerila' },
+  city2_027: { mSg: 'gradio', fSg: 'gradila' },
+  city2_028: { mSg: 'kočio', fSg: 'kočila' },
+  city2_029: { mSg: 'trubio', fSg: 'trubila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
