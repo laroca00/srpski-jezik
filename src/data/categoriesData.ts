@@ -820,6 +820,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Akrabalar, amca ve dayı yengesi, erkek yeğen, kız kuzen, büyük büyükanne ve büyükbaba; karının ve kocanın ailesi, balayı, yeni evliler; üvey kardeşler, üvey baba, vaftiz annesi, vaftiz, hamilelik, evlat edinmek; erkek ve kız çocuk, ikiz, yaşlı adam ve kadın, doğmak, büyümek, yaşlanmak, yaşça büyük ve küçük; ölüm, cenaze, mezarlık, başsağlığı, soy ağacı',
     description_en: "Relatives, aunts by marriage, nephews, female cousins, great-grandparents; the wife's and husband's family, honeymoon, newlyweds; half-siblings, stepfather, godmother, christening, pregnancy, adoption; boys and girls, twins, old men and women, being born, growing up, growing old, older and younger; death, funerals, cemeteries, condolences, the family tree",
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, dokuzuncu parti): ev aletleri ve tamir. šrafciger, čekić, ekser, šraf, lepak, sijalica, utičnica, majstor, kvar, popraviti… technology, household ve furniture'da zaten var.
+    id: 'home2',
+    name_sr: 'Popravke u Kući',
+    name_tr: 'Ev Aletleri ve Tamir',
+    name_en: 'Tools and Home Repairs',
+    icon: 'hammer-outline',
+    color: '#5E6650',
+    wordCount: 50,
+    description_tr: 'Matkap, testere, boya rulosu, su terazisi, matkap ucu, dübel, delmek, vidalamak, çivi çakmak, İngiliz anahtarı, alet kutusu; batarya, vana, tesisatçı, oluk, damlatmak, gevşetip sökmek, su geçirmez, gevşek; sigorta, tel, elektrikçi, monte etmek, elektrikli, metal, uzatma kablosu, kısa devre, bozuk; badana, alçı, silikon, çatlak, rutubet, badanacı, boya, yapıştırmak, zımpara; marangoz, fayansçı, tuğla, sıva harcı, yalıtım, parçalarına ayırmak, birleştirmek, tadilat, garanti',
+    description_en: 'Drills, saws, paint rollers, spirit levels, drill bits, wall plugs, drilling, screwing in, hammering in, adjustable spanners, toolboxes; faucets, valves, plumbers, gutters, dripping, unscrewing, waterproof, loose; fuses, wire, electricians, fitting, electric, metal, extension cords, short circuits, broken; whitewash, plaster, silicone, cracks, damp, house painters, paint, gluing, sandpaper; carpenters, tilers, bricks, mortar, insulation, taking apart, assembling, renovating, warranty',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

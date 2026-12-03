@@ -132,7 +132,7 @@ describe('seviye testi — sonuç ekranındaki başlangıç ünitesi', () => {
   });
 
   it('son ünite ya da bilinmeyen ünite: başlangıç yok', () => {
-    expect(placementStartUnitId('u73', ids)).toBeNull();
+    expect(placementStartUnitId('u74', ids)).toBeNull();
     expect(placementStartUnitId('u999', ids)).toBeNull();
     expect(placementStartUnitId(null, [])).toBeNull();
   });

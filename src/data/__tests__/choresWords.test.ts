@@ -29,10 +29,10 @@ const ALREADY_THERE = [
 
 /**
  * Alınmayanlar: fleka (mrlja ile eşanlamlı), usisati ve obrisati (usisavati / brisati ile görünüş çifti, çeviri aynı), srediti ve
- * pospremiti (spremati ile "toplamak"), namestiti krevet (nameštati "yatağı toplamak" zaten var), slavina (home2 partisine), grablje
+ * pospremiti (spremati ile "toplamak"), namestiti krevet (nameštati "yatağı toplamak" zaten var), grablje
  * (çoğul-only), slagati ("yalan söylemek" anlamı da var; yerine složiti).
  */
-const DROPPED = ['fleka', 'usisati', 'obrisati', 'srediti', 'pospremiti', 'namestiti krevet', 'slavina', 'grablje', 'slagati'];
+const DROPPED = ['fleka', 'usisati', 'obrisati', 'srediti', 'pospremiti', 'namestiti krevet', 'grablje', 'slagati'];
 
 const byCategory = INITIAL_VOCABULARY.filter((word) => word.category === 'chores');
 const bySerbian = (serbian: string) => INITIAL_VOCABULARY.filter((word) => word.serbian.toLowerCase() === serbian);

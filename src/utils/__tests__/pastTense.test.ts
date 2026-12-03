@@ -565,6 +565,17 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   family2_035: { mSg: 'ostario', fSg: 'ostarila' },
   family2_036: { mSg: 'umro', fSg: 'umrla' },
   family2_037: { mSg: 'sahranio', fSg: 'sahranila' },
+  // 3 Aralık: home2 fiilleri (elle). Hepsi kuraldan; odvrnuti → odvrnuo (-nuti mastardan).
+  home2_026: { mSg: 'bušio', fSg: 'bušila' },
+  home2_027: { mSg: 'curio', fSg: 'curila' },
+  home2_028: { mSg: 'zalepio', fSg: 'zalepila' },
+  home2_029: { mSg: 'zašrafio', fSg: 'zašrafila' },
+  home2_030: { mSg: 'odvrnuo', fSg: 'odvrnula' },
+  home2_031: { mSg: 'rastavio', fSg: 'rastavila' },
+  home2_032: { mSg: 'montirao', fSg: 'montirala' },
+  home2_033: { mSg: 'sastavio', fSg: 'sastavila' },
+  home2_034: { mSg: 'zakucao', fSg: 'zakucala' },
+  home2_035: { mSg: 'renovirao', fSg: 'renovirala' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));

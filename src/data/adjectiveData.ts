@@ -252,6 +252,12 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   hobbies_041: ['freetime_007', 'freetime_004', 'freetime_020', 'culture_002'], // Zabavan: zabavna igra / žurka / predstava, zabavan film
   // 3 Aralık: family2. Porodični yalnızca ailenin olabileceği şeylerle (porodična kuća / firma, porodični ručak / praznik).
   family2_038: ['objects_001', 'kitchen_039', 'freetime_014', 'life_001', 'schoolwork_034'], // Porodični: porodična kuća / fotografija / firma, porodični ručak / praznik
+  // 3 Aralık: home2. Elle: pokvaren cihazlar, labav bağlantı parçaları, su geçirmez malzeme ve eşya, električni aletler, metalni eşyalar.
+  home2_036: ['objects_020', 'objects_004', 'home_009', 'home2_001', 'home2_007'], // Pokvaren: pokvaren frižider / telefon / lift, pokvarena bušilica / slavina
+  home2_037: ['household_055', 'furniture_025', 'technology_048', 'home2_024'], // Labav: labav šraf / ekser / tipl, labava kvaka
+  home2_038: ['home2_022', 'home2_013', 'objects_004', 'body_015'], // Vodootporan: vodootporna farba / jakna, vodootporan silikon / telefon
+  home2_039: ['home2_001', 'home2_002', 'home_018', 'household_007'], // Električni: električna bušilica / testera, električni šporet / bojler
+  home2_040: ['kitchen_007', 'objects_007', 'objects_006'], // Metalni: metalna kutija / stolica, metalni sto
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -1005,6 +1011,12 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   family2_040: { kind: 'person' }, // Stariji
   family2_041: { kind: 'person' }, // Mlađi
   family2_042: { kind: 'person' }, // Pokojni
+  // 3 Aralık: home2. Hepsi kuraldan: pokvaren -en (kayan a yok), vodootporan kayan a (vodootporna), labav düz; električni, metalni belirli -i.
+  home2_036: { kind: 'thing' }, // Pokvaren
+  home2_037: { kind: 'thing' }, // Labav
+  home2_038: { kind: 'thing' }, // Vodootporan
+  home2_039: { kind: 'thing' }, // Električni
+  home2_040: { kind: 'thing' }, // Metalni
 };
 
 export function isAdjective(wordId: string): boolean {

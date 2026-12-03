@@ -450,6 +450,12 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   family2_016: 'očuha', family2_017: 'kumu', family2_018: 'krštenje', family2_019: 'trudnoću', family2_020: 'dečaka',
   family2_021: 'devojčicu', family2_022: 'blizanca', family2_023: 'starca', family2_024: 'staricu', family2_025: 'smrt',
   family2_026: 'sahranu', family2_027: 'groblje',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: električara, vodoinstalatera, molera, stolara, keramičara; valjak cansız (yalınla aynı).
+  home2_001: 'bušilicu', home2_002: 'testeru', home2_003: 'valjak', home2_004: 'libelu', home2_005: 'burgiju',
+  home2_006: 'osigurač', home2_007: 'slavinu', home2_008: 'žicu', home2_009: 'električara', home2_010: 'vodoinstalatera',
+  home2_011: 'kreč', home2_012: 'gips', home2_013: 'silikon', home2_014: 'pukotinu', home2_015: 'vlagu',
+  home2_016: 'molera', home2_017: 'stolara', home2_018: 'keramičara', home2_019: 'ciglu', home2_020: 'malter',
+  home2_021: 'izolaciju', home2_022: 'farbu', home2_023: 'ventil', home2_024: 'tipl', home2_025: 'oluk',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

@@ -406,6 +406,12 @@ const TRUTH: Record<string, string> = {
   family2_016: 'očuhom', family2_017: 'kumom', family2_018: 'krštenjem', family2_019: 'trudnoćom', family2_020: 'dečakom',
   family2_021: 'devojčicom', family2_022: 'blizancem', family2_023: 'starcem', family2_024: 'staricom', family2_025: 'smrću',
   family2_026: 'sahranom', family2_027: 'grobljem',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. valjkom (kayan a), osiguračem ve krečem (č yumuşak → -em), električarom (-ar → -om).
+  home2_001: 'bušilicom', home2_002: 'testerom', home2_003: 'valjkom', home2_004: 'libelom', home2_005: 'burgijom',
+  home2_006: 'osiguračem', home2_007: 'slavinom', home2_008: 'žicom', home2_009: 'električarom', home2_010: 'vodoinstalaterom',
+  home2_011: 'krečem', home2_012: 'gipsom', home2_013: 'silikonom', home2_014: 'pukotinom', home2_015: 'vlagom',
+  home2_016: 'molerom', home2_017: 'stolarom', home2_018: 'keramičarom', home2_019: 'ciglom', home2_020: 'malterom',
+  home2_021: 'izolacijom', home2_022: 'farbom', home2_023: 'ventilom', home2_024: 'tiplom', home2_025: 'olukom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

@@ -131,6 +131,8 @@ const FUSED_JA: Record<string, string> = {
   'Kartati se': 'kartaću se', Plesti: 'plešću', Heklati: 'heklaću', Šiti: 'šiću', Pecati: 'pecaću', Jahati: 'jahaću', Roniti: 'roniću', Gajiti: 'gajiću', 'Učlaniti se': 'učlaniću se', 'Opustiti se': 'opustiću se',
   // 3 Aralık: family2. odrasti → odrašću (rasti → rašću gibi, *odrasću); umreti kuraldan: umreću.
   Ličiti: 'ličiću', 'Udati se': 'udaću se', 'Oženiti se': 'oženiću se', Krstiti: 'krstiću', Usvojiti: 'usvojiću', 'Roditi se': 'rodiću se', Odrasti: 'odrašću', Ostariti: 'ostariću', Umreti: 'umreću', Sahraniti: 'sahraniću',
+  // 3 Aralık: home2. Hepsi kuraldan (-ti düşer, -ću): odvrnuću, renoviraću.
+  Bušiti: 'bušiću', Curiti: 'curiću', Zalepiti: 'zalepiću', Zašrafiti: 'zašrafiću', Odvrnuti: 'odvrnuću', Rastaviti: 'rastaviću', Montirati: 'montiraću', Sastaviti: 'sastaviću', Zakucati: 'zakucaću', Renovirati: 'renoviraću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

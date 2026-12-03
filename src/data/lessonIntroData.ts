@@ -6080,6 +6080,97 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'I ja idem.', turkish: 'Ben de geliyorum.', english: 'I am coming too.' },
     ],
   },
+  // u74: Aletler (home2: bušilica, testera, libela, burgija, tipl, bušiti, zašrafiti, zakucati, francuski ključ, kutija za alat)
+  u74_l1: {
+    introTr:
+      'Bušiti (delmek), zašrafiti (vidalamak) ve zakucati (çivi çakmak) düzenli çekilir: bušim, buše; zakucam, zakucaju. Alet instrumentalde söylenir: bušim bušilicom, sečem testerom. Tipl, vida duvarda tutsun diye deliğe konan dübeldir.',
+    introEn:
+      'Bušiti (to drill), zašrafiti (to screw in) and zakucati (to hammer in) are regular: bušim, buše; zakucam, zakucaju. The tool goes in the instrumental: bušim bušilicom, sečem testerom. A tipl is the wall plug that goes into the hole so the screw holds.',
+    examples: [
+      { serbian: 'Bušim zid bušilicom.', turkish: 'Duvarı matkapla deliyorum.', english: 'I am drilling the wall with a drill.' },
+      { serbian: 'Kutija za alat je u garaži.', turkish: 'Alet kutusu garajda.', english: 'The toolbox is in the garage.' },
+      { serbian: 'Zakucam ekser čekićem.', turkish: 'Çiviyi çekiçle çakarım.', english: 'I hammer in the nail with a hammer.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je bušilica?', turkish: 'Ana, matkap nerede?', english: 'Ana, where is the drill?' },
+      { ...ANA, serbian: 'U kutiji za alat.', turkish: 'Alet kutusunda.', english: 'In the toolbox.' },
+      { ...MARKO, serbian: 'A burgija?', turkish: 'Ya matkap ucu?', english: 'And the drill bit?' },
+      { ...ANA, serbian: 'I burgija je tamo. Šta radiš?', turkish: 'Matkap ucu da orada. Ne yapıyorsun?', english: 'The drill bit is there too. What are you doing?' },
+      { ...MARKO, serbian: 'Bušim zid za policu.', turkish: 'Raf için duvarı deliyorum.', english: 'I am drilling the wall for a shelf.' },
+    ],
+  },
+  // u74: Su tesisatı (home2: slavina, ventil, vodoinstalater, oluk, curiti, odvrnuti, vodootporan, labav, slavina curi, zvati majstora)
+  u74_l2: {
+    introTr:
+      'Curiti (damlatmak, sızdırmak) çoğunlukla üçüncü kişide kullanılır: slavina curi, slavine cure. Labav (gevşek) ve vodootporan (su geçirmez) sıfattır, isme uyar: labav šraf, labava kvaka; vodootporna farba (kayan a: vodootporan → vodootporna). Vodoinstalater canlıdır: Zovemo vodoinstalatera.',
+    introEn:
+      'Curiti (to drip, to leak) is mostly used in the third person: slavina curi, slavine cure. Labav (loose) and vodootporan (waterproof) are adjectives and agree with the noun: labav šraf, labava kvaka; vodootporna farba (fleeting a: vodootporan → vodootporna). Vodoinstalater is animate: Zovemo vodoinstalatera.',
+    examples: [
+      { serbian: 'Slavina curi.', turkish: 'Batarya damlatıyor.', english: 'The faucet is dripping.' },
+      { serbian: 'Ventil je labav.', turkish: 'Vana gevşek.', english: 'The valve is loose.' },
+      { serbian: 'Zovemo vodoinstalatera.', turkish: 'Tesisatçı çağırıyoruz.', english: 'We are calling a plumber.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, slavina curi!', turkish: 'Marko, batarya damlatıyor!', english: 'Marko, the faucet is dripping!' },
+      { ...MARKO, serbian: 'I ventil je labav.', turkish: 'Vana da gevşek.', english: 'And the valve is loose.' },
+      { ...ANA, serbian: 'Zovemo vodoinstalatera?', turkish: 'Tesisatçı çağıralım mı?', english: 'Shall we call a plumber?' },
+      { ...MARKO, serbian: 'Da, zovem sada.', turkish: 'Evet, şimdi arıyorum.', english: 'Yes, I am calling him now.' },
+    ],
+  },
+  // u74: Elektrik (home2: osigurač, žica, električar, montirati, električni, metalni, pokvaren, produžni kabl, nestalo je struje, kratak spoj)
+  u74_l3: {
+    introTr:
+      '"Nestalo je struje" elektrik kesildi demektir; struja burada genitivdedir (struje), "nema struje" gibi. Pokvaren (bozuk) isme uyar: pokvaren lift, pokvarena bušilica. Električni ve metalni hep belirli -i biçimiyle söylenir: električni šporet, metalna kutija.',
+    introEn:
+      '"Nestalo je struje" means the power went out; struja is in the genitive here (struje), as in "nema struje". Pokvaren (broken) agrees with the noun: pokvaren lift, pokvarena bušilica. Električni and metalni are always used in the definite -i form: električni šporet, metalna kutija.',
+    examples: [
+      { serbian: 'Nestalo je struje.', turkish: 'Elektrik kesildi.', english: 'The power went out.' },
+      { serbian: 'Lift je pokvaren.', turkish: 'Asansör bozuk.', english: 'The lift is out of order.' },
+      { serbian: 'Imamo električni šporet.', turkish: 'Elektrikli ocağımız var.', english: 'We have an electric cooker.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, nestalo je struje!', turkish: 'Ana, elektrik kesildi!', english: 'Ana, the power went out!' },
+      { ...ANA, serbian: 'Možda je osigurač.', turkish: 'Belki sigortadır.', english: 'Maybe it is the fuse.' },
+      { ...MARKO, serbian: 'Ne, osigurač je dobar.', turkish: 'Hayır, sigorta sağlam.', english: 'No, the fuse is fine.' },
+      { ...ANA, serbian: 'Onda zovemo električara.', turkish: 'O zaman elektrikçi çağırıyoruz.', english: 'Then we are calling an electrician.' },
+    ],
+  },
+  // u74: Duvarlar (home2: valjak, kreč, gips, silikon, pukotina, vlaga, moler, farba, zalepiti, brusni papir)
+  u74_l4: {
+    introTr:
+      'Valjak kayan a alır: valjak, ama farbam valjkom (rulo ile boyuyorum). Farba duvar ve kapı boyasıdır, boja ise renk; vlaga (rutubet) -ga ile biter; lokativde g → z olur: u vlazi. Moler canlıdır: Zovemo molera.',
+    introEn:
+      'Valjak has a fleeting a: valjak, but farbam valjkom (I paint with a roller). Farba is paint for walls and doors, while boja is colour; vlaga (damp) ends in -ga; in the locative g → z: u vlazi. Moler is animate: Zovemo molera.',
+    examples: [
+      { serbian: 'Farbam zid valjkom.', turkish: 'Duvarı rulo ile boyuyorum.', english: 'I am painting the wall with a roller.' },
+      { serbian: 'Na zidu je pukotina.', turkish: 'Duvarda bir çatlak var.', english: 'There is a crack in the wall.' },
+      { serbian: 'U podrumu je vlaga.', turkish: 'Bodrumda rutubet var.', english: 'There is damp in the basement.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, na zidu je pukotina.', turkish: 'Marko, duvarda bir çatlak var.', english: 'Marko, there is a crack in the wall.' },
+      { ...MARKO, serbian: 'Imamo gips.', turkish: 'Alçımız var.', english: 'We have plaster.' },
+      { ...ANA, serbian: 'A farba? Zovemo molera?', turkish: 'Ya boya? Badanacı çağıralım mı?', english: 'And the paint? Shall we call a painter?' },
+      { ...MARKO, serbian: 'Ne, ja farbam valjkom!', turkish: 'Hayır, ben rulo ile boyuyorum!', english: 'No, I am painting with a roller!' },
+    ],
+  },
+  // u74: Tadilat (home2: stolar, keramičar, cigla, malter, izolacija, rastaviti, sastaviti, renovirati, kao nov, pod garancijom)
+  u74_l5: {
+    introTr:
+      'Renovirati -irati fiilidir: renoviram, renoviraju. Sastaviti (birleştirmek) ve rastaviti (parçalarına ayırmak) bitmiş eylemdir; şimdiki zamanda çoğunlukla "da" ile gelir: moramo da rastavimo, hoćeš da sastavimo. Stolar ve keramičar canlıdır (Zovemo stolara); pod garancijom "garanti kapsamında" demektir (instrumental).',
+    introEn:
+      'Renovirati is an -irati verb: renoviram, renoviraju. Sastaviti (to assemble) and rastaviti (to take apart) are perfective; in the present they usually come after "da": moramo da rastavimo, hoćeš da sastavimo. Stolar and keramičar are animate (Zovemo stolara); pod garancijom means "under warranty" (instrumental).',
+    examples: [
+      { serbian: 'Renoviramo kuhinju.', turkish: 'Mutfakta tadilat yapıyoruz.', english: 'We are renovating the kitchen.' },
+      { serbian: 'Kuća je od cigle.', turkish: 'Ev tuğladan.', english: 'The house is made of brick.' },
+      { serbian: 'Zovemo keramičara.', turkish: 'Fayansçı çağırıyoruz.', english: 'We are calling a tiler.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, renovirali smo kuhinju!', turkish: 'Ana, mutfakta tadilat yaptık!', english: 'Ana, we have renovated the kitchen!' },
+      { ...ANA, serbian: 'Lepo! Ko je radio?', turkish: 'Ne güzel! Kim yaptı?', english: 'Lovely! Who did the work?' },
+      { ...MARKO, serbian: 'Stolar i keramičar.', turkish: 'Marangoz ve fayansçı.', english: 'A carpenter and a tiler.' },
+      { ...ANA, serbian: 'Kuhinja je kao nova!', turkish: 'Mutfak yepyeni gibi!', english: 'The kitchen is as good as new!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

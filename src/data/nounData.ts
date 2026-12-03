@@ -241,6 +241,12 @@ const NOUN_IDS_IN_HOBBIES = new Set(Array.from({ length: 27 }, (_, index) => `ho
  */
 const NOUN_IDS_IN_FAMILY2 = new Set(Array.from({ length: 27 }, (_, index) => `family2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * home2 (ev aletleri ve tamir, 3 Aralık): 25 isim (home2_001-025), 10 fiil, 5 sıfat.
+ * Öbekler (Francuski ključ, Kutija za alat, Kratak spoj…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_HOME2 = new Set(Array.from({ length: 25 }, (_, index) => `home2_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -698,6 +704,8 @@ const ANIMATE_IDS = new Set([
   // 3 Aralık (family2): nećak, tast, šurak, dever, polubrat, očuh, dečak, blizanac, starac: Vidim nećaka, Zovem tasta.
   // pradeda -a ile eril (deda gibi), akuzatifi kuraldan (pradedu).
   ...['004', '008', '010', '012', '014', '016', '020', '022', '023'].map((n) => `family2_${n}`),
+  // 3 Aralık (home2): električar, vodoinstalater, moler, stolar, keramičar: Zovemo električara.
+  ...['009', '010', '016', '017', '018'].map((n) => `home2_${n}`),
 ]);
 
 /**
@@ -861,6 +869,7 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   officialdom_011: 'katastru', // kayan a: katastar → katastra (3 Aralık)
   city2_021: 'tornju', // kayan a: toranj → tornja (3 Aralık)
   nature2_012: 'šljunku', // kayan a: šljunak → šljunka (3 Aralık)
+  home2_003: 'valjku', // kayan a: valjak → valjka (3 Aralık)
   nature2_001: 'visoravni', // dişil ünsüz + kayan a: visoravan → visoravni (*visoravani)
   body2_010: 'potiljku', // kayan a: potiljak → potiljka (2 Aralık)
   body2_012: 'laktu', // kayan a: lakat → lakta
@@ -967,6 +976,7 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   officialdom_011: 'katastra', // kayan a (3 Aralık): izvod iz katastra
   city2_021: 'tornja', // kayan a: sa tornja
   nature2_012: 'šljunka', // kayan a: od šljunka
+  home2_003: 'valjka', // kayan a: bez valjka (3 Aralık)
   nature2_001: 'visoravni', // dişil ünsüz + kayan a: sa visoravni
   body2_010: 'potiljka', // kayan a (2 Aralık): udarac u predelu potiljka
   body2_012: 'lakta', // kayan a: bol od lakta
@@ -1082,6 +1092,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   officialdom_011: 'katastrom', // kayan a (3 Aralık)
   city2_021: 'tornjem', // kayan a, nj yumuşak: -em
   nature2_012: 'šljunkom', // kayan a
+  home2_003: 'valjkom', // kayan a: farbam valjkom (3 Aralık)
   nature2_001: 'visoravni', // dişil ünsüz + kayan a (çok heceli dişil: -i)
   body2_010: 'potiljkom', // kayan a (2 Aralık)
   body2_012: 'laktom', // kayan a
@@ -1130,6 +1141,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_NATURE2.has(wordId) ||
     NOUN_IDS_IN_HOBBIES.has(wordId) ||
     NOUN_IDS_IN_FAMILY2.has(wordId) ||
+    NOUN_IDS_IN_HOME2.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

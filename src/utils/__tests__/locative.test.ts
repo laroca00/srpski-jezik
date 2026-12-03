@@ -398,6 +398,12 @@ const TRUTH: Record<string, string> = {
   family2_016: 'očuhu', family2_017: 'kumi', family2_018: 'krštenju', family2_019: 'trudnoći', family2_020: 'dečaku',
   family2_021: 'devojčici', family2_022: 'blizancu', family2_023: 'starcu', family2_024: 'starici', family2_025: 'smrti',
   family2_026: 'sahrani', family2_027: 'groblju',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. u vlazi (g → z), na valjku (kayan a), u žici; od cigle ama na cigli.
+  home2_001: 'bušilici', home2_002: 'testeri', home2_003: 'valjku', home2_004: 'libeli', home2_005: 'burgiji',
+  home2_006: 'osiguraču', home2_007: 'slavini', home2_008: 'žici', home2_009: 'električaru', home2_010: 'vodoinstalateru',
+  home2_011: 'kreču', home2_012: 'gipsu', home2_013: 'silikonu', home2_014: 'pukotini', home2_015: 'vlazi',
+  home2_016: 'moleru', home2_017: 'stolaru', home2_018: 'keramičaru', home2_019: 'cigli', home2_020: 'malteru',
+  home2_021: 'izolaciji', home2_022: 'farbi', home2_023: 'ventilu', home2_024: 'tiplu', home2_025: 'oluku',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -429,7 +435,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(117);
+    expect(overridden).toHaveLength(118);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

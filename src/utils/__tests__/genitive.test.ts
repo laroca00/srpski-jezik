@@ -406,6 +406,12 @@ const TRUTH: Record<string, string> = {
   family2_016: 'očuha', family2_017: 'kume', family2_018: 'krštenja', family2_019: 'trudnoće', family2_020: 'dečaka',
   family2_021: 'devojčice', family2_022: 'blizanca', family2_023: 'starca', family2_024: 'starice', family2_025: 'smrti',
   family2_026: 'sahrane', family2_027: 'groblja',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. bez valjka (kayan a), od cigle, bez maltera, mnogo vlage.
+  home2_001: 'bušilice', home2_002: 'testere', home2_003: 'valjka', home2_004: 'libele', home2_005: 'burgije',
+  home2_006: 'osigurača', home2_007: 'slavine', home2_008: 'žice', home2_009: 'električara', home2_010: 'vodoinstalatera',
+  home2_011: 'kreča', home2_012: 'gipsa', home2_013: 'silikona', home2_014: 'pukotine', home2_015: 'vlage',
+  home2_016: 'molera', home2_017: 'stolara', home2_018: 'keramičara', home2_019: 'cigle', home2_020: 'maltera',
+  home2_021: 'izolacije', home2_022: 'farbe', home2_023: 'ventila', home2_024: 'tipla', home2_025: 'oluka',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

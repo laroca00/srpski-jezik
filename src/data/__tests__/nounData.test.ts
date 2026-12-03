@@ -382,6 +382,12 @@ const TRUTH: Record<string, Gender> = {
   family2_016: 'm', family2_017: 'f', family2_018: 'n', family2_019: 'f', family2_020: 'm',
   family2_021: 'f', family2_022: 'm', family2_023: 'm', family2_024: 'f', family2_025: 'f',
   family2_026: 'f', family2_027: 'n',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. İstisna yok: -a dişil, ünsüz eril.
+  home2_001: 'f', home2_002: 'f', home2_003: 'm', home2_004: 'f', home2_005: 'f',
+  home2_006: 'm', home2_007: 'f', home2_008: 'f', home2_009: 'm', home2_010: 'm',
+  home2_011: 'm', home2_012: 'm', home2_013: 'm', home2_014: 'f', home2_015: 'f',
+  home2_016: 'm', home2_017: 'm', home2_018: 'm', home2_019: 'f', home2_020: 'm',
+  home2_021: 'f', home2_022: 'f', home2_023: 'm', home2_024: 'm', home2_025: 'm',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -414,8 +420,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1585 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1585);
+    it('1610 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1610);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -429,7 +435,7 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1515);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1540);
       expect(sources.filter((s) => s === 'exception')).toHaveLength(70);
     });
   });
