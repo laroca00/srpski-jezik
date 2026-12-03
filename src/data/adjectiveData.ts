@@ -250,6 +250,8 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   hobbies_039: ['hobbies_027', 'hobbies_025', 'hobbies_006', 'culture_002'], // Amaterski: amaterski bend / klub / turnir, amaterska predstava
   hobbies_040: ['freetime_007', 'freetime_004', 'freetime_005', 'freetime_017'], // Omiljeni: omiljena igra / pesma, omiljeni film / hobi
   hobbies_041: ['freetime_007', 'freetime_004', 'freetime_020', 'culture_002'], // Zabavan: zabavna igra / žurka / predstava, zabavan film
+  // 3 Aralık: family2. Porodični yalnızca ailenin olabileceği şeylerle (porodična kuća / firma, porodični ručak / praznik).
+  family2_038: ['objects_001', 'kitchen_039', 'freetime_014', 'life_001', 'schoolwork_034'], // Porodični: porodična kuća / fotografija / firma, porodični ručak / praznik
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -391,6 +393,11 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   feelings2_035: ADULTS, // Sumnjičav
   feelings2_036: ADULTS, // Očajan
   hobbies_042: WITH_CHILD, // Spretan: spretna baka, spretno dete (3 Aralık)
+  // 3 Aralık: family2. Elle: usvojen yalnız evlat (sin, ćerka, dete); stariji / mlađi kardeş ve evlat; pokojni yetişkin aile (pokojno dete söylenmez).
+  family2_039: ['family_007', 'family_008', 'family_011'], // Usvojen: usvojeni sin, usvojena ćerka, usvojeno dete
+  family2_040: ['family_005', 'family_006', 'family_007', 'family_008', 'family_011'], // Stariji: stariji brat, starija sestra, starije dete
+  family2_041: ['family_005', 'family_006', 'family_007', 'family_008', 'family_011'], // Mlađi: mlađi brat, mlađa sestra, mlađe dete
+  family2_042: ['family_003', 'family_002', 'family_013', 'family_012', 'family_009'], // Pokojni: pokojni otac / deda / muž, pokojna majka / baka
   // 3 Aralık: jobsearch. İş ilanı sıfatları çalışan kişilere: kandidat, radnik, kolega, vozač, profesor, sekretarica, službenica, konobarica.
   ...Object.fromEntries(['028', '029', '030', '031', '032', '033', '034', '035'].map((n) => [`jobsearch_${n}`, JOB_PEOPLE])),
   // 3 Aralık: officialdom. Punoletan yalnız çocuk ve kardeşler (reşit olan).
@@ -992,6 +999,12 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   hobbies_040: { kind: 'thing' }, // Omiljeni
   hobbies_041: { kind: 'thing' }, // Zabavan
   hobbies_042: { kind: 'person' }, // Spretan
+  // 3 Aralık: family2. Hepsi kuraldan: porodični, stariji, mlađi, pokojni belirli -i (starije, mlađe: j / đ yumuşak → -e); usvojen düz.
+  family2_038: { kind: 'thing' }, // Porodični
+  family2_039: { kind: 'person' }, // Usvojen
+  family2_040: { kind: 'person' }, // Stariji
+  family2_041: { kind: 'person' }, // Mlađi
+  family2_042: { kind: 'person' }, // Pokojni
 };
 
 export function isAdjective(wordId: string): boolean {

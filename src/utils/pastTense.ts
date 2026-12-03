@@ -83,6 +83,8 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   officialdom_021: { mSg: 'istekao', fSg: 'istekla', nSg: 'isteklo', mPl: 'istekli', fPl: 'istekle', nPl: 'istekla' }, // Isteći
   nature2_025: { mSg: 'tekao', fSg: 'tekla', nSg: 'teklo', mPl: 'tekli', fPl: 'tekle', nPl: 'tekla' }, // Teći (3 Aralık, peći → pekao gibi)
   hobbies_029: { mSg: 'pleo', fSg: 'plela', nSg: 'plelo', mPl: 'pleli', fPl: 'plele', nPl: 'plela' }, // Plesti (3 Aralık, mesti → meo gibi: gövde plet-, t düşer)
+  family2_034: { mSg: 'odrastao', fSg: 'odrasla', nSg: 'odraslo', mPl: 'odrasli', fPl: 'odrasle', nPl: 'odrasla' }, // Odrasti (3 Aralık, rasti → rastao / rasla gibi)
+  family2_036: { mSg: 'umro', fSg: 'umrla', nSg: 'umrlo', mPl: 'umrli', fPl: 'umrle', nPl: 'umrla' }, // Umreti (3 Aralık: e düşer, *umreo)
 };
 
 /**

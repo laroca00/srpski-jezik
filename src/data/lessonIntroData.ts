@@ -5986,6 +5986,100 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Naravno!', turkish: 'Tabii ki!', english: 'Of course!' },
     ],
   },
+  // u73: Geniş aile (family2: rodbina, strina, ujna, nećak, sestrična, prababa, pradeda, ličiti, porodični, na koga ličiš?)
+  u73_l1: {
+    introTr:
+      'Pradeda, deda gibi -a ile biten ERİL bir isimdir: moj pradeda, Vidim pradedu. Strina amcanın, ujna dayının karısıdır. Ličiti na + akuzatif birine benzemektir: Ličim na oca, ličiš na majku.',
+    introEn:
+      'Pradeda is a MASCULINE noun in -a, like deda: moj pradeda, Vidim pradedu. Strina is the wife of your father\'s brother, ujna the wife of your mother\'s brother. Ličiti na + accusative means to look like someone: Ličim na oca, ličiš na majku.',
+    examples: [
+      { serbian: 'Ličim na pradedu.', turkish: 'Büyük büyükbabama benziyorum.', english: 'I look like my great-grandfather.' },
+      { serbian: 'Imam sestričnu.', turkish: 'Bir kız kuzenim var.', english: 'I have a female cousin.' },
+      { serbian: 'Imamo porodični ručak.', turkish: 'Aile yemeğimiz var.', english: 'We are having a family lunch.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ovo je porodična fotografija.', turkish: 'Marko, bu bir aile fotoğrafı.', english: 'Marko, this is a family photo.' },
+      { ...MARKO, serbian: 'Ko je ovo?', turkish: 'Bu kim?', english: 'Who is this?' },
+      { ...ANA, serbian: 'Ovo je pradeda, a ovo je prababa.', turkish: 'Bu büyük büyükbabam, bu da büyük büyükannem.', english: 'This is my great-grandfather, and this is my great-grandmother.' },
+      { ...MARKO, serbian: 'Na koga ličiš?', turkish: 'Kime benziyorsun?', english: 'Who do you look like?' },
+      { ...ANA, serbian: 'Ličim na prababu!', turkish: 'Büyük büyükanneme benziyorum!', english: 'I look like my great-grandmother!' },
+    ],
+  },
+  // u73: Evlilikle gelen aile (family2: tast, tašta, šurak, svastika, dever, zaova, udati se, oženiti se, medeni mesec, mladi par)
+  u73_l2: {
+    introTr:
+      'Sırpçada evlilikle gelen akrabaların ayrı adları var: karının ailesi tast, tašta, šurak, svastika; kocanın kardeşleri dever ve zaova. Evlenmek de kime göre değişir: kadın udati se za + akuzatif (udala se za Marka), erkek oženiti se (oženio se). Venčati se ikisi için de olur.',
+    introEn:
+      'Serbian has separate names for in-laws: the wife\'s family is tast, tašta, šurak, svastika; the husband\'s siblings are dever and zaova. "To marry" also depends on who: a woman udati se za + accusative (udala se za Marka), a man oženiti se (oženio se). Venčati se works for both.',
+    examples: [
+      { serbian: 'Sestra se udala.', turkish: 'Kız kardeşim evlendi.', english: 'My sister got married.' },
+      { serbian: 'Mladi par ide na medeni mesec.', turkish: 'Yeni evliler balayına gidiyor.', english: 'The newlyweds are going on their honeymoon.' },
+      { serbian: 'Tast je lekar.', turkish: 'Karımın babası doktor.', english: 'My wife\'s father is a doctor.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, brat se oženio!', turkish: 'Ana, erkek kardeşim evlendi!', english: 'Ana, my brother got married!' },
+      { ...ANA, serbian: 'Lepo! Gde su sada?', turkish: 'Ne güzel! Şimdi neredeler?', english: 'Lovely! Where are they now?' },
+      { ...MARKO, serbian: 'Mladi par ide na medeni mesec.', turkish: 'Yeni evliler balayına gidiyor.', english: 'The newlyweds are going on their honeymoon.' },
+      { ...ANA, serbian: 'A ti si sada dever!', turkish: 'Sen de artık gelinin kayınbiraderisin!', english: 'And now you are her brother-in-law!' },
+    ],
+  },
+  // u73: Ailenin yeni üyeleri (family2: polubrat, polusestra, očuh, kuma, krštenje, trudnoća, krstiti, usvojiti, usvojen, čekati bebu)
+  u73_l3: {
+    introTr:
+      'Polubrat ve polusestra anne ya da babadan yalnız birini paylaşan kardeştir; očuh annenin yeni eşidir. Kum ve kuma vaftizde çocuğun, düğünde çiftin yanında durur. Čekati bebu "bebek beklemek" demektir: Ana čeka bebu.',
+    introEn:
+      'Polubrat and polusestra are siblings who share only one parent; očuh is your mother\'s new husband. Kum and kuma stand by the child at a christening and by the couple at a wedding. Čekati bebu means to be expecting a baby: Ana čeka bebu.',
+    examples: [
+      { serbian: 'Sestra čeka bebu.', turkish: 'Kız kardeşim bebek bekliyor.', english: 'My sister is expecting a baby.' },
+      { serbian: 'Krštenje je u nedelju.', turkish: 'Vaftiz pazar günü.', english: 'The christening is on Sunday.' },
+      { serbian: 'Imam polubrata.', turkish: 'Bir üvey erkek kardeşim var.', english: 'I have a half-brother.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, sestra čeka bebu!', turkish: 'Marko, kız kardeşim bebek bekliyor!', english: 'Marko, my sister is expecting a baby!' },
+      { ...MARKO, serbian: 'Lepo! Ko je kuma?', turkish: 'Ne güzel! Vaftiz annesi kim?', english: 'Lovely! Who is the godmother?' },
+      { ...ANA, serbian: 'Ja sam kuma!', turkish: 'Vaftiz annesi benim!', english: 'I am the godmother!' },
+      { ...MARKO, serbian: 'Kada je krštenje?', turkish: 'Vaftiz ne zaman?', english: 'When is the christening?' },
+      { ...ANA, serbian: 'U nedelju.', turkish: 'Pazar günü.', english: 'On Sunday.' },
+    ],
+  },
+  // u73: Hayatın evreleri (family2: dečak, devojčica, blizanac, starac, starica, roditi se, odrasti, ostariti, stariji, mlađi)
+  u73_l4: {
+    introTr:
+      'Roditi se çoğunlukla geçmiş zamanda kullanılır: rodio sam se, rodila sam se (doğdum); odrasti düzensizdir: odrastao, odrasla. Starac ve blizanac kayan a alır: Vidim starca, Imam blizanca. Stariji ve mlađi kardeşin büyük mü küçük mü olduğunu söyler: stariji brat, mlađa sestra.',
+    introEn:
+      'Roditi se is mostly used in the past: rodio sam se, rodila sam se (I was born); odrasti is irregular: odrastao, odrasla. Starac and blizanac have a fleeting a: Vidim starca, Imam blizanca. Stariji and mlađi say whether a sibling is older or younger: stariji brat, mlađa sestra.',
+    examples: [
+      { serbian: 'Rodila sam se na selu.', turkish: 'Köyde doğdum.', english: 'I was born in the countryside.' },
+      { serbian: 'Stariji brat je lekar.', turkish: 'Ağabeyim doktor.', english: 'My older brother is a doctor.' },
+      { serbian: 'Imam blizanca.', turkish: 'Bir ikizim var.', english: 'I have a twin.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde si se rodila?', turkish: 'Ana, nerede doğdun?', english: 'Ana, where were you born?' },
+      { ...ANA, serbian: 'Rodila sam se na selu.', turkish: 'Köyde doğdum.', english: 'I was born in the countryside.' },
+      { ...MARKO, serbian: 'Imaš li brata?', turkish: 'Erkek kardeşin var mı?', english: 'Do you have a brother?' },
+      { ...ANA, serbian: 'Imam. Brat je mlađi.', turkish: 'Var. Erkek kardeşim benden küçük.', english: 'I do. My brother is younger.' },
+      { ...MARKO, serbian: 'Ja imam blizanca!', turkish: 'Benim bir ikizim var!', english: 'I have a twin!' },
+    ],
+  },
+  // u73: Anma (family2: smrt, sahrana, groblje, umreti, sahraniti, pokojni, moje saučešće, počivaj u miru, zlatna svadba, porodično stablo)
+  u73_l5: {
+    introTr:
+      'Umreti düzensizdir: umrem, umru; geçmişi umro, umrla; smrt ünsüzle biten DİŞİL bir isimdir (noć gibi): posle smrti. Pokojni "rahmetli" demektir ve hep belirli biçimdedir: moj pokojni deda. Birinin bir yakını öldüğünde "Moje saučešće" denir.',
+    introEn:
+      'Umreti is irregular: umrem, umru; the past is umro, umrla; smrt is a FEMININE noun ending in a consonant (like noć): posle smrti. Pokojni means "the late" and is always in the definite form: moj pokojni deda. When someone has lost a loved one, you say "Moje saučešće".',
+    examples: [
+      { serbian: 'Deda je umro.', turkish: 'Dedem öldü.', english: 'My grandfather died.' },
+      { serbian: 'Sahrana je sutra.', turkish: 'Cenaze yarın.', english: 'The funeral is tomorrow.' },
+      { serbian: 'Ovo je porodično stablo.', turkish: 'Bu bir soy ağacı.', english: 'This is a family tree.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, zašto si tužan?', turkish: 'Marko, neden üzgünsün?', english: 'Marko, why are you sad?' },
+      { ...MARKO, serbian: 'Deda je umro.', turkish: 'Dedem öldü.', english: 'My grandfather died.' },
+      { ...ANA, serbian: 'Moje saučešće.', turkish: 'Başın sağ olsun.', english: 'My condolences.' },
+      { ...MARKO, serbian: 'Hvala. Sahrana je u subotu.', turkish: 'Teşekkürler. Cenaze cumartesi.', english: 'Thank you. The funeral is on Saturday.' },
+      { ...ANA, serbian: 'I ja idem.', turkish: 'Ben de geliyorum.', english: 'I am coming too.' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

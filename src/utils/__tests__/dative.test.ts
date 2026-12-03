@@ -404,6 +404,13 @@ const TRUTH: Record<string, string> = {
   hobbies_016: 'mamcu', hobbies_017: 'jahanju', hobbies_018: 'ronjenju', hobbies_019: 'jedrenju', hobbies_020: 'kolekcionaru',
   hobbies_021: 'akvarijumu', hobbies_022: 'golubu', hobbies_023: 'bilijaru', hobbies_024: 'kockici', hobbies_025: 'klubu',
   hobbies_026: 'članu', hobbies_027: 'bendu',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. svastici (k → c), starici, devojčici; smrti; pradedi.
+  family2_001: 'rodbini', family2_002: 'strini', family2_003: 'ujni', family2_004: 'nećaku', family2_005: 'sestrični',
+  family2_006: 'prababi', family2_007: 'pradedi', family2_008: 'tastu', family2_009: 'tašti', family2_010: 'šuraku',
+  family2_011: 'svastici', family2_012: 'deveru', family2_013: 'zaovi', family2_014: 'polubratu', family2_015: 'polusestri',
+  family2_016: 'očuhu', family2_017: 'kumi', family2_018: 'krštenju', family2_019: 'trudnoći', family2_020: 'dečaku',
+  family2_021: 'devojčici', family2_022: 'blizancu', family2_023: 'starcu', family2_024: 'starici', family2_025: 'smrti',
+  family2_026: 'sahrani', family2_027: 'groblju',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

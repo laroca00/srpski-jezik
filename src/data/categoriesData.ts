@@ -808,6 +808,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Satranç, satranç taşı, hamle, rakip, turnuva, kazanan, kâğıt oynamak; örgü, nakış, yumak, seramik, kil, zanaat, el işi, dikiş dikmek; balık tutmak, olta, yem, binicilik, dalış, yelkencilik; koleksiyoncu, posta pulu, akvaryum, güvercin, bilardo, zar, çengel bulmaca, kutu oyunu; kulüp, üye, müzik grubu, rahatlamak; amatör, eğlenceli, gözde, eli becerikli',
     description_en: 'Chess, chess pieces, moves, opponents, tournaments, winners, playing cards; knitting, embroidery, balls of yarn, ceramics, clay, crafts, handicraft, sewing; fishing, fishing rods, bait, horse riding, diving, sailing; collectors, postage stamps, aquariums, pigeons, billiards, dice, crosswords, board games; clubs, members, bands, to relax; amateur, fun, favourite, handy',
   },
+  {
+    // 3 Aralık (Aralık kuyruğu D, sekizinci parti): geniş aile ve hayat olayları. porodica, rođak, tetka, ujak, stric, unuk, snaja, zet, kum, svekrva, venčanje, svadba, rođenje… family, life ve relationships'te zaten var.
+    id: 'family2',
+    name_sr: 'Šira Porodica',
+    name_tr: 'Geniş Aile ve Hayat Olayları',
+    name_en: 'Extended Family and Life Events',
+    icon: 'git-network-outline',
+    color: '#8A5A44',
+    wordCount: 50,
+    description_tr: 'Akrabalar, amca ve dayı yengesi, erkek yeğen, kız kuzen, büyük büyükanne ve büyükbaba; karının ve kocanın ailesi, balayı, yeni evliler; üvey kardeşler, üvey baba, vaftiz annesi, vaftiz, hamilelik, evlat edinmek; erkek ve kız çocuk, ikiz, yaşlı adam ve kadın, doğmak, büyümek, yaşlanmak, yaşça büyük ve küçük; ölüm, cenaze, mezarlık, başsağlığı, soy ağacı',
+    description_en: "Relatives, aunts by marriage, nephews, female cousins, great-grandparents; the wife's and husband's family, honeymoon, newlyweds; half-siblings, stepfather, godmother, christening, pregnancy, adoption; boys and girls, twins, old men and women, being born, growing up, growing old, older and younger; death, funerals, cemeteries, condolences, the family tree",
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

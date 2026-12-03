@@ -363,6 +363,12 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   hobbies_040: ['omiljeni', 'omiljena', 'omiljeno'],
   hobbies_041: ['zabavan', 'zabavna', 'zabavno'],
   hobbies_042: ['spretan', 'spretna', 'spretno'],
+  // 3 Aralık: family2 (elle). Belirli -i: porodični, stariji, mlađi, pokojni; j / đ yumuşak → nötr -e (starije, mlađe).
+  family2_038: ['porodični', 'porodična', 'porodično'],
+  family2_039: ['usvojen', 'usvojena', 'usvojeno'],
+  family2_040: ['stariji', 'starija', 'starije'],
+  family2_041: ['mlađi', 'mlađa', 'mlađe'],
+  family2_042: ['pokojni', 'pokojna', 'pokojno'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));

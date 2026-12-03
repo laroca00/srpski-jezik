@@ -399,6 +399,13 @@ const TRUTH: Record<string, string> = {
   hobbies_016: 'mamca', hobbies_017: 'jahanja', hobbies_018: 'ronjenja', hobbies_019: 'jedrenja', hobbies_020: 'kolekcionara',
   hobbies_021: 'akvarijuma', hobbies_022: 'goluba', hobbies_023: 'bilijara', hobbies_024: 'kockice', hobbies_025: 'kluba',
   hobbies_026: 'člana', hobbies_027: 'benda',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. bez blizanca / starca (kayan a), posle smrti, pradede.
+  family2_001: 'rodbine', family2_002: 'strine', family2_003: 'ujne', family2_004: 'nećaka', family2_005: 'sestrične',
+  family2_006: 'prababe', family2_007: 'pradede', family2_008: 'tasta', family2_009: 'tašte', family2_010: 'šuraka',
+  family2_011: 'svastike', family2_012: 'devera', family2_013: 'zaove', family2_014: 'polubrata', family2_015: 'polusestre',
+  family2_016: 'očuha', family2_017: 'kume', family2_018: 'krštenja', family2_019: 'trudnoće', family2_020: 'dečaka',
+  family2_021: 'devojčice', family2_022: 'blizanca', family2_023: 'starca', family2_024: 'starice', family2_025: 'smrti',
+  family2_026: 'sahrane', family2_027: 'groblja',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

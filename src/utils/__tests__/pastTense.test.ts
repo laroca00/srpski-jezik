@@ -554,6 +554,17 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   hobbies_035: { mSg: 'gajio', fSg: 'gajila' },
   hobbies_036: { mSg: 'učlanio se', fSg: 'učlanila se' },
   hobbies_037: { mSg: 'opustio se', fSg: 'opustila se' },
+  // 3 Aralık: family2 fiilleri (elle). odrasti → odrastao / odrasla (rasti gibi), umreti → umro / umrla (e düşer).
+  family2_028: { mSg: 'ličio', fSg: 'ličila' },
+  family2_029: { mSg: 'udao se', fSg: 'udala se' },
+  family2_030: { mSg: 'oženio se', fSg: 'oženila se' },
+  family2_031: { mSg: 'krstio', fSg: 'krstila' },
+  family2_032: { mSg: 'usvojio', fSg: 'usvojila' },
+  family2_033: { mSg: 'rodio se', fSg: 'rodila se' },
+  family2_034: { mSg: 'odrastao', fSg: 'odrasla' },
+  family2_035: { mSg: 'ostario', fSg: 'ostarila' },
+  family2_036: { mSg: 'umro', fSg: 'umrla' },
+  family2_037: { mSg: 'sahranio', fSg: 'sahranila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -575,9 +586,9 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 36 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 38 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(36);
+    expect(irregular).toHaveLength(38);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
@@ -597,6 +608,8 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'directions_029', // Stići → stigao
       'directions_031', // Odvesti → odveo
       'education_031', // Pasti → pao
+      'family2_034', // Odrasti → odrastao (3 Aralık)
+      'family2_036', // Umreti → umro (3 Aralık)
       'hobbies_029', // Plesti → pleo (3 Aralık)
       'motion_009', // Prići → prišao
       'motion_011', // Obići → obišao
@@ -700,7 +713,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(36);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(38);
   });
 });
 

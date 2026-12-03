@@ -443,6 +443,13 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   hobbies_016: 'mamac', hobbies_017: 'jahanje', hobbies_018: 'ronjenje', hobbies_019: 'jedrenje', hobbies_020: 'kolekcionara',
   hobbies_021: 'akvarijum', hobbies_022: 'goluba', hobbies_023: 'bilijar', hobbies_024: 'kockicu', hobbies_025: 'klub',
   hobbies_026: 'člana', hobbies_027: 'bend',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: nećaka, tasta, šuraka, devera, polubrata, očuha, dečaka; kayan a: blizanca, starca; pradeda -a ismi gibi: pradedu; smrt yalınla aynı.
+  family2_001: 'rodbinu', family2_002: 'strinu', family2_003: 'ujnu', family2_004: 'nećaka', family2_005: 'sestričnu',
+  family2_006: 'prababu', family2_007: 'pradedu', family2_008: 'tasta', family2_009: 'taštu', family2_010: 'šuraka',
+  family2_011: 'svastiku', family2_012: 'devera', family2_013: 'zaovu', family2_014: 'polubrata', family2_015: 'polusestru',
+  family2_016: 'očuha', family2_017: 'kumu', family2_018: 'krštenje', family2_019: 'trudnoću', family2_020: 'dečaka',
+  family2_021: 'devojčicu', family2_022: 'blizanca', family2_023: 'starca', family2_024: 'staricu', family2_025: 'smrt',
+  family2_026: 'sahranu', family2_027: 'groblje',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

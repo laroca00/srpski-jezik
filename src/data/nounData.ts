@@ -235,6 +235,12 @@ const NOUN_IDS_IN_NATURE2 = new Set(Array.from({ length: 24 }, (_, index) => `na
  */
 const NOUN_IDS_IN_HOBBIES = new Set(Array.from({ length: 27 }, (_, index) => `hobbies_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * family2 (geniş aile ve hayat olayları, 3 Aralık): 27 isim (family2_001-027), 10 fiil, 5 sıfat.
+ * Öbekler (Medeni mesec, Mladi par, Porodično stablo…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_FAMILY2 = new Set(Array.from({ length: 27 }, (_, index) => `family2_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -608,6 +614,17 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: '-a ile bitmesine rağmen ERİL: -ista isimleri hep böyledir (optimista, turista gibi): pesimistu, pesimisti, pesimistom; sıfat eril: veliki pesimista.',
     noteEn: 'Ends in -a but is MASCULINE: nouns in -ista are all like this (optimista, turista): pesimistu, pesimisti, pesimistom; the adjective is masculine: veliki pesimista.',
   },
+  // 3 Aralık (family2)
+  family2_007: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: deda gibi bir erkeği anlatır. -a isimler gibi çekilir: pradedu, pradede, pradedom; sıfat eril: moj pokojni pradeda.',
+    noteEn: 'Ends in -a but is MASCULINE: like deda, it refers to a man. It declines like -a nouns: pradedu, pradede, pradedom; the adjective is masculine: moj pokojni pradeda.',
+  },
+  family2_025: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (noć, stvar gibi): iznenadna smrt, posle smrti. İnstrumental smrću (t + j → ć).',
+    noteEn: 'Ends in a consonant but is FEMININE (like noć and stvar): iznenadna smrt, posle smrti. The instrumental is smrću (t + j → ć).',
+  },
 };
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
@@ -678,6 +695,9 @@ const ANIMATE_IDS = new Set([
   'city2_014',
   // 3 Aralık (hobbies): protivnik, pobednik, kolekcionar, golub, član: Pobedio sam protivnika, Vidim goluba.
   ...['005', '007', '020', '022', '026'].map((n) => `hobbies_${n}`),
+  // 3 Aralık (family2): nećak, tast, šurak, dever, polubrat, očuh, dečak, blizanac, starac: Vidim nećaka, Zovem tasta.
+  // pradeda -a ile eril (deda gibi), akuzatifi kuraldan (pradedu).
+  ...['004', '008', '010', '012', '014', '016', '020', '022', '023'].map((n) => `family2_${n}`),
 ]);
 
 /**
@@ -690,6 +710,8 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   restaurant_011: 'vegetarijanca', // kayan a: vegetarijan-a-c → vegetarijanc-a
   jobs_004: 'prodavca', // kayan a
   chores_013: 'ljubimca', // canlı + kayan a: ljubim-a-c → ljubimc-a (3 Aralık)
+  family2_022: 'blizanca', // canlı + kayan a (3 Aralık)
+  family2_023: 'starca', // canlı + kayan a (3 Aralık)
   jobs_011: 'glumca', // kayan a
   jobs_014: 'policajca', // kayan a
   animals_023: 'tigra', // kayan a + canlı: tigar → tigra
@@ -1068,6 +1090,7 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   body2_025: 'mozgom', // kayan a + k → g
   body2_027: 'grudima', // çoğul-only dişil: -ima (stvarima gibi)
   feelings2_015: 'savešću', // iki heceli -st dişil: -ju, st + j → šć (vest → vešću, kost → košću gibi; 3 Aralık)
+  family2_025: 'smrću', // tek heceli dişil ünsüz: -ju, t + j → ć (3 Aralık)
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -1106,6 +1129,7 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_CITY2.has(wordId) ||
     NOUN_IDS_IN_NATURE2.has(wordId) ||
     NOUN_IDS_IN_HOBBIES.has(wordId) ||
+    NOUN_IDS_IN_FAMILY2.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

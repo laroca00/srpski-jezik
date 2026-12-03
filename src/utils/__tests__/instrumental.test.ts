@@ -399,6 +399,13 @@ const TRUTH: Record<string, string> = {
   hobbies_016: 'mamcem', hobbies_017: 'jahanjem', hobbies_018: 'ronjenjem', hobbies_019: 'jedrenjem', hobbies_020: 'kolekcionarom',
   hobbies_021: 'akvarijumom', hobbies_022: 'golubom', hobbies_023: 'bilijarom', hobbies_024: 'kockicom', hobbies_025: 'klubom',
   hobbies_026: 'članom', hobbies_027: 'bendom',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. blizancem, starcem (kayan a, c yumuşak → -em), smrću (t + j → ć), krštenjem, grobljem.
+  family2_001: 'rodbinom', family2_002: 'strinom', family2_003: 'ujnom', family2_004: 'nećakom', family2_005: 'sestričnom',
+  family2_006: 'prababom', family2_007: 'pradedom', family2_008: 'tastom', family2_009: 'taštom', family2_010: 'šurakom',
+  family2_011: 'svastikom', family2_012: 'deverom', family2_013: 'zaovom', family2_014: 'polubratom', family2_015: 'polusestrom',
+  family2_016: 'očuhom', family2_017: 'kumom', family2_018: 'krštenjem', family2_019: 'trudnoćom', family2_020: 'dečakom',
+  family2_021: 'devojčicom', family2_022: 'blizancem', family2_023: 'starcem', family2_024: 'staricom', family2_025: 'smrću',
+  family2_026: 'sahranom', family2_027: 'grobljem',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

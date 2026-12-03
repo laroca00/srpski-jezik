@@ -90,6 +90,8 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Stenovit: 'stenoviti', Peskovit: 'peskoviti', Strm: 'strmi', Ravan: 'ravni', Dubok: 'duboki', Plitak: 'plitki', Tropski: 'tropski', Plodan: 'plodni', Šumovit: 'šumoviti',
   // 3 Aralık: hobbies.
   Šahovski: 'šahovski', Amaterski: 'amaterski', Omiljeni: 'omiljeni', Zabavan: 'zabavni', Spretan: 'spretni',
+  // 3 Aralık: family2.
+  Porodični: 'porodični', Usvojen: 'usvojeni', Stariji: 'stariji', Mlađi: 'mlađi', Pokojni: 'pokojni',
 };
 
 /**
