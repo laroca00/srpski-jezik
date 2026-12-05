@@ -5,6 +5,7 @@ import {
   placementStartUnitId,
   placementUnitId,
   PLACEMENT_BANDS,
+  PLACEMENT_MAX_QUESTIONS,
   PLACEMENT_QUESTIONS_PER_BAND,
 } from '@utils/placement';
 
@@ -53,17 +54,34 @@ describe('seviye testi — yerleştirme ünitesi', () => {
     [8, 'u27'],
     [9, 'u30'],
     [10, 'u32'],
-    [11, 'u32'],
+    // 2 Aralık: çoğul (rol yapma ünitesi u33 onunla geçilir), çoğulda hâller, çoğul sıfat, hâllerde sıfat.
+    [11, 'u34'],
+    [12, 'u35'],
+    [13, 'u36'],
+    [14, 'u43'],
+    [15, 'u43'],
   ])('%i kuşak → %s', (passed, unitId) => {
     expect(placementUnitId(passed)).toBe(unitId);
   });
 });
 
 describe('seviye testi — kuşaklar müfredatla uyumlu', () => {
-  it('kuşaklar u1-u32 arasını boşluksuz ve sırayla kaplar; rol yapma, çoğul ve u37-u65 üniteleri dışarıda', () => {
+  it('kuşaklar u1-u43 arasını boşluksuz ve sırayla kaplar; u44 ve sonrası dışarıda', () => {
     const covered = PLACEMENT_BANDS.flatMap((band) => band.unitIds);
-    const expected = UNITS.map((unit) => unit.id).filter((id) => !['u33', 'u34', 'u35', 'u36', 'u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43', 'u44', 'u45', 'u46', 'u47', 'u48', 'u49', 'u50', 'u51', 'u52', 'u53', 'u54', 'u55', 'u56', 'u57', 'u58', 'u59', 'u60', 'u61', 'u62', 'u63', 'u64', 'u65'].includes(id));
+    // Elle: u1 … u43, müfredat sırası.
+    const expected = Array.from({ length: 43 }, (_, index) => `u${index + 1}`);
     expect(covered).toEqual(expected);
+    // Müfredat sırası da aynı (u43'e kadar arada başka ünite yok).
+    expect(UNITS.map((unit) => unit.id).slice(0, 43)).toEqual(expected);
+  });
+
+  it('yeni kuşaklar elle: çoğul (u33 rol yapmayla), çoğulda hâller, çoğul sıfat, u37-u43 hâllerde sıfat', () => {
+    expect(PLACEMENT_BANDS.slice(10)).toEqual([
+      { unitIds: ['u33', 'u34'], grammar: ['Plural'] },
+      { unitIds: ['u35'], grammar: ['PluralCases'] },
+      { unitIds: ['u36'], grammar: ['AdjectivePlural'] },
+      { unitIds: ['u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43'], grammar: ['CaseAgreement'] },
+    ]);
   });
 
   it('her kuşağın dilbilgisi listesi, o kuşaktaki dilbilgisi dersleriyle aynı', () => {
@@ -75,7 +93,7 @@ describe('seviye testi — kuşaklar müfredatla uyumlu', () => {
     }
   });
 
-  it('her kuşaktan iki soru çıkar, toplam 20', () => {
+  it('her kuşaktan iki soru çıkar, toplam 28; giriş metnindeki sayı bu', () => {
     let total = 0;
     for (const band of PLACEMENT_BANDS) {
       const hasVocabulary = UNITS.filter((unit) => band.unitIds.includes(unit.id)).some((unit) =>
@@ -85,7 +103,8 @@ describe('seviye testi — kuşaklar müfredatla uyumlu', () => {
       expect(sources).toHaveLength(PLACEMENT_QUESTIONS_PER_BAND);
       total += sources.length;
     }
-    expect(total).toBe(20);
+    expect(total).toBe(28);
+    expect(PLACEMENT_MAX_QUESTIONS).toBe(28);
   });
 
   it('kaynak seçimi', () => {
@@ -106,12 +125,14 @@ describe('seviye testi — sonuç ekranındaki başlangıç ünitesi', () => {
   it('yerleştirilen ünitenin bir sonrası', () => {
     expect(placementStartUnitId('u3', ids)).toBe('u4');
     expect(placementStartUnitId('u11', ids)).toBe('u12');
-    // Bütün test geçilince rol yapma ünitesi kalır.
+    // Çoğul kuşağında duran rol yapma ünitesinden başlar.
     expect(placementStartUnitId('u32', ids)).toBe('u33');
+    // Bütün test geçilince u44.
+    expect(placementStartUnitId('u43', ids)).toBe('u44');
   });
 
   it('son ünite ya da bilinmeyen ünite: başlangıç yok', () => {
-    expect(placementStartUnitId('u65', ids)).toBeNull();
+    expect(placementStartUnitId('u75', ids)).toBeNull();
     expect(placementStartUnitId('u999', ids)).toBeNull();
     expect(placementStartUnitId(null, [])).toBeNull();
   });

@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View, type FlatList, type ViewToken } from 'react-native';
-import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
+import Animated, { useAnimatedScrollHandler, useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import type { LessonsStackScreenProps } from '@navigation/types';
 import { UnitPath } from '@components/path/UnitPath';
 import { UnitBanner } from '@components/path/UnitBanner';
 import { StatsBar } from '@components/path/StatsBar';
 import { ToolsSheet } from '@components/path/ToolsSheet';
+import { HeartsSheet } from '@components/path/HeartsSheet';
 import { useCollapseOnScroll } from '@context/TabBarScrollContext';
 import { useGamificationContext } from '@context/GamificationContext';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -17,6 +19,10 @@ import { identityTone } from '@design/identity';
 import { spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
 import { localized, toUpper } from '@utils/localize';
+import { unitExamStop, type ExamScore } from '@utils/unitExam';
+import { getUnitExamBests } from '@services/unitExamService';
+import { getSetting, saveSetting } from '@services/settingsService';
+import { MEDALLION_SETTING_KEY, medallionCelebration } from '@utils/lessonPath';
 import type { UnitState } from '@/types/lesson';
 
 /** Kilitli durağın balonu bu kadar açık kalır. */
@@ -40,6 +46,7 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
   const { t, language } = useLocale();
   const copy = t.units;
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [heartsOpen, setHeartsOpen] = useState(false);
   const [hintLessonId, setHintLessonId] = useState<string | null>(null);
   const [visibleIndex, setVisibleIndex] = useState(0);
   const listRef = useRef<FlatList<UnitState>>(null);
@@ -72,7 +79,51 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
     if (indexes.length > 0) setVisibleIndex(Math.max(...indexes));
   }, []);
 
+  // Sınav durakları için en iyi puanlar: sınavdan dönünce (odak) yeniden okunur.
+  const [examBests, setExamBests] = useState<Map<string, ExamScore>>(() => new Map());
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      getUnitExamBests()
+        .then((bests) => {
+          if (!cancelled) setExamBests(bests);
+        })
+        .catch((error) => console.warn('Ünite sınavı puanları okunamadı:', error));
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
+
+  // Madalyon kutlaması (B3): yol görünürken ve ilerleme değişince bir kez karar verilir.
+  const isFocused = useIsFocused();
+  const [celebrateUnitId, setCelebrateUnitId] = useState<string | null>(null);
+  useEffect(() => {
+    if (isLoading || !isFocused) return;
+    let cancelled = false;
+    getSetting(MEDALLION_SETTING_KEY)
+      .then(async (stored) => {
+        const decision = medallionCelebration(units, stored);
+        if (decision.store !== null) await saveSetting(MEDALLION_SETTING_KEY, decision.store);
+        if (!cancelled && decision.celebrate) setCelebrateUnitId(decision.celebrate);
+      })
+      .catch((error) => console.warn('Madalyon kutlaması okunamadı:', error));
+    return () => {
+      cancelled = true;
+    };
+  }, [isLoading, isFocused, units]);
+
+  // Madalyon açıldıktan sonra şerit bir sonraki üniteye geçer: liste o üniteye kayar.
+  // "Hareketi azalt"ta madalyon oynamaz, kaydırma da animasyonsuz.
+  const reduceMotion = useReducedMotion();
+  const onCelebrated = useCallback(() => {
+    const index = units.findIndex((state) => state.unit.id === celebrateUnitId);
+    setCelebrateUnitId(null);
+    if (index >= 0 && index + 1 < units.length) listRef.current?.scrollToIndex({ index: index + 1, animated: !reduceMotion });
+  }, [units, celebrateUnitId, reduceMotion]);
+
   const openLesson = useCallback((lessonId: string) => navigation.navigate('LessonDetail', { lessonId }), [navigation]);
+  const openExam = useCallback((unitId: string) => navigation.navigate('UnitExam', { unitId }), [navigation]);
   const showLockedHint = useCallback((lessonId: string) => setHintLessonId(lessonId), []);
 
   if (isLoading) {
@@ -95,8 +146,13 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
           hearts={hearts}
           courseLabel={copy.courseA11y}
           menuLabel={copy.toolsA11y}
-          statsLabel={copy.statsA11y}
+          streakLabel={copy.streakA11y(streak)}
+          xpLabel={copy.xpA11y(totalXp)}
+          heartsLabel={copy.heartsA11y(hearts)}
           onOpenMenu={() => setToolsOpen(true)}
+          onOpenStreak={() => navigation.navigate('HomeTab', { screen: 'Streak', initial: false })}
+          onOpenXp={() => navigation.navigate('HomeTab', { screen: 'Progress', initial: false })}
+          onOpenHearts={() => setHeartsOpen(true)}
         />
         {shown && (
           <View style={styles.banner}>
@@ -123,10 +179,14 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
             hintLessonId={hintLessonId}
             onOpenLesson={openLesson}
             onLockedPress={showLockedHint}
+            examStop={unitExamStop(item, examBests.get(item.unit.id) ?? null)}
+            onOpenExam={openExam}
+            celebrate={celebrateUnitId === item.unit.id}
+            onCelebrated={onCelebrated}
           />
         )}
         inverted
-        extraData={hintLessonId}
+        extraData={[hintLessonId, examBests, celebrateUnitId]}
         onScroll={onScroll}
         scrollEventThrottle={16}
         onViewableItemsChanged={onViewableItemsChanged}
@@ -142,6 +202,7 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
       />
 
       <ToolsSheet visible={toolsOpen} onClose={() => setToolsOpen(false)} onOpen={(route) => navigation.navigate(route)} />
+      <HeartsSheet visible={heartsOpen} onClose={() => setHeartsOpen(false)} />
     </SafeAreaView>
   );
 }

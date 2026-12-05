@@ -491,6 +491,94 @@ const TRUTH: Record<string, { mSg: string; fSg: string }> = {
   body2_031: { mSg: 'klimao', fSg: 'klimala' },
   body2_032: { mSg: 'treptao', fSg: 'treptala' },
   body2_033: { mSg: 'češao se', fSg: 'češala se' },
+  // 3 Aralık: feelings2 fiilleri (elle). -ja-, -uj- yalnız şimdiki zamanda: kajao se, poštovao, dosađivao se; zavideti -eo.
+  feelings2_038: { mSg: 'nervirao', fSg: 'nervirala' },
+  feelings2_039: { mSg: 'kajao se', fSg: 'kajala se' },
+  feelings2_040: { mSg: 'razočarao', fSg: 'razočarala' },
+  feelings2_041: { mSg: 'uvredio', fSg: 'uvredila' },
+  feelings2_042: { mSg: 'zavideo', fSg: 'zavidela' },
+  feelings2_043: { mSg: 'poštovao', fSg: 'poštovala' },
+  feelings2_044: { mSg: 'cenio', fSg: 'cenila' },
+  feelings2_045: { mSg: 'dosađivao se', fSg: 'dosađivala se' },
+  feelings2_046: { mSg: 'zbunio', fSg: 'zbunila' },
+  // 3 Aralık: chores fiilleri (elle). mesti → meo (t düşer); isprati → isprao (mastardan, isperem değil).
+  chores_019: { mSg: 'meo', fSg: 'mela' },
+  chores_020: { mSg: 'provetrio', fSg: 'provetrila' },
+  chores_021: { mSg: 'ribao', fSg: 'ribala' },
+  chores_022: { mSg: 'složio', fSg: 'složila' },
+  chores_023: { mSg: 'pokupio', fSg: 'pokupila' },
+  chores_024: { mSg: 'sklonio', fSg: 'sklonila' },
+  chores_025: { mSg: 'dezinfikovao', fSg: 'dezinfikovala' },
+  chores_026: { mSg: 'isprao', fSg: 'isprala' },
+  chores_027: { mSg: 'glancao', fSg: 'glancala' },
+  // 3 Aralık: jobsearch fiilleri (elle). Gövde değişimi yalnız şimdiki zamanda: odbio, penzionisao se, štrajkovao.
+  jobsearch_019: { mSg: 'zaposlio', fSg: 'zaposlila' },
+  jobsearch_020: { mSg: 'prihvatio', fSg: 'prihvatila' },
+  jobsearch_021: { mSg: 'odbio', fSg: 'odbila' },
+  jobsearch_022: { mSg: 'ponudio', fSg: 'ponudila' },
+  jobsearch_023: { mSg: 'penzionisao se', fSg: 'penzionisala se' },
+  jobsearch_024: { mSg: 'štrajkovao', fSg: 'štrajkovala' },
+  jobsearch_025: { mSg: 'zahtevao', fSg: 'zahtevala' },
+  jobsearch_026: { mSg: 'unapredio', fSg: 'unapredila' },
+  jobsearch_027: { mSg: 'prekvalifikovao se', fSg: 'prekvalifikovala se' },
+  // 3 Aralık: officialdom fiilleri (elle). podneti → podneo (doneti gibi), isteći → istekao (peći → pekao gibi).
+  officialdom_018: { mSg: 'podneo', fSg: 'podnela' },
+  officialdom_019: { mSg: 'izdao', fSg: 'izdala' },
+  officialdom_020: { mSg: 'važio', fSg: 'važila' },
+  officialdom_021: { mSg: 'istekao', fSg: 'istekla' },
+  officialdom_022: { mSg: 'obnovio', fSg: 'obnovila' },
+  officialdom_023: { mSg: 'žalio se', fSg: 'žalila se' },
+  officialdom_024: { mSg: 'ovlastio', fSg: 'ovlastila' },
+  officialdom_025: { mSg: 'glasao', fSg: 'glasala' },
+  // 3 Aralık: city2 fiilleri (elle). Hepsi düzenli: -ao / -io.
+  city2_023: { mSg: 'parkirao', fSg: 'parkirala' },
+  city2_024: { mSg: 'srušio', fSg: 'srušila' },
+  city2_025: { mSg: 'asfaltirao', fSg: 'asfaltirala' },
+  city2_026: { mSg: 'preusmerio', fSg: 'preusmerila' },
+  city2_027: { mSg: 'gradio', fSg: 'gradila' },
+  city2_028: { mSg: 'kočio', fSg: 'kočila' },
+  city2_029: { mSg: 'trubio', fSg: 'trubila' },
+  // 3 Aralık: nature2 fiilleri (elle). teći → tekao (peći → pekao gibi).
+  nature2_025: { mSg: 'tekao', fSg: 'tekla' },
+  nature2_026: { mSg: 'ulivao se', fSg: 'ulivala se' },
+  nature2_027: { mSg: 'izlio se', fSg: 'izlila se' },
+  nature2_028: { mSg: 'isušio se', fSg: 'isušila se' },
+  // 3 Aralık: hobbies fiilleri (elle). plesti → pleo (mesti → meo gibi); jahati şimdiki zamanda jašem ama geçmişte jahao.
+  hobbies_028: { mSg: 'kartao se', fSg: 'kartala se' },
+  hobbies_029: { mSg: 'pleo', fSg: 'plela' },
+  hobbies_030: { mSg: 'heklao', fSg: 'heklala' },
+  hobbies_031: { mSg: 'šio', fSg: 'šila' },
+  hobbies_032: { mSg: 'pecao', fSg: 'pecala' },
+  hobbies_033: { mSg: 'jahao', fSg: 'jahala' },
+  hobbies_034: { mSg: 'ronio', fSg: 'ronila' },
+  hobbies_035: { mSg: 'gajio', fSg: 'gajila' },
+  hobbies_036: { mSg: 'učlanio se', fSg: 'učlanila se' },
+  hobbies_037: { mSg: 'opustio se', fSg: 'opustila se' },
+  // 3 Aralık: family2 fiilleri (elle). odrasti → odrastao / odrasla (rasti gibi), umreti → umro / umrla (e düşer).
+  family2_028: { mSg: 'ličio', fSg: 'ličila' },
+  family2_029: { mSg: 'udao se', fSg: 'udala se' },
+  family2_030: { mSg: 'oženio se', fSg: 'oženila se' },
+  family2_031: { mSg: 'krstio', fSg: 'krstila' },
+  family2_032: { mSg: 'usvojio', fSg: 'usvojila' },
+  family2_033: { mSg: 'rodio se', fSg: 'rodila se' },
+  family2_034: { mSg: 'odrastao', fSg: 'odrasla' },
+  family2_035: { mSg: 'ostario', fSg: 'ostarila' },
+  family2_036: { mSg: 'umro', fSg: 'umrla' },
+  family2_037: { mSg: 'sahranio', fSg: 'sahranila' },
+  // 3 Aralık: home2 fiilleri (elle). Hepsi kuraldan; odvrnuti → odvrnuo (-nuti mastardan).
+  home2_026: { mSg: 'bušio', fSg: 'bušila' },
+  home2_027: { mSg: 'curio', fSg: 'curila' },
+  home2_028: { mSg: 'zalepio', fSg: 'zalepila' },
+  home2_029: { mSg: 'zašrafio', fSg: 'zašrafila' },
+  home2_030: { mSg: 'odvrnuo', fSg: 'odvrnula' },
+  home2_031: { mSg: 'rastavio', fSg: 'rastavila' },
+  home2_032: { mSg: 'montirao', fSg: 'montirala' },
+  home2_033: { mSg: 'sastavio', fSg: 'sastavila' },
+  home2_034: { mSg: 'zakucao', fSg: 'zakucala' },
+  home2_035: { mSg: 'renovirao', fSg: 'renovirala' },
+  // 3 Aralık: food3 fiilleri (elle).
+  food3_021: { mSg: 'punio', fSg: 'punila' },
+  food3_022: { mSg: 'zasladio', fSg: 'zasladila' },
 };
 
 const byId = new Map(CONJUGATIONS.map((entry) => [entry.wordId, entry]));
@@ -512,9 +600,9 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
     expect(participle?.fSg).toBe(expected.fSg);
   });
 
-  it('çoğunluk kuraldan, 31 fiil istisnadan gelir', () => {
+  it('çoğunluk kuraldan, 38 fiil istisnadan gelir', () => {
     const irregular = Object.keys(TRUTH).filter((id) => isParticipleIrregular(id));
-    expect(irregular).toHaveLength(31);
+    expect(irregular).toHaveLength(38);
     expect(irregular.sort()).toEqual([
       'actions_016', // Naći
       'actions_031', // Ući
@@ -525,6 +613,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'aspect_041', // Pomoći → pomogao
       'aspect_046', // Sesti → seo
       'aspect_048', // Obući se → obukao se
+      'chores_019', // Mesti → meo (3 Aralık)
       'cooking_023', // Peći → pekao
       'directions_023', // Presesti → preseo
       'directions_024', // Preći → prešao
@@ -533,12 +622,18 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
       'directions_029', // Stići → stigao
       'directions_031', // Odvesti → odveo
       'education_031', // Pasti → pao
+      'family2_034', // Odrasti → odrastao (3 Aralık)
+      'family2_036', // Umreti → umro (3 Aralık)
+      'hobbies_029', // Plesti → pleo (3 Aralık)
       'motion_009', // Prići → prišao
       'motion_011', // Obići → obišao
       'motion_013', // Poći → pošao
       'motion_014', // Zaobići → zaobišao
       'motion_015', // Naići → naišao
       'motion_028', // Dovesti → doveo
+      'nature2_025', // Teći → tekao (3 Aralık)
+      'officialdom_018', // Podneti → podneo (3 Aralık)
+      'officialdom_021', // Isteći → istekao
       'relationships_033', // Razvesti se → razveo se
       'relationships_036', // Sresti → sreo
       'routine_023', // Leći → legao
@@ -632,7 +727,7 @@ describe('geçmiş zaman ortacı (radni pridev)', () => {
   });
 
   it('istisna listesi dışarı doğru açıktır', () => {
-    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(31);
+    expect(PARTICIPLE_EXCEPTION_IDS).toHaveLength(38);
   });
 });
 

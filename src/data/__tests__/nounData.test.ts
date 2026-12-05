@@ -335,6 +335,64 @@ const TRUTH: Record<string, Gender> = {
   body2_016: 'm', body2_017: 'm', body2_018: 'm', body2_019: 'm', body2_020: 'm',
   body2_021: 'f', body2_022: 'f', body2_023: 'n', body2_024: 'n', body2_025: 'm',
   body2_026: 'n', body2_027: 'f', body2_028: 'f',
+  // 3 Aralık: feelings2, 66. ünite. Elle yazıldı, kuraldan türetilmedi. -ost'lu sekiz isim ve savest ünsüzle dişil, optimista / pesimista -a ile eril (istisna); kukavica dişil (erkeğe de söylenir).
+  feelings2_001: 'm', feelings2_002: 'f', feelings2_003: 'f', feelings2_004: 'f', feelings2_005: 'm',
+  feelings2_006: 'f', feelings2_007: 'f', feelings2_008: 'n', feelings2_009: 'f', feelings2_010: 'f',
+  feelings2_011: 'f', feelings2_012: 'f', feelings2_013: 'f', feelings2_014: 'f', feelings2_015: 'f',
+  feelings2_016: 'm', feelings2_017: 'f', feelings2_018: 'n', feelings2_019: 'f', feelings2_020: 'm',
+  feelings2_021: 'm',
+  // 3 Aralık: chores, 67. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi kuraldan: -a dişil, -e / -o nötr, ünsüzle bitenler eril.
+  chores_001: 'n', chores_002: 'f', chores_003: 'f', chores_004: 'f', chores_005: 'f',
+  chores_006: 'm', chores_007: 'm', chores_008: 'm', chores_009: 'f', chores_010: 'f',
+  chores_011: 'm', chores_012: 'm', chores_013: 'm', chores_014: 'f', chores_015: 'n',
+  chores_016: 'm', chores_017: 'f', chores_018: 'm',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. nezaposlenost -ost ile dişil (istisna); öteki 17 kuraldan.
+  jobsearch_001: 'f', jobsearch_002: 'f', jobsearch_003: 'n', jobsearch_004: 'f', jobsearch_005: 'm',
+  jobsearch_006: 'n', jobsearch_007: 'm', jobsearch_008: 'm', jobsearch_009: 'n', jobsearch_010: 'f',
+  jobsearch_011: 'm', jobsearch_012: 'm', jobsearch_013: 'm', jobsearch_014: 'm', jobsearch_015: 'f',
+  jobsearch_016: 'n', jobsearch_017: 'f', jobsearch_018: 'm',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi kuraldan: -a dişil, -e / -o nötr, ünsüzle bitenler eril.
+  officialdom_001: 'm', officialdom_002: 'n', officialdom_003: 'n', officialdom_004: 'm', officialdom_005: 'm',
+  officialdom_006: 'm', officialdom_007: 'f', officialdom_008: 'n', officialdom_009: 'f', officialdom_010: 'f',
+  officialdom_011: 'm', officialdom_012: 'm', officialdom_013: 'm', officialdom_014: 'm', officialdom_015: 'f',
+  officialdom_016: 'n', officialdom_017: 'n',
+  // 3 Aralık: city2, 70. ünite. Elle yazıldı, kuraldan türetilmedi. biciklista -a ile eril (istisna); öteki 21 kuraldan.
+  city2_001: 'm', city2_002: 'm', city2_003: 'm', city2_004: 'n', city2_005: 'm',
+  city2_006: 'f', city2_007: 'm', city2_008: 'f', city2_009: 'f', city2_010: 'm',
+  city2_011: 'm', city2_012: 'm', city2_013: 'f', city2_014: 'm', city2_015: 'm',
+  city2_016: 'n', city2_017: 'n', city2_018: 'f', city2_019: 'm', city2_020: 'm',
+  city2_021: 'm', city2_022: 'm',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. visoravan ünsüzle dişil (istisna); öteki 23 kuraldan.
+  nature2_001: 'f', nature2_002: 'f', nature2_003: 'f', nature2_004: 'm', nature2_005: 'f',
+  nature2_006: 'f', nature2_007: 'n', nature2_008: 'm', nature2_009: 'n', nature2_010: 'm',
+  nature2_011: 'm', nature2_012: 'm', nature2_013: 'f', nature2_014: 'f', nature2_015: 'f',
+  nature2_016: 'f', nature2_017: 'm', nature2_018: 'f', nature2_019: 'f', nature2_020: 'm',
+  nature2_021: 'f', nature2_022: 'f', nature2_023: 'm', nature2_024: 'f',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi kuraldan (istisna yok).
+  hobbies_001: 'm', hobbies_002: 'f', hobbies_003: 'f', hobbies_004: 'm', hobbies_005: 'm',
+  hobbies_006: 'm', hobbies_007: 'm', hobbies_008: 'n', hobbies_009: 'm', hobbies_010: 'n',
+  hobbies_011: 'f', hobbies_012: 'f', hobbies_013: 'm', hobbies_014: 'n', hobbies_015: 'f',
+  hobbies_016: 'm', hobbies_017: 'n', hobbies_018: 'n', hobbies_019: 'n', hobbies_020: 'm',
+  hobbies_021: 'm', hobbies_022: 'm', hobbies_023: 'm', hobbies_024: 'f', hobbies_025: 'm',
+  hobbies_026: 'm', hobbies_027: 'm',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. pradeda eril (deda gibi), smrt dişil (noć gibi): iki istisna.
+  family2_001: 'f', family2_002: 'f', family2_003: 'f', family2_004: 'm', family2_005: 'f',
+  family2_006: 'f', family2_007: 'm', family2_008: 'm', family2_009: 'f', family2_010: 'm',
+  family2_011: 'f', family2_012: 'm', family2_013: 'f', family2_014: 'm', family2_015: 'f',
+  family2_016: 'm', family2_017: 'f', family2_018: 'n', family2_019: 'f', family2_020: 'm',
+  family2_021: 'f', family2_022: 'm', family2_023: 'm', family2_024: 'f', family2_025: 'f',
+  family2_026: 'f', family2_027: 'n',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. İstisna yok: -a dişil, ünsüz eril.
+  home2_001: 'f', home2_002: 'f', home2_003: 'm', home2_004: 'f', home2_005: 'f',
+  home2_006: 'm', home2_007: 'f', home2_008: 'f', home2_009: 'm', home2_010: 'm',
+  home2_011: 'm', home2_012: 'm', home2_013: 'm', home2_014: 'f', home2_015: 'f',
+  home2_016: 'm', home2_017: 'm', home2_018: 'm', home2_019: 'f', home2_020: 'm',
+  home2_021: 'f', home2_022: 'f', home2_023: 'm', home2_024: 'm', home2_025: 'm',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. İstisna yok.
+  food3_001: 'f', food3_002: 'm', food3_003: 'm', food3_004: 'm', food3_005: 'f',
+  food3_006: 'f', food3_007: 'm', food3_008: 'f', food3_009: 'f', food3_010: 'm',
+  food3_011: 'f', food3_012: 'f', food3_013: 'f', food3_014: 'f', food3_015: 'f',
+  food3_016: 'm', food3_017: 'm', food3_018: 'f', food3_019: 'm', food3_020: 'f',
 };
 
 /** Sayılar ve zarflar isim DEĞİLDİR — onlara cinsiyet sormak yanlış olurdu. */
@@ -367,8 +425,8 @@ describe('isim cinsiyeti (rod)', () => {
   });
 
   describe('doğruluk tablosu', () => {
-    it('1411 ismin tamamı kapsanır', () => {
-      expect(Object.keys(TRUTH)).toHaveLength(1411);
+    it('1630 ismin tamamı kapsanır', () => {
+      expect(Object.keys(TRUTH)).toHaveLength(1630);
     });
 
     it('isim sayılan her kelime tabloda (yeni isim tablosuz eklenemez)', () => {
@@ -382,14 +440,14 @@ describe('isim cinsiyeti (rod)', () => {
 
     it('çoğunluk kuraldan, avuç dolusu istisnadan gelir', () => {
       const sources = Object.keys(TRUTH).map((id) => genderOf(id)?.source);
-      expect(sources.filter((s) => s === 'rule')).toHaveLength(1357);
-      expect(sources.filter((s) => s === 'exception')).toHaveLength(54);
+      expect(sources.filter((s) => s === 'rule')).toHaveLength(1560);
+      expect(sources.filter((s) => s === 'exception')).toHaveLength(70);
     });
   });
 
   describe('istisnalar', () => {
-    it('tam olarak 54 tanedir', () => {
-      expect(GENDER_EXCEPTION_IDS).toHaveLength(54);
+    it('tam olarak 70 tanedir', () => {
+      expect(GENDER_EXCEPTION_IDS).toHaveLength(70);
     });
 
     it('hepsinde kuralı neden yanılttığını anlatan bir not vardır', () => {

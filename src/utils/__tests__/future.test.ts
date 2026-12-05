@@ -115,6 +115,26 @@ const FUSED_JA: Record<string, string> = {
   Prenoćiti: 'prenoćiću', Uživati: 'uživaću', Poneti: 'poneću', Istraživati: 'istraživaću', 'Sunčati se': 'sunčaću se',
   // 2 Aralık: body2. Hepsi kaynaşık; h → š, t → ć, s → š gelecekte yok: mahaću, treptaću, češaću se.
   Zevati: 'zevaću', Mahati: 'mahaću', Klimati: 'klimaću', Treptati: 'treptaću', 'Češati se': 'češaću se',
+  // 3 Aralık: feelings2. Hepsi kaynaşık; -uj- gelecekte yok: poštovaću, dosađivaću se; -iti / -eti son i / e düşer: uvrediću, zavideću.
+  Nervirati: 'nerviraću', 'Kajati se': 'kajaću se', Razočarati: 'razočaraću', Uvrediti: 'uvrediću', Zavideti: 'zavideću', Poštovati: 'poštovaću', Ceniti: 'ceniću', 'Dosađivati se': 'dosađivaću se', Zbuniti: 'zbuniću',
+  // 3 Aralık: chores. mesti → mešću (s + ć → šć, jesti gibi); isprati → ispraću (mastardan).
+  Mesti: 'mešću', Provetriti: 'provetriću', Ribati: 'ribaću', Složiti: 'složiću', Pokupiti: 'pokupiću', Skloniti: 'skloniću', Dezinfikovati: 'dezinfikovaću', Isprati: 'ispraću', Glancati: 'glancaću',
+  // 3 Aralık: jobsearch. Hepsi kaynaşık; -uj- ve s → š gelecekte yok: štrajkovaću, penzionisaću se; odbiti → odbiću.
+  Zaposliti: 'zaposliću', Prihvatiti: 'prihvatiću', Odbiti: 'odbiću', Ponuditi: 'ponudiću', 'Penzionisati se': 'penzionisaću se', Štrajkovati: 'štrajkovaću', Zahtevati: 'zahtevaću', Unaprediti: 'unaprediću', 'Prekvalifikovati se': 'prekvalifikovaću se',
+  // 3 Aralık: officialdom. podneti → podneću (poneti gibi); isteći -ći fiili, ayrı yazılır: isteći ću.
+  Podneti: 'podneću', Izdati: 'izdaću', Važiti: 'važiću', Isteći: 'isteći ću', Obnoviti: 'obnoviću', 'Žaliti se': 'žaliću se', Ovlastiti: 'ovlastiću', Glasati: 'glasaću',
+  // 3 Aralık: city2. Hepsi kaynaşık.
+  Parkirati: 'parkiraću', Srušiti: 'srušiću', Asfaltirati: 'asfaltiraću', Preusmeriti: 'preusmeriću', Graditi: 'gradiću', Kočiti: 'kočiću', Trubiti: 'trubiću',
+  // 3 Aralık: nature2. teći -ći fiili, ayrı yazılır: teći ću.
+  Teći: 'teći ću', 'Ulivati se': 'ulivaću se', 'Izliti se': 'izliću se', 'Isušiti se': 'isušiću se',
+  // 3 Aralık: hobbies. plesti → plešću (mesti → mešću gibi, *plesću).
+  'Kartati se': 'kartaću se', Plesti: 'plešću', Heklati: 'heklaću', Šiti: 'šiću', Pecati: 'pecaću', Jahati: 'jahaću', Roniti: 'roniću', Gajiti: 'gajiću', 'Učlaniti se': 'učlaniću se', 'Opustiti se': 'opustiću se',
+  // 3 Aralık: family2. odrasti → odrašću (rasti → rašću gibi, *odrasću); umreti kuraldan: umreću.
+  Ličiti: 'ličiću', 'Udati se': 'udaću se', 'Oženiti se': 'oženiću se', Krstiti: 'krstiću', Usvojiti: 'usvojiću', 'Roditi se': 'rodiću se', Odrasti: 'odrašću', Ostariti: 'ostariću', Umreti: 'umreću', Sahraniti: 'sahraniću',
+  // 3 Aralık: home2. Hepsi kuraldan (-ti düşer, -ću): odvrnuću, renoviraću.
+  Bušiti: 'bušiću', Curiti: 'curiću', Zalepiti: 'zalepiću', Zašrafiti: 'zašrafiću', Odvrnuti: 'odvrnuću', Rastaviti: 'rastaviću', Montirati: 'montiraću', Sastaviti: 'sastaviću', Zakucati: 'zakucaću', Renovirati: 'renoviraću',
+  // 3 Aralık: food3.
+  Puniti: 'puniću', Zasladiti: 'zasladiću',
 };
 
 /** Altı kişinin tamamı, birkaç temsilci fiilde (ayrı yazım, istisna, dönüşlü dâhil). */

@@ -104,8 +104,12 @@ export interface InflectedForm {
   also?: InflectedKind[];
 }
 
-/** Bir çekimli biçim eşleşmesinin sırası: tam biçim, sözlük biçiminin baştan eşleşmesinden önce gelir. */
-const INFLECTED_EXACT_RANK = 1;
+/**
+ * Bir çekimli biçim eşleşmesinin sırası: tam biçim, sözlük biçiminin baştan eşleşmesinden (1) önce gelir.
+ * 3 Aralık: eskiden ikisi de 1'di ve eşitlik alfabeyle bozuluyordu; "oca" araması Otac yerine Očajan'ı
+ * (o-c-a ile başlıyor) öne çıkardı.
+ */
+const INFLECTED_EXACT_RANK = 0.5;
 const INFLECTED_PREFIX_RANK = 3;
 /** Kısa önek ("pi", "ka") yüzlerce biçimle eşleşir; biçimlerde önek araması bundan kısa sorguda yapılmaz. */
 const INFLECTED_PREFIX_MIN = 3;

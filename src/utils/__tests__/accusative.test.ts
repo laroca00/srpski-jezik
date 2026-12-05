@@ -403,6 +403,64 @@ const NEW_NOUNS_TRUTH: Record<string, string> = {
   body2_016: 'nokat', body2_017: 'struk', body2_018: 'kuk', body2_019: 'pupak', body2_020: 'pazuh',
   body2_021: 'butinu', body2_022: 'petu', body2_023: 'stopalo', body2_024: 'rebro', body2_025: 'mozak',
   body2_026: 'pluća', body2_027: 'grudi', body2_028: 'venu',
+  // 3 Aralık: feelings2, 66. ünite. Elle yazıldı, kuraldan türetilmedi. -ost'lu ve savest yalınla aynı (dişil ünsüzle); optimistu, pesimistu (-a ile eril).
+  feelings2_001: 'uzdah', feelings2_002: 'usamljenost', feelings2_003: 'nostalgiju', feelings2_004: 'zahvalnost', feelings2_005: 'karakter',
+  feelings2_006: 'osobinu', feelings2_007: 'krivicu', feelings2_008: 'saosećanje', feelings2_009: 'kukavicu', feelings2_010: 'lenjost',
+  feelings2_011: 'radoznalost', feelings2_012: 'upornost', feelings2_013: 'skromnost', feelings2_014: 'ambiciju', feelings2_015: 'savest',
+  feelings2_016: 'inat', feelings2_017: 'ljubaznost', feelings2_018: 'ponašanje', feelings2_019: 'iskrenost', feelings2_020: 'optimistu',
+  feelings2_021: 'pesimistu',
+  // 3 Aralık: chores, 67. ünite. Elle yazıldı, kuraldan türetilmedi. ljubimca (canlı, kayan a); kamenac, travnjak cansız, değişmez.
+  chores_001: 'čišćenje', chores_002: 'prljavštinu', chores_003: 'paučinu', chores_004: 'štipaljku', chores_005: 'vešalicu',
+  chores_006: 'džoger', chores_007: 'đubrovnik', chores_008: 'izbeljivač', chores_009: 'kosilicu', chores_010: 'lopatu',
+  chores_011: 'korov', chores_012: 'travnjak', chores_013: 'ljubimca', chores_014: 'ostavu', chores_015: 'domaćinstvo',
+  chores_016: 'kamenac', chores_017: 'mrvicu', chores_018: 'vešeraj',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. pripravnika (canlı); nezaposlenost yalınla aynı.
+  jobsearch_001: 'veštinu', jobsearch_002: 'kvalifikaciju', jobsearch_003: 'zanimanje', jobsearch_004: 'struku', jobsearch_005: 'pripravnika',
+  jobsearch_006: 'zaposlenje', jobsearch_007: 'bonus', jobsearch_008: 'otkaz', jobsearch_009: 'zapošljavanje', jobsearch_010: 'nezaposlenost',
+  jobsearch_011: 'sindikat', jobsearch_012: 'štrajk', jobsearch_013: 'prihod', jobsearch_014: 'sektor', jobsearch_015: 'industriju',
+  jobsearch_016: 'očekivanje', jobsearch_017: 'nadoknadu', jobsearch_018: 'staž',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. notara, državljanina, carinika (canlı); katastar cansız, değişmez.
+  officialdom_001: 'izvod', officialdom_002: 'prebivalište', officialdom_003: 'ministarstvo', officialdom_004: 'prevod', officialdom_005: 'notara',
+  officialdom_006: 'apostil', officialdom_007: 'izjavu', officialdom_008: 'punomoćje', officialdom_009: 'birokratiju', officialdom_010: 'žalbu',
+  officialdom_011: 'katastar', officialdom_012: 'državljanina', officialdom_013: 'azil', officialdom_014: 'carinika', officialdom_015: 'deklaraciju',
+  officialdom_016: 'glasanje', officialdom_017: 'ovlašćenje',
+  // 3 Aralık: city2, 70. ünite. Elle yazıldı, kuraldan türetilmedi. gradonačelnika (canlı), biciklistu (-a ile eril); toranj cansız, değişmez.
+  city2_001: 'podvožnjak', city2_002: 'nadvožnjak', city2_003: 'pothodnik', city2_004: 'gradilište', city2_005: 'ivičnjak',
+  city2_006: 'kanalizaciju', city2_007: 'vodovod', city2_008: 'banderu', city2_009: 'obilaznicu', city2_010: 'kontejner',
+  city2_011: 'soliter', city2_012: 'hidrant', city2_013: 'rupu', city2_014: 'gradonačelnika', city2_015: 'kolovoz',
+  city2_016: 'igralište', city2_017: 'šetalište', city2_018: 'dizalicu', city2_019: 'bager', city2_020: 'biciklistu',
+  city2_021: 'toranj', city2_022: 'ćorsokak',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi cansız; visoravan dişil ama ünsüzle, yalınla aynı.
+  nature2_001: 'visoravan', nature2_002: 'klisuru', nature2_003: 'deltu', nature2_004: 'greben', nature2_005: 'padinu',
+  nature2_006: 'močvaru', nature2_007: 'ušće', nature2_008: 'zaliv', nature2_009: 'poluostrvo', nature2_010: 'rt',
+  nature2_011: 'moreuz', nature2_012: 'šljunak', nature2_013: 'dinu', nature2_014: 'oazu', nature2_015: 'ravnicu',
+  nature2_016: 'prašumu', nature2_017: 'glečer', nature2_018: 'lavinu', nature2_019: 'lavu', nature2_020: 'krater',
+  nature2_021: 'plimu', nature2_022: 'oseku', nature2_023: 'kontinent', nature2_024: 'livadu',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: protivnika, pobednika, kolekcionara, goluba, člana; mamac cansız, yalınla aynı.
+  hobbies_001: 'šah', hobbies_002: 'figuru', hobbies_003: 'partiju', hobbies_004: 'potez', hobbies_005: 'protivnika',
+  hobbies_006: 'turnir', hobbies_007: 'pobednika', hobbies_008: 'pletenje', hobbies_009: 'vez', hobbies_010: 'klupko',
+  hobbies_011: 'keramiku', hobbies_012: 'glinu', hobbies_013: 'zanat', hobbies_014: 'pecanje', hobbies_015: 'udicu',
+  hobbies_016: 'mamac', hobbies_017: 'jahanje', hobbies_018: 'ronjenje', hobbies_019: 'jedrenje', hobbies_020: 'kolekcionara',
+  hobbies_021: 'akvarijum', hobbies_022: 'goluba', hobbies_023: 'bilijar', hobbies_024: 'kockicu', hobbies_025: 'klub',
+  hobbies_026: 'člana', hobbies_027: 'bend',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: nećaka, tasta, šuraka, devera, polubrata, očuha, dečaka; kayan a: blizanca, starca; pradeda -a ismi gibi: pradedu; smrt yalınla aynı.
+  family2_001: 'rodbinu', family2_002: 'strinu', family2_003: 'ujnu', family2_004: 'nećaka', family2_005: 'sestričnu',
+  family2_006: 'prababu', family2_007: 'pradedu', family2_008: 'tasta', family2_009: 'taštu', family2_010: 'šuraka',
+  family2_011: 'svastiku', family2_012: 'devera', family2_013: 'zaovu', family2_014: 'polubrata', family2_015: 'polusestru',
+  family2_016: 'očuha', family2_017: 'kumu', family2_018: 'krštenje', family2_019: 'trudnoću', family2_020: 'dečaka',
+  family2_021: 'devojčicu', family2_022: 'blizanca', family2_023: 'starca', family2_024: 'staricu', family2_025: 'smrt',
+  family2_026: 'sahranu', family2_027: 'groblje',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. Canlılar -a: električara, vodoinstalatera, molera, stolara, keramičara; valjak cansız (yalınla aynı).
+  home2_001: 'bušilicu', home2_002: 'testeru', home2_003: 'valjak', home2_004: 'libelu', home2_005: 'burgiju',
+  home2_006: 'osigurač', home2_007: 'slavinu', home2_008: 'žicu', home2_009: 'električara', home2_010: 'vodoinstalatera',
+  home2_011: 'kreč', home2_012: 'gips', home2_013: 'silikon', home2_014: 'pukotinu', home2_015: 'vlagu',
+  home2_016: 'molera', home2_017: 'stolara', home2_018: 'keramičara', home2_019: 'ciglu', home2_020: 'malter',
+  home2_021: 'izolaciju', home2_022: 'farbu', home2_023: 'ventil', home2_024: 'tipl', home2_025: 'oluk',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. Hepsi cansız: eril yalınla aynı (prebranac, podvarak, kulen).
+  food3_001: 'proju', food3_002: 'prebranac', food3_003: 'podvarak', food3_004: 'urnebes', food3_005: 'turšiju',
+  food3_006: 'slaninu', food3_007: 'kulen', food3_008: 'pršutu', food3_009: 'teletinu', food3_010: 'kačamak',
+  food3_011: 'lepinju', food3_012: 'krofnu', food3_013: 'tulumbu', food3_014: 'baklavu', food3_015: 'vanilicu',
+  food3_016: 'pekmez', food3_017: 'kompot', food3_018: 'šljivovicu', food3_019: 'ražnjić', food3_020: 'krempitu',
 };
 
 const NOUNS = INITIAL_VOCABULARY.filter((word) => word.category === 'food' || word.category === 'objects');

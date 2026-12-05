@@ -359,6 +359,64 @@ const TRUTH: Record<string, string> = {
   body2_016: 'noktom', body2_017: 'strukom', body2_018: 'kukom', body2_019: 'pupkom', body2_020: 'pazuhom',
   body2_021: 'butinom', body2_022: 'petom', body2_023: 'stopalom', body2_024: 'rebrom', body2_025: 'mozgom',
   body2_026: 'plućima', body2_027: 'grudima', body2_028: 'venom',
+  // 3 Aralık: feelings2, 66. ünite. Elle yazıldı, kuraldan türetilmedi. çok heceli -ost'lu dişiller -i (sa upornosti, vernosti gibi); savest iki heceli -st, savešću (vest → vešću gibi); optimistom.
+  feelings2_001: 'uzdahom', feelings2_002: 'usamljenosti', feelings2_003: 'nostalgijom', feelings2_004: 'zahvalnosti', feelings2_005: 'karakterom',
+  feelings2_006: 'osobinom', feelings2_007: 'krivicom', feelings2_008: 'saosećanjem', feelings2_009: 'kukavicom', feelings2_010: 'lenjosti',
+  feelings2_011: 'radoznalosti', feelings2_012: 'upornosti', feelings2_013: 'skromnosti', feelings2_014: 'ambicijom', feelings2_015: 'savešću',
+  feelings2_016: 'inatom', feelings2_017: 'ljubaznosti', feelings2_018: 'ponašanjem', feelings2_019: 'iskrenosti', feelings2_020: 'optimistom',
+  feelings2_021: 'pesimistom',
+  // 3 Aralık: chores, 67. ünite. Elle yazıldı, kuraldan türetilmedi. izbeljivačem, vešerajem (yumuşak ünsüz -em); ljubimcem, kamencem (-ac → -cem).
+  chores_001: 'čišćenjem', chores_002: 'prljavštinom', chores_003: 'paučinom', chores_004: 'štipaljkom', chores_005: 'vešalicom',
+  chores_006: 'džogerom', chores_007: 'đubrovnikom', chores_008: 'izbeljivačem', chores_009: 'kosilicom', chores_010: 'lopatom',
+  chores_011: 'korovom', chores_012: 'travnjakom', chores_013: 'ljubimcem', chores_014: 'ostavom', chores_015: 'domaćinstvom',
+  chores_016: 'kamencem', chores_017: 'mrvicom', chores_018: 'vešerajem',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. stažem (ž yumuşak, -em); nezaposlenosti (-ost).
+  jobsearch_001: 'veštinom', jobsearch_002: 'kvalifikacijom', jobsearch_003: 'zanimanjem', jobsearch_004: 'strukom', jobsearch_005: 'pripravnikom',
+  jobsearch_006: 'zaposlenjem', jobsearch_007: 'bonusom', jobsearch_008: 'otkazom', jobsearch_009: 'zapošljavanjem', jobsearch_010: 'nezaposlenosti',
+  jobsearch_011: 'sindikatom', jobsearch_012: 'štrajkom', jobsearch_013: 'prihodom', jobsearch_014: 'sektorom', jobsearch_015: 'industrijom',
+  jobsearch_016: 'očekivanjem', jobsearch_017: 'nadoknadom', jobsearch_018: 'stažem',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. katastrom (kayan a); prebivalištem, punomoćjem (-e → -em).
+  officialdom_001: 'izvodom', officialdom_002: 'prebivalištem', officialdom_003: 'ministarstvom', officialdom_004: 'prevodom', officialdom_005: 'notarom',
+  officialdom_006: 'apostilom', officialdom_007: 'izjavom', officialdom_008: 'punomoćjem', officialdom_009: 'birokratijom', officialdom_010: 'žalbom',
+  officialdom_011: 'katastrom', officialdom_012: 'državljaninom', officialdom_013: 'azilom', officialdom_014: 'carinikom', officialdom_015: 'deklaracijom',
+  officialdom_016: 'glasanjem', officialdom_017: 'ovlašćenjem',
+  // 3 Aralık: city2, 70. ünite. Elle yazıldı, kuraldan türetilmedi. tornjem (kayan a + nj yumuşak), obilaznicom, biciklistom.
+  city2_001: 'podvožnjakom', city2_002: 'nadvožnjakom', city2_003: 'pothodnikom', city2_004: 'gradilištem', city2_005: 'ivičnjakom',
+  city2_006: 'kanalizacijom', city2_007: 'vodovodom', city2_008: 'banderom', city2_009: 'obilaznicom', city2_010: 'kontejnerom',
+  city2_011: 'soliterom', city2_012: 'hidrantom', city2_013: 'rupom', city2_014: 'gradonačelnikom', city2_015: 'kolovozom',
+  city2_016: 'igralištem', city2_017: 'šetalištem', city2_018: 'dizalicom', city2_019: 'bagerom', city2_020: 'biciklistom',
+  city2_021: 'tornjem', city2_022: 'ćorsokakom',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. visoravni (çok heceli dişil ünsüz -i), šljunkom (kayan a), ušćem.
+  nature2_001: 'visoravni', nature2_002: 'klisurom', nature2_003: 'deltom', nature2_004: 'grebenom', nature2_005: 'padinom',
+  nature2_006: 'močvarom', nature2_007: 'ušćem', nature2_008: 'zalivom', nature2_009: 'poluostrvom', nature2_010: 'rtom',
+  nature2_011: 'moreuzom', nature2_012: 'šljunkom', nature2_013: 'dinom', nature2_014: 'oazom', nature2_015: 'ravnicom',
+  nature2_016: 'prašumom', nature2_017: 'glečerom', nature2_018: 'lavinom', nature2_019: 'lavom', nature2_020: 'kraterom',
+  nature2_021: 'plimom', nature2_022: 'osekom', nature2_023: 'kontinentom', nature2_024: 'livadom',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. mamcem (kayan a, c yumuşak → -em), šahom (h sert).
+  hobbies_001: 'šahom', hobbies_002: 'figurom', hobbies_003: 'partijom', hobbies_004: 'potezom', hobbies_005: 'protivnikom',
+  hobbies_006: 'turnirom', hobbies_007: 'pobednikom', hobbies_008: 'pletenjem', hobbies_009: 'vezom', hobbies_010: 'klupkom',
+  hobbies_011: 'keramikom', hobbies_012: 'glinom', hobbies_013: 'zanatom', hobbies_014: 'pecanjem', hobbies_015: 'udicom',
+  hobbies_016: 'mamcem', hobbies_017: 'jahanjem', hobbies_018: 'ronjenjem', hobbies_019: 'jedrenjem', hobbies_020: 'kolekcionarom',
+  hobbies_021: 'akvarijumom', hobbies_022: 'golubom', hobbies_023: 'bilijarom', hobbies_024: 'kockicom', hobbies_025: 'klubom',
+  hobbies_026: 'članom', hobbies_027: 'bendom',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. blizancem, starcem (kayan a, c yumuşak → -em), smrću (t + j → ć), krštenjem, grobljem.
+  family2_001: 'rodbinom', family2_002: 'strinom', family2_003: 'ujnom', family2_004: 'nećakom', family2_005: 'sestričnom',
+  family2_006: 'prababom', family2_007: 'pradedom', family2_008: 'tastom', family2_009: 'taštom', family2_010: 'šurakom',
+  family2_011: 'svastikom', family2_012: 'deverom', family2_013: 'zaovom', family2_014: 'polubratom', family2_015: 'polusestrom',
+  family2_016: 'očuhom', family2_017: 'kumom', family2_018: 'krštenjem', family2_019: 'trudnoćom', family2_020: 'dečakom',
+  family2_021: 'devojčicom', family2_022: 'blizancem', family2_023: 'starcem', family2_024: 'staricom', family2_025: 'smrću',
+  family2_026: 'sahranom', family2_027: 'grobljem',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. valjkom (kayan a), osiguračem ve krečem (č yumuşak → -em), električarom (-ar → -om).
+  home2_001: 'bušilicom', home2_002: 'testerom', home2_003: 'valjkom', home2_004: 'libelom', home2_005: 'burgijom',
+  home2_006: 'osiguračem', home2_007: 'slavinom', home2_008: 'žicom', home2_009: 'električarom', home2_010: 'vodoinstalaterom',
+  home2_011: 'krečem', home2_012: 'gipsom', home2_013: 'silikonom', home2_014: 'pukotinom', home2_015: 'vlagom',
+  home2_016: 'molerom', home2_017: 'stolarom', home2_018: 'keramičarom', home2_019: 'ciglom', home2_020: 'malterom',
+  home2_021: 'izolacijom', home2_022: 'farbom', home2_023: 'ventilom', home2_024: 'tiplom', home2_025: 'olukom',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. prebrancem ve ražnjićem (yumuşak ünsüz → -em), podvarkom (kayan a).
+  food3_001: 'projom', food3_002: 'prebrancem', food3_003: 'podvarkom', food3_004: 'urnebesom', food3_005: 'turšijom',
+  food3_006: 'slaninom', food3_007: 'kulenom', food3_008: 'pršutom', food3_009: 'teletinom', food3_010: 'kačamakom',
+  food3_011: 'lepinjom', food3_012: 'krofnom', food3_013: 'tulumbom', food3_014: 'baklavom', food3_015: 'vanilicom',
+  food3_016: 'pekmezom', food3_017: 'kompotom', food3_018: 'šljivovicom', food3_019: 'ražnjićem', food3_020: 'krempitom',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {

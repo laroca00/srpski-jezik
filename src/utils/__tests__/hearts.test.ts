@@ -3,6 +3,7 @@ import {
   HEART_REFILL_MS,
   MAX_HEARTS,
   formatRefillCountdown,
+  heartsStatus,
   fullHearts,
   gainHearts,
   loseHeart,
@@ -60,5 +61,21 @@ describe('canlar', () => {
     expect(formatRefillCountdown(tr, 2 * 60 * 60 * 1000)).toBe('2 sa');
     expect(formatRefillCountdown(tr, 30 * 1000)).toBe('1 dk');
     expect(formatRefillCountdown(en, 3 * 60 * 60 * 1000 + 12 * 60 * 1000)).toBe('3 h 12 min');
+  });
+});
+
+describe('can satırının durumu', () => {
+  const NOW = 1_000_000;
+  // Elle: (can, sonraki can anı, sınırsız) → durum.
+  it.each([
+    ['Pro, can 0 da olsa sınırsız', 0, NOW + 5000, true, { kind: 'unlimited' }],
+    ['5 can dolu', 5, null, false, { kind: 'full' }],
+    ['5 can, eski bir dolum anı kalmış: yine dolu', 5, NOW + 5000, false, { kind: 'full' }],
+    ['3 can, dolum anı bilinmiyor: dolu gösterilir', 3, null, false, { kind: 'full' }],
+    ['3 can, 5 sn kaldı', 3, NOW + 5000, false, { kind: 'refill', remainingMs: 5000 }],
+    ['0 can, 4 saat kaldı', 0, NOW + 4 * 60 * 60 * 1000, false, { kind: 'refill', remainingMs: 4 * 60 * 60 * 1000 }],
+    ['4 can, dolum anı geçmiş: 0', 4, NOW - 10, false, { kind: 'refill', remainingMs: 0 }],
+  ] as const)('%s', (_label, hearts, nextHeartAt, unlimited, expected) => {
+    expect(heartsStatus(hearts, nextHeartAt, NOW, unlimited)).toEqual(expected);
   });
 });

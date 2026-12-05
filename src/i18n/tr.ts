@@ -988,10 +988,17 @@ export const tr = {
     toolsTitle: 'Araçlar',
     toolsA11y: 'Araçları aç',
     toolsClose: 'Kapat',
+    pathExamA11y: (state: string, best: number | null) => `Ünite sınavı, ${state}${best === null ? '' : `, en iyi %${best}`}`,
+    pathExamBadge: (best: number) => `%${best}`,
     pathDivider: (order: number, title: string) => `Ünite ${order}: ${title}`,
     pathBannerLabel: (part: number, order: number) => `Bölüm ${part}, Ünite ${order}`,
     courseA11y: 'Sırpça kursu',
-    statsA11y: (streak: number, xp: number, hearts: number) => `${streak} günlük seri, ${xp} XP, ${hearts} can`,
+    streakA11y: (streak: number) => `${streak} günlük seri. Seri ekranını aç`,
+    xpA11y: (xp: number) => `${xp} XP. İlerleme panelini aç`,
+    heartsA11y: (hearts: number) => `${hearts} can. Can durumunu aç`,
+    heartsTitle: 'Canlar',
+    heartsRule: (hours: number) =>
+      `Derste ve quizde her yanlış cevap 1 can götürür. Eksik can ${hours} saatte bir dolar; pratik oturumunu bitirmek de can kazandırır.`,
     completed: (done: number, total: number) => `${done} / ${total} ders tamamlandı`,
     nextLessonA11y: (title: string) => `Sıradaki ders: ${title}`,
     nextLesson: 'Sıradaki ders',
@@ -1757,8 +1764,8 @@ export const tr = {
 
   placement: {
     introTitle: 'Biraz Sırpça biliyor musun?',
-    introBody:
-      'Kısa bir testle bildiğin üniteleri atlayabilirsin. En fazla 20 soru, kolaydan zora. İkinci yanlışta test biter ve oradan başlarsın.',
+    introBody: (count: number) =>
+      `Kısa bir testle bildiğin üniteleri atlayabilirsin. En fazla ${count} soru, kolaydan zora. İkinci yanlışta test biter ve oradan başlarsın.`,
     retakeBody:
       'Testi yeniden yapabilirsin. Daha düşük bir sonuç, tamamladığın dersleri geri almaz.',
     lastResult: (order: number | null) => (order === null ? 'Son sonuç: baştan başla' : `Son sonuç: ${order}. üniteden başla`),

@@ -15,16 +15,35 @@ interface StatsBarProps {
   hearts: number;
   courseLabel: string;
   menuLabel: string;
-  statsLabel: (streak: number, xp: number, hearts: number) => string;
+  streakLabel: string;
+  xpLabel: string;
+  heartsLabel: string;
   onOpenMenu: () => void;
+  /** Seri → seri ekranı, XP → İlerleme paneli, can → can sayfası. */
+  onOpenStreak: () => void;
+  onOpenXp: () => void;
+  onOpenHearts: () => void;
 }
 
 /**
  * Yolun üstündeki durum çubuğu: solda araçlar menüsünü açan ikon, sağda seri,
- * XP ve can (her sayı kendi renginde ikonuyla) ve en sağda kursun dili olarak
- * Sırbistan bayrağı (yalnızca gösterge, basılmaz).
+ * XP ve can (her sayı kendi renginde ikonuyla, her biri basılır, en az 44×44)
+ * ve en sağda kursun dili olarak Sırbistan bayrağı (yalnızca gösterge, basılmaz).
  */
-export function StatsBar({ streak, xp, hearts, courseLabel, menuLabel, statsLabel, onOpenMenu }: StatsBarProps) {
+export function StatsBar({
+  streak,
+  xp,
+  hearts,
+  courseLabel,
+  menuLabel,
+  streakLabel,
+  xpLabel,
+  heartsLabel,
+  onOpenMenu,
+  onOpenStreak,
+  onOpenXp,
+  onOpenHearts,
+}: StatsBarProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
 
@@ -43,10 +62,10 @@ export function StatsBar({ streak, xp, hearts, courseLabel, menuLabel, statsLabe
       </Pressable>
 
       <View style={styles.right}>
-        <View style={styles.stats} accessible accessibilityLabel={statsLabel(streak, xp, hearts)}>
-          <Stat icon="flame" color={colors.brand.secondary} value={streak} />
-          <Stat icon="flash" color={colors.accent.slateBlue} value={xp} />
-          <Stat icon="heart" color={colors.feedback.error} value={hearts} />
+        <View style={styles.stats}>
+          <Stat icon="flame" color={colors.brand.secondary} value={streak} label={streakLabel} onPress={onOpenStreak} />
+          <Stat icon="flash" color={colors.accent.slateBlue} value={xp} label={xpLabel} onPress={onOpenXp} />
+          <Stat icon="heart" color={colors.feedback.error} value={hearts} label={heartsLabel} onPress={onOpenHearts} />
         </View>
         {/* Gerçek Sırbistan bayrağı (arma dâhil): sistemin bayrak emojisi; elle çizilen armalı bayrak bu boyutta seçilmez. */}
         <Text style={styles.flag} allowFontScaling={false} accessibilityLabel={courseLabel}>
@@ -57,13 +76,29 @@ export function StatsBar({ streak, xp, hearts, courseLabel, menuLabel, statsLabe
   );
 }
 
-function Stat({ icon, color, value }: { icon: keyof typeof Ionicons.glyphMap; color: string; value: number }) {
+interface StatProps {
+  icon: keyof typeof Ionicons.glyphMap;
+  color: string;
+  value: number;
+  label: string;
+  onPress: () => void;
+}
+
+function Stat({ icon, color, value, label, onPress }: StatProps) {
   const styles = useThemedStyles(createStyles);
   return (
-    <View style={styles.stat}>
+    <Pressable
+      onPress={() => {
+        tapFeedback();
+        onPress();
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={({ pressed }) => [styles.stat, pressed && styles.pressed]}
+    >
       <Ionicons name={icon} size={22} color={color} />
       <Text style={[styles.value, { color }]}>{value}</Text>
-    </View>
+    </Pressable>
   );
 }
 
@@ -86,8 +121,17 @@ function createStyles(colors: Colors) {
     right: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.lg },
     flag: { fontSize: 30, lineHeight: 36 },
     pressed: { opacity: 0.7 },
-    stats: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.lg },
-    stat: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.xs },
+    // Basılabilir alanlar 44×44'e büyüdü (iki yanda xs dolgu); boşluk md'ye indi ki görünen aralık eskisi gibi (lg) kalsın.
+    stats: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
+    stat: {
+      flexDirection: 'row' as const,
+      alignItems: 'center' as const,
+      justifyContent: 'center' as const,
+      gap: spacing.xs,
+      minWidth: minTouchSize,
+      minHeight: minTouchSize,
+      paddingHorizontal: spacing.xs,
+    },
     value: { fontFamily: fontFamily.bold, fontSize: fontSize.body, fontVariant: ['tabular-nums' as const] },
   };
 }
