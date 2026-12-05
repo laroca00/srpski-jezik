@@ -5434,7 +5434,7 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Marko, danas je veliko čišćenje!', turkish: 'Marko, bugün büyük temizlik var!', english: 'Marko, today is the big clean!' },
       { ...MARKO, serbian: 'Dobro. Ja brišem prašinu.', turkish: 'Peki. Ben toz alıyorum.', english: 'All right. I will dust.' },
       { ...ANA, serbian: 'A ja metem i ribam kupatilo.', turkish: 'Ben de süpürüyorum ve banyoyu ovuyorum.', english: 'And I will sweep and scrub the bathroom.' },
-      { ...MARKO, serbian: 'Ima paučina iznad prozora.', turkish: 'Pencerenin üstünde örümcek ağı var.', english: 'There is a cobweb above the window.' },
+      { ...MARKO, serbian: 'Iznad prozora je paučina.', turkish: 'Pencerenin üstünde örümcek ağı var.', english: 'There is a cobweb above the window.' },
       { ...ANA, serbian: 'Gde je metla?', turkish: 'Süpürge nerede?', english: 'Where is the broom?' },
     ],
   },

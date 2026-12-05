@@ -7,6 +7,7 @@ import { NEW_PERSON_IDS, NEW_THING_IDS, NEW_TOPIC_IDS } from '@data/caseRolesDat
 import { SITUATION_PLACE_IDS } from '@data/locativeData';
 import { TRANSPORT_IDS } from '@data/instrumentalData';
 import { adjectivePhrase } from '@utils/adjective';
+import { getLessonIntro } from '@data/lessonIntroData';
 
 /**
  * 3 Aralık: `chores` partisi (50 kelime, 67. ünite "Kućni Poslovi"; Aralık kuyruğu D'nin ikinci partisi).
@@ -154,5 +155,29 @@ describe('ev işleri (u67)', () => {
       });
       expect(built).toEqual(phrases);
     });
+  });
+});
+
+/**
+ * 5 Aralık dil incelemesi: varlık bildiren "ima" (there is) kütle isimlerini genitifte ister:
+ * "ima paučine / prljavštine / kamenca / korova", *"Ima paučina iznad prozora".
+ * Yalın biçimler elle yazıldı.
+ */
+describe('u67 ders girişleri: "ima"dan sonra kütle ismi genitifte', () => {
+  const NOMINATIVE_MASS = new Set(['paučina', 'prljavština', 'kamenac', 'korov', 'prašina', 'vlaga']);
+  const tokens = (sentence: string) => sentence.toLowerCase().split(/[\s,.!?;:]+/).filter(Boolean);
+
+  it.each(['u67_l1', 'u67_l2', 'u67_l3', 'u67_l4', 'u67_l5'])('%s', (lessonId) => {
+    const intro = getLessonIntro(lessonId);
+    expect(intro).toBeDefined();
+    const sentences = [...(intro?.examples ?? []), ...(intro?.dialogue ?? [])].map((line) => line.serbian);
+    for (const sentence of sentences) {
+      const words = tokens(sentence);
+      words.forEach((word, index) => {
+        if (word !== 'ima') return;
+        const following = words.slice(index + 1, index + 3);
+        expect({ sentence, mass: following.filter((next) => NOMINATIVE_MASS.has(next)) }).toEqual({ sentence, mass: [] });
+      });
+    }
   });
 });
