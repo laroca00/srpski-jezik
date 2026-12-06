@@ -131,7 +131,7 @@ Sahibin kararı (24 Kasım): 1274 → 2000. Karışık: ~200 kelime A1 boşlukla
 
 ### A. Seviye testi
 
-- [ ] **u34-u43 kuşağı** — Sahip onayladı (2 Aralık). Seviye testine çoğul (u34), çoğulda hâller (u35), çoğul sıfat (u36) ve hâllerde sıfat (u43) için kuşaklar; u37-u42 kelime üniteleri ara geçiş sayılır (o kuşağı geçen u43'ün sonuna yerleşir). Yerleşme sınırı u43'e çıkar; soru sayısı kuşak başına 2 kuralıyla artar, "20 soru" metni sayıdan türetilir (sabit metin kalmaz), iki dilde. `placement.test.ts`'teki kuşak listesi ve bitiş ünitesi testleri elle güncellenir; yeni kuşakların soruları bağımsız tabloyla, mutasyonla.
+- [x] **u34-u43 kuşağı** — 7 Aralık 02:00 turu: dört yeni kuşak (u33-34 çoğul, u35 çoğulda hâller, u36 çoğul sıfat, u37-43 hâllerde sıfat; u33 rol yapma çoğul kuşağına, u37-42 kelimesi son kuşağın kelime sorusu), yerleşme sınırı u43 (başlangıç u44), en fazla 28 soru ve giriş metni `PLACEMENT_MAX_QUESTIONS`'tan iki dilde; bağımsız tablo (34 isim × 4 çoğul hâl, 63 cümle cevabı), 8 mutasyon. Cihazda görülmedi: giriş metni, 28 soruluk test uzunluğu. Eski not: Sahip onayladı (2 Aralık). Seviye testine çoğul (u34), çoğulda hâller (u35), çoğul sıfat (u36) ve hâllerde sıfat (u43) için kuşaklar; u37-u42 kelime üniteleri ara geçiş sayılır (o kuşağı geçen u43'ün sonuna yerleşir). Yerleşme sınırı u43'e çıkar; soru sayısı kuşak başına 2 kuralıyla artar, "20 soru" metni sayıdan türetilir (sabit metin kalmaz), iki dilde. `placement.test.ts`'teki kuşak listesi ve bitiş ünitesi testleri elle güncellenir; yeni kuşakların soruları bağımsız tabloyla, mutasyonla.
 
 ### B. Ders yolu eksikleri (`components/path`, `UnitsScreen`)
 

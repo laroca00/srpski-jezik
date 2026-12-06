@@ -1741,8 +1741,8 @@ export const en: Messages = {
 
   placement: {
     introTitle: 'Do you know some Serbian?',
-    introBody:
-      'A short test lets you skip the units you already know. At most 20 questions, from easy to hard. The test ends at the second mistake and you start from there.',
+    introBody: (count: number) =>
+      `A short test lets you skip the units you already know. At most ${count} questions, from easy to hard. The test ends at the second mistake and you start from there.`,
     retakeBody:
       'You can take the test again. A lower result does not undo lessons you have completed.',
     lastResult: (order: number | null) => (order === null ? 'Last result: start from the beginning' : `Last result: start at unit ${order}`),

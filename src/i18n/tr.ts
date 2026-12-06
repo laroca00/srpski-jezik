@@ -1757,8 +1757,8 @@ export const tr = {
 
   placement: {
     introTitle: 'Biraz Sırpça biliyor musun?',
-    introBody:
-      'Kısa bir testle bildiğin üniteleri atlayabilirsin. En fazla 20 soru, kolaydan zora. İkinci yanlışta test biter ve oradan başlarsın.',
+    introBody: (count: number) =>
+      `Kısa bir testle bildiğin üniteleri atlayabilirsin. En fazla ${count} soru, kolaydan zora. İkinci yanlışta test biter ve oradan başlarsın.`,
     retakeBody:
       'Testi yeniden yapabilirsin. Daha düşük bir sonuç, tamamladığın dersleri geri almaz.',
     lastResult: (order: number | null) => (order === null ? 'Son sonuç: baştan başla' : `Son sonuç: ${order}. üniteden başla`),

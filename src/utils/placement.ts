@@ -3,13 +3,17 @@ import type { GrammarRoute } from '@/types/lesson';
 /**
  * Seviye testi — saf puanlama. Soru üretimi placementService'te, ekran ayrı.
  *
- * Müfredat 10 kuşağa bölünür; her kuşaktan 2 soru (toplam 20), kuşaklar
- * sırayla sorulur. Test **ikinci yanlışta durur**: bir dikkatsizlik hoş görülür,
+ * Müfredat 14 kuşağa bölünür; her kuşaktan 2 soru (toplam 28,
+ * `PLACEMENT_MAX_QUESTIONS`), kuşaklar sırayla sorulur. Test **ikinci yanlışta durur**: bir dikkatsizlik hoş görülür,
  * ikincisi "buradan sonrasını henüz bilmiyorsun" demektir. Yerleştirme, ikinci
  * yanlıştan ÖNCE bütün soruları cevaplanmış kuşakların sonuna kadardır; ikinci
- * yanlışın geldiği kuşak geçilmiş sayılmaz. Hiç yanlış ya da tek yanlışla 20
- * soru biterse 32. ünitenin sonuna kadar yerleşilir (33. ünite rol yapma
- * sahneleri; sınanacak yeni dilbilgisi yok, açık kalır).
+ * yanlışın geldiği kuşak geçilmiş sayılmaz. Hiç yanlış ya da tek yanlışla bütün
+ * sorular biterse 43. ünitenin sonuna kadar yerleşilir.
+ *
+ * 7 Aralık: u33-u43 eklendi. 33. ünite (rol yapma sahneleri, yeni dilbilgisi
+ * yok) çoğul kuşağına (u34) girer: çoğulu geçen, sahneleri de geçmiş sayılır.
+ * u37-u42 kelime üniteleri ara geçiş; hâllerde sıfat (u43) kuşağının kelime
+ * sorusu onların kelimesinden gelir, kuşağı geçen u43'ün sonuna yerleşir.
  */
 
 /** Test bu kadar yanlışta durur. */
@@ -42,7 +46,14 @@ export const PLACEMENT_BANDS: readonly PlacementBand[] = [
   { unitIds: ['u22', 'u23', 'u24', 'u25', 'u26', 'u27'], grammar: [] },
   { unitIds: ['u28', 'u29', 'u30'], grammar: ['Vocative', 'Future', 'Pronouns'] },
   { unitIds: ['u31', 'u32'], grammar: ['Numbers', 'Negation'] },
+  { unitIds: ['u33', 'u34'], grammar: ['Plural'] },
+  { unitIds: ['u35'], grammar: ['PluralCases'] },
+  { unitIds: ['u36'], grammar: ['AdjectivePlural'] },
+  { unitIds: ['u37', 'u38', 'u39', 'u40', 'u41', 'u42', 'u43'], grammar: ['CaseAgreement'] },
 ];
+
+/** Testin en fazla soru sayısı; ekrandaki "En fazla N soru" buradan. */
+export const PLACEMENT_MAX_QUESTIONS = PLACEMENT_BANDS.length * PLACEMENT_QUESTIONS_PER_BAND;
 
 export interface PlacementProgress {
   /** Test bitti mi (ikinci yanlış ya da bütün sorular). */
