@@ -9,8 +9,13 @@ import { spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
 import { localized, toUpper } from '@utils/localize';
 import { pathNodeState, pathOffset } from '@utils/lessonPath';
+import { unitExamStop, type ExamScore } from '@utils/unitExam';
 import type { UnitState } from '@/types/lesson';
 import { PathNode, SLOT } from './PathNode';
+import { ExamStop } from './ExamStop';
+
+/** Sınav durağının balon anahtarı (ders kimliğiyle çakışmasın). */
+export const examHintKey = (unitId: string) => `exam:${unitId}`;
 
 /** Duraklar arası dikey adım ve zikzağın genliği (px). */
 const ROW = SLOT + spacing.xs;
@@ -27,6 +32,9 @@ interface UnitPathProps {
   hintLessonId: string | null;
   onOpenLesson: (lessonId: string) => void;
   onLockedPress: (lessonId: string) => void;
+  /** Ünite sınavının en iyi puanı (yoksa null); durak bundan ve tekrar dersinden türetilir. */
+  examBest: ExamScore | null;
+  onOpenExam: (unitId: string) => void;
 }
 
 /**
@@ -36,17 +44,20 @@ interface UnitPathProps {
  * başlık ünitenin altında durur; sıradaki durağın yanında öğrencinin avatarı.
  * Ünitenin şeridi ekranın üstünde sabit (UnitsScreen).
  */
-function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLesson, onLockedPress }: UnitPathProps) {
+function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLesson, onLockedPress, examBest, onOpenExam }: UnitPathProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const { t, language, profile } = useLocale();
   const { unit, lessons } = unitState;
+  const examStop = unitExamStop(unitState, examBest);
   const tone = identityTone(colors, unit.order - 1);
   const unitTitle = localized(unit, 'title', language);
   const currentIndex = lessons.findIndex((state) => state.lesson.id === nextLessonId);
   // Görsel sıra ters: dersin yeri (n-1-index). En üstteki durak sıradaki dersse baloncuğa yer aç.
   const last = lessons.length - 1;
-  const rowOf = (index: number) => last - index;
+  // Sınav durağı varsa en üst satır onundur (tekrar dersinden sonra); dersler bir satır aşağı iner.
+  const examRows = examStop ? 1 : 0;
+  const rowOf = (index: number) => last - index + examRows;
   // Sıradaki durağın üstünde baloncuğa yer: o durak ve altındakiler CALLOUT_PAD kadar aşağı iner.
   const currentRow = currentIndex >= 0 ? rowOf(currentIndex) : -1;
   const yOf = (row: number) => spacing.sm + row * ROW + (currentRow >= 0 && row >= currentRow ? CALLOUT_PAD : 0);
@@ -59,13 +70,26 @@ function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLe
   return (
     <View>
 
-      <View style={{ height: spacing.sm + lessons.length * ROW + (currentRow >= 0 ? CALLOUT_PAD : 0) }}>
+      <View style={{ height: spacing.sm + (lessons.length + examRows) * ROW + (currentRow >= 0 ? CALLOUT_PAD : 0) }}>
         {mascotIndex >= 0 && (
           <View
             pointerEvents="none"
             style={[styles.mascot, { top: yOf(rowOf(mascotIndex)) + (SLOT - MASCOT) / 2, transform: [{ translateX: mascotSide * AMPLITUDE * 1.5 }] }]}
           >
             <KilimAvatar avatarId={profile.avatar} initial={initial} size={MASCOT} />
+          </View>
+        )}
+
+        {examStop && (
+          <View style={[styles.row, { top: yOf(0), transform: [{ translateX: pathOffset(lessons.length, unit.order) * AMPLITUDE }] }]}>
+            <ExamStop
+              stop={examStop}
+              tone={tone}
+              percentLabel={examStop.bestPercent === null ? null : t.units.pathExamPercent(examStop.bestPercent)}
+              hint={hintLessonId === examHintKey(unit.id) ? t.units.pathExamLockedHint : undefined}
+              accessibilityLabel={t.units.pathExamA11y(t.units.pathExamState[examStop.status], examStop.bestPercent)}
+              onPress={() => (examStop.status === 'locked' ? onLockedPress(examHintKey(unit.id)) : onOpenExam(unit.id))}
+            />
           </View>
         )}
 

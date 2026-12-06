@@ -1,4 +1,5 @@
-import type { GrammarRoute, Unit } from '@/types/lesson';
+import type { GrammarRoute, Unit, UnitState } from '@/types/lesson';
+import { examPercent } from '@utils/topicExam';
 import { ALL_LESSONS, UNITS } from '@data/lessonData';
 
 /**
@@ -98,4 +99,26 @@ export function bestExamScores(rows: readonly (ExamScore & { id: string })[]): M
     if (better) best.set(id, { correct, total });
   }
   return best;
+}
+
+/** Dersler yolundaki sınav durağı (7 Aralık): durumu ve en iyi puanın yüzdesi (yoksa null). */
+export interface UnitExamStop {
+  status: UnitExamStatus;
+  bestPercent: number | null;
+}
+
+/**
+ * Ünitenin yolunun en üstündeki sınav durağı: sınavı olmayan ünitede (tekrar
+ * dersi yok) null. Tekrar dersi bitmeden kilitli; en iyi puan varsa durağın
+ * altında yüzdesi. Durum ünite sayfasındaki kartla aynı kuraldan
+ * (`unitExamStatus`), iki giriş aynı şeyi söylesin.
+ */
+export function unitExamStop(state: Pick<UnitState, 'unit' | 'lessons'>, best: ExamScore | null): UnitExamStop | null {
+  if (!hasUnitExam(state.unit)) return null;
+  const reviewCompleted = state.lessons.some((item) => item.lesson.kind === 'review' && item.isCompleted);
+  const scored = best !== null && best.total > 0;
+  return {
+    status: unitExamStatus(reviewCompleted, best),
+    bestPercent: scored ? examPercent(best.correct, best.total) : null,
+  };
 }

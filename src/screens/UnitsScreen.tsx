@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { ActivityIndicator, View, type FlatList, type ViewToken } from 'react-native';
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,6 +12,8 @@ import { ToolsSheet } from '@components/path/ToolsSheet';
 import { HeartsSheet } from '@components/path/HeartsSheet';
 import { usePremium } from '@context/PremiumContext';
 import { PRACTICE_QUIZ_ID } from '@services/practiceService';
+import { getUnitExamBests } from '@services/unitExamService';
+import type { ExamScore } from '@utils/unitExam';
 import { useCollapseOnScroll } from '@context/TabBarScrollContext';
 import { useGamificationContext } from '@context/GamificationContext';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -45,6 +48,7 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
   const copy = t.units;
   const [toolsOpen, setToolsOpen] = useState(false);
   const [heartsOpen, setHeartsOpen] = useState(false);
+  const [examBests, setExamBests] = useState<Map<string, ExamScore>>(new Map());
   const [hintLessonId, setHintLessonId] = useState<string | null>(null);
   const [visibleIndex, setVisibleIndex] = useState(0);
   const listRef = useRef<FlatList<UnitState>>(null);
@@ -76,6 +80,23 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
     const indexes = viewableItems.map((item) => item.index).filter((index): index is number => index !== null);
     if (indexes.length > 0) setVisibleIndex(Math.max(...indexes));
   }, []);
+
+  // Sınav durağının yüzdesi: sınavdan dönünce tazelensin.
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      getUnitExamBests()
+        .then((bests) => {
+          if (!cancelled) setExamBests(bests);
+        })
+        .catch((error) => console.warn('Ünite sınavı puanları okunamadı:', error));
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
+
+  const openExam = useCallback((unitId: string) => navigation.navigate('UnitExam', { unitId }), [navigation]);
 
   const openLesson = useCallback((lessonId: string) => navigation.navigate('LessonDetail', { lessonId }), [navigation]);
   const showLockedHint = useCallback((lessonId: string) => setHintLessonId(lessonId), []);
@@ -137,10 +158,12 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
             hintLessonId={hintLessonId}
             onOpenLesson={openLesson}
             onLockedPress={showLockedHint}
+            examBest={examBests.get(item.unit.id) ?? null}
+            onOpenExam={openExam}
           />
         )}
         inverted
-        extraData={hintLessonId}
+        extraData={[hintLessonId, examBests]}
         onScroll={onScroll}
         scrollEventThrottle={16}
         onViewableItemsChanged={onViewableItemsChanged}
