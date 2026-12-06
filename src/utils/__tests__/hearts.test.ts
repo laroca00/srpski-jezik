@@ -3,6 +3,7 @@ import {
   HEART_REFILL_MS,
   MAX_HEARTS,
   formatRefillCountdown,
+  heartsStatus,
   fullHearts,
   gainHearts,
   loseHeart,
@@ -60,5 +61,29 @@ describe('canlar', () => {
     expect(formatRefillCountdown(tr, 2 * 60 * 60 * 1000)).toBe('2 sa');
     expect(formatRefillCountdown(tr, 30 * 1000)).toBe('1 dk');
     expect(formatRefillCountdown(en, 3 * 60 * 60 * 1000 + 12 * 60 * 1000)).toBe('3 h 12 min');
+  });
+});
+
+describe('heartsStatus — can alt sayfasının durumu', () => {
+  const NOW = 1_000_000_000;
+  // Elle: (can, sonraki can anı, sınırsız) → beklenen durum.
+  it.each([
+    ['Premium sayıya bakmaz', 0, NOW + 60_000, true, { kind: 'unlimited' }],
+    ['can tam', 5, null, false, { kind: 'full' }],
+    ['can tam, eski dolum anı kalmış', 5, NOW + 60_000, false, { kind: 'full' }],
+    ['eksik ama dolum anı bilinmiyor', 3, null, false, { kind: 'full' }],
+    ['eksik, 90 dakika kaldı', 3, NOW + 90 * 60_000, false, { kind: 'refilling', msLeft: 90 * 60_000 }],
+    ['sıfır can, 4 saat kaldı', 0, NOW + 4 * 3_600_000, false, { kind: 'refilling', msLeft: 4 * 3_600_000 }],
+    ['dolum anı geçmiş: eksi değil 0', 4, NOW - 5_000, false, { kind: 'refilling', msLeft: 0 }],
+  ] as const)('%s', (_label, hearts, nextHeartAt, unlimited, expected) => {
+    expect(heartsStatus(hearts, nextHeartAt, NOW, unlimited)).toEqual(expected);
+  });
+});
+
+describe('Dersler üst çubuğu — can kuralı metni', () => {
+  it('dolum süresi sabitten gelir, iki dilde', () => {
+    const hours = HEART_REFILL_MS / 3_600_000;
+    expect(getMessages('tr').units.heartsRule(hours)).toContain('4 saatte bir');
+    expect(getMessages('en').units.heartsRule(hours)).toContain('every 4 hours');
   });
 });

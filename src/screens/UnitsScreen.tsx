@@ -8,6 +8,9 @@ import { UnitPath } from '@components/path/UnitPath';
 import { UnitBanner } from '@components/path/UnitBanner';
 import { StatsBar } from '@components/path/StatsBar';
 import { ToolsSheet } from '@components/path/ToolsSheet';
+import { HeartsSheet } from '@components/path/HeartsSheet';
+import { usePremium } from '@context/PremiumContext';
+import { PRACTICE_QUIZ_ID } from '@services/practiceService';
 import { useCollapseOnScroll } from '@context/TabBarScrollContext';
 import { useGamificationContext } from '@context/GamificationContext';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
@@ -36,10 +39,12 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
   const colors = useThemeColors();
   const tabBarHeight = useBottomTabBarHeight();
   const { units, nextLesson, isLoading } = useLessons();
-  const { streak, totalXp, hearts } = useGamificationContext();
+  const { streak, totalXp, hearts, nextHeartAt, refreshHearts } = useGamificationContext();
+  const { isPremium } = usePremium();
   const { t, language } = useLocale();
   const copy = t.units;
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [heartsOpen, setHeartsOpen] = useState(false);
   const [hintLessonId, setHintLessonId] = useState<string | null>(null);
   const [visibleIndex, setVisibleIndex] = useState(0);
   const listRef = useRef<FlatList<UnitState>>(null);
@@ -92,11 +97,20 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
         <StatsBar
           streak={streak}
           xp={totalXp}
-          hearts={hearts}
+          hearts={isPremium ? '∞' : hearts}
           courseLabel={copy.courseA11y}
           menuLabel={copy.toolsA11y}
-          statsLabel={copy.statsA11y}
+          streakLabel={copy.streakA11y(streak)}
+          xpLabel={copy.xpA11y(totalXp)}
+          heartsLabel={isPremium ? copy.heartsUnlimitedA11y : copy.heartsA11y(hearts)}
           onOpenMenu={() => setToolsOpen(true)}
+          onOpenStreak={() => navigation.navigate('HomeTab', { screen: 'Streak', initial: false })}
+          onOpenXp={() => navigation.navigate('HomeTab', { screen: 'Progress', initial: false })}
+          onOpenHearts={() => {
+            // Geri sayım doğru başlasın: dolmuş can varsa sayfa açılmadan uygulanır.
+            refreshHearts().catch((error) => console.warn('Can okunamadı:', error));
+            setHeartsOpen(true);
+          }}
         />
         {shown && (
           <View style={styles.banner}>
@@ -142,6 +156,14 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
       />
 
       <ToolsSheet visible={toolsOpen} onClose={() => setToolsOpen(false)} onOpen={(route) => navigation.navigate(route)} />
+      <HeartsSheet
+        visible={heartsOpen}
+        hearts={hearts}
+        nextHeartAt={nextHeartAt}
+        unlimited={isPremium}
+        onClose={() => setHeartsOpen(false)}
+        onPractice={() => navigation.navigate('QuizTab', { screen: 'Quiz', params: { categoryId: PRACTICE_QUIZ_ID }, initial: false })}
+      />
     </SafeAreaView>
   );
 }

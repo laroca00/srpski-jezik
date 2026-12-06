@@ -68,3 +68,17 @@ export function formatRefillCountdown(t: Messages, ms: number): string {
   const totalMinutes = Math.max(1, Math.ceil(ms / 60000));
   return t.format.countdown(Math.floor(totalMinutes / 60), totalMinutes % 60);
 }
+
+/** Can durumu (Dersler'in can alt sayfası, quiz ana sayfası): sınırsız, dolu ya da dolum bekliyor. */
+export type HeartsStatus = { kind: 'unlimited' } | { kind: 'full' } | { kind: 'refilling'; msLeft: number };
+
+/**
+ * Gösterilecek can durumu. Premium'da can sayılmaz; can tamsa ya da dolum anı
+ * bilinmiyorsa "dolu"; aksi hâlde bir sonraki cana kalan süre (geçmişte
+ * kalmışsa 0: tazeleme gelene kadar "1 dk" gösterilir).
+ */
+export function heartsStatus(hearts: number, nextHeartAt: number | null, now: number, unlimited: boolean): HeartsStatus {
+  if (unlimited) return { kind: 'unlimited' };
+  if (hearts >= MAX_HEARTS || nextHeartAt === null) return { kind: 'full' };
+  return { kind: 'refilling', msLeft: Math.max(0, nextHeartAt - now) };
+}
