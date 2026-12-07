@@ -170,6 +170,7 @@ Tarif `travel2` (52b3202) ve `body2` (PR #103) commit'leriyle aynı: aday çakı
 - Not (3 Aralık 08:00): Aralık kuyruğunun A-D gruplarının hepsi bitti; kuyrukta açık madde kalmadı. Sonraki gece turları sahip yeni madde ekleyene kadar yalnızca dalı doğrular.
 
 - Not (3 Aralık): ara sıra kırılan test bulundu ve düzeltildi: `mixedExtraGrammar.test.ts` "bütün kelimelerle dört konu da çıkar". Hâllerde sıfat sorusu ancak örneklenen kelimelerden biri öbek listesindeyse kurulur (2670 kelimede quizlerin ~%2'si); sabit 150 quizde görülmeme olasılığı ~%3,5'ti ve her kelime partisiyle artıyordu (464bca4'te CI kırıldı). Test artık dört konu görülene kadar en çok 3000 quiz üretir; konu hiç kurulamazsa yine kırılır (mutasyonla denendi).
+- Not (8 Aralık 02:00 turu): iki gece PR'ı açık (#106 ve #107), kural gereği eski olan #106 esas alındı; kuyruk boş, dal doğrulandı (type-check, lint, 5891 test yeşil). #107'deki ikinci ara sıra kırılan test düzeltmesi (`quizService.test.ts` "prezent quizi 40 fiilin hepsini kapsar", `96b67c9`) buraya taşındı: test dosyası parçası #107'dekiyle bayt bayt aynı (aynı blob), iki dal birleşince çakışmaz. Bu dalda 538 çekimli fiil var, sabit 500 quiz #107'dekinden de dar kalıyordu; yorumdaki "458" sayısı çakışma çıkmasın diye bilinçli olarak değiştirilmedi. Mutasyon: bir fiil `generatePresentQuiz` havuzundan çıkarılınca test kırılıyor.
 
 ## Elle yapılacaklar (gece turu almaz)
 
