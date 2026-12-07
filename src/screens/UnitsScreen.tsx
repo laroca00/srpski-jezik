@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
-import { ActivityIndicator, View, type FlatList, type ViewToken } from 'react-native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { AccessibilityInfo, ActivityIndicator, View, type FlatList, type ViewToken } from 'react-native';
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -13,6 +13,9 @@ import { HeartsSheet } from '@components/path/HeartsSheet';
 import { usePremium } from '@context/PremiumContext';
 import { PRACTICE_QUIZ_ID } from '@services/practiceService';
 import { getUnitExamBests } from '@services/unitExamService';
+import { getSetting, saveSetting } from '@services/settingsService';
+import { celebrationFeedback } from '@services/haptics';
+import { MEDALLION_SETTING_KEY, medallionDecision, nextUnitIndexAfter } from '@utils/medallion';
 import type { ExamScore } from '@utils/unitExam';
 import { useCollapseOnScroll } from '@context/TabBarScrollContext';
 import { useGamificationContext } from '@context/GamificationContext';
@@ -27,6 +30,8 @@ import type { UnitState } from '@/types/lesson';
 
 /** Kilitli durağın balonu bu kadar açık kalır. */
 const HINT_MS = 2400;
+/** Madalyon açıldıktan sonra bir sonraki üniteye kaymadan önceki kısa duraklama. */
+const AFTER_MEDALLION_MS = 400;
 /** Şerit, ekranın büyük kısmını kaplayan üniteyi göstersin: yarısı görünmeyen ünite sayılmaz. */
 const VIEWABILITY = { itemVisiblePercentThreshold: 55 };
 
@@ -51,6 +56,9 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
   const [examBests, setExamBests] = useState<Map<string, ExamScore>>(new Map());
   const [hintLessonId, setHintLessonId] = useState<string | null>(null);
   const [visibleIndex, setVisibleIndex] = useState(0);
+  const [celebrateUnitId, setCelebrateUnitId] = useState<string | null>(null);
+  const isFocused = useIsFocused();
+  const deciding = useRef(false);
   const listRef = useRef<FlatList<UnitState>>(null);
   const scrolledOnce = useRef(false);
   const onY = useCollapseOnScroll();
@@ -94,6 +102,40 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
         cancelled = true;
       };
     }, []),
+  );
+
+  // Madalyon kutlaması: yola her dönüşte (ekran odakta, ilerleme okunmuşken) bir kez karar.
+  // Ders ekranı üstteyken ilerleme tazelenirse beklenir; kutlama ekran görünürken oynasın.
+  useEffect(() => {
+    if (!isFocused || isLoading || deciding.current) return;
+    deciding.current = true;
+    // İptal bayrağı yok: ayar yazıldıktan sonra kutlama atlanırsa bir daha hiç gösterilmez.
+    getSetting(MEDALLION_SETTING_KEY)
+      .then(async (stored) => {
+        const decision = medallionDecision(units, stored);
+        if (decision.store !== null) await saveSetting(MEDALLION_SETTING_KEY, decision.store);
+        if (!decision.celebrateUnitId) return;
+        const unit = units.find((state) => state.unit.id === decision.celebrateUnitId)?.unit;
+        setCelebrateUnitId(decision.celebrateUnitId);
+        celebrationFeedback();
+        if (unit) AccessibilityInfo.announceForAccessibility(copy.pathMedallionA11y(unit.order, localized(unit, 'title', language)));
+      })
+      .catch((error) => console.warn('Madalyon durumu okunamadı:', error))
+      .finally(() => {
+        deciding.current = false;
+      });
+  }, [isFocused, isLoading, units, copy, language]);
+
+  // Madalyon açıldı: kısa bir duraklamadan sonra liste (ve şerit) bir sonraki üniteye kayar.
+  const onMedallionCelebrated = useCallback(
+    (unitId: string) => {
+      setTimeout(() => {
+        setCelebrateUnitId(null);
+        const index = nextUnitIndexAfter(units, unitId);
+        if (index !== null) listRef.current?.scrollToIndex({ index, animated: true });
+      }, AFTER_MEDALLION_MS);
+    },
+    [units],
   );
 
   const openExam = useCallback((unitId: string) => navigation.navigate('UnitExam', { unitId }), [navigation]);
@@ -160,10 +202,12 @@ export function UnitsScreen({ navigation }: LessonsStackScreenProps<'Units'>) {
             onLockedPress={showLockedHint}
             examBest={examBests.get(item.unit.id) ?? null}
             onOpenExam={openExam}
+            celebrateMedallion={celebrateUnitId === item.unit.id}
+            onMedallionCelebrated={onMedallionCelebrated}
           />
         )}
         inverted
-        extraData={[hintLessonId, examBests]}
+        extraData={[hintLessonId, examBests, celebrateUnitId]}
         onScroll={onScroll}
         scrollEventThrottle={16}
         onViewableItemsChanged={onViewableItemsChanged}

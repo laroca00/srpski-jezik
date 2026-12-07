@@ -972,6 +972,7 @@ export const en: Messages = {
     pathExamState: { locked: 'locked', open: 'open', passed: 'passed', retry: 'pass mark is 80%, you can take it again' },
     pathExamLockedHint: 'Finish the unit review first',
     pathExamPercent: (percent: number) => `${percent}%`,
+    pathMedallionA11y: (order: number, title: string) => `Unit ${order} complete: ${title}. You earned a medallion.`,
     pathGuideA11y: (unit: string) => `${unit}: unit page`,
     pathNodeA11y: (lesson: string, state: string) => `${lesson}, ${state}`,
     pathState: { done: 'completed', current: 'next lesson', open: 'open', locked: 'locked' },

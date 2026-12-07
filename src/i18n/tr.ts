@@ -986,6 +986,7 @@ export const tr = {
     pathExamState: { locked: 'kilitli', open: 'açık', passed: 'geçildi', retry: 'geçme sınırı %80, yeniden girilebilir' },
     pathExamLockedHint: 'Önce ünitenin tekrar dersini bitir',
     pathExamPercent: (percent: number) => `%${percent}`,
+    pathMedallionA11y: (order: number, title: string) => `Ünite ${order} tamamlandı: ${title}. Madalyon kazandın.`,
     pathGuideA11y: (unit: string) => `${unit}: ünite sayfası`,
     pathNodeA11y: (lesson: string, state: string) => `${lesson}, ${state}`,
     pathState: { done: 'tamamlandı', current: 'sıradaki ders', open: 'açık', locked: 'kilitli' },

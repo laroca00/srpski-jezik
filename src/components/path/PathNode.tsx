@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LedgePressable } from '@components/common/LedgePressable';
 import { KilimAvatar } from '@components/common/KilimAvatar';
 import { KILIM_MOTIFS } from '@data/avatars';
+import { MedallionReveal } from './MedallionReveal';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { ledgeOf } from '@design/identity';
 import { fontFamily, fontSize } from '@design/typography';
@@ -45,6 +46,9 @@ interface PathNodeProps {
   hint?: string;
   accessibilityLabel: string;
   onPress: () => void;
+  /** Tekrar dersinin madalyonu bir kez açılsın (ilk bitişten sonra yola dönüş). */
+  celebrate?: boolean;
+  onCelebrated?: () => void;
 }
 
 /**
@@ -52,7 +56,7 @@ interface PathNodeProps {
  * Sıradaki: ünite renginde, etrafında gri halka, üstünde baloncuk. Kilitli: koyu
  * gri, ders türünün ikonu soluk. Tekrar dersi sandık yerine kilim madalyonu.
  */
-export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessibilityLabel, onPress }: PathNodeProps) {
+export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessibilityLabel, onPress, celebrate = false, onCelebrated }: PathNodeProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const locked = state === 'locked';
@@ -85,7 +89,9 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
         >
-          <KilimAvatar avatarId={KILIM_MOTIFS[(unitOrder - 1) % KILIM_MOTIFS.length].id} size={NODE_SIZE} />
+          <MedallionReveal play={celebrate} onDone={onCelebrated} size={NODE_SIZE}>
+            <KilimAvatar avatarId={KILIM_MOTIFS[(unitOrder - 1) % KILIM_MOTIFS.length].id} size={NODE_SIZE} />
+          </MedallionReveal>
         </LedgePressable>
       ) : (
         <LedgePressable

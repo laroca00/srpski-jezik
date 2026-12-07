@@ -35,6 +35,9 @@ interface UnitPathProps {
   /** Ünite sınavının en iyi puanı (yoksa null); durak bundan ve tekrar dersinden türetilir. */
   examBest: ExamScore | null;
   onOpenExam: (unitId: string) => void;
+  /** Bu ünitenin madalyonu şimdi açılsın mı (ilk bitişten sonra bir kez). */
+  celebrateMedallion: boolean;
+  onMedallionCelebrated: (unitId: string) => void;
 }
 
 /**
@@ -44,7 +47,18 @@ interface UnitPathProps {
  * başlık ünitenin altında durur; sıradaki durağın yanında öğrencinin avatarı.
  * Ünitenin şeridi ekranın üstünde sabit (UnitsScreen).
  */
-function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLesson, onLockedPress, examBest, onOpenExam }: UnitPathProps) {
+function UnitPathBase({
+  unitState,
+  isFirst,
+  nextLessonId,
+  hintLessonId,
+  onOpenLesson,
+  onLockedPress,
+  examBest,
+  onOpenExam,
+  celebrateMedallion,
+  onMedallionCelebrated,
+}: UnitPathProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const { t, language, profile } = useLocale();
@@ -107,6 +121,8 @@ function UnitPathBase({ unitState, isFirst, nextLessonId, hintLessonId, onOpenLe
                 hint={hintLessonId === state.lesson.id ? t.units.pathLockedHint : undefined}
                 accessibilityLabel={t.units.pathNodeA11y(title, t.units.pathState[nodeState])}
                 onPress={() => (nodeState === 'locked' ? onLockedPress(state.lesson.id) : onOpenLesson(state.lesson.id))}
+                celebrate={celebrateMedallion && state.lesson.kind === 'review'}
+                onCelebrated={() => onMedallionCelebrated(unit.id)}
               />
             </View>
           );
