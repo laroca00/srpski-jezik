@@ -21,6 +21,8 @@
   6. *Ölçülebilir kalite.* Her yeni üretici için test: 200 örnek üretimde boş şık, tekrarlanan şık, cevapla aynı iki şık, açıklamasız soru yok. PR gövdesinde "Quality check" başlığıyla 5 örnek soru (soru + şıklar + açıklama) yazılır ki sabah okunabilsin.
 - **Ölçme işinde ölçüt:** soru sayısını şişirmek değil, aynı konuyu farklı becerilerle sınamak (tanıma, üretim, bağlam, hata bulma). Her yeni soru üreticisi bağımsız tabloyla ve mutasyonla sınanır; şıklar tek dilde (`profile.language`).
 
+- **7 Aralık 04:00 turunun notu (iki açık gece PR'ı):** 3 Aralık PR'ı (#106, `content/night-2026-12-03`) Aralık kuyruğunun tamamını bitirdi (A, B, C ve D'nin on partisi, 3000 kelime; kuyruğu boş, CI yeşil, birleştirilebilir) ama birleştirilmedi. Bu yüzden main'deki kuyruk açık göründü ve 7 Aralık turları A-C'yi #107'de (`content/night-2026-12-07`) ikinci kez yaptı. Sonraki turlar #107'ye D partisi EKLEMEZ (hepsi #106'da var): iki gece PR'ı açıkken eski olanın dalı (#106) esas alınır, kuyruğu boş olduğu için yalnızca dal doğrulanır. Hangisinin birleştirileceği sahibin kararı.
+
 ## Kuyruk
 
 - [x] **Şahıs zamirlerinin hâlleri** — 21 Kasım: elle tablo (10 zamir × 5 hâl, uzun/kısa), `orderClitics` kuralı, `pronoun` soru tipi (kısa / uzun / sıra), `PronounScreen`, 30. ünite (`u30_pro` + tekrar), bağımsız tablo + klitik sırası testleri, grammar.md bölümü. Kalan küçük iş: zamir soruları karışık quizde/tekrarda yok (ders kimliğine bağlanmalı), sözlükte "ga" → on araması yok.
