@@ -8,8 +8,27 @@ import { profileFromSettings } from '@services/profileService';
  * Yeni karakter listenin SONUNA eklenir; bu tablo da elle uzatılır.
  */
 
-// 2 Aralık'ta çizilen sekiz karakter, sırasıyla.
-const PIXEL_IDS = ['px-sajkaca', 'px-braids', 'px-baka', 'px-deda', 'px-student', 'px-chef', 'px-cat', 'px-dog'];
+// 2 Aralık'ta çizilen sekiz karakter ve 7 Aralık'ın on yenisi, sırasıyla.
+const PIXEL_IDS = [
+  'px-sajkaca',
+  'px-braids',
+  'px-baka',
+  'px-deda',
+  'px-student',
+  'px-chef',
+  'px-cat',
+  'px-dog',
+  'px-footballer',
+  'px-musician',
+  'px-teacher',
+  'px-guslar',
+  'px-kolo',
+  'px-basketball',
+  'px-painter',
+  'px-doctor',
+  'px-village-girl',
+  'px-street-cat',
+];
 
 // Piksel karakterlerden önceki kilim avatarları: eski profillerde kayıtlı kalabilir.
 const LEGACY_KILIM_IDS = [
@@ -50,7 +69,7 @@ describe('piksel karakterler: ızgara ve palet', () => {
 });
 
 describe('piksel karakterler: kimlik ve ad', () => {
-  it('ilk sekiz kimlik yerinde ve sırası değişmemiş', () => {
+  it('kimlikler yerinde ve sırası değişmemiş', () => {
     expect(PIXEL_AVATARS.slice(0, PIXEL_IDS.length).map((avatar) => avatar.id)).toEqual(PIXEL_IDS);
   });
 
@@ -67,6 +86,15 @@ describe('piksel karakterler: kimlik ve ad', () => {
     }
     expect(new Set(PIXEL_AVATARS.map((avatar) => avatar.nameTr)).size).toBe(PIXEL_AVATARS.length);
     expect(new Set(PIXEL_AVATARS.map((avatar) => avatar.nameEn)).size).toBe(PIXEL_AVATARS.length);
+  });
+
+  it('yan yana iki karakterin zemini aynı değil, her zemin en az üç kez', () => {
+    PIXEL_AVATARS.slice(1).forEach((avatar, index) => {
+      expect([avatar.id, avatar.ground]).not.toEqual([avatar.id, PIXEL_AVATARS[index].ground]);
+    });
+    const counts = new Map<string, number>();
+    for (const avatar of PIXEL_AVATARS) counts.set(avatar.ground, (counts.get(avatar.ground) ?? 0) + 1);
+    for (const [, count] of counts) expect(count).toBeGreaterThanOrEqual(3);
   });
 
   it('seçicideki liste piksel karakterlerin kendisi', () => {
