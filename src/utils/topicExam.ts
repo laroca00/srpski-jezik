@@ -27,6 +27,7 @@ export const TOPIC_EXAM_ROUTES = [
   'Pronouns',
   'Numbers',
   'Alphabet',
+  'Comparison',
 ] as const;
 export type TopicExamRoute = (typeof TOPIC_EXAM_ROUTES)[number];
 

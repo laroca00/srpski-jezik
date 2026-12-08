@@ -5324,6 +5324,1051 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...MARKO, serbian: 'Onda i ja slušam!', turkish: 'O zaman ben de dinliyorum!', english: 'Then I am listening too!' },
     ],
   },
+  // u66: Huy (feelings2: karakter, osobina, radoznao, skroman, uporan, ambiciozan, pristojan, samouveren, strastven, osetljiv)
+  u66_l1: {
+    introTr:
+      'Kayan a kuralı huy sıfatlarında da geçerli: skroman → skromna, uporan → uporna, pristojan → pristojna. Radoznao sondaki -o yerine -l alır: radoznala, radoznalo. Strastven ve samouveren -en ile biter, a düşmez: strastvena, samouverena.',
+    introEn:
+      'The fleeting a rule works for character adjectives too: skroman → skromna, uporan → uporna, pristojan → pristojna. Radoznao turns its final -o into -l: radoznala, radoznalo. Strastven and samouveren end in -en, so nothing drops: strastvena, samouverena.',
+    examples: [
+      { serbian: 'Brat je radoznao, a sestra je skromna.', turkish: 'Erkek kardeşim meraklı, kız kardeşim alçakgönüllü.', english: 'My brother is curious and my sister is modest.' },
+      { serbian: 'Ona ima jak karakter.', turkish: 'Onun güçlü bir karakteri var.', english: 'She has a strong character.' },
+      { serbian: 'Dete je osetljivo, ali pristojno.', turkish: 'Çocuk hassas ama terbiyeli.', english: 'The child is sensitive but well-mannered.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li je kolega dobar?', turkish: 'Marko, iş arkadaşın iyi mi?', english: 'Marko, is your colleague nice?' },
+      { ...MARKO, serbian: 'Ambiciozan je i uporan. Radi do kasno.', turkish: 'Hırslı ve azimli. Geç saate kadar çalışıyor.', english: 'He is ambitious and persistent. He works until late.' },
+      { ...ANA, serbian: 'A da li je pristojan?', turkish: 'Peki terbiyeli mi?', english: 'And is he well-mannered?' },
+      { ...MARKO, serbian: 'Da, ali je malo previše samouveren.', turkish: 'Evet, ama biraz fazla kendinden emin.', english: 'Yes, but he is a bit too self-confident.' },
+      { ...ANA, serbian: 'I ja sam malo samouverena!', turkish: 'Ben de biraz kendimden eminim!', english: 'I am a bit self-confident too!' },
+    ],
+  },
+  // u66: Kusurlar (feelings2: ponašanje, hvalisav, škrt, razmažen, glup, sumnjičav, kukavica, lenjost, inat, pesimista)
+  u66_l2: {
+    introTr:
+      'Kukavica -a ile biten dişil bir isimdir ama erkek için de söylenir: On je kukavica. Pesimista ise -ista ile biten eril bir isimdir: veliki pesimista. Inat en çok bir kalıpta geçer: iz inata (inadına).',
+    introEn:
+      'Kukavica is a feminine noun in -a, but it is said of men too: On je kukavica. Pesimista is a masculine noun in -ista: veliki pesimista. Inat mostly comes in one phrase: iz inata (out of spite).',
+    examples: [
+      { serbian: 'Brat ima čudno ponašanje.', turkish: 'Erkek kardeşimin davranışları tuhaf.', english: 'My brother behaves strangely.' },
+      { serbian: 'Komšija je škrt i sumnjičav.', turkish: 'Komşum cimri ve şüpheci.', english: 'My neighbour is stingy and suspicious.' },
+      { serbian: 'Ovo je glupo pitanje.', turkish: 'Bu aptalca bir soru.', english: 'This is a stupid question.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Brat je hvalisav i razmažen.', turkish: 'Erkek kardeşim övüngen ve şımarık.', english: 'My brother is boastful and spoiled.' },
+      { ...MARKO, serbian: 'Da li radi?', turkish: 'Çalışıyor mu?', english: 'Does he work?' },
+      { ...ANA, serbian: 'Ne radi ništa. Lenjost!', turkish: 'Hiçbir şey yapmıyor. Tembellik!', english: 'He does nothing. Laziness!' },
+      { ...MARKO, serbian: 'Možda ne radi iz inata.', turkish: 'Belki inadına çalışmıyordur.', english: 'Maybe he does not work out of spite.' },
+      { ...ANA, serbian: 'Možda. Ali ja sam pesimista.', turkish: 'Belki. Ama ben kötümserim.', english: 'Maybe. But I am a pessimist.' },
+    ],
+  },
+  // u66: Erdemler (feelings2: radoznalost, upornost, skromnost, ambicija, savest, ljubaznost, iskrenost, zahvalnost, optimista, Svaka čast!)
+  u66_l3: {
+    introTr:
+      '-ost ile biten soyut isimler çoğunlukla sıfattan yapılır: skroman → skromnost, uporan → upornost, iskren → iskrenost. Ünsüzle bitseler de dişil çekilirler: bez upornosti, o iskrenosti. Savest de dişildir: čista savest.',
+    introEn:
+      'Abstract nouns in -ost are mostly made from adjectives: skroman → skromnost, uporan → upornost, iskren → iskrenost. They end in a consonant but decline as feminine: bez upornosti, o iskrenosti. Savest is feminine too: čista savest.',
+    examples: [
+      { serbian: 'Hvala na ljubaznosti.', turkish: 'Nezaketiniz için teşekkürler.', english: 'Thank you for your kindness.' },
+      { serbian: 'Iskrenost je važna.', turkish: 'Dürüstlük önemlidir.', english: 'Honesty is important.' },
+      { serbian: 'Savest mi je čista.', turkish: 'Vicdanım rahat.', english: 'My conscience is clear.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, položila sam ispit!', turkish: 'Marko, sınavı geçtim!', english: 'Marko, I passed the exam!' },
+      { ...MARKO, serbian: 'Svaka čast! Upornost je važna.', turkish: 'Helal olsun! Azim önemlidir.', english: 'Well done! Persistence matters.' },
+      { ...ANA, serbian: 'Hvala. I pomoć je važna.', turkish: 'Teşekkürler. Yardım da önemli.', english: 'Thanks. Help matters too.' },
+      { ...MARKO, serbian: 'Ti si uvek bila optimista.', turkish: 'Sen hep iyimserdin.', english: 'You have always been an optimist.' },
+      { ...ANA, serbian: 'Da. I osećam zahvalnost.', turkish: 'Evet. Ve minnettarlık hissediyorum.', english: 'Yes. And I feel grateful.' },
+    ],
+  },
+  // u66: Zor günler (feelings2: uzdah, usamljenost, nostalgija, krivica, saosećanje, očajan, kajati se, Šteta!, Ne brini!, Žao mi je)
+  u66_l4: {
+    introTr:
+      'Kajati se dönüşlüdür ve -ja- düşer: kajem se, kaju se. Pişman olunan şey çoğunlukla "što" ile gelir: Kajem se što nisam došao. Žao mi je kalıbında kişi datiftedir: žao mi je, žao joj je.',
+    introEn:
+      'Kajati se is reflexive and drops the -ja-: kajem se, kaju se. What you regret usually comes after "što": Kajem se što nisam došao. In žao mi je the person is in the dative: žao mi je, žao joj je.',
+    examples: [
+      { serbian: 'Osećam krivicu.', turkish: 'Suçluluk duyuyorum.', english: 'I feel guilty.' },
+      { serbian: 'Baka oseća usamljenost.', turkish: 'Büyükanne yalnızlık hissediyor.', english: 'Grandma feels lonely.' },
+      { serbian: 'Gledam slike i osećam nostalgiju.', turkish: 'Fotoğraflara bakıyorum ve nostalji hissediyorum.', english: 'I look at the photos and feel nostalgic.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Zašto uzdah, Ana?', turkish: 'Neden iç çekiyorsun, Ana?', english: 'Why the sigh, Ana?' },
+      { ...ANA, serbian: 'Izgubila sam posao. Očajna sam.', turkish: 'İşimi kaybettim. Çaresizim.', english: 'I lost my job. I am desperate.' },
+      { ...MARKO, serbian: 'Šteta! Žao mi je.', turkish: 'Yazık! Üzgünüm.', english: 'What a pity! I am sorry.' },
+      { ...ANA, serbian: 'Kajem se što sam kasnila na posao.', turkish: 'İşe geç kaldığıma pişmanım.', english: 'I regret being late for work.' },
+      { ...MARKO, serbian: 'Ne brini! Sutra je nov dan.', turkish: 'Merak etme! Yarın yeni bir gün.', english: 'Do not worry! Tomorrow is a new day.' },
+    ],
+  },
+  // u66: İnsanlar arasında (feelings2: nervirati, razočarati, uvrediti, zavideti, poštovati, ceniti, dosađivati se, zbuniti, smešan, zahvalan)
+  u66_l5: {
+    introTr:
+      'Nervirati fiilinde özne sinirlendiren şeydir, kişi akuzatiftedir: Nervira me buka. Zavideti fiilinde kişi datiftedir: Zavidim ti. Dosađivati se -iva- yerine -uj- ile çekilir: dosađujem se.',
+    introEn:
+      'With nervirati the subject is the thing that annoys and the person is in the accusative: Nervira me buka. With zavideti the person is in the dative: Zavidim ti. Dosađivati se swaps -iva- for -uj- in the present: dosađujem se.',
+    examples: [
+      { serbian: 'Nervira me buka.', turkish: 'Gürültü beni sinirlendiriyor.', english: 'The noise annoys me.' },
+      { serbian: 'Poštujem roditelje.', turkish: 'Anne babama saygı duyarım.', english: 'I respect my parents.' },
+      { serbian: 'Dete se dosađuje kod kuće.', turkish: 'Çocuk evde sıkılıyor.', english: 'The child is bored at home.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Nervira me buka.', turkish: 'Gürültü beni sinirlendiriyor.', english: 'The noise annoys me.' },
+      { ...MARKO, serbian: 'Da li se dosađuješ kod kuće?', turkish: 'Evde sıkılıyor musun?', english: 'Are you bored at home?' },
+      { ...ANA, serbian: 'Da, mnogo se dosađujem.', turkish: 'Evet, çok sıkılıyorum.', english: 'Yes, I am very bored.' },
+      { ...MARKO, serbian: 'Onda gledamo smešan film!', turkish: 'O zaman komik bir film izleyelim!', english: 'Then let us watch a funny film!' },
+      { ...ANA, serbian: 'Dobra ideja! Zahvalna sam.', turkish: 'İyi fikir! Minnettarım.', english: 'Good idea! I am grateful.' },
+    ],
+  },
+  // u67: Temizlik (chores: čišćenje, prljavština, paučina, mesti, ribati, dezinfikovati, glancati, brisati prašinu, prašnjav, blistav)
+  u67_l1: {
+    introTr:
+      'Mesti düzensizdir: gövdesi met- olur, metem, mete, metu; geçmişi meo, mela. Dezinfikovati -ovati fiilidir: dezinfikujem. Brisati prašinu kalıbında prašina akuzatiftedir: brišem prašinu.',
+    introEn:
+      'Mesti is irregular: its stem becomes met-, metem, mete, metu; the past is meo, mela. Dezinfikovati is an -ovati verb: dezinfikujem. In brisati prašinu the dust is in the accusative: brišem prašinu.',
+    examples: [
+      { serbian: 'Majka mete kuhinju.', turkish: 'Annem mutfağı süpürüyor.', english: 'Mum is sweeping the kitchen.' },
+      { serbian: 'Polica je prašnjava.', turkish: 'Raf tozlu.', english: 'The shelf is dusty.' },
+      { serbian: 'Posle čišćenja kupatilo je blistavo.', turkish: 'Temizlikten sonra banyo pırıl pırıl.', english: 'After cleaning, the bathroom is sparkling.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, danas je veliko čišćenje!', turkish: 'Marko, bugün büyük temizlik var!', english: 'Marko, today is the big clean!' },
+      { ...MARKO, serbian: 'Dobro. Ja brišem prašinu.', turkish: 'Peki. Ben toz alıyorum.', english: 'All right. I will dust.' },
+      { ...ANA, serbian: 'A ja metem i ribam kupatilo.', turkish: 'Ben de süpürüyorum ve banyoyu ovuyorum.', english: 'And I will sweep and scrub the bathroom.' },
+      { ...MARKO, serbian: 'Iznad prozora je paučina.', turkish: 'Pencerenin üstünde örümcek ağı var.', english: 'There is a cobweb above the window.' },
+      { ...ANA, serbian: 'Gde je metla?', turkish: 'Süpürge nerede?', english: 'Where is the broom?' },
+    ],
+  },
+  // u67: Mutfak (chores: mrvica, kamenac, izbeljivač, gumene rukavice, mašina za sudove, prati sudove, isprati, lepljiv, postaviti sto, temeljno)
+  u67_l2: {
+    introTr:
+      'Isprati, prati gibi düzensizdir: isperem, isperu; geçmişi isprao. Ispratiti (uğurlamak) ayrı bir fiildir, karıştırma. Kamenac kayan a alır: bez kamenca, sa kamencem.',
+    introEn:
+      'Isprati is irregular like prati: isperem, isperu; the past is isprao. Ispratiti (to see someone off) is a different verb, do not mix them up. Kamenac has a fleeting a: bez kamenca, sa kamencem.',
+    examples: [
+      { serbian: 'Mašina za sudove je puna.', turkish: 'Bulaşık makinesi dolu.', english: 'The dishwasher is full.' },
+      { serbian: 'Sto je lepljiv.', turkish: 'Masa yapış yapış.', english: 'The table is sticky.' },
+      { serbian: 'Za čišćenje nosim gumene rukavice.', turkish: 'Temizlik için lastik eldiven takıyorum.', english: 'I wear rubber gloves for cleaning.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ko pere sudove?', turkish: 'Bulaşığı kim yıkıyor?', english: 'Who is doing the dishes?' },
+      { ...ANA, serbian: 'Ja perem, a ti ispereš čaše.', turkish: 'Ben yıkıyorum, sen de bardakları duruluyorsun.', english: 'I wash, and you rinse the glasses.' },
+      { ...MARKO, serbian: 'Dobro. Na stolu ima mnogo mrvica.', turkish: 'Peki. Masada çok kırıntı var.', english: 'All right. There are lots of crumbs on the table.' },
+      { ...ANA, serbian: 'Brišem sto temeljno. Lepljiv je.', turkish: 'Masayı iyice siliyorum. Yapış yapış.', english: 'I am wiping the table thoroughly. It is sticky.' },
+      { ...MARKO, serbian: 'Hvala, Ana!', turkish: 'Teşekkürler, Ana!', english: 'Thanks, Ana!' },
+    ],
+  },
+  // u67: Çamaşır (chores: štipaljka, vešalica, vešeraj, korpa za veš, daska za peglanje, prati veš, složiti, izgužvan, ispeglan, mirisan)
+  u67_l3: {
+    introTr:
+      'Izgužvan ve ispeglan fiilden yapılmış sıfatlardır, a düşmez: izgužvana, ispeglana. Mirisan ise kayan a alır: mirisna posteljina. Štipaljka datifte ve lokativde k → c olur: na štipaljci.',
+    introEn:
+      'Izgužvan and ispeglan are adjectives made from verbs, so the a stays: izgužvana, ispeglana. Mirisan has a fleeting a: mirisna posteljina. Štipaljka turns k into c in the dative and locative: na štipaljci.',
+    examples: [
+      { serbian: 'Košulja je izgužvana.', turkish: 'Gömlek buruşuk.', english: 'The shirt is creased.' },
+      { serbian: 'Jakna je na vešalici.', turkish: 'Ceket askıda.', english: 'The jacket is on the hanger.' },
+      { serbian: 'Veš peremo dva puta nedeljno.', turkish: 'Çamaşırı haftada iki kez yıkıyoruz.', english: 'We do the laundry twice a week.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Gde je korpa za veš?', turkish: 'Çamaşır sepeti nerede?', english: 'Where is the laundry basket?' },
+      { ...MARKO, serbian: 'U vešeraju, pored daske za peglanje.', turkish: 'Çamaşır odasında, ütü masasının yanında.', english: 'In the laundry room, next to the ironing board.' },
+      { ...ANA, serbian: 'Hvala. Veš je suv i mirisan.', turkish: 'Teşekkürler. Çamaşırlar kuru ve güzel kokuyor.', english: 'Thanks. The laundry is dry and smells nice.' },
+      { ...MARKO, serbian: 'Košulja mi je izgužvana.', turkish: 'Gömleğim buruşuk.', english: 'My shirt is creased.' },
+      { ...ANA, serbian: 'Pegla je u vešeraju.', turkish: 'Ütü çamaşır odasında.', english: 'The iron is in the laundry room.' },
+    ],
+  },
+  // u67: Ev düzeni (chores: kućni poslovi, domaćinstvo, ostava, džoger, đubrovnik, vreća za smeće, iznositi đubre, raspremiti sto, skloniti, pokupiti)
+  u67_l4: {
+    introTr:
+      'Kućni poslovi çoğuldur: kućni poslovi su teški. Skloniti ve pokupiti bitmiş eylemdir, çoğunlukla "da" ile gelir: Moram da sklonim sudove. Raspremiti sto, postaviti sto\'un tersidir: önce sofrayı kurarız, yemekten sonra toplarız.',
+    introEn:
+      'Kućni poslovi is plural: kućni poslovi su teški. Skloniti and pokupiti are completed actions and usually come after "da": Moram da sklonim sudove. Raspremiti sto is the opposite of postaviti sto: we set the table before the meal and clear it after.',
+    examples: [
+      { serbian: 'Brašno je u ostavi.', turkish: 'Un kilerde.', english: 'The flour is in the pantry.' },
+      { serbian: 'Pod perem džogerom.', turkish: 'Yeri mopla siliyorum.', english: 'I wash the floor with a mop.' },
+      { serbian: 'Vreća za smeće je puna.', turkish: 'Çöp torbası dolu.', english: 'The bin bag is full.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je vreća za smeće?', turkish: 'Ana, çöp torbası nerede?', english: 'Ana, where is the bin bag?' },
+      { ...ANA, serbian: 'U ostavi. Da li je kanta puna?', turkish: 'Kilerde. Çöp kovası dolu mu?', english: 'In the pantry. Is the bin full?' },
+      { ...MARKO, serbian: 'Da. A ti pokupi igračke sa poda.', turkish: 'Evet. Sen de oyuncakları yerden kaldır.', english: 'Yes. And you pick up the toys from the floor.' },
+      { ...ANA, serbian: 'Dobro. Volim red u kući!', turkish: 'Tamam. Evde düzeni severim!', english: 'Fine. I like a tidy home!' },
+    ],
+  },
+  // u67: Bahçe (chores: kosilica, lopata, korov, travnjak, ljubimac, kositi travu, provetriti, vlažan, smrdljiv, Red je na tebe!)
+  u67_l5: {
+    introTr:
+      'Ljubimac canlı ve kayan a alır: Imam ljubimca, sa ljubimcem. Korov tekil bir isimdir ama çok ot için de kullanılır: mnogo korova. Red je na tebe kalıbında red "sıra" anlamındadır.',
+    introEn:
+      'Ljubimac is animate and has a fleeting a: Imam ljubimca, sa ljubimcem. Korov is a singular noun but it covers many weeds: mnogo korova. In red je na tebe, red means "turn".',
+    examples: [
+      { serbian: 'Dete se igra na travnjaku.', turkish: 'Çocuk çimenlikte oynuyor.', english: 'The child is playing on the lawn.' },
+      { serbian: 'Kosilica je u garaži.', turkish: 'Çim biçme makinesi garajda.', english: 'The lawnmower is in the garage.' },
+      { serbian: 'Trava je još vlažna.', turkish: 'Çimen hâlâ nemli.', english: 'The grass is still damp.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, trava je visoka.', turkish: 'Marko, çimen uzamış.', english: 'Marko, the grass is long.' },
+      { ...MARKO, serbian: 'Ja sam juče radio u vrtu. Red je na tebe!', turkish: 'Dün bahçede ben çalıştım. Sıra sende!', english: 'I worked in the garden yesterday. It is your turn!' },
+      { ...ANA, serbian: 'Dobro, ali gde je kosilica?', turkish: 'Tamam, ama çim biçme makinesi nerede?', english: 'Fine, but where is the lawnmower?' },
+      { ...MARKO, serbian: 'U garaži, pored lopate.', turkish: 'Garajda, küreğin yanında.', english: 'In the garage, next to the spade.' },
+      { ...ANA, serbian: 'I ima mnogo korova!', turkish: 'Bir de çok yabani ot var!', english: 'And there are lots of weeds!' },
+    ],
+  },
+  // u68: Başvuru (jobsearch: oglas za posao, agencija za zapošljavanje, zanimanje, struka, kvalifikacija, veština, motivaciono pismo, pismo preporuke, radna dozvola, ispuniti uslove)
+  u68_l1: {
+    introTr:
+      'Struka datifte ve lokativde k → c olur: Radim u struci. Zanimanje -nje ile biten nötr bir isimdir: dobro zanimanje. Ispuniti uslove kalıbında uslove akuzatif çoğuldur.',
+    introEn:
+      'Struka turns k into c in the dative and locative: Radim u struci. Zanimanje is a neuter noun in -nje: dobro zanimanje. In ispuniti uslove, uslove is accusative plural.',
+    examples: [
+      { serbian: 'Video sam oglas za posao.', turkish: 'Bir iş ilanı gördüm.', english: 'I saw a job advert.' },
+      { serbian: 'Radim u struci.', turkish: 'Kendi alanımda çalışıyorum.', english: 'I work in my field.' },
+      { serbian: 'Šaljem biografiju i motivaciono pismo.', turkish: 'Özgeçmişimi ve ön yazımı gönderiyorum.', english: 'I am sending my CV and a cover letter.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, tražim posao.', turkish: 'Marko, iş arıyorum.', english: 'Marko, I am looking for a job.' },
+      { ...MARKO, serbian: 'Ima oglas za posao na internetu.', turkish: 'İnternette bir iş ilanı var.', english: 'There is a job advert online.' },
+      { ...ANA, serbian: 'Da li treba pismo preporuke?', turkish: 'Referans mektubu gerekiyor mu?', english: 'Is a reference letter needed?' },
+      { ...MARKO, serbian: 'Da, i motivaciono pismo.', turkish: 'Evet, ön yazı da.', english: 'Yes, and a cover letter.' },
+      { ...ANA, serbian: 'Dobro. Imam iskustvo i znanje.', turkish: 'Tamam. Deneyimim ve bilgim var.', english: 'Good. I have experience and knowledge.' },
+    ],
+  },
+  // u68: Mülakat (jobsearch: jaka strana, slaba strana, očekivanje, iskusan, pouzdan, kvalifikovan, fleksibilan, motivisan, organizovan, kreativan)
+  u68_l2: {
+    introTr:
+      'Pouzdan, kvalifikovan, motivisan ve organizovan fiilden yapılmış sıfatlardır, a düşmez: pouzdana, organizovana. Iskusan, fleksibilan ve kreativan ise kayan a alır: iskusna, fleksibilna, kreativna. Jaka strana ve slaba strana mülakatın klasik sorusudur.',
+    introEn:
+      'Pouzdan, kvalifikovan, motivisan and organizovan are adjectives made from verbs, so the a stays: pouzdana, organizovana. Iskusan, fleksibilan and kreativan have a fleeting a: iskusna, fleksibilna, kreativna. Strong and weak points are the classic interview question.',
+    examples: [
+      { serbian: 'Ana je pouzdana i kreativna.', turkish: 'Ana güvenilir ve yaratıcı.', english: 'Ana is reliable and creative.' },
+      { serbian: 'Vozač je iskusan.', turkish: 'Şoför deneyimli.', english: 'The driver is experienced.' },
+      { serbian: 'Šta je slaba strana?', turkish: 'Zayıf yön ne?', english: 'What is the weak point?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, sutra imam intervju.', turkish: 'Ana, yarın mülakatım var.', english: 'Ana, I have an interview tomorrow.' },
+      { ...ANA, serbian: 'Uvek pitaju: jaka strana, slaba strana.', turkish: 'Hep sorarlar: güçlü yön, zayıf yön.', english: 'They always ask: strong point, weak point.' },
+      { ...MARKO, serbian: 'Ja sam pouzdan i organizovan.', turkish: 'Ben güvenilir ve organize biriyim.', english: 'I am reliable and organised.' },
+      { ...ANA, serbian: 'A slaba strana?', turkish: 'Peki zayıf yön?', english: 'And the weak point?' },
+      { ...MARKO, serbian: 'Malo sam nestrpljiv.', turkish: 'Biraz sabırsızım.', english: 'I am a bit impatient.' },
+    ],
+  },
+  // u68: Teklif (jobsearch: ponuda za posao, probni rad, bruto plata, neto plata, bonus, godišnji odmor, prihvatiti, odbiti, ponuditi, nadoknada)
+  u68_l3: {
+    introTr:
+      'Odbiti, piti gibi çekilir: odbijem, odbiju. Prihvatiti ve ponuditi bitmiş eylemdir: Prihvatio sam ponudu. Bruto plata vergiden önceki, neto plata ele geçen maaştır.',
+    introEn:
+      'Odbiti conjugates like piti: odbijem, odbiju. Prihvatiti and ponuditi are completed actions: Prihvatio sam ponudu. Bruto plata is the salary before tax, neto plata is what you take home.',
+    examples: [
+      { serbian: 'Dobio sam ponudu za posao.', turkish: 'Bir iş teklifi aldım.', english: 'I got a job offer.' },
+      { serbian: 'Probni rad traje tri meseca.', turkish: 'Deneme süresi üç ay sürüyor.', english: 'The probation period lasts three months.' },
+      { serbian: 'Godišnji odmor je leti.', turkish: 'Yıllık izin yazın.', english: 'The annual leave is in summer.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, dobila sam ponudu za posao!', turkish: 'Marko, bir iş teklifi aldım!', english: 'Marko, I got a job offer!' },
+      { ...MARKO, serbian: 'Svaka čast! A plata?', turkish: 'Helal olsun! Peki maaş?', english: 'Well done! And the salary?' },
+      { ...ANA, serbian: 'Neto plata je dobra, i ima bonus.', turkish: 'Net maaş iyi, prim de var.', english: 'The net salary is good, and there is a bonus.' },
+      { ...MARKO, serbian: 'Onda prihvati!', turkish: 'O zaman kabul et!', english: 'Then accept it!' },
+      { ...ANA, serbian: 'Prihvatila sam juče!', turkish: 'Dün kabul ettim!', english: 'I accepted yesterday!' },
+    ],
+  },
+  // u68: Yeni iş (jobsearch: zaposliti, zaposlenje, zapošljavanje, pripravnik, staž, ljudski resursi, uslovi rada, komunikativan, unaprediti, prekvalifikovati se)
+  u68_l4: {
+    introTr:
+      'Zaposliti birini işe almaktır, zaposliti se ise işe girmektir. Pripravnik canlıdır, akuzatifte -a alır: Firma traži pripravnika. Prekvalifikovati se -ovati fiilidir: prekvalifikujem se.',
+    introEn:
+      'Zaposliti is to hire someone, zaposliti se is to get a job. Pripravnik is animate and takes -a in the accusative: Firma traži pripravnika. Prekvalifikovati se is an -ovati verb: prekvalifikujem se.',
+    examples: [
+      { serbian: 'Firma želi da zaposli pripravnika.', turkish: 'Şirket bir stajyer işe almak istiyor.', english: 'The company wants to hire a trainee.' },
+      { serbian: 'Gde su ljudski resursi?', turkish: 'İnsan kaynakları nerede?', english: 'Where is human resources?' },
+      { serbian: 'Imam pet godina staža.', turkish: 'Beş yıllık hizmet sürem var.', english: 'I have five years of service.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, kako je posao?', turkish: 'Ana, iş nasıl?', english: 'Ana, how is the job?' },
+      { ...ANA, serbian: 'Dobro! Šef je komunikativan.', turkish: 'İyi! Şef iletişime açık.', english: 'Good! The boss is communicative.' },
+      { ...MARKO, serbian: 'A uslovi rada?', turkish: 'Peki çalışma koşulları?', english: 'And the working conditions?' },
+      { ...ANA, serbian: 'Dobro. Možda me unaprede.', turkish: 'İyi. Belki beni terfi ettirirler.', english: 'Good. Maybe they will promote me.' },
+      { ...MARKO, serbian: 'Svaka čast! Ja hoću da se prekvalifikujem.', turkish: 'Helal olsun! Ben de yeni bir meslek edinmek istiyorum.', english: 'Well done! I want to retrain.' },
+    ],
+  },
+  // u68: Çalışan hakları (jobsearch: otkaz, nezaposlenost, sindikat, štrajk, štrajkovati, zahtevati, prihod, sektor, industrija, penzionisati se)
+  u68_l5: {
+    introTr:
+      'Štrajk ve otkaz eril isimlerdir: u štrajku, bez otkaza. Nezaposlenost -ost ile bittiği için dişildir: velika nezaposlenost. Penzionisati se gövdede s → š olur: penzionišem se.',
+    introEn:
+      'Štrajk and otkaz are masculine nouns: u štrajku, bez otkaza. Nezaposlenost ends in -ost, so it is feminine: velika nezaposlenost. Penzionisati se changes s → š in the stem: penzionišem se.',
+    examples: [
+      { serbian: 'Radnik je u štrajku.', turkish: 'İşçi grevde.', english: 'The worker is on strike.' },
+      { serbian: 'Nezaposlenost je velika.', turkish: 'İşsizlik yüksek.', english: 'Unemployment is high.' },
+      { serbian: 'Deda se penzioniše.', turkish: 'Dede emekli oluyor.', english: 'Grandpa is retiring.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Zašto nema autobusa?', turkish: 'Neden otobüs yok?', english: 'Why are there no buses?' },
+      { ...MARKO, serbian: 'Štrajkuju.', turkish: 'Grevdeler.', english: 'They are on strike.' },
+      { ...ANA, serbian: 'Šta zahtevaju?', turkish: 'Ne talep ediyorlar?', english: 'What are they demanding?' },
+      { ...MARKO, serbian: 'Zahtevaju povišicu.', turkish: 'Zam talep ediyorlar.', english: 'They are demanding a pay rise.' },
+      { ...ANA, serbian: 'Imaju pravo.', turkish: 'Haklılar.', english: 'They are right.' },
+    ],
+  },
+  // u69: Gişede (officialdom: čekati u redu, uzeti broj, lično, podneti, izdati, izjava, žalba, žaliti se, birokratija, birokratski)
+  u69_l1: {
+    introTr:
+      'Podneti düzensizdir: podnesem, podnesu; geçmişi podneo. Žaliti se neye "na" ile bağlanır: Žalim se na red. Lično zarftır: Zahtev podnosite lično.',
+    introEn:
+      'Podneti is irregular: podnesem, podnesu; the past is podneo. Žaliti se takes "na" for what you complain about: Žalim se na red. Lično is an adverb: Zahtev podnosite lično.',
+    examples: [
+      { serbian: 'Čekamo u redu.', turkish: 'Sırada bekliyoruz.', english: 'We are queuing.' },
+      { serbian: 'Moram lično da podnesem zahtev.', turkish: 'Başvuruyu şahsen vermem lazım.', english: 'I have to submit the application in person.' },
+      { serbian: 'Žalba ide u opštinu.', turkish: 'İtiraz belediyeye gidiyor.', english: 'The appeal goes to the municipal office.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, opet čekam u redu!', turkish: 'Marko, yine sırada bekliyorum!', english: 'Marko, I am queuing again!' },
+      { ...MARKO, serbian: 'Da li si uzela broj?', turkish: 'Sıra numarası aldın mı?', english: 'Did you take a number?' },
+      { ...ANA, serbian: 'Da, ali red je veliki.', turkish: 'Evet, ama sıra uzun.', english: 'Yes, but the queue is long.' },
+      { ...MARKO, serbian: 'Birokratija! Ja se uvek žalim.', turkish: 'Bürokrasi! Ben hep şikâyet ediyorum.', english: 'Bureaucracy! I always complain.' },
+      { ...ANA, serbian: 'Žalba ne pomaže.', turkish: 'Şikâyet işe yaramıyor.', english: 'Complaining does not help.' },
+    ],
+  },
+  // u69: Kişisel belgeler (officialdom: matični broj, izvod iz matične knjige rođenih, izvod, venčani list, matična služba, vozačka dozvola, saobraćajna dozvola, zdravstvena knjižica, važiti, rok važenja)
+  u69_l2: {
+    introTr:
+      'Važiti çoğunlukla üçüncü şahısta kullanılır: Pasoš važi deset godina. Izvod eril bir isimdir: Treba mi izvod. Vozačka ve saobraćajna dozvola dişil öbeklerdir: vozačku dozvolu.',
+    introEn:
+      'Važiti is mostly used in the third person: Pasoš važi deset godina. Izvod is a masculine noun: Treba mi izvod. Vozačka and saobraćajna dozvola are feminine phrases: vozačku dozvolu.',
+    examples: [
+      { serbian: 'Pasoš važi deset godina.', turkish: 'Pasaport on yıl geçerli.', english: 'A passport is valid for ten years.' },
+      { serbian: 'Gde je matični broj?', turkish: 'Kimlik numarası nerede?', english: 'Where is the personal ID number?' },
+      { serbian: 'Vozačka dozvola je u novčaniku.', turkish: 'Ehliyet cüzdanda.', english: 'The driving licence is in the wallet.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta treba za pasoš?', turkish: 'Ana, pasaport için ne gerekiyor?', english: 'Ana, what do you need for a passport?' },
+      { ...ANA, serbian: 'Lična karta i izvod iz matične knjige rođenih.', turkish: 'Kimlik kartı ve doğum belgesi.', english: 'An ID card and a birth certificate.' },
+      { ...MARKO, serbian: 'Gde je matična služba?', turkish: 'Nüfus müdürlüğü nerede?', english: 'Where is the registry office?' },
+      { ...ANA, serbian: 'U opštini.', turkish: 'Belediyede.', english: 'In the municipal office.' },
+      { ...MARKO, serbian: 'Koliko važi izvod?', turkish: 'Kayıt örneği ne kadar geçerli?', english: 'How long is the extract valid?' },
+      { ...ANA, serbian: 'Pola godine.', turkish: 'Yarım yıl.', english: 'Half a year.' },
+    ],
+  },
+  // u69: Yabancılar (officialdom: boravišna dozvola, prijaviti boravak, prebivalište, državljanin, strani, azil, carinik, deklaracija, isteći, istekao)
+  u69_l3: {
+    introTr:
+      'Isteći düzensizdir: istekne, isteknu; geçmişi istekao, istekla. Istekao sıfat olarak da kullanılır: istekla viza. Državljanin ve carinik canlıdır: Pitam carinika.',
+    introEn:
+      'Isteći is irregular: istekne, isteknu; the past is istekao, istekla. Istekao is also used as an adjective: istekla viza. Državljanin and carinik are animate: Pitam carinika.',
+    examples: [
+      { serbian: 'Viza mi je istekla.', turkish: 'Vizemin süresi doldu.', english: 'My visa has expired.' },
+      { serbian: 'Carinik traži deklaraciju.', turkish: 'Gümrük memuru beyannameyi istiyor.', english: 'The customs officer is asking for the declaration.' },
+      { serbian: 'On je državljanin Srbije.', turkish: 'O, Sırbistan vatandaşı.', english: 'He is a citizen of Serbia.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, boravišna dozvola je stigla!', turkish: 'Marko, oturma izni geldi!', english: 'Marko, the residence permit has arrived!' },
+      { ...MARKO, serbian: 'Odlično! Da li si prijavila boravak?', turkish: 'Harika! İkametini bildirdin mi?', english: 'Great! Have you registered your address?' },
+      { ...ANA, serbian: 'Da, u policiji.', turkish: 'Evet, emniyette.', english: 'Yes, at the police.' },
+      { ...MARKO, serbian: 'A pasoš? Da li je istekao?', turkish: 'Peki pasaport? Süresi doldu mu?', english: 'And the passport? Has it expired?' },
+      { ...ANA, serbian: 'Ne, još važi.', turkish: 'Hayır, hâlâ geçerli.', english: 'No, it is still valid.' },
+    ],
+  },
+  // u69: Onay ve çeviri (officialdom: overena kopija, overen, prevod, sudski tumač, notar, apostil, punomoćje, ovlašćenje, ovlastiti, nevažeći)
+  u69_l4: {
+    introTr:
+      'Overen fiilden yapılmış bir sıfattır: overena kopija, overen prevod. Notar canlıdır, akuzatif ve genitifte -a alır: Idem kod notara. Nevažeći, važeći kelimesinin karşıtıdır: nevažeći pasoš.',
+    introEn:
+      'Overen is an adjective made from a verb: overena kopija, overen prevod. Notar is animate and takes -a in the accusative and genitive: Idem kod notara. Nevažeći is the opposite of važeći: nevažeći pasoš.',
+    examples: [
+      { serbian: 'Treba mi overen prevod.', turkish: 'Onaylı bir çeviriye ihtiyacım var.', english: 'I need a certified translation.' },
+      { serbian: 'Idem kod notara.', turkish: 'Notere gidiyorum.', english: 'I am going to the notary.' },
+      { serbian: 'Pasoš je nevažeći.', turkish: 'Pasaport geçersiz.', english: 'The passport is invalid.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta radi sudski tumač?', turkish: 'Ana, yeminli tercüman ne yapar?', english: 'Ana, what does a sworn translator do?' },
+      { ...ANA, serbian: 'Prevodi i overi dokument.', turkish: 'Belgeyi çevirir ve onaylar.', english: 'They translate and certify the document.' },
+      { ...MARKO, serbian: 'A notar?', turkish: 'Peki noter?', english: 'And a notary?' },
+      { ...ANA, serbian: 'Overi potpis i punomoćje.', turkish: 'İmzayı ve vekâletnameyi onaylar.', english: 'They certify signatures and powers of attorney.' },
+      { ...MARKO, serbian: 'Treba mi i apostil.', turkish: 'Bana apostil de lazım.', english: 'I need an apostille too.' },
+    ],
+  },
+  // u69: Devlet (officialdom: ministarstvo, poreska uprava, katastar, nadležan, nepotpun, punoletan, glasati, glasanje, biračko mesto, obnoviti)
+  u69_l5: {
+    introTr:
+      'Katastar kayan a alır: u katastru, iz katastra. Punoletan ve nadležan da kayan a ile çekilir: punoletna, nadležna. Glasati düzenli bir -ati fiilidir: glasam, glasaju.',
+    introEn:
+      'Katastar has a fleeting a: u katastru, iz katastra. Punoletan and nadležan have one too: punoletna, nadležna. Glasati is a regular -ati verb: glasam, glasaju.',
+    examples: [
+      { serbian: 'Biračko mesto je u školi.', turkish: 'Sandık yeri okulda.', english: 'The polling station is in the school.' },
+      { serbian: 'Sestra je punoletna.', turkish: 'Kız kardeşim reşit.', english: 'My sister is of age.' },
+      { serbian: 'Zahtev je nepotpun.', turkish: 'Başvuru eksik.', english: 'The application is incomplete.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, danas je glasanje.', turkish: 'Marko, bugün oy verme günü.', english: 'Marko, today is voting day.' },
+      { ...MARKO, serbian: 'Znam. Gde je biračko mesto?', turkish: 'Biliyorum. Sandık yeri nerede?', english: 'I know. Where is the polling station?' },
+      { ...ANA, serbian: 'U školi. Da li glasaš?', turkish: 'Okulda. Oy verecek misin?', english: 'At the school. Are you voting?' },
+      { ...MARKO, serbian: 'Da, sada sam punoletan!', turkish: 'Evet, artık reşidim!', english: 'Yes, now I am of age!' },
+      { ...ANA, serbian: 'Svaka čast!', turkish: 'Helal olsun!', english: 'Well done!' },
+    ],
+  },
+  // u70: Sokaklar ve yollar (city2: kružni tok, ivičnjak, rupa, neravan, obilaznica, ćorsokak, jednosmerna ulica, saobraćajni znak, radovi na putu, asfaltirati)
+  u70_l1: {
+    introTr:
+      'Neravan kayan a alır: neravna ulica. Rupa -a ile biten dişil bir isimdir: velika rupa. Bir yoldan gitmek instrumentalle söylenir: Idemo obilaznicom.',
+    introEn:
+      'Neravan has a fleeting a: neravna ulica. Rupa is a feminine noun in -a: velika rupa. Going along a road is said with the instrumental: Idemo obilaznicom.',
+    examples: [
+      { serbian: 'Na putu je velika rupa.', turkish: 'Yolda büyük bir çukur var.', english: 'There is a big pothole in the road.' },
+      { serbian: 'Ulica je ćorsokak.', turkish: 'Sokak çıkmaz.', english: 'The street is a dead end.' },
+      { serbian: 'Put je neravan.', turkish: 'Yol engebeli.', english: 'The road is bumpy.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, zašto ne ideš levo?', turkish: 'Ana, neden sola gitmiyorsun?', english: 'Ana, why are you not going left?' },
+      { ...ANA, serbian: 'Jednosmerna ulica! Vidi znak.', turkish: 'Tek yönlü yol! İşarete bak.', english: 'One-way street! Look at the sign.' },
+      { ...MARKO, serbian: 'A pravo?', turkish: 'Peki düz?', english: 'And straight on?' },
+      { ...ANA, serbian: 'Radovi na putu. Idemo obilaznicom.', turkish: 'Yol çalışması. Çevre yolundan gidiyoruz.', english: 'Roadworks. We are taking the ring road.' },
+      { ...MARKO, serbian: 'Dobro, ali ima mnogo rupa.', turkish: 'Peki, ama çok çukur var.', english: 'Fine, but there are lots of potholes.' },
+    ],
+  },
+  // u70: Alt ve üst geçitler (city2: podvožnjak, nadvožnjak, pothodnik, naplatna rampa, kolovoz, zakrčen, preusmeriti, kočiti, trubiti, parking mesto)
+  u70_l2: {
+    introTr:
+      'Podvožnjak araçlar, pothodnik yayalar içindir: Pothodnik je zatvoren. Kočiti ve trubiti düzenli -iti fiilleridir: kočim, trubim. Zakrčen fiilden yapılmış sıfattır: zakrčena ulica.',
+    introEn:
+      'A podvožnjak is for vehicles, a pothodnik is for pedestrians: Pothodnik je zatvoren. Kočiti and trubiti are regular -iti verbs: kočim, trubim. Zakrčen is an adjective made from a verb: zakrčena ulica.',
+    examples: [
+      { serbian: 'Vozač koči.', turkish: 'Şoför fren yapıyor.', english: 'The driver is braking.' },
+      { serbian: 'Ulaz je zakrčen.', turkish: 'Giriş tıkalı.', english: 'The entrance is blocked.' },
+      { serbian: 'Pothodnik je zatvoren.', turkish: 'Yaya alt geçidi kapalı.', english: 'The pedestrian subway is closed.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Ko trubi?', turkish: 'Kim korna çalıyor?', english: 'Who is honking?' },
+      { ...MARKO, serbian: 'Most je zakrčen.', turkish: 'Köprü tıkalı.', english: 'The bridge is blocked.' },
+      { ...ANA, serbian: 'Policija treba da preusmeri saobraćaj.', turkish: 'Polisin trafiği yönlendirmesi lazım.', english: 'The police need to divert the traffic.' },
+      { ...MARKO, serbian: 'Podvožnjak je slobodan.', turkish: 'Alt geçit boş.', english: 'The underpass is clear.' },
+      { ...ANA, serbian: 'Dobro, ali koči!', turkish: 'Tamam, ama fren yap!', english: 'Fine, but brake!' },
+    ],
+  },
+  // u70: Şehirde dolaşmak (city2: biciklistička staza, biciklista, pešačka zona, šetalište, igralište, javni toalet, gradski prevoz, autobuska stanica, železnička stanica, parkirati)
+  u70_l3: {
+    introTr:
+      'Biciklista -ista ile biten eril bir isimdir: brz biciklista, sa biciklistom. Igralište ve šetalište -ište ile biten nötr isimlerdir: na igralištu. Parkirati düzenli bir -ati fiilidir: parkiram, parkiraju.',
+    introEn:
+      'Biciklista is a masculine noun in -ista: brz biciklista, sa biciklistom. Igralište and šetalište are neuter nouns in -ište: na igralištu. Parkirati is a regular -ati verb: parkiram, parkiraju.',
+    examples: [
+      { serbian: 'Dete je na igralištu.', turkish: 'Çocuk oyun parkında.', english: 'The child is at the playground.' },
+      { serbian: 'Gde je autobuska stanica?', turkish: 'Otogar nerede?', english: 'Where is the bus station?' },
+      { serbian: 'Gde mogu da parkiram?', turkish: 'Nereye park edebilirim?', english: 'Where can I park?' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je železnička stanica?', turkish: 'Ana, tren garı nerede?', english: 'Ana, where is the railway station?' },
+      { ...ANA, serbian: 'Blizu je, možeš peške.', turkish: 'Yakın, yürüyerek gidebilirsin.', english: 'It is close, you can walk.' },
+      { ...MARKO, serbian: 'Ili gradski prevoz?', turkish: 'Ya da toplu taşıma?', english: 'Or public transport?' },
+      { ...ANA, serbian: 'Može. Ili bicikl, ima biciklistička staza.', turkish: 'Olur. Ya da bisiklet, bisiklet yolu var.', english: 'Sure. Or a bike, there is a cycle lane.' },
+    ],
+  },
+  // u70: Şantiye (city2: gradilište, dizalica, bager, srušiti, toranj, soliter, graditi, stambeni, poštansko sanduče, oglasna tabla)
+  u70_l4: {
+    introTr:
+      'Toranj kayan a alır: sa tornja, na tornju. Graditi düzenli bir -iti fiilidir: gradim, grade. Srušiti bitmiş eylemdir: Žele da sruše zgradu.',
+    introEn:
+      'Toranj has a fleeting a: sa tornja, na tornju. Graditi is a regular -iti verb: gradim, grade. Srušiti is a completed action: Žele da sruše zgradu.',
+    examples: [
+      { serbian: 'Grad gradi most.', turkish: 'Şehir bir köprü inşa ediyor.', english: 'The city is building a bridge.' },
+      { serbian: 'Dizalica je visoka.', turkish: 'Vinç yüksek.', english: 'The crane is tall.' },
+      { serbian: 'Gde je poštansko sanduče?', turkish: 'Posta kutusu nerede?', english: 'Where is the postbox?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Šta je ovo gradilište?', turkish: 'Bu şantiye ne?', english: 'What is this building site?' },
+      { ...MARKO, serbian: 'Grade soliter.', turkish: 'Yüksek bir apartman yapıyorlar.', english: 'They are building a tower block.' },
+      { ...ANA, serbian: 'A stara kuća?', turkish: 'Peki eski ev?', english: 'And the old house?' },
+      { ...MARKO, serbian: 'Žele da je sruše.', turkish: 'Onu yıkmak istiyorlar.', english: 'They want to knock it down.' },
+      { ...ANA, serbian: 'Šteta!', turkish: 'Yazık!', english: 'What a pity!' },
+    ],
+  },
+  // u70: Belediye hizmetleri (city2: kanalizacija, vodovod, bandera, ulična rasveta, osvetljen, hidrant, kontejner, komunalni, gradonačelnik, vatrogasna stanica)
+  u70_l5: {
+    introTr:
+      'Gradonačelnik canlıdır: Pitam gradonačelnika. Osvetljen fiilden yapılmış sıfattır: osvetljena ulica. Komunalni belediye hizmetlerini anlatır: komunalna policija (zabıta).',
+    introEn:
+      'Gradonačelnik is animate: Pitam gradonačelnika. Osvetljen is an adjective made from a verb: osvetljena ulica. Komunalni describes municipal services: komunalna policija (the municipal wardens).',
+    examples: [
+      { serbian: 'Ulica je dobro osvetljena.', turkish: 'Sokak iyi aydınlatılmış.', english: 'The street is well lit.' },
+      { serbian: 'Kontejner je pun.', turkish: 'Konteyner dolu.', english: 'The skip is full.' },
+      { serbian: 'Gradonačelnik je otvorio most.', turkish: 'Belediye başkanı köprüyü açtı.', english: 'The mayor opened the bridge.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, nema vode!', turkish: 'Ana, su yok!', english: 'Ana, there is no water!' },
+      { ...ANA, serbian: 'Vodovod je star.', turkish: 'Su şebekesi eski.', english: 'The water mains are old.' },
+      { ...MARKO, serbian: 'A ulična rasveta ne radi.', turkish: 'Sokak lambaları da çalışmıyor.', english: 'And the street lights are not working.' },
+      { ...ANA, serbian: 'Pišem gradonačelniku!', turkish: 'Belediye başkanına yazıyorum!', english: 'I am writing to the mayor!' },
+      { ...MARKO, serbian: 'Svaka čast!', turkish: 'Helal olsun!', english: 'Well done!' },
+    ],
+  },
+  // u71: Dağlar (nature2: visoravan, klisura, greben, padina, glečer, lavina, strm, šumovit, planinski venac, nadmorska visina)
+  u71_l1: {
+    introTr:
+      'Visoravan ünsüzle bitse de dişildir: na visoravni. Strm sıfatında sesli harf yoktur, ekler doğrudan gelir: strma padina, strmo brdo. Nadmorska visina rakımdır: na nadmorskoj visini.',
+    introEn:
+      'Visoravan ends in a consonant but is feminine: na visoravni. Strm has no vowel, the endings come straight on: strma padina, strmo brdo. Nadmorska visina is altitude: na nadmorskoj visini.',
+    examples: [
+      { serbian: 'Put je strm.', turkish: 'Yol dik.', english: 'The path is steep.' },
+      { serbian: 'Padina je šumovita.', turkish: 'Yamaç ormanlık.', english: 'The slope is wooded.' },
+      { serbian: 'Glečer se topi.', turkish: 'Buzul eriyor.', english: 'The glacier is melting.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, idemo na planinu?', turkish: 'Marko, dağa gidiyor muyuz?', english: 'Marko, are we going to the mountain?' },
+      { ...MARKO, serbian: 'Da, ali greben je strm.', turkish: 'Evet, ama sırt dik.', english: 'Yes, but the ridge is steep.' },
+      { ...ANA, serbian: 'A lavina?', turkish: 'Peki çığ?', english: 'And avalanches?' },
+      { ...MARKO, serbian: 'Zimi ima lavina, sada ne.', turkish: 'Kışın çığ olur, şimdi olmaz.', english: 'There are avalanches in winter, not now.' },
+      { ...ANA, serbian: 'Dobro, idemo!', turkish: 'Tamam, gidiyoruz!', english: 'Good, let us go!' },
+    ],
+  },
+  // u71: Nehirler ve göller (nature2: ušće, delta, močvara, rečno korito, slatka voda, teći, ulivati se, izliti se, dubok, plitak)
+  u71_l2: {
+    introTr:
+      'Teći düzensizdir: teče, teku; geçmişi tekao, tekla. Ulivati se nereye "u" ile bağlanır: Sava se uliva u Dunav. Plitak kayan a alır: plitka reka.',
+    introEn:
+      'Teći is irregular: teče, teku; the past is tekao, tekla. Ulivati se takes "u" for where it flows: Sava se uliva u Dunav. Plitak has a fleeting a: plitka reka.',
+    examples: [
+      { serbian: 'Reka teče brzo.', turkish: 'Nehir hızlı akıyor.', english: 'The river flows fast.' },
+      { serbian: 'Jezero je duboko.', turkish: 'Göl derin.', english: 'The lake is deep.' },
+      { serbian: 'U močvari živi mnogo ptica.', turkish: 'Bataklıkta çok kuş yaşıyor.', english: 'Many birds live in the marsh.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je ušće?', turkish: 'Ana, nehir ağzı nerede?', english: 'Ana, where is the river mouth?' },
+      { ...ANA, serbian: 'Tamo, gde se reka uliva u more.', turkish: 'Orada, nehrin denize döküldüğü yerde.', english: 'Over there, where the river flows into the sea.' },
+      { ...MARKO, serbian: 'Da li je reka duboka?', turkish: 'Nehir derin mi?', english: 'Is the river deep?' },
+      { ...ANA, serbian: 'Ovde je plitka.', turkish: 'Burada sığ.', english: 'It is shallow here.' },
+      { ...MARKO, serbian: 'Onda idemo da plivamo!', turkish: 'O zaman yüzmeye gidelim!', english: 'Then let us go swimming!' },
+    ],
+  },
+  // u71: Deniz ve kıyı (nature2: zaliv, poluostrvo, rt, moreuz, šljunak, plima, oseka, morska struja, stenovit, peskovit)
+  u71_l3: {
+    introTr:
+      'Šljunak kayan a alır: od šljunka, na šljunku. Rt sesli harfsiz bir isimdir: na rtu, sa rta. Plima ve oseka denizin yükselip alçalmasıdır: za vreme oseke.',
+    introEn:
+      'Šljunak has a fleeting a: od šljunka, na šljunku. Rt is a noun without a vowel: na rtu, sa rta. Plima and oseka are the rising and falling of the sea: za vreme oseke.',
+    examples: [
+      { serbian: 'Plaža je od šljunka.', turkish: 'Plaj çakıllı.', english: 'The beach is pebbly.' },
+      { serbian: 'Obala je stenovita.', turkish: 'Kıyı kayalık.', english: 'The coast is rocky.' },
+      { serbian: 'Na rtu je kuća.', turkish: 'Burunda bir ev var.', english: 'There is a house on the cape.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, da li je plaža peskovita?', turkish: 'Marko, plaj kumlu mu?', english: 'Marko, is the beach sandy?' },
+      { ...MARKO, serbian: 'Ne, od šljunka je.', turkish: 'Hayır, çakıllı.', english: 'No, it is pebbly.' },
+      { ...ANA, serbian: 'A more?', turkish: 'Peki deniz?', english: 'And the sea?' },
+      { ...MARKO, serbian: 'Sada je oseka, more je plitko.', turkish: 'Şimdi cezir var, deniz sığ.', english: 'It is low tide now, the sea is shallow.' },
+      { ...ANA, serbian: 'Onda čekamo plimu.', turkish: 'O zaman medi bekliyoruz.', english: 'Then we wait for high tide.' },
+    ],
+  },
+  // u71: Uzak diyarlar (nature2: kontinent, ravnica, prašuma, dina, oaza, tropski, severni pol, južni pol, ledeno doba, isušiti se)
+  u71_l4: {
+    introTr:
+      'Tropski sıfatı belirli -i biçimindedir: tropska šuma, tropsko ostrvo. Isušiti se dönüşlüdür: Jezero se isušilo. Severni pol ve Južni pol özel isim gibi büyük harfle yazılır.',
+    introEn:
+      'Tropski is in the definite -i form: tropska šuma, tropsko ostrvo. Isušiti se is reflexive: Jezero se isušilo. Severni pol and Južni pol are written with capitals like names.',
+    examples: [
+      { serbian: 'Kontinent je veliki.', turkish: 'Kıta büyük.', english: 'The continent is big.' },
+      { serbian: 'Ravnica je velika.', turkish: 'Ova büyük.', english: 'The plain is big.' },
+      { serbian: 'U pustinji je oaza.', turkish: 'Çölde bir vaha var.', english: 'There is an oasis in the desert.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde želiš da putuješ?', turkish: 'Ana, nereye seyahat etmek istiyorsun?', english: 'Ana, where do you want to travel?' },
+      { ...ANA, serbian: 'U prašumu!', turkish: 'Yağmur ormanına!', english: 'To the rainforest!' },
+      { ...MARKO, serbian: 'Ja želim na Severni pol.', turkish: 'Ben Kuzey Kutbu\'na gitmek istiyorum.', english: 'I want to go to the North Pole.' },
+      { ...ANA, serbian: 'Tamo je uvek hladno. Ledeno doba!', turkish: 'Orası hep soğuk. Tam bir buzul çağı!', english: 'It is always cold there. An ice age!' },
+    ],
+  },
+  // u71: Vahşi doğa (nature2: lava, krater, livada, plodan, ravan, šumski požar, divlja priroda, izlazak sunca, zalazak sunca, planinska staza)
+  u71_l5: {
+    introTr:
+      'Plodan ve ravan kayan a alır: plodna zemlja, ravna livada. Izlazak ve zalazak da kayan a ile çekilir: posle zalaska sunca. Šumski požar çoğunlukla yazın olur.',
+    introEn:
+      'Plodan and ravan have a fleeting a: plodna zemlja, ravna livada. Izlazak and zalazak decline with a fleeting a too: posle zalaska sunca. Forest fires mostly happen in summer.',
+    examples: [
+      { serbian: 'Livada je zelena.', turkish: 'Çayırlık yeşil.', english: 'The meadow is green.' },
+      { serbian: 'Iz vulkana teče lava.', turkish: 'Yanardağdan lav akıyor.', english: 'Lava is flowing from the volcano.' },
+      { serbian: 'Polje je ravno i plodno.', turkish: 'Tarla düz ve verimli.', english: 'The field is flat and fertile.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ustajemo rano?', turkish: 'Marko, erken mi kalkıyoruz?', english: 'Marko, are we getting up early?' },
+      { ...MARKO, serbian: 'Da, da gledamo izlazak sunca.', turkish: 'Evet, gün doğumunu izlemek için.', english: 'Yes, to watch the sunrise.' },
+      { ...ANA, serbian: 'Gde?', turkish: 'Nerede?', english: 'Where?' },
+      { ...MARKO, serbian: 'Na vrhu. Planinska staza je lepa.', turkish: 'Zirvede. Dağ patikası güzel.', english: 'At the top. The mountain trail is lovely.' },
+      { ...ANA, serbian: 'Divlja priroda je lepa!', turkish: 'Vahşi doğa güzel!', english: 'The wild is beautiful!' },
+    ],
+  },
+  // u72: Satranç ve kâğıt (hobbies: šah, figura, partija, potez, protivnik, turnir, pobednik, šahovski, kartati se, ko je na potezu?)
+  u72_l1: {
+    introTr:
+      'Šah eril bir isimdir: igram šah, partija šaha. Protivnik ve pobednik canlıdır, akuzatifte -a alır: Vidim protivnika. "Ko je na potezu?" oyunda sıranın kimde olduğunu sorar.',
+    introEn:
+      'Šah is masculine: igram šah, partija šaha. Protivnik and pobednik are animate and take -a in the accusative: Vidim protivnika. "Ko je na potezu?" asks whose turn it is in a game.',
+    examples: [
+      { serbian: 'Igram šah sa dedom.', turkish: 'Dedemle satranç oynuyorum.', english: 'I play chess with Grandpa.' },
+      { serbian: 'Ko je pobednik?', turkish: 'Kazanan kim?', english: 'Who is the winner?' },
+      { serbian: 'Ovo je dobar potez.', turkish: 'Bu iyi bir hamle.', english: 'This is a good move.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, igramo šah?', turkish: 'Marko, satranç oynayalım mı?', english: 'Marko, shall we play chess?' },
+      { ...MARKO, serbian: 'Da! Ko je na potezu?', turkish: 'Evet! Sıra kimde?', english: 'Yes! Whose move is it?' },
+      { ...ANA, serbian: 'Ti si na potezu.', turkish: 'Sıra sende.', english: 'It is your move.' },
+      { ...MARKO, serbian: 'Dobro. Ovo je dobar potez!', turkish: 'Tamam. Bu iyi bir hamle!', english: 'Right. This is a good move!' },
+      { ...ANA, serbian: 'Ti si pobednik!', turkish: 'Kazanan sensin!', english: 'You are the winner!' },
+    ],
+  },
+  // u72: El işleri (hobbies: pletenje, vez, klupko, keramika, glina, zanat, plesti, heklati, šiti, ručni rad)
+  u72_l2: {
+    introTr:
+      'Plesti düzensizdir: pletem, pletu; geçmişi pleo, plela. Šiti piti gibi çekilir: šijem, šiju. Od + genitif neyden yapıldığını söyler: od gline, od keramike, od vune.',
+    introEn:
+      'Plesti is irregular: pletem, pletu; the past is pleo, plela. Šiti goes like piti: šijem, šiju. Od + genitive says what something is made of: od gline, od keramike, od vune.',
+    examples: [
+      { serbian: 'Baka plete džemper.', turkish: 'Büyükanne kazak örüyor.', english: 'Grandma is knitting a jumper.' },
+      { serbian: 'Šolja je od gline.', turkish: 'Fincan kilden.', english: 'The cup is made of clay.' },
+      { serbian: 'Ovo je ručni rad.', turkish: 'Bu el işi.', english: 'This is handmade.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta radiš?', turkish: 'Ana, ne yapıyorsun?', english: 'Ana, what are you doing?' },
+      { ...ANA, serbian: 'Pletem šal za majku.', turkish: 'Annem için atkı örüyorum.', english: 'I am knitting a scarf for my mother.' },
+      { ...MARKO, serbian: 'Lepo! Znaš i da šiješ?', turkish: 'Güzel! Dikiş dikmeyi de biliyor musun?', english: 'Nice! Can you sew too?' },
+      { ...ANA, serbian: 'Ne, ali znam da heklam.', turkish: 'Hayır, ama tığ işi yapmayı biliyorum.', english: 'No, but I can crochet.' },
+    ],
+  },
+  // u72: Açık havada (hobbies: pecanje, udica, mamac, jahanje, ronjenje, jedrenje, pecati, jahati, roniti, štap za pecanje)
+  u72_l3: {
+    introTr:
+      'Pecati düzenlidir (pecam, pecaju), jahati ise şimdiki zamanda h yerine š alır: jašem, jašu. Mamac kayan a alır: bez mamca. "Ići na" + akuzatif bir etkinliğe gitmektir: idemo na pecanje, na ronjenje.',
+    introEn:
+      'Pecati is regular (pecam, pecaju), but jahati takes š instead of h in the present: jašem, jašu. Mamac has a fleeting a: bez mamca. "Ići na" + accusative means going to an activity: idemo na pecanje, na ronjenje.',
+    examples: [
+      { serbian: 'Otac peca na jezeru.', turkish: 'Babam gölde balık tutuyor.', english: 'Father is fishing at the lake.' },
+      { serbian: 'Ona jaše konja.', turkish: 'O ata biniyor.', english: 'She is riding a horse.' },
+      { serbian: 'Gde je štap za pecanje?', turkish: 'Olta nerede?', english: 'Where is the fishing rod?' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, šta radiš u subotu?', turkish: 'Marko, cumartesi ne yapıyorsun?', english: 'Marko, what are you doing on Saturday?' },
+      { ...MARKO, serbian: 'Idem na pecanje sa bratom.', turkish: 'Kardeşimle balık tutmaya gidiyorum.', english: 'I am going fishing with my brother.' },
+      { ...ANA, serbian: 'Imaš mamac?', turkish: 'Yemin var mı?', english: 'Do you have bait?' },
+      { ...MARKO, serbian: 'Imam. A ti?', turkish: 'Var. Ya sen?', english: 'I do. And you?' },
+      { ...ANA, serbian: 'Ja idem na jahanje!', turkish: 'Ben ata binmeye gidiyorum!', english: 'I am going horse riding!' },
+    ],
+  },
+  // u72: Koleksiyonlar ve oyunlar (hobbies: kolekcionar, akvarijum, golub, bilijar, kockica, gajiti, poštanska marka, sakupljati marke, ukrštene reči, društvena igra)
+  u72_l4: {
+    introTr:
+      'Marka dişildir, çoğulu marke: sakupljam marke. Kolekcionar ve golub canlıdır: Vidim goluba. Ukrštene reči çoğul bir öbektir: rešavam ukrštene reči.',
+    introEn:
+      'Marka is feminine, the plural is marke: sakupljam marke. Kolekcionar and golub are animate: Vidim goluba. Ukrštene reči is a plural phrase: rešavam ukrštene reči.',
+    examples: [
+      { serbian: 'Marko sakuplja marke.', turkish: 'Marko pul biriktiriyor.', english: 'Marko collects stamps.' },
+      { serbian: 'Imamo akvarijum.', turkish: 'Akvaryumumuz var.', english: 'We have an aquarium.' },
+      { serbian: 'Ovo je društvena igra.', turkish: 'Bu bir kutu oyunu.', english: 'This is a board game.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, šta je ovo?', turkish: 'Ana, bu ne?', english: 'Ana, what is this?' },
+      { ...ANA, serbian: 'Ovo je poštanska marka. Sakupljam marke.', turkish: 'Bu bir posta pulu. Pul biriktiriyorum.', english: 'This is a postage stamp. I collect stamps.' },
+      { ...MARKO, serbian: 'Ti si kolekcionar!', turkish: 'Sen bir koleksiyoncusun!', english: 'You are a collector!' },
+      { ...ANA, serbian: 'Da. A ti?', turkish: 'Evet. Ya sen?', english: 'Yes. And you?' },
+      { ...MARKO, serbian: 'Ja imam akvarijum.', turkish: 'Benim akvaryumum var.', english: 'I have an aquarium.' },
+    ],
+  },
+  // u72: Kulüp ve arkadaşlar (hobbies: klub, član, bend, učlaniti se, opustiti se, amaterski, omiljeni, zabavan, spretan, čime se baviš?)
+  u72_l5: {
+    introTr:
+      '"Čime se baviš?" boş zamanda ne yaptığını sorar; čime instrumentaldir, cevap da instrumentalle gelir: Bavim se šahom. Učlaniti se u + akuzatif alır: učlanim se u klub. Zabavan ve spretan kayan a alır (zabavna igra, spretna baka), omiljeni ise hep belirli biçimdedir (omiljeni film).',
+    introEn:
+      '"Čime se baviš?" asks what you do in your free time; čime is instrumental, and so is the answer: Bavim se šahom. Učlaniti se takes u + accusative: učlanim se u klub. Zabavan and spretan have a fleeting a (zabavna igra, spretna baka), while omiljeni is always in the definite form (omiljeni film).',
+    examples: [
+      { serbian: 'Ana je spretna.', turkish: 'Ana\'nın eli becerikli.', english: 'Ana is handy.' },
+      { serbian: 'Igra je zabavna.', turkish: 'Oyun eğlenceli.', english: 'The game is fun.' },
+      { serbian: 'Ja sam član kluba.', turkish: 'Ben kulübün üyesiyim.', english: 'I am a member of the club.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, čime se baviš?', turkish: 'Marko, neyle uğraşıyorsun?', english: 'Marko, what do you do in your free time?' },
+      { ...MARKO, serbian: 'Sviram gitaru u bendu.', turkish: 'Bir müzik grubunda gitar çalıyorum.', english: 'I play guitar in a band.' },
+      { ...ANA, serbian: 'Dobro! Ja sam član kluba.', turkish: 'Güzel! Ben bir kulübün üyesiyim.', english: 'Nice! I am a member of a club.' },
+      { ...MARKO, serbian: 'Mogu i ja da se učlanim?', turkish: 'Ben de üye olabilir miyim?', english: 'Can I join too?' },
+      { ...ANA, serbian: 'Naravno!', turkish: 'Tabii ki!', english: 'Of course!' },
+    ],
+  },
+  // u73: Geniş aile (family2: rodbina, strina, ujna, nećak, sestrična, prababa, pradeda, ličiti, porodični, na koga ličiš?)
+  u73_l1: {
+    introTr:
+      'Pradeda, deda gibi -a ile biten ERİL bir isimdir: moj pradeda, Vidim pradedu. Strina amcanın, ujna dayının karısıdır. Ličiti na + akuzatif birine benzemektir: Ličim na oca, ličiš na majku.',
+    introEn:
+      'Pradeda is a MASCULINE noun in -a, like deda: moj pradeda, Vidim pradedu. Strina is the wife of your father\'s brother, ujna the wife of your mother\'s brother. Ličiti na + accusative means to look like someone: Ličim na oca, ličiš na majku.',
+    examples: [
+      { serbian: 'Ličim na pradedu.', turkish: 'Büyük büyükbabama benziyorum.', english: 'I look like my great-grandfather.' },
+      { serbian: 'Imam sestričnu.', turkish: 'Bir kız kuzenim var.', english: 'I have a female cousin.' },
+      { serbian: 'Imamo porodični ručak.', turkish: 'Aile yemeğimiz var.', english: 'We are having a family lunch.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, ovo je porodična fotografija.', turkish: 'Marko, bu bir aile fotoğrafı.', english: 'Marko, this is a family photo.' },
+      { ...MARKO, serbian: 'Ko je ovo?', turkish: 'Bu kim?', english: 'Who is this?' },
+      { ...ANA, serbian: 'Ovo je pradeda, a ovo je prababa.', turkish: 'Bu büyük büyükbabam, bu da büyük büyükannem.', english: 'This is my great-grandfather, and this is my great-grandmother.' },
+      { ...MARKO, serbian: 'Na koga ličiš?', turkish: 'Kime benziyorsun?', english: 'Who do you look like?' },
+      { ...ANA, serbian: 'Ličim na prababu!', turkish: 'Büyük büyükanneme benziyorum!', english: 'I look like my great-grandmother!' },
+    ],
+  },
+  // u73: Evlilikle gelen aile (family2: tast, tašta, šurak, svastika, dever, zaova, udati se, oženiti se, medeni mesec, mladi par)
+  u73_l2: {
+    introTr:
+      'Sırpçada evlilikle gelen akrabaların ayrı adları var: karının ailesi tast, tašta, šurak, svastika; kocanın kardeşleri dever ve zaova. Evlenmek de kime göre değişir: kadın udati se za + akuzatif (udala se za Marka), erkek oženiti se (oženio se). Venčati se ikisi için de olur.',
+    introEn:
+      'Serbian has separate names for in-laws: the wife\'s family is tast, tašta, šurak, svastika; the husband\'s siblings are dever and zaova. "To marry" also depends on who: a woman udati se za + accusative (udala se za Marka), a man oženiti se (oženio se). Venčati se works for both.',
+    examples: [
+      { serbian: 'Sestra se udala.', turkish: 'Kız kardeşim evlendi.', english: 'My sister got married.' },
+      { serbian: 'Mladi par ide na medeni mesec.', turkish: 'Yeni evliler balayına gidiyor.', english: 'The newlyweds are going on their honeymoon.' },
+      { serbian: 'Tast je lekar.', turkish: 'Karımın babası doktor.', english: 'My wife\'s father is a doctor.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, brat se oženio!', turkish: 'Ana, erkek kardeşim evlendi!', english: 'Ana, my brother got married!' },
+      { ...ANA, serbian: 'Lepo! Gde su sada?', turkish: 'Ne güzel! Şimdi neredeler?', english: 'Lovely! Where are they now?' },
+      { ...MARKO, serbian: 'Mladi par ide na medeni mesec.', turkish: 'Yeni evliler balayına gidiyor.', english: 'The newlyweds are going on their honeymoon.' },
+      { ...ANA, serbian: 'A ti si sada dever!', turkish: 'Sen de artık gelinin kayınbiraderisin!', english: 'And now you are her brother-in-law!' },
+    ],
+  },
+  // u73: Ailenin yeni üyeleri (family2: polubrat, polusestra, očuh, kuma, krštenje, trudnoća, krstiti, usvojiti, usvojen, čekati bebu)
+  u73_l3: {
+    introTr:
+      'Polubrat ve polusestra anne ya da babadan yalnız birini paylaşan kardeştir; očuh annenin yeni eşidir. Kum ve kuma vaftizde çocuğun, düğünde çiftin yanında durur. Čekati bebu "bebek beklemek" demektir: Ana čeka bebu.',
+    introEn:
+      'Polubrat and polusestra are siblings who share only one parent; očuh is your mother\'s new husband. Kum and kuma stand by the child at a christening and by the couple at a wedding. Čekati bebu means to be expecting a baby: Ana čeka bebu.',
+    examples: [
+      { serbian: 'Sestra čeka bebu.', turkish: 'Kız kardeşim bebek bekliyor.', english: 'My sister is expecting a baby.' },
+      { serbian: 'Krštenje je u nedelju.', turkish: 'Vaftiz pazar günü.', english: 'The christening is on Sunday.' },
+      { serbian: 'Imam polubrata.', turkish: 'Bir üvey erkek kardeşim var.', english: 'I have a half-brother.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, sestra čeka bebu!', turkish: 'Marko, kız kardeşim bebek bekliyor!', english: 'Marko, my sister is expecting a baby!' },
+      { ...MARKO, serbian: 'Lepo! Ko je kuma?', turkish: 'Ne güzel! Vaftiz annesi kim?', english: 'Lovely! Who is the godmother?' },
+      { ...ANA, serbian: 'Ja sam kuma!', turkish: 'Vaftiz annesi benim!', english: 'I am the godmother!' },
+      { ...MARKO, serbian: 'Kada je krštenje?', turkish: 'Vaftiz ne zaman?', english: 'When is the christening?' },
+      { ...ANA, serbian: 'U nedelju.', turkish: 'Pazar günü.', english: 'On Sunday.' },
+    ],
+  },
+  // u73: Hayatın evreleri (family2: dečak, devojčica, blizanac, starac, starica, roditi se, odrasti, ostariti, stariji, mlađi)
+  u73_l4: {
+    introTr:
+      'Roditi se çoğunlukla geçmiş zamanda kullanılır: rodio sam se, rodila sam se (doğdum); odrasti düzensizdir: odrastao, odrasla. Starac ve blizanac kayan a alır: Vidim starca, Imam blizanca. Stariji ve mlađi kardeşin büyük mü küçük mü olduğunu söyler: stariji brat, mlađa sestra.',
+    introEn:
+      'Roditi se is mostly used in the past: rodio sam se, rodila sam se (I was born); odrasti is irregular: odrastao, odrasla. Starac and blizanac have a fleeting a: Vidim starca, Imam blizanca. Stariji and mlađi say whether a sibling is older or younger: stariji brat, mlađa sestra.',
+    examples: [
+      { serbian: 'Rodila sam se na selu.', turkish: 'Köyde doğdum.', english: 'I was born in the countryside.' },
+      { serbian: 'Stariji brat je lekar.', turkish: 'Ağabeyim doktor.', english: 'My older brother is a doctor.' },
+      { serbian: 'Imam blizanca.', turkish: 'Bir ikizim var.', english: 'I have a twin.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde si se rodila?', turkish: 'Ana, nerede doğdun?', english: 'Ana, where were you born?' },
+      { ...ANA, serbian: 'Rodila sam se na selu.', turkish: 'Köyde doğdum.', english: 'I was born in the countryside.' },
+      { ...MARKO, serbian: 'Imaš li brata?', turkish: 'Erkek kardeşin var mı?', english: 'Do you have a brother?' },
+      { ...ANA, serbian: 'Imam. Brat je mlađi.', turkish: 'Var. Erkek kardeşim benden küçük.', english: 'I do. My brother is younger.' },
+      { ...MARKO, serbian: 'Ja imam blizanca!', turkish: 'Benim bir ikizim var!', english: 'I have a twin!' },
+    ],
+  },
+  // u73: Anma (family2: smrt, sahrana, groblje, umreti, sahraniti, pokojni, moje saučešće, počivaj u miru, zlatna svadba, porodično stablo)
+  u73_l5: {
+    introTr:
+      'Umreti düzensizdir: umrem, umru; geçmişi umro, umrla; smrt ünsüzle biten DİŞİL bir isimdir (noć gibi): posle smrti. Pokojni "rahmetli" demektir ve hep belirli biçimdedir: moj pokojni deda. Birinin bir yakını öldüğünde "Moje saučešće" denir.',
+    introEn:
+      'Umreti is irregular: umrem, umru; the past is umro, umrla; smrt is a FEMININE noun ending in a consonant (like noć): posle smrti. Pokojni means "the late" and is always in the definite form: moj pokojni deda. When someone has lost a loved one, you say "Moje saučešće".',
+    examples: [
+      { serbian: 'Deda je umro.', turkish: 'Dedem öldü.', english: 'My grandfather died.' },
+      { serbian: 'Sahrana je sutra.', turkish: 'Cenaze yarın.', english: 'The funeral is tomorrow.' },
+      { serbian: 'Ovo je porodično stablo.', turkish: 'Bu bir soy ağacı.', english: 'This is a family tree.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, zašto si tužan?', turkish: 'Marko, neden üzgünsün?', english: 'Marko, why are you sad?' },
+      { ...MARKO, serbian: 'Deda je umro.', turkish: 'Dedem öldü.', english: 'My grandfather died.' },
+      { ...ANA, serbian: 'Moje saučešće.', turkish: 'Başın sağ olsun.', english: 'My condolences.' },
+      { ...MARKO, serbian: 'Hvala. Sahrana je u subotu.', turkish: 'Teşekkürler. Cenaze cumartesi.', english: 'Thank you. The funeral is on Saturday.' },
+      { ...ANA, serbian: 'I ja idem.', turkish: 'Ben de geliyorum.', english: 'I am coming too.' },
+    ],
+  },
+  // u74: Aletler (home2: bušilica, testera, libela, burgija, tipl, bušiti, zašrafiti, zakucati, francuski ključ, kutija za alat)
+  u74_l1: {
+    introTr:
+      'Bušiti (delmek), zašrafiti (vidalamak) ve zakucati (çivi çakmak) düzenli çekilir: bušim, buše; zakucam, zakucaju. Alet instrumentalde söylenir: bušim bušilicom, sečem testerom. Tipl, vida duvarda tutsun diye deliğe konan dübeldir.',
+    introEn:
+      'Bušiti (to drill), zašrafiti (to screw in) and zakucati (to hammer in) are regular: bušim, buše; zakucam, zakucaju. The tool goes in the instrumental: bušim bušilicom, sečem testerom. A tipl is the wall plug that goes into the hole so the screw holds.',
+    examples: [
+      { serbian: 'Bušim zid bušilicom.', turkish: 'Duvarı matkapla deliyorum.', english: 'I am drilling the wall with a drill.' },
+      { serbian: 'Kutija za alat je u garaži.', turkish: 'Alet kutusu garajda.', english: 'The toolbox is in the garage.' },
+      { serbian: 'Moram da zakucam ekser.', turkish: 'Çivi çakmam lazım.', english: 'I have to hammer in a nail.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, gde je bušilica?', turkish: 'Ana, matkap nerede?', english: 'Ana, where is the drill?' },
+      { ...ANA, serbian: 'U kutiji za alat.', turkish: 'Alet kutusunda.', english: 'In the toolbox.' },
+      { ...MARKO, serbian: 'A burgija?', turkish: 'Ya matkap ucu?', english: 'And the drill bit?' },
+      { ...ANA, serbian: 'I burgija je tamo. Šta radiš?', turkish: 'Matkap ucu da orada. Ne yapıyorsun?', english: 'The drill bit is there too. What are you doing?' },
+      { ...MARKO, serbian: 'Bušim zid za policu.', turkish: 'Raf için duvarı deliyorum.', english: 'I am drilling the wall for a shelf.' },
+    ],
+  },
+  // u74: Su tesisatı (home2: slavina, ventil, vodoinstalater, oluk, curiti, odvrnuti, vodootporan, labav, slavina curi, zvati majstora)
+  u74_l2: {
+    introTr:
+      'Curiti (damlatmak, sızdırmak) çoğunlukla üçüncü kişide kullanılır: slavina curi, slavine cure. Labav (gevşek) ve vodootporan (su geçirmez) sıfattır, isme uyar: labav šraf, labava kvaka; vodootporna farba (kayan a: vodootporan → vodootporna). Vodoinstalater canlıdır: Zovemo vodoinstalatera.',
+    introEn:
+      'Curiti (to drip, to leak) is mostly used in the third person: slavina curi, slavine cure. Labav (loose) and vodootporan (waterproof) are adjectives and agree with the noun: labav šraf, labava kvaka; vodootporna farba (fleeting a: vodootporan → vodootporna). Vodoinstalater is animate: Zovemo vodoinstalatera.',
+    examples: [
+      { serbian: 'Slavina curi.', turkish: 'Batarya damlatıyor.', english: 'The faucet is dripping.' },
+      { serbian: 'Ventil je labav.', turkish: 'Vana gevşek.', english: 'The valve is loose.' },
+      { serbian: 'Zovemo vodoinstalatera.', turkish: 'Tesisatçı çağırıyoruz.', english: 'We are calling a plumber.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, slavina curi!', turkish: 'Marko, batarya damlatıyor!', english: 'Marko, the faucet is dripping!' },
+      { ...MARKO, serbian: 'I ventil je labav.', turkish: 'Vana da gevşek.', english: 'And the valve is loose.' },
+      { ...ANA, serbian: 'Zovemo vodoinstalatera?', turkish: 'Tesisatçı çağıralım mı?', english: 'Shall we call a plumber?' },
+      { ...MARKO, serbian: 'Da, zovem sada.', turkish: 'Evet, şimdi arıyorum.', english: 'Yes, I am calling him now.' },
+    ],
+  },
+  // u74: Elektrik (home2: osigurač, žica, električar, montirati, električni, metalni, pokvaren, produžni kabl, nestalo je struje, kratak spoj)
+  u74_l3: {
+    introTr:
+      '"Nestalo je struje" elektrik kesildi demektir; struja burada genitivdedir (struje), "nema struje" gibi. Pokvaren (bozuk) isme uyar: pokvaren lift, pokvarena bušilica. Električni ve metalni hep belirli -i biçimiyle söylenir: električni šporet, metalna kutija.',
+    introEn:
+      '"Nestalo je struje" means the power went out; struja is in the genitive here (struje), as in "nema struje". Pokvaren (broken) agrees with the noun: pokvaren lift, pokvarena bušilica. Električni and metalni are always used in the definite -i form: električni šporet, metalna kutija.',
+    examples: [
+      { serbian: 'Nestalo je struje.', turkish: 'Elektrik kesildi.', english: 'The power went out.' },
+      { serbian: 'Lift je pokvaren.', turkish: 'Asansör bozuk.', english: 'The lift is out of order.' },
+      { serbian: 'Imamo električni šporet.', turkish: 'Elektrikli ocağımız var.', english: 'We have an electric cooker.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, nestalo je struje!', turkish: 'Ana, elektrik kesildi!', english: 'Ana, the power went out!' },
+      { ...ANA, serbian: 'Možda je osigurač.', turkish: 'Belki sigortadır.', english: 'Maybe it is the fuse.' },
+      { ...MARKO, serbian: 'Ne, osigurač je dobar.', turkish: 'Hayır, sigorta sağlam.', english: 'No, the fuse is fine.' },
+      { ...ANA, serbian: 'Onda zovemo električara.', turkish: 'O zaman elektrikçi çağırıyoruz.', english: 'Then we are calling an electrician.' },
+    ],
+  },
+  // u74: Duvarlar (home2: valjak, kreč, gips, silikon, pukotina, vlaga, moler, farba, zalepiti, brusni papir)
+  u74_l4: {
+    introTr:
+      'Valjak kayan a alır: valjak, ama farbam valjkom (rulo ile boyuyorum). Farba duvar ve kapı boyasıdır, boja ise renk; vlaga (rutubet) -ga ile biter; lokativde g → z olur: u vlazi. Moler canlıdır: Zovemo molera.',
+    introEn:
+      'Valjak has a fleeting a: valjak, but farbam valjkom (I paint with a roller). Farba is paint for walls and doors, while boja is colour; vlaga (damp) ends in -ga; in the locative g → z: u vlazi. Moler is animate: Zovemo molera.',
+    examples: [
+      { serbian: 'Farbam zid valjkom.', turkish: 'Duvarı rulo ile boyuyorum.', english: 'I am painting the wall with a roller.' },
+      { serbian: 'Na zidu je pukotina.', turkish: 'Duvarda bir çatlak var.', english: 'There is a crack in the wall.' },
+      { serbian: 'U podrumu je vlaga.', turkish: 'Bodrumda rutubet var.', english: 'There is damp in the basement.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Marko, na zidu je pukotina.', turkish: 'Marko, duvarda bir çatlak var.', english: 'Marko, there is a crack in the wall.' },
+      { ...MARKO, serbian: 'Imamo gips.', turkish: 'Alçımız var.', english: 'We have plaster.' },
+      { ...ANA, serbian: 'A farba? Zovemo molera?', turkish: 'Ya boya? Badanacı çağıralım mı?', english: 'And the paint? Shall we call a painter?' },
+      { ...MARKO, serbian: 'Ne, ja farbam valjkom!', turkish: 'Hayır, ben rulo ile boyuyorum!', english: 'No, I am painting with a roller!' },
+    ],
+  },
+  // u74: Tadilat (home2: stolar, keramičar, cigla, malter, izolacija, rastaviti, sastaviti, renovirati, kao nov, pod garancijom)
+  u74_l5: {
+    introTr:
+      'Renovirati -irati fiilidir: renoviram, renoviraju. Sastaviti (birleştirmek) ve rastaviti (parçalarına ayırmak) bitmiş eylemdir; şimdiki zamanda çoğunlukla "da" ile gelir: moramo da rastavimo, hoćeš da sastavimo. Stolar ve keramičar canlıdır (Zovemo stolara); pod garancijom "garanti kapsamında" demektir (instrumental).',
+    introEn:
+      'Renovirati is an -irati verb: renoviram, renoviraju. Sastaviti (to assemble) and rastaviti (to take apart) are perfective; in the present they usually come after "da": moramo da rastavimo, hoćeš da sastavimo. Stolar and keramičar are animate (Zovemo stolara); pod garancijom means "under warranty" (instrumental).',
+    examples: [
+      { serbian: 'Renoviramo kuhinju.', turkish: 'Mutfakta tadilat yapıyoruz.', english: 'We are renovating the kitchen.' },
+      { serbian: 'Kuća je od cigle.', turkish: 'Ev tuğladan.', english: 'The house is made of brick.' },
+      { serbian: 'Zovemo keramičara.', turkish: 'Fayansçı çağırıyoruz.', english: 'We are calling a tiler.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, renovirali smo kuhinju!', turkish: 'Ana, mutfakta tadilat yaptık!', english: 'Ana, we have renovated the kitchen!' },
+      { ...ANA, serbian: 'Lepo! Ko je radio?', turkish: 'Ne güzel! Kim yaptı?', english: 'Lovely! Who did the work?' },
+      { ...MARKO, serbian: 'Stolar i keramičar.', turkish: 'Marangoz ve fayansçı.', english: 'A carpenter and a tiler.' },
+      { ...ANA, serbian: 'Kuhinja je kao nova!', turkish: 'Mutfak yepyeni gibi!', english: 'The kitchen is as good as new!' },
+    ],
+  },
+  // u75: Ana yemekler (food3: proja, prebranac, podvarak, teletina, kačamak, lepinja, ražnjić, puniti, karađorđeva šnicla, punjene paprike)
+  u75_l1: {
+    introTr:
+      'Prebranac ve podvarak kayan a alır: od prebranca, sa podvarkom; ražnjić ć ile bittiği için instrumentalde -em alır (ražnjićem). Puniti neyi neyle doldurduğunu akuzatif + instrumental ile söyler: puni paprike mesom. Punjene paprike ve Karađorđeva šnicla öbektir, kafanada menüden sipariş edilir.',
+    introEn:
+      'Prebranac and podvarak have a fleeting a: od prebranca, sa podvarkom; ražnjić ends in ć, so its instrumental is -em (ražnjićem). Puniti says what is stuffed with what using accusative + instrumental: puni paprike mesom. Punjene paprike and Karađorđeva šnicla are set phrases you order from a tavern menu.',
+    examples: [
+      { serbian: 'Petkom jedemo prebranac.', turkish: 'Cuma günleri fırında kuru fasulye yiyoruz.', english: 'On Fridays we eat baked beans.' },
+      { serbian: 'Majka puni paprike mesom.', turkish: 'Annem biberleri etle dolduruyor.', english: 'My mother is stuffing the peppers with meat.' },
+      { serbian: 'Jedem ražnjić i lepinju.', turkish: 'Şiş kebap ve pide ekmeği yiyorum.', english: 'I am eating a skewer and flatbread.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Izvolite, šta želite?', turkish: 'Buyurun, ne istersiniz?', english: 'Here you are, what would you like?' },
+      { ...ANA, serbian: 'Imate li punjene paprike?', turkish: 'Biber dolmanız var mı?', english: 'Do you have stuffed peppers?' },
+      { ...MARKO, serbian: 'Ne. Imamo prebranac i proju.', turkish: 'Hayır. Fırında fasulye ve mısır ekmeği var.', english: 'No. We have baked beans and cornbread.' },
+      { ...ANA, serbian: 'Onda prebranac i lepinju, molim.', turkish: 'O zaman fırında fasulye ve pide ekmeği, lütfen.', english: 'Then baked beans and flatbread, please.' },
+    ],
+  },
+  // u75: Mezeler (food3: urnebes, turšija, slanina, kulen, pršuta, dimljen, mastan, začinjen, srpska salata, kiseli kupus)
+  u75_l2: {
+    introTr:
+      'Mastan düzensizdir: kayan a düşünce t de düşer (masna slanina, masno meso). Dimljen ve začinjen -en ile biter, a düşmez: dimljena riba, začinjena kobasica. Kiseli kupus lahana turşusudur; turšija ise kışlık sebze turşusu.',
+    introEn:
+      'Mastan is irregular: when the fleeting a drops, the t goes too (masna slanina, masno meso). Dimljen and začinjen end in -en and keep their e: dimljena riba, začinjena kobasica. Kiseli kupus is sauerkraut; turšija is pickled vegetables for the winter.',
+    examples: [
+      { serbian: 'Slanina je dimljena.', turkish: 'Pastırma tütsülenmiş.', english: 'The bacon is smoked.' },
+      { serbian: 'Ovo meso je masno.', turkish: 'Bu et yağlı.', english: 'This meat is fatty.' },
+      { serbian: 'Kulen je začinjen.', turkish: 'Kulen baharatlı.', english: 'Kulen is seasoned.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Šta je ovo crveno?', turkish: 'Bu kırmızı şey ne?', english: 'What is this red thing?' },
+      { ...MARKO, serbian: 'Ovo je urnebes. Ljut je!', turkish: 'O urnebes. Acıdır!', english: 'That is urnebes. It\'s hot!' },
+      { ...ANA, serbian: 'A ovo? Kulen?', turkish: 'Ya bu? Kulen mi?', english: 'And this? Kulen?' },
+      { ...MARKO, serbian: 'Da, kulen i pršuta. Izvolite!', turkish: 'Evet, kulen ve kurutulmuş jambon. Buyurun!', english: 'Yes, kulen and prosciutto. Help yourself!' },
+    ],
+  },
+  // u75: Tatlılar ve içkiler (food3: krofna, tulumba, baklava, vanilica, krempita, pekmez, kompot, šljivovica, zasladiti, kuvano vino)
+  u75_l3: {
+    introTr:
+      'Pekmez Türkçedeki pekmez değildir: Sırpçada erikten yapılan koyu bir ezmedir. Vanilica ve tulumba çoğunlukla çoğul söylenir: vanilice, tulumbe. Zasladiti neyle tatlandırdığını instrumentalle söyler: zasladim kafu medom.',
+    introEn:
+      'Pekmez is not Turkish grape molasses: in Serbian it is a thick plum butter. Vanilica and tulumba are mostly used in the plural: vanilice, tulumbe. Zasladiti says what you sweeten with in the instrumental: zasladim kafu medom.',
+    examples: [
+      { serbian: 'Baka peče vanilice.', turkish: 'Büyükannem vanilyalı kurabiye pişiriyor.', english: 'Grandma is baking vanilla cookies.' },
+      { serbian: 'Hleb sa pekmezom je dobar.', turkish: 'Erik ezmeli ekmek güzel.', english: 'Bread with plum butter is good.' },
+      { serbian: 'Zimi pijemo kuvano vino.', turkish: 'Kışın sıcak şarap içiyoruz.', english: 'In winter we drink mulled wine.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, hoćeš krofnu ili baklavu?', turkish: 'Ana, berliner mi istersin baklava mı?', english: 'Ana, would you like a doughnut or baklava?' },
+      { ...ANA, serbian: 'Baklavu, hvala. Volim slatko.', turkish: 'Baklava, teşekkürler. Tatlıyı severim.', english: 'Baklava, thanks. I like sweet things.' },
+      { ...MARKO, serbian: 'A šta piješ? Kompot?', turkish: 'Ne içiyorsun? Komposto mu?', english: 'And what are you drinking? Compote?' },
+      { ...ANA, serbian: 'Ne, kuvano vino. Hladno je!', turkish: 'Hayır, sıcak şarap. Hava soğuk!', english: 'No, mulled wine. It\'s cold!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l1: {
+    introTr:
+      'Bu dört sıfatın "daha" biçimi başka kökten gelir: dobar → bolji, veliki → veći, mali → manji, loš → gori. "En" için başına naj- eklenir ve bitişik yazılır: najbolji, najveći. Hepsi isme uyar: bolji hotel, bolja kafa, bolje vino.',
+    introEn:
+      'These four adjectives take their comparative from another root: dobar → bolji, veliki → veći, mali → manji, loš → gori. For "most" add naj- in front, as one word: najbolji, najveći. They all agree with the noun: bolji hotel, bolja kafa, bolje vino.',
+    examples: [
+      { serbian: 'Kuća je veća od stana.', turkish: 'Ev daireden daha büyük.', english: 'The house is bigger than the flat.' },
+      { serbian: 'Beograd je najveći grad.', turkish: 'Belgrad en büyük şehir.', english: 'Belgrade is the biggest city.' },
+      { serbian: 'Čaj je bolji od kafe.', turkish: 'Çay kahveden daha iyi.', english: 'Tea is better than coffee.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, ti si najbolja prijateljica!', turkish: 'Ana, sen en iyi arkadaşsın!', english: 'Ana, you are the best friend!' },
+      { ...ANA, serbian: 'Hvala! Da li je stan veći?', turkish: 'Teşekkürler! Daire daha mı büyük?', english: 'Thanks! Is the flat bigger?' },
+      { ...MARKO, serbian: 'Da. Veći je i bolji.', turkish: 'Evet. Daha büyük ve daha iyi.', english: 'Yes. It is bigger and better.' },
+      { ...ANA, serbian: 'A ja imam najmanji stan u gradu!', turkish: 'Benim ise şehrin en küçük dairesi var!', english: 'And I have the smallest flat in the city!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l2: {
+    introTr:
+      'Ölçü sıfatları kısa -ji ekini alır ve son hece düşer: visok → viši, kratak → kraći, širok → širi. Karşılaştırdığın şeyi od + genitif ile söylersin: viši od brata.',
+    introEn:
+      'Measurement adjectives take the short -ji and lose their last syllable: visok → viši, kratak → kraći, širok → širi. What you compare with comes after od + genitive: viši od brata.',
+    examples: [
+      { serbian: 'Marko je viši od brata.', turkish: 'Marko kardeşinden daha uzun boylu.', english: 'Marko is taller than his brother.' },
+      { serbian: 'Ulica je uža od bulevara.', turkish: 'Sokak bulvardan daha dar.', english: 'The street is narrower than the boulevard.' },
+      { serbian: 'More je dublje od reke.', turkish: 'Deniz nehirden daha derin.', english: 'The sea is deeper than the river.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Tražim kaput. Imate li duži?', turkish: 'Palto arıyorum. Daha uzunu var mı?', english: 'I am looking for a coat. Do you have a longer one?' },
+      { ...ANA, serbian: 'Ne. Imamo kraći.', turkish: 'Hayır. Daha kısası var.', english: 'No. We have a shorter one.' },
+      { ...MARKO, serbian: 'A džemper? Imate li deblji?', turkish: 'Ya kazak? Daha kalını var mı?', english: 'And a sweater? Do you have a thicker one?' },
+      { ...ANA, serbian: 'Da. Izvolite, deblji je i duži.', turkish: 'Evet. Buyurun, daha kalın ve daha uzun.', english: 'Yes. Here you are, it is thicker and longer.' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l3: {
+    introTr:
+      'Yalnızca üç sıfat -ši alır: lep → lepši, lak → lakši, mek → mekši. Ötekilerde son ünsüz yumuşar: jak → jači, tih → tiši, sladak → slađi, skup → skuplji.',
+    introEn:
+      'Only three adjectives take -ši: lep → lepši, lak → lakši, mek → mekši. In the others the last consonant softens: jak → jači, tih → tiši, sladak → slađi, skup → skuplji.',
+    examples: [
+      { serbian: 'Voz je brži od autobusa.', turkish: 'Tren otobüsten daha hızlı.', english: 'The train is faster than the bus.' },
+      { serbian: 'Banana je slađa od jabuke.', turkish: 'Muz elmadan daha tatlı.', english: 'A banana is sweeter than an apple.' },
+      { serbian: 'Riba je skuplja od mesa.', turkish: 'Balık etten daha pahalı.', english: 'Fish is more expensive than meat.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Autobus ili voz?', turkish: 'Otobüs mü, tren mi?', english: 'Bus or train?' },
+      { ...ANA, serbian: 'Voz. Brži je i tiši.', turkish: 'Tren. Daha hızlı ve daha sessiz.', english: 'The train. It is faster and quieter.' },
+      { ...MARKO, serbian: 'Da, ali je skuplji.', turkish: 'Evet ama daha pahalı.', english: 'Yes, but it is more expensive.' },
+      { ...ANA, serbian: 'Ali put je lepši!', turkish: 'Ama yol daha güzel!', english: 'But the journey is more beautiful!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l4: {
+    introTr:
+      'Uzun sıfatların hemen hepsi -iji alır; gövde dişil biçimden gelir: nova → noviji, hladna → hladniji, topla → topliji. Zaman ya da yer karşılaştırırken od yerine nego kullanılır: toplije nego juče.',
+    introEn:
+      'Almost all longer adjectives take -iji; the stem comes from the feminine: nova → noviji, hladna → hladniji, topla → topliji. When you compare times or places, use nego instead of od: toplije nego juče.',
+    examples: [
+      { serbian: 'Danas je toplije nego juče.', turkish: 'Bugün dünden daha sıcak.', english: 'It is warmer today than yesterday.' },
+      { serbian: 'Knjiga je zanimljivija od filma.', turkish: 'Kitap filmden daha ilginç.', english: 'The book is more interesting than the film.' },
+      { serbian: 'Autobus je jeftiniji od voza.', turkish: 'Otobüs trenden daha ucuz.', english: 'The bus is cheaper than the train.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Hotel ili stan?', turkish: 'Otel mi, daire mi?', english: 'Hotel or flat?' },
+      { ...ANA, serbian: 'Stan. Jeftiniji je od hotela.', turkish: 'Daire. Otelden daha ucuz.', english: 'The flat. It is cheaper than the hotel.' },
+      { ...MARKO, serbian: 'Ali hotel je čistiji i udobniji.', turkish: 'Ama otel daha temiz ve daha rahat.', english: 'But the hotel is cleaner and more comfortable.' },
+      { ...ANA, serbian: 'Da, i hrana je ukusnija!', turkish: 'Evet, yemek de daha lezzetli!', english: 'Yes, and the food is tastier!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l5: {
+    introTr:
+      'İnsanları karşılaştırırken de -iji kullanılır ve biçim kişinin cinsine uyar: Marko je vredniji, Ana je vrednija. "Çok daha" için mnogo eklenir: mnogo pametniji.',
+    introEn:
+      'You use -iji to compare people too, and the form agrees with the person: Marko je vredniji, Ana je vrednija. For "much more" add mnogo: mnogo pametniji.',
+    examples: [
+      { serbian: 'Ana je vrednija od brata.', turkish: 'Ana kardeşinden daha çalışkan.', english: 'Ana is more hardworking than her brother.' },
+      { serbian: 'Čaj je zdraviji od kafe.', turkish: 'Çay kahveden daha sağlıklı.', english: 'Tea is healthier than coffee.' },
+      { serbian: 'Marko je danas srećniji nego juče.', turkish: 'Marko bugün dünden daha mutlu.', english: 'Marko is happier today than yesterday.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Mačka je pametnija od psa.', turkish: 'Kedi köpekten daha akıllı.', english: 'A cat is smarter than a dog.' },
+      { ...MARKO, serbian: 'Ne, pas je pametniji!', turkish: 'Hayır, köpek daha akıllı!', english: 'No, the dog is smarter!' },
+      { ...ANA, serbian: 'Pas je ljubazniji, ali mačka je pametnija.', turkish: 'Köpek daha nazik ama kedi daha akıllı.', english: 'The dog is kinder, but the cat is smarter.' },
+      { ...MARKO, serbian: 'A ja sam srećniji: imam psa i mačku!', turkish: 'Ben ise daha mutluyum: hem köpeğim hem kedim var!', english: 'And I am happier: I have a dog and a cat!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l6: {
+    introTr:
+      'Blizak, redak ve gladak düzensizdir: a düşünce ünsüz sertleşir (bliska, retka, glatka). Karşılaştırmaları: dalek → dalji, blizak → bliži, redak → ređi, čest → češći, gust → gušći, drag → draži. Krupan ve sitan kurala uyar: krupniji, sitniji.',
+    introEn:
+      'Blizak, redak and gladak are irregular: when the a drops, the consonant hardens (bliska, retka, glatka). Their comparatives: dalek → dalji, blizak → bliži, redak → ređi, čest → češći, gust → gušći, drag → draži. Krupan and sitan follow the rule: krupniji, sitniji.',
+    examples: [
+      { serbian: 'Kamen je gladak.', turkish: 'Taş pürüzsüz.', english: 'The stone is smooth.' },
+      { serbian: 'Magla je gusta.', turkish: 'Sis yoğun.', english: 'The fog is dense.' },
+      { serbian: 'Profesor je strog.', turkish: 'Profesör katı.', english: 'The professor is strict.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Da li je profesor strog?', turkish: 'Profesör katı mı?', english: 'Is the professor strict?' },
+      { ...ANA, serbian: 'Da, strog je, ali dobar.', turkish: 'Evet, katı ama iyi.', english: 'Yes, strict but good.' },
+      { ...MARKO, serbian: 'Da li je ispit čest?', turkish: 'Sınav sık mı?', english: 'Is the exam frequent?' },
+      { ...ANA, serbian: 'Ne, ispit je redak.', turkish: 'Hayır, sınav seyrek.', english: 'No, the exam is rare.' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l7: {
+    introTr:
+      '"En" demek için karşılaştırma biçiminin başına naj- gelir: lepši → najlepši, skuplji → najskuplji. Naj- hep bitişik yazılır, j ile başlayan sıfatta iki j olur: najjeftiniji. Hangi grubun içinde olduğunu u ya da na ile söylersin: najviši u razredu, najlepši na svetu.',
+    introEn:
+      'To say "the most", put naj- in front of the comparative: lepši → najlepši, skuplji → najskuplji. Naj- is always joined, so an adjective in j- gets two: najjeftiniji. You name the group with u or na: najviši u razredu, najlepši na svetu.',
+    examples: [
+      { serbian: 'Ana je najviša u razredu.', turkish: 'Ana sınıfın en uzun boylusu.', english: 'Ana is the tallest in the class.' },
+      { serbian: 'Beograd je najlepši grad u Srbiji.', turkish: 'Belgrad Sırbistan\'ın en güzel şehri.', english: 'Belgrade is the most beautiful city in Serbia.' },
+      { serbian: 'Voz je najbrži, a autobus je najjeftiniji.', turkish: 'Tren en hızlısı, otobüs ise en ucuzu.', english: 'The train is the fastest and the bus is the cheapest.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Tražim hotel. Da li je ovo najskuplji?', turkish: 'Otel arıyorum. Bu en pahalısı mı?', english: 'I am looking for a hotel. Is that the most expensive one?' },
+      { ...ANA, serbian: 'Da, ali je najlepši u gradu.', turkish: 'Evet ama şehrin en güzeli.', english: 'Yes, but it is the most beautiful in the city.' },
+      { ...MARKO, serbian: 'A najjeftiniji?', turkish: 'Ya en ucuzu?', english: 'And the cheapest?' },
+      { ...ANA, serbian: 'Najjeftiniji je hotel kod reke.', turkish: 'En ucuzu nehrin yanındaki otel.', english: 'The cheapest is the hotel by the river.' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l8: {
+    introTr:
+      'Bir işin nasıl yapıldığını söylerken karşılaştırmanın nötr biçimi kullanılır: brzo → brže, lepo → lepše, lako → lakše. Što + karşılaştırma "olabildiğince" demektir: što pre, što brže.',
+    introEn:
+      'To say how something is done, use the neuter form of the comparative: brzo → brže, lepo → lepše, lako → lakše. Što + comparative means "as … as possible": što pre, što brže.',
+    examples: [
+      { serbian: 'Ana peva lepše od brata.', turkish: 'Ana kardeşinden daha güzel şarkı söylüyor.', english: 'Ana sings more beautifully than her brother.' },
+      { serbian: 'Danas radim najmanje.', turkish: 'En az bugün çalışıyorum.', english: 'I work the least today.' },
+      { serbian: 'Voz ide brže od autobusa.', turkish: 'Tren otobüsten daha hızlı gidiyor.', english: 'The train goes faster than the bus.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li je posao sada lakši?', turkish: 'Ana, iş şimdi daha mı kolay?', english: 'Ana, is the job easier now?' },
+      { ...ANA, serbian: 'Da, mnogo bolje je. Radim brže.', turkish: 'Evet, çok daha iyi. Daha hızlı çalışıyorum.', english: 'Yes, it is much better. I work faster.' },
+      { ...MARKO, serbian: 'A ja učim sporije nego ti.', turkish: 'Ben ise senden daha yavaş öğreniyorum.', english: 'And I learn more slowly than you.' },
+      { ...ANA, serbian: 'Ne, ti učiš lepše i lakše!', turkish: 'Hayır, sen daha güzel ve daha kolay öğreniyorsun!', english: 'No, you learn better and more easily!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

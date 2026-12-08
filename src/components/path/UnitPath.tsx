@@ -9,13 +9,9 @@ import { spacing } from '@design/spacing';
 import type { Colors } from '@design/colors';
 import { localized, toUpper } from '@utils/localize';
 import { pathNodeState, pathOffset } from '@utils/lessonPath';
-import { unitExamStop, type ExamScore } from '@utils/unitExam';
+import type { UnitExamStop } from '@utils/unitExam';
 import type { UnitState } from '@/types/lesson';
 import { PathNode, SLOT } from './PathNode';
-import { ExamStop } from './ExamStop';
-
-/** Sınav durağının balon anahtarı (ders kimliğiyle çakışmasın). */
-export const examHintKey = (unitId: string) => `exam:${unitId}`;
 
 /** Duraklar arası dikey adım ve zikzağın genliği (px). */
 const ROW = SLOT + spacing.xs;
@@ -32,13 +28,16 @@ interface UnitPathProps {
   hintLessonId: string | null;
   onOpenLesson: (lessonId: string) => void;
   onLockedPress: (lessonId: string) => void;
-  /** Ünite sınavının en iyi puanı (yoksa null); durak bundan ve tekrar dersinden türetilir. */
-  examBest: ExamScore | null;
+  /** Ünite sınavı durağı (tekrar dersinin üstünde); sınavı olmayan ünitede null. */
+  examStop: UnitExamStop | null;
   onOpenExam: (unitId: string) => void;
-  /** Bu ünitenin madalyonu şimdi açılsın mı (ilk bitişten sonra bir kez). */
-  celebrateMedallion: boolean;
-  onMedallionCelebrated: (unitId: string) => void;
+  /** Bu ünitenin madalyonu şimdi açılsın mı (tekrar dersi ilk kez bitti). */
+  celebrate: boolean;
+  onCelebrated: () => void;
 }
+
+/** Kilitli sınav durağının balon kimliği (ders kimlikleriyle çakışmaz). */
+export const examHintId = (unitId: string) => `exam:${unitId}`;
 
 /**
  * Bir ünitenin yol parçası (referans: koyu temalı ders yolu, birebir düzen).
@@ -54,24 +53,23 @@ function UnitPathBase({
   hintLessonId,
   onOpenLesson,
   onLockedPress,
-  examBest,
+  examStop,
   onOpenExam,
-  celebrateMedallion,
-  onMedallionCelebrated,
+  celebrate,
+  onCelebrated,
 }: UnitPathProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const { t, language, profile } = useLocale();
   const { unit, lessons } = unitState;
-  const examStop = unitExamStop(unitState, examBest);
   const tone = identityTone(colors, unit.order - 1);
   const unitTitle = localized(unit, 'title', language);
   const currentIndex = lessons.findIndex((state) => state.lesson.id === nextLessonId);
-  // Görsel sıra ters: dersin yeri (n-1-index). En üstteki durak sıradaki dersse baloncuğa yer aç.
+  // Görsel sıra ters: dersin yeri (n-1-index). Sınav durağı varsa en üst satır onun (0), dersler bir aşağı.
   const last = lessons.length - 1;
-  // Sınav durağı varsa en üst satır onundur (tekrar dersinden sonra); dersler bir satır aşağı iner.
   const examRows = examStop ? 1 : 0;
-  const rowOf = (index: number) => last - index + examRows;
+  const rowOf = (index: number) => examRows + last - index;
+  const rowCount = lessons.length + examRows;
   // Sıradaki durağın üstünde baloncuğa yer: o durak ve altındakiler CALLOUT_PAD kadar aşağı iner.
   const currentRow = currentIndex >= 0 ? rowOf(currentIndex) : -1;
   const yOf = (row: number) => spacing.sm + row * ROW + (currentRow >= 0 && row >= currentRow ? CALLOUT_PAD : 0);
@@ -84,26 +82,13 @@ function UnitPathBase({
   return (
     <View>
 
-      <View style={{ height: spacing.sm + (lessons.length + examRows) * ROW + (currentRow >= 0 ? CALLOUT_PAD : 0) }}>
+      <View style={{ height: spacing.sm + rowCount * ROW + (currentRow >= 0 ? CALLOUT_PAD : 0) }}>
         {mascotIndex >= 0 && (
           <View
             pointerEvents="none"
             style={[styles.mascot, { top: yOf(rowOf(mascotIndex)) + (SLOT - MASCOT) / 2, transform: [{ translateX: mascotSide * AMPLITUDE * 1.5 }] }]}
           >
             <KilimAvatar avatarId={profile.avatar} initial={initial} size={MASCOT} />
-          </View>
-        )}
-
-        {examStop && (
-          <View style={[styles.row, { top: yOf(0), transform: [{ translateX: pathOffset(lessons.length, unit.order) * AMPLITUDE }] }]}>
-            <ExamStop
-              stop={examStop}
-              tone={tone}
-              percentLabel={examStop.bestPercent === null ? null : t.units.pathExamPercent(examStop.bestPercent)}
-              hint={hintLessonId === examHintKey(unit.id) ? t.units.pathExamLockedHint : undefined}
-              accessibilityLabel={t.units.pathExamA11y(t.units.pathExamState[examStop.status], examStop.bestPercent)}
-              onPress={() => (examStop.status === 'locked' ? onLockedPress(examHintKey(unit.id)) : onOpenExam(unit.id))}
-            />
           </View>
         )}
 
@@ -119,14 +104,29 @@ function UnitPathBase({
                 unitOrder={unit.order}
                 callout={nodeState === 'current' ? (state.level > 0 ? t.units.pathContinue : t.units.pathStart) : undefined}
                 hint={hintLessonId === state.lesson.id ? t.units.pathLockedHint : undefined}
+                celebrate={celebrate && state.lesson.kind === 'review'}
+                onCelebrated={onCelebrated}
                 accessibilityLabel={t.units.pathNodeA11y(title, t.units.pathState[nodeState])}
                 onPress={() => (nodeState === 'locked' ? onLockedPress(state.lesson.id) : onOpenLesson(state.lesson.id))}
-                celebrate={celebrateMedallion && state.lesson.kind === 'review'}
-                onCelebrated={() => onMedallionCelebrated(unit.id)}
               />
             </View>
           );
         })}
+
+        {examStop && (
+          <View style={[styles.row, { top: yOf(0), transform: [{ translateX: pathOffset(lessons.length, unit.order) * AMPLITUDE }] }]}>
+            <PathNode
+              kind="exam"
+              state={examStop.state}
+              tone={tone}
+              unitOrder={unit.order}
+              hint={hintLessonId === examHintId(unit.id) ? t.unitExam.locked : undefined}
+              badge={examStop.bestPercent !== null ? t.units.pathExamBadge(examStop.bestPercent) : undefined}
+              accessibilityLabel={t.units.pathExamA11y(t.units.pathState[examStop.state], examStop.bestPercent)}
+              onPress={() => (examStop.state === 'locked' ? onLockedPress(examHintId(unit.id)) : onOpenExam(unit.id))}
+            />
+          </View>
+        )}
       </View>
       {!isFirst && (
         <View style={styles.divider} accessibilityRole="header">

@@ -297,6 +297,99 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   body2_036: ['pegav', 'pegava', 'pegavo'],
   body2_037: ['bradat', 'bradata', 'bradato'],
   body2_038: ['mišićav', 'mišićava', 'mišićavo'],
+  // 3 Aralık: feelings2 (elle). Kayan a: skromna, uporna, ambiciozna, pristojna, zahvalna, smešna, očajna; -en'liler düz; radoznao → radoznala (-o → -l-).
+  feelings2_022: ['radoznao', 'radoznala', 'radoznalo'],
+  feelings2_023: ['skroman', 'skromna', 'skromno'],
+  feelings2_024: ['uporan', 'uporna', 'uporno'],
+  feelings2_025: ['ambiciozan', 'ambiciozna', 'ambiciozno'],
+  feelings2_026: ['pristojan', 'pristojna', 'pristojno'],
+  feelings2_027: ['hvalisav', 'hvalisava', 'hvalisavo'],
+  feelings2_028: ['škrt', 'škrta', 'škrto'],
+  feelings2_029: ['zahvalan', 'zahvalna', 'zahvalno'],
+  feelings2_030: ['osetljiv', 'osetljiva', 'osetljivo'],
+  feelings2_031: ['smešan', 'smešna', 'smešno'],
+  feelings2_032: ['strastven', 'strastvena', 'strastveno'],
+  feelings2_033: ['razmažen', 'razmažena', 'razmaženo'],
+  feelings2_034: ['samouveren', 'samouverena', 'samouvereno'],
+  feelings2_035: ['sumnjičav', 'sumnjičava', 'sumnjičavo'],
+  feelings2_036: ['očajan', 'očajna', 'očajno'],
+  feelings2_037: ['glup', 'glupa', 'glupo'],
+  // 3 Aralık: chores (elle). Kayan a: vlažna, mirisna; izgužvana, ispeglana (sıfat-fiil, a kalır).
+  chores_028: ['lepljiv', 'lepljiva', 'lepljivo'],
+  chores_029: ['blistav', 'blistava', 'blistavo'],
+  chores_030: ['vlažan', 'vlažna', 'vlažno'],
+  chores_031: ['prašnjav', 'prašnjava', 'prašnjavo'],
+  chores_032: ['izgužvan', 'izgužvana', 'izgužvano'],
+  chores_033: ['ispeglan', 'ispeglana', 'ispeglano'],
+  chores_034: ['smrdljiv', 'smrdljiva', 'smrdljivo'],
+  chores_035: ['mirisan', 'mirisna', 'mirisno'],
+  // 3 Aralık: jobsearch (elle). Kayan a: iskusna, fleksibilna, kreativna, komunikativna; sıfat-fiiller a'yı korur: pouzdana, kvalifikovana, motivisana, organizovana.
+  jobsearch_028: ['iskusan', 'iskusna', 'iskusno'],
+  jobsearch_029: ['pouzdan', 'pouzdana', 'pouzdano'],
+  jobsearch_030: ['kvalifikovan', 'kvalifikovana', 'kvalifikovano'],
+  jobsearch_031: ['fleksibilan', 'fleksibilna', 'fleksibilno'],
+  jobsearch_032: ['motivisan', 'motivisana', 'motivisano'],
+  jobsearch_033: ['organizovan', 'organizovana', 'organizovano'],
+  jobsearch_034: ['kreativan', 'kreativna', 'kreativno'],
+  jobsearch_035: ['komunikativan', 'komunikativna', 'komunikativno'],
+  // 3 Aralık: officialdom (elle). Kayan a: punoletna, nadležna; -i'liler belirli biçimden (nevažeća, nevažeće; strana); istekao → istekla.
+  officialdom_026: ['nevažeći', 'nevažeća', 'nevažeće'],
+  officialdom_027: ['overen', 'overena', 'overeno'],
+  officialdom_028: ['istekao', 'istekla', 'isteklo'],
+  officialdom_029: ['nepotpun', 'nepotpuna', 'nepotpuno'],
+  officialdom_030: ['birokratski', 'birokratska', 'birokratsko'],
+  officialdom_031: ['punoletan', 'punoletna', 'punoletno'],
+  officialdom_032: ['nadležan', 'nadležna', 'nadležno'],
+  officialdom_033: ['strani', 'strana', 'strano'],
+  // 3 Aralık: city2 (elle). neravna (kayan a); zakrčena, osvetljena (-en düz); komunalna, stambena (-i).
+  city2_030: ['komunalni', 'komunalna', 'komunalno'],
+  city2_031: ['zakrčen', 'zakrčena', 'zakrčeno'],
+  city2_032: ['osvetljen', 'osvetljena', 'osvetljeno'],
+  city2_033: ['neravan', 'neravna', 'neravno'],
+  city2_034: ['stambeni', 'stambena', 'stambeno'],
+  // 3 Aralık: nature2 (elle). Kayan a: ravna, plitka, plodna; dubok düz (duboka); strm sesli harfsiz (strma).
+  nature2_029: ['stenovit', 'stenovita', 'stenovito'],
+  nature2_030: ['peskovit', 'peskovita', 'peskovito'],
+  nature2_031: ['strm', 'strma', 'strmo'],
+  nature2_032: ['ravan', 'ravna', 'ravno'],
+  nature2_033: ['dubok', 'duboka', 'duboko'],
+  nature2_034: ['plitak', 'plitka', 'plitko'],
+  nature2_035: ['tropski', 'tropska', 'tropsko'],
+  nature2_036: ['plodan', 'plodna', 'plodno'],
+  nature2_037: ['šumovit', 'šumovita', 'šumovito'],
+  // 3 Aralık: hobbies (elle). Kayan a: zabavna, spretna; šahovski, amaterski, omiljeni belirli -i.
+  hobbies_038: ['šahovski', 'šahovska', 'šahovsko'],
+  hobbies_039: ['amaterski', 'amaterska', 'amatersko'],
+  hobbies_040: ['omiljeni', 'omiljena', 'omiljeno'],
+  hobbies_041: ['zabavan', 'zabavna', 'zabavno'],
+  hobbies_042: ['spretan', 'spretna', 'spretno'],
+  // 3 Aralık: family2 (elle). Belirli -i: porodični, stariji, mlađi, pokojni; j / đ yumuşak → nötr -e (starije, mlađe).
+  family2_038: ['porodični', 'porodična', 'porodično'],
+  family2_039: ['usvojen', 'usvojena', 'usvojeno'],
+  family2_040: ['stariji', 'starija', 'starije'],
+  family2_041: ['mlađi', 'mlađa', 'mlađe'],
+  family2_042: ['pokojni', 'pokojna', 'pokojno'],
+  // 3 Aralık: home2 (elle). pokvaren -en (kayan a yok: *pokvarna), vodootporan kayan a; električni, metalni belirli -i.
+  home2_036: ['pokvaren', 'pokvarena', 'pokvareno'],
+  home2_037: ['labav', 'labava', 'labavo'],
+  home2_038: ['vodootporan', 'vodootporna', 'vodootporno'],
+  home2_039: ['električni', 'električna', 'električno'],
+  home2_040: ['metalni', 'metalna', 'metalno'],
+  // 3 Aralık: food3 (elle). mastan → masna, masno (t düşer).
+  food3_023: ['dimljen', 'dimljena', 'dimljeno'],
+  food3_024: ['mastan', 'masna', 'masno'],
+  food3_025: ['začinjen', 'začinjena', 'začinjeno'],
+  // 8 Aralık: comparison (elle).
+  comparison_051: ['dalek', 'daleka', 'daleko'],
+  comparison_052: ['blizak', 'bliska', 'blisko'],
+  comparison_053: ['redak', 'retka', 'retko'],
+  comparison_054: ['čest', 'česta', 'često'],
+  comparison_055: ['gust', 'gusta', 'gusto'],
+  comparison_056: ['drag', 'draga', 'drago'],
+  comparison_057: ['strog', 'stroga', 'strogo'],
+  comparison_058: ['krupan', 'krupna', 'krupno'],
+  comparison_059: ['sitan', 'sitna', 'sitno'],
+  comparison_060: ['gladak', 'glatka', 'glatko'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -312,12 +405,17 @@ describe('sıfat uyumu', () => {
       expect(getAdjectiveForms(id, word.serbian)).toEqual({ m, f, n });
     });
 
-    it('138 sıfatın 120 tanesi kuraldan, 18 tanesi istisnadan; sonradan gelen svečan 19., kuvan 20. istisna', () => {
+    it('sıfatların çoğu kuraldan, istisnalar elle listede; sonradan gelen svečan, kuvan, zaključan, radoznao, izgužvan, ispeglan, dört iş sıfatı, istekao ve mastan da istisna', () => {
       expect(ADJECTIVE_EXCEPTION_IDS.sort()).toEqual([
         'adjectives_009', // topao
         'adjectives_012', // težak
         'adjectives_023', // beo
         'celebrations_041', // svečan → svečana
+        'chores_032', // izgužvan → izgužvana (3 Aralık)
+        'chores_033', // ispeglan → ispeglana
+        'comparison_052', // blizak → bliska (8 Aralık)
+        'comparison_053', // redak → retka
+        'comparison_060', // gladak → glatka
         'cooking_039', // kuvan → kuvana
         'descriptions_004', // prostran → prostrana
         'descriptions_037', // odrastao → odrasla
@@ -326,9 +424,16 @@ describe('sıfat uyumu', () => {
         'descriptions_046', // okrugao → okrugla
         'descriptions_047', // ceo → cela
         'descriptions_049', // koristan → korisna
+        'feelings2_022', // radoznao → radoznala (3 Aralık)
         'feelings_024', // razočaran → razočarana
         'feelings_032', // pospan → pospana
+        'food3_024', // mastan → masna (3 Aralık, radostan → radosna gibi)
         'internet_039', // zaključan → zaključana
+        'jobsearch_029', // pouzdan → pouzdana (3 Aralık)
+        'jobsearch_030', // kvalifikovan → kvalifikovana
+        'jobsearch_032', // motivisan → motivisana
+        'jobsearch_033', // organizovan → organizovana
+        'officialdom_028', // istekao → istekla (3 Aralık)
         'qualities_002', // nizak → niska
         'qualities_006', // uzak → uska
         'qualities_007', // debeo

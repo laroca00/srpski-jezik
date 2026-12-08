@@ -1,9 +1,10 @@
+import { useEffect, type ReactNode } from 'react';
 import { Text, View } from 'react-native';
+import Animated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { LedgePressable } from '@components/common/LedgePressable';
 import { KilimAvatar } from '@components/common/KilimAvatar';
 import { KILIM_MOTIFS } from '@data/avatars';
-import { MedallionReveal } from './MedallionReveal';
 import { useThemeColors, useThemedStyles } from '@context/ThemeContext';
 import { ledgeOf } from '@design/identity';
 import { fontFamily, fontSize } from '@design/typography';
@@ -25,17 +26,22 @@ const RING = NODE_SIZE + DEPTH + 2 * (RING_GAP + RING_WIDTH);
 /** Yuvanın yüksekliği halka kadar; durak (yüz + eşik) içinde tam ortada, merkez kaymaz. */
 export const SLOT = RING;
 
-const KIND_ICON: Record<LessonKind, keyof typeof Ionicons.glyphMap> = {
+/** Ders türleri + ünite sınavı durağı (tekrar dersinin üstünde, Aralık B2). */
+export type PathNodeKind = LessonKind | 'exam';
+
+const KIND_ICON: Record<PathNodeKind, keyof typeof Ionicons.glyphMap> = {
   vocabulary: 'star',
   grammar: 'book',
   review: 'repeat',
   dialogue: 'chatbubbles',
   story: 'reader',
   roleplay: 'people',
+  // Kupa değil (referanstan farklı ikon kuralı); bitince de kurdele kalır, tikle karışmasın.
+  exam: 'ribbon',
 };
 
 interface PathNodeProps {
-  kind: LessonKind;
+  kind: PathNodeKind;
   state: PathNodeState;
   /** Ünitenin rengi. */
   tone: string;
@@ -44,11 +50,13 @@ interface PathNodeProps {
   callout?: string;
   /** Kilitli durağa basınca çıkan balon. */
   hint?: string;
-  accessibilityLabel: string;
-  onPress: () => void;
-  /** Tekrar dersinin madalyonu bir kez açılsın (ilk bitişten sonra yola dönüş). */
+  /** Durağın altındaki küçük yazı (sınav durağında en iyi puan, "%85"). */
+  badge?: string;
+  /** Tekrar dersinin madalyonu bir kez "açılır" (Aralık B3); bitince onCelebrated. */
   celebrate?: boolean;
   onCelebrated?: () => void;
+  accessibilityLabel: string;
+  onPress: () => void;
 }
 
 /**
@@ -56,7 +64,7 @@ interface PathNodeProps {
  * Sıradaki: ünite renginde, etrafında gri halka, üstünde baloncuk. Kilitli: koyu
  * gri, ders türünün ikonu soluk. Tekrar dersi sandık yerine kilim madalyonu.
  */
-export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessibilityLabel, onPress, celebrate = false, onCelebrated }: PathNodeProps) {
+export function PathNode({ kind, state, tone, unitOrder, callout, hint, badge, celebrate, onCelebrated, accessibilityLabel, onPress }: PathNodeProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useThemeColors();
   const locked = state === 'locked';
@@ -89,9 +97,9 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
         >
-          <MedallionReveal play={celebrate} onDone={onCelebrated} size={NODE_SIZE}>
+          <MedallionMotion play={celebrate === true} onDone={onCelebrated}>
             <KilimAvatar avatarId={KILIM_MOTIFS[(unitOrder - 1) % KILIM_MOTIFS.length].id} size={NODE_SIZE} />
-          </MedallionReveal>
+          </MedallionMotion>
         </LedgePressable>
       ) : (
         <LedgePressable
@@ -106,12 +114,18 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
           accessibilityLabel={accessibilityLabel}
         >
           <Ionicons
-            name={state === 'done' ? 'checkmark-sharp' : KIND_ICON[kind]}
+            name={state === 'done' && kind !== 'exam' ? 'checkmark-sharp' : KIND_ICON[kind]}
             size={30}
             color={locked ? colors.path.lockedIcon : colors.path.onBanner}
           />
         </LedgePressable>
       )}
+
+      {badge ? (
+        <Text style={styles.badge} pointerEvents="none" accessible={false}>
+          {badge}
+        </Text>
+      ) : null}
 
       {hint ? (
         <View style={styles.hint} pointerEvents="none">
@@ -120,6 +134,46 @@ export function PathNode({ kind, state, tone, unitOrder, callout, hint, accessib
       ) : null}
     </View>
   );
+}
+
+/** Madalyonun açılışı: toplam 600 ms, büyüyüp yerine oturur ve bir tur döner. */
+const OPEN_MS = 600;
+const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
+
+/**
+ * Seyrek bir an (ünite bitti): bir kez oynar, döngü yok. "Hareketi azalt"
+ * açıksa hiç oynamaz, kutlama hemen bitmiş sayılır.
+ */
+function MedallionMotion({ play, onDone, children }: { play: boolean; onDone?: () => void; children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  const scale = useSharedValue(1);
+  const turn = useSharedValue(0);
+
+  useEffect(() => {
+    if (!play) return;
+    if (reduceMotion) {
+      onDone?.();
+      return;
+    }
+    const finish = () => onDone?.();
+    scale.set(
+      withSequence(
+        withTiming(1.3, { duration: OPEN_MS * 0.45, easing: EASE_OUT }),
+        withTiming(1, { duration: OPEN_MS * 0.55, easing: EASE_OUT }),
+      ),
+    );
+    turn.set(0);
+    turn.set(
+      withTiming(360, { duration: OPEN_MS, easing: EASE_OUT }, (finished) => {
+        if (finished) runOnJS(finish)();
+      }),
+    );
+    // onDone her çizimde yeni olabilir; oynatmayı yalnızca play başlatır.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [play, reduceMotion]);
+
+  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.get()}deg` }, { scale: scale.get() }] }));
+  return <Animated.View style={style}>{children}</Animated.View>;
 }
 
 function createStyles(colors: Colors) {
@@ -166,6 +220,15 @@ function createStyles(colors: Colors) {
       paddingVertical: spacing.sm,
       borderRadius: radius.md,
       backgroundColor: colors.background.inverse,
+    },
+    // Durağın eşiğinin hemen altında, satır aralığına taşar; sonraki durağa değmez.
+    badge: {
+      position: 'absolute' as const,
+      bottom: -spacing.xs,
+      fontFamily: fontFamily.bold,
+      fontSize: fontSize.caption,
+      color: colors.path.muted,
+      fontVariant: ['tabular-nums' as const],
     },
     hintText: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, color: colors.text.inverse, textAlign: 'center' as const },
   };

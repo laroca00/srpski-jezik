@@ -12,6 +12,7 @@ import { toVocative } from './vocative';
 import { getConjugation, PERSONS } from '@data/conjugationData';
 import { getNounGender } from '@data/nounData';
 import { getAdjectiveForms } from '@data/adjectiveData';
+import { agreeComparative } from './comparison';
 import { VOCATIVE_PERSON_IDS, vocativeInput } from '@data/vocativeData';
 import type { Gender } from '@/types/grammar';
 import { PRONOUNS, PRONOUN_CASES, type PronounCase, type PronounId } from '@data/pronounData';
@@ -104,8 +105,12 @@ export interface InflectedForm {
   also?: InflectedKind[];
 }
 
-/** Bir çekimli biçim eşleşmesinin sırası: tam biçim, sözlük biçiminin baştan eşleşmesinden önce gelir. */
-const INFLECTED_EXACT_RANK = 1;
+/**
+ * Bir çekimli biçim eşleşmesinin sırası: tam biçim, sözlük biçiminin baştan eşleşmesinden (1) önce gelir.
+ * 3 Aralık: eskiden ikisi de 1'di ve eşitlik alfabeyle bozuluyordu; "oca" araması Otac yerine Očajan'ı
+ * (o-c-a ile başlıyor) öne çıkardı.
+ */
+const INFLECTED_EXACT_RANK = 0.5;
 const INFLECTED_PREFIX_RANK = 3;
 /** Kısa önek ("pi", "ka") yüzlerce biçimle eşleşir; biçimlerde önek araması bundan kısa sorguda yapılmaz. */
 const INFLECTED_PREFIX_MIN = 3;
@@ -152,7 +157,10 @@ export function inflectedForms(word: VocabularyItem): InflectedForm[] {
     if (dative !== toLocative(word.serbian, noun)) add(dative, 'dative');
     if (VOCATIVE_PERSON_IDS.has(word.id)) add(toVocative(word.serbian, vocativeInput(word.id, noun)), 'vocative');
   }
-  const adjective = getAdjectiveForms(word.id, word.serbian);
+  // Karşılaştırma kelimeleri (Bolji, Najlepši) sıfat modülünde değil; bolja / bolje yine de aramada bulunsun.
+  const adjective = word.tags.includes('comparative')
+    ? { f: agreeComparative(headword, 'f'), n: agreeComparative(headword, 'n') }
+    : getAdjectiveForms(word.id, word.serbian);
   if (adjective) {
     for (const gender of ['f', 'n'] as const) {
       if (adjective[gender] !== headword) forms.push({ form: adjective[gender], kind: 'adjective', gender });

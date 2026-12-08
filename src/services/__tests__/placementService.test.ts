@@ -77,187 +77,172 @@ describe('seviye testi soruları', () => {
       expect([a.type, b.type].sort()).toEqual(['genitive', 'instrumental']);
     }
   });
-});
 
-/*
- * Yeni kuşaklar (u33-u43, 7 Aralık): bağımsız doğruluk tablosu. Biçimler
- * Sırpçadan elle yazıldı, kuraldan türetilmedi. Sütunlar: yalın, akuzatif,
- * datif-lokativ, instrumental çoğul (toplu çoğullarda son ikisi ayrılır).
- */
-const PLURAL_TABLE: Record<string, [string, string, string, string]> = {
-  šolja: ['šolje', 'šolje', 'šoljama', 'šoljama'],
-  čaša: ['čaše', 'čaše', 'čašama', 'čašama'],
-  viljuška: ['viljuške', 'viljuške', 'viljuškama', 'viljuškama'],
-  kašika: ['kašike', 'kašike', 'kašikama', 'kašikama'],
-  jabuka: ['jabuke', 'jabuke', 'jabukama', 'jabukama'],
-  mačka: ['mačke', 'mačke', 'mačkama', 'mačkama'],
-  žena: ['žene', 'žene', 'ženama', 'ženama'],
-  ćerka: ['ćerke', 'ćerke', 'ćerkama', 'ćerkama'],
-  sestra: ['sestre', 'sestre', 'sestrama', 'sestrama'],
-  knjiga: ['knjige', 'knjige', 'knjigama', 'knjigama'],
-  stolica: ['stolice', 'stolice', 'stolicama', 'stolicama'],
-  tanjir: ['tanjiri', 'tanjire', 'tanjirima', 'tanjirima'],
-  kolač: ['kolači', 'kolače', 'kolačima', 'kolačima'],
-  telefon: ['telefoni', 'telefone', 'telefonima', 'telefonima'],
-  student: ['studenti', 'studente', 'studentima', 'studentima'],
-  profesor: ['profesori', 'profesore', 'profesorima', 'profesorima'],
-  prijatelj: ['prijatelji', 'prijatelje', 'prijateljima', 'prijateljima'],
-  ispit: ['ispiti', 'ispite', 'ispitima', 'ispitima'],
-  učenik: ['učenici', 'učenike', 'učenicima', 'učenicima'],
-  zadatak: ['zadaci', 'zadatke', 'zadacima', 'zadacima'],
-  sto: ['stolovi', 'stolove', 'stolovima', 'stolovima'],
-  grad: ['gradovi', 'gradove', 'gradovima', 'gradovima'],
-  park: ['parkovi', 'parkove', 'parkovima', 'parkovima'],
-  most: ['mostovi', 'mostove', 'mostovima', 'mostovima'],
-  voz: ['vozovi', 'vozove', 'vozovima', 'vozovima'],
-  sin: ['sinovi', 'sinove', 'sinovima', 'sinovima'],
-  nož: ['noževi', 'noževe', 'noževima', 'noževima'],
-  ključ: ['ključevi', 'ključeve', 'ključevima', 'ključevima'],
-  muž: ['muževi', 'muževe', 'muževima', 'muževima'],
-  otac: ['očevi', 'očeve', 'očevima', 'očevima'],
-  pas: ['psi', 'pse', 'psima', 'psima'],
-  selo: ['sela', 'sela', 'selima', 'selima'],
-  brat: ['braća', 'braću', 'braći', 'braćom'],
-  dete: ['deca', 'decu', 'deci', 'decom'],
-};
-
-/** Kalıp → hâl sütunu (0 yalın, 1 akuzatif, 2 datif-lokativ, 3 instrumental); elle. */
-const FRAME_COLUMN: Record<string, 0 | 1 | 2 | 3> = {
-  'Ovo su ___.': 0,
-  'Gde su ___?': 0,
-  'Ovde su ___.': 0,
-  'Kupujem ___.': 1,
-  'Vidim ___.': 1,
-  'Volim ___.': 1,
-  'Perem ___.': 1,
-  'Učim ___.': 1,
-  'Radim ___.': 1,
-  'Pomažem ___.': 2,
-  'Dajem poklone ___.': 2,
-  'Pričamo o ___.': 2,
-  'Živimo u ___.': 2,
-  'Idem u park sa ___.': 3,
-  'Pričam sa ___.': 3,
-};
-
-/** Çoğul sıfat ve hâllerde sıfat kuşakları: cümle → doğru cevap, elle. */
-const SENTENCE_ANSWERS: Record<string, string> = {
-  'Gde su ___ olovke?': 'crvene',
-  'Idem u park sa ___ prijateljima.': 'dobrim',
-  'Ovde su ___ hoteli.': 'dobri',
-  'Ovo su ___ sela.': 'lepa',
-  'Volim ___ pesme.': 'lepe',
-  'Ovo su ___ stolice.': 'loše',
-  'Živimo u ___ kućama.': 'malim',
-  'Kupujem ___ krevete.': 'nove',
-  'Ovo su ___ telefoni.': 'novi',
-  'Pričamo o ___ filmovima.': 'novim',
-  'Pričam sa ___ studentima.': 'pametnim',
-  'Perem ___ tanjire.': 'prljave',
-  'Ovo su ___ kolači.': 'slatki',
-  'Volim ___ filmove.': 'stare',
-  'Kupujem ___ jaja.': 'sveža',
-  'Ovo su ___ jaja.': 'sveža',
-  'Radim ___ zadatke.': 'teške',
-  'Vidim ___ mostove.': 'velike',
-  'Živimo u ___ gradovima.': 'velikim',
-  'Pomažem ___ učenicima.': 'vrednim',
-  'Ovo su ___ knjige.': 'zanimljive',
-  'Pričamo o ___ knjigama.': 'zanimljivim',
-  'Ovo su ___ jabuke.': 'zelene',
-  'Gde su ___ čaše?': 'čiste',
-  'Kupujem ___ banane.': 'žute',
-  'Idem na posao ___. (nov auto)': 'novim autom',
-  'Idem kod ___. (naša baka)': 'naše bake',
-  'Dajem poklon ___. (njen brat)': 'njenom bratu',
-  'Pričamo o ___. (prvi dan)': 'prvom danu',
-  'Idem u bioskop sa ___. (moja devojka)': 'mojom devojkom',
-  'Pričam sa ___. (naš domaćin)': 'našim domaćinom',
-  'Deca su u ___. (veliko dvorište)': 'velikom dvorištu',
-  'Gledam ___. (taj film)': 'taj film',
-  'Dolazim iz ___. (veliki grad)': 'velikog grada',
-  'Nema ___. (svež hleb)': 'svežeg hleba',
-  'Mačka spava na ___. (mek jastuk)': 'mekom jastuku',
-  'Kupujem ___. (ovaj jorgan)': 'ovaj jorgan',
-  'Pomažem ___. (star komšija)': 'starom komšiji',
-  'Čekam ___. (naš komšija)': 'našeg komšiju',
-  'Spavam u ___. (udoban krevet)': 'udobnom krevetu',
-  'Brišem sto ___. (čista krpa)': 'čistom krpom',
-  'Pomažem ___. (mlada majka)': 'mladoj majci',
-  'Kafa sa ___. (toplo mleko)': 'toplim mlekom',
-  'Idem prema ___. (nov most)': 'novom mostu',
-  'Pišem ___. (plava olovka)': 'plavom olovkom',
-  'Stan je blizu ___. (ovaj park)': 'ovog parka',
-  'Perem ___. (prljava posteljina)': 'prljavu posteljinu',
-  'Pišem pismo ___. (dobar prijatelj)': 'dobrom prijatelju',
-  'Vidim ___. (dobar prijatelj)': 'dobrog prijatelja',
-  'Pričamo o ___. (naša selidba)': 'našoj selidbi',
-  'Dolazim iz ___. (lepo selo)': 'lepog sela',
-  'Vidim ___. (veliko selo)': 'veliko selo',
-  'Dajem poklon ___. (moja sestra)': 'mojoj sestri',
-  'Kancelarija je na ___. (treći sprat)': 'trećem spratu',
-  'Stan je na ___. (drugi sprat)': 'drugom spratu',
-  'Živimo na ___. (poslednji sprat)': 'poslednjem spratu',
-  'Živim u ___. (nov stan)': 'novom stanu',
-  'Knjiga je na ___. (drven sto)': 'drvenom stolu',
-  'Sedimo za ___. (okrugao sto)': 'okruglim stolom',
-  'Volim ___. (moja tetka)': 'moju tetku',
-  'Ključ je u ___. (moja torba)': 'mojoj torbi',
-  'Idem kod ___. (moj ujak)': 'mog ujaka',
-  'Nema ___. (topla voda)': 'tople vode',
-};
-
-describe('seviye testi — u33-u43 kuşakları, bağımsız tablo', () => {
-  const runs = Array.from({ length: 120 }, (_, index) => buildPlacementQuestions(index % 2 === 0 ? 'tr' : 'en', 'latin'));
-  const pluralBands = [10, 11];
-  const adjectiveBands = [12, 13];
-
-  it('çoğul ve çoğulda hâller: cevap elle tablodaki biçim', () => {
-    let checked = 0;
-    for (const bands of runs) {
-      for (const question of pluralBands.flatMap((band) => bands[band])) {
-        expect(question.type).toBe('plural');
-        const frame = question.contextSentence ?? '';
-        expect(frame in FRAME_COLUMN).toBe(true);
-        const forms = PLURAL_TABLE[question.word.serbian.toLowerCase()];
-        if (!forms) continue;
-        expect(question.correctAnswer).toBe(forms[FRAME_COLUMN[frame]]);
-        checked += 1;
-      }
-    }
-    // Tablo havuzun büyük kısmını kaplar; sınama boşa dönmesin.
-    expect(checked).toBeGreaterThan(200);
+  it('u33-u34 kuşağı: iki çoğul sorusu', () => {
+    for (const bands of runs) expect(bands[10].map((question) => question.type)).toEqual(['plural', 'plural']);
   });
 
-  it('çoğul kuşağında yalın/akuzatif, çoğulda hâller kuşağında yalnız datif-lokativ ve instrumental', () => {
-    for (const bands of runs) {
-      for (const question of bands[10]) expect(FRAME_COLUMN[question.contextSentence ?? '']).toBeLessThan(2);
-      for (const question of bands[11]) expect(FRAME_COLUMN[question.contextSentence ?? '']).toBeGreaterThanOrEqual(2);
-    }
-  });
-
-  it('çoğul sıfat ve hâllerde sıfat: cevap elle yazılmış cümle tablosundaki', () => {
-    let checked = 0;
-    for (const bands of runs) {
-      for (const question of adjectiveBands.flatMap((band) => bands[band])) {
-        if (question.type !== 'adjective') continue;
-        const expected = SENTENCE_ANSWERS[question.contextSentence ?? ''];
-        if (expected === undefined) continue;
-        expect(question.correctAnswer).toBe(expected);
-        checked += 1;
-      }
-    }
-    expect(checked).toBeGreaterThan(60);
-  });
-
-  it('son kuşağın kelime sorusu u37-u42 kelimelerinden, dilbilgisi sorusu hâllerde sıfattan', () => {
-    const words = new Set(bandWordIds(PLACEMENT_BANDS[13]));
+  it('u37-u43 kuşağı: önce u37-u42 kelimesi, sonra hâllerde sıfat öbeği', () => {
     for (const bands of runs) {
       const [first, second] = bands[13];
       expect(['multiple_choice', 'translate_choice']).toContain(first.type);
-      expect(words.has(first.word.id)).toBe(true);
       expect(second.type).toBe('adjective');
-      expect(second.contextSentence).toMatch(/\(.+\)$/);
+      expect(second.correctAnswer).toMatch(/^\S+ \S+$/);
     }
+  });
+});
+
+/*
+ * Yeni kuşakların cevapları — bağımsız tablolar (2 Aralık, elle yazıldı; kural
+ * modüllerinden türetilmedi). Bir kelime tabloda varsa cevap tablodaki
+ * biçimlerden biri olmalı. Kapsama: her tablo yeterince sık vurulur.
+ */
+
+// Çoğul yalın ve akuzatif (u34).
+const PLURAL_NOM_ACC: Record<string, string[]> = {
+  animals_001: ['psi', 'pse'],
+  city_006: ['mostovi', 'mostove'],
+  family_003: ['očevi', 'očeve'],
+  family_005: ['braća', 'braću'],
+  family_006: ['sestre'],
+  family_007: ['sinovi', 'sinove'],
+  family_009: ['muževi', 'muževe'],
+  family_011: ['deca', 'decu'],
+  family_014: ['prijatelji', 'prijatelje'],
+  food_016: ['jaja'],
+  freetime_004: ['filmovi', 'filmove'],
+  health_011: ['zubi', 'zube'],
+  jobs_003: ['studenti', 'studente'],
+  objects_001: ['kuće'],
+  objects_002: ['stanovi', 'stanove'],
+  objects_003: ['knjige'],
+  objects_006: ['stolovi', 'stolove'],
+  objects_014: ['ključevi', 'ključeve'],
+  objects_025: ['noževi', 'noževe'],
+  places_001: ['gradovi', 'gradove'],
+  places_002: ['sela'],
+  places_006: ['parkovi', 'parkove'],
+  schoolwork_001: ['učenici', 'učenike'],
+  schoolwork_007: ['zadaci', 'zadatke'],
+  schoolwork_012: ['reči'],
+  travel_002: ['vozovi', 'vozove'],
+  travel_011: ['hoteli', 'hotele'],
+};
+
+// Datif / lokativ / instrumental çoğul (u35). brat ve dete topluluk ismi: tekil dişil gibi.
+const PLURAL_DLI: Record<string, string[]> = {
+  animals_001: ['psima'],
+  animals_002: ['mačkama'],
+  family_005: ['braći', 'braćom'],
+  family_006: ['sestrama'],
+  family_007: ['sinovima'],
+  family_008: ['ćerkama'],
+  family_011: ['deci', 'decom'],
+  family_014: ['prijateljima'],
+  freetime_004: ['filmovima'],
+  freetime_005: ['pesmama'],
+  jobs_002: ['profesorima'],
+  jobs_003: ['studentima'],
+  objects_001: ['kućama'],
+  objects_002: ['stanovima'],
+  objects_003: ['knjigama'],
+  places_001: ['gradovima'],
+  places_002: ['selima'],
+  schoolwork_001: ['učenicima'],
+  schoolwork_002: ['učenicama'],
+  schoolwork_007: ['zadacima'],
+  schoolwork_008: ['ispitima'],
+};
+
+// Sıfatın çoğul biçimleri (u36): -i, -e, -a, -im.
+const ADJECTIVE_PLURAL: Record<string, string[]> = {
+  adjectives_001: ['veliki', 'velike', 'velika', 'velikim'],
+  adjectives_002: ['mali', 'male', 'mala', 'malim'],
+  adjectives_003: ['dobri', 'dobre', 'dobra', 'dobrim'],
+  adjectives_004: ['loši', 'loše', 'loša', 'lošim'],
+  adjectives_005: ['novi', 'nove', 'nova', 'novim'],
+  adjectives_006: ['stari', 'stare', 'stara', 'starim'],
+  adjectives_007: ['lepi', 'lepe', 'lepa', 'lepim'],
+  adjectives_012: ['teški', 'teške', 'teška', 'teškim'],
+  adjectives_020: ['crveni', 'crvene', 'crvena', 'crvenim'],
+  adjectives_022: ['zeleni', 'zelene', 'zelena', 'zelenim'],
+  qualities_014: ['čisti', 'čiste', 'čista', 'čistim'],
+  qualities_015: ['prljavi', 'prljave', 'prljava', 'prljavim'],
+  qualities_021: ['zanimljivi', 'zanimljive', 'zanimljiva', 'zanimljivim'],
+  qualities_030: ['pametni', 'pametne', 'pametna', 'pametnim'],
+  qualities_031: ['vredni', 'vredne', 'vredna', 'vrednim'],
+  qualities_037: ['slatki', 'slatke', 'slatka', 'slatkim'],
+  qualities_041: ['sveži', 'sveže', 'sveža', 'svežim'],
+  qualities_046: ['žuti', 'žute', 'žuta', 'žutim'],
+};
+
+// Hâllerde sıfat (u43): isim biçimi → hâl; hâl + cins → sıfatın sonu.
+type CaseTag = 'nom' | 'gen' | 'dat' | 'acc' | 'ins';
+const NOUN_FORMS: Record<string, { gender: 'm' | 'f' | 'n'; forms: Record<string, CaseTag> }> = {
+  city_006: { gender: 'm', forms: { most: 'nom', mosta: 'gen', mostu: 'dat', mostom: 'ins' } },
+  family_002: { gender: 'f', forms: { majka: 'nom', majke: 'gen', majci: 'dat', majku: 'acc', majkom: 'ins' } },
+  family_005: { gender: 'm', forms: { brat: 'nom', brata: 'gen', bratu: 'dat', bratom: 'ins' } },
+  family_006: { gender: 'f', forms: { sestra: 'nom', sestre: 'gen', sestri: 'dat', sestru: 'acc', sestrom: 'ins' } },
+  family_012: { gender: 'f', forms: { baka: 'nom', bake: 'gen', baki: 'dat', baku: 'acc', bakom: 'ins' } },
+  family_014: { gender: 'm', forms: { prijatelj: 'nom', prijatelja: 'gen', prijatelju: 'dat', prijateljem: 'ins' } },
+  food_001: { gender: 'm', forms: { hleb: 'nom', hleba: 'gen', hlebu: 'dat', hlebom: 'ins' } },
+  food_002: { gender: 'f', forms: { voda: 'nom', vode: 'gen', vodi: 'dat', vodu: 'acc', vodom: 'ins' } },
+  food_005: { gender: 'n', forms: { mleko: 'nom', mleka: 'gen', mleku: 'dat', mlekom: 'ins' } },
+  objects_002: { gender: 'm', forms: { stan: 'nom', stana: 'gen', stanu: 'dat', stanom: 'ins' } },
+  objects_006: { gender: 'm', forms: { sto: 'nom', stola: 'gen', stolu: 'dat', stolom: 'ins' } },
+  objects_010: { gender: 'm', forms: { krevet: 'nom', kreveta: 'gen', krevetu: 'dat', krevetom: 'ins' } },
+  objects_012: { gender: 'f', forms: { torba: 'nom', torbe: 'gen', torbi: 'dat', torbu: 'acc', torbom: 'ins' } },
+  objects_015: { gender: 'f', forms: { olovka: 'nom', olovke: 'gen', olovci: 'dat', olovku: 'acc', olovkom: 'ins' } },
+  places_001: { gender: 'm', forms: { grad: 'nom', grada: 'gen', gradu: 'dat', gradom: 'ins' } },
+  places_002: { gender: 'n', forms: { selo: 'nom', sela: 'gen', selu: 'dat', selom: 'ins' } },
+  places_006: { gender: 'm', forms: { park: 'nom', parka: 'gen', parku: 'dat', parkom: 'ins' } },
+};
+// Lokativ datifle aynı biçimde (dat). Canlı eril akuzatif genitif gibi (gen).
+const ADJECTIVE_ENDING: Record<'m' | 'f' | 'n', Record<CaseTag, RegExp>> = {
+  m: { nom: /([^aeiou]|i)$/, gen: /(og|eg)$/, dat: /(om|em)$/, acc: /([^aeiou]|i)$/, ins: /im$/ },
+  n: { nom: /(o|e)$/, gen: /(og|eg)$/, dat: /(om|em)$/, acc: /(o|e)$/, ins: /im$/ },
+  f: { nom: /a$/, gen: /e$/, dat: /oj$/, acc: /u$/, ins: /om$/ },
+};
+
+describe('seviye testi — yeni kuşakların cevapları bağımsız tablolarla', () => {
+  const runs = Array.from({ length: 60 }, (_, index) => buildPlacementQuestions(index % 2 === 0 ? 'tr' : 'en', 'latin'));
+  const answers = (bandIndex: number, type: QuizQuestionType) =>
+    runs.flatMap((bands) => bands[bandIndex]).filter((question) => question.type === type);
+
+  function checkTable(bandIndex: number, type: QuizQuestionType, table: Record<string, string[]>, minHits: number) {
+    let hits = 0;
+    for (const question of answers(bandIndex, type)) {
+      const expected = table[question.word.id];
+      if (!expected) continue;
+      hits += 1;
+      expect({ word: question.word.id, answer: question.correctAnswer, ok: expected.includes(question.correctAnswer) }).toEqual({
+        word: question.word.id,
+        answer: question.correctAnswer,
+        ok: true,
+      });
+    }
+    expect(hits).toBeGreaterThanOrEqual(minHits);
+  }
+
+  it('çoğul yalın / akuzatif', () => checkTable(10, 'plural', PLURAL_NOM_ACC, 20));
+  it('çoğulda datif / lokativ / instrumental', () => checkTable(11, 'plural', PLURAL_DLI, 20));
+  it('çoğul sıfat', () => checkTable(12, 'adjective', ADJECTIVE_PLURAL, 20));
+
+  it('hâllerde sıfat: isim tablodaki biçimde, sıfat o hâlin ve cinsin sonuyla', () => {
+    let hits = 0;
+    for (const question of answers(13, 'adjective')) {
+      const noun = NOUN_FORMS[question.word.id];
+      if (!noun) continue;
+      const [adjective, nounForm] = question.correctAnswer.split(' ');
+      const caseTag = noun.forms[nounForm];
+      expect({ answer: question.correctAnswer, known: caseTag !== undefined }).toEqual({ answer: question.correctAnswer, known: true });
+      // Canlı eril isimde akuzatif genitif biçimindedir (brata, prijatelja): sıfat -og / -eg.
+      expect({ answer: question.correctAnswer, ok: ADJECTIVE_ENDING[noun.gender][caseTag].test(adjective) }).toEqual({
+        answer: question.correctAnswer,
+        ok: true,
+      });
+      hits += 1;
+    }
+    expect(hits).toBeGreaterThanOrEqual(10);
   });
 });

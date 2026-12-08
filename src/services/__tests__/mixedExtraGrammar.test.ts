@@ -18,7 +18,7 @@ function unitWords(...unitIds: string[]): VocabularyItem[] {
   return [...ids].flatMap((id) => byId.get(id) ?? []);
 }
 
-const EXTRA_TYPES = new Set(['pronoun', 'count', 'negation']);
+const EXTRA_TYPES = new Set(['pronoun', 'count', 'negation', 'comparison']);
 const isAgreement = (question: QuizQuestion) => question.id.startsWith('agr_');
 const isExtra = (question: QuizQuestion) => EXTRA_TYPES.has(question.type) || isAgreement(question);
 
@@ -58,10 +58,10 @@ describe('taughtRoutesForWords', () => {
 });
 
 describe('extraGrammarTypes', () => {
-  it('erken üniteler: hiçbiri; 31. ünite: zamir + sayı; bütün kelimeler: dördü', () => {
+  it('erken üniteler: hiçbiri; 31. ünite: zamir + sayı; bütün kelimeler: beşi', () => {
     expect(extraGrammarTypes(unitWords('u1', 'u2', 'u3', 'u4', 'u5'))).toEqual([]);
     expect(extraGrammarTypes(unitWords('u31')).sort()).toEqual(['count', 'pronoun']);
-    expect(extraGrammarTypes(INITIAL_VOCABULARY).sort()).toEqual(['case_agreement', 'count', 'negation', 'pronoun']);
+    expect(extraGrammarTypes(INITIAL_VOCABULARY).sort()).toEqual(['case_agreement', 'comparison', 'count', 'negation', 'pronoun']);
   });
 
   it('seviye 1 (dilbilgisi yok) ek konu açmaz', () => {
@@ -77,20 +77,20 @@ describe('karışık quizde ek konular', () => {
     }
   });
 
-  it('bütün kelimelerle dört konu da çıkar', () => {
+  it('bütün kelimelerle beş konu da çıkar', () => {
     // Hâllerde sıfat ancak örneklenen kelimelerden biri elle yazılmış öbek listesindeyse
     // kurulur: 2670 kelimede quizlerin ~%2'sinde. Sabit 150 quizde görülmeme olasılığı
     // ~%3,5'ti ve her kelime partisiyle artıyordu (3 Aralık CI). Dördü görülene kadar
     // üretilir; 3000 quizde birinin hiç görülmemesi pratikte imkânsız (~1e-29), kural
     // bozuksa (konu hiç kurulamıyorsa) test yine kırılır.
     const seen = new Set<string>();
-    for (let i = 0; i < 3000 && seen.size < 4; i++) {
+    for (let i = 0; i < 3000 && seen.size < 5; i++) {
       const run = generateQuizGroups(INITIAL_VOCABULARY, buildQuizOptions(INITIAL_VOCABULARY, 'latin', { language: 'tr', level: 3 })).flatMap(
         (group) => group.questions,
       );
       for (const q of run.filter(isExtra)) seen.add(isAgreement(q) ? 'agreement' : q.type);
     }
-    expect([...seen].sort()).toEqual(['agreement', 'count', 'negation', 'pronoun']);
+    expect([...seen].sort()).toEqual(['agreement', 'comparison', 'count', 'negation', 'pronoun']);
   });
 
   it('erken ünitelerde hiç çıkmaz', () => {

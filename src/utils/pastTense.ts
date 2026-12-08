@@ -76,6 +76,15 @@ const PARTICIPLE_EXCEPTIONS: Readonly<Record<string, Participle>> = {
   motion_015: { mSg: 'naišao', fSg: 'naišla', nSg: 'naišlo', mPl: 'naišli', fPl: 'naišle', nPl: 'naišla' }, // Naići
   motion_028: { mSg: 'doveo', fSg: 'dovela', nSg: 'dovelo', mPl: 'doveli', fPl: 'dovele', nPl: 'dovela' }, // Dovesti  // 29 Kasım (cooking): peći → pekao (gövde -k-, reći → rekao gibi; -ći fiili kuraldan biçim almaz).
   cooking_023: { mSg: 'pekao', fSg: 'pekla', nSg: 'peklo', mPl: 'pekli', fPl: 'pekle', nPl: 'pekla' }, // Peći
+  // 3 Aralık (chores): mesti → meo (gövde met-, t düşer; jesti → jeo gibi).
+  chores_019: { mSg: 'meo', fSg: 'mela', nSg: 'melo', mPl: 'meli', fPl: 'mele', nPl: 'mela' }, // Mesti
+  // 3 Aralık (officialdom): podneti → podneo (doneti gibi), isteći → istekao (-ći fiili kuraldan biçim almaz, peći gibi).
+  officialdom_018: { mSg: 'podneo', fSg: 'podnela', nSg: 'podnelo', mPl: 'podneli', fPl: 'podnele', nPl: 'podnela' }, // Podneti
+  officialdom_021: { mSg: 'istekao', fSg: 'istekla', nSg: 'isteklo', mPl: 'istekli', fPl: 'istekle', nPl: 'istekla' }, // Isteći
+  nature2_025: { mSg: 'tekao', fSg: 'tekla', nSg: 'teklo', mPl: 'tekli', fPl: 'tekle', nPl: 'tekla' }, // Teći (3 Aralık, peći → pekao gibi)
+  hobbies_029: { mSg: 'pleo', fSg: 'plela', nSg: 'plelo', mPl: 'pleli', fPl: 'plele', nPl: 'plela' }, // Plesti (3 Aralık, mesti → meo gibi: gövde plet-, t düşer)
+  family2_034: { mSg: 'odrastao', fSg: 'odrasla', nSg: 'odraslo', mPl: 'odrasli', fPl: 'odrasle', nPl: 'odrasla' }, // Odrasti (3 Aralık, rasti → rastao / rasla gibi)
+  family2_036: { mSg: 'umro', fSg: 'umrla', nSg: 'umrlo', mPl: 'umrli', fPl: 'umrle', nPl: 'umrla' }, // Umreti (3 Aralık: e düşer, *umreo)
 };
 
 /**

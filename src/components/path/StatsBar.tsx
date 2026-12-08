@@ -12,14 +12,14 @@ const SERBIAN_FLAG = '🇷🇸';
 interface StatsBarProps {
   streak: number;
   xp: number;
-  /** Gösterilen can; sınırsızsa '∞'. */
-  hearts: number | '∞';
+  hearts: number;
   courseLabel: string;
   menuLabel: string;
   streakLabel: string;
   xpLabel: string;
   heartsLabel: string;
   onOpenMenu: () => void;
+  /** Seri → seri ekranı, XP → İlerleme paneli, can → can sayfası. */
   onOpenStreak: () => void;
   onOpenXp: () => void;
   onOpenHearts: () => void;
@@ -27,10 +27,8 @@ interface StatsBarProps {
 
 /**
  * Yolun üstündeki durum çubuğu: solda araçlar menüsünü açan ikon, sağda seri,
- * XP ve can (her sayı kendi renginde ikonuyla) ve en sağda kursun dili olarak
- * Sırbistan bayrağı (yalnızca gösterge, basılmaz). 7 Aralık: üç sayı da
- * basılabilir (seri ekranı, İlerleme paneli, can alt sayfası); her biri en az
- * 44×44, görünüm aynı kaldı.
+ * XP ve can (her sayı kendi renginde ikonuyla, her biri basılır, en az 44×44)
+ * ve en sağda kursun dili olarak Sırbistan bayrağı (yalnızca gösterge, basılmaz).
  */
 export function StatsBar({
   streak,
@@ -81,7 +79,7 @@ export function StatsBar({
 interface StatProps {
   icon: keyof typeof Ionicons.glyphMap;
   color: string;
-  value: number | string;
+  value: number;
   label: string;
   onPress: () => void;
 }
@@ -123,7 +121,7 @@ function createStyles(colors: Colors) {
     right: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.lg },
     flag: { fontSize: 30, lineHeight: 36 },
     pressed: { opacity: 0.7 },
-    // Basılabilir sayılar 44×44'ten küçük olmasın; aradaki boşluk dokunma alanına katıldı (görünür aralık aynı kaldı).
+    // Basılabilir alanlar 44×44'e büyüdü (iki yanda xs dolgu); boşluk md'ye indi ki görünen aralık eskisi gibi (lg) kalsın.
     stats: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: spacing.md },
     stat: {
       flexDirection: 'row' as const,
@@ -133,7 +131,6 @@ function createStyles(colors: Colors) {
       minWidth: minTouchSize,
       minHeight: minTouchSize,
       paddingHorizontal: spacing.xs,
-      borderRadius: radius.md,
     },
     value: { fontFamily: fontFamily.bold, fontSize: fontSize.body, fontVariant: ['tabular-nums' as const] },
   };

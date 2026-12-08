@@ -31,11 +31,3 @@ export function answerFeedback(correct: boolean): void {
     Haptics.notificationAsync(correct ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error),
   );
 }
-
-/**
- * Bir kez yaşanan kutlama (ünitenin madalyonu açıldı): başarı titreşimi, ses
- * yok (cevap sesiyle karışmasın). Görsel kutlamayla aynı anda çağrılır.
- */
-export function celebrationFeedback(): void {
-  safe(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
-}

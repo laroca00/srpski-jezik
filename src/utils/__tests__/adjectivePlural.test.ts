@@ -75,6 +75,29 @@ const MASCULINE_PLURAL: Record<string, string> = {
   Međunarodni: 'međunarodni', Putni: 'putni', Planinski: 'planinski', Primorski: 'primorski',
   // 2 Aralık: body2.
   Ćelav: 'ćelavi', Kovrdžav: 'kovrdžavi', Pegav: 'pegavi', Bradat: 'bradati', Mišićav: 'mišićavi',
+  // 3 Aralık: feelings2.
+  Radoznao: 'radoznali', Skroman: 'skromni', Uporan: 'uporni', Ambiciozan: 'ambiciozni', Pristojan: 'pristojni', Hvalisav: 'hvalisavi', Škrt: 'škrti', Zahvalan: 'zahvalni',
+  Osetljiv: 'osetljivi', Smešan: 'smešni', Strastven: 'strastveni', Razmažen: 'razmaženi', Samouveren: 'samouvereni', Sumnjičav: 'sumnjičavi', Očajan: 'očajni', Glup: 'glupi',
+  // 3 Aralık: chores.
+  Lepljiv: 'lepljivi', Blistav: 'blistavi', Vlažan: 'vlažni', Prašnjav: 'prašnjavi', Izgužvan: 'izgužvani', Ispeglan: 'ispeglani', Smrdljiv: 'smrdljivi', Mirisan: 'mirisni',
+  // 3 Aralık: jobsearch.
+  Iskusan: 'iskusni', Pouzdan: 'pouzdani', Kvalifikovan: 'kvalifikovani', Fleksibilan: 'fleksibilni', Motivisan: 'motivisani', Organizovan: 'organizovani', Kreativan: 'kreativni', Komunikativan: 'komunikativni',
+  // 3 Aralık: officialdom.
+  Nevažeći: 'nevažeći', Overen: 'overeni', Istekao: 'istekli', Nepotpun: 'nepotpuni', Birokratski: 'birokratski', Punoletan: 'punoletni', Nadležan: 'nadležni', Strani: 'strani',
+  // 3 Aralık: city2.
+  Komunalni: 'komunalni', Zakrčen: 'zakrčeni', Osvetljen: 'osvetljeni', Neravan: 'neravni', Stambeni: 'stambeni',
+  // 3 Aralık: nature2.
+  Stenovit: 'stenoviti', Peskovit: 'peskoviti', Strm: 'strmi', Ravan: 'ravni', Dubok: 'duboki', Plitak: 'plitki', Tropski: 'tropski', Plodan: 'plodni', Šumovit: 'šumoviti',
+  // 3 Aralık: hobbies.
+  Šahovski: 'šahovski', Amaterski: 'amaterski', Omiljeni: 'omiljeni', Zabavan: 'zabavni', Spretan: 'spretni',
+  // 3 Aralık: family2.
+  Porodični: 'porodični', Usvojen: 'usvojeni', Stariji: 'stariji', Mlađi: 'mlađi', Pokojni: 'pokojni',
+  // 3 Aralık: home2.
+  Pokvaren: 'pokvareni', Labav: 'labavi', Vodootporan: 'vodootporni', Električni: 'električni', Metalni: 'metalni',
+  // 3 Aralık: food3. mastan → masni (t düşer).
+  Dimljen: 'dimljeni', Mastan: 'masni', Začinjen: 'začinjeni',
+  // 8 Aralık: comparison.
+  Dalek: 'daleki', Blizak: 'bliski', Redak: 'retki', Čest: 'česti', Gust: 'gusti', Drag: 'dragi', Strog: 'strogi', Krupan: 'krupni', Sitan: 'sitni', Gladak: 'glatki',
 };
 
 /**

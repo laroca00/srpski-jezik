@@ -1,5 +1,5 @@
 import type { GrammarRoute, Unit, UnitState } from '@/types/lesson';
-import { examPercent } from '@utils/topicExam';
+import type { PathNodeState } from './lessonPath';
 import { ALL_LESSONS, UNITS } from '@data/lessonData';
 
 /**
@@ -101,24 +101,23 @@ export function bestExamScores(rows: readonly (ExamScore & { id: string })[]): M
   return best;
 }
 
-/** Dersler yolundaki sınav durağı (7 Aralık): durumu ve en iyi puanın yüzdesi (yoksa null). */
 export interface UnitExamStop {
-  status: UnitExamStatus;
+  /** Yoldaki durağın durumu: kilitli, açık (girilmedi ya da %80 altı) ya da bitmiş (geçti). */
+  state: Exclude<PathNodeState, 'current'>;
+  /** En iyi puan (yüzde); hiç girilmediyse null. */
   bestPercent: number | null;
 }
 
 /**
- * Ünitenin yolunun en üstündeki sınav durağı: sınavı olmayan ünitede (tekrar
- * dersi yok) null. Tekrar dersi bitmeden kilitli; en iyi puan varsa durağın
- * altında yüzdesi. Durum ünite sayfasındaki kartla aynı kuraldan
- * (`unitExamStatus`), iki giriş aynı şeyi söylesin.
+ * Ders yolundaki sınav durağı (Aralık kuyruğu B2): ünitenin en üstünde,
+ * tekrar dersinin ardından. Ünite sayfasındaki kartla aynı kural
+ * (`unitExamStatus`, tekrar dersi bitmeden kilitli). Sınavı olmayan ünitede null.
  */
-export function unitExamStop(state: Pick<UnitState, 'unit' | 'lessons'>, best: ExamScore | null): UnitExamStop | null {
-  if (!hasUnitExam(state.unit)) return null;
-  const reviewCompleted = state.lessons.some((item) => item.lesson.kind === 'review' && item.isCompleted);
-  const scored = best !== null && best.total > 0;
-  return {
-    status: unitExamStatus(reviewCompleted, best),
-    bestPercent: scored ? examPercent(best.correct, best.total) : null,
-  };
+export function unitExamStop(unitState: UnitState, best: ExamScore | null): UnitExamStop | null {
+  if (!hasUnitExam(unitState.unit)) return null;
+  const reviewCompleted = unitState.lessons.some((state) => state.lesson.kind === 'review' && state.isCompleted);
+  const status = unitExamStatus(reviewCompleted, best);
+  const state = status === 'locked' ? 'locked' : status === 'passed' ? 'done' : 'open';
+  const bestPercent = best && best.total > 0 ? Math.round((best.correct / best.total) * 100) : null;
+  return { state, bestPercent };
 }

@@ -8,15 +8,13 @@ import {
   PLACEMENT_MAX_QUESTIONS,
   PLACEMENT_QUESTIONS_PER_BAND,
 } from '@utils/placement';
-import { tr } from '@/i18n/tr';
-import { en } from '@/i18n/en';
 
 const T = true;
 const F = false;
-const FOURTEEN_BANDS = Array.from({ length: 14 }, () => 2);
+const TEN_BANDS = Array.from({ length: 10 }, () => 2);
 
 describe('seviye testi — ilerleme', () => {
-  // Elle hesaplandı: on dört kuşak × 2 soru; ikinci yanlışta durur, ikinci yanlışın kuşağı geçilmez.
+  // Elle hesaplandı: on kuşak × 2 soru; ikinci yanlışta durur, ikinci yanlışın kuşağı geçilmez.
   const table: [string, boolean[], { done: boolean; nextBand: number | null; passedBands: number; wrong: number; answered: number }][] = [
     ['hiç cevap yok', [], { done: false, nextBand: 0, passedBands: 0, wrong: 0, answered: 0 }],
     ['ilk kuşağın yarısı', [T], { done: false, nextBand: 0, passedBands: 0, wrong: 0, answered: 1 }],
@@ -27,15 +25,13 @@ describe('seviye testi — ilerleme', () => {
     ['üçüncü kuşakta ikinci yanlış', [T, T, F, T, T, F], { done: true, nextBand: null, passedBands: 2, wrong: 2, answered: 6 }],
     ['ikinci yanlış üçüncü kuşağın ilk sorusu', [T, T, T, F, F], { done: true, nextBand: null, passedBands: 2, wrong: 2, answered: 5 }],
     ['durduktan sonraki cevaplar sayılmaz', [F, F, T, T, T, T], { done: true, nextBand: null, passedBands: 0, wrong: 2, answered: 2 }],
-    ['yirmi doğru: eski sınır artık bitiş değil', Array.from({ length: 20 }, () => T), { done: false, nextBand: 10, passedBands: 10, wrong: 0, answered: 20 }],
-    ['yirmi sekiz doğru', Array.from({ length: 28 }, () => T), { done: true, nextBand: null, passedBands: 14, wrong: 0, answered: 28 }],
-    ['son soruda tek yanlış', [...Array.from({ length: 27 }, () => T), F], { done: true, nextBand: null, passedBands: 14, wrong: 1, answered: 28 }],
-    ['son soruda ikinci yanlış', [F, ...Array.from({ length: 26 }, () => T), F], { done: true, nextBand: null, passedBands: 13, wrong: 2, answered: 28 }],
-    ['on birinci kuşakta (çoğul) ikinci yanlış', [F, ...Array.from({ length: 19 }, () => T), T, F], { done: true, nextBand: null, passedBands: 10, wrong: 2, answered: 22 }],
-    ['fazla cevap kesilir', Array.from({ length: 35 }, () => T), { done: true, nextBand: null, passedBands: 14, wrong: 0, answered: 28 }],
+    ['yirmi doğru', Array.from({ length: 20 }, () => T), { done: true, nextBand: null, passedBands: 10, wrong: 0, answered: 20 }],
+    ['son soruda tek yanlış', [...Array.from({ length: 19 }, () => T), F], { done: true, nextBand: null, passedBands: 10, wrong: 1, answered: 20 }],
+    ['son soruda ikinci yanlış', [F, ...Array.from({ length: 18 }, () => T), F], { done: true, nextBand: null, passedBands: 9, wrong: 2, answered: 20 }],
+    ['fazla cevap kesilir', Array.from({ length: 25 }, () => T), { done: true, nextBand: null, passedBands: 10, wrong: 0, answered: 20 }],
   ];
   it.each(table)('%s', (_label, answers, expected) => {
-    expect(placementProgress(answers, FOURTEEN_BANDS)).toEqual(expected);
+    expect(placementProgress(answers, TEN_BANDS)).toEqual(expected);
   });
 
   it('kuşak boyları farklı olabilir', () => {
@@ -58,6 +54,7 @@ describe('seviye testi — yerleştirme ünitesi', () => {
     [8, 'u27'],
     [9, 'u30'],
     [10, 'u32'],
+    // 2 Aralık: çoğul (rol yapma ünitesi u33 onunla geçilir), çoğulda hâller, çoğul sıfat, hâllerde sıfat.
     [11, 'u34'],
     [12, 'u35'],
     [13, 'u36'],
@@ -71,14 +68,14 @@ describe('seviye testi — yerleştirme ünitesi', () => {
 describe('seviye testi — kuşaklar müfredatla uyumlu', () => {
   it('kuşaklar u1-u43 arasını boşluksuz ve sırayla kaplar; u44 ve sonrası dışarıda', () => {
     const covered = PLACEMENT_BANDS.flatMap((band) => band.unitIds);
+    // Elle: u1 … u43, müfredat sırası.
     const expected = Array.from({ length: 43 }, (_, index) => `u${index + 1}`);
     expect(covered).toEqual(expected);
-    // Müfredatta da aynı sırayla, art arda.
-    const ids = UNITS.map((unit) => unit.id);
-    expect(ids.slice(0, 43)).toEqual(expected);
+    // Müfredat sırası da aynı (u43'e kadar arada başka ünite yok).
+    expect(UNITS.map((unit) => unit.id).slice(0, 43)).toEqual(expected);
   });
 
-  it('kuşak listesi elle: son dört kuşak (7 Aralık)', () => {
+  it('yeni kuşaklar elle: çoğul (u33 rol yapmayla), çoğulda hâller, çoğul sıfat, u37-u43 hâllerde sıfat', () => {
     expect(PLACEMENT_BANDS.slice(10)).toEqual([
       { unitIds: ['u33', 'u34'], grammar: ['Plural'] },
       { unitIds: ['u35'], grammar: ['PluralCases'] },
@@ -96,7 +93,7 @@ describe('seviye testi — kuşaklar müfredatla uyumlu', () => {
     }
   });
 
-  it('her kuşaktan iki soru çıkar, toplam 28 ve ekrandaki sayı bununla aynı', () => {
+  it('her kuşaktan iki soru çıkar, toplam 28; giriş metnindeki sayı bu', () => {
     let total = 0;
     for (const band of PLACEMENT_BANDS) {
       const hasVocabulary = UNITS.filter((unit) => band.unitIds.includes(unit.id)).some((unit) =>
@@ -128,22 +125,15 @@ describe('seviye testi — sonuç ekranındaki başlangıç ünitesi', () => {
   it('yerleştirilen ünitenin bir sonrası', () => {
     expect(placementStartUnitId('u3', ids)).toBe('u4');
     expect(placementStartUnitId('u11', ids)).toBe('u12');
+    // Çoğul kuşağında duran rol yapma ünitesinden başlar.
     expect(placementStartUnitId('u32', ids)).toBe('u33');
-    // Bütün test geçilince u44 (Kuhinja ve sonrası) kalır.
+    // Bütün test geçilince u44.
     expect(placementStartUnitId('u43', ids)).toBe('u44');
   });
 
   it('son ünite ya da bilinmeyen ünite: başlangıç yok', () => {
-    expect(placementStartUnitId('u65', ids)).toBeNull();
+    expect(placementStartUnitId('u76', ids)).toBeNull();
     expect(placementStartUnitId('u999', ids)).toBeNull();
     expect(placementStartUnitId(null, [])).toBeNull();
-  });
-});
-
-describe('seviye testi — giriş metni', () => {
-  it('soru sayısı iki dilde de sayıdan gelir, sabit 20 kalmaz', () => {
-    expect(tr.placement.introBody(PLACEMENT_MAX_QUESTIONS)).toContain('En fazla 28 soru');
-    expect(en.placement.introBody(PLACEMENT_MAX_QUESTIONS)).toContain('At most 28 questions');
-    expect(tr.placement.introBody(PLACEMENT_MAX_QUESTIONS)).not.toContain('20');
   });
 });

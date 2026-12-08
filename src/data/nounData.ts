@@ -193,6 +193,66 @@ const NOUN_IDS_IN_TRAVEL2 = new Set(Array.from({ length: 28 }, (_, index) => `tr
  */
 const NOUN_IDS_IN_BODY2 = new Set(Array.from({ length: 28 }, (_, index) => `body2_${String(index + 1).padStart(3, '0')}`));
 
+/**
+ * feelings2 (duygular ve karakter 2, 3 Aralık): 21 isim (feelings2_001-021), 16 sıfat, 9 fiil.
+ * Öbekler (Svaka čast!, Šteta!, Ne brini!, Žao mi je) isim sayılmaz.
+ */
+const NOUN_IDS_IN_FEELINGS2 = new Set(Array.from({ length: 21 }, (_, index) => `feelings2_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * chores (ev işleri, 3 Aralık): 18 isim (chores_001-018), 9 fiil, 8 sıfat, 1 zarf.
+ * Öbekler (Kućni poslovi, Prati sudove, Red je na tebe!…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_CHORES = new Set(Array.from({ length: 18 }, (_, index) => `chores_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * jobsearch (iş arama, 3 Aralık): 18 isim (jobsearch_001-018), 9 fiil, 8 sıfat.
+ * Öbekler (Oglas za posao, Bruto plata, Ljudski resursi…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_JOBSEARCH = new Set(Array.from({ length: 18 }, (_, index) => `jobsearch_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * officialdom (resmî işler 2, 3 Aralık): 17 isim (officialdom_001-017), 8 fiil, 8 sıfat, 1 zarf.
+ * Öbekler (Matična služba, Boravišna dozvola, Čekati u redu…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_OFFICIALDOM = new Set(Array.from({ length: 17 }, (_, index) => `officialdom_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * city2 (şehir altyapısı, 3 Aralık): 22 isim (city2_001-022), 7 fiil, 5 sıfat.
+ * Öbekler (Kružni tok, Parking mesto, Gradski prevoz…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_CITY2 = new Set(Array.from({ length: 22 }, (_, index) => `city2_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * nature2 (coğrafya ve yer şekilleri, 3 Aralık): 24 isim (nature2_001-024), 4 fiil, 9 sıfat.
+ * Öbekler (Nadmorska visina, Severni pol, Izlazak sunca…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_NATURE2 = new Set(Array.from({ length: 24 }, (_, index) => `nature2_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * hobbies (hobiler ve boş zaman, 3 Aralık): 27 isim (hobbies_001-027), 10 fiil, 5 sıfat.
+ * Öbekler (Ručni rad, Štap za pecanje, Društvena igra…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_HOBBIES = new Set(Array.from({ length: 27 }, (_, index) => `hobbies_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * family2 (geniş aile ve hayat olayları, 3 Aralık): 27 isim (family2_001-027), 10 fiil, 5 sıfat.
+ * Öbekler (Medeni mesec, Mladi par, Porodično stablo…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_FAMILY2 = new Set(Array.from({ length: 27 }, (_, index) => `family2_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * home2 (ev aletleri ve tamir, 3 Aralık): 25 isim (home2_001-025), 10 fiil, 5 sıfat.
+ * Öbekler (Francuski ključ, Kutija za alat, Kratak spoj…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_HOME2 = new Set(Array.from({ length: 25 }, (_, index) => `home2_${String(index + 1).padStart(3, '0')}`));
+
+/**
+ * food3 (Sırp mutfağı, 3 Aralık): 20 isim (food3_001-020), 2 fiil, 3 sıfat.
+ * Öbekler (Karađorđeva šnicla, Punjene paprike, Kiseli kupus…) isim sayılmaz.
+ */
+const NOUN_IDS_IN_FOOD3 = new Set(Array.from({ length: 20 }, (_, index) => `food3_${String(index + 1).padStart(3, '0')}`));
+
 interface GenderException {
   gender: Gender;
   pluralOnly?: boolean;
@@ -495,6 +555,88 @@ const GENDER_EXCEPTIONS: Record<string, GenderException> = {
     noteTr: 'Çoğul-only: tekili yok. -i ile biter ama DİŞİL çoğuldur (stvari gibi): bol u grudima, bez grudi.',
     noteEn: 'Plural-only: there is no singular. It ends in -i but is FEMININE plural (like stvari): bol u grudima, bez grudi.',
   },
+  // 3 Aralık: feelings2.
+  feelings2_002: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika usamljenost, iz usamljenosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika usamljenost, iz usamljenosti.',
+  },
+  feelings2_004: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika zahvalnost, iz zahvalnosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika zahvalnost, iz zahvalnosti.',
+  },
+  feelings2_010: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika lenjost, iz lenjosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika lenjost, iz lenjosti.',
+  },
+  feelings2_011: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika radoznalost, iz radoznalosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika radoznalost, iz radoznalosti.',
+  },
+  feelings2_012: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika upornost, bez upornosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika upornost, bez upornosti.',
+  },
+  feelings2_013: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika skromnost, bez skromnosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika skromnost, bez skromnosti.',
+  },
+  feelings2_017: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika ljubaznost, hvala na ljubaznosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika ljubaznost, hvala na ljubaznosti.',
+  },
+  feelings2_019: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika iskrenost, bez iskrenosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika iskrenost, bez iskrenosti.',
+  },
+  nature2_001: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (stvar, noć gibi); ek gelince son a düşer: prostrana visoravan, na visoravni.',
+    noteEn: 'Ends in a consonant but is FEMININE (like stvar and noć); the last a drops before an ending: prostrana visoravan, na visoravni.',
+  },
+  city2_020: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: -ista isimleri hep böyledir (turista, sportista gibi): biciklistu, biciklisti, biciklistom; sıfat eril: brz biciklista.',
+    noteEn: 'Ends in -a but is MASCULINE: nouns in -ista are all like this (turista, sportista): biciklistu, biciklisti, biciklistom; the adjective is masculine: brz biciklista.',
+  },
+  jobsearch_010: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL: -ost ile biten soyut isimler hep dişildir (radost, hrabrost): velika nezaposlenost, stopa nezaposlenosti.',
+    noteEn: 'Ends in a consonant but is FEMININE: abstract nouns in -ost are always feminine (radost, hrabrost): velika nezaposlenost, stopa nezaposlenosti.',
+  },
+  feelings2_015: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (vest, kost gibi -st): čista savest, bez savesti. İnstrumental savešću (st + j → šć).',
+    noteEn: 'Ends in a consonant but is FEMININE (like vest and kost, in -st): čista savest, bez savesti. The instrumental is savešću (st + j → šć).',
+  },
+  feelings2_020: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: -ista isimleri hep böyledir (turista, sportista gibi): optimistu, optimisti, optimistom; sıfat eril: veliki optimista.',
+    noteEn: 'Ends in -a but is MASCULINE: nouns in -ista are all like this (turista, sportista): optimistu, optimisti, optimistom; the adjective is masculine: veliki optimista.',
+  },
+  feelings2_021: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: -ista isimleri hep böyledir (optimista, turista gibi): pesimistu, pesimisti, pesimistom; sıfat eril: veliki pesimista.',
+    noteEn: 'Ends in -a but is MASCULINE: nouns in -ista are all like this (optimista, turista): pesimistu, pesimisti, pesimistom; the adjective is masculine: veliki pesimista.',
+  },
+  // 3 Aralık (family2)
+  family2_007: {
+    gender: 'm',
+    noteTr: '-a ile bitmesine rağmen ERİL: deda gibi bir erkeği anlatır. -a isimler gibi çekilir: pradedu, pradede, pradedom; sıfat eril: moj pokojni pradeda.',
+    noteEn: 'Ends in -a but is MASCULINE: like deda, it refers to a man. It declines like -a nouns: pradedu, pradede, pradedom; the adjective is masculine: moj pokojni pradeda.',
+  },
+  family2_025: {
+    gender: 'f',
+    noteTr: 'Ünsüzle bitmesine rağmen DİŞİL (noć, stvar gibi): iznenadna smrt, posle smrti. İnstrumental smrću (t + j → ć).',
+    noteEn: 'Ends in a consonant but is FEMININE (like noć and stvar): iznenadna smrt, posle smrti. The instrumental is smrću (t + j → ć).',
+  },
 };
 
 /** Canlı eril isimler: akuzatifte -a alırlar (brat → brata). Dişil ve nötr canlılar kurala göre çekilir. */
@@ -556,6 +698,20 @@ const ANIMATE_IDS = new Set([
   ...['017', '034'].map((n) => `health2_${n}`),
   // 30 Kasım: vodič, recepcioner, planinar: Pitam vodiča, Zovem recepcionera. turista -a ile eril, akuzatifi kuraldan (turistu).
   ...['002', '003', '021'].map((n) => `travel2_${n}`),
+  // 3 Aralık: ljubimac (evcil hayvan) canlı: Imam ljubimca. pripravnik canlı: Firma traži pripravnika.
+  'chores_013',
+  'jobsearch_005',
+  // notar, državljanin, carinik: Idem kod notara, Pitam carinika.
+  ...['005', '012', '014'].map((n) => `officialdom_${n}`),
+  // gradonačelnik: Pitam gradonačelnika. biciklista -a ile eril, akuzatifi kuraldan (biciklistu).
+  'city2_014',
+  // 3 Aralık (hobbies): protivnik, pobednik, kolekcionar, golub, član: Pobedio sam protivnika, Vidim goluba.
+  ...['005', '007', '020', '022', '026'].map((n) => `hobbies_${n}`),
+  // 3 Aralık (family2): nećak, tast, šurak, dever, polubrat, očuh, dečak, blizanac, starac: Vidim nećaka, Zovem tasta.
+  // pradeda -a ile eril (deda gibi), akuzatifi kuraldan (pradedu).
+  ...['004', '008', '010', '012', '014', '016', '020', '022', '023'].map((n) => `family2_${n}`),
+  // 3 Aralık (home2): električar, vodoinstalater, moler, stolar, keramičar: Zovemo električara.
+  ...['009', '010', '016', '017', '018'].map((n) => `home2_${n}`),
 ]);
 
 /**
@@ -567,6 +723,9 @@ const ACCUSATIVE_OVERRIDES: Record<string, string> = {
   family_004: 'roditelje',
   restaurant_011: 'vegetarijanca', // kayan a: vegetarijan-a-c → vegetarijanc-a
   jobs_004: 'prodavca', // kayan a
+  chores_013: 'ljubimca', // canlı + kayan a: ljubim-a-c → ljubimc-a (3 Aralık)
+  family2_022: 'blizanca', // canlı + kayan a (3 Aralık)
+  family2_023: 'starca', // canlı + kayan a (3 Aralık)
   jobs_011: 'glumca', // kayan a
   jobs_014: 'policajca', // kayan a
   animals_023: 'tigra', // kayan a + canlı: tigar → tigra
@@ -713,6 +872,12 @@ const LOCATIVE_OVERRIDES: Record<string, string> = {
   health2_007: 'ožiljku', // kayan a: ožiljak → ožiljka
   travel2_026: 'boravku', // kayan a: boravak → boravka (30 Kasım)
   travel2_027: 'turizmu', // kayan a: turizam → turizma
+  officialdom_011: 'katastru', // kayan a: katastar → katastra (3 Aralık)
+  city2_021: 'tornju', // kayan a: toranj → tornja (3 Aralık)
+  nature2_012: 'šljunku', // kayan a: šljunak → šljunka (3 Aralık)
+  home2_003: 'valjku', // kayan a: valjak → valjka (3 Aralık)
+  food3_003: 'podvarku', // kayan a: podvarak → podvarka (3 Aralık)
+  nature2_001: 'visoravni', // dişil ünsüz + kayan a: visoravan → visoravni (*visoravani)
   body2_010: 'potiljku', // kayan a: potiljak → potiljka (2 Aralık)
   body2_012: 'laktu', // kayan a: lakat → lakta
   body2_016: 'noktu', // kayan a: nokat → nokta
@@ -815,6 +980,12 @@ const GENITIVE_OVERRIDES: Record<string, string> = {
   health2_007: 'ožiljka', // kayan a: bez ožiljka
   travel2_026: 'boravka', // kayan a (30 Kasım): tokom boravka
   travel2_027: 'turizma', // kayan a: razvoj turizma
+  officialdom_011: 'katastra', // kayan a (3 Aralık): izvod iz katastra
+  city2_021: 'tornja', // kayan a: sa tornja
+  nature2_012: 'šljunka', // kayan a: od šljunka
+  home2_003: 'valjka', // kayan a: bez valjka (3 Aralık)
+  food3_003: 'podvarka', // kayan a: od podvarka (3 Aralık)
+  nature2_001: 'visoravni', // dişil ünsüz + kayan a: sa visoravni
   body2_010: 'potiljka', // kayan a (2 Aralık): udarac u predelu potiljka
   body2_012: 'lakta', // kayan a: bol od lakta
   body2_016: 'nokta', // kayan a: bez nokta
@@ -926,12 +1097,20 @@ const INSTRUMENTAL_OVERRIDES: Record<string, string> = {
   health2_025: 'košću', // tek heceli dişil: -ju, st + j → šć (vest → vešću gibi)
   travel2_026: 'boravkom', // kayan a (30 Kasım)
   travel2_027: 'turizmom', // kayan a
+  officialdom_011: 'katastrom', // kayan a (3 Aralık)
+  city2_021: 'tornjem', // kayan a, nj yumuşak: -em
+  nature2_012: 'šljunkom', // kayan a
+  home2_003: 'valjkom', // kayan a: farbam valjkom (3 Aralık)
+  food3_003: 'podvarkom', // kayan a: ćurka sa podvarkom (3 Aralık)
+  nature2_001: 'visoravni', // dişil ünsüz + kayan a (çok heceli dişil: -i)
   body2_010: 'potiljkom', // kayan a (2 Aralık)
   body2_012: 'laktom', // kayan a
   body2_016: 'noktom', // kayan a
   body2_019: 'pupkom', // kayan a
   body2_025: 'mozgom', // kayan a + k → g
   body2_027: 'grudima', // çoğul-only dişil: -ima (stvarima gibi)
+  feelings2_015: 'savešću', // iki heceli -st dişil: -ju, st + j → šć (vest → vešću, kost → košću gibi; 3 Aralık)
+  family2_025: 'smrću', // tek heceli dişil ünsüz: -ju, t + j → ć (3 Aralık)
 };
 
 /** D1 (26 Kasım): errands ve feelings kategorilerine sonradan eklenen isimler. */
@@ -963,6 +1142,16 @@ function isNoun(wordId: string, category: string): boolean {
     NOUN_IDS_IN_HEALTH2.has(wordId) ||
     NOUN_IDS_IN_TRAVEL2.has(wordId) ||
     NOUN_IDS_IN_BODY2.has(wordId) ||
+    NOUN_IDS_IN_FEELINGS2.has(wordId) ||
+    NOUN_IDS_IN_CHORES.has(wordId) ||
+    NOUN_IDS_IN_JOBSEARCH.has(wordId) ||
+    NOUN_IDS_IN_OFFICIALDOM.has(wordId) ||
+    NOUN_IDS_IN_CITY2.has(wordId) ||
+    NOUN_IDS_IN_NATURE2.has(wordId) ||
+    NOUN_IDS_IN_HOBBIES.has(wordId) ||
+    NOUN_IDS_IN_FAMILY2.has(wordId) ||
+    NOUN_IDS_IN_HOME2.has(wordId) ||
+    NOUN_IDS_IN_FOOD3.has(wordId) ||
     NOUN_IDS_D1.has(wordId)
   );
 }

@@ -64,26 +64,18 @@ describe('canlar', () => {
   });
 });
 
-describe('heartsStatus — can alt sayfasının durumu', () => {
-  const NOW = 1_000_000_000;
-  // Elle: (can, sonraki can anı, sınırsız) → beklenen durum.
+describe('can satırının durumu', () => {
+  const NOW = 1_000_000;
+  // Elle: (can, sonraki can anı, sınırsız) → durum.
   it.each([
-    ['Premium sayıya bakmaz', 0, NOW + 60_000, true, { kind: 'unlimited' }],
-    ['can tam', 5, null, false, { kind: 'full' }],
-    ['can tam, eski dolum anı kalmış', 5, NOW + 60_000, false, { kind: 'full' }],
-    ['eksik ama dolum anı bilinmiyor', 3, null, false, { kind: 'full' }],
-    ['eksik, 90 dakika kaldı', 3, NOW + 90 * 60_000, false, { kind: 'refilling', msLeft: 90 * 60_000 }],
-    ['sıfır can, 4 saat kaldı', 0, NOW + 4 * 3_600_000, false, { kind: 'refilling', msLeft: 4 * 3_600_000 }],
-    ['dolum anı geçmiş: eksi değil 0', 4, NOW - 5_000, false, { kind: 'refilling', msLeft: 0 }],
+    ['Pro, can 0 da olsa sınırsız', 0, NOW + 5000, true, { kind: 'unlimited' }],
+    ['5 can dolu', 5, null, false, { kind: 'full' }],
+    ['5 can, eski bir dolum anı kalmış: yine dolu', 5, NOW + 5000, false, { kind: 'full' }],
+    ['3 can, dolum anı bilinmiyor: dolu gösterilir', 3, null, false, { kind: 'full' }],
+    ['3 can, 5 sn kaldı', 3, NOW + 5000, false, { kind: 'refill', remainingMs: 5000 }],
+    ['0 can, 4 saat kaldı', 0, NOW + 4 * 60 * 60 * 1000, false, { kind: 'refill', remainingMs: 4 * 60 * 60 * 1000 }],
+    ['4 can, dolum anı geçmiş: 0', 4, NOW - 10, false, { kind: 'refill', remainingMs: 0 }],
   ] as const)('%s', (_label, hearts, nextHeartAt, unlimited, expected) => {
     expect(heartsStatus(hearts, nextHeartAt, NOW, unlimited)).toEqual(expected);
-  });
-});
-
-describe('Dersler üst çubuğu — can kuralı metni', () => {
-  it('dolum süresi sabitten gelir, iki dilde', () => {
-    const hours = HEART_REFILL_MS / 3_600_000;
-    expect(getMessages('tr').units.heartsRule(hours)).toContain('4 saatte bir');
-    expect(getMessages('en').units.heartsRule(hours)).toContain('every 4 hours');
   });
 });
