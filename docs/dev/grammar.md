@@ -621,3 +621,11 @@ Hâl modülleri yalnızca ismi çekiyordu; sahibin isteğiyle her hâl ekranın�
 - **Fiiller.** İkisi de düzenli -i: punim, pune; zasladim, zaslade; geçmiş punio, zasladio; gelecek puniću, zasladiću. puniti neyi neyle: akuzatif + instrumental (puni paprike mesom).
 - **Sıfatlar.** mastan düzensiz: kayan a düşünce st + n → sn (masna, masno; çoğul masni; radostan → radosna gibi ADJECTIVE_EXCEPTIONS'ta). dimljen, začinjen -en düz. İsim listeleri yalnızca dişil / nötr: malzeme sıfatları gibi, eril isimle doğal biçim belirli -i (dimljeni sir, masni sir), sorunun beklediği belirsiz eril yapay kalır. dimljena slanina / riba, dimljeno meso; masno meso, masna slanina / kobasica; začinjeno meso, začinjena kobasica.
 - **Tartışmalı (sahibe):** kulen ve urnebes yemek adı olarak bırakıldı, açıklama parantezde (acılı sucuk / peynir ezmesi). "Srpska salata" Türkçeye "Sırp salatası" (domates, salatalık, soğan; çoban salatasına yakın). Diyaloglarda "mama", "to", "nemamo", "izvoli" henüz öğretilmediği için majka, ovo, ne, izvolite kullanıldı.
+
+## Karşılaştırma ve üstünlük (76. ünite, 8 Aralık)
+
+Kural `utils/comparison.ts`: dişil gövde + -iji (hladna → hladniji); 34 düzensiz wordId ile `comparisonData.ts`'te (3 başka kökten, 3 -ši, 28 -ji). Ekran, konu testi, konu sınavı ve karışık quiz aynı kuraldan; cümleler elle.
+
+- İki doğru biçimi olan sıfatlar soruda yok: loš (gori / lošiji), strog (stroži / strožiji), ljut (ljući / ljutiji). Gori ve najgori yalnızca kelime olarak öğretilir.
+- Karşılaştırma cümlesinde hep od / nego var, üstünlükte hep küme (na svetu, u razredu): öteki derece şıkta doğru olmasın.
+- Karşılaştırma kelimeleri (`comparative` etiketi) `ADJECTIVES`'e yazılmaz: sıfat uyumu havuzunu şişirirdi. Sözlük araması dişil ve nötr biçimi `agreeComparative` ile bulur (nötr hep -e: šire).

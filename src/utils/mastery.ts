@@ -171,6 +171,7 @@ const TITLE_KEY: Record<TopicExamRoute, keyof Messages['nav']> = {
   Pronouns: 'pronouns',
   Numbers: 'numbers',
   Alphabet: 'alphabet',
+  Comparison: 'comparison',
 };
 
 export function topicTitle(t: Messages, route: TopicExamRoute): string {

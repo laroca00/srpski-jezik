@@ -138,6 +138,7 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
     case 'count':
     case 'negation':
     case 'plural':
+    case 'comparison':
     case 'adjective':
       return (
         <View style={styles.prompt}>
@@ -145,6 +146,8 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
             {question.hideCase
               ? VERB_TYPES.has(question.type)
                 ? copy.verbBlind
+                : question.type === 'comparison'
+                  ? copy.comparisonBlind
                 : question.type === 'adjective'
                   ? copy.adjectiveBlind
                   : question.type === 'pronoun'
@@ -172,6 +175,8 @@ function ChoicePrompt({ question, answer, locked }: { question: QuizQuestion; an
                   ? copy.count
                 : question.type === 'negation'
                   ? copy.negation
+                : question.type === 'comparison'
+                  ? copy.comparison
                 : question.type === 'plural'
                   ? copy.plural
                 : question.type === 'adjective'

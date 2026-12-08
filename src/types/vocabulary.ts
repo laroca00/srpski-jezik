@@ -71,7 +71,8 @@ export type VocabularyCategoryId =
   | 'hobbies'
   | 'family2'
   | 'home2'
-  | 'food3';
+  | 'food3'
+  | 'comparison';
 
 /**
  * CEFR seviyesi. A2 bloğu (27 Kasım) 48. üniteden başlar; 34-47. üniteler

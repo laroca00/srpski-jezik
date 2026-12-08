@@ -379,6 +379,17 @@ const TRUTH: Record<string, [m: string, f: string, n: string]> = {
   food3_023: ['dimljen', 'dimljena', 'dimljeno'],
   food3_024: ['mastan', 'masna', 'masno'],
   food3_025: ['začinjen', 'začinjena', 'začinjeno'],
+  // 8 Aralık: comparison (elle).
+  comparison_051: ['dalek', 'daleka', 'daleko'],
+  comparison_052: ['blizak', 'bliska', 'blisko'],
+  comparison_053: ['redak', 'retka', 'retko'],
+  comparison_054: ['čest', 'česta', 'često'],
+  comparison_055: ['gust', 'gusta', 'gusto'],
+  comparison_056: ['drag', 'draga', 'drago'],
+  comparison_057: ['strog', 'stroga', 'strogo'],
+  comparison_058: ['krupan', 'krupna', 'krupno'],
+  comparison_059: ['sitan', 'sitna', 'sitno'],
+  comparison_060: ['gladak', 'glatka', 'glatko'],
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -402,6 +413,9 @@ describe('sıfat uyumu', () => {
         'celebrations_041', // svečan → svečana
         'chores_032', // izgužvan → izgužvana (3 Aralık)
         'chores_033', // ispeglan → ispeglana
+        'comparison_052', // blizak → bliska (8 Aralık)
+        'comparison_053', // redak → retka
+        'comparison_060', // gladak → glatka
         'cooking_039', // kuvan → kuvana
         'descriptions_004', // prostran → prostrana
         'descriptions_037', // odrastao → odrasla
