@@ -29,6 +29,7 @@ const ROUTE_UNIT: Record<string, number> = {
   PluralCases: 35,
   AdjectivePlural: 36,
   CaseAgreement: 43,
+  Comparison: 76,
 };
 
 // Soru tipi → konusu (kelime tabanlı dilbilgisi tipleri).
@@ -83,8 +84,8 @@ describe('ünite sınavı, her ünite × iki dil × 6 üretim', () => {
     expect(exams.filter((exam) => exam.questions.length !== 15).map((exam) => `${exam.unitId}: ${exam.questions.length}`)).toEqual([]);
   });
 
-  it('bugün 75 ünitenin hepsinde tekrar dersi var; tekrarsız ünitede sınav yok', () => {
-    expect(UNIT_EXAM_UNITS.length).toBe(75);
+  it('bugün 76 ünitenin hepsinde tekrar dersi var; tekrarsız ünitede sınav yok', () => {
+    expect(UNIT_EXAM_UNITS.length).toBe(76);
     const [first] = UNITS;
     expect(hasUnitExam({ ...first, lessons: first.lessons.filter((lesson) => lesson.kind !== 'review') })).toBe(false);
     expect(generateUnitExam('u999', 'tr')).toEqual([]);

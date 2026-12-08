@@ -63,6 +63,8 @@ export function TypeExercise({ question, answer, onChange, locked, onSubmit, cor
         : // Çoğul sınavında (Ö4) "Vidim ___." kalıbına tekil "sto" da uyardı: yönerge çoğulu söyler.
           question.type === 'plural'
           ? t.exercise.pluralTyping
+          : question.type === 'comparison'
+            ? t.exercise.comparisonTyping
           : question.type === 'adjective'
             ? t.exercise.adjectiveTyping
             : question.type === 'gender'

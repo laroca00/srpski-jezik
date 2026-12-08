@@ -844,6 +844,18 @@ export const CATEGORIES: VocabularyCategory[] = [
     description_tr: 'Mısır ekmeği, fırında kuru fasulye, lahana turşulu fırın yemeği, dana eti, mısır lapası, pide ekmeği, şiş kebap, dolma yapmak, Karađorđe şnitzeli, biber dolması; urnebes, turşu, pastırma, kulen, kurutulmuş jambon, tütsülenmiş, yağlı, baharatlı, Sırp salatası, lahana turşusu; berliner, tulumba, baklava, vanilyalı kurabiye, kremalı milföy, erik ezmesi, komposto, erik rakısı, tatlandırmak, sıcak şarap',
     description_en: 'Cornbread, baked beans, sauerkraut bake, veal, polenta, flatbread, skewers, stuffing, Karađorđe schnitzel, stuffed peppers; urnebes, pickles, bacon, kulen, prosciutto, smoked, fatty, seasoned, Serbian salad, sauerkraut; doughnuts, tulumbas, baklava, vanilla cookies, cream slices, plum butter, compote, plum brandy, sweetening, mulled wine',
   },
+  {
+    // 8 Aralık (sahibin isteği): karşılaştırma ve üstünlük; stariji / mlađi family2'de, bolje / češće / najviše degree'de zaten var.
+    id: 'comparison',
+    name_sr: 'Poređenje',
+    name_tr: 'Karşılaştırma',
+    name_en: 'Comparison',
+    icon: 'podium-outline',
+    color: '#4A5A78',
+    wordCount: 80,
+    description_tr: 'Daha iyi, daha kötü, daha büyük, daha küçük; ölçüler; daha hızlı, daha kolay, daha güzel; daha yeni, daha ucuz, daha ilginç; daha akıllı, daha mutlu; yeni sıfatlar; en güzel, en pahalı, en ünlü; daha hızlı, daha yakına, bir an önce',
+    description_en: 'Better, worse, bigger, smaller; measurements; faster, easier, more beautiful; newer, cheaper, more interesting; smarter, happier; new adjectives; the most beautiful, the most expensive, the most famous; faster, closer, as soon as possible',
+  },
 ];
 
 export const getCategoryById = (id: string): VocabularyCategory | undefined =>

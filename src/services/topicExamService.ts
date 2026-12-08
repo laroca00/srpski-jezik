@@ -6,6 +6,7 @@ import { skillDrillPlan, SKILL_DRILL_LENGTH, type ExamAttempt } from '@utils/mas
 import { getDatabase, toDate } from './databaseService';
 import {
   alphabetExam,
+  isComparisonLinkQuestion,
   buildGenderQuestion,
   buildVerbTransform,
   isPronounOrderQuestion,
@@ -61,7 +62,13 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage, 
           ? (question) => !isPronounOrderQuestion(question)
           : undefined,
     // Gelecekte yanlış cümle yanlış yardımcı fiille kurulur (ću, ćeš…); şimdiki zaman şıkkı doğru bir cümle verirdi.
-    spotForms: route === 'Future' ? (question) => question.options.filter((option) => option.startsWith('ć')) : undefined,
+    // Üstünlükte yalnız naj- içeren yanlış biçimler: karşılaştırma biçimi bazı cümlelerde söylenebilir.
+    spotForms:
+      route === 'Future'
+        ? (question) => question.options.filter((option) => option.startsWith('ć'))
+        : route === 'Comparison'
+          ? (question) => (question.correctAnswer.startsWith('naj') ? question.options.filter((option) => option.startsWith('naj')) : question.options)
+          : undefined,
     keyOf: topicExamKeyOf(route),
     // Soru kalıbını yazdırmak iki doğru verir (Govorite li / Da li govorite); yalnız olumsuz biçim yazılır.
     // Zamirde kısa kalıp yazdırılmaz: "Volim tebe" de doğru (pronounTypeable).
@@ -70,7 +77,9 @@ export function generateTopicExam(route: TopicExamRoute, language: AppLanguage, 
         ? (question) => negationExamKind(question) === 'negative'
         : route === 'Pronouns'
           ? pronounTypeable
-          : undefined,
+          : route === 'Comparison'
+            ? (question) => !isComparisonLinkQuestion(question)
+            : undefined,
     // Cinsiyette tanıma konunun adını sorar: eril / dişil / nötr.
     toRecognition: route === 'Gender' ? (question) => buildGenderQuestion(question.word, t) : undefined,
     // Zamirde sıra kalıbının üretimi öznesiz cümle kurmadır: "Daješ li mi ga?" (Ö5).

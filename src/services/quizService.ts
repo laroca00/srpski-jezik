@@ -27,6 +27,14 @@ import {
 import { adjectivePhrase } from '@utils/adjective';
 import { GENDER_PRONOUN } from '@utils/gender';
 import { solveAdjectivePlural } from '@utils/adjectivePlural';
+import { comparisonBaseId, solveComparison } from '@utils/comparison';
+import {
+  COMPARISON_ITEMS,
+  COMPARISON_LINK_ITEMS,
+  COMPARISON_LINK_OPTIONS,
+  type ComparisonItem,
+  type ComparisonLinkItem,
+} from '@data/comparisonData';
 import { solveAgreement } from '@utils/caseAgreement';
 import { AGREEMENT_ITEMS, type AgreementCase, type AgreementItem } from '@data/caseAgreementData';
 import { INITIAL_VOCABULARY } from '@data/initialData';
@@ -1428,6 +1436,69 @@ function adjectivePluralQuestions(t: Messages): QuizQuestion[] {
 }
 
 /**
+ * Karşılaştırma sorusu: "Ova kafa je ___ od one." → bolja, "Ovo je ___ plaža na svetu." → najlepša.
+ * Cümle elle (comparisonData), biçim kuraldan; pill'de yalın sıfat görünür.
+ */
+export function buildComparisonQuestion(item: ComparisonItem, t: Messages): QuizQuestion | null {
+  const solved = solveComparison(item);
+  if (!solved || solved.distractors.length < 2) return null;
+  const copy = t.grammar.comparison;
+  const base = solved.adjective.forms.m;
+  const { comparative } = solved.adjective;
+  const formation = comparative.endsWith('iji') ? copy.regular(base, comparative) : copy.irregular(base, comparative);
+  return {
+    id: nextQuestionId('cmp'),
+    type: 'comparison',
+    word: solved.adjective.word,
+    options: shuffle([solved.answer, ...shuffle(solved.distractors).slice(0, 3)]),
+    correctAnswer: solved.answer,
+    contextSentence: item.sentence,
+    explanation: `${formation} ${item.degree === 'superlative' ? copy.superlative(comparative, `naj${comparative}`) : copy.agreement}`,
+  };
+}
+
+/** "Voz je brži ___ autobusa." → od; "Danas je toplije ___ juče." → nego. */
+function buildComparisonLinkQuestion(item: ComparisonLinkItem, t: Messages): QuizQuestion | null {
+  const word = INITIAL_VOCABULARY.find((entry) => entry.id === item.adjectiveId);
+  if (!word) return null;
+  return {
+    id: nextQuestionId('cmplink'),
+    type: 'comparison',
+    word,
+    options: shuffle([...COMPARISON_LINK_OPTIONS]),
+    correctAnswer: item.answer,
+    contextSentence: item.sentence,
+    explanation: t.grammar.comparison[item.answer],
+  };
+}
+
+export const isComparisonLinkQuestion = (question: QuizQuestion): boolean =>
+  (COMPARISON_LINK_OPTIONS as readonly string[]).includes(question.correctAnswer);
+
+function comparisonPool(t: Messages): QuizQuestion[] {
+  return shuffle([
+    ...COMPARISON_ITEMS.map((item) => buildComparisonQuestion(item, t)),
+    ...COMPARISON_LINK_ITEMS.map((item) => buildComparisonLinkQuestion(item, t)),
+  ]).filter((question): question is QuizQuestion => question !== null);
+}
+
+/** Konu testinde dağılım (toplam GRAMMAR_QUIZ_LENGTH): karşılaştırma, üstünlük, od / nego. */
+export const COMPARISON_QUIZ_MIX = { comparative: 6, superlative: 4, link: 2 } as const;
+
+function comparisonQuestions(t: Messages): QuizQuestion[] {
+  const used = new Set<string>();
+  const left: Record<keyof typeof COMPARISON_QUIZ_MIX, number> = { ...COMPARISON_QUIZ_MIX };
+  return comparisonPool(t).filter((question) => {
+    const kind = isComparisonLinkQuestion(question) ? 'link' : question.correctAnswer.startsWith('naj') ? 'superlative' : 'comparative';
+    // Aynı sıfat bir testte iki kez sorulmaz; od / nego sorusu sıfatın biçimini sormadığı için sayılmaz.
+    if (left[kind] <= 0 || (kind !== 'link' && used.has(question.word.id))) return false;
+    left[kind] -= 1;
+    if (kind !== 'link') used.add(question.word.id);
+    return true;
+  });
+}
+
+/**
  * Hâllerde sıfat + isim sorusu: "Živim u ___. (nov stan)" → novom stanu.
  * İsim öteki modüllerin kuralından, niteleyen sıfat kuralından ya da elle
  * yazılmış zamir tablosundan; öbek ve kalıp elle (caseAgreementData).
@@ -1757,13 +1828,14 @@ export function buildQuizOptions(
  * kurulur (kalıpta o isim / fiil varsa); zamir kelimeden bağımsızdır, bir kelimenin
  * yerini alır. Konu, dersi havuzun en geç dersinden önce geldiyse açılır.
  */
-export type ExtraGrammarType = 'pronoun' | 'count' | 'negation' | 'case_agreement';
+export type ExtraGrammarType = 'pronoun' | 'count' | 'negation' | 'case_agreement' | 'comparison';
 
 export const EXTRA_GRAMMAR_ROUTE: Record<ExtraGrammarType, GrammarRoute> = {
   pronoun: 'Pronouns',
   count: 'Numbers',
   negation: 'Negation',
   case_agreement: 'CaseAgreement',
+  comparison: 'Comparison',
 };
 
 function buildMixedPronounQuestion(t: Messages): QuizQuestion | null {
@@ -1799,11 +1871,23 @@ function buildMixedAgreementQuestion(word: VocabularyItem, t: Messages): QuizQue
   return null;
 }
 
+/** Havuzdaki kelime yalın sıfat (dobar) ya da karşılaştırma biçimi (bolji) olabilir. */
+function comparisonItemsFor(word: VocabularyItem): ComparisonItem[] {
+  const id = comparisonBaseId(word) ?? word.id;
+  return COMPARISON_ITEMS.filter((item) => item.adjectiveId === id);
+}
+
+function buildMixedComparisonQuestion(word: VocabularyItem, t: Messages): QuizQuestion | null {
+  const [item] = shuffle(comparisonItemsFor(word));
+  return item ? buildComparisonQuestion(item, t) : null;
+}
+
 const EXTRA_GRAMMAR_BUILDERS: Record<ExtraGrammarType, (word: VocabularyItem, t: Messages) => QuizQuestion | null> = {
   pronoun: (_word, t) => buildMixedPronounQuestion(t),
   count: buildMixedCountQuestion,
   negation: buildMixedNegationQuestion,
   case_agreement: buildMixedAgreementQuestion,
+  comparison: buildMixedComparisonQuestion,
 };
 
 /** Havuzda öğretilmiş ve kurulabilen ek konular (zamir her havuzda kurulur). */
@@ -1815,6 +1899,7 @@ export function extraGrammarTypes(words: VocabularyItem[]): ExtraGrammarType[] {
     count: (word) => COUNT_FRAMES.some((frame) => frame.ids.includes(word.id)),
     negation: (word) => hasConjugation(word.id) || NEGATION_FRAMES.some((frame) => frame.verbId === word.id),
     case_agreement: (word) => AGREEMENT_ITEMS.some((item) => item.nounId === word.id),
+    comparison: (word) => comparisonItemsFor(word).length > 0,
   };
   return (Object.keys(EXTRA_GRAMMAR_ROUTE) as ExtraGrammarType[]).filter(
     (type) => taught.has(EXTRA_GRAMMAR_ROUTE[type]) && words.some(fits[type]),
@@ -2093,6 +2178,7 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
     Pronouns: () => null,
     Numbers: () => null,
     Alphabet: () => null,
+    Comparison: () => null,
   };
   if (isVerbExamRoute(route)) return verbExamPool(route, t);
   if (route === 'Plural' || route === 'PluralCases') return pluralExamPool(route === 'Plural' ? PLURAL_FRAMES : PLURAL_OBLIQUE_FRAMES, t);
@@ -2102,6 +2188,7 @@ export function topicExamPool(route: TopicExamRoute, t: Messages): QuizQuestion[
       .map((item) => buildAdjectivePluralQuestion(item, t))
       .filter((question): question is QuizQuestion => question !== null);
   }
+  if (route === 'Comparison') return comparisonPool(t);
   if (route === 'Negation') return negationExamPool(t);
   if (route === 'Pronouns') return pronounExamPool(t);
   if (route === 'Numbers') return countExamPool(t);
@@ -2571,6 +2658,9 @@ export function generateGrammarQuiz(route: GrammarRoute, options: QuizGeneration
       break;
     case 'AdjectivePlural':
       questions = adjectivePluralQuestions(t);
+      break;
+    case 'Comparison':
+      questions = comparisonQuestions(t);
       break;
     case 'CaseAgreement':
       questions = caseAgreementQuestions(t);

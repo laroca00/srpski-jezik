@@ -29,6 +29,7 @@ const EXPECTED: Record<TopicExamRoute, MistakeTopic> = {
   Pronouns: 'pronoun',
   Numbers: 'count',
   Alphabet: 'alphabet',
+  Comparison: 'comparison',
 };
 
 const wrongRecord = (question: QuizQuestion): QuizAnswerRecord => ({

@@ -6225,6 +6225,150 @@ const LESSON_INTROS: Record<string, LessonIntro> = {
       { ...ANA, serbian: 'Ne, kuvano vino. Hladno je!', turkish: 'Hayır, sıcak şarap. Hava soğuk!', english: 'No, mulled wine. It\'s cold!' },
     ],
   },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l1: {
+    introTr:
+      'Bu dört sıfatın "daha" biçimi başka kökten gelir: dobar → bolji, veliki → veći, mali → manji, loš → gori. "En" için başına naj- eklenir ve bitişik yazılır: najbolji, najveći. Hepsi isme uyar: bolji hotel, bolja kafa, bolje vino.',
+    introEn:
+      'These four adjectives take their comparative from another root: dobar → bolji, veliki → veći, mali → manji, loš → gori. For "most" add naj- in front, as one word: najbolji, najveći. They all agree with the noun: bolji hotel, bolja kafa, bolje vino.',
+    examples: [
+      { serbian: 'Kuća je veća od stana.', turkish: 'Ev daireden daha büyük.', english: 'The house is bigger than the flat.' },
+      { serbian: 'Beograd je najveći grad.', turkish: 'Belgrad en büyük şehir.', english: 'Belgrade is the biggest city.' },
+      { serbian: 'Čaj je bolji od kafe.', turkish: 'Çay kahveden daha iyi.', english: 'Tea is better than coffee.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, ti si najbolja prijateljica!', turkish: 'Ana, sen en iyi arkadaşsın!', english: 'Ana, you are the best friend!' },
+      { ...ANA, serbian: 'Hvala! Da li je stan veći?', turkish: 'Teşekkürler! Daire daha mı büyük?', english: 'Thanks! Is the flat bigger?' },
+      { ...MARKO, serbian: 'Da. Veći je i bolji.', turkish: 'Evet. Daha büyük ve daha iyi.', english: 'Yes. It is bigger and better.' },
+      { ...ANA, serbian: 'A ja imam najmanji stan u gradu!', turkish: 'Benim ise şehrin en küçük dairesi var!', english: 'And I have the smallest flat in the city!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l2: {
+    introTr:
+      'Ölçü sıfatları kısa -ji ekini alır ve son hece düşer: visok → viši, kratak → kraći, širok → širi. Karşılaştırdığın şeyi od + genitif ile söylersin: viši od brata.',
+    introEn:
+      'Measurement adjectives take the short -ji and lose their last syllable: visok → viši, kratak → kraći, širok → širi. What you compare with comes after od + genitive: viši od brata.',
+    examples: [
+      { serbian: 'Marko je viši od brata.', turkish: 'Marko kardeşinden daha uzun boylu.', english: 'Marko is taller than his brother.' },
+      { serbian: 'Ulica je uža od bulevara.', turkish: 'Sokak bulvardan daha dar.', english: 'The street is narrower than the boulevard.' },
+      { serbian: 'More je dublje od reke.', turkish: 'Deniz nehirden daha derin.', english: 'The sea is deeper than the river.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Tražim kaput. Imate li duži?', turkish: 'Palto arıyorum. Daha uzunu var mı?', english: 'I am looking for a coat. Do you have a longer one?' },
+      { ...ANA, serbian: 'Ne. Imamo kraći.', turkish: 'Hayır. Daha kısası var.', english: 'No. We have a shorter one.' },
+      { ...MARKO, serbian: 'A džemper? Imate li deblji?', turkish: 'Ya kazak? Daha kalını var mı?', english: 'And a sweater? Do you have a thicker one?' },
+      { ...ANA, serbian: 'Da. Izvolite, deblji je i duži.', turkish: 'Evet. Buyurun, daha kalın ve daha uzun.', english: 'Yes. Here you are, it is thicker and longer.' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l3: {
+    introTr:
+      'Yalnızca üç sıfat -ši alır: lep → lepši, lak → lakši, mek → mekši. Ötekilerde son ünsüz yumuşar: jak → jači, tih → tiši, sladak → slađi, skup → skuplji.',
+    introEn:
+      'Only three adjectives take -ši: lep → lepši, lak → lakši, mek → mekši. In the others the last consonant softens: jak → jači, tih → tiši, sladak → slađi, skup → skuplji.',
+    examples: [
+      { serbian: 'Voz je brži od autobusa.', turkish: 'Tren otobüsten daha hızlı.', english: 'The train is faster than the bus.' },
+      { serbian: 'Banana je slađa od jabuke.', turkish: 'Muz elmadan daha tatlı.', english: 'A banana is sweeter than an apple.' },
+      { serbian: 'Riba je skuplja od mesa.', turkish: 'Balık etten daha pahalı.', english: 'Fish is more expensive than meat.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Autobus ili voz?', turkish: 'Otobüs mü, tren mi?', english: 'Bus or train?' },
+      { ...ANA, serbian: 'Voz. Brži je i tiši.', turkish: 'Tren. Daha hızlı ve daha sessiz.', english: 'The train. It is faster and quieter.' },
+      { ...MARKO, serbian: 'Da, ali je skuplji.', turkish: 'Evet ama daha pahalı.', english: 'Yes, but it is more expensive.' },
+      { ...ANA, serbian: 'Ali put je lepši!', turkish: 'Ama yol daha güzel!', english: 'But the journey is more beautiful!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l4: {
+    introTr:
+      'Uzun sıfatların hemen hepsi -iji alır; gövde dişil biçimden gelir: nova → noviji, hladna → hladniji, topla → topliji. Zaman ya da yer karşılaştırırken od yerine nego kullanılır: toplije nego juče.',
+    introEn:
+      'Almost all longer adjectives take -iji; the stem comes from the feminine: nova → noviji, hladna → hladniji, topla → topliji. When you compare times or places, use nego instead of od: toplije nego juče.',
+    examples: [
+      { serbian: 'Danas je toplije nego juče.', turkish: 'Bugün dünden daha sıcak.', english: 'It is warmer today than yesterday.' },
+      { serbian: 'Knjiga je zanimljivija od filma.', turkish: 'Kitap filmden daha ilginç.', english: 'The book is more interesting than the film.' },
+      { serbian: 'Autobus je jeftiniji od voza.', turkish: 'Otobüs trenden daha ucuz.', english: 'The bus is cheaper than the train.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Hotel ili stan?', turkish: 'Otel mi, daire mi?', english: 'Hotel or flat?' },
+      { ...ANA, serbian: 'Stan. Jeftiniji je od hotela.', turkish: 'Daire. Otelden daha ucuz.', english: 'The flat. It is cheaper than the hotel.' },
+      { ...MARKO, serbian: 'Ali hotel je čistiji i udobniji.', turkish: 'Ama otel daha temiz ve daha rahat.', english: 'But the hotel is cleaner and more comfortable.' },
+      { ...ANA, serbian: 'Da, i hrana je ukusnija!', turkish: 'Evet, yemek de daha lezzetli!', english: 'Yes, and the food is tastier!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l5: {
+    introTr:
+      'İnsanları karşılaştırırken de -iji kullanılır ve biçim kişinin cinsine uyar: Marko je vredniji, Ana je vrednija. "Çok daha" için mnogo eklenir: mnogo pametniji.',
+    introEn:
+      'You use -iji to compare people too, and the form agrees with the person: Marko je vredniji, Ana je vrednija. For "much more" add mnogo: mnogo pametniji.',
+    examples: [
+      { serbian: 'Ana je vrednija od brata.', turkish: 'Ana kardeşinden daha çalışkan.', english: 'Ana is more hardworking than her brother.' },
+      { serbian: 'Čaj je zdraviji od kafe.', turkish: 'Çay kahveden daha sağlıklı.', english: 'Tea is healthier than coffee.' },
+      { serbian: 'Marko je danas srećniji nego juče.', turkish: 'Marko bugün dünden daha mutlu.', english: 'Marko is happier today than yesterday.' },
+    ],
+    dialogue: [
+      { ...ANA, serbian: 'Mačka je pametnija od psa.', turkish: 'Kedi köpekten daha akıllı.', english: 'A cat is smarter than a dog.' },
+      { ...MARKO, serbian: 'Ne, pas je pametniji!', turkish: 'Hayır, köpek daha akıllı!', english: 'No, the dog is smarter!' },
+      { ...ANA, serbian: 'Pas je ljubazniji, ali mačka je pametnija.', turkish: 'Köpek daha nazik ama kedi daha akıllı.', english: 'The dog is kinder, but the cat is smarter.' },
+      { ...MARKO, serbian: 'A ja sam srećniji: imam psa i mačku!', turkish: 'Ben ise daha mutluyum: hem köpeğim hem kedim var!', english: 'And I am happier: I have a dog and a cat!' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l6: {
+    introTr:
+      'Blizak, redak ve gladak düzensizdir: a düşünce ünsüz sertleşir (bliska, retka, glatka). Karşılaştırmaları: dalek → dalji, blizak → bliži, redak → ređi, čest → češći, gust → gušći, drag → draži. Krupan ve sitan kurala uyar: krupniji, sitniji.',
+    introEn:
+      'Blizak, redak and gladak are irregular: when the a drops, the consonant hardens (bliska, retka, glatka). Their comparatives: dalek → dalji, blizak → bliži, redak → ređi, čest → češći, gust → gušći, drag → draži. Krupan and sitan follow the rule: krupniji, sitniji.',
+    examples: [
+      { serbian: 'Kamen je gladak.', turkish: 'Taş pürüzsüz.', english: 'The stone is smooth.' },
+      { serbian: 'Magla je gusta.', turkish: 'Sis yoğun.', english: 'The fog is dense.' },
+      { serbian: 'Profesor je strog.', turkish: 'Profesör katı.', english: 'The professor is strict.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Da li je profesor strog?', turkish: 'Profesör katı mı?', english: 'Is the professor strict?' },
+      { ...ANA, serbian: 'Da, strog je, ali dobar.', turkish: 'Evet, katı ama iyi.', english: 'Yes, strict but good.' },
+      { ...MARKO, serbian: 'Da li je ispit čest?', turkish: 'Sınav sık mı?', english: 'Is the exam frequent?' },
+      { ...ANA, serbian: 'Ne, ispit je redak.', turkish: 'Hayır, sınav seyrek.', english: 'No, the exam is rare.' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l7: {
+    introTr:
+      '"En" demek için karşılaştırma biçiminin başına naj- gelir: lepši → najlepši, skuplji → najskuplji. Naj- hep bitişik yazılır, j ile başlayan sıfatta iki j olur: najjeftiniji. Hangi grubun içinde olduğunu u ya da na ile söylersin: najviši u razredu, najlepši na svetu.',
+    introEn:
+      'To say "the most", put naj- in front of the comparative: lepši → najlepši, skuplji → najskuplji. Naj- is always joined, so an adjective in j- gets two: najjeftiniji. You name the group with u or na: najviši u razredu, najlepši na svetu.',
+    examples: [
+      { serbian: 'Ana je najviša u razredu.', turkish: 'Ana sınıfın en uzun boylusu.', english: 'Ana is the tallest in the class.' },
+      { serbian: 'Beograd je najlepši grad u Srbiji.', turkish: 'Belgrad Sırbistan\'ın en güzel şehri.', english: 'Belgrade is the most beautiful city in Serbia.' },
+      { serbian: 'Voz je najbrži, a autobus je najjeftiniji.', turkish: 'Tren en hızlısı, otobüs ise en ucuzu.', english: 'The train is the fastest and the bus is the cheapest.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Tražim hotel. Da li je ovo najskuplji?', turkish: 'Otel arıyorum. Bu en pahalısı mı?', english: 'I am looking for a hotel. Is that the most expensive one?' },
+      { ...ANA, serbian: 'Da, ali je najlepši u gradu.', turkish: 'Evet ama şehrin en güzeli.', english: 'Yes, but it is the most beautiful in the city.' },
+      { ...MARKO, serbian: 'A najjeftiniji?', turkish: 'Ya en ucuzu?', english: 'And the cheapest?' },
+      { ...ANA, serbian: 'Najjeftiniji je hotel kod reke.', turkish: 'En ucuzu nehrin yanındaki otel.', english: 'The cheapest is the hotel by the river.' },
+    ],
+  },
+  // u76: karşılaştırma ve üstünlük (comparison)
+  u76_l8: {
+    introTr:
+      'Bir işin nasıl yapıldığını söylerken karşılaştırmanın nötr biçimi kullanılır: brzo → brže, lepo → lepše, lako → lakše. Što + karşılaştırma "olabildiğince" demektir: što pre, što brže.',
+    introEn:
+      'To say how something is done, use the neuter form of the comparative: brzo → brže, lepo → lepše, lako → lakše. Što + comparative means "as … as possible": što pre, što brže.',
+    examples: [
+      { serbian: 'Ana peva lepše od brata.', turkish: 'Ana kardeşinden daha güzel şarkı söylüyor.', english: 'Ana sings more beautifully than her brother.' },
+      { serbian: 'Danas radim najmanje.', turkish: 'En az bugün çalışıyorum.', english: 'I work the least today.' },
+      { serbian: 'Voz ide brže od autobusa.', turkish: 'Tren otobüsten daha hızlı gidiyor.', english: 'The train goes faster than the bus.' },
+    ],
+    dialogue: [
+      { ...MARKO, serbian: 'Ana, da li je posao sada lakši?', turkish: 'Ana, iş şimdi daha mı kolay?', english: 'Ana, is the job easier now?' },
+      { ...ANA, serbian: 'Da, mnogo bolje je. Radim brže.', turkish: 'Evet, çok daha iyi. Daha hızlı çalışıyorum.', english: 'Yes, it is much better. I work faster.' },
+      { ...MARKO, serbian: 'A ja učim sporije nego ti.', turkish: 'Ben ise senden daha yavaş öğreniyorum.', english: 'And I learn more slowly than you.' },
+      { ...ANA, serbian: 'Ne, ti učiš lepše i lakše!', turkish: 'Hayır, sen daha güzel ve daha kolay öğreniyorsun!', english: 'No, you learn better and more easily!' },
+    ],
+  },
 };
 
 export function getLessonIntro(lessonId: string): LessonIntro | undefined {

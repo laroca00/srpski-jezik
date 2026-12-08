@@ -37,7 +37,7 @@ import type { AppLanguage } from '@/types/profile';
 
 const ROUTES: GrammarRoute[] = [
   'Alphabet', 'Conjugation', 'Gender', 'PastTense', 'Accusative', 'Adjective', 'Locative', 'Genitive', 'Instrumental',
-  'Dative', 'Vocative', 'Future', 'Pronouns', 'Numbers', 'Negation', 'Plural', 'PluralCases', 'AdjectivePlural', 'CaseAgreement',
+  'Dative', 'Vocative', 'Future', 'Pronouns', 'Numbers', 'Negation', 'Plural', 'PluralCases', 'AdjectivePlural', 'CaseAgreement', 'Comparison',
 ];
 
 const SAMPLES = 200;
@@ -50,14 +50,14 @@ const FREE_OR_TILE = new Set([
 /** Kural öğreten tipler: yanlış cevapta "neden" açıklaması olmadan soru üretilmez (ilke 1). */
 const NEEDS_EXPLANATION = new Set([
   'conjugation', 'conjugation_typing', 'past_tense', 'gender', 'adjective', 'accusative', 'locative', 'genitive', 'instrumental',
-  'dative', 'vocative', 'future', 'pronoun', 'count', 'negation', 'plural', 'letter_to_latin', 'letter_to_cyrillic',
+  'dative', 'vocative', 'future', 'pronoun', 'count', 'negation', 'plural', 'comparison', 'letter_to_latin', 'letter_to_cyrillic',
   'reading_comprehension', 'listening_comprehension',
 ]);
 
 /** Boşluklu cümle zorunlu olan tipler. */
 const NEEDS_BLANK = new Set([
   'conjugation', 'conjugation_typing', 'past_tense', 'adjective', 'accusative', 'locative', 'genitive', 'instrumental', 'dative',
-  'vocative', 'pronoun', 'count', 'plural', 'fill_blank',
+  'vocative', 'pronoun', 'count', 'plural', 'comparison', 'fill_blank',
 ]);
 
 /** Şıkları Sırpça kelime olan tipler: iki şık aynı anlama gelmemeli. */

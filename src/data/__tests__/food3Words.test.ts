@@ -46,14 +46,13 @@ const glossParts = (gloss: string) =>
     .filter((part) => part.length > 3);
 
 describe('Sırp mutfağı (u75)', () => {
-  it('30 kelime, üç derste elle yazılan sırayla, tekrar dersinde hepsi; sözlük 3000', () => {
+  it('30 kelime, üç derste elle yazılan sırayla, tekrar dersinde hepsi', () => {
     const unit = UNITS.find((candidate) => candidate.id === 'u75')!;
     for (const [lessonId, words] of Object.entries(FOOD3_BY_LESSON)) {
       const lesson = unit.lessons.find((candidate) => candidate.id === lessonId)!;
       expect([lessonId, lesson.wordIds.map((id) => byId.get(id)!.serbian)]).toEqual([lessonId, words]);
     }
     expect(byCategory).toHaveLength(30);
-    expect(INITIAL_VOCABULARY).toHaveLength(3000);
     expect(byCategory.every((word) => word.level === 'A2')).toBe(true);
     expect(new Set(unit.lessons.find((lesson) => lesson.kind === 'review')!.wordIds)).toEqual(new Set(byCategory.map((word) => word.id)));
   });

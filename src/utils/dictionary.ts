@@ -12,6 +12,7 @@ import { toVocative } from './vocative';
 import { getConjugation, PERSONS } from '@data/conjugationData';
 import { getNounGender } from '@data/nounData';
 import { getAdjectiveForms } from '@data/adjectiveData';
+import { agreeComparative } from './comparison';
 import { VOCATIVE_PERSON_IDS, vocativeInput } from '@data/vocativeData';
 import type { Gender } from '@/types/grammar';
 import { PRONOUNS, PRONOUN_CASES, type PronounCase, type PronounId } from '@data/pronounData';
@@ -156,7 +157,10 @@ export function inflectedForms(word: VocabularyItem): InflectedForm[] {
     if (dative !== toLocative(word.serbian, noun)) add(dative, 'dative');
     if (VOCATIVE_PERSON_IDS.has(word.id)) add(toVocative(word.serbian, vocativeInput(word.id, noun)), 'vocative');
   }
-  const adjective = getAdjectiveForms(word.id, word.serbian);
+  // Karşılaştırma kelimeleri (Bolji, Najlepši) sıfat modülünde değil; bolja / bolje yine de aramada bulunsun.
+  const adjective = word.tags.includes('comparative')
+    ? { f: agreeComparative(headword, 'f'), n: agreeComparative(headword, 'n') }
+    : getAdjectiveForms(word.id, word.serbian);
   if (adjective) {
     for (const gender of ['f', 'n'] as const) {
       if (adjective[gender] !== headword) forms.push({ form: adjective[gender], kind: 'adjective', gender });

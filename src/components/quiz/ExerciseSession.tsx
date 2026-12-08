@@ -45,6 +45,7 @@ const CHOICE_TYPES = new Set([
   'count',
   'negation',
   'plural',
+  'comparison',
   'adjective',
   'gender',
   'true_false',

@@ -37,6 +37,8 @@ export type QuizQuestionType =
   | 'negation'
   /** Çoğul: "Ovo su ___." → stolovi (yalın), "Vidim ___." → stolove (akuzatif). */
   | 'plural'
+  /** Karşılaştırma: "Ova kafa je ___ od one." → bolja; "Voz je brži ___ autobusa." → od. */
+  | 'comparison'
   | 'typing'
   | 'sentence_order'
   | 'translate_bank'

@@ -59,6 +59,14 @@ function ordinalNouns(): Record<string, readonly string[]> {
 }
 
 const THING_NOUNS: Record<string, readonly string[]> = {
+  // 8 Aralık: comparison.
+  comparison_051: ['city_018', 'places_001', 'places_002', 'places_013'], // Dalek
+  comparison_053: ['animals_003', 'animals_020', 'wellbeing_017', 'nature_010'], // Redak
+  comparison_054: ['life_043', 'life_045', 'wellbeing_017', 'schoolwork_010'], // Čest
+  comparison_055: ['weather_010', 'body_008', 'nature_003', 'city_014', 'food_023'], // Gust
+  comparison_058: ['nature_010', 'food_019', 'food_011', 'food_021'], // Krupan
+  comparison_059: ['nature_010', 'food_021', 'life_045', 'food_011'], // Sitan
+  comparison_060: ['nature_010', 'wellbeing_025', 'body_008', 'schoolwork_016'], // Gladak
   qualities_016: ['restaurant_006', 'kitchen_005', 'objects_021', 'objects_022', 'objects_012', 'objects_017', 'kitchen_007', 'places_009', 'places_010', 'clothing_017'], // Pun: puna čaša, pun novčanik, pun bioskop
   qualities_017: ['restaurant_006', 'kitchen_005', 'objects_021', 'objects_012', 'objects_017', 'kitchen_007', 'objects_002', 'travel_009', 'home_001'], // Prazan: prazna flaša, prazan stan, prazna ulica
   qualities_018: ['objects_009', 'objects_003', 'shopping_001', 'places_007', 'places_008', 'places_011', 'places_009', 'objects_012', 'kitchen_007'], // Otvoren: otvoren prozor, otvorena prodavnica
@@ -303,6 +311,10 @@ const WITH_CHILD = [...ADULTS, CHILD];
 const JOB_PEOPLE = ['work_003', 'jobs_013', 'work_001', 'jobs_012', 'jobs_002', 'schoolwork_050', 'errands_014', 'schoolwork_048'] as const;
 
 const PERSON_NOUNS: Record<string, readonly string[]> = {
+  // 8 Aralık: comparison.
+  comparison_052: ['family_014', 'family_016', 'life_029'], // Blizak
+  comparison_056: ['household_047', 'family_014', 'family_016', 'family_005', 'family_006'], // Drag
+  comparison_057: ['jobs_001', 'jobs_002', 'schoolwork_029', 'family_002', 'family_003'], // Strog
   adjectives_008: YOUNGER_ADULTS, // Mlad
   adjectives_015: [...EVERYONE, FAMILY], // Srećan
   adjectives_016: EVERYONE, // Umoran
@@ -1033,6 +1045,41 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
     },
   },
   food3_025: { kind: 'thing' }, // Začinjen
+  // 8 Aralık: comparison. blizak, redak, gladak: kayan a + ünsüz benzeşmesi.
+  comparison_051: { kind: 'thing' }, // Dalek
+  comparison_052: {
+    kind: 'person',
+    irregular: {
+      f: 'bliska',
+      n: 'blisko',
+      noteTr: 'Kayan a düşünce z + k yan yana gelir ve z → s olur: blizak → bliska, blisko.',
+      noteEn: 'When the fleeting a drops, z meets k and becomes s: blizak → bliska, blisko.',
+    },
+  }, // Blizak
+  comparison_053: {
+    kind: 'thing',
+    irregular: {
+      f: 'retka',
+      n: 'retko',
+      noteTr: 'Kayan a düşünce d + k yan yana gelir ve d → t olur: redak → retka, retko.',
+      noteEn: 'When the fleeting a drops, d meets k and becomes t: redak → retka, retko.',
+    },
+  }, // Redak
+  comparison_054: { kind: 'thing' }, // Čest
+  comparison_055: { kind: 'thing' }, // Gust
+  comparison_056: { kind: 'person' }, // Drag
+  comparison_057: { kind: 'person' }, // Strog
+  comparison_058: { kind: 'thing' }, // Krupan
+  comparison_059: { kind: 'thing' }, // Sitan
+  comparison_060: {
+    kind: 'thing',
+    irregular: {
+      f: 'glatka',
+      n: 'glatko',
+      noteTr: 'Kayan a düşünce d + k yan yana gelir ve d → t olur: gladak → glatka, glatko.',
+      noteEn: 'When the fleeting a drops, d meets k and becomes t: gladak → glatka, glatko.',
+    },
+  }, // Gladak
 };
 
 export function isAdjective(wordId: string): boolean {

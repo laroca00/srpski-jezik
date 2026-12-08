@@ -34,6 +34,7 @@ export type MistakeTopic =
   | 'negation'
   | 'plural'
   | 'case_agreement'
+  | 'comparison'
   | 'reading';
 
 export const MISTAKE_TOPIC_ORDER: readonly MistakeTopic[] = [
@@ -56,6 +57,7 @@ export const MISTAKE_TOPIC_ORDER: readonly MistakeTopic[] = [
   'negation',
   'plural',
   'case_agreement',
+  'comparison',
   'reading',
 ];
 
@@ -102,6 +104,7 @@ const TOPIC_OF_TYPE: Record<QuizQuestionType, MistakeTopic | null> = {
   count: 'count',
   negation: 'negation',
   plural: 'plural',
+  comparison: 'comparison',
   dialogue_reply: 'reading',
   reading_comprehension: 'reading',
   listening_comprehension: 'reading',
@@ -136,6 +139,7 @@ const TOPIC_OF_ROUTE: Record<TopicExamRoute, MistakeTopic> = {
   Pronouns: 'pronoun',
   Numbers: 'count',
   Alphabet: 'alphabet',
+  Comparison: 'comparison',
 };
 
 /**

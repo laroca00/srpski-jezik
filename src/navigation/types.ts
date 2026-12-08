@@ -90,6 +90,7 @@ export type LessonsStackParamList = {
   Plural: undefined;
   PluralCases: undefined;
   AdjectivePlural: undefined;
+  Comparison: undefined;
   CaseAgreement: undefined;
   /** Sıfat uyumu referans ekranı — üç cins biçim, kayan a, düzensizler. */
   Adjective: undefined;
