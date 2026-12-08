@@ -351,6 +351,64 @@ const TRUTH: Record<string, string> = {
   body2_016: 'noktu', body2_017: 'struku', body2_018: 'kuku', body2_019: 'pupku', body2_020: 'pazuhu',
   body2_021: 'butini', body2_022: 'peti', body2_023: 'stopalu', body2_024: 'rebru', body2_025: 'mozgu',
   body2_026: 'plućima', body2_027: 'grudima', body2_028: 'veni',
+  // 3 Aralık: feelings2, 66. ünite. Elle yazıldı, kuraldan türetilmedi. o iskrenosti, o ponašanju, o karakteru, o optimisti.
+  feelings2_001: 'uzdahu', feelings2_002: 'usamljenosti', feelings2_003: 'nostalgiji', feelings2_004: 'zahvalnosti', feelings2_005: 'karakteru',
+  feelings2_006: 'osobini', feelings2_007: 'krivici', feelings2_008: 'saosećanju', feelings2_009: 'kukavici', feelings2_010: 'lenjosti',
+  feelings2_011: 'radoznalosti', feelings2_012: 'upornosti', feelings2_013: 'skromnosti', feelings2_014: 'ambiciji', feelings2_015: 'savesti',
+  feelings2_016: 'inatu', feelings2_017: 'ljubaznosti', feelings2_018: 'ponašanju', feelings2_019: 'iskrenosti', feelings2_020: 'optimisti',
+  feelings2_021: 'pesimisti',
+  // 3 Aralık: chores, 67. ünite. Elle yazıldı, kuraldan türetilmedi. na štipaljci, na travnjaku, u ostavi, u vešeraju.
+  chores_001: 'čišćenju', chores_002: 'prljavštini', chores_003: 'paučini', chores_004: 'štipaljci', chores_005: 'vešalici',
+  chores_006: 'džogeru', chores_007: 'đubrovniku', chores_008: 'izbeljivaču', chores_009: 'kosilici', chores_010: 'lopati',
+  chores_011: 'korovu', chores_012: 'travnjaku', chores_013: 'ljubimcu', chores_014: 'ostavi', chores_015: 'domaćinstvu',
+  chores_016: 'kamencu', chores_017: 'mrvici', chores_018: 'vešeraju',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. u struci, u štrajku, u sektoru, u industriji.
+  jobsearch_001: 'veštini', jobsearch_002: 'kvalifikaciji', jobsearch_003: 'zanimanju', jobsearch_004: 'struci', jobsearch_005: 'pripravniku',
+  jobsearch_006: 'zaposlenju', jobsearch_007: 'bonusu', jobsearch_008: 'otkazu', jobsearch_009: 'zapošljavanju', jobsearch_010: 'nezaposlenosti',
+  jobsearch_011: 'sindikatu', jobsearch_012: 'štrajku', jobsearch_013: 'prihodu', jobsearch_014: 'sektoru', jobsearch_015: 'industriji',
+  jobsearch_016: 'očekivanju', jobsearch_017: 'nadoknadi', jobsearch_018: 'stažu',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. u katastru, u ministarstvu, u prebivalištu.
+  officialdom_001: 'izvodu', officialdom_002: 'prebivalištu', officialdom_003: 'ministarstvu', officialdom_004: 'prevodu', officialdom_005: 'notaru',
+  officialdom_006: 'apostilu', officialdom_007: 'izjavi', officialdom_008: 'punomoćju', officialdom_009: 'birokratiji', officialdom_010: 'žalbi',
+  officialdom_011: 'katastru', officialdom_012: 'državljaninu', officialdom_013: 'azilu', officialdom_014: 'cariniku', officialdom_015: 'deklaraciji',
+  officialdom_016: 'glasanju', officialdom_017: 'ovlašćenju',
+  // 3 Aralık: city2, 70. ünite. Elle yazıldı, kuraldan türetilmedi. na tornju, na igralištu, u ćorsokaku.
+  city2_001: 'podvožnjaku', city2_002: 'nadvožnjaku', city2_003: 'pothodniku', city2_004: 'gradilištu', city2_005: 'ivičnjaku',
+  city2_006: 'kanalizaciji', city2_007: 'vodovodu', city2_008: 'banderi', city2_009: 'obilaznici', city2_010: 'kontejneru',
+  city2_011: 'soliteru', city2_012: 'hidrantu', city2_013: 'rupi', city2_014: 'gradonačelniku', city2_015: 'kolovozu',
+  city2_016: 'igralištu', city2_017: 'šetalištu', city2_018: 'dizalici', city2_019: 'bageru', city2_020: 'biciklisti',
+  city2_021: 'tornju', city2_022: 'ćorsokaku',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. na visoravni, na rtu, na šljunku, u ušću.
+  nature2_001: 'visoravni', nature2_002: 'klisuri', nature2_003: 'delti', nature2_004: 'grebenu', nature2_005: 'padini',
+  nature2_006: 'močvari', nature2_007: 'ušću', nature2_008: 'zalivu', nature2_009: 'poluostrvu', nature2_010: 'rtu',
+  nature2_011: 'moreuzu', nature2_012: 'šljunku', nature2_013: 'dini', nature2_014: 'oazi', nature2_015: 'ravnici',
+  nature2_016: 'prašumi', nature2_017: 'glečeru', nature2_018: 'lavini', nature2_019: 'lavi', nature2_020: 'krateru',
+  nature2_021: 'plimi', nature2_022: 'oseci', nature2_023: 'kontinentu', nature2_024: 'livadi',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. u keramici, na udici, u klubu, u bendu.
+  hobbies_001: 'šahu', hobbies_002: 'figuri', hobbies_003: 'partiji', hobbies_004: 'potezu', hobbies_005: 'protivniku',
+  hobbies_006: 'turniru', hobbies_007: 'pobedniku', hobbies_008: 'pletenju', hobbies_009: 'vezu', hobbies_010: 'klupku',
+  hobbies_011: 'keramici', hobbies_012: 'glini', hobbies_013: 'zanatu', hobbies_014: 'pecanju', hobbies_015: 'udici',
+  hobbies_016: 'mamcu', hobbies_017: 'jahanju', hobbies_018: 'ronjenju', hobbies_019: 'jedrenju', hobbies_020: 'kolekcionaru',
+  hobbies_021: 'akvarijumu', hobbies_022: 'golubu', hobbies_023: 'bilijaru', hobbies_024: 'kockici', hobbies_025: 'klubu',
+  hobbies_026: 'članu', hobbies_027: 'bendu',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. na groblju, na sahrani, o smrti, o pradedi.
+  family2_001: 'rodbini', family2_002: 'strini', family2_003: 'ujni', family2_004: 'nećaku', family2_005: 'sestrični',
+  family2_006: 'prababi', family2_007: 'pradedi', family2_008: 'tastu', family2_009: 'tašti', family2_010: 'šuraku',
+  family2_011: 'svastici', family2_012: 'deveru', family2_013: 'zaovi', family2_014: 'polubratu', family2_015: 'polusestri',
+  family2_016: 'očuhu', family2_017: 'kumi', family2_018: 'krštenju', family2_019: 'trudnoći', family2_020: 'dečaku',
+  family2_021: 'devojčici', family2_022: 'blizancu', family2_023: 'starcu', family2_024: 'starici', family2_025: 'smrti',
+  family2_026: 'sahrani', family2_027: 'groblju',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. u vlazi (g → z), na valjku (kayan a), u žici; od cigle ama na cigli.
+  home2_001: 'bušilici', home2_002: 'testeri', home2_003: 'valjku', home2_004: 'libeli', home2_005: 'burgiji',
+  home2_006: 'osiguraču', home2_007: 'slavini', home2_008: 'žici', home2_009: 'električaru', home2_010: 'vodoinstalateru',
+  home2_011: 'kreču', home2_012: 'gipsu', home2_013: 'silikonu', home2_014: 'pukotini', home2_015: 'vlazi',
+  home2_016: 'moleru', home2_017: 'stolaru', home2_018: 'keramičaru', home2_019: 'cigli', home2_020: 'malteru',
+  home2_021: 'izolaciji', home2_022: 'farbi', home2_023: 'ventilu', home2_024: 'tiplu', home2_025: 'oluku',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. u lepinji, u podvarku (kayan a), u prebrancu.
+  food3_001: 'proji', food3_002: 'prebrancu', food3_003: 'podvarku', food3_004: 'urnebesu', food3_005: 'turšiji',
+  food3_006: 'slanini', food3_007: 'kulenu', food3_008: 'pršuti', food3_009: 'teletini', food3_010: 'kačamaku',
+  food3_011: 'lepinji', food3_012: 'krofni', food3_013: 'tulumbi', food3_014: 'baklavi', food3_015: 'vanilici',
+  food3_016: 'pekmezu', food3_017: 'kompotu', food3_018: 'šljivovici', food3_019: 'ražnjiću', food3_020: 'krempiti',
 };
 
 const byId = new Map(INITIAL_VOCABULARY.map((word) => [word.id, word]));
@@ -382,7 +440,7 @@ describe('lokativ', () => {
 
   it('çoğunluk kuraldan gelir, veride yazılı her biçim gerçekten kuraldan farklıdır', () => {
     const overridden = NOUNS.filter((word) => nounOf(word.id).noun.locative !== undefined);
-    expect(overridden).toHaveLength(113);
+    expect(overridden).toHaveLength(119);
     const needless = overridden.filter((word) => {
       const { noun } = nounOf(word.id);
       return toLocative(word.serbian, { ...noun, locative: undefined }).toLowerCase() === noun.locative;

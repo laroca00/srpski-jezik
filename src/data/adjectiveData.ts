@@ -209,6 +209,59 @@ const THING_NOUNS: Record<string, readonly string[]> = {
   // 30 Kasım: sıra sayıları (18. ünite; sıfat dersi 9. ünitede). Sıralanabilen isimler, elle:
   // gün / hafta / ay / yıl / soru / kat / ders / görev her sırayla; razred 1-8 (ilkokul), čas 1-7 (okul günü).
   ...ordinalNouns(),
+  // 3 Aralık: feelings2. Glup ve smešan kişiye değil şeye: "glupa majka" kaba, "glupo pitanje" günlük.
+  feelings2_031: ['freetime_004', 'feelings_017', 'culture_017', 'media_019'], // Smešan: smešan film / vic / komentar, smešna priča
+  feelings2_037: ['freetime_004', 'schoolwork_010', 'feelings_016', 'feelings_017', 'abstract_001'], // Glup: glup film / vic, glupo pitanje, glupa šala / ideja
+  // 3 Aralık: chores. Ev işi sıfatları yalnızca elle seçilmiş eşya / kıyafetle ("blistava kuhinja", "izgužvana košulja").
+  chores_028: ['objects_006', 'furniture_017', 'objects_021', 'objects_023', 'body_002'], // Lepljiv: lepljiv sto / pod, lepljiva šolja / kašika / ruka
+  chores_029: ['furniture_017', 'objects_009', 'home_002', 'home_003', 'objects_026'], // Blistav: blistav pod / prozor, blistava kuhinja, blistavo kupatilo / ogledalo
+  chores_030: ['household_009', 'home_012', 'furniture_017', 'body_008'], // Vlažan: vlažna krpa / kosa, vlažan peškir / pod
+  chores_031: ['home_017', 'objects_006', 'objects_011', 'objects_026', 'objects_009'], // Prašnjav: prašnjava polica, prašnjav sto / ormar / prozor, prašnjavo ogledalo
+  chores_032: ['clothing_001', 'body_013', 'clothing_002', 'clothing_003', 'furniture_034'], // Izgužvan: izgužvana košulja / haljina / suknja, izgužvan džemper / čaršav
+  chores_033: ['clothing_001', 'body_013', 'clothing_002', 'furniture_034'], // Ispeglan: ispeglana košulja / haljina / suknja, ispeglan čaršav
+  chores_034: ['clothing_007', 'household_015', 'food_015', 'technology_043'], // Smrdljiv: smrdljiva čarapa / kanta, smrdljivo đubre, smrdljiv sir
+  chores_035: ['home_013', 'nature_020', 'furniture_033', 'food_004'], // Mirisan: mirisan sapun / čaj, mirisno cveće, mirisna posteljina
+  // 3 Aralık: officialdom. Belge sıfatları yalnızca belgeyle; nadležan makamla, strani elle seçilmiş isimle.
+  officialdom_026: ['countries_016', 'errands_010', 'errands_004', 'journeys_005', 'errands_019'], // Nevažeći: nevažeći pasoš / dokument / potpis, nevažeća viza / dozvola
+  officialdom_027: ['errands_010', 'errands_004', 'officialdom_004', 'errands_023', 'schoolwork_028'], // Overen: overen dokument / potpis / prevod, overena potvrda / diploma
+  officialdom_028: ['countries_016', 'schoolwork_033', 'journeys_005', 'errands_019'], // Istekao: istekao pasoš / ugovor, istekla viza / dozvola
+  officialdom_029: ['errands_011', 'errands_003', 'errands_010', 'schoolwork_011', 'home_020', 'errands_054'], // Nepotpun: nepotpun zahtev / formular / dokument / odgovor, nepotpuna adresa / prijava
+  officialdom_030: ['life_043', 'abstract_027', 'errands_059', 'errands_033'], // Birokratski: birokratski problem / sistem / zakon, birokratsko pravilo
+  officialdom_032: ['errands_013', 'errands_014', 'errands_058', 'errands_001', 'errands_025'], // Nadležan: nadležan službenik / sud, nadležna službenica / opština / policija
+  officialdom_033: ['officialdom_012', 'countries_017', 'freetime_004', 'travel2_019', 'schoolwork_034'], // Strani: strani državljanin / jezik / film, strana valuta / firma
+  // 3 Aralık: city2. Yol ve yapı sıfatları elle seçilmiş yerlerle.
+  city2_030: ['life_043', 'errands_025', 'errands_016'], // Komunalni: komunalni problem, komunalna policija / taksa
+  city2_031: ['travel_009', 'city_018', 'city_006', 'city_016', 'directions_016'], // Zakrčen: zakrčena ulica, zakrčen put / most / ulaz / prolaz
+  city2_032: ['travel_009', 'city_007', 'places_006', 'city_006'], // Osvetljen: osvetljena ulica, osvetljen trg / park / most
+  city2_033: ['city_018', 'city_015', 'travel_009', 'furniture_017'], // Neravan: neravan put / trotoar / pod, neravna ulica
+  city2_034: ['city_008', 'directions_012', 'errands_015'], // Stambeni: stambena zgrada, stambeno naselje, stambeni kredit
+  // 3 Aralık: nature2. Yer şekli sıfatları elle seçilmiş yerle ("strmo brdo", "plitka reka", "tropska šuma").
+  nature2_029: ['nature_014', 'nature_004', 'nature_012', 'city_018'], // Stenovit: stenovita obala / planina, stenovito ostrvo, stenovit put
+  nature2_030: ['nature_013', 'nature_014', 'city_018'], // Peskovit: peskovita plaža / obala, peskovit put
+  nature2_031: ['city_018', 'travel_009', 'nature_015'], // Strm: strm put, strma ulica, strmo brdo
+  nature2_032: ['city_018', 'furniture_017', 'nature_016', 'travel_009'], // Ravan: ravan put / pod, ravno polje, ravna ulica
+  nature2_033: ['nature_005', 'places_014', 'places_013', 'objects_022'], // Dubok: duboko jezero / more, duboka reka, dubok tanjir
+  nature2_034: ['nature_005', 'places_014', 'places_013', 'objects_022'], // Plitak: plitko jezero / more, plitka reka, plitak tanjir
+  nature2_035: ['nature_003', 'nature_012', 'numbers_017'], // Tropski: tropska šuma, tropsko ostrvo, tropski dan
+  nature2_036: ['nature_016', 'journeys_036', 'numbers_020'], // Plodan: plodno polje, plodna dolina / godina
+  nature2_037: ['nature_015', 'nature_004', 'nature_012'], // Šumovit: šumovito brdo / ostrvo, šumovita planina
+  // 3 Aralık: hobbies. Hobi sıfatları elle seçilmiş isimle ("šahovski klub", "amaterski bend", "omiljena igra").
+  hobbies_038: ['hobbies_025', 'hobbies_006', 'hobbies_002', 'hobbies_003'], // Šahovski: šahovski klub / turnir, šahovska figura / partija
+  hobbies_039: ['hobbies_027', 'hobbies_025', 'hobbies_006', 'culture_002'], // Amaterski: amaterski bend / klub / turnir, amaterska predstava
+  hobbies_040: ['freetime_007', 'freetime_004', 'freetime_005', 'freetime_017'], // Omiljeni: omiljena igra / pesma, omiljeni film / hobi
+  hobbies_041: ['freetime_007', 'freetime_004', 'freetime_020', 'culture_002'], // Zabavan: zabavna igra / žurka / predstava, zabavan film
+  // 3 Aralık: family2. Porodični yalnızca ailenin olabileceği şeylerle (porodična kuća / firma, porodični ručak / praznik).
+  family2_038: ['objects_001', 'kitchen_039', 'freetime_014', 'life_001', 'schoolwork_034'], // Porodični: porodična kuća / fotografija / firma, porodični ručak / praznik
+  // 3 Aralık: home2. Elle: pokvaren cihazlar, labav bağlantı parçaları, su geçirmez malzeme ve eşya, električni aletler, metalni eşyalar.
+  home2_036: ['objects_020', 'objects_004', 'home_009', 'home2_001', 'home2_007'], // Pokvaren: pokvaren frižider / telefon / lift, pokvarena bušilica / slavina
+  home2_037: ['household_055', 'furniture_025', 'technology_048', 'home2_024'], // Labav: labav šraf / ekser / tipl, labava kvaka
+  home2_038: ['home2_022', 'home2_013', 'objects_004', 'body_015'], // Vodootporan: vodootporna farba / jakna, vodootporan silikon / telefon
+  home2_039: ['home2_001', 'home2_002', 'home_018', 'household_007'], // Električni: električna bušilica / testera, električni šporet / bojler
+  home2_040: ['kitchen_007', 'objects_007', 'objects_006'], // Metalni: metalna kutija / stolica, metalni sto
+  // 3 Aralık: food3. Yalnızca dişil / nötr yiyecekler: eril isimle doğal biçim belirli -i (dimljeni sir, masni sir), malzeme sıfatları gibi.
+  food3_023: ['food3_006', 'food_010', 'food_007'], // Dimljen: dimljena slanina / riba, dimljeno meso
+  food3_024: ['food_007', 'food3_006', 'kitchen_020'], // Mastan: masno meso, masna slanina / kobasica
+  food3_025: ['food_007', 'kitchen_020'], // Začinjen: začinjeno meso, začinjena kobasica
 };
 
 /** Her eşyaya, yere ve kıyafete uyan 'thing' sıfatları: büyük/küçük, yeni/eski, iyi/kötü, güzel, temiz/kirli, pahalı/ucuz, aynı/farklı. */
@@ -245,6 +298,9 @@ const WORKERS = [
 const EVERYONE = [...ADULTS, CHILD, BABY];
 /** Huy ve karakter: çocuğa uyar, bebeğe değil ("tvrdoglavo dete", *"pametna beba" tuhaf). */
 const WITH_CHILD = [...ADULTS, CHILD];
+
+/** İş arayan ve çalışan kişiler (3 Aralık, jobsearch): kandidat, radnik, kolega, vozač, profesor, sekretarica, službenica, konobarica. */
+const JOB_PEOPLE = ['work_003', 'jobs_013', 'work_001', 'jobs_012', 'jobs_002', 'schoolwork_050', 'errands_014', 'schoolwork_048'] as const;
 
 const PERSON_NOUNS: Record<string, readonly string[]> = {
   adjectives_008: YOUNGER_ADULTS, // Mlad
@@ -331,6 +387,31 @@ const PERSON_NOUNS: Record<string, readonly string[]> = {
   // Bradat yalnız erkeğe ve yüze uyar; dişil isim yok, tek cinsle sıfat eki sınanamaz (Slavan gibi): sorulmaz.
   body2_037: [], // Bradat
   body2_038: ['body2_001', 'body_002', 'body_003', 'life_028'], // Mišićav: mišićavo telo, mišićava ruka / noga, mišićav momak
+  // 3 Aralık: feelings2. Huy sıfatları; bebeğe hiçbiri (huy yok), baka / deda'ya genç yetişkin sıfatları (hırslı, kendinden emin, tutkulu) gitmez.
+  feelings2_022: WITH_CHILD, // Radoznao: radoznao brat, radoznala sestra, radoznalo dete
+  feelings2_023: ADULTS, // Skroman
+  feelings2_024: WITH_CHILD, // Uporan
+  feelings2_025: YOUNGER_ADULTS, // Ambiciozan
+  feelings2_026: WITH_CHILD, // Pristojan: pristojno dete
+  feelings2_027: WITH_CHILD, // Hvalisav
+  feelings2_028: ADULTS, // Škrt
+  feelings2_029: ADULTS, // Zahvalan
+  feelings2_030: WITH_CHILD, // Osetljiv
+  feelings2_032: YOUNGER_ADULTS, // Strastven
+  feelings2_033: ['family_011', 'family_007', 'family_008', 'family_005', 'family_006'], // Razmažen: razmaženo dete, razmažen sin, razmažena ćerka ("razmažena baka" değil)
+  feelings2_034: YOUNGER_ADULTS, // Samouveren
+  feelings2_035: ADULTS, // Sumnjičav
+  feelings2_036: ADULTS, // Očajan
+  hobbies_042: WITH_CHILD, // Spretan: spretna baka, spretno dete (3 Aralık)
+  // 3 Aralık: family2. Elle: usvojen yalnız evlat (sin, ćerka, dete); stariji / mlađi kardeş ve evlat; pokojni yetişkin aile (pokojno dete söylenmez).
+  family2_039: ['family_007', 'family_008', 'family_011'], // Usvojen: usvojeni sin, usvojena ćerka, usvojeno dete
+  family2_040: ['family_005', 'family_006', 'family_007', 'family_008', 'family_011'], // Stariji: stariji brat, starija sestra, starije dete
+  family2_041: ['family_005', 'family_006', 'family_007', 'family_008', 'family_011'], // Mlađi: mlađi brat, mlađa sestra, mlađe dete
+  family2_042: ['family_003', 'family_002', 'family_013', 'family_012', 'family_009'], // Pokojni: pokojni otac / deda / muž, pokojna majka / baka
+  // 3 Aralık: jobsearch. İş ilanı sıfatları çalışan kişilere: kandidat, radnik, kolega, vozač, profesor, sekretarica, službenica, konobarica.
+  ...Object.fromEntries(['028', '029', '030', '031', '032', '033', '034', '035'].map((n) => [`jobsearch_${n}`, JOB_PEOPLE])),
+  // 3 Aralık: officialdom. Punoletan yalnız çocuk ve kardeşler (reşit olan).
+  officialdom_031: ['family_005', 'family_006', 'family_007', 'family_008'], // Punoletan: punoletan brat / sin, punoletna sestra / ćerka
 };
 
 /** Sıfatın elle seçilmiş isimleri (wordId); yoksa türün havuzu kullanılır. Boş liste: sıfat soruya girmez. */
@@ -798,6 +879,160 @@ const ADJECTIVES: Record<string, AdjectiveSpec> = {
   body2_036: { kind: 'person' }, // Pegav
   body2_037: { kind: 'person' }, // Bradat
   body2_038: { kind: 'person' }, // Mišićav
+  // 3 Aralık: feelings2. Kayan a kuraldan (skromna, uporna, ambiciozna, pristojna, zahvalna, smešna, očajna); -en'liler düz (strastvena, razmažena, samouverena).
+  feelings2_022: {
+    kind: 'person',
+    irregular: {
+      f: 'radoznala',
+      n: 'radoznalo',
+      noteTr: 'Sondaki -o aslında bir -l: radoznao → radoznala, radoznalo (veseo → vesela, topao → topla gibi).',
+      noteEn: 'The final -o is really an -l: radoznao → radoznala, radoznalo (like veseo → vesela and topao → topla).',
+    },
+  }, // Radoznao
+  feelings2_023: { kind: 'person' }, // Skroman
+  feelings2_024: { kind: 'person' }, // Uporan
+  feelings2_025: { kind: 'person' }, // Ambiciozan
+  feelings2_026: { kind: 'person' }, // Pristojan
+  feelings2_027: { kind: 'person' }, // Hvalisav
+  feelings2_028: { kind: 'person' }, // Škrt
+  feelings2_029: { kind: 'person' }, // Zahvalan
+  feelings2_030: { kind: 'person' }, // Osetljiv
+  feelings2_031: { kind: 'thing' }, // Smešan
+  feelings2_032: { kind: 'person' }, // Strastven
+  feelings2_033: { kind: 'person' }, // Razmažen
+  feelings2_034: { kind: 'person' }, // Samouveren
+  feelings2_035: { kind: 'person' }, // Sumnjičav
+  feelings2_036: { kind: 'person' }, // Očajan
+  feelings2_037: { kind: 'thing' }, // Glup
+  // 3 Aralık: chores. Kayan a kuraldan (vlažna, mirisna); izgužvan ve ispeglan sıfat-fiil, a düşmez (istisna).
+  chores_028: { kind: 'thing' }, // Lepljiv
+  chores_029: { kind: 'thing' }, // Blistav
+  chores_030: { kind: 'thing' }, // Vlažan
+  chores_031: { kind: 'thing' }, // Prašnjav
+  chores_032: {
+    kind: 'thing',
+    irregular: {
+      f: 'izgužvana',
+      n: 'izgužvano',
+      noteTr: 'Sıfat-fiil (izgužvati → izgužvan): a düşmez, izgužvana, izgužvano (razočaran gibi).',
+      noteEn: 'A participle (izgužvati → izgužvan): the a stays, izgužvana, izgužvano (like razočaran).',
+    },
+  }, // Izgužvan
+  chores_033: {
+    kind: 'thing',
+    irregular: {
+      f: 'ispeglana',
+      n: 'ispeglano',
+      noteTr: 'Sıfat-fiil (ispeglati → ispeglan): a düşmez, ispeglana, ispeglano (razočaran gibi).',
+      noteEn: 'A participle (ispeglati → ispeglan): the a stays, ispeglana, ispeglano (like razočaran).',
+    },
+  }, // Ispeglan
+  chores_034: { kind: 'thing' }, // Smrdljiv
+  chores_035: { kind: 'thing' }, // Mirisan
+  // 3 Aralık: jobsearch. Kayan a kuraldan (iskusna, fleksibilna, kreativna, komunikativna); sıfat-fiiller a'yı korur (istisna).
+  jobsearch_028: { kind: 'person' }, // Iskusan
+  jobsearch_029: {
+    kind: 'person',
+    irregular: {
+      f: 'pouzdana',
+      n: 'pouzdano',
+      noteTr: 'Sıfat-fiil (pouzdati se → pouzdan): a düşmez, pouzdana, pouzdano (razočaran gibi).',
+      noteEn: 'A participle (pouzdati se → pouzdan): the a stays, pouzdana, pouzdano (like razočaran).',
+    },
+  }, // Pouzdan
+  jobsearch_030: {
+    kind: 'person',
+    irregular: {
+      f: 'kvalifikovana',
+      n: 'kvalifikovano',
+      noteTr: 'Sıfat-fiil (kvalifikovati → kvalifikovan): a düşmez, kvalifikovana, kvalifikovano (razočaran gibi).',
+      noteEn: 'A participle (kvalifikovati → kvalifikovan): the a stays, kvalifikovana, kvalifikovano (like razočaran).',
+    },
+  }, // Kvalifikovan
+  jobsearch_031: { kind: 'person' }, // Fleksibilan
+  jobsearch_032: {
+    kind: 'person',
+    irregular: {
+      f: 'motivisana',
+      n: 'motivisano',
+      noteTr: 'Sıfat-fiil (motivisati → motivisan): a düşmez, motivisana, motivisano (razočaran gibi).',
+      noteEn: 'A participle (motivisati → motivisan): the a stays, motivisana, motivisano (like razočaran).',
+    },
+  }, // Motivisan
+  jobsearch_033: {
+    kind: 'person',
+    irregular: {
+      f: 'organizovana',
+      n: 'organizovano',
+      noteTr: 'Sıfat-fiil (organizovati → organizovan): a düşmez, organizovana, organizovano (razočaran gibi).',
+      noteEn: 'A participle (organizovati → organizovan): the a stays, organizovana, organizovano (like razočaran).',
+    },
+  }, // Organizovan
+  jobsearch_034: { kind: 'person' }, // Kreativan
+  jobsearch_035: { kind: 'person' }, // Komunikativan
+  // 3 Aralık: officialdom. Kayan a kuraldan (punoletna, nadležna); istekao -o → -l- (istisna).
+  officialdom_026: { kind: 'thing' }, // Nevažeći
+  officialdom_027: { kind: 'thing' }, // Overen
+  officialdom_028: {
+    kind: 'thing',
+    irregular: {
+      f: 'istekla',
+      n: 'isteklo',
+      noteTr: 'Geçmiş zaman ortacından sıfat (isteći → istekao): sondaki -ao düşer, istekla, isteklo (pekao → pekla gibi).',
+      noteEn: 'An adjective from the past participle (isteći → istekao): the final -ao drops, istekla, isteklo (like pekao → pekla).',
+    },
+  }, // Istekao
+  officialdom_029: { kind: 'thing' }, // Nepotpun
+  officialdom_030: { kind: 'thing' }, // Birokratski
+  officialdom_031: { kind: 'person' }, // Punoletan
+  officialdom_032: { kind: 'thing' }, // Nadležan
+  officialdom_033: { kind: 'thing' }, // Strani
+  // 3 Aralık: city2. Hepsi kuraldan: neravna (kayan a), zakrčena / osvetljena (-en düz), komunalna / stambena (-i).
+  city2_030: { kind: 'thing' }, // Komunalni
+  city2_031: { kind: 'thing' }, // Zakrčen
+  city2_032: { kind: 'thing' }, // Osvetljen
+  city2_033: { kind: 'thing' }, // Neravan
+  city2_034: { kind: 'thing' }, // Stambeni
+  // 3 Aralık: nature2. Hepsi kuraldan: plitka, plodna, ravna (kayan a); strm sesli harfsiz (strma); dubok düz (duboka).
+  nature2_029: { kind: 'thing' }, // Stenovit
+  nature2_030: { kind: 'thing' }, // Peskovit
+  nature2_031: { kind: 'thing' }, // Strm
+  nature2_032: { kind: 'thing' }, // Ravan
+  nature2_033: { kind: 'thing' }, // Dubok
+  nature2_034: { kind: 'thing' }, // Plitak
+  nature2_035: { kind: 'thing' }, // Tropski
+  nature2_036: { kind: 'thing' }, // Plodan
+  nature2_037: { kind: 'thing' }, // Šumovit
+  // 3 Aralık: hobbies. Hepsi kuraldan: zabavna, spretna (kayan a); šahovski, amaterski, omiljeni belirli -i.
+  hobbies_038: { kind: 'thing' }, // Šahovski
+  hobbies_039: { kind: 'thing' }, // Amaterski
+  hobbies_040: { kind: 'thing' }, // Omiljeni
+  hobbies_041: { kind: 'thing' }, // Zabavan
+  hobbies_042: { kind: 'person' }, // Spretan
+  // 3 Aralık: family2. Hepsi kuraldan: porodični, stariji, mlađi, pokojni belirli -i (starije, mlađe: j / đ yumuşak → -e); usvojen düz.
+  family2_038: { kind: 'thing' }, // Porodični
+  family2_039: { kind: 'person' }, // Usvojen
+  family2_040: { kind: 'person' }, // Stariji
+  family2_041: { kind: 'person' }, // Mlađi
+  family2_042: { kind: 'person' }, // Pokojni
+  // 3 Aralık: home2. Hepsi kuraldan: pokvaren -en (kayan a yok), vodootporan kayan a (vodootporna), labav düz; električni, metalni belirli -i.
+  home2_036: { kind: 'thing' }, // Pokvaren
+  home2_037: { kind: 'thing' }, // Labav
+  home2_038: { kind: 'thing' }, // Vodootporan
+  home2_039: { kind: 'thing' }, // Električni
+  home2_040: { kind: 'thing' }, // Metalni
+  // 3 Aralık: food3. dimljen, začinjen -en düz; mastan düzensiz: t düşer (masna, masno).
+  food3_023: { kind: 'thing' }, // Dimljen
+  food3_024: {
+    kind: 'thing',
+    irregular: {
+      f: 'masna',
+      n: 'masno',
+      noteTr: 'Kayan a düşünce st + n → sn olur, t düşer: mastan → masna, masno (*mastna).',
+      noteEn: 'When the fleeting a drops, st + n becomes sn and the t is lost: mastan → masna, masno (*mastna).',
+    },
+  },
+  food3_025: { kind: 'thing' }, // Začinjen
 };
 
 export function isAdjective(wordId: string): boolean {

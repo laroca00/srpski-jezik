@@ -974,10 +974,17 @@ export const en: Messages = {
     toolsTitle: 'Tools',
     toolsA11y: 'Open tools',
     toolsClose: 'Close',
+    pathExamA11y: (state: string, best: number | null) => `Unit exam, ${state}${best === null ? '' : `, best ${best}%`}`,
+    pathExamBadge: (best: number) => `${best}%`,
     pathDivider: (order: number, title: string) => `Unit ${order}: ${title}`,
     pathBannerLabel: (part: number, order: number) => `Section ${part}, Unit ${order}`,
     courseA11y: 'Serbian course',
-    statsA11y: (streak: number, xp: number, hearts: number) => `${streak} day streak, ${xp} XP, ${hearts} hearts`,
+    streakA11y: (streak: number) => `${streak} day streak. Open the streak screen`,
+    xpA11y: (xp: number) => `${xp} XP. Open the progress panel`,
+    heartsA11y: (hearts: number) => `${hearts} hearts. Open heart status`,
+    heartsTitle: 'Hearts',
+    heartsRule: (hours: number) =>
+      `In lessons and quizzes each wrong answer costs 1 heart. A missing heart refills every ${hours} hours; finishing a practice session also earns a heart.`,
     completed: (done: number, total: number) => `${done} / ${total} lessons completed`,
     nextLessonA11y: (title: string) => `Next lesson: ${title}`,
     nextLesson: 'Next lesson',
@@ -1741,8 +1748,8 @@ export const en: Messages = {
 
   placement: {
     introTitle: 'Do you know some Serbian?',
-    introBody:
-      'A short test lets you skip the units you already know. At most 20 questions, from easy to hard. The test ends at the second mistake and you start from there.',
+    introBody: (count: number) =>
+      `A short test lets you skip the units you already know. At most ${count} questions, from easy to hard. The test ends at the second mistake and you start from there.`,
     retakeBody:
       'You can take the test again. A lower result does not undo lessons you have completed.',
     lastResult: (order: number | null) => (order === null ? 'Last result: start from the beginning' : `Last result: start at unit ${order}`),

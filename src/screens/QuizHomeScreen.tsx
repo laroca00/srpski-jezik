@@ -18,7 +18,7 @@ import { categoryNameOf } from '@utils/localize';
 import { useGamificationContext } from '@context/GamificationContext';
 import { usePremium } from '@context/PremiumContext';
 import { useNow } from '@hooks/useNow';
-import { MAX_HEARTS, PRACTICE_HEART_REWARD, formatRefillCountdown } from '@utils/hearts';
+import { PRACTICE_HEART_REWARD, formatRefillCountdown, heartsStatus } from '@utils/hearts';
 import { CATEGORIES } from '@data/categoriesData';
 import { getQuizHistoryByCategory } from '@services/quizService';
 import { formatPercentage, formatRelativeDate } from '@utils/formatters';
@@ -62,6 +62,8 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
     };
   }, []);
 
+  const heartsState = heartsStatus(hearts, nextHeartAt, now, isPremium);
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <TabScrollView
@@ -75,11 +77,11 @@ export function QuizHomeScreen({ navigation }: QuizStackScreenProps<'QuizHome'>)
           <Ionicons name="heart" size={18} color={colors.feedback.error} />
           <Text style={styles.heartsCount}>{isPremium ? '∞' : hearts}</Text>
           <Text style={styles.heartsMeta}>
-            {isPremium
+            {heartsState.kind === 'unlimited'
               ? t.premium.unlimited
-              : hearts >= MAX_HEARTS || nextHeartAt === null
+              : heartsState.kind === 'full'
                 ? t.hearts.full
-                : t.hearts.nextIn(formatRefillCountdown(t, nextHeartAt - now))}
+                : t.hearts.nextIn(formatRefillCountdown(t, heartsState.remainingMs))}
           </Text>
         </View>
 

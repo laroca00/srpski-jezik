@@ -1,4 +1,5 @@
-import type { GrammarRoute, Unit } from '@/types/lesson';
+import type { GrammarRoute, Unit, UnitState } from '@/types/lesson';
+import type { PathNodeState } from './lessonPath';
 import { ALL_LESSONS, UNITS } from '@data/lessonData';
 
 /**
@@ -98,4 +99,25 @@ export function bestExamScores(rows: readonly (ExamScore & { id: string })[]): M
     if (better) best.set(id, { correct, total });
   }
   return best;
+}
+
+export interface UnitExamStop {
+  /** Yoldaki durağın durumu: kilitli, açık (girilmedi ya da %80 altı) ya da bitmiş (geçti). */
+  state: Exclude<PathNodeState, 'current'>;
+  /** En iyi puan (yüzde); hiç girilmediyse null. */
+  bestPercent: number | null;
+}
+
+/**
+ * Ders yolundaki sınav durağı (Aralık kuyruğu B2): ünitenin en üstünde,
+ * tekrar dersinin ardından. Ünite sayfasındaki kartla aynı kural
+ * (`unitExamStatus`, tekrar dersi bitmeden kilitli). Sınavı olmayan ünitede null.
+ */
+export function unitExamStop(unitState: UnitState, best: ExamScore | null): UnitExamStop | null {
+  if (!hasUnitExam(unitState.unit)) return null;
+  const reviewCompleted = unitState.lessons.some((state) => state.lesson.kind === 'review' && state.isCompleted);
+  const status = unitExamStatus(reviewCompleted, best);
+  const state = status === 'locked' ? 'locked' : status === 'passed' ? 'done' : 'open';
+  const bestPercent = best && best.total > 0 ? Math.round((best.correct / best.total) * 100) : null;
+  return { state, bestPercent };
 }

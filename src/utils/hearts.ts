@@ -68,3 +68,20 @@ export function formatRefillCountdown(t: Messages, ms: number): string {
   const totalMinutes = Math.max(1, Math.ceil(ms / 60000));
   return t.format.countdown(Math.floor(totalMinutes / 60), totalMinutes % 60);
 }
+
+export type HeartsStatus =
+  | { kind: 'unlimited' }
+  | { kind: 'full' }
+  /** Sonraki cana kalan süre (ms, en az 0). */
+  | { kind: 'refill'; remainingMs: number };
+
+/**
+ * Can satırının durumu (Quiz ana ekranı, Dersler'deki can sayfası): Pro'da
+ * sınırsız, can tamsa ya da dolum zamanı bilinmiyorsa dolu, yoksa sonraki
+ * cana kalan süre.
+ */
+export function heartsStatus(hearts: number, nextHeartAt: number | null, now: number, unlimited: boolean): HeartsStatus {
+  if (unlimited) return { kind: 'unlimited' };
+  if (hearts >= MAX_HEARTS || nextHeartAt === null) return { kind: 'full' };
+  return { kind: 'refill', remainingMs: Math.max(0, nextHeartAt - now) };
+}

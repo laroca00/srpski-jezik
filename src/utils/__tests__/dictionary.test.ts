@@ -65,9 +65,9 @@ describe('searchDictionary', () => {
 
   it('ikinci dildeki karşılık yalnızca en sona düşer', () => {
     // "bread" Türkçe profilde Sırpça ya da Türkçe alanda geçmiyor, İngilizcede geçiyor.
-    // "Kifla" (bread roll) da yalnızca İngilizce alanda eşleşir; tam eşleşme önde.
+    // "Kifla" (bread roll), "Lepinja" (flatbread) ve "Proja" (cornbread, 3 Aralık) da yalnızca İngilizce alanda eşleşir; tam eşleşme önde.
     const results = searchDictionary(INITIAL_VOCABULARY, 'bread', 'tr');
-    expect(serbianOf(results)).toEqual(['Hleb', 'Kifla']);
+    expect(serbianOf(results)).toEqual(['Hleb', 'Kifla', 'Lepinja', 'Proja']);
   });
 
   it('boş sorgu sonuç döndürmez', () => {

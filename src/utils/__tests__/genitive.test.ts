@@ -359,6 +359,64 @@ const TRUTH: Record<string, string> = {
   body2_016: 'nokta', body2_017: 'struka', body2_018: 'kuka', body2_019: 'pupka', body2_020: 'pazuha',
   body2_021: 'butine', body2_022: 'pete', body2_023: 'stopala', body2_024: 'rebra', body2_025: 'mozga',
   body2_026: 'pluća', body2_027: 'grudi', body2_028: 'vene',
+  // 3 Aralık: feelings2, 66. ünite. Elle yazıldı, kuraldan türetilmedi. iz inata, bez savesti, iz radoznalosti; optimiste (-a ile eril, -e).
+  feelings2_001: 'uzdaha', feelings2_002: 'usamljenosti', feelings2_003: 'nostalgije', feelings2_004: 'zahvalnosti', feelings2_005: 'karaktera',
+  feelings2_006: 'osobine', feelings2_007: 'krivice', feelings2_008: 'saosećanja', feelings2_009: 'kukavice', feelings2_010: 'lenjosti',
+  feelings2_011: 'radoznalosti', feelings2_012: 'upornosti', feelings2_013: 'skromnosti', feelings2_014: 'ambicije', feelings2_015: 'savesti',
+  feelings2_016: 'inata', feelings2_017: 'ljubaznosti', feelings2_018: 'ponašanja', feelings2_019: 'iskrenosti', feelings2_020: 'optimiste',
+  feelings2_021: 'pesimiste',
+  // 3 Aralık: chores, 67. ünite. Elle yazıldı, kuraldan türetilmedi. bez ljubimca, mnogo korova, kamenca (kayan a).
+  chores_001: 'čišćenja', chores_002: 'prljavštine', chores_003: 'paučine', chores_004: 'štipaljke', chores_005: 'vešalice',
+  chores_006: 'džogera', chores_007: 'đubrovnika', chores_008: 'izbeljivača', chores_009: 'kosilice', chores_010: 'lopate',
+  chores_011: 'korova', chores_012: 'travnjaka', chores_013: 'ljubimca', chores_014: 'ostave', chores_015: 'domaćinstva',
+  chores_016: 'kamenca', chores_017: 'mrvice', chores_018: 'vešeraja',
+  // 3 Aralık: jobsearch, 68. ünite. Elle yazıldı, kuraldan türetilmedi. bez otkaza, stopa nezaposlenosti, godina staža.
+  jobsearch_001: 'veštine', jobsearch_002: 'kvalifikacije', jobsearch_003: 'zanimanja', jobsearch_004: 'struke', jobsearch_005: 'pripravnika',
+  jobsearch_006: 'zaposlenja', jobsearch_007: 'bonusa', jobsearch_008: 'otkaza', jobsearch_009: 'zapošljavanja', jobsearch_010: 'nezaposlenosti',
+  jobsearch_011: 'sindikata', jobsearch_012: 'štrajka', jobsearch_013: 'prihoda', jobsearch_014: 'sektora', jobsearch_015: 'industrije',
+  jobsearch_016: 'očekivanja', jobsearch_017: 'nadoknade', jobsearch_018: 'staža',
+  // 3 Aralık: officialdom, 69. ünite. Elle yazıldı, kuraldan türetilmedi. iz katastra (kayan a), kod notara.
+  officialdom_001: 'izvoda', officialdom_002: 'prebivališta', officialdom_003: 'ministarstva', officialdom_004: 'prevoda', officialdom_005: 'notara',
+  officialdom_006: 'apostila', officialdom_007: 'izjave', officialdom_008: 'punomoćja', officialdom_009: 'birokratije', officialdom_010: 'žalbe',
+  officialdom_011: 'katastra', officialdom_012: 'državljanina', officialdom_013: 'azila', officialdom_014: 'carinika', officialdom_015: 'deklaracije',
+  officialdom_016: 'glasanja', officialdom_017: 'ovlašćenja',
+  // 3 Aralık: city2, 70. ünite. Elle yazıldı, kuraldan türetilmedi. sa tornja (kayan a), ispred hidranta.
+  city2_001: 'podvožnjaka', city2_002: 'nadvožnjaka', city2_003: 'pothodnika', city2_004: 'gradilišta', city2_005: 'ivičnjaka',
+  city2_006: 'kanalizacije', city2_007: 'vodovoda', city2_008: 'bandere', city2_009: 'obilaznice', city2_010: 'kontejnera',
+  city2_011: 'solitera', city2_012: 'hidranta', city2_013: 'rupe', city2_014: 'gradonačelnika', city2_015: 'kolovoza',
+  city2_016: 'igrališta', city2_017: 'šetališta', city2_018: 'dizalice', city2_019: 'bagera', city2_020: 'bicikliste',
+  city2_021: 'tornja', city2_022: 'ćorsokaka',
+  // 3 Aralık: nature2, 71. ünite. Elle yazıldı, kuraldan türetilmedi. od šljunka (kayan a), sa rta, visoravni.
+  nature2_001: 'visoravni', nature2_002: 'klisure', nature2_003: 'delte', nature2_004: 'grebena', nature2_005: 'padine',
+  nature2_006: 'močvare', nature2_007: 'ušća', nature2_008: 'zaliva', nature2_009: 'poluostrva', nature2_010: 'rta',
+  nature2_011: 'moreuza', nature2_012: 'šljunka', nature2_013: 'dine', nature2_014: 'oaze', nature2_015: 'ravnice',
+  nature2_016: 'prašume', nature2_017: 'glečera', nature2_018: 'lavine', nature2_019: 'lave', nature2_020: 'kratera',
+  nature2_021: 'plime', nature2_022: 'oseke', nature2_023: 'kontinenta', nature2_024: 'livade',
+  // 3 Aralık: hobbies, 72. ünite. Elle yazıldı, kuraldan türetilmedi. bez mamca (kayan a), partija šaha.
+  hobbies_001: 'šaha', hobbies_002: 'figure', hobbies_003: 'partije', hobbies_004: 'poteza', hobbies_005: 'protivnika',
+  hobbies_006: 'turnira', hobbies_007: 'pobednika', hobbies_008: 'pletenja', hobbies_009: 'veza', hobbies_010: 'klupka',
+  hobbies_011: 'keramike', hobbies_012: 'gline', hobbies_013: 'zanata', hobbies_014: 'pecanja', hobbies_015: 'udice',
+  hobbies_016: 'mamca', hobbies_017: 'jahanja', hobbies_018: 'ronjenja', hobbies_019: 'jedrenja', hobbies_020: 'kolekcionara',
+  hobbies_021: 'akvarijuma', hobbies_022: 'goluba', hobbies_023: 'bilijara', hobbies_024: 'kockice', hobbies_025: 'kluba',
+  hobbies_026: 'člana', hobbies_027: 'benda',
+  // 3 Aralık: family2, 73. ünite. Elle yazıldı, kuraldan türetilmedi. bez blizanca / starca (kayan a), posle smrti, pradede.
+  family2_001: 'rodbine', family2_002: 'strine', family2_003: 'ujne', family2_004: 'nećaka', family2_005: 'sestrične',
+  family2_006: 'prababe', family2_007: 'pradede', family2_008: 'tasta', family2_009: 'tašte', family2_010: 'šuraka',
+  family2_011: 'svastike', family2_012: 'devera', family2_013: 'zaove', family2_014: 'polubrata', family2_015: 'polusestre',
+  family2_016: 'očuha', family2_017: 'kume', family2_018: 'krštenja', family2_019: 'trudnoće', family2_020: 'dečaka',
+  family2_021: 'devojčice', family2_022: 'blizanca', family2_023: 'starca', family2_024: 'starice', family2_025: 'smrti',
+  family2_026: 'sahrane', family2_027: 'groblja',
+  // 3 Aralık: home2, 74. ünite. Elle yazıldı, kuraldan türetilmedi. bez valjka (kayan a), od cigle, bez maltera, mnogo vlage.
+  home2_001: 'bušilice', home2_002: 'testere', home2_003: 'valjka', home2_004: 'libele', home2_005: 'burgije',
+  home2_006: 'osigurača', home2_007: 'slavine', home2_008: 'žice', home2_009: 'električara', home2_010: 'vodoinstalatera',
+  home2_011: 'kreča', home2_012: 'gipsa', home2_013: 'silikona', home2_014: 'pukotine', home2_015: 'vlage',
+  home2_016: 'molera', home2_017: 'stolara', home2_018: 'keramičara', home2_019: 'cigle', home2_020: 'maltera',
+  home2_021: 'izolacije', home2_022: 'farbe', home2_023: 'ventila', home2_024: 'tipla', home2_025: 'oluka',
+  // 3 Aralık: food3, 75. ünite. Elle yazıldı, kuraldan türetilmedi. od prebranca, sa podvarka (kayan a), od šljiva → šljivovice.
+  food3_001: 'proje', food3_002: 'prebranca', food3_003: 'podvarka', food3_004: 'urnebesa', food3_005: 'turšije',
+  food3_006: 'slanine', food3_007: 'kulena', food3_008: 'pršute', food3_009: 'teletine', food3_010: 'kačamaka',
+  food3_011: 'lepinje', food3_012: 'krofne', food3_013: 'tulumbe', food3_014: 'baklave', food3_015: 'vanilice',
+  food3_016: 'pekmeza', food3_017: 'kompota', food3_018: 'šljivovice', food3_019: 'ražnjića', food3_020: 'krempite',
 };
 
 const NOUNS = INITIAL_VOCABULARY.flatMap((word) => {
