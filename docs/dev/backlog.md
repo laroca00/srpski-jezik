@@ -177,6 +177,7 @@ Tarif `travel2` (52b3202) ve `body2` (PR #103) commit'leriyle aynı: aday çakı
 - Not (9 Aralık 02:00 turu): #106 ve #108 main'e birleşti; açık tek gece PR'ı #107 kaldı. main #107'ye birleştirildi, bütün çakışmalarda main'in sürümü alındı: #107'deki A-C işleri #106'dakilerin ikinci, bağımsız uygulamasıydı (`ExamStop`, `MedallionReveal`, `utils/medallion.ts` ve testi artık kimse kullanmadığı için silindi). #107'nin tek özgün katkısı olan `quizService.test.ts` düzeltmesi main'de bayt bayt aynı. Birleştirmeden sonra dalın ağacı main ile aynı (yalnızca bu not farklı); kuyruk boş, type-check, lint, 5931/5931 test yeşil. #107 birleştirilirse yalnızca bu notu getirir, kapatılması da bir şey kaybettirmez: sahibin kararı.
 - Not (9 Aralık 02:00 turu, ikinci koşu): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
 - Not (9 Aralık 04:00 turu): kuyruk boş (main'de de açık madde yok), #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
+- Not (9 Aralık 04:00 turu, ikinci koşu): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
 
 ## Elle yapılacaklar (gece turu almaz)
 
