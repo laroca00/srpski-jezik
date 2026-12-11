@@ -194,6 +194,7 @@ Tarif `travel2` (52b3202) ve `body2` (PR #103) commit'leriyle aynı: aday çakı
 - Not (11 Aralık 06:00 turu, 05:12'de başladı): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
 - Not (11 Aralık 08:00 turu, 06:12'de başladı): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
 - Not (11 Aralık 08:00 sonrası ek tur, 07:15'de başladı): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
+- Not (11 Aralık 08:00 turu, 08:12'de başladı): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
 
 ## Elle yapılacaklar (gece turu almaz)
 
