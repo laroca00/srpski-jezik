@@ -202,6 +202,7 @@ Tarif `travel2` (52b3202) ve `body2` (PR #103) commit'leriyle aynı: aday çakı
 - Not (12 Aralık, 05:12'de başlayan koşu): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
 - Not (12 Aralık 06:00 turu, 06:12'de başladı): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
 - Not (12 Aralık 08:00 turu, 07:12'de başladı): kuyruk boş, #107 dalında doğrulama. Dal main ile güncel; `npm ci` sonrası ilk koşu `--json` ile: 5931/5931 yeşil, type-check ve lint yeşil. Yeni iş açılmadı.
+- Not (12 Aralık 08:00 turu, 08:12'de başladı): kuyruk boş, #107 dalında doğrulama. `npm ci` sonrası ilk koşu `--json` ile 5930/5931: `mastery.test.ts` "Alphabet / error_spot" 3 soru gördü. Ürün hatası bulundu ve düzeltildi: Kiril hata bulma alıştırması iki sınav aynı soruyu seçince 4 yerine 3 soru veriyordu (~binde 1); `generateSkillDrill` artık hedef dolana kadar en çok 8 sınava bakıyor. Yeni deterministik test `alphabetSkillDrill.test.ts` (2 test, 3 mutasyon yakalandı); ayrıntı testing.md.
 
 ## Elle yapılacaklar (gece turu almaz)
 
