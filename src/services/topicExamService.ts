@@ -192,8 +192,13 @@ export async function getAllExamAttempts(): Promise<ExamAttempt[]> {
   });
 }
 
-/** Alfabe sınavı sabit planla kurulur; hedefli alıştırma birkaç sınavdan o becerinin sorularını toplar. */
+/**
+ * Alfabe sınavı sabit planla kurulur; hedefli alıştırma birkaç sınavdan o becerinin
+ * sorularını toplar. Hedef: sınavdaki beceri payı × 4 (en çok 10; hata bulma 1 × 4 = 4).
+ * Aynı soru iki sınavda çıkarsa (seyrek) hedef dolana kadar en çok 8 sınava kadar devam.
+ */
 const ALPHABET_DRILL_ROUNDS = 4;
+const ALPHABET_DRILL_MAX_ROUNDS = ALPHABET_DRILL_ROUNDS * 2;
 
 /**
  * Hedefli alıştırma (Ö7): konunun tek becerisinden en çok 10 soru, sınavın
@@ -204,11 +209,17 @@ export function generateSkillDrill(route: TopicExamRoute, skill: TopicExamSkill,
   if (route !== 'Alphabet') return generateTopicExam(route, language, skillDrillPlan(skill));
   const seen = new Set<string>();
   const picked: QuizQuestionGroup[] = [];
-  for (let round = 0; round < ALPHABET_DRILL_ROUNDS && picked.length < SKILL_DRILL_LENGTH; round += 1) {
-    for (const group of generateTopicExam(route, language)) {
+  let target = SKILL_DRILL_LENGTH;
+  for (let round = 0; round < ALPHABET_DRILL_MAX_ROUNDS && picked.length < target; round += 1) {
+    const exam = generateTopicExam(route, language);
+    if (round === 0) {
+      const perExam = exam.filter((group) => group.questions[0]?.examSkill === skill).length;
+      target = Math.min(SKILL_DRILL_LENGTH, perExam * ALPHABET_DRILL_ROUNDS);
+    }
+    for (const group of exam) {
       const [question] = group.questions;
       const key = `${question.type}|${question.correctAnswer}`;
-      if (question.examSkill !== skill || seen.has(key) || picked.length >= SKILL_DRILL_LENGTH) continue;
+      if (question.examSkill !== skill || seen.has(key) || picked.length >= target) continue;
       seen.add(key);
       picked.push(group);
     }
